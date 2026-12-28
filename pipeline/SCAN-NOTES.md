@@ -387,6 +387,8 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
 - **The GO-day page (Aybars, Dec 23 and 24 2026):** a page rather than only a text, because it is read half awake while packing. Aybars picked its ninth picture (Dec 24): stakes first, then a short write-up, snow to come, how it'll ski, the drive, avalanche. `early_page.py` was rehearsed on Dec 22 (the same gauges, snow to come, wind and lifts as that picture, which was filled by hand), Dec 24, and live at 3:42 am on Dec 25: every part answered in 17 s, `finish` took 2 s. It reads the hours of snow itself, so it doesn't wait for the `flow` run. Only the I-70 three: the drive's data and the wind rules cover no other.
 
 **The scheduled run.** A scheduled message into one standing thread of this project, "Check GO days at 4 am" (since Dec 24; a fresh session each time before that), daily at `CRON_TZ=America/Denver 40 3 * * *` (Mountain time, so nothing to change in March), phone notification on. Nothing in the repo has to change when it is switched on or off. Its prompt is below.
+- **The small run first (Aybars, Dec 27 2026, `DECISIONS.md`):** waking this thread reloads its whole history, 341,000 tokens on Dec 27 to say nothing. So a fresh run at 3:10 am does only the gate (`early_check.py --light`) and, on a day no GO covers, takes that weekday out of this task's schedule: the day is skipped, and tomorrow is back in. On a GO, an error, a newer row in the project memory or a memory it can't open, it touches nothing and the full check runs at 3:40 as before. It writes nothing to the repo and never speaks. If it stops running, the full check is back the next night, on every weekday but the last one skipped.
+  To undo: switch the small run off and set this task to `CRON_TZ=America/Denver 40 3 * * *`. A schedule with one weekday missing is normal, not a fault.
 - **Why one thread:** the cams page needs a thread connected to his PC. He allowed that once, in this one, on Dec 24.
 - **Never mark it resolved:** that probably drops the connection. On Dec 24 a thread resolved the evening before had lost its browser tools at 3:25 am, while one left open read all eight stakes at 3:27. The cause is not proven.
 - **His PC must be on with the Claude app open.** Otherwise the check falls back to `stake_cams.py`.
@@ -401,6 +403,15 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
 > 4. Then log, save, check and push to main as the file says. Post nothing more unless the push failed.
 > Never mark this thread resolved, on a STOP day either: it holds the connection to his PC. Never post a connect card at this hour.
 > Work alone: no browser but the pages `SCAN-EARLY.md` names (if it names none, no browser), no questions to him, no other workflow than the one the file names, no pull request.
+
+The small run's prompt (a fresh thread each night, `CRON_TZ=America/Denver 10 3 * * *`, no phone notification):
+
+> This is the small run before the Storm Chaser early check. It decides one thing: can today's 3:40 am check (America/Denver) be skipped? It is silent: no message to anyone, no commit, no browser, no questions, no other work.
+> 1. Clone https://github.com/tefla1337/Storm-chaser (public, main branch, depth 1). From its root run `python3 pipeline/early_check.py --light`.
+> 2. Only if it prints a line starting `SKIP: `: open the project memory and look for a `Decision log row:` line whose days include today. If there is one with GO, or the memory can't be opened, go to step 4.
+> 3. Set the schedule of the scheduled task trig_01JJQW7AKmVHucq7P4hKCSrc ("Early check on GO days (about 4 am), standing thread") to exactly what follows `SKIP: `. Change nothing else about it: not its prompt, not on or off. Refused or failed: don't try another way.
+> 4. In every other case (a line starting CHECK, another STOP, an error, any doubt) change nothing: the full check then runs at 3:40 by itself.
+> 5. Mark this thread resolved and end silently.
 
 ## Expert log
 - So experts can be scored (Aybars, Dec 17 2026).

@@ -147,6 +147,33 @@ def test_a_stop_reads_nothing_and_prints_one_line():
     assert out.getvalue() == "STOP: no GO covers today\n"
 
 
+def light(rows, now):
+    out, was = io.StringIO(), ec.gauges
+    ec.gauges = lambda *a: 1 / 0
+    try:
+        with contextlib.redirect_stdout(out):
+            assert ec.main(["--light", "--now", now], repo(rows)) == 0
+    finally:
+        ec.gauges = was
+    return out.getvalue().splitlines()
+
+
+def test_the_small_run_skips_only_a_day_no_go_covers():
+    every = "CRON_TZ=America/Denver 40 3 * * "
+    assert light("", "2026-12-28T10:10Z") == ["STOP: no GO covers today", f"SKIP: {every}0,2,3,4,5,6"]     # a Monday
+    assert light("", "2026-12-27T10:10Z")[1] == f"SKIP: {every}1,2,3,4,5,6"                                 # a Sunday
+    assert light("", "2027-01-03T05:10Z")[1] == f"SKIP: {every}0,1,2,3,4,5"                                 # Saturday evening in Denver, Sunday in UTC
+    go = light(GO, "2026-12-22T10:10Z")
+    assert len(go) == 1 and go[0].startswith("CHECK: Colorado GO CABTP"), "a GO: no SKIP line, and nothing read that could fail"
+    assert light(GO, "2026-12-22T13:00Z") == ["STOP: started too late (6:00)"], "any other STOP leaves the schedule alone"
+    assert len(light(GO + call("2026-12-22", "03:05", "Colorado", "CABTP", "2026-12-22", "2026-12-22", "GO", run="5am"), "2026-12-22T10:10Z")) == 1
+
+
+def test_the_schedule_in_the_notes_is_the_one_the_code_writes():
+    notes = (pathlib.Path(ec.__file__).parent / "SCAN-NOTES.md").read_text(encoding="utf-8")
+    assert ec.without_today(NOW).rsplit(" ", 1)[0] + " *" in notes, "the full check's own schedule must have the same hour in both"
+
+
 def test_a_failed_reading_stops_nothing():
     out, was = io.StringIO(), (ec.gauges, ec.gate, ec.copper, ec.alert_lines, ec.aspen_lines)
     ec.gauges, ec.gate = (lambda *a: 1 / 0), (lambda *a: (None, {"colorado": {"site": "CABTP", "alt": [], "call": "GO", "issued": "d", "time": "t"}}))

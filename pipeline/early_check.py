@@ -4,6 +4,8 @@
 Run first by the check at about 3:40 am MT (pipeline/SCAN-EARLY.md), from the repo root. The first line is the gate:
   STOP: <why>                     nothing to check, or too late. Nothing else is read; the run ends silently.
   CHECK: Colorado GO CABTP ...    one part per region with a call to check today; then the readings.
+With --light (the small run half an hour before, SCAN-NOTES.md "The small run first") nothing is read after it, and a day no GO covers adds one line,
+SKIP: and the 3:40 task's schedule without today's weekday, for that run to set. No SKIP line: the schedule is left alone and the full check runs.
 The gate: a GO that covers today, in any region, by app_data.decisions(), the app's own reading of live/decisions.csv (each day belongs to its newest
 row by `issued` and `time`, wherever it sits in the file), less any row stamped after now. A GO that names another best day
 is checked, and the CHECK line says which day. It stops from LATE on, because Aybars has left by then, and when a /5am row is already logged today. /5am is that check's name in the log, whatever its clock (score_forecasts.py).
@@ -51,7 +53,13 @@ ASPEN = (("snowmass", "Timbline", "Snowmass, Timberline"), ("snowmass", "Mid Alt
          ("highlands", "N.Woods", "Aspen Highlands, in the Bowl"))
 
 
+NO_GO = "no GO covers today"
 SKEW = dt.timedelta(minutes=15)   # a writer's clock a little ahead must not hide its GO
+
+
+def without_today(now):
+    """The 3:40 task's schedule with today's weekday taken out. Every other day stays in, so if the small run dies, the full check is back tomorrow."""
+    return "CRON_TZ=America/Denver 40 3 * * " + ",".join(str(d) for d in range(7) if d != now.astimezone(MT).isoweekday() % 7)
 
 
 def gate(main, now):
@@ -59,7 +67,7 @@ def gate(main, now):
     t = now.astimezone(MT)
     calls = {k: c for k, v in ad.decisions(main, t.date(), now + SKEW).items() for c in v if c["from"] <= f"{t:%F}" <= c["to"] and c["call"] == "GO"}
     if not calls:
-        return "no GO covers today", {}
+        return NO_GO, {}
     if t.time() >= LATE:
         return f"started too late ({t:%-H:%M})", {}
     if any(r["kind"] == "call" and r["issued"] == f"{t:%F}" and (r["writer"] or "").split("@")[0].endswith("/5am") and ad.stamp(r) <= now
@@ -210,16 +218,21 @@ def main(argv=None, root=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", type=ad.when, help="rehearse a past morning, e.g. 2026-12-22T10:50Z: gate and gauges only. The hours still to come can't be replayed: "
                     "flow keeps no history")
+    ap.add_argument("--light", action="store_true", help="the gate only, and on a day no GO covers the schedule that skips today's full check")
     a = ap.parse_args(argv)
     now = a.now or dt.datetime.now(UTC)
     why, calls = gate(root or HERE.parent, now)
     if why:
         print(f"STOP: {why}")
+        if a.light and why == NO_GO:
+            print(f"SKIP: {without_today(now)}")
         return 0
     sites = in_play(calls)
     every = [c for v in sites.values() for c in v]
     print("CHECK: " + "; ".join(f"{said(k, c)} (logged {c['issued']} {c['time']})" + (", NOT TODAY: say so in line 1" if c.get("best") and c["best"] != f"{now.astimezone(MT):%F}" else "")
                                  for k, c in calls.items()))
+    if a.light:
+        return 0
     if "colorado" in sites:
         print(leave(sites["colorado"], now))
     print(f"\nOvernight at the gauges, read {now.astimezone(MT):%-H:%M} MT (settled depth and water; not a snow report):")
