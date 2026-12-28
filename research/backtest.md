@@ -5877,3 +5877,25 @@ Totals of 2 mornings, first due 4 to 6 days out (4 and 5 at Jackson), where our 
 **Limits.** The older winters rest on the stand-in, 30% apart from our number at Alta and 18% at Jackson. All of these winters had been read before for near relatives. Whole-winter ranges on six winters are too narrow. Only the end groups are tested, one feature at a time. The computed number only: what NBM, the experts and judgment add isn't graded here. *Beside it, no reading:* with §75's mend in, Alta's table reads the same, with mild over cold at 0.77 and 0.81.
 
 Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_patterns.py`, `pipeline/test_miss_patterns.py`.
+
+## Does a forecaster's read of the weather setup say when our number will be beaten?
+(Dec 28 2026, rules `research/PLAN.md` §77, code `research/setup_lean.py`, page `past-storms/setup-lean.md` on `research-data`. Aybars, Dec 27: "review the broader synoptics and factor that in as like a heuristic and informational expert layer".)
+
+**Not shown, at Alta or at Jackson.** Three textbook reasons to expect more than the models say (many hours of deep, moist wind into the mountain, air that rises freely, the jet well to the south) were added up over 21 winters of storms 4 to 6 mornings out (4 and 5 at Jackson) where our number was 6" or more. A storm "leans up" when at least two more of them speak for it than against, "leans down" the other way round; seven in ten do neither. It couldn't be shown that storms leaning up brought more for each inch we said than storms leaning down.
+
+| Snow for each inch we said, storms leaning up over storms leaning down (95% range) | 15 older winters (the stand-in's number) | the recent six (ours) |
+|---|---|---|
+| Alta | 1.02 (0.82 to 1.25) | 1.10 |
+| Jackson | 1.00 (0.79 to 1.31) | 0.99 |
+
+1.00 is "tells nothing". Temperature's own lean is taken out; with it in, 1.07 and 1.15 at Alta, 1.09 and 1.06 at Jackson. Storms with a lean, older winters: 103 down and 103 up at Alta, 83 and 74 at Jackson.
+
+- **What it rules out and what it can't.** Storms leaning up don't bring half again as much as those leaning down: the test finds a lean that big 8 times in 10, and the ranges end at 1.25 and 1.31. A lean of up to a quarter or so either way could hide in here.
+- **None of the three showed anything alone** (older winters, every range includes 1; no reading): hours of moist wind 1.00 at Alta and 0.96 at Jackson, freely rising air 1.05 and 1.04, side of the jet 0.97 and 1.06. The recent six at Jackson went 1.30 for the hours and 0.75 for the jet, the opposite of each other, on 83 storms in all.
+- **The likely reason** (a guess): the models have the jet, the moisture and the stability in them, and the inches already carry it. Our number gives storms leaning up 1.08 times (Alta) and 1.14 times (Jackson) as much, against those leaning down, as the American model's water alone does.
+- **What the setup is still good for** isn't asked here: how the storm skis (cold and calm, §34), which mountain the wind favors, what the forecast hangs on, how sure to be.
+- **Beside the Teton card** "Orographic forcing vs warm-front waves" (`playbook/model-trust.md`; lean high on wind into the range with the jet over or south): it was written from ten cycles against the forecasts of the day, not our number. This is the first look at our number, and it shows no reason in the setup to go further above it. (At Jackson the recent six brought 1.10, 1.25 and 1.17 in the three groups; that is about what a number with half the reports above it shows, since a few huge storms carry the sum, §78.) The jet check is narrower than the card (a jet right overhead votes down) and warm-front waves weren't picked out, so the card isn't refuted. Its wording is a question for Aybars (`IMPROVE.md`).
+
+**What follows (§77's words for "Not shown"):** an update may explain the setup and how it will ski, but takes neither the over nor the under because of these three. The number doesn't move. §77 also has this winter's leans logged and graded after Apr 30: nothing logs them yet, and how is put to Aybars.
+
+*How sure:* one run, after two reviews on another model. The first found a step that could have shown a lean that wasn't there at Alta; it was fixed before any report was opened. The first try at the run stopped before printing or writing anything (its output path was taken); the second, on the same code, is this one. The fields are the average of five members of one American ensemble, read days ahead; a person looking at every model the night before might see more, and that isn't tested here.
