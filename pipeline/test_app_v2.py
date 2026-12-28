@@ -156,12 +156,14 @@ def test_a_skip_still_being_weighed_shows_its_second_opinion():
     code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], GRIDKEY = "", asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5;
       const esc = String, inline = String, cap = String, tidy = String, line = () => [], gap = () => "", colorado = gap, seasons = gap;
       """ + p[p.index("const WHEREIS ="):p.index("function home() {")] + p[p.index("function trip(x, i) {"):p.index("/* Our number beside every model's")] + """
-      const L = ahead().map((x) => ({ ...x, sites: [] }));
-      console.log(JSON.stringify([L.map((x) => x.open), L.map(trip)]));"""
-    opened, page = json.loads(subprocess.run(["node", "-e", code, json.dumps(rows)], capture_output=True, text=True, check=True).stdout)
+      const L = ahead().map((x) => ({ ...x, sites: [] })), trips = L;
+      """ + p[p.index("  const to = (x) =>"):p.index(",\n    dec = rows.length")] + """;
+      console.log(JSON.stringify([L.map((x) => x.open), L.map(trip), L.map(to)]));"""
+    opened, page, link = json.loads(subprocess.run(["node", "-e", code, json.dumps(rows)], capture_output=True, text=True, check=True).stdout)
     assert opened == [True, False, True], opened                                                    # a SKIP with nothing left to weigh stays one line
     assert all(x in page[0] for x in ("I'd save the trip. Parking.", "good, not a trip.** One.", "<p>Two.</p>", "Decide Tuesday.")), page[0]
     assert [re.search(r'id="(\w*)"', x)[1] for x in page] == ["choice", "choice1", "choice2"]           # each trip's line on Home leads to its own section
+    assert [x.split('"')[0] for x in (link[0], link[2])] == ["choice", "choice2"], link
     assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
 
 
