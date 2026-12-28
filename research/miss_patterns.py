@@ -226,12 +226,13 @@ def correct(t, y, k, n=DRAWS):
     (i, more), raw, w = end(t, y, k), start(t, k), t.winter.astype(float)
     s, moved = even(t, y, raw)[0], t.group[k] == i
     alone, new, _, chosen, whole = l.fitted(y, (s, np.where(moved, TIMES[:, None], 1.)), w, t.ours, TIMES)
+    times = whole[0]                                                       # fitted on all the winters together: the one that would go live
     a, b = np.abs(alone - y), np.abs(new - y)
     each = [(a[q].sum(), b[q].sum()) for x in sorted(set(w)) if (q := moved & (w == x)).any()]
-    was, now = np.abs(raw - y), np.abs(raw * np.array([chosen[int(x)] for x in w]) - y)
+    was, now = np.abs(raw - y), np.abs(np.where(moved, times, 1.) * raw - y)
     live = {ours: float(1 - now[q].sum() / was[q].sum()) for ours in (False, True) if (q := moved & (t.ours == ours)).any()}
     g, r = bo.Whole(w[moved], n).ratio(b[moved], a[moved])
-    ahead, times = sum(q < p for p, q in each), whole[0]
+    ahead = sum(q < p for p, q in each)
     ok = 1 - g >= GAIN and ahead > len(each) / 2 and len(live) == 2 and min(live.values()) > 0 and (times > 1) == more and times != 1
     return {"word": "Worth a correction" if ok else "Real, too little to use", "end": ENDS[k][i // 2], "times": times, "chosen": chosen, "gain": float(1 - g), "range": (1 - r[1], 1 - r[0]),
             "miss": (float(a[moved].mean()), float(b[moved].mean())), "ahead": ahead, "winters": len(each), "live": live}
@@ -273,11 +274,20 @@ def offered(old, new, word):
             + ("It goes on to section 51's regrade." if ok else "It misses by more on one of them, or is 1, so no number is proposed."))
 
 
-def explains(over, centered):
-    """What a forecast over what fell means, once we know what it would read with half of the reports above."""
-    gap = centered - over
-    return (f"Forecast over what fell is {over:.2f}; with half of the reports above our number it would be {centered:.2f}. "
-            + (f"So {over:.2f} is what a centered number shows here." if abs(gap) <= .03 else f"So part of the gap to 1 is a number that sits low: {gap:.2f} of it." if gap > 0 else f"So our number sits above the middle, by {-gap:.2f}."))
+def spread(y, s, w, n=2000):
+    """95% range of how much more a forecast over what fell reads once half of the reports are above it, whole winters redrawn and the middle found anew in each draw."""
+    by = [(y[w == x], s[w == x]) for x in sorted(set(w))]
+    g, out = np.random.default_rng(SEED), []
+    for _ in range(n):
+        a, b = (np.concatenate(v) for v in zip(*(by[i] for i in g.integers(0, len(by), len(by)))))
+        out.append((middle(a, b) - 1) * b.sum() / a.sum())
+    return tuple(float(v) for v in np.percentile(out, (2.5, 97.5)))
+
+
+def explains(over, centered, r):
+    """What a forecast over what fell means, once we know what it would read with half of the reports above. r: the range of the second less the first."""
+    said = f"Forecast over what fell is {over:.2f}; with half of the reports above our number it would be {centered:.2f} ({centered - over:+.2f}, {r[0]:+.2f} to {r[1]:+.2f} with whole winters redrawn). "
+    return said + ("So part of the gap to 1 is a number that sits low." if r[0] > 0 else "So our number sits above the middle." if r[1] < 0 else f"So {over:.2f} can't be told from what a centered number shows.")
 
 
 def sits(old, r, new):
@@ -404,7 +414,7 @@ def page(ts, have, others=None):
         L += ["", f"The lean with temperature that is taken out for the other six (each is fitted on that feature's own starts; this is temperature's): {by[False]:+.1%} a degree C warmer on the older winters, {by[True]:+.1%} on the recent six.", ""]
         for k in found:
             r = correct(t, y, k)
-            L += [f"- **{k}: {r['word']}.** {r['end'].capitalize()} storms times {r['times']}: average miss there, temperature's lean out, {r['miss'][0]:.2f}\" to {r['miss'][1]:.2f}\" ({r['gain']:+.1%} smaller, {r['range'][0]:+.1%} to {r['range'][1]:+.1%}), smaller in {r['ahead']} of {r['winters']} winters. "
+            L += [f"- **{k}: {r['word']}.** {r['end'][0].upper() + r['end'][1:]} storms times {r['times']}: average miss there, temperature's lean out, {r['miss'][0]:.2f}\" to {r['miss'][1]:.2f}\" ({r['gain']:+.1%} smaller, {r['range'][0]:+.1%} to {r['range'][1]:+.1%}), smaller in {r['ahead']} of {r['winters']} winters. "
                   + "The multiplier alone on our number as it is, as it would go live: " + ", ".join(f"{'recent six' if o_ else 'older winters'} {v:+.1%} smaller" for o_, v in r["live"].items()) + ". Chosen winter by winter: "
                   + ", ".join(f"{v} in {n}" for v, n in sorted(collections.Counter(r["chosen"].values()).items())) + "."]
         L += [""] * bool(found) + ["**How our number sits**", "", "| Winters | Totals | Reports above our number (half is right) | Forecast over what fell | The same if half were above | Times this, half are above | Times this, the least miss | Average miss: now / centered / least, each factor made without the winter |", "|---|---|---|---|---|---|---|---|"]
@@ -417,7 +427,7 @@ def page(ts, have, others=None):
         cell = lambda side, i: (lambda q: f"{y[q].sum() / start(t, KNOWN)[q].sum():.2f} ({q.sum()} / {storms(t, q)})" if q.any() else "none")(side & (t.group[KNOWN] == 2) & (t.group["winter"] == i))          # noqa: E731,B023
         word = sits(got["older"]["above"], got["older"]["range"], got["recent six"]["above"])
         L += ["", f"**{word}.** " + offered((y[old], t.number[old]), (y[new], t.number[new]), word), "",
-              *(f"{name[0].upper() + name[1:]}: {explains(v['over'], v['centered'])}" for name, v in got.items() if name != "older"), "",
+              *(f"{name[0].upper() + name[1:]}: {explains(got[name]['over'], got[name]['centered'], spread(z, s, w))}" for name, s, z, w in (others or {}).get(c, ())), "",
               "Beside it, no reading: snow for each inch we said in mild storms (totals / storms), " + "; ".join(f"{name} " + ", ".join(f"{m} {cell(q, i)}" for i, m in enumerate(("to December 31", "January and February", "from March 1"))) for name, q in parts) + ".", ""]
     return "\n".join(L)
 

@@ -97,7 +97,17 @@ check(r["times"] == .8 and r["end"] == "northerly", "a pattern keeps its own siz
 z = [((truth[q], t.number[q])) for q in (old, new)]
 check(m.offered(*z, "Centered") == "" and "1.20" in m.offered((1.2 * z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low") and "goes on" in m.offered((1.2 * z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low"), "one factor, made on the recent winters")
 check("no number is proposed" in m.offered((z[0][1], z[0][1]), (1.2 * z[1][1], z[1][1]), "Runs low"), "and not when the older ones miss by more with it")
-check("what a centered" in m.explains(.82, .84) and "sits low: 0.09" in m.explains(.82, .91) and "above the middle, by 0.12" in m.explains(.96, .84), "what a forecast over what fell means")
+check("can't be told" in m.explains(.82, .84, (-.05, .1)) and "sits low" in m.explains(.82, .91, (.02, .15)) and "above the middle" in m.explains(.96, .84, (-.2, -.03)), "what a forecast over what fell means, said only when its range is clear")
+g5, w5 = np.random.default_rng(5), np.repeat(np.arange(2010, 2016), 80)
+s5 = g5.uniform(6, 20, 480)
+half = s5 * np.exp(.6 * g5.standard_normal(480))
+check(m.spread(half, s5, w5)[0] < 0 < m.spread(half, s5, w5)[1] and m.spread(1.4 * half, s5, w5)[0] > 0 and m.spread(half / 1.4, s5, w5)[1] < 0, "a centered number's range holds 0; one that sits a third low or high is clear of it")
+# the one that goes live is the one tried: a multiplier a winter would hide a bad one
+r = m.correct(t, truth * np.where(g == 2, .8, 1), "direction")
+raw = m.start(t, "direction")
+y8 = truth * np.where(g == 2, .8, 1)
+want = {o_: 1 - np.abs(np.where(g == 2, r["times"], 1) * raw - y8)[(g == 2) & (t.ours == o_)].sum() / np.abs(raw - y8)[(g == 2) & (t.ours == o_)].sum() for o_ in (False, True)}
+check(all(abs(r["live"][k] - v) < 1e-9 for k, v in want.items()), "the one multiplier fitted on all winters is the one tried by itself")
 
 # ---- what fell ----
 have = {d + dt.timedelta(4 + i): 1. for d in t.day for i in range(2)}

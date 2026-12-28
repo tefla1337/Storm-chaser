@@ -5026,12 +5026,12 @@ The gain is printed with its 95% range.
 Beside it: the factor that puts half of the reports above, the one that misses by the least, each made without the winter it is tried on, and **what "forecast over what fell" reads when half are above.** Snow is skewed, and a few huge storms pull the sum up, so a centered number adds up to less than what fell. How much less is read from the reports, not taken from here. §51's own totals get the same line, no word.
 
 **What each answer does**
-- **Worth a correction:** through §51's regrade first, then one proposal to Aybars for a trial, graded on this winter's saved runs after Apr 30. Two or more are proposed one at a time, the bigger gain first, as they weren't tested together. If §75 has changed Alta's number by then, the regrade is on the new one.
+- **Worth a correction:** through §51's regrade first, then one proposal to Aybars for a trial, graded on this winter's saved runs after Apr 30. If more than one thing is found, a level factor among them, they go one at a time, the one with the biggest gain on winters left out first; the next is read again with the first already in our number, since they weren't tested together. If §75 has changed Alta's number by then, the regrade is on the new one.
 - **Real, too little to use:** a line in `IMPROVE.md` with its size, and a caution a brief can carry in words. No number moves.
 - **Not shown for all six:** we stop looking for a hidden pattern of this kind until there are new winters. Said with what the test could see for that feature at that place (the table below): roughly a quarter to a third less, or two-fifths more. Never "there is no pattern".
 - **Runs low or high:** one factor, made on the recent six to the nearest 0.05. If its average miss is no larger than now on both groups of winters, it goes through §51's regrade and to Aybars.
 - **Centered:** the level stays. **Not settled:** no change; asked again with this winter in it.
-- **Jackson's 0.82** is explained by the line beside Reading 3, whatever it says: as what a centered number shows if the two are within 0.03, else by how much of the gap is a number that sits low or high.
+- **Jackson's 0.82** is answered by one line, on §51's own totals: how much more it would read with half of the reports above our number, with a 95% range from whole winters redrawn, the middle found anew each time. Whole range above 0: "part of the gap to 1 is a number that sits low". Below: "our number sits above the middle". Else: 0.82 can't be told from what a centered number shows. On made-up reports a centered number gets that last answer in 5 tries of 6 at Alta and 9 of 10 at Jackson, and one that sits a fifth high or a quarter low is told in 8 of 10 (60 tries each).
 
 **Beside it, no reading:** snow for each inch we said in mild storms by time of winter; and Alta again with the warm line read by the model's own temperature instead of the chart's snow ratio (§51: the ratio calls only half of them warm; §75 tests that swap). It moves 29 of 471 recent totals here.
 
@@ -5078,10 +5078,10 @@ By feature, how often it finds a last group that brings that much of our number:
 | Wind direction | 65% | 80% | 76% | 58% | 76% | 72% |
 | Time of winter | 54% | 74% | 67% | 58% | 74% | 70% |
 
-- **False alarms:** with nothing there, about 1 chance in 4 that one of the 12 looks says "A miss of its own". "Worth a correction" then came up 0 to 6 times in 1,000 tries a place.
-- **A tenth or 15% off is mostly missed,** at both places and for every feature.
+- **False alarms:** with nothing there, about 1 chance in 4 that one of the 12 looks says "A miss of its own". "Worth a correction" then came up 0 to 6 times in 1,000 tries a place. With only the stand-in off, it was 9 of 100 finds at Alta and 24 at Jackson: the second guard there is this winter's reads.
+- **A group 15% off is mostly missed:** found 1 time in 5 to 2 in 5, but for size, bunching and members apart at Alta, about half.
 - **Then "Worth a correction",** of the finds: at 0.75, six in ten at Alta and seven in ten at Jackson; at 0.85, one in ten and one in four.
-- **A group that brings more hardly ever earns it here** (1.40: 2 to 6 in 100 finds). That is the made-up level, not the size of the pattern: on average these reports equal our number, so it sits above their middle and raising it by itself misses by more. With half of the other reports above our number it is 5 and 6 finds in 10 (1.25: 1 and 2 in 10). So the word leans on how our number sits: where Reading 3 leans high, a group that brings more may already be the one that is right, and is told so.
+- **A group that brings more hardly ever earns it here** (1.40: 3 to 8 in 100 finds). That is the made-up level, not the size of the pattern: on average these reports equal our number, so it sits above their middle and raising it by itself misses by more. With half of the other reports above our number it is 5 and 6 finds in 10 (1.25: 1 and 2 in 10). So the word leans on how our number sits: where Reading 3 leans high, a group that brings more may already be the one that is right, and is told so.
 - **The known pattern should show.** If temperature reads "Not shown", the test is weaker than this says, and "Not shown" for the rest means little.
 
 **How our number sits,** made-up reports, when half of them beat this many times our number:
@@ -5101,14 +5101,15 @@ So 0.82 is about what a centered number would show **if** storms vary by the 0.6
 
 **Changed after the first review, before any report was opened** (Dec 28; a reviewer on another model)
 - Reading 2 now takes temperature's lean out, as Reading 1 did, and picks its end group against the rest, not against all storms with that group in them.
-- What would go live is now one fixed number, tried on both groups of winters, in Readings 2 and 3 alike. A multiplier that points the other way from the miss no longer passes.
-- The answer on Jackson's 0.82 was written in before the reports. It now follows from them.
+- What would go live is now one fixed number, fitted on all winters, tried by itself on both groups of them, in Readings 2 and 3 alike. (The second check found Reading 2 still trying each winter's own; mended.) A multiplier that points the other way from the miss no longer passes.
+- The answer on Jackson's 0.82 was written in before the reports. It now follows from them, with a range, on one set of totals named beforehand.
 - A wind from just east of north counts as northerly (1 or 2 totals a group moved).
 - The made-up older reports now stray from the stand-in, which cut the finds by up to a tenth; what the test can see is given by feature and place.
 
 **Weak spots**
 - The older winters rest on five members of one model and a stand-in, 30% apart from ours at Alta. If it is off by a fifth in one kind of storm, a feature reads "A miss of its own" 1 time in 9. That is why the recent six have to agree.
 - The stand-in's levels by group carry their own noise, from six winters of forecasts, and the ranges don't include it. They are printed beside the readings.
+- The older half of Reading 3 rests on the stand-in. On recent storms picked the way the older ones are, our number is 0.96 to 0.97 of it at Alta, so it leans a little toward "Runs high" there.
 - Every one of these winters has been read before for near relatives. A find is a lead, not proof; this winter's reads are the first fresh ones.
 - Three groups and two ends: a miss only in the middle group is printed, not tested. Nor are two features together, such as strong *and* northerly.
 - One morning can sit in three totals. Whole winters are redrawn, so the ranges allow for it, but 15 winters are few.
