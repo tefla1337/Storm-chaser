@@ -13,7 +13,7 @@ apart over the West at 5 am MST (12z), days 2 to 8. Reading a run needs pygrib a
   low         the deepest closed low at 500 mb from Utah to the eastern Plains (30 to 47 N, 94 to 112 W): heights at least 15 m higher all round it 4 degrees out
   south       below 39 N: over the southern Rockies or the southern Plains; north: from there up. The place named is under the middle of those members' lows
   wind        700 mb over Steamboat, averaged over the 24 hours to 5 am: every 6 hours from the average of the GEFS members and from its control run alone, as in the Colorado finding
-              (PR 355, research/PLAN.md section 76), every 12 from the single runs. East side: from 350 degrees round through east to 180
+              (research/PLAN.md section 76), every 12 from the single runs. East side: from 350 degrees round through east to 180
 
 What each track brings at each mountain was here for an evening and came out (Dec 27 2026): on 13 past storms the split mixed in lows of other storms, called a gap clear where nothing
 fell, and changed from run to run (pipeline/SCAN-NOTES.md). Before it returns, it needs a test of its own on past storms.

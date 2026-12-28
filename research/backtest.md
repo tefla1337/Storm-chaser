@@ -5938,3 +5938,97 @@ Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_pat
 **What follows (§77's words for "Not shown"):** an update may explain the setup and how it will ski, but takes neither the over nor the under because of these three. The number doesn't move. §77 also has this winter's leans logged and graded after Apr 30: nothing logs them yet, and how is put to Aybars.
 
 *How sure:* one run, after two reviews on another model. The first found a step that could have shown a lean that wasn't there at Alta; it was fixed before any report was opened. The first try at the run stopped before printing or writing anything (its output path was taken); the second, on the same code, is this one. The fields are the average of five members of one American ensemble, read days ahead; a person looking at every model the night before might see more, and that isn't tested here.
+
+## Does our snow number miss in a steady way at the Colorado resorts? (PLAN §76; Dec 28 2026)
+
+**For Aybars: yes. The clearest is wind from the east side, and it has a simple fix.** The others are worth knowing, and worth less in inches: mending everything found makes the typical miss only about 3 to 5% smaller, because most of a miss is still the storm itself.
+1. **Wind from the east side: at Winter Park, two to eight mornings out, a number brings less than half of what the same number brings on other days (0.39 and 0.48).** Counting half of the ensembles' number, three to eight mornings out, where the American ensemble's average wind is east, would have cut the miss on those mornings by more than half, in every winter tried, and kept 5 of 6 right 6"+ calls. Three to eight mornings out Copper and Highlands show it too (0.53, 0.60) and A-Basin likely does (0.55); two to four out those three are too few to read or not shown. NBM, the American and the European all do it, and so did 15 older winters, by less (0.66 and 0.78 at Winter Park). It is about one snowy forecast in 13.
+2. **Steamboat by temperature, the same miss as at Alta and Jackson.** For each inch we say, its mild storms bring about six tenths of what its cold ones do: every winter, every model, one to eight mornings out. In January and February alone it is weaker, 0.83, 0.74 and 0.75 (A, B, C), so part of it may be the time of winter.
+3. **The windiest storms at Winter Park and A-Basin bring a quarter to two fifths more** than the same number brings on calmer days. At Winter Park, from two mornings out, it holds in the older winters; at A-Basin it is a Lead: likely, not sure.
+4. **How the number sits.** A-Basin's is too high from one morning out to eight. NBM ran far too low at Snowmass and Highlands: two to four mornings out it said 6"+ on 33 forecasts at Snowmass, and 6"+ came on 173. That was the old NBM.
+
+**What isn't there:** no rule for southwest or northwest storms in general. **What changes now: nothing.** What could is at the end.
+
+Three stretches: **A** the next morning (NBM's 12z, averaged with HRRR's at Steamboat, Copper and A-Basin; winters 2022-23 to 2025-26), **B** two to four mornings out (NBM's 06z, the same winters), **C** three to eight (the middle of the European and American averages at Utah's snow ratio and level; winters 2020-21 to 2025-26). Reports are the resorts' own.
+
+**The kinds of storm.** What fell for each inch said, over the same resort's other mornings of that size and winter (1.00: no difference; 95%, ten-day blocks redrawn). **Bold:** a Steady miss; with nothing there a page holds one 1 time in 12 (A) to 25 (B). *Slanted:* a Lead; a page of nothing holds about two.
+
+| | A: next morning | B: 2 to 4 out | C: 3 to 8 out | 15 older winters, water (B's days; C's) |
+|---|---|---|---|---|
+| East side, all together | 0.73 (0.45 to 0.99) | **0.57 (0.40 to 0.71)** | **0.61 (0.50 to 0.75)** | 0.56; 0.68 |
+| at Winter Park | too few | **0.39 (0.21 to 0.57)** | **0.48 (0.36 to 0.62)** | 0.66; 0.78 |
+| at Copper | too few | too few | **0.53 (0.40 to 0.69)** | 0.62; 0.71 |
+| at A-Basin | too few | 0.69 (0.38 to 1.00) | *0.55 (0.38 to 0.78)* | no gauge |
+| at Highlands; Snowmass | too few | too few | **0.60**; *0.75* | no gauge |
+| Mild beside cold, Steamboat | **0.66 (0.55 to 0.78)** | *0.58 (0.45 to 0.75)*† | **0.62 (0.51 to 0.76)** | 0.73; 0.76 |
+| Mild beside cold, all together | **0.82 (0.72 to 0.92)** | 0.84 (0.71 to 1.00) | **0.86 (0.75 to 1.00)** | 0.77; 0.73 |
+| Coldest third, Steamboat | **1.39 (1.24 to 1.59)** | *1.37 (1.17 to 1.65)* | *1.32 (1.15 to 1.50)* | 1.23; 1.23 |
+| Mildest third, Steamboat | *0.78 (0.65 to 0.91)* | **0.67 (0.52 to 0.83)** | **0.69 (0.58 to 0.82)** | 0.82; 0.76 |
+| Windiest third, A-Basin | *1.23 (1.02 to 1.44)* | *1.32 (1.05 to 1.63)* | *1.41 (1.18 to 1.67)* | no gauge |
+| Windiest third, Winter Park | 1.13 (0.89 to 1.34) | *1.34 (1.11 to 1.59)* | *1.31 (1.14 to 1.49)* | 1.58; 1.33 |
+| Northwest side, Steamboat | **1.30 (1.10 to 1.54)** | *1.43 (1.19 to 1.72)* | 1.14 (1.02 to 1.29) | 0.99; 0.91 |
+
+† A Lead by rule, since all together don't show it there. By the rules a Lead that holds in the older winters counts as a Steady miss: the coldest and mildest thirds at Steamboat, the windiest at Winter Park, and, the next morning only, the mildest third at Winter Park (0.76) and at all together (0.84).
+
+- **East side:** the wind at about 10,000 feet over Steamboat comes from anywhere on the eastern half, from north round to south (350 to 180 degrees), on the average of the report's 24 hours, in the forecast. The models put too much *water* on the ski side then (gauges 0.60); the snow ratio is right (0.98). The European less than the American (0.69 and 0.59). It is the "upslope" of `playbook/sites/colorado-local.md`: the plains side gets the storm, the ski side what spills over.
+- **Steamboat's temperature** is two things: mild storms bring less water than said (gauges 0.79), cold ones fluffier snow than Utah's ratio gives (1.32). Cold and northwest wind go together there. With northwest held fixed, cold still brings 1.3 times as much three to eight mornings out, and northwest with cold held fixed nothing sure (1.05); closer in both show (a helper's own figures).
+- **The other resorts, mild beside cold (A, B, C):** Snowmass leans the same way (0.76, 0.81, 0.83), Winter Park less (0.79, 0.88, 0.90), Copper and Highlands hardly, A-Basin if anything the other way (1.02, 1.33, 1.16).
+- **Told, not used:** Steamboat's windiest storms bring less than said (0.81, 0.79), but the older winters' gauges say the reverse (1.44). In C spring runs high (0.81; Steamboat 0.67) and November and December low at Winter Park (1.40): Leads that nothing older can check.
+
+**How the number sits.** Share of reports above it, half is right; from 2" said in A and B, 3" in C.
+
+| | A | B | C | The same in models that haven't changed since? |
+|---|---|---|---|---|
+| Steamboat | **32%, runs high** | 39%, not settled | 46%, about right | HRRR yes, less so (42%) |
+| Winter Park | 64%, not settled | 48%, about right | 44%, not settled | – |
+| Copper | 52%, about right | 51%, about right | 43%, not settled | – |
+| A-Basin | **37%, runs high** | **38%, runs high** | **34%, runs high** | Yes |
+| Snowmass | **67%, runs low** | **69%, runs low** | 45%, not settled | A: HRRR yes (67%). B: no |
+| Highlands | **72%, runs low** | **73%, runs low** | **40%, runs high** | A: HRRR a little (57%). B: no |
+
+- **Steamboat's report is measured at mid-mountain and we forecast the summit,** so its "runs high" says nothing about the summit.
+- **When we say 6"+ for a single morning it is too much,** all resorts together (36% of reports above in A, 37% in B), and we say it too seldom (A: said 249, came 373, both 176). A number that is right half the time does both.
+- **NBM changed in May 2026, and its level here seems to have moved.** Beside the American ensemble, which hasn't changed, this fall's NBM two to four mornings out says more at Snowmass than in 98% of past 16-day stretches (0.75 of the American; middle 0.47) and less at the other four than in about 90% (Steamboat 0.77; middle 1.10). 13 runs, no report read: it could be this December's weather. Two to four mornings out only; the next morning's NBM and Highlands' own point weren't looked at. Past stretches are from whole winters, this one is November and December. It is reason enough not to put a *level* made on the old version on the new one.
+
+**What mending would have done** on the same past mornings, each winter's factors made from the others (`colorado_regrade.py`; designed after the read, with setups picked on these winters, so it flatters).
+
+| | Average miss | 6"+ mornings, share right | Worth knowing |
+|---|---|---|---|
+| A | 2.18 to 2.06", -5% (-9 to -1), Better | 39 to 45% | Nearly all of it is one factor a resort, not the setups. Steamboat -16%, A-Basin -6%; Copper 5% *worse* |
+| B | 2.45 to 2.39", -3% (-5 to 0), no clear difference | 25 to 34% | Snowmass's and Highlands' 6"+ mornings, 12 to 35 and 38% right: the old NBM |
+| C, totals | 3.57 to 3.48", -3% (-4 to -1), Better | 50 to 51% | A-Basin -11%, but its 12"+ calls get worse (12 to 6% right) |
+
+**What could change, for Aybars to say.** The first moves a number; the rest are words.
+- **East side at Winter Park, three to eight mornings out: count half of the ensembles' number where the ensemble's average wind is east.** (`one-run-or-average.md`.)
+
+| Winter Park, C | Average miss, full and half | Winters nearer | 6"+ said / came / both, full; half | Share right at 6"+ | Forecasts |
+|---|---|---|---|---|---|
+| **The average wind east: the cut** | 3.49, 1.59", -55% (-60 to -51) | 6 of 6 | 31 / 6 / 6; 6 / 6 / 5 | 19 to 71% | 86 |
+| Only one run's wind east: no cut, lean low | 2.67, 1.83", -31% (-47 to -10) | 5 of 6; 2023-24 +26% | 24 / 15 / 8; 3 / 15 / 3 | 26 to 20% | 125 |
+| One run's wind east, as first tested | 3.03, 1.78", -41% (-51 to -28) | 6 of 6 | 50 / 21 / 14; 9 / 21 / 8 | 25 to 36% | 198 |
+
+  **How it came to this wind:** the slices sort days by one of the 31 runs, the control. Its wind changes sides from run to run, so the average wind of all 31 was read for the same past mornings, with a rule written first (`research/PLAN.md` section 76, part 5): half has to miss by less there, whole range and most winters. Every kind passed. But where only the one run is east, half keeps 3 of 8 right 6"+ calls and the share right falls, which is what turned down Steamboat's cut, and the rule had left that out. So the third review's word stands: the cut follows the average, and one run alone is a named reason to lean low (0.56 of the number fell, against 0.37).
+  **Its price, said plainly:** 24 of 25 false 6"+ calls go, and 1 of 6 right ones. More than the full number fell on 2% of these mornings, more than half of it on 28%. A choice among four kinds, made after seeing them, flatters a little; the average alone being east rests on 13 forecasts.
+  **Why half and not six tenths:** the older winters say less snow, not half, so the last review asked for 0.6 beside it, with the rule written first: 0.6, unless 0.5 misses by less with the whole range on that side in both stretches. It does: 11% less in B (2 to 22) and 8% in C (2 to 14). That was to be expected: the factors fitted on these mornings, 0.50 and 0.48, were already printed.
+  **Two to four mornings out the half doesn't go on NBM.** It was measured on NBM at Berthoud Pass, and since December 22 the updates read NBM at the resort. The reviewer set the two points side by side (next-morning runs, the only ones saved at both): on east-side mornings the resort's says 0.73 of the pass's (0.57 to 0.84; 26 mornings in 17 spells), against 0.87 on others. Half of the old number is then about two thirds of today's (0.60 to 0.88), and this fall's new NBM may have moved again. So: a named reason to lean low, and no factor before April 30.
+  **The storms behind it:** 37 mornings in 24 spells, six winters. Under half of the number fell in 17 spells, half to all of it in 7, more in none. The biggest numbers: March 13 to 15 2021, March 14 to 18 2024 and April 4 to 7 2025.
+  **On this fall's forecasts** (`colorado_wind.py now`; 00z runs, no report read): of 105 numbers of 1"+ at Winter Park the average wind was east on 8, all for the storm of December 3 to 7, and only the one run's on 9 more. For January 3 and 4 the one run is east in six of the seven runs from 12z December 26 to 00z December 28 (NOAA's files, looked up by hand), the average in none: no cut, a reason to lean low. An earlier working-out here said no number this winter had an east side; it had read only runs since December 11, and only the average.
+  **The point:** the average is read at the nearest grid point, 40.5 N 106.5 W, which is also the live one; the control run is weighed from the four around the summit. Done that way too, the kinds count 69, 129 and 9 instead of 73, 125 and 13 (the reviewer's working).
+- **East side at Copper, A-Basin and Highlands, three to eight mornings out: a named reason to lean low, no factor.** The first proposal cut them too. The same mornings, cut:
+
+| | Section 76's word | Average miss | Right 6"+ calls | A winter made worse |
+|---|---|---|---|---|
+| Copper at half, B; C | too few to read; Steady miss | -32% (-65 to +15); -34% (-43 to -20) | 2 to 0; 4 to 1 | none; 2021-22, +32% |
+| A-Basin at half, B; C | Not shown; Lead | -20% (-65 to +28); -43% (-54 to -26) | 5 to 1; 7 to 3 | 2023-24, +24%; none |
+| Highlands at six tenths, C | Steady miss, no old gauge | -23% (-34 to -7) | 12 to 2 | 2025-26, +39% |
+
+  The average miss gets smaller everywhere, but they lose most of the few big mornings that were called right, and that is what turned down Steamboat's cut (next line).
+- **Steamboat's temperature: say it, don't multiply.** The rules allow a cut for mild storms in C. A quarter off makes the miss 9% smaller (every winter nearer), but the right 6"+ calls there fall from 50 to 14 of 156. The number would look better and warn less, which is the wrong trade for a chase. Better a named reason: mild storm, lean to the low end; cold storm, a better chance of a big one, not a higher most likely (the factor that misses least on cold storms is 0.88, 0.86 and 1.08).
+- **The windiest storms at Winter Park: a better chance of a big one,** not a higher most likely: the inches add up to more than we said, but the factor that misses least is 1.14 in B and 0.88 in C, and it made the miss no smaller. Never a multiplier.
+- **Allowed by the rules, and I advise against for now:** the level at A-Basin (0.74, 0.74 and 0.62; it halves the few right 12"+ calls), at Steamboat, Snowmass and Highlands and Winter Park's 3 to 5" the next morning (made with the old NBM; HRRR shows Snowmass's as well, the other two less), Steamboat's 6"+ and its coldest third in B (the same), Winter Park's 12"+ and Highlands' 3 to 5" in C (one size each, and small gains but for the first, 17% and not clear of 0), and Alta's pattern as one factor for all of Colorado (it is mostly Steamboat's). April's check on the new NBM's own rows settles the NBM ones.
+
+**How sure.** The rules, code and a trial on invented reports were reviewed three times before the read. Then two helpers worked out the two halves again with their own code, without seeing these numbers: every level and the direction of every slice stands. They found five slips (A-Basin's temperature read by Copper, the day's hours averaged unevenly, and three smaller), which were mended and the pages made again; both readings are on `research-data`. That moved some words by a step, after the read: northwest wind at Steamboat, its coldest third in B and C and strong wind on the Divide went down one; the east side in B went up two at all of them together (its 2025-26 went from 1.04 to 0.70) while Copper's own there fell under the count needed; and Copper's southwest storms fell out. The east side and Steamboat's temperature held in both. **A last review** on another model (Dec 27, late evening MT) matched the tables, worked the older winters and the gauge water out again and found no error in the code. It cut the proposal from four resorts to Winter Park (`check-acd6aa2.md`); a second round took NBM out of it, and a third left it to the average wind.
+**Limits.** Six winters at most, and a miss under about 15% can't be seen: "not shown" isn't "not there". One at a single resort is missed as often as found. Weather is sorted by one coarse model with Steamboat's wind for all. Highlands is read against Snowmass's number in B and C, so those two aren't two proofs. "All together" in A rests on how a thin winter's level is held toward 1 (0.82 as coded; a helper got 0.90 and 0.82 two other ways); Steamboat's doesn't. The computed number only, not what experts and judgment add; Utah's RRFS, part of today's next-morning start, has too few past storms here.
+**A slip in the paperwork.** The commit just before the read (737c34d) cut most of `research/PLAN.md` by accident. It was put back from the commit before. Four passages of §76 went in only then, after the read: "Alta's pattern" checked as itself, a line of the weak spots, the "What it can see" table (its numbers were made before the read) and part 5. The code that holds the first was committed before the read; part 5 never claimed to be.
+
+Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`, `colorado_far.py`, `colorado_regrade.py`, `colorado_wind.py`, `colorado_v5.py`, shared tests `colorado_misses.py`.

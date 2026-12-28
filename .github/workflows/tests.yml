@@ -1,6 +1,6 @@
 name: Pipeline tests
 
-# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/ or this file.
+# Runs every pipeline/test_*.py on each pull request and push to main that touches pipeline/, the new app (v2/) or this file.
 # The files the daily runs rewrite are removed first: code is tested on the samples in pipeline/fixtures/, so a
 # day's brief can't turn a pull request red. Live content is checked by pipeline/preflight.py (freshness.yml).
 # A red X means at least one test file exited non-zero; the last step names the files that failed, and the
@@ -10,10 +10,12 @@ on:
     branches: [main]
     paths:
       - "pipeline/**"
+      - "v2/**"
       - ".github/workflows/tests.yml"
   pull_request:
     paths:
       - "pipeline/**"
+      - "v2/**"
       - ".github/workflows/tests.yml"
   workflow_dispatch:
 
