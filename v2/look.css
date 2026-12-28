@@ -474,9 +474,17 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit.plain .ramp { visibility: hidden; }
 /* a small phone held sideways: the mountain needs the room of the menu along the bottom; the name at the top leads Home */
 @media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { body:has(.summit) #nav { display: none; } }
-@media (max-width: 350px) { .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
+@media (max-width: 350px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }
 .mhead + .band .x-doors { display: none; } /* the photo has them on it */
 @media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) { .summit .spot:nth-of-type(2) { display: none !important; } }
+@media (max-width: 640px) { .same .md b { font-size: 12.5px; letter-spacing: -.02em; } }
+.map .when { font-variant-numeric: normal; } /* even-width figures also widen this font's comma */
+@media (min-width: 901px) { .made dl { grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); } } /* one column for each question, however many there are */
+/* The 15 days morning by morning: snow is blue here too, and a day fits its box. */
+.far .boxes .wet { background: color-mix(in oklab, #2f74b8 var(--q), var(--panel)); }
+.howto rect.w { fill: var(--soft); }
+@media (max-width: 640px), (min-width: 901px) and (max-width: 1250px) { .far .boxes div { font-size: 11.5px; letter-spacing: -.02em; padding-inline: 1px; } .far .boxes :is(em, small) { font-size: 11.5px; } }
+@media (max-width: 370px) { .far .boxes div, .far .boxes :is(em, small) { font-size: 10px; } .same .md b { font-size: 10.5px; letter-spacing: -.03em; } }

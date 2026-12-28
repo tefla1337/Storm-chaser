@@ -16,7 +16,7 @@ A ridge is sliding east now, and behind it a deep trough, the dip in the jet str
 
 What gets past the Sierra reaches Utah and the Tetons from Wednesday, mild and windy, with snow levels near 6,000 to 7,000 feet. It grew this afternoon. Jackson does best, about 14" at Rendezvous Bowl by New Year's morning, and Alta gets about 12", all of it dense.
 
-The colder storm comes Saturday, January 2, and it comes down to whether the trough crosses in one piece. The European closes the low almost over Alta Saturday evening and stays wet into Sunday; the American opens it up and slides it south, nearly dry at Alta, and Salt Lake's forecasters lean that way. I have about 13" at Alta by Sunday morning, and it would ski light either way. Colorado gets it from Saturday night into Sunday, about 11" at Steamboat and 9" at Winter Park by Monday morning, January 4. The models still part on whether the low leaves over Nebraska or Kansas, and that doesn't pick a Colorado mountain. Tuesday's runs are the next look.
+The colder storm comes Saturday, January 2, and it comes down to whether the trough crosses in one piece. The European closes the low almost over Alta Saturday evening and stays wet into Sunday; the American opens it up and slides it south, nearly dry at Alta, and Salt Lake's forecasters lean that way. I have about 13" at Alta by Sunday morning, cold but a bit dense either way, about 11 or 12 to 1. Colorado gets it from Saturday night into Sunday, about 11" at Steamboat and 9" at Winter Park by Monday morning, January 4. The models still part on whether the low leaves over Nebraska or Kansas, and that doesn't pick a Colorado mountain. Tuesday's runs are the next look.
 
 ## Long range (2026-12-28, afternoon)
 It's a wet pattern for the West through the first week of January, and after that it fades more than it ends.
@@ -56,5 +56,5 @@ What holds my confidence down is Saturday at Alta. The American has a little ove
 
 I don't believe the AI's big Monday, January 4 at Alta, because neither of the others has it. Later on, Saturday, January 9 stands out as the likeliest day for more at Alta, only a lean. Go by our 12" for Wednesday and Thursday's snow and 13" for Friday and Saturday's; the chart runs higher because it leans on the European's Saturday.
 
-## Latest look (2026-12-28, 12:16 pm)
-The 12z European gives Alta more from Saturday's storm and Winter Park and I-70 much less, while the American ensemble is up slightly at both. That's one run, so nothing moved.
+## Latest look (2026-12-28, 4:37 pm)
+Utah's 12z charts keep both New Year storms: about 15" at Jackson by Friday morning, and about 14" at Alta for the January 2 and 3 reports, still short of a trip. Nothing moved.
