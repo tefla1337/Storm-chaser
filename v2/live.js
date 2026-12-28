@@ -26,7 +26,7 @@ async function save(made) {
   if (!FRONT || !navigator.serviceWorker || navigator.connection?.saveData) return false;
   await navigator.serviceWorker.register("sw.js");
   const name = "storm-chaser " + made,
-    finished = async () => Boolean(await caches.match("done", { cacheName: name })),
+    finished = async () => Boolean((await caches.match("done", { cacheName: name })) && (await caches.match("v2-live.js", { cacheName: name }))), // and with this app's own files
     get = async (u, how) => {
       const r = await fetch(u, { cache: how });
       if (!ours(u, r)) throw Error(u);
@@ -34,10 +34,14 @@ async function save(made) {
     };
   const bare = (u) => u.split("?")[0]; // a page opened from a set names its files with ?set=
   const run = async () => {
+    const page = await get("./", "no-cache");
+    if (!/ src="v2-live\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
     const c = await caches.open(name);
     if (!(await finished()))
       try {
-        for (const u of SAVED().map(bare)) await c.put(u, await get(u, u.startsWith("assets/") && !u.includes("/day-") ? "force-cache" : "no-cache"));
+        await c.delete("done");
+        await c.put("./", page);
+        for (const u of SAVED().slice(1).map(bare)) await c.put(u, await get(u, u.startsWith("assets/") && !u.includes("/day-") ? "force-cache" : "no-cache"));
         for (const u of MAYBE) {
           const r = await fetch(u, { cache: "no-cache" });
           if (ours(u, r)) await c.put(u, r);
@@ -51,8 +55,9 @@ async function save(made) {
       }
     await extras(c).catch(() => {}); // a set without them still opens
     for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES, SET].includes(n)) await caches.delete(n);
+    return true;
   };
-  await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run());
+  if (!(await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run()))) return false;
   if (made === D.made) file.set = name;
   return true;
 }

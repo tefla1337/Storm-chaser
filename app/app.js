@@ -2461,17 +2461,21 @@
     if (!navigator.serviceWorker || navigator.connection?.saveData) return false;
     await navigator.serviceWorker.register("sw.js");
     const name = "storm-chaser " + made,
-      finished = async () => Boolean(await caches.match("done", { cacheName: name })),
+      finished = async () => Boolean((await caches.match("done", { cacheName: name })) && (await caches.match("app.js", { cacheName: name }))), // and with this app's own files
       get = async (u, how) => {
         const r = await fetch(u, { cache: how });
         if (!ours(u, r)) throw Error(u);
         return r;
       };
     const run = async () => {
+      const page = await get("./", "no-cache");
+      if (!/ src="app\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
       const c = await caches.open(name);
       if (!(await finished()))
         try {
-          for (const u of SAVED) await c.put(u, await get(u, u.startsWith("assets/") ? "force-cache" : "no-cache"));
+          await c.delete("done");
+          await c.put("./", page);
+          for (const u of SAVED.slice(1)) await c.put(u, await get(u, u.startsWith("assets/") ? "force-cache" : "no-cache"));
           for (const r of [await c.match("data/app.json"), await get("data/app.json", "no-store")])
             if ((await r.json()).made !== made) throw Error("a newer build came out");
           await c.put("done", new Response(made));
@@ -2481,8 +2485,9 @@
         }
       await openingMaps(c).catch(() => {}); // a set without them still opens
       for (const n of await caches.keys()) if (n.startsWith("storm-chaser ") && ![name, FRAMES, SET].includes(n)) await caches.delete(n);
+      return true;
     };
-    await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run());
+    if (!(await (navigator.locks ? navigator.locks.request("storm-chaser save", run) : run()))) return false;
     if (made === D.made) file.set = name;
     return true;
   }

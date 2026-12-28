@@ -37,7 +37,8 @@ async function from(set, url) {
   return r ? new Response(r.body, { headers: r.headers }) : Response.error(); // a new one, so app.css keeps its "?set=" and the font it asks for is found
 }
 
-/* The newest complete set's page, with every file it names asked for from that set; null when there is none. */
+/* The newest complete set's page, with every file it names asked for from that set; null when there is none. A set whose page names a script or style it doesn't hold
+   (one app's page saved with the other's files) would never open, so it is passed over. */
 async function saved() {
   for (const set of (await caches.keys())
     .filter((n) => n.startsWith(OURS) && n !== FRAMES)
@@ -45,7 +46,10 @@ async function saved() {
     .reverse()) {
     if (!(await caches.match("done", { cacheName: set }))) continue;
     const html = await (await caches.match("./", { cacheName: set })).text(),
+      names = [...html.matchAll(/ (?:src|href)="([\w.-]+\.(?:js|css))"/g)].map((m) => m[1]),
+      held = await Promise.all(names.map((n) => caches.match(n, { cacheName: set }))),
       q = `?set=${encodeURIComponent(set)}`;
+    if (held.some((r) => !r)) continue;
     return new Response(html.replace("<html", `<html data-set="${set}"`).replace(/ (src|href)="(?!#|https?:)([^"]+)"/g, ` $1="$2${q}"`), {
       headers: { "content-type": "text/html; charset=utf-8" },
     });
