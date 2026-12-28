@@ -109,6 +109,11 @@ def wettest(data, last=cm.LOCK):
     return at
 
 
+def each(rs, air):
+    """air(issue date, report morning) for every row."""
+    return np.array([air(dt.date.fromordinal(int(d - n)), dt.date.fromordinal(int(d))) for d, n in zip(rs.day, rs.lead)])
+
+
 EDGES = -9, -5                                                              # C, as the card "Steamboat: a mild storm tends to fall short of the number" reads them
 
 
@@ -119,8 +124,8 @@ def by_temperature(rs, air):
     for name, k in ((f"{EDGES[0]} C or colder", air <= EDGES[0]), ("between", (air > EDGES[0]) & (air < EDGES[1])), (f"{EDGES[1]} C or milder", air >= EDGES[1])):
         k = k & m
         if k.any():
-            each = [f"{rs.r[w].sum() / rs.f[w].sum():.2f}" for y in np.unique(rs.winter[m]) if (w := k & (rs.winter == y)).any()]
-            L.append(cm.row(name, cm.pct(cm.above(rs.f, rs.r)[k].mean()), cm.pct((q[k] >= 1.5).mean()), cm.pct((q[k] < .5).mean()), f"{rs.r[k].sum() / rs.f[k].sum():.2f}", ", ".join(each), f"{k.sum()} / {len(np.unique(cm.blocks(rs)[k]))}"))
+            winters = [f"{rs.r[w].sum() / rs.f[w].sum():.2f}" for y in np.unique(rs.winter[m]) if (w := k & (rs.winter == y)).any()]
+            L.append(cm.row(name, cm.pct(cm.above(rs.f, rs.r)[k].mean()), cm.pct((q[k] >= 1.5).mean()), cm.pct((q[k] < .5).mean()), f"{rs.r[k].sum() / rs.f[k].sum():.2f}", ", ".join(winters), f"{k.sum()} / {len(np.unique(cm.blocks(rs)[k]))}"))
     return L
 
 
@@ -182,7 +187,7 @@ def single(st, air, draws=cm.DRAWS):
     dr = cm.redraws(st.rs, draws)
     cold, mild = cm.cuts(st.rs)[CODES.index("STORM")][0]
     more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr), "", "**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.", "", *sizes(st.rs, dr)] if ASKED in k else []
-    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), "", *by_temperature(st.rs, np.array([air(m - dt.timedelta(int(n)), m) for d, n in zip(st.rs.day, st.rs.lead) for m in [dt.date.fromordinal(int(d))]])), *more, ""], k
+    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), "", *by_temperature(st.rs, each(st.rs, air)), *more, ""], k
 
 
 def sums(n, have, rs, k, draws=cm.DRAWS):

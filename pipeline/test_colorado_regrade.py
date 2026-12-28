@@ -56,18 +56,22 @@ lines = [x for x in h.asked(half, "B", cm.redraws(half, 50)) if x.startswith("| 
 check(lines[0].count("-100%") >= 5, "and is a perfect fix, every winter, where an east-side wind brings just half")
 lines = h.sizes(half, cm.redraws(half, 50))[-3:]
 check(lines[1].startswith("| times 0.5 | 0.00\" | -100%") and "+0% (+0 to +0)" in lines[2] and "+0% (+0 to +0)" in lines[0] and lines[0].endswith(lines[1].split(" | ")[-1]), "the sizes at Winter Park are scored on the same mornings, against the number as it is and against 0.6")
-air = np.repeat([-9., -8., -5.], 40)
-warm = cm.Rows(np.zeros(120, int), np.full(120, 2023), np.full(120, 3), np.arange(120) * 3 + 738800, np.full(120, 4.), np.repeat([8., 4., 1.], 40), air, np.full(120, 5.), np.zeros(120))
+air = np.r_[np.repeat([-9., -8., -5.], 40), -9., -9.]                             # the last two must not count: another resort, and under 2"
+warm = cm.Rows(np.r_[np.zeros(120, int), 1, 0], np.full(122, 2023), np.full(122, 3), np.arange(122) * 3 + 738800, np.r_[np.full(121, 4.), 1.9], np.r_[np.repeat([8., 2.4, 1.], 40), 0, 0], air, np.full(122, 5.), np.zeros(122))
+check(h.CODES.index("STORM") == 0, "place 0 is Steamboat")
 L = h.by_temperature(warm, air)[-3:]
-check(L[0].startswith("| -9 C or colder | 100% | 100% | 0% | 2.00 | 2.00 | 40") and L[1].startswith("| between | 50% | 0% | 0% | 1.00 | 1.00 | 40") and L[2].startswith("| -5 C or milder | 0% | 0% | 100% | 0.25 | 0.25 | 40"), "Steamboat by temperature: above, half again, under half, and each edge on its own side")
+check(L[0].startswith("| -9 C or colder | 100% | 100% | 0% | 2.00 | 2.00 | 40") and L[1].startswith("| between | 0% | 0% | 0% | 0.60 | 0.60 | 40") and L[2].startswith("| -5 C or milder | 0% | 0% | 100% | 0.25 | 0.25 | 40"), "Steamboat by temperature: above, half again, under half, each edge on its own side, no other resort and nothing under 2\"")
 with tempfile.TemporaryDirectory() as d:
     (pathlib.Path(d) / "storm-ski").mkdir()
     with gzip.open(pathlib.Path(d) / "storm-ski/gefs.csv.gz", "wt") as g:
-        g.write("run,kind,hour,STORM\n" + "".join(f"2023-01-01,p,{x},{9 if x == 54 else 99 if x == 36 else 1}\n" for x in range(6, 73, 6)) + "".join(f"2023-01-01,t,{x},{-x / 6}\n" for x in (36, 48, 60, 72)))
+        g.write("run,kind,hour,STORM\n" + "".join(f"2023-01-01,p,{x},{9 if x == 54 else 99 if x == 36 else 1}\n" for x in range(6, 85, 6)) + "".join(f"2023-01-01,t,{x},{-x / 6}\n" for x in (36, 48, 60, 72))
+                + "".join(f"2023-01-02,p,{x},{x}\n2023-01-02,t,{x},-20\n" for x in range(6, 61, 6)))
     at = h.wettest(pathlib.Path(d))
 D = h.dt.date
-check(at(D(2023, 1, 1), D(2023, 1, 3)) == -9 and at(D(2023, 1, 2), D(2023, 1, 3)) == -9, "the temperature at the wettest 6 hours of the report's own 24, between two 12-hour steps, and from the day before's run when there is none")
-check(np.isnan(at(D(2023, 1, 1), D(2023, 1, 5))) and np.isnan(at(D(2023, 1, 9), D(2023, 1, 10))), "nothing past the run's end, nothing without a run")
+check(at(D(2023, 1, 1), D(2023, 1, 3)) == -9, "the temperature at the wettest 6 hours of the report's own 24, between two 12-hour steps")
+check(at(D(2023, 1, 2), D(2023, 1, 3)) == -20 and at(D(2023, 1, 3), D(2023, 1, 4)) == -20, "the issue date's own run comes first, and the day before's when there is none")
+check(np.isnan(at(D(2023, 1, 1), D(2023, 1, 4))) and np.isnan(at(D(2023, 1, 1), D(2023, 1, 5))) and np.isnan(at(D(2023, 1, 9), D(2023, 1, 10))), "nothing where the run's temperatures or its snow end first, nothing without a run")
+check(list(h.each(warm, lambda issue, morning: (morning - issue).days * 1000 + issue.toordinal() % 1000)[:2]) == [3000 + 738797 % 1000, 3000 + 738800 % 1000], "each row asks for its own issue date and morning")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_regrade.py"), "read", "x", "y", "z.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")
