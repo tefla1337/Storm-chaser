@@ -929,3 +929,17 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .odd1 + .d { margin-top: 18px; }
 .odd1 { margin-bottom: 18px; }
 .block > h3 + .chips, .block > h3 + div { margin-top: 12px; }
+/* Fifteen days by mountain: on a phone all fifteen fit, each mountain's name on a line of its own above its boxes. */
+.wet15 { grid-template-columns: minmax(96px, 1.6fr) repeat(15, minmax(38px, 1fr)); }
+.wet15 .d s { text-decoration: none; }
+@media (max-width: 640px) {
+  .grid.wet15 { min-width: 0; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; }
+  .wet15 > * { padding: 7px 0 5px; font-size: 12px; letter-spacing: -0.3px; }
+  .wet15 .r { grid-column: 1 / -1; position: static; padding: 6px 0 1px; }
+  .wet15 .r:empty { display: none; }
+  .wet15 .d s { display: none; }
+}
+@media (max-width: 640px) {
+  #card .card5 :is(td, th) { padding: 7px 4px; }
+  #card .card5 .grp th { padding-top: 18px; }
+}
