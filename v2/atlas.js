@@ -380,7 +380,7 @@ const ATLAS = (() => {
     const E = rise(F),
       at = (x) => Math.round((inches * E(x)) / E(F.stake)),
       [lo, hi] = [at(F.base), at(F.top)],
-      above = F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : hi === Math.round(inches) ? ` and about the same <b>${hi}"</b> at the top (${ft(F.top)} ft)` : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`;
+      above = F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : F.curve && hi === Math.round(inches) ? ` and about the same <b>${hi}"</b> at the top (${ft(F.top)} ft)` : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`;
     return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at ${site === "SMASS" ? "Snowmass's" : "the"} stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft)${above}.</p>`;
   }
   /* The way in: straight to the day's plan when there is one (for a trip, one that falls inside it), else the bare ground */
