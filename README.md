@@ -89,6 +89,6 @@ of its still picture) and `fit=cover` can be in the address. Messages go through
   16:9 picture sits inside the frame, so the two line up, and `awake: false` stops the drawing while the map is hidden; `{type: "map-enter"}`, into the mountain: the camera flies in, the lens widens to the usual one and
   the picture's box grows to the whole frame, together, in 1.3 s (at once with reduced motion; a drag takes over); `{type: "map-home"}`, back to the picture's angle, lens and box, 0.9 s from inside.
   A `map-frame` that comes while inside only keeps the new box for `map-home`.
-- From the map: `map-hello`, `map-ready`, `map-sharp`, `map-set-done {showing, storm}`, `map-frame-done {awake}`, `map-enter-done`, `map-home-done`, `map-out` (Escape was pressed).
+- From the map: `map-hello`, `map-ready`, `map-sharp`, `map-set-done {showing, storm}` (`storm` is the one it shows now, which is another one once the one asked for is over; null when it shows a model), `map-frame-done {awake}`, `map-enter-done`, `map-home-done`, `map-out` (Escape was pressed).
 
 **If you change `maps/index.html`,** run `v2/make/stage.py` on `main` against it: the new app's 3D map is made from this page.

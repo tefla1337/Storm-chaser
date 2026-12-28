@@ -4,7 +4,7 @@ from PIL import Image
 from cdp import Chrome
 D=json.load(open('../map-copy/maps/data.json',encoding='utf8')); ids=['hd','sum','list','key','fsay','read','hxl','day','wind']
 TXT="JSON.stringify(Object.fromEntries("+json.dumps(ids)+".map(i=>[i,document.getElementById(i)?.innerText??null])))"
-LAB="JSON.stringify([...document.querySelectorAll('#lab text')].map(e=>e.textContent))"
+LAB="JSON.stringify([...document.querySelectorAll('#lab text')].map(e=>e.textContent+' '+Math.round(e.getBoundingClientRect().x)+','+Math.round(e.getBoundingClientRect().y)))"
 def one(c,u,k):
     t=c.tab(**k); t.go(u); t.till("document.querySelector('#map canvas')?.dataset.drawn"); time.sleep(9); r=[json.loads(t.js(TXT)),json.loads(t.js(LAB))]
     b=t.js("(()=>{const r=document.querySelector('#map canvas').getBoundingClientRect();return [r.x,r.y+scrollY,r.width,r.height]})()"); t.js("document.querySelector('#lab').style.visibility='hidden';1")
