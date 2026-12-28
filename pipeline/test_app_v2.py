@@ -5,6 +5,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -127,6 +128,21 @@ def test_ski_day_plans():
     shutil.copytree(d / "data" / "plans", d2 / "data" / "plans")
     bad, _ = run(d2, new=t / "nowhere")
     assert bad == ["the ski day plans"] and json.loads((d2 / "skiday.json").read_text()) == got
+
+
+def test_no_old_avalanche_rating_in_the_words():
+    if not shutil.which("node"):
+        return
+    rated = ["- Avalanche (UAC, Salt Lake at Alta/Snowbird): moderate (2 of 5), valid Sun 12/27 6:00 am to Mon 12/28 6:00 am MT. Backcountry zone rating, not the ski area's.",
+             "- Avalanche (BTAC, Tetons at Jackson Hole): unavailable (no rating posted). Look: https://bridgertetonavalanchecenter.org/forecasts/#/tetons",
+             "- **Avalanche (CAIC, Vail and Summit):** considerable, wind slab,\n  from the center's own page.", "- Avalanche: today's rating comes with the morning update."]
+    keep = ["- Avalanche control closes SR-210 from 5 to 8 am.", "- Avalanche: SR-210 closed for control work until 8 am.", "- I-80 is open."]
+    for f in ("app/app.js", "v2/charts.js"):                    # both apps show the live rating there instead
+        js = (ROOT / f).read_text(encoding="utf-8")
+        code = js[js.index("const roadWords"):js.index("/* What our update says about one state")] + "console.log(JSON.stringify(JSON.parse(process.argv[1]).map(roadWords)))"
+        ask = ["\n".join([*rated, *keep]), "\n".join([keep[0], *rated]), rated[0][2:] + "\nRoads: Teton Pass is open.", "- Roads: Teton Pass is open.", None]
+        got = json.loads(subprocess.run(["node", "-e", code, json.dumps(ask)], capture_output=True, text=True, check=True).stdout)
+        assert got == ["\n".join(keep), keep[0], "Roads: Teton Pass is open.", "- Teton Pass is open.", ""], (f, got)
 
 
 if __name__ == "__main__":

@@ -169,10 +169,12 @@ function callText(r, c) {
       ]
     : [top ? "Watching the numbers only" : "Nothing in play", amt + "."];
 }
+/* The ensemble's wind to the nearest 5 mph, the same on every page. */
+const mph5 = (kt) => Math.round((kt * 1.151) / 5) * 5;
 const ramp = (p) =>
   p == null
     ? ""
-    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#252134));color:${p > 55 ? "light-dark(#fff,#13111c)" : "inherit"}`;
+    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#252134));color:${p > 85 ? "light-dark(#fff,#13111c)" : p > 72 ? "light-dark(#12282b,#13111c)" : "inherit"}`; // whichever reads better on that shade
 function wetGrid(rowsOf) {
   const days = Array.from({ length: 15 }, (_, i) => plus(D.today, i));
   return `<div class="scroll"><div class="grid" style="grid-template-columns:minmax(96px,1.6fr) repeat(15,minmax(38px,1fr))"><span class="r"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}">${wd(d)}<br>${num(d)}</span>`).join("")}${rowsOf
@@ -599,11 +601,11 @@ function roads() {
     .filter((x) => x !== "the canyon")
     .join(", ")}, Little Cottonwood and the resorts. This list is weather alerts only, not closures.</p>`;
 }
-/* Resorts across, days down on a phone; the other way round on a wide screen (.week). */
+/* A row a mountain, a column a day. On a phone one mountain has its days below each other, and several (.many) keep the word and the inches, the reason a tap away. */
 function week(list) {
   const days = [...new Set(list.flatMap((c) => (D.sites[c].days || []).map((x) => x.d)))].sort();
   if (!days.length) return `<p>No current NWS grid, so the days can't be read.</p>`;
-  return `<div class="scroll"><div class="week" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
+  return `<div class="scroll"><div class="week${list.length > 2 ? " many" : ""}" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
     .map(
       (c) =>
         `<b class="r">${esc(D.sites[c].name)}</b>${days
@@ -614,11 +616,11 @@ function week(list) {
               next = coming(c, d),
               n = got ?? w.new?.in ?? next?.v,
               from = w.new ? w.new.from : next?.src;
-            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(whyDay(c, d, w).join(", "))}</small>${n >= 1 && !w.why.some((x) => x.includes('" new')) ? `<em>${Math.round(n)}" new</em>` : ""}</span>`;
+            return `<span class="cell ${w.tag}" tabindex="0" data-tip="${esc(`<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${esc(cap(whyDay(c, d, w).join(", ")))}<br>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`)}"><b>${TAG[w.tag]}</b><small>${esc(whyDay(c, d, w).join(", "))}</small>${n >= 1 && !w.why.some((x) => x.includes('" new')) ? `<em>${Math.round(n)}" new</em>` : ""}${n >= 1 ? `<i>${Math.round(n)}"</i>` : ""}</span>`;
           })
           .join("")}`,
     )
-    .join("")}</div></div>${whereTo(list)}`;
+    .join("")}</div></div>${list.length > 2 ? `<p class="small taps">The inches are new snow. Tap a day for the reason.</p>` : ""}${whereTo(list)}`;
 }
 /* A powder day's reasons. "Dry snow" only where the ratio is on the fluffy side of what the same page calls medium, or the two contradict each other. */
 const whyDay = (c, d, w) => (PLUME?.PLACE[c] && quality(c, d).word !== "light" ? w.why.filter((x) => x !== "dry snow") : w.why);
@@ -1621,11 +1623,20 @@ function whatFell(r) {
       : `<p class="sub">No storm we gave a number for has ended in the last few days.</p>`
   }</div></section>`;
 }
+/* The written line with the avalanche rating (pipeline/avalanche.py prints it) is hours older than the live rating, so the page shows the live one and leaves
+   that line out. Only that line: a road closed for avalanche control stays. */
+const roadWords = (t) =>
+  (t || "")
+    .split(/\n(?=[-*+] |avalanche|roads?\b)/i)
+    .filter((x) => !/^(?:[-*+]\s+)?\**avalanche(?: danger)?(?: \([^)]*\))?\**:/i.test(x) || /\b(?:clos|control|mitigat)/i.test(x))
+    .join("\n")
+    .replace(/^([-*+]\s+)Roads: /gm, "$1"); // the heading says it
 /* What our update says about one state (live/states.md): how it should ski and when first, the reasoning a tap away. */
 /* v2: without the update's "why" and "sources", which quote model amounts from earlier runs and before correction; a storm's page says why. */
-function ourWords(p) {
-  const some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : "");
-  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}${some(p.roads, "Avalanche and roads")}`;
+function ourWords(p, sites) {
+  const d = D.next?.day || D.today,
+    some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : "");
+  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}<h3>Avalanche danger, backcountry, ${wd(d)} ${num(d)}</h3>${danger(d, sites)}${some(roadWords(p.roads), "Roads")}`;
 }
 
 const links = (r) => [
@@ -1881,7 +1892,7 @@ function resort(r, c) {
     : "<p>No current NWS grid.</p>"
 }</div>
 ${s.top ? topWind(s.top) : ""}
-<div class="block"><h3>Wind aloft, day by day</h3><p class="small">European ensemble near 10,000 ft (700 mb) at 11 am: the letters say where it comes from, the arrow where it goes. It is the regional flow, not a summit reading.${stand ? ` The model's ground is higher than this level at ${esc(s.name)}, so this is read at ${esc(D.sites[stand].name)}.` : ""}</p>${flow.length ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${flow.length},minmax(48px,1fr))"><span class="r"></span>${flow.map((x) => `<span class="d ${[0, 6].includes(day(mtDay(x.t)).getDay()) ? "we" : ""}">${wd(mtDay(x.t))}<br>${num(mtDay(x.t))}</span>`).join("")}<span class="r">From</span>${flow.map((x) => `<span data-tip="${esc(`<b>${comp(x.dir)}</b>${Math.round(x.agree * 100)}% agreement between members`)}" style="${x.agree < 0.7 ? "opacity:.45" : ""}">${arrow(x.dir)}<br>${comp(x.dir)}</span>`).join("")}<span class="r">Speed</span>${flow.map((x) => `<span style="${ramp(Math.min(100, x.kt[1] * 2))}">${x.kt[1]} kt</span>`).join("")}<span class="r">Temp</span>${flow.map((x) => `<span>${Math.round(x.c[1])} °C</span>`).join("")}</div></div><p class="small">Faded arrows: the members don't agree on the direction.</p>` : "<p>No current run.</p>"}</div>
+<div class="block"><h3>Wind aloft, day by day</h3><p class="small">European ensemble near 10,000 ft (700 mb) at 11 am: the letters say where it comes from, the arrow where it goes. It is the regional flow, not a summit reading.${stand ? ` The model's ground is higher than this level at ${esc(s.name)}, so this is read at ${esc(D.sites[stand].name)}.` : ""}</p>${flow.length ? `<div class="scroll"><div class="grid" style="grid-template-columns:72px repeat(${flow.length},minmax(48px,1fr))"><span class="r"></span>${flow.map((x) => `<span class="d ${[0, 6].includes(day(mtDay(x.t)).getDay()) ? "we" : ""}">${wd(mtDay(x.t))}<br>${num(mtDay(x.t))}</span>`).join("")}<span class="r">From</span>${flow.map((x) => `<span data-tip="${esc(`<b>${comp(x.dir)}</b>${Math.round(x.agree * 100)}% agreement between members`)}" style="${x.agree < 0.7 ? "opacity:.45" : ""}">${arrow(x.dir)}<br>${comp(x.dir)}</span>`).join("")}<span class="r">Speed</span>${flow.map((x) => `<span style="${ramp(Math.min(100, x.kt[1] * 2))}">${mph5(x.kt[1])} mph</span>`).join("")}<span class="r">Temp</span>${flow.map((x) => `<span>${minus(Math.round(x.c[1] * 1.8 + 32))}°</span>`).join("")}</div></div><p class="small">Faded arrows: the members don't agree on the direction.</p>` : "<p>No current run.</p>"}</div>
 <div class="block"><h3>What fell</h3><p class="small">Reported each morning at ${c === "SMASS" ? "Snowmass's" : "the"} ${esc(F.stake)} stake.${F.base ? ` Base ${g(F.base)}"${F.open ? `, ${g(F.open)}% open` : ""} on ${md(F.asOf)}.` : ""} ${Math.round(total)}" over the last ${F.days.length} reports.${F.also ? ` ${esc(F.also.name)}: ${g(F.also.days.reduce((t, x) => t + (x.in || 0), 0))}" over its last ${F.also.days.length}.` : ""}</p><p class="unit">Inches of new snow, 24 hours to each morning</p>${F.days.some((x) => x.since != null) ? `<p class="small">Orange: the part the resort says fell after the lifts closed the day before. It is shown only on mornings the resort gave it.</p>` : ""}<svg id="fell" height="130"></svg></div>
 <ul class="links">${D.runs.utah?.[c] ? `<li><a href="${esc(utahChart(c))}">${esc(s.name)} on the Utah Snow Ensemble</a></li>` : ""}<li><a href="https://opensnow.com/location/${{ SCEC2: "arapahoebasin", CABTP: "winterpark", CO070: "copper", SMASS: "snowmass", STORM: "steamboat", CLN: "alta", JHRV: "jacksonhole", GTFM: "grandtarghee" }[c]}/snow-summary">${esc(s.name)} on OpenSnow</a></li><li><a href="https://forecast.weather.gov/MapClick.php?lat=${s.lat}&amp;lon=${s.lon}">${esc(s.name)} on weather.gov</a></li></ul>`;
   const charts = () => {

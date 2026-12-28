@@ -747,8 +747,12 @@ svg .v {
 .md li {
   margin: 0.35em 0;
 }
+.md .danger {
+  padding: 0;
+}
 .md li,
 .md p {
+  overflow-wrap: anywhere;
   max-width: 72ch;
 }
 .md table,

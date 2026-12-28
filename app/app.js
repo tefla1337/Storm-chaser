@@ -1579,11 +1579,20 @@
         : `<p class="sub">No storm we gave a number for has ended in the last few days.</p>`
     }</div></section>`;
   }
+  /* The written line with the avalanche rating (pipeline/avalanche.py prints it) is hours older than the live rating, so the page shows the live one and leaves
+     that line out. Only that line: a road closed for avalanche control stays. */
+  const roadWords = (t) =>
+    (t || "")
+      .split(/\n(?=[-*+] |avalanche|roads?\b)/i)
+      .filter((x) => !/^(?:[-*+]\s+)?\**avalanche(?: danger)?(?: \([^)]*\))?\**:/i.test(x) || /\b(?:clos|control|mitigat)/i.test(x))
+      .join("\n")
+      .replace(/^([-*+]\s+)Roads: /gm, "$1"); // the heading says it
   /* What our update says about one state (live/states.md): how it should ski and when first, the reasoning a tap away. */
-  function ourWords(p) {
-    const some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : ""),
+  function ourWords(p, sites) {
+    const d = D.next?.day || D.today,
+      some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : ""),
       more = (t, h) => (t ? `<details><summary>${h}</summary>${markdown(t)}</details>` : "");
-    return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}${some(p.roads, "Avalanche and roads")}${more(p.why, "Why these numbers")}${more(p.sources, "What it was made from")}`;
+    return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}<h3>Avalanche danger, backcountry, ${wd(d)} ${num(d)}</h3>${danger(d, sites)}${some(roadWords(p.roads), "Roads")}${more(p.why, "Why these numbers")}${more(p.sources, "What it was made from")}`;
   }
 
   function state(r) {
@@ -1609,7 +1618,7 @@
     }
     /* Once an update has written this state's page, it stands right under our numbers; the old brief's long text stays near the end. */
     const ours = Boolean(P.skiing || P.why || P.days),
-      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P) : !D.brief.url ? `<h2>How it should ski</h2>${thatBrief()}` : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
+      words = `<section class="band panel two"><div class="md">${ours ? ourWords(P, sites) : !D.brief.url ? `<h2>How it should ski</h2>${thatBrief()}` : `<h2>What our brief says</h2><p class="sub">Written from the model runs it names. The tables and maps above move on to newer ones, so the amounts can differ.</p>${!w ? thatBrief() : w.pm ? `<h3>Afternoon update</h3>${markdown(w.pm)}<details><summary>This morning's section</summary>${markdown(w.am)}</details>` : markdown(w.am)}`}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>`;
     setTimeout(() => {
       snowMap(r);
       resort(r, sites.includes(store.get(r)) ? store.get(r) : c?.site || sites[0]);
