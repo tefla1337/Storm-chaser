@@ -89,7 +89,7 @@ function ageNote() {
 function runsShown() {
   const R = D.runs,
     run = (n, t) => (t ? `${n} ${zrun(t)}` : null);
-  return `<p>Model runs shown: ${[run("European ensemble", R.ens?.European), run("flow maps", D.flow?.run), run("storm track", D.track), run("total snow", D.runList.total?.[0]), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}</p>`;
+  return `<p>Model runs shown: ${[run("European ensemble", R.ens?.European), run("flow maps", D.flow?.run), run("storm track", D.track), run("total snow", D.runList.total?.[0]), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}${FRONT ? ' <a href="old.html">Open the app before this one</a>.' : ""}</p>`;
 }
 /* Once the page is drawn. */
 function goLive() {

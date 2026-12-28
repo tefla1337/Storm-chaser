@@ -26,6 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 V2 = ROOT / "v2"
 KEPT = 2                                    # storm track runs in data/hours/: the newest, and the one a page opened before it came still asks for
 PAGES = (".js", ".css")
+NO_WORKER = """<script>/* Beside the app, not in its place (pipeline/app_v2.py): this page must not save itself as the copy that opens with no signal */
+Object.defineProperty(navigator, "serviceWorker", { value: undefined });</script>"""
 LINES = ("p", "c", "t")                     # what an hour of track.json holds besides its picture's name: pressure, highs and lows, thickness
 
 
@@ -104,7 +106,10 @@ def lay(site, front):
     if not n:
         raise ValueError("no script or style found in v2/index.html")
     if front:
-        shutil.move(site / "index.html", site / "old.html")
+        old = (site / "index.html").read_text(encoding="utf-8")
+        if "v2-" in old:
+            raise ValueError("this site already opens on v2: copy app/ in again first")
+        (site / "old.html").write_text(old.replace("<head>", "<head>\n" + NO_WORKER, 1), encoding="utf-8")
         shutil.copy(V2 / "sw.js", site / "sw.js")
     (site / ("index.html" if front else "v2.html")).write_text(page, encoding="utf-8")
 
