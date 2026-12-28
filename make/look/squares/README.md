@@ -26,5 +26,5 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 | Graphics memory, Alta/Snowbird from across | 1.06 GB | 1.41 GB |
 | One picture, same view | 2.2 ms | 2.9 ms |
 
-Phone-sized page, main thread slowed 4 times: 16.6 s to 1.8 s. The slowing does not reach workers, so a real phone gains less. NOT tested on an iPhone.
+Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to 0.05 s. A real phone: a guess of 3 to 4 times. NOT tested on an iPhone.
 Tested without errors: quick switches between all seven maps, snow depth, photo, lost graphics chip, workers failing.
