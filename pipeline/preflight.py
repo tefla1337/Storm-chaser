@@ -53,6 +53,7 @@ import band_score as bs  # noqa: E402
 import brief_pointer  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import log_answer  # noqa: E402
+import lookbacks as lookbacks_py  # noqa: E402
 import nws_rows  # noqa: E402
 import rules_check  # noqa: E402
 import save_update as su  # noqa: E402
@@ -64,7 +65,7 @@ COLUMNS = {
     "timing": "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer".split(","),
     "reported": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close".split(","),
     "setup_reads": "issued,time,site,snow_from,snow_to,number,lean,sure,why,writer".split(","),
-    "lookbacks": "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer".split(","),
+    "lookbacks": lookbacks_py.COLUMNS.split(","),
     "stakes": "morning,resort,read_at,low,high,since,writer,note".split(","),
     "reported_check": "checked,morning,resort,row_24h,page,page_24h,result,writer,note".split(","),
     "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
@@ -321,9 +322,8 @@ def lookbacks(main):
             out.append(f"live/lookbacks.csv line {n}: when {r['when']!r} is before the row above it; rows go in as they are written")
         last = r["when"]
     if rows and not out:
-        import lookbacks as lb
         have = [r for _, r in rows]
-        settled = [s[1] for s in lb.storms(have) if s[1]]
+        settled = [s[1] for s in lookbacks_py.storms(have) if s[1]]
         out += [f"live/lookbacks.csv line {n}: this after row answers no open storm: its place and mornings must be those of the last before row, and one storm gets one" for n, r in rows if r["row"] == "after" and not any(r is s for s in settled)]
     return out
 

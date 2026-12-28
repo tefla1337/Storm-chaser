@@ -284,6 +284,7 @@ def test_lookbacks():
         one(words, (f, None, good + after.replace(old, new, 1)), n=n + 2)
     one("answers no open storm", (f, None, good + after + after), n=n + 3)
     one("before the row above it", (f, None, good + after + good), n=n + 3)
+    one("before the row above it", (f, None, good + good.replace("04:30", "04:10")), n=n + 2)
 
 
 def test_reported():

@@ -30,6 +30,11 @@ check(lb.often(three[:4]) == {} and list(lb.often(three)) == ["cold"] and "SAME 
 wide = [r | {"where": w} for w in ("Alta", "Jackson", "Colorado") for r in three[:2]]
 check(lb.often(wide) == {} and lb.often([r | {"miss": m} if r["miss"] else r for m in ("none", "other") for r in three]) == {}, "one system over three places is one storm; none and other are no miss to test")
 say = lb.text(one, "2027-01-07")
-check(say.startswith("OPEN setup, Alta, reports 2027-01-07 to 2027-01-08.") and "DUE setup, Colorado" in say and lb.text([], "2027-01-01") == "No look back is due.", "what is open, what is due, and nothing due is said")
-check(isinstance(lb.read(), list) and all(len(r) == 15 and None not in r for r in lb.read()), "the file itself reads")
+check(say.startswith("OPEN setup, Alta, reports 2027-01-07 to 2027-01-08.") and "DUE setup, Colorado" in say and lb.text([], "2027-01-01").startswith("No look back is due.\nColumns: row,kind,"), "what is open, what is due, and nothing due is said")
+near = [r for d, x in (("05", "05"), ("06", "06"), ("07", "07")) for r in (row("before", "Alta", f"2027-01-{d}", f"2027-01-{x}"), row("after", "Alta", f"2027-01-{d}", f"2027-01-{x}", miss="cold"))]
+check(list(lb.often(near)) == ["cold"], "three storms one after another are three, though their mornings touch")
+slid = [row("before", "Alta", "2027-01-05", "2027-01-06"), row("before", "Alta", "2027-01-06", "2027-01-07"), row("before", "Alta", "2027-01-08", "2027-01-09")]
+check(len(lb.storms(slid)) == 1 and lb.due(slid, "2027-01-08") == [], "a storm is followed from its last row, not its first")
+sample = pathlib.Path(__file__).resolve().parent / "fixtures/day/live/lookbacks.csv"
+check(lb.read(sample) == [] and sample.read_text().splitlines()[-1] == lb.COLUMNS, "the file's header reads")
 print("lookbacks: all passed")

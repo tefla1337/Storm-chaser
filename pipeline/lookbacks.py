@@ -14,6 +14,7 @@ import sys
 import zoneinfo
 
 FILE, TIMES = pathlib.Path(__file__).resolve().parent.parent / "live/lookbacks.csv", 3
+COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer"
 
 
 def read(path=FILE):
@@ -62,7 +63,7 @@ def text(rows, today):
     L = [say("OPEN", before[-1]) for before, after in storms(rows) if not after and before[-1] not in late]
     L += [say("DUE", b) for b in late] or ["No look back is due."]
     L += [f"SAME MISS {len(v)} TIMES, {k}: {'; '.join(r['where'] + ' ' + r['snow_from'] for r in v)}. If no test of it is in IMPROVE.md or research/PLAN.md yet, propose one on past winters." for k, v in often(rows).items()]
-    return "\n".join(L)
+    return "\n".join(L + [f"Columns: {COLUMNS}"])
 
 
 if __name__ == "__main__":
