@@ -154,9 +154,10 @@ def sides(u, v):
 
 
 def for_its_size(hours, size):
-    """Hours beyond what a total that size has, on a line fitted to the forecasts of FLOOR or more."""
-    a, q = np.stack([np.ones(len(size)), np.log(np.maximum(size, 1))], 1), size >= mp.FLOOR
-    return hours - a @ np.linalg.lstsq(a[q], hours[q], rcond=None)[0]
+    """(hours beyond what a total that size has, the line: hours = a + b ln(inches)), fitted to the forecasts of FLOOR or more."""
+    x, q = np.stack([np.ones(len(size)), np.log(np.maximum(size, 1))], 1), size >= mp.FLOOR
+    line = np.linalg.lstsq(x[q], hours[q], rcond=None)[0]
+    return hours - x @ line, tuple(float(v) for v in line)
 
 
 def lean(place, f):
@@ -178,14 +179,22 @@ def swapped(**new):
 
 
 def lay_out(place, day, first, winter, number, warm, raw, f, how, sky):
-    """miss_patterns' Table with this section's two features in place of its own: the lean, and temperature to take out."""
-    size = np.where(np.isnan(number), np.nansum(number) / raw[~np.isnan(number)].sum() * raw, number)
+    """miss_patterns' Table with this section's two features in place of its own: the lean, and temperature to take out.
+    The size that hours are read against is the stand-in's in every winter, ours never: with ours in the recent winters alone, "many hours for its size" there would pick storms where the American model is wetter than our number, and the level made on them would be handed to older storms picked
+    no such way (found in review)."""
+    seen = ~np.isnan(number)
+    size = np.nansum(number) / raw[seen].sum() * raw
     f = {"temperature": f["temperature"], **{k: np.array([m[k] for m in sky]) for k in CHECKS}}
-    f["hours"] = for_its_size(f["hours"], size)
-    f["votes"], each = lean(place, f)
+    f["hours"], line = for_its_size(f["hours"], size)
+    f["votes"], _ = lean(place, f)
     lines = {"temperature": mp.LINES[place]["temperature"], "votes": (.5 - LEAN, LEAN - .5), **{k: VOTES[place][k] for k in CHECKS}}
     with swapped(LINES={place: lines}):
-        return mp.lay_out(place, day, first, winter, number, warm, raw, f, how)
+        t = mp.lay_out(place, day, first, winter, number, warm, raw, f, how)
+    both, ws, sums = seen & (np.nan_to_num(number) + size >= 2 * mp.FLOOR), sorted(set(winter[seen])), {}          # the storms mp.lay_out makes the levels on
+    for k in ("votes", *CHECKS):
+        g = np.searchsorted(np.array(lines[k], float), f[k], side="right")
+        sums[k] = np.array([[[v[both & (winter == w) & (g == i)].sum() for i in (0, 2)] for w in ws] for v in (number, raw)])          # ours or the stand-in, winter, last or first group
+    return t._replace(how=t.how | {"line": line, "sums": sums})
 
 
 def rows(data, place, ours):
@@ -237,8 +246,26 @@ def said(a, r, b):
     return "Not shown" if not again or r[0] <= 1 <= r[1] else "Tells more" if r[0] > 1 else "Points the wrong way"
 
 
+def levels(t, k, n):
+    """(the stand-in's level where the read leans up over its level where it leans down, that ratio with the recent winters redrawn): six winters of forecasts, so it has luck of its own."""
+    a = t.how["sums"][k]
+    ratio = lambda v: v[0, ..., 1] / v[1, ..., 1] / (v[0, ..., 0] / v[1, ..., 0])          # noqa: E731
+    m = a.shape[1]
+    drawn = np.einsum("dw,vwg->vdg", np.random.default_rng(mp.SEED + 1).multinomial(m, np.full(m, 1 / m), n).astype(float), a)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return float(ratio(a.sum(1))), ratio(drawn)
+
+
 def look(t, y, k, held, dr):
-    a, r, b, _ = mp.look(t, y, k, held, dr)
+    """miss_patterns' reading of the last group over the first, its range widened by the luck in the stand-in's levels."""
+    (old, new), s, g = mp.sides(t), mp.start(t, k), t.group[k]
+    if held:
+        s, _ = mp.even(t, y, s)
+    a, b = mp.told(y[old], s[old], g[old]), mp.told(y[new], s[new], g[new])
+    (_, up), (_, upsaid), (_, down), (_, downsaid) = dr.sums(*[v[old] * (g[old] == i) for i, v in ((2, y), (2, s), (0, y), (0, s))])
+    at, drawn = levels(t, k, len(up))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = tuple(float(v) for v in np.nanpercentile(up / upsaid / (down / downsaid) * at / drawn, (2.5, 97.5)))
     return a, r, b, said(a, r, b)
 
 
@@ -262,7 +289,8 @@ def counts(data, sky):
         (old, new), g = mp.sides(t), t.group["votes"]
         both = lambda q: f"{q.sum()} / {mp.storms(t, q)}"          # noqa: E731,B023
         print(f"{mp.NAMES[c]}, totals / storms: older winters {both(old)}, recent {both(new)}; {t.how['left']} totals left out, no sky")
-        print(f"  the read leans down, not at all, up: older {', '.join(both(old & (g == i)) for i in range(3))}; recent {', '.join(both(new & (g == i)) for i in range(3))}; the stand-in's level {', '.join(f'{v / t.how['flat']:.2f}' for v in t.lift['votes'])}")
+        print(f"  the read leans down, not at all, up: older {', '.join(both(old & (g == i)) for i in range(3))}; recent {', '.join(both(new & (g == i)) for i in range(3))}; the stand-in's level {', '.join(f'{v / t.how['flat']:.2f}' for v in t.lift['votes'])}, up over down "
+              + "{:.2f} ({:.2f} to {:.2f})".format(levels(t, "votes", mp.DRAWS)[0], *np.nanpercentile(levels(t, "votes", mp.DRAWS)[1], (2.5, 97.5))) + f"; a total of x inches has {t.how['line'][0]:.1f} + {t.how['line'][1]:.1f} ln(x) hours")
         for k in ("votes", *CHECKS):
             v, tie = t.f[k], lambda z: f"{np.corrcoef(t.f[k], z)[0, 1]:+.2f}"          # noqa: E731,B023
             print(f"  {k}: tenths " + " ".join(f"{q:.1f}" for q in np.percentile(v, range(10, 91, 10))) + f"; average older {v[old].mean():.1f}, recent {v[new].mean():.1f}; goes with temperature {tie(t.f['temperature'])}, our number {tie(t.number)}"
@@ -279,6 +307,8 @@ def tried(job):
     dr, old, way, out = mp.draws(t, n), ~t.ours, t.group["votes"] - 1, collections.Counter()
     if name == "temperature":
         put = t.leans[int(np.argmin(np.abs(mp.LEANS - size)))]
+    elif name == "level":
+        put = np.where(old, t.how["flat"] * t.made / mp.start(t, "votes"), 1)
     else:
         put = np.where(old | (name == "lean"), size ** (way / 2), 1)
     s, sd, run = mp.start(t, "votes"), mp.APART * t.how["apart"], np.unique([d.toordinal() for d in t.day], return_inverse=True)[1]
@@ -293,8 +323,8 @@ def tried(job):
 
 
 def trial(data, sky, tries=1000, n=1000):
-    jobs = [(t, *what, tries, n) for t in tables(data, sky).values() for what in (("nothing", 1, .15), ("nothing", 1, .2), ("temperature", -.06, .15), ("stand-in", 1.35, .15), *(("lean", x, .15) for x in (1.15, 1.25, 1.35, 1.5, 1.75)))]
-    say = {"nothing": "nothing to find", "temperature": "a lean of {:.0%} a degree warmer, nothing else", "stand-in": "only the stand-in off, by {}", "lean": "storms leaned up bring {} times those leaned down"}
+    jobs = [(t, *what, tries, n) for t in tables(data, sky).values() for what in (("nothing", 1, .15), ("nothing", 1, .2), ("temperature", -.06, .15), ("level", 1, .15), ("stand-in", 1.35, .15), *(("lean", x, .15) for x in (.67, .8, 1.15, 1.25, 1.35, 1.5, 1.75)))]
+    say = {"nothing": "nothing to find", "temperature": "a lean of {:.0%} a degree warmer, nothing else", "level": "nothing, and the older reports follow the stand-in at one level", "stand-in": "only the stand-in off, by {}", "lean": "storms leaned up bring {} times those leaned down"}
     with multiprocessing.Pool(3) as pool:
         for (t, name, size, swing, *_), out in pool.imap(tried, jobs):
             worth, little = out["Worth moving the number"], out["Tells more, too little to use"]
@@ -316,9 +346,12 @@ def page(ts, have):
             L += [f"**{m['word']}.** Our number times {m['times']} when the read leans up, divided by it when down. Average miss on the storms with a lean, temperature's lean out: {m['miss'][0]:.2f}\" to {m['miss'][1]:.2f}\" ({m['gain']:+.1%} smaller), smaller in {m['ahead']} of {m['winters']} winters. By itself on our number as it is: "
                   + ", ".join(f"{'recent six' if k else 'older winters'} {v:+.1%} smaller" for k, v in m["live"].items()) + ". Chosen winter by winter: " + ", ".join(f"{v} in {n}" for v, n in sorted(collections.Counter(m["chosen"].values()).items())) + ".", ""]
         s = mp.start(t, "votes")
-        L += ["| The read | Totals / storms, older | Snow for each inch we said | Reports above our number | Totals / storms, recent | Snow for each inch | Above |", "|---|---|---|---|---|---|---|"]
+        L += ["| The read | Totals / storms, older | Snow for each inch the stand-in said | Reports above it | Totals / storms, recent | Snow for each inch we said | Reports above our number |", "|---|---|---|---|---|---|---|"]
         for i, name in enumerate(("leans down", "no lean", "leans up")):
             L.append(f"| {name} | " + " | ".join(f"{k.sum()} / {mp.storms(t, k)} | {y[k].sum() / s[k].sum():.2f} | {pct((y > s)[k].mean())}" if k.any() else "0 | none | none" for k in (old & (g == i), new & (g == i))) + " |")
+        at, drawn = levels(t, "votes", mp.DRAWS)
+        L += ["", "Temperature's lean is still in this table. The stand-in's level where the read leans up over where it leans down: {:.2f} ({:.2f} to {:.2f}, the recent winters redrawn).".format(at, *np.nanpercentile(drawn, (2.5, 97.5)))
+              + f" A total of x inches has {t.how['line'][0]:.1f} + {t.how['line'][1]:.1f} ln(x) hours of deep, moist wind."]
         L += ["", "Beside it, no reading. Each check alone, voted up over voted down, temperature's lean taken out:"]
         for k in CHECKS:
             a, r, b, _ = look(t, y, k, True, dr)
