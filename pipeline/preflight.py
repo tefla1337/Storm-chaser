@@ -13,7 +13,7 @@ wrote it, and not as a red X on somebody's code:
 - the newest brief, until live/states.md is the newer of the two: every "On the radar" bullet becomes a row in the app, with no word lost;
 - live/states.md, where there is one: its three states, then Notes; headings and parts as app_data.py's own reader takes them; "Ahead" bullets
   as in the brief;
-- live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, experts.csv: columns, dates, numbers, labels, and
+- live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, setup_reads.csv, experts.csv: columns, dates, numbers, labels, and
   each reader's own refusals; no forecast row of today with a label the scorer won't grade; no value with a space around it, no log that lost its rows;
   no base of today that rose far more than its new snow (base_jumps);
 - live/updates/: every kept update opens;
@@ -63,12 +63,13 @@ COLUMNS = {
     "decisions": log_answer.COLS,
     "timing": "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer".split(","),
     "reported": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close".split(","),
+    "setup_reads": "issued,time,site,snow_from,snow_to,number,lean,sure,why,writer".split(","),
     "stakes": "morning,resort,read_at,low,high,since,writer,note".split(","),
     "reported_check": "checked,morning,resort,row_24h,page,page_24h,result,writer,note".split(","),
     "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
                 "snow_lo,snow_hi,snow_ml,water_lo,water_hi,snow_level_ft,timing,confidence,note").split(",")}
 RADAR = "write it `- **Tue 12/29 · Colorado (Tier 3): GO.** what's needed`: date, ` · `, place and call, all inside one bold"
-FREE = ("summary", "quote", "note", "confidence")          # columns of plain words
+FREE = ("summary", "quote", "note", "confidence", "why")          # columns of plain words
 STAKES = {x["slug"]: x.get("since_close", "") for xs in ad.REPORTS.values() for x in xs}
 
 
@@ -96,7 +97,7 @@ def table(main, name):
         full = full or len(r) == len(want)
         bad += [f"{at} line {n}: {k} {v!r} has a space before or after it; take it out" for k, v in zip(want, r) if v != v.strip() and k not in FREE]
         rows.append((n, dict.fromkeys(want, "") | {k: v.strip() for k, v in zip(want, r)}))
-    if not rows and not bad and name not in ("timing", "stakes"):          # no row of either had been logged by Dec 23 2026
+    if not rows and not bad and name not in ("timing", "stakes", "setup_reads"):          # no row of either had been logged by Dec 23 2026
         bad.append(f"{at}: no rows left under the header; it only ever grows, so restore it (git log -- {at})")
     return rows, bad
 
@@ -270,6 +271,23 @@ def timing(main):
         n = max(n for n, r in rows if (r["issued"], r["site"], r["ski_day"]) == (issued, site, day))
         out.append(f"live/timing.csv line {n}: refused, so nothing is drawn for {site or '?'} {day or '?'}: needs a known site, a ski day after the "
                    "issue day, three amounts (to_report no larger than before_chair, or blank) and a basis without commas")
+    return out
+
+
+def setup_reads(main):
+    """live/setup_reads.csv: the guesses from the weather setup, graded in April, when a broken row can no longer be mended (SCAN.md, "The setup")."""
+    rows, out = table(main, "setup_reads")
+    for n, r in rows:
+        why = [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("issued", "snow_from", "snow_to") if not is_day(r[k])]
+        why += [f"{k} {r[k]!r} is not one of {', '.join(v)}" for k, v in (("site", ("CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS")), ("lean", ("over", "under", "right")), ("sure", ("1", "2", "3"))) if r[k] not in v]
+        why += [f"number {r['number']!r} is not a number of inches"] * (sf.num(r["number"]) is None)
+        if not why:
+            issued, first, last = (dt.date.fromisoformat(r[k]) for k in ("issued", "snow_from", "snow_to"))
+            days = (first - issued).days
+            if last - first != dt.timedelta(1) or not 4 <= days <= (5 if r["site"] == "JHRV" else 6):
+                why.append(f"two mornings in a row, the first 4 to {5 if r['site'] == 'JHRV' else 6} days after issued; this is {days} days and {(last - first).days + 1} mornings")
+        if why:
+            out.append(f"live/setup_reads.csv line {n}: {'; '.join(why)}")
     return out
 
 
@@ -472,7 +490,7 @@ def rules(main):
 def problems(main, now=None):
     """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
-    for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing),
+    for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing), ("live/setup_reads.csv", setup_reads),
                     ("live/reported.csv", reported), ("live/reported.csv", lambda m: base_jumps(m, now)), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:

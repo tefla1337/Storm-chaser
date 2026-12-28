@@ -5374,3 +5374,22 @@ So 0.82 is about what a centered number would show **if** storms vary by the 0.6
 **Other places.** The runs hold Copper, Steamboat and Winter Park too, and the script takes another place by adding its lines, clock, past numbers and reports. Reports kept in `private/` are read where they are and only the sums are written.
 **Read Dec 28 2026, once** (67981d9): no "Worth a correction". "Real, too little to use" for late winter at Alta and big storms at Jackson, the other ten looks "Not shown"; the level "Not settled" at Alta, "Centered" at Jackson, whose 0.82 can't be told from what a centered number shows (`research/backtest.md`, "Which other kinds of storm does our number miss the same way at Alta and Jackson?").
 **Built in** `research/miss_patterns.py`: `counts` and `trial` open no snow report (gauge water is read for the chart's own factors, §41); `score` refuses without `--reviewed`. Tests: `pipeline/test_miss_patterns.py`, invented storms. **Order of work:** rules and code reviewed by someone who didn't write them, on a different model; one run; the reading in `research/backtest.md`, checked.
+
+## 80. Are the guesses made from the weather setup this winter any good? (rules fixed Dec 28 2026, before the first guess was written)
+**Why:** §77 asked it of three textbook checks on past winters and the answer was "Not shown". A writer who looks at the whole setup, the ensembles and the forecasters may do better. `pipeline/SCAN.md`, "The setup", has the updates write one guess a storm out of sight (`live/setup_reads.csv`): over our number, under it, or right.
+**Gate:** whether an update may ever say "I'd take the over" because of the setup. **Next use:** next winter's first storm at Alta or Jackson.
+
+**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place (rows whose mornings overlap or touch are one storm), both mornings reported (`obs`, as `score_forecasts.py` reads them). Alta and Jackson together. The number is the row's own.
+**Colorado (added Dec 27 2026, 10:30 pm MT, on Aybars's ask, before the first guess was written):** one row a storm, at the scored resort with the most of ours, by the same table on its own count, never pooled with Alta and Jackson: our numbers there may miss in their own way, which would pass for skill or hide it.
+**The figure:** §77's: snow that fell for each inch we said, storms guessed over against storms guessed under. Range: storms redrawn 10,000 times, 95%, an Alta and a Jackson row that share a morning drawn together. Temperature's lean stays in: there are too few storms to take it out, so the count is also given for cold and mild storms apart.
+
+| Guesses with a lean | What is said |
+|---|---|
+| fewer than 20, or fewer than 5 one way | **Too few.** The list, and how many went the way guessed. No word on skill, whatever the count looks like |
+| 20 or more, at least 5 each way, the whole range above 1.00 | **Tells more.** One proposal to Aybars: the update may say the lean, with its record |
+| 20 or more, at least 5 each way, anything else | **Not shown.** Out of sight stays; Aybars is told, and asked if the guess is worth its line |
+
+**When:** Fri Apr 30 2027 with the winter's other reads, then every April until there are enough.
+**What to expect:** about 17 such storms a winter at Alta and 14 at Jackson, many of them the same storm. If a third get a lean, that is about ten guesses a winter, so this winter most likely says "Too few". With 20 the test sees only a big gift: over-storms bringing twice what under-storms bring. That is what one row a storm can do; it costs nearly nothing, and past winters can't stand in for it, since a writer may know how those storms ended.
+
+**Beside it, no reading:** by `sure`; and from the stored runs (`runs-<season>`, `setup_ecmwf` and `setup_gfs`), for storms 4 to 6 days out where the two were 4 C or more apart while it snowed, which of them was nearer the temperature that came (the average of both models' newest 12-hour forecasts for that time). That decides how a storm skis, and every storm has an answer.
