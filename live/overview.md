@@ -3,42 +3,42 @@ Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overni
 "The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Every update dates
 every section, so an old one drops off the page by itself.
 
-## What changed (2026-12-28)
-The newest runs pinch the January 2 trough off to the southwest, which costs Alta and I-70 some of that storm, while Jackson's New Year's snow firmed up as the models came together.
+## What changed (2026-12-28, morning)
+Both Utah forecasters now lean toward the January 2 storm sliding south of Alta, which pushes the New Year's trip closer to a no, while a stronger NBM run nudged I-70 back up.
 
-## Headline (2026-12-28)
+## Headline (2026-12-28, morning)
 California takes the brunt again from midweek. The Rockies get two quiet days, then dense snow for Utah and the Tetons Wednesday and a colder storm next weekend.
 
-## Overall (2026-12-28)
-Sunday's reports were the tail of the Christmas storm. Rendezvous Bowl got another 4" of light snow, Alta and Targhee got 2", and Steamboat and Winter Park an inch. So Utah and the Tetons are skiing soft on deep bases, and northern Colorado has a soft top on a thin one.
+## Overall (2026-12-28, morning)
+Monday's reports were the last of the Christmas storm. Rendezvous Bowl got another 5" of light snow, Alta and Targhee 2", Snowbird an inch, and Colorado only a dusting at Steamboat. So Utah and the Tetons are skiing soft on deep bases, and northern Colorado has a firm, thin base under a soft top.
 
-Now it shuts off for two days. Monday is sunny nearly everywhere with easy wind, and it's the day to be out before the clouds build on Tuesday. Colorado stays mostly dry and mild all the way through New Year's Day.
+Now it shuts off for two days. Monday is sunny nearly everywhere with easy wind, and it's the day to be out before high clouds build on Tuesday. Colorado stays mostly dry and mild all the way through New Year's Day.
 
-The pattern turns on Wednesday. A deep trough off the West Coast sends river after river of moisture into California, and what gets past the Sierra reaches Utah and the Tetons mild and windy. Jackson does best with this one. I have about 12" at Rendezvous Bowl and 10" at Alta by New Year's morning, all of it dense. I still wouldn't chase it, but it makes a good layer to build on.
+The pattern turns on Wednesday. A deep trough off the West Coast sends river after river of moisture into California, and what gets past the Sierra reaches Utah and the Tetons mild and windy. Jackson does best with this one, about 12" at Rendezvous Bowl by New Year's morning, and Alta gets about 10", all of it dense. It makes a good layer to build on, not a reason to drive.
 
-Then comes the colder storm on Saturday, January 2, and I like it a little less than I did on Sunday. I have about 14" at Alta by Sunday morning, most of it falling during the day Saturday. Colorado gets its turn from Saturday night into Sunday, with about 11" at Steamboat and 9" at Winter Park by Monday morning, January 4.
+Then comes the colder storm on Saturday, January 2. I have about 14" at Alta by Sunday morning, most of it falling during the day Saturday. Colorado gets its turn from Saturday night into Sunday, with about 11" at Steamboat and 9" at Winter Park by Monday morning, January 4, a little more along I-70 than I had overnight.
 
-What changed is the shape of the trough. If it crosses in one piece, Alta gets the big cold day we've been waiting for. The latest European and American runs pinch a low off over the Southwest first, which hands the best of it to southern Utah and Arizona. The New Year's trip hangs on that, and Monday's midday runs are the ones to settle it. At home the two model families are split on where that low goes next, over Nebraska or across Texas. That doesn't tell me which Colorado mountain does best, so I wouldn't pick one yet.
+Everything still hangs on the trough's shape. If it crosses in one piece, Alta gets the big cold day. The latest European and American runs pinch a low off to the southwest first, and both Utah forecasters now lean that way, which hands the best of it to southern Utah and Arizona. The New Year's trip gets settled this evening on the midday runs. At home the model families are split on whether the low leaves over Nebraska or across Texas, and that doesn't tell me which Colorado mountain does best.
 
-## Long range (2026-12-28)
+## Long range (2026-12-28, morning)
 It's a wet pattern for the West through the first week of January, and after that it fades more than it ends.
 
 California still gets the most of it, with heavy snow high in the Sierra from Wednesday on. The interior gets what leaks through and then its own storm next weekend, and southern Utah, Arizona and the San Juans are better placed for that one than the northern Rockies. Of our three states, Utah has the most to gain and Wyoming the least.
 
 The engine is a deep trough, the dip in the jet stream that carries storms, parked off the West Coast. The flow ahead of it is mild and comes from the southwest, so the real cold waits until the trough moves inland on Saturday.
 
-I trust the order of things, because the European and American models and the national forecasters all have it. I don't trust the track. The American takes the low well to the south, the European has drifted north, and the national forecasters lean south for now.
+I trust the order of things, because the European and American models and the national forecasters all have it. I don't trust the track. The American takes the low well to the south, the European has drifted north, and the national forecasters and both Utah forecasters lean south for now.
 
 By the second week the trough weakens and backs up toward the coast while a ridge builds over the Southwest, so I'd expect smaller storms with more room between them. What would change my mind is a trough that stays put instead. We should have a better feel for that by New Year's Eve.
 
-## Colorado (2026-12-28)
+## Colorado (2026-12-28, morning)
 **In the crosshairs.** Dry and mild through New Year's Day, with Monday the sunniest. Then the first real storm of the new year arrives Saturday, January 2 and snows into Sunday, best at Steamboat. The catch is that the models have parted on where the low goes, so how much I-70 gets is still open.
 
-## Utah (2026-12-28)
-**Wet, but on the warm side.** Two quiet days, then a mild, dense, windy storm from Wednesday, December 30. The colder one on Saturday, January 2 is still the prize, but it shrank a little because the trough may break off to the south first. Monday's midday runs should show whether it holds together.
+## Utah (2026-12-28, morning)
+**Wet, but on the warm side.** Two quiet days, then a mild, dense, windy storm from Wednesday, December 30. The colder one on Saturday, January 2 is still the prize, but both local forecasters now see it favoring the south. The midday runs should show whether the trough holds together.
 
-## Wyoming (2026-12-28)
-**In the crosshairs.** Monday and Tuesday are calm and mostly sunny. Steady, dense snow starts Wednesday and is heaviest into Thursday morning, about 12" at Rendezvous Bowl by New Year's Day. Most of the colder weekend storm passes to the south, so the first half is the one that counts here.
+## Wyoming (2026-12-28, morning)
+**In the crosshairs.** Monday and Tuesday are calm and mostly sunny. Steady, dense snow starts Wednesday and is heaviest Wednesday night into Thursday morning, about 12" at Rendezvous Bowl by New Year's Day. Most of the colder weekend storm passes to the south, so the first half is the one that counts here.
 
 ## AI and regular European (2026-12-28, run 2026-12-28T00:00Z)
 The two are nearly the same through Saturday, and then they part. The AI one digs the trough deeper over the West on New Year's Day, as it has for days, and does it again on Sunday, January 3.
