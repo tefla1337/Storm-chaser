@@ -468,7 +468,9 @@ def test_scan_few_messages():
     names = [n for n in rows if n != "Message"]
     assert names == ["Start", "Our side", "Morning pages", "Runs", "Short range", "Live trip", "Rows", "Check"], names
     assert "read_kit.py start" in rows["Start"] and "read_kit.py runs" in rows["Runs"] and "project memory" in rows["Start"] and "browser_batch" in rows["Start"]
-    assert "but the short range's" in rows["Runs"] and "provisional call" in rows["Short range"] and "`three_way.py --write`" in rows["Short range"], "no short-range page before the provisional call"
+    assert "but the `short-range` ones" in rows["Runs"] and "provisional call" in rows["Short range"], "no short-range page before the provisional call"
+    assert "At every update" in rows["Short range"] and "once `Short-range check: none` is" in rows["Short range"], "a quiet day opens it too"
+    assert "print it whole, no `head` or `grep` first" in part and "by the tool or by you, is finished in the next message" in part and "missing, stale or in part: open it" in part
     assert "blind" in rows["Live trip"] and "draft call" in rows["Live trip"] and "wait for its answer" in rows["Live trip"], rows["Live trip"]
     assert "day_split" not in rows["Rows"] and rows["Check"].index("day_split") < rows["Check"].index("save_update") < rows["Check"].index("preflight"), "the split comes once every row and word is written (Write step 7)"
     assert "Pull before your first write" in part and "Never side by side" in part and "two that use the browser" in part

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Everything a main update reads, made ready by one command and written to a few text files (pipeline/SCAN.md, "Few messages, each a full one"). Dec 27 2026.
+"""What a main update reads from this repo, its branches and its scripts, made ready by one command and written to a few text files (pipeline/SCAN.md, "Few messages, each a full one"). Dec 27 2026.
 
   python3 pipeline/read_kit.py start afternoon|morning|overnight     first thing: pulls, then writes what the update reads before it looks at a run
   python3 pipeline/read_kit.py runs afternoon|morning|overnight      once the runs are in: fetches the generated branches, writes their pages and the number scripts' output
@@ -11,8 +11,9 @@ WHAT IT WRITES. Outside the repo, in <temp folder>/storm-chaser-kit/<update>-<st
 so a cut read shows, and is small enough for the Read tool to give it whole (CAP). A source is copied word for word and a line is never split; one that runs past a file's end goes on in the
 next. It works nothing out itself: every page and number is the branch's own, or the output of the script SCAN.md names, run as SCAN.md runs it.
 In the repo it writes only what those scripts write: rows by `three_way.py --write` and live/owed.json by `owed.py` (neither in an afternoon update started after 9 pm).
-SHORT RANGE. What comes from HRRR, the RRFS or the CAIC WRF goes in files of its own, short-range-1.txt, ..., to be opened only once the provisional call is written down (SCAN.md, "Short-range
-guidance trial"), with the RRFS plumes beside them as pictures. Nothing of theirs is in the other files or on the screen.
+SHORT RANGE. The trial's products (SCAN.md, "Short-range guidance trial": the RRFS plumes, HRRR by the hour) and the app's own word for tomorrow go in files of their own, short-range-1.txt, ..., with the
+plumes beside them as pictures. They are opened at every update, but only once the provisional call is written down, or `Short-range check: none` when no site is checked. What Think and the rows need at every
+update (`three_way.py`, `center_read.py`, `rest_of_storm.py`, the lifts) is in the ordinary files, though the first two print a HRRR and an RRFS number for the next report.
 WHAT FAILED OR IS STALE is named on the screen, and in the file where it would have stood; the rest goes on. Every step that uses the network has a time limit, and all together TOTAL seconds. Steps that
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
 WHAT IS DUE, by SCAN.md's own conditions: `watch` = a region has a GO or WATCH ahead (app_data.decisions()); `open` = that, or a Tier 1 or 2 bullet under its Ahead that isn't a SKIP or ruled out.
@@ -50,6 +51,7 @@ STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branche
 CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
 PATTERN = ("PMDEPD", "PMDMRD")
+GATE = "but only once the provisional call is written down, or `Short-range check: none` with its reason when no site is checked"
 
 
 # ------------------------------------------------------------------ running things
@@ -111,6 +113,14 @@ class Kit:
             self.add(name, make(), short)
         except Exception as e:  # noqa: BLE001  one source must never cost the others
             self.fail(name, "FAILED" + ("" if short else f" ({type(e).__name__}: {str(e)[:200]})"), str(e), short)
+
+    def ask(self, what, make, instead, so):
+        """make(): something the kit itself goes by. It fails: `instead`, and what follows from that is named."""
+        try:
+            return make()
+        except Exception as e:  # noqa: BLE001
+            self.bad.append(f"{what}: FAILED ({type(e).__name__}: {str(e)[:200]}); {so}")
+            return instead
 
     def script(self, name, *args, limit=90, short=False, whole=None):
         """The output of one of our scripts. whole(): the file itself, for when the script can't read its shape."""
@@ -220,26 +230,41 @@ def open_logs(root):
     return [p for p in sorted((root / "live").glob("*.md")) if not p.name.startswith("_") and re.search(r"(?m)^verified: *no\b", p.read_text(encoding="utf-8"))]
 
 
+def told_dates(head, today):
+    """(first, last) of a bullet's bold head, "Thu 12/31 – Sun 1/3 · Alta"; no date that can be read: open now."""
+    days = []
+    for m, d in re.findall(r"\b(\d{1,2})/(\d{1,2})\b", head):
+        try:
+            days.append(min((dt.date(today.year + n, int(m), int(d)) for n in (-1, 0, 1)), key=lambda x: abs(x - today)))
+        except ValueError:
+            pass
+    return (f"{min(days)}", f"{max(days)}") if days else (f"{today}", f"{today}")
+
+
 def ahead(root, today):
-    """({region: its GO and WATCH calls ahead}, {regions with an open Tier 1 or 2 window}); header, WHAT IS DUE."""
+    """({region: its GO and WATCH calls ahead}, {region with an open Tier 1 or 2 window: [(first, last ski day), ...]}); header, WHAT IS DUE."""
     import app_data as ad
     calls = {k: [c for c in v if c["call"] in ("GO", "WATCH")] for k, v in ad.decisions(root, today).items()}
     calls = {k: v for k, v in calls.items() if v}
     states = re.split(r"(?m)^(?=## )", read(root, "live/states.md"))
-    told = {k for k in ("colorado", "utah", "wyoming") for part in states if part.lower().startswith(f"## {k} ")
-            for bullet in re.findall(r"(?m)^- \*\*[^\n]*", part) if re.search(r"\(Tier [12]\b", bullet) and not re.search(r"\bSKIP\b|ruled out", bullet, re.I)}
-    return calls, set(calls) | told
+    open_ = {k: [(c["from"], c["to"]) for c in v] for k, v in calls.items()}
+    for part in states:
+        for k in ("colorado", "utah", "wyoming"):
+            for bullet in re.findall(r"(?m)^- \*\*[^\n]*", part) if part.lower().startswith(f"## {k} ") else []:
+                if re.search(r"\(Tier [12]\b", bullet) and not re.search(r"\bSKIP\b|ruled out", bullet, re.I):
+                    open_.setdefault(k, []).append(told_dates(bullet[4:].split("**")[0], today))
+    return calls, open_
 
 
 def windows(root, today):
-    """[(site, first, last)] of our standing numbers' report mornings still to come."""
+    """[(site, first, last, the storm's own first report morning)] of our standing numbers' report mornings still to come."""
     import app_data as ad
     out, day1 = [], f"{today + dt.timedelta(1)}"
     for site, cards in ad.our_calls(root, today)[1].items():
         for c in cards:
             w = c.get("rest") or c
             if w["last"] >= day1:
-                out.append((site, max(w["first"], day1), w["last"]))
+                out.append((site, max(w["first"], day1), w["last"], c["first"]))
     return list(dict.fromkeys(out))
 
 
@@ -271,7 +296,7 @@ def our_side(kit, update, today):
     kit.step("live/overview.md", lambda: read(root, "live/overview.md"))
     try:
         logs = open_logs(root)
-    except OSError as e:
+    except (OSError, ValueError) as e:
         logs = kit.fail("the open calls' logs", f"FAILED ({e})") or []
     for p in logs:
         kit.script(f"live/{p.name} (read_parts.py log)", "read_parts.py", "log", f"live/{p.name}", whole=lambda p=p: p.read_text(encoding="utf-8"))
@@ -306,7 +331,7 @@ def pull(kit):
     code, text = run(["git", "pull", "-q", "--ff-only"], kit.left(90), kit.root)
     sha = (rp.git("rev-parse", "--short", "HEAD", root=kit.root) or "?").strip()
     if code:
-        kit.bad.append(f"git pull: FAILED, so this is main as it was at {sha}. Pull by hand before you write anything, then run this again. git says: {' '.join(text.split())[:300]}")
+        kit.bad.append(f"git pull: FAILED, so this is main as it was at {sha}. Mend it before you write anything (it names files with unsaved changes: commit them, then `git pull --rebase`), then run this again. git says: {' '.join(text.split())[:300]}")
     elif code is None:
         kit.bad.append(f"git pull: NOT DONE ({text.strip()[-80:]}), so this is main as it was at {sha}")
     return sha
@@ -317,17 +342,17 @@ def start(update, now, kit, folder, small=False):
     our_side(kit, update, today)
     fresh(folder)
     files = write(folder, [(n, t) for n, t, _ in kit.pieces], small)
-    (folder / "state.json").write_text(json.dumps({"at": now.isoformat(), "pieces": {n: t for n, t, _ in kit.pieces}}), encoding="utf-8")
+    (folder / "state.json").write_text(json.dumps({"at": now.isoformat(), "head": rp.git("rev-parse", "HEAD", root=kit.root), "pieces": {n: t for n, t, _ in kit.pieces}}), encoding="utf-8")
     out = [f"{update} update, main at {sha}. The clock: {now.astimezone(MT):%a %b %d %Y, %H:%M} MT."]
     try:
         out += [f"{f} has sections dated: {'; '.join(ds)}" for f, ds in dates(kit.root)]
         out.append('Check that against SCAN.md, "Late, missed, twice or refused", before anything else' + (". NO MAIN UPDATE HAS WRITTEN TODAY: the overnight update was missed." if missed(kit.root, today) and update != "overnight" else "."))
-    except OSError as e:
+    except (OSError, ValueError) as e:
         out.append(f"the dates in our words could not be read: {e}")
     if update == "overnight":
         out += ["", *early(kit), *section(kit, "### Late, missed, twice or refused"), *section(kit, "### Wait for the runs"),
                 "Do that wait now, then `python3 pipeline/read_kit.py runs overnight`, then read these files and that command's, all in one message."]
-    out += ["", *listing(kit, files)]
+    out += ["", *listing(kit, files, part="DECISIONS.md, the open logs, ROADMAP.md, TODO.md and every live/*.csv")]
     if update == "afternoon":
         out += ["", *section(kit, "### Wait for the runs")]
     if update == "morning":
@@ -347,11 +372,12 @@ def early(kit):
     return [f"early_check.py (a GO for today?): {' '.join(text.split())[:300]}", ""]
 
 
-def listing(kit, files, short=()):
+def listing(kit, files, short=(), part=""):
     out = [f"READ EVERY FILE BELOW, WHOLE, WITH THE READ TOOL, ALL IN ONE MESSAGE ({len(files)} files). Its last line must be \"END of file ...\"; if it isn't, read on from where it stopped."]
     out += [f"  {p}   {b / 1000:.0f} KB" for p, b in files]
+    out += [f"Only part of these is in the files, by SCAN.md; open the source when a step needs more of it: {part}."]
     if short:
-        out += ["NOT YET: the short range. Open these only once the provisional call is written down (SCAN.md, \"Short-range guidance trial\"), then all in one message:"]
+        out += [f"NOT YET: the short range. Open these at every update, {GATE} (SCAN.md, \"Short-range guidance trial\"), all in one message:"]
         out += [f"  {p}   {b / 1000:.0f} KB" for p, b in short]
     if kit.bad:
         out += ["MISSING, STALE OR BROKEN (for Data gaps, unless its own lines mend it):", *(f"  {x}" for x in kit.bad)]
@@ -363,7 +389,10 @@ def listing(kit, files, short=()):
 
 # ------------------------------------------------------------------ stage 2
 def changed(kit, update, today, state):
-    """What a pull since `start` changed in the files already read, as lines taken out (-) and put in (+)."""
+    """What has changed since `start` in the files already read, as lines taken out (-) and put in (+). Only after a pull that brought something: until then any change is the run's own."""
+    head = rp.git("rev-parse", "HEAD", root=kit.root)
+    if head and head == state.get("head"):
+        return ""
     again = Kit(kit.root, max(0, kit.left(90)))
     our_side(again, update, today)
     out = []
@@ -441,30 +470,32 @@ def runs(update, now, kit, folder, small=False, began=None):
     try:
         state = json.loads((home(update, "start") / "state.json").read_text(encoding="utf-8"))
         at = dt.datetime.fromisoformat(state["at"])
-        state = state if now - at < dt.timedelta(hours=8) else None
-    except (OSError, ValueError, KeyError):
+        state = state if now - at < dt.timedelta(hours=8) and isinstance(state["pieces"], dict) else None
+    except (OSError, ValueError, KeyError, TypeError):
         state = None
     began = (at if state else now).astimezone(MT)
     late = update == "afternoon" and not 4 <= began.hour < 21       # SCAN.md, "Late, missed, twice or refused": no rows
-    if update != "morning":      # the morning has rows of its own by now, and nothing to wait for
+    # git refuses a pull over unsaved changes, and the morning has rows by now, as has a second `runs` (three_way.py, owed.py)
+    unsaved = update == "morning" or run(["git", "diff", "--quiet", "HEAD"], kit.left(30), root)[0] == 1
+    if not unsaved:
         pull(kit)
     if state:
-        kit.step("CHANGED SINCE YOU READ IT, by the pull", lambda: changed(kit, update, today, state) or "nothing")
-    everything = update == "overnight" or missed(root, today)
+        kit.step("CHANGED SINCE YOU READ IT (a pull; your own unsaved rows show too)", lambda: changed(kit, update, today, state) or "nothing")
+    everything = update == "overnight" or kit.ask("whether the overnight update was missed", lambda: missed(root, today), True, "read as if it was")
     try:
         calls, open_ = ahead(root, today)
     except Exception as e:  # noqa: BLE001
-        calls, open_ = {k: [{"site": s, "from": f"{today}", "to": f"{today}", "tier": "1"}] for k, s in (("utah", "CLN"), ("wyoming", "JHRV"))}, {"utah"}
+        calls, open_ = {k: [{"site": s, "from": f"{today}", "to": f"{today}", "tier": "1"}] for k, s in (("utah", "CLN"), ("wyoming", "JHRV"))}, {"utah": [(f"{today}", f"{today}")]}
         kit.bad.append(f"which calls are open: FAILED ({type(e).__name__}: {e}); read as if Utah and Jackson were at WATCH")
     try:
         mine = windows(root, today)
     except Exception as e:  # noqa: BLE001
         mine = []
-        kit.bad.append(f"our standing numbers' mornings: FAILED ({type(e).__name__}: {e}); run nws_rows.py --total and fam_total.py by hand")
+        kit.bad.append(f"our standing numbers' mornings: FAILED ({type(e).__name__}: {e}); run nws_rows.py --total, fam_total.py and hold_out.py by hand")
     fetch(kit, [*PAGES, *(["climo"] if calls else [])])
 
     # what the morning reads again only if its run is newer than the overnight's
-    line = (re.search(r"(?m)^Inputs as issued:.*", read(root, "live/states.md")) or [""])[0]
+    line = kit.ask("the `Inputs as issued:` line", lambda: (re.search(r"(?m)^Inputs as issued:.*", read(root, "live/states.md")) or [""])[0], "", "every run counts as new")
     grid = plume = chart = True
     if not everything and update == "morning":
         try:
@@ -506,7 +537,7 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.page("climo", "latest/climo.md")
         codes = sorted({c["site"] for v in calls.values() for c in v if c["site"]})
         kit.script(f"`research-data` rarity/resort_windows.md (as read_parts.py windows {' '.join(codes)})", "read_kit.py", "_windows", *codes)
-        trips = sorted({w[1] for k, v in calls.items() if k in ("utah", "wyoming") for c in v if c["tier"] in ("1", "2") for w in mine if w[0] == c["site"] and w[1] <= c["to"] and w[2] >= c["from"]})
+        trips = sorted({w[3] for k, v in calls.items() if k in ("utah", "wyoming") for c in v if c["tier"] in ("1", "2") for w in mine if w[0] == c["site"] and w[3] <= c["to"] and w[2] >= c["from"]})
         for day in trips:
             kit.script(f"hold_out.py {day} (weigh it, never print it: SCAN.md, Rarity)", "hold_out.py", day)
     else:
@@ -527,11 +558,12 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.step(f"{pil}, pattern discussion", lambda pil=pil: pattern(root, pil, now))
     discussions(kit, update, everything)
     if mine:
-        flat = [",".join(w) for w in mine]
+        spans = list(dict.fromkeys(w[:3] for w in mine))
+        flat = [",".join(w) for w in spans]
         kit.script("NWS totals for our standing numbers' mornings (nws_rows.py --total)", "read_kit.py", "_totals", *flat, limit=60)
         with cf.ThreadPoolExecutor(4) as pool:
-            got = list(pool.map(lambda w: run([sys.executable, root / "pipeline" / "fam_total.py", *w], kit.left(60), root), mine))
-        for w, (code, text) in zip(mine, got):
+            got = list(pool.map(lambda w: run([sys.executable, root / "pipeline" / "fam_total.py", *w], kit.left(60), root), spans))
+        for w, (code, text) in zip(spans, got):
             kit.output(f"fam_total.py {' '.join(w)}", code, text)
     else:
         kit.not_due("nws_rows.py --total and fam_total.py", "no number of ours has a report morning ahead")
@@ -540,22 +572,22 @@ def runs(update, now, kit, folder, small=False, began=None):
     else:
         kit.script("owed.py (the resorts to log a row for)", "owed.py", limit=120)
 
-    # the short range: nothing above or on the screen may quote it
-    kit.page("flow", "latest/hours.md", short=True)
-    kit.script("three_way.py" + ("" if late else " --write (its rows are logged)"), "three_way.py", *([] if late else ["--write"]), short=True)
-    kit.script("center_read.py (the CAIC WRF)", "center_read.py", short=True)
-    reports = newest_reports(root).split("\n")[-1].startswith(f"{today},")
+    kit.script("three_way.py" + ("" if late else " --write (its rows are logged)"), "three_way.py", *([] if late else ["--write"]))
+    kit.script("center_read.py (the CAIC WRF)", "center_read.py")
     if update == "overnight":
         kit.not_due("rest_of_storm.py", "this morning's reports aren't in: the morning update runs it")
-    elif not reports:
+    elif not kit.ask("the newest rows of live/reported.csv", lambda: newest_reports(root).split("\n")[-1].startswith(f"{today},"), False, "so today's reports can't be told"):
         kit.bad.append("rest_of_storm.py: NOT RUN, live/reported.csv has no row for today yet. Run it by hand once the reports are logged, before the rows")
     else:
-        kit.script("rest_of_storm.py", "rest_of_storm.py", short=True)
+        kit.script("rest_of_storm.py", "rest_of_storm.py")
     soon = f"{today + dt.timedelta(1)}"
-    if any(c["from"] <= soon and c["to"] >= f"{today}" for c in alta):
-        kit.script("Snowbird's wind (read_parts.py lifts)", "read_parts.py", "lifts", short=True)
+    if any(a <= soon and b >= f"{today}" for a, b in open_.get("utah", [])):
+        kit.script("Snowbird's wind (read_parts.py lifts)", "read_parts.py", "lifts")
     else:
         kit.not_due("read_parts.py lifts", "no Alta or Snowbird ski day of an open window today or tomorrow")
+
+    # the short range: nothing on the screen may quote it
+    kit.page("flow", "latest/hours.md", short=True)
     if update == "afternoon":
         kit.step(f"the app's own word for {soon} (`site` data/app.json, days)", lambda: "\n".join(
             f"{c}: {json.dumps(d, ensure_ascii=False)}" for c, s in json.loads(show(root, "site", "data/app.json"))["sites"].items() for d in s.get("days") or [] if d["d"] == soon), short=True)
@@ -564,16 +596,16 @@ def runs(update, now, kit, folder, small=False, began=None):
     try:
         pics = pictures(kit, folder, "ens", ("CLN", "JHRV"), "plume") if plume and (everything or update == "morning") else []
         more = pictures(kit, folder, "rrfs", None, "short-range-RRFS")
-    except (ValueError, KeyError, TypeError) as e:
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
         kit.bad.append(f"plume pictures: FAILED ({type(e).__name__}: {e})")
     kit.add("RRFS plumes, the newest of each site (SCAN.md's cap: 1 per listed site, 2 at most)", "\n".join(map(str, more)) or "none saved", short=True)
     files = write(folder, [(n, t) for n, t, s in kit.pieces if not s], small)
-    short = write(folder, [(n, t) for n, t, s in kit.pieces if s], small, "short range ", ". SHORT RANGE: open it only once the provisional call is written down")
-    out = [f"{update} update, main at {(rp.git('rev-parse', '--short', 'HEAD', root=root) or '?').strip()}. The clock: {now.astimezone(MT):%H:%M} MT.", "", *listing(kit, files, short)]
+    short = write(folder, [(n, t) for n, t, s in kit.pieces if s], small, "short range ", f". SHORT RANGE: open it at every update, {GATE}")
+    out = [f"{update} update, main at {(rp.git('rev-parse', '--short', 'HEAD', root=root) or '?').strip()}. The clock: {now.astimezone(MT):%H:%M} MT.", "", *listing(kit, files, short, "the scorecard, resort_windows.md, the discussions not named, the app's data")]
     if pics:
         out += ["Pictures, last of all (SCAN.md, \"Plume images, last\"): " + " , ".join(map(str, pics))]
-    if update == "morning":
-        out += ["No pull was made: rows may already be written."]
+    if unsaved:
+        out += ["No pull was made: rows are, or may be, written by now. Nothing to mend: the fetch and rebase at the push bring main in."]
     return out
 
 

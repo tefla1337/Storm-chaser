@@ -20,7 +20,7 @@ import read_kit as rk  # noqa: E402
 
 NOON = dt.datetime(2026, 12, 23, 20, 10, tzinfo=dt.timezone.utc)      # Wed Dec 23, 1:10 pm MT
 SCAN = (HERE / "SCAN.md").read_text(encoding="utf-8")
-SHORT = ("HRRR", "three_way", "center_read", "rest_of_storm")          # words only the short range's files may hold; the stand-ins and pages below carry them
+SHORT = ("hours page", "short-range-RRFS")          # what only the short range's files may hold; the pages below carry it
 STUBS = ("read_parts", "read_kit", "hold_out", "app_radar", "owed", "three_way", "center_read", "rest_of_storm", "fam_total", "early_check")
 RUN = "2026122312"
 PAGES = {
@@ -139,25 +139,34 @@ def part(head):
     return re.split(r"(?m)^#{2,3} ", SCAN.split(f"\n{head}\n", 1)[1])[0]
 
 
+# What SCAN.md names that is no reading of the kit's. A new name in SCAN.md goes in the kit or here.
+NOT_IN_THE_KIT = {
+    # written, or checked after writing
+    "brief_check.py", "brief_pointer.py", "issue_record.py", "day_split.py", "save_update.py", "preflight.py", "opensnow_row.py", "score_forecasts.py", "live/owed.json", ".inputs.json", ".md", "live/_template.md",
+    "live/<region>-<date>.md", "live/briefs/<date>.inputs.json", "live/briefs/YYYY-MM-DD.md", "live/radar.md", "live/*.csv", "IMPROVE.md",
+    # run or read by hand, at the step that says so: the wait, the live trip's lines, one picture, a case, a page only sometimes needed
+    "wait_runs.py", "avalanche.py", "plume_montage.py", "cases/INDEX.md", "latest/<CODE>.md", "rrfs/<YYYYMMDD>.csv", "data/drive.json", "nws/index.csv",
+    # settings, other runs' files, and where a rule comes from
+    "pipeline/experts.json", "pipeline/obs.json", "obs.json", "PROJECT_INSTRUCTIONS.md", "SCAN-EARLY.md", "SCAN-SHORT.md", "pipeline/SCAN-EARLY.md", "pipeline/SCAN-NOTES.md", "pipeline/SCAN-SHORT.md", "research/PLAN.md",
+    "research/backtest.md", "band_score.py", "read_kit.py", "read_parts.py", "early_check.py",
+    "read_parts.py morning", "read_parts.py afternoon"}      # the last two: headings, `…, morning`; early_check.py: `start overnight` prints it (test_start_reads_whole)
+
+
 def asked():
-    """What SCAN.md tells an update to read from files, branches and scripts: {name as SCAN.md writes it: its last part}."""
-    always = "\n".join(x for x in part("### Always").split("\n") if not x.startswith("- *Morning:*"))
-    by_hand = part("## Few messages, each a full one").split("**The kit fails:**")[1]
-    table = "\n".join(x for h in ("## The afternoon update", "## The morning update") for x in part(h).split("\n"))
-    named = set(re.findall(r"`([^` ]*\.(?:md|json|csv))`", always + by_hand + table)) | {p for p in re.findall(r"git show origin/[\w-]+:([^`\s]+)", SCAN) if "<" not in p}
-    named |= {f"read_parts.py {c}" for c in re.findall(r"`(?:…|read_parts\.py) ([a-z]+)", always + table)} | set(re.findall(r"\bPMD\w+", always))
-    named |= set(re.findall(r"`(?:python3 pipeline/)?(\w+\.py)[ `]", always + table))
-    not_reading = {"pipeline/experts.json", "latest/<CODE>.md", "live/*.csv",        # a setting; "only if needed"; the columns, checked apart
-                   "brief_check.py", "issue_record.py", "read_parts.py", "nws_rows.py"}      # checks, and rows written
-    return {n for n in named - not_reading if "storm-chaser.md" not in n}      # the project memory: the run's own tool
+    """What all of SCAN.md tells an update to read from files, branches and scripts, as SCAN.md writes it."""
+    named = set(re.findall(r"`([^` ]*\.(?:md|json|csv))`", SCAN)) | {p for p in re.findall(r"git show origin/[\w-]+:([^`\s]+)", SCAN) if "<" not in p}
+    named |= {f"read_parts.py {c}" for c in re.findall(r"`(?:…|(?:python3 pipeline/)?read_parts\.py) ([a-z]+)", SCAN)} | set(re.findall(r"\bPMD\w+", SCAN))
+    named |= set(re.findall(r"`(?:python3 pipeline/)?(\w+\.py)[ `]", SCAN))
+    return {n for n in named - NOT_IN_THE_KIT if "storm-chaser.md" not in n}      # the project memory: the run's own tool
 
 
 def test_everything_scan_names_is_in_the_kit():
     names = asked()
-    assert len(names) > 35 and {"method.md", "latest/similar.md", "PMDMRD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py"} <= names, sorted(names)
+    assert len(names) > 35 and {"method.md", "latest/similar.md", "PMDMRD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py", "hold_out.py", "nws_rows.py", "center_read.py", "read_parts.py lifts"} <= names, sorted(names)
     with repo(watch=True) as (near, _):
-        got = "\n".join(heads(go(stage, "afternoon", near)[1]) for stage in ("start", "runs"))
-        lost = [n for n in names if n.rsplit("/", 1)[-1] not in got]
+        got = "\n".join(heads(files) + "\n" + "\n".join(re.findall(r"(?m)^--- live/\w+\.csv$", "\n".join(files.values()))) for files in (go(stage, "afternoon", near)[1] for stage in ("start", "runs")))
+        got += heads(go("runs", "afternoon", near, NOON + dt.timedelta(8))[1])      # Dec 31: the window's first day, so the lifts too
+        lost = [n for n in names if n.rsplit("/", 1)[-1].replace("*", "") not in got.replace("season-*.md", "season-.md")]
         assert not lost, f"SCAN.md tells the updates to read {sorted(lost)}: add it to read_kit.py"
         for b in re.findall(r"(?m)^  - `([\w-]+)`", part("### Always")):
             assert f"`{b}`" in got, f"nothing of branch `{b}` is in the kit"
@@ -200,22 +209,21 @@ def test_the_short_range_is_apart():
             check_files(files, rk.CAP + 80, rk.weight)
             main = "\n".join(v for k, v in files.items() if not k.startswith("short-range"))
             for w in SHORT:
-                assert w not in main and (w not in screen or w == "rest_of_storm"), (update, w)
-            assert "hours.md" in heads(files, True) and "hours.md" not in heads(files, False) and "three_way" in heads(files, True)
+                assert w not in main and w not in screen, (update, w)
+            assert "hours.md" in heads(files, True) and "hours.md" not in heads(files, False)
+            assert "ran three_way --write" in main and "ran center_read" in main and ("ran rest_of_storm" in main) == (update != "overnight"), "read at every update, provisional call or none"
             first = files["short-range-1.txt"].split("\n")[0]
-            assert "only once the provisional call is written down" in first
-            assert screen.index("NOT YET: the short range") < screen.index("short-range-1.txt") and "short-range-RRFS" not in screen
+            for text in (first, screen):
+                assert "at every update" in text and "only once the provisional call is written down, or `Short-range check: none`" in text, "a quiet day opens it too"
+            assert screen.index("NOT YET: the short range") < screen.index("short-range-1.txt")
             assert "short-range-RRFS-CLN" in files["short-range-1.txt"] and (rk.home(update, "runs") / f"short-range-RRFS-CLN-{RUN}.png").exists()
 
 
 def test_a_short_range_failure_tells_nothing_early():
     with repo() as (near, _):
-        put(near, {"pipeline/three_way.py": "import sys\nprint('HRRR says 9 inches')\nsys.exit(1)\n"})
-        screen, files = go("runs", "afternoon", near)
         kit = rk.Kit(near)
-        kit.step("hours", lambda: 1 / 0 if SHORT else "", short=True)
-        assert kit.bad == ["hours: FAILED"] and "division" in kit.pieces[0][1], "its own words stay in its own file"
-        assert "three_way.py --write" in screen.split("MISSING, STALE OR BROKEN")[1] and "9 inches" not in screen and "9 inches" in files["short-range-1.txt"]
+        kit.step("hours", lambda: {}["HRRR says 9 inches"], short=True)
+        assert kit.bad == ["hours: FAILED"] and "9 inches" in kit.pieces[0][1], "its own words stay in its own file"
 
 
 def test_what_is_broken_is_named_and_the_rest_comes():
@@ -246,6 +254,93 @@ def test_start_outlives_a_missing_file():
         assert "playbook/patterns.md: FAILED" in screen and "live/states.md: FAILED" in screen and "!! playbook/patterns.md" in text and "card method" in text and "- last dated" in text
 
 
+def test_one_missing_or_empty_input_stops_nothing():
+    """Each file of ours the kit reads, gone and then empty: both stages write their files, with the pages after it still there."""
+    own = ["live/states.md", "live/overview.md", "live/reported.csv", "live/forecasts.csv", "live/decisions.csv", "live/experts.csv", "live/season-2026-27.md", "pipeline/obs.json", "pipeline/experts.json", "TODO.md"]
+    with repo() as (near, _):
+        real, kept = (rk.run, rk.pull, rk.fetch, rk.show), {}
+        go("runs", "morning", near)      # the branches are here now
+        rk.run, rk.pull, rk.fetch = (lambda cmd, limit, root=None: (0, "ran")), (lambda kit: "x"), (lambda kit, branches: None)      # what the scripts do with it is theirs
+        rk.show = lambda root, b, path: kept.get((b, path)) or kept.setdefault((b, path), real[3](root, b, path))
+        try:
+            for name in own:
+                text = (near / name).read_text(encoding="utf-8") if (near / name).exists() else None
+                for now_ in (None, "", (text or "").split("\n", 1)[0] + "\n"):
+                    if now_ is None:
+                        (near / name).unlink(missing_ok=True)
+                    else:
+                        put(near, {name: now_})
+                    for update in ("morning", "afternoon"):
+                        got = heads(go("start", update, near)[1])
+                        assert "playbook/method.md" in got and "newest morning" in got, (name, now_, update)
+                        got = heads(go("runs", update, near)[1])
+                        assert "trend.md" in got and "scorecard" in got and "three_way" in got and "hours.md" in got, (name, now_, update)
+                if text is None:
+                    (near / name).unlink()
+                else:
+                    put(near, {name: text})
+        finally:
+            rk.run, rk.pull, rk.fetch, rk.show = real
+        (near / "live/states.md").unlink()
+        screen = go("runs", "morning", near)[0]
+        assert "whether the overnight update was missed: FAILED" in screen and "`Inputs as issued:` line: FAILED" in screen
+
+
+def body(files, name):
+    """The text of the pieces whose name holds `name`."""
+    text = "\n".join(files[k] for k in sorted(files))
+    return "\n".join(re.findall(rf"(?ms)^={{15}} [^\n]*{re.escape(name)}[^\n]* ={{15}}\n(.*?)(?=^={{15}} |\nEND of |\Z)", text))
+
+
+def test_each_step_gets_its_dates():
+    """The numbers our rows call for: the storm's own first report morning for hold_out.py, only mornings still to come for the totals."""
+    with repo() as (near, _):
+        files = go("runs", "afternoon", near)[1]
+        assert "ran hold_out 2026-12-31 " in body(files, "hold_out.py"), body(files, "hold_out.py")
+        assert "ran read_kit _totals " in body(files, "nws_rows.py --total") and "CLN,2026-12-31,2027-01-01" in body(files, "nws_rows.py --total")
+        assert "ran fam_total CLN 2026-12-31 2027-01-01 " in body(files, "fam_total.py CLN")
+        files = go("runs", "afternoon", near, NOON + dt.timedelta(8))[1]      # Dec 31: the storm's first report is in
+        assert "ran hold_out 2026-12-31 " in body(files, "hold_out.py") and "2027-01-01" not in body(files, "hold_out.py"), "not tomorrow's date"
+        assert "ran fam_total CLN 2027-01-01 2027-01-01 " in body(files, "fam_total.py CLN") and "CLN,2027-01-01,2027-01-01" in body(files, "nws_rows.py --total")
+    with repo(watch=False) as (near, _):
+        assert "hold_out" not in heads(go("runs", "afternoon", near)[1])
+
+
+def test_lifts_for_any_open_alta_window():
+    """A GO or WATCH, or a heads-up in the words alone, with a ski day today or tomorrow; no other day."""
+    def due(near, days=0):
+        screen, files = go("runs", "afternoon", near, NOON + dt.timedelta(days))
+        ran = "ran read_parts lifts" in "\n".join(files.values())
+        assert ran != ("read_parts.py lifts (no Alta" in screen), "run, or said not to be due"
+        return ran
+    with repo() as (near, _):      # WATCH, Dec 31 to Jan 3
+        assert [due(near, n) for n in (0, 6, 7, 11, 12)] == [False, False, True, True, False]
+    with repo(watch=False) as (near, _):
+        assert not due(near), "no window"
+        for bullet, want in (("Thu 12/24 – Sat 12/26 · Alta (Tier 2).** a heads-up", True), ("Fri 12/25 · Alta (Tier 2).** a heads-up", False), ("Thu 12/24 · Alta (Tier 2): SKIP.** no", False), ("Tomorrow · Alta (Tier 2).** no date to read", True)):
+            put(near, {"live/states.md": f"# States\n\n## Utah (2026-12-23)\n### Ahead\n- **{bullet}\n"})
+            assert due(near) == want, bullet
+    day = dt.date(2026, 12, 30)
+    assert rk.told_dates("Thu 12/31 – Sun 1/3 · Alta", day) == ("2026-12-31", "2027-01-03") and rk.told_dates("Sat 13/45", day) == ("2026-12-30", "2026-12-30")
+
+
+def test_the_run_before_and_the_folder():
+    """A `start` over 8 hours old is another update's; each stage empties its folder first."""
+    with repo() as (near, _):
+        go("start", "afternoon", near, NOON - dt.timedelta(hours=9))      # 4:10 am
+        put(near, {"live/overview.md": "x"})
+        git("commit", "-qam", "mine", cwd=near)
+        for stage in ("start", "runs"):
+            put(rk.home("afternoon", stage), {"99.txt": "old", "old.png": "old"})
+        assert "CHANGED SINCE" not in heads(go("runs", "afternoon", near)[1])
+        assert not (rk.home("afternoon", "runs") / "99.txt").exists() and not (rk.home("afternoon", "runs") / "old.png").exists()
+        go("start", "afternoon", near)
+        assert not (rk.home("afternoon", "start") / "99.txt").exists()
+        assert "CHANGED SINCE" in heads(go("runs", "afternoon", near)[1])
+        go("start", "afternoon", near, NOON - dt.timedelta(hours=15.7))      # 9:28 pm the evening before
+        assert "ran three_way --write" in "\n".join(go("runs", "afternoon", near)[1].values()), "its clock isn't this update's"
+
+
 def test_only_what_is_due():
     line = "Inputs as issued: IFS 12/23 12z; AIFS 12/23 12z; GEFS 12/23 12z; AIGEFS 12/23 12z; WN2 12/23 12z; Utah ensemble 12/23 12z."
     with repo(watch=False, inputs=line) as (near, _):
@@ -272,11 +367,11 @@ def test_rows_and_reports():
     with repo() as (near, _):
         go("start", "afternoon", near)
         names = heads(go("runs", "afternoon", near)[1])
-        assert "three_way.py --write" in names and "owed.py" in names and "rest_of_storm.py" in names
+        assert "three_way.py --write" in names and "owed.py" in names and "center_read.py" in names and "rest_of_storm.py" in names
         late = dt.datetime(2026, 12, 24, 4, 30, tzinfo=dt.timezone.utc)      # 9:30 pm
         go("start", "afternoon", near, late)
         screen, files = go("runs", "afternoon", near, late)
-        assert "--write" not in heads(files) and "owed.py" not in heads(files) and "owed.py (started after 9 pm" in screen
+        assert "--write" not in heads(files) and "ran three_way –" in body(files, "three_way.py") and "owed.py" not in heads(files) and "owed.py (started after 9 pm" in screen
         screen, files = go("runs", "overnight", near)
         assert "rest_of_storm" not in heads(files) and "rest_of_storm.py (this morning's reports" in screen
         rows = (near / "live/reported.csv").read_text(encoding="utf-8")
@@ -293,13 +388,24 @@ def test_pulls():
         go("start", "morning", near)
         put(far, {"playbook/method.md": "card two"})
         git("commit", "-qam", "two", cwd=far)
-        put(near, {"playbook/decide.md": "a row not yet saved"})
-        assert "card two" not in "\n".join(go("runs", "morning", near)[1].values()) and rk.read(near, "playbook/method.md") == "card one", "the morning's rows are written by now: no pull"
-        text = "\n".join(go("runs", "afternoon", near)[1].values())
+        with (near / "live/reported.csv").open("a", encoding="utf-8", newline="\n") as f:
+            f.write("2026-12-23,snowbird,11,reported,60,80,5:00am,2026-12-23,x,report,,\n")
+        screen, files = go("runs", "morning", near)
+        assert "card two" not in "\n".join(files.values()) and rk.read(near, "playbook/method.md") == "card one" and "No pull was made" in screen, "the morning's rows are written by now: no pull"
+        assert body(files, "CHANGED SINCE").strip() == "nothing", "its own rows are no pull's"
+        git("checkout", "-q", ".", cwd=near)
+        text = body(go("runs", "afternoon", near)[1], "CHANGED SINCE")
         assert "+card two" in text and "-card one" in text, "what the pull changed is shown"
-        put(far, {"playbook/decide.md": "clash"})
-        git("commit", "-qam", "three", cwd=far)
-        assert "git pull: FAILED" in go("start", "overnight", near)[0]
+
+        # a second `runs`: the first one's rows are not saved yet, and main has changed the same file
+        rows = rk.read(near, "live/forecasts.csv")
+        put(near, {"live/forecasts.csv": rows + "# ours\n"})
+        put(far, {"live/forecasts.csv": rows + "# theirs\n"})
+        git("commit", "-qam", "rows", cwd=far)
+        screen, _ = go("runs", "afternoon", near)
+        assert "git pull" not in screen and "No pull was made" in screen and rk.read(near, "live/forecasts.csv").endswith("# ours\n")
+        screen = go("start", "overnight", near)[0]
+        assert "git pull: FAILED" in screen and "commit them, then `git pull --rebase`" in screen
 
 
 # ------------------------------------------------------------------ what the updates are told
