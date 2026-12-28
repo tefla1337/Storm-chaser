@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which kinds of storm does our computed snow number miss the same way at Alta and Jackson? Rules, readings and limits: research/PLAN.md section 77. No number of ours comes from here.
+"""Which kinds of storm does our computed snow number miss the same way at Alta and Jackson? Rules, readings and limits: research/PLAN.md section 78. No number of ours comes from here.
 
 Usage (DATA: a checkout of research-data with past-storms/, our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/):
     miss_patterns.py counts DATA                      how many totals and storms there are in each group, and the older winters' stand-in beside our number; no snow report is opened (gauge water is, for the chart's own factors)
@@ -349,7 +349,7 @@ def page(ts, have, others=None):
     """The one read. ts: {place: Table}; have: {place: {morning: inches}}; others: {place: [(name, start, what fell, winters)]} for the level reading, no word."""
     pct, rg_ = lambda v: f"{100 * v:.0f}%", lambda r: f"{r[0]:.2f} to {r[1]:.2f}"          # noqa: E731
     L = ["# Which kinds of storm our number misses", "",
-         f"Rules: `research/PLAN.md` section 77. Script: `research/miss_patterns.py`. Totals of {N} mornings first due {FIRSTS[0]} to {FIRSTS[-1]} days out where our number is {FLOOR}\"+; older winters stand on five members of the American ensemble brought to our number's level, the recent six are our own computed number. Ranges are 95%, whole winters redrawn.", ""]
+         f"Rules: `research/PLAN.md` section 78. Script: `research/miss_patterns.py`. Totals of {N} mornings first due {FIRSTS[0]} to {FIRSTS[-1]} days out where our number is {FLOOR}\"+; older winters stand on five members of the American ensemble brought to our number's level, the recent six are our own computed number. Ranges are 95%, whole winters redrawn.", ""]
     for c, t in ts.items():
         t, y = reported(t, have[c])
         old, new = sides(t)
@@ -408,7 +408,7 @@ def main(a):
         globals()[a[0]](pathlib.Path(a[1]))
     elif len(a) in (3, 4) and a[0] == "score":
         if a[3:] != ["--reviewed"]:
-            sys.exit("The rules (research/PLAN.md section 77) are reviewed before any result is read: add --reviewed once they are.")
+            sys.exit("The rules (research/PLAN.md section 78) are reviewed before any result is read: add --reviewed once they are.")
         text = score(pathlib.Path(a[1]))
         pathlib.Path(a[2]).write_text(text)
         print(text)

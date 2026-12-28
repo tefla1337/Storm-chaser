@@ -4961,7 +4961,7 @@ Highlands came out as nonsense (10 and 11), because "the highest so far" locks i
 values are out of line with the hours on both sides. So, at every gauge alike and before the second run: an hour is left out if it reads more than 0.15" over the median of the next 7 days, or more than 0.3" under the
 median of the last 7. Nothing else changed.
 
-## 77. Which other kinds of storm does our number miss the same way at Alta and Jackson? (rules fixed Dec 27 2026, before any of these storms was sorted this way beside a report)
+## 78. Which other kinds of storm does our number miss the same way at Alta and Jackson? (rules fixed Dec 27 2026, before any of these storms was sorted this way beside a report)
 **Why (Aybars, Dec 27):** "number one, fixing that known to miss pattern on the snow totals for both Alta and Jackson, but analyzing if there's any patterns like that we've missed for Colorado resorts as well". Colorado has its own section; the same question is asked here of Alta and Jackson. The known pattern is temperature: too little snow called in cold storms, too much in warm ones. §75 works on its warm end at Alta. This section looks for the others, and settles whether Jackson's number, at 0.82 of what falls, is too low.
 **Gate:** the most likely number at Alta and Jackson, 4 to 6 mornings out. **Next use:** a trial beside our number for the rest of this winter, graded after Apr 30. Nothing changes without Aybars's yes.
 
