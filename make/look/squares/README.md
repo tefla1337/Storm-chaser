@@ -9,7 +9,7 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 - The page only hands the results to the graphics chip. The picture is the same (0.004% of dots differ by more than 8 of 255 at Tower Three).
 - Shader programs are readied while the mountain loads.
 - Computers: 40 squares, not 28; half-meter ground on 36, not 22; 3D rock on 32, not 18. No new files: the site grows only by square.js (14 KB).
-- The old way stays in the page: `?plain=1`, a browser without workers, or a worker that fails, doesn't start in 15 s or doesn't answer in 80 s. That ends all the workers and brings back the old limits (28, 22, 18). Tested with workers made silent and with a `square.js` that never came: full detail came back in both. The workers start with the first square, so a page without the map (`?embed=1`) starts none.
+- The old way stays in the page: `?plain=1`, a browser without workers, or a worker that fails, doesn't start in about 20 s or doesn't answer in about 85 s. That ends all the workers and brings back the old limits (28, 22, 18). Tested with workers made silent and with a `square.js` that never came: full detail came back in both. The workers start with the first square, so a page without the map (`?embed=1`) starts none.
 
 ## Run
 `python patch.py <page in> <page out>` ; every edit must match exactly once. The live page is storm-maps 2d6d5515 with this patch, which is in `maps/index.html` now: running it again on that page stops at the first edit. `mkcopy.py` makes the private test copy.

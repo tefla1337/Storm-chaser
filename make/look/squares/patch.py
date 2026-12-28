@@ -6,7 +6,7 @@ def sub(a,b,n=1):
     assert t.count(a)==n,(t.count(a),a[:120]);t=t.replace(a,b)
 # --- the workers. A square stays with one worker, which keeps its heights and rock between steps. ?plain=1 = the old way. Anything that fails turns them off and the old way takes over
 sub("const FINE=(()=>{const T=768,","""const SQ=(()=>{const small=matchMedia('(pointer:coarse)').matches,R={ok:0,n:0};if(!gl||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap||!window.DecompressionStream||new URLSearchParams(location.search).get('plain')=='1')return R;
- // the workers start with the first square. One that dies, doesn't start in 15 s or doesn't answer in 80 s of open page (its downloads give up at 60) ends them all, and the page goes on the old way
+ // the workers start with the first square. One that dies, doesn't start in 15 to 20 s or doesn't answer in 80 to 85 s of open page (its downloads give up at 60) ends them all, and the page goes on the old way
  const W=[],P=new Map;let id=0,sk=0,tm=0;R.n=small?2:Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)-2));R.ok=1;
  const off=()=>{if(!R.ok)return;R.ok=0;clearInterval(tm);tm=0;for(const w of W)w.terminate();W.length=0;R.lost?.();const a=[...P.values()];P.clear();for(const p of a)p.n(Error('worker'))},tick=()=>{if(!P.size){clearInterval(tm);tm=0;return}for(const p of P.values())if(++p.t>(p.w.up?16:3))return off()};
  const start=()=>{for(let i=0;i<R.n;i++){const w=new Worker('square.js?v=2');w.n=0;w.onmessage=e=>{const d=e.data;w.up=1;const p=P.get(d.id);if(!p)return;P.delete(d.id);w.n--;if(d.err){const x=Error(d.err);x.missing=d.missing;p.n(x)}else p.y(d.r)};w.onerror=off;W.push(w)}};
@@ -36,6 +36,8 @@ sub(" // one square's fine ground as tiles that are skipped",""" const cliffU=F=
    for(const q of r.T){const g=new THREE.BufferGeometry;for(const k in A)g.setAttribute(k,A[k]);g.setIndex(new THREE.BufferAttribute(q.I,1));g.index.onUpload(GONE);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(q.c[0],q.c[1],q.c[2]),q.c[3]);const e=new THREE.Mesh(g,F.mat);e.userData.t=[q.a,q.b];F.fm.add(e)}F.fm.visible=false;if(LOOKS.lay)LOOKS.lay(F,r.nt.D,r.nt.w,r.nt.h);scene.add(F.fm);TREES.seat(F)})}
  async function cliffsW(F,n0){let r;try{r=await SQ.run(F,'cliff',{u:cliffU(F),t:F.fm.children.map(e=>e.userData.t),H5:F.wh?null:F.H5})}catch(e){if(!SQ.ok)return;if(e.missing||(F.miss=(F.miss||0)+1)>2)F.noc=1;return}F.wh=0;await turn(()=>{if(n0!=seq||F.gone||!F.fm||F.cl)return;rst=0;clad(F,{...r,hd:r})})}
  // one square's fine ground as tiles that are skipped""")
+# --- the old way on a square whose ground a worker made (after a give-up): its rock picture is an ImageBitmap, not a canvas
+sub("d=F.rk.getContext('2d').getImageData(0,0,w,h).data","y=F.rk.getContext?F.rk:Object.assign(document.createElement('canvas'),{width:w,height:h}),z=y.getContext('2d');if(y!=F.rk)z.drawImage(F.rk,0,0);const d=z.getImageData(0,0,w,h).data")
 # --- the end of cliffs(), for both ways
 sub("  const G=new THREE.BufferGeometry,none=new Float32Array(0),put=","  clad(F,{P,N1,N2,A,W,E,I,C,cw,ch,hd})}\n function clad(F,{P,N1,N2,A,W,E,I,C,cw,ch,hd,hot:hs,sp}){const n=E.length;const G=new THREE.BufferGeometry,none=new Float32Array(0),put=")
 sub("  const mt=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},vertexShader:'attribute vec3 n1,n2;","  const mt=rockM();mt.uniforms=U;U.ti={value:LOOKS.tint(F)};\n/*CUT*/  const mt=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},vertexShader:'attribute vec3 n1,n2;")
