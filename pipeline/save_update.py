@@ -143,6 +143,14 @@ def same_words(update, words, states, b):
     return json.loads(json.dumps([plain(words), states, told(b)])) == [plain(update["overview"]), update["states"], told(update["brief"])]
 
 
+def same_but_mended(update, words, b):
+    """Are the page's words `update` with something in them put right since it was saved? A mended update keeps its What changed; the next update writes its own. Without this, the
+    words were taken for a new update, compared with their own first version, and the page said nothing had changed (Dec 28 2026)."""
+    said = words.get("changed")
+    return bool(said) and said == update["overview"].get("changed") and not update.get("short") and b.get("day") == update["brief"].get("day") and all(
+        words.get(k) == update["overview"].get(k) for k in ("mid", "pm"))
+
+
 def runs_of_days(was, now, today):
     """Calls told apart day by day, so a call that split or changed on one of its days is one line: [(was, now)], each None or a call for those days.
     A best day counts as changed only where both name one: a row for one day inside a window blanks it on the rest. A call that only moved its days is one line too."""
