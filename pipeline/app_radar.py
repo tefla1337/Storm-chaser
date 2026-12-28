@@ -71,6 +71,7 @@ TRIM = {"CLN": .9, "JHRV": 1}       # inches only
 BEND = {"CLN": [[-20, -14.5, -7], [.845, 1.192, .847]]}     # C 400 m above the stake, times Utah's ratio; between them the log runs straight, as fitted; flat outside
 NEAR = {"CLN": [84, .94]}           # BEND holds for a run's first hours, with this level in place of TRIM
 FIT = (6.1, -1.27)                  # that temperature from Utah's ratio, for runs already added up
+WARM_AT = ("CLN",)                  # where a storm's temperature is written beside its snow: read back and tried on past storms only at Alta
 LEVELS = (700, 600, 500, 400)
 END, STEP, EVERY = 360, 3, 6
 KEEP = 5                            # runs a model: the newest and two days of older ones
@@ -211,6 +212,20 @@ def restate(j):
     return runs, water
 
 
+def warm(runs, water, crest):
+    """{ensemble: {run: {place: C 400 m above the stake, a number each EVERY hours}}} for TESTED, so a page can say when a storm at WARM_AT is a warm one, where this chart ran high on past winters.
+    The model's own temperature (`crest`), as fam_total.py takes it; a run without one is read back from the average member's snow over its water (fam_total.warmth(), good to about 1.5 C).
+    A step with next to no water means nothing: average by water."""
+    import fam_total as ft
+    import numpy as np
+    bends = bent()
+
+    def at(n, r, c):
+        own = crest.get(n, {}).get(r, {}).get(c)
+        return [x / 10 for x in own] if own else [round(float(x), 1) for x in ft.warmth(np.mean(runs[n][r][c], 0) / 10, np.array(water[n][r][c]) / 100, TRIM[c], bends[c], EVERY)]
+    return {n: {r: {c: at(n, r, c) for c in WARM_AT if c in runs[n][r]} for r in runs[n]} for n in TESTED if n in runs}
+
+
 def at_hand(own):
     """(its run, {place: every member's snow}, {place: the average member's water}) of early_ens.py's newest run, or None when it isn't whole to day 15 or was made with other factors."""
     if own["hours"] != END or (own["raised"], own["trim"], own["bend"]) != ({c: WATER[c]["European"] for c in PLACES}, TRIM, bent()):
@@ -252,7 +267,7 @@ def radar(maps, now, own=lambda: None):
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     crest = {n: {r: crest[n][r] for r in v if r in crest.get(n, {})} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "early": early if early in runs.get("European", {}) else None, "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "crest": crest, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "crest": crest, "warm": warm(runs, water, crest), "single": single(maps)}, separators=(",", ":")))
     return bad
 
 

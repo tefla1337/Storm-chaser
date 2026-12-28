@@ -73,8 +73,8 @@ jobs:
           pip install -q pygrib numpy || echo "::warning::snow_hours: pygrib not installed"
           python3 main/pipeline/snow_hours.py archive
 
-      # latest/setup.md and runs/setup_ecmwf/, runs/setup_gfs/ (Dec 28 2026): each model's newest 00z or 12z run, read once when it is up (about 12 seconds
-      # for both); on other checks the page is written back from the stored runs. A failure leaves the page out, or on the older run.
+      # latest/setup.md and runs/setup_ecmwf/, runs/setup_gfs/ (Dec 28 2026): each model's newest 00z or 12z run, read once when it is up, and the one a day
+      # before it if that was missed (about 12 seconds in all); on other checks the page is written back from the stored runs. A failure leaves the page out, or on the older run.
       - name: The weather setup, Alta, Jackson and the I-70 divide (each new 00z and 12z run; a failure here doesn't block the others)
         if: always() && steps.archive.outcome == 'success'
         continue-on-error: true
@@ -83,8 +83,8 @@ jobs:
           pip install -q pygrib numpy || echo "::warning::setup_table: pygrib not installed"
           python3 main/pipeline/setup_table.py run archive
 
-      # latest/setup_lows.md and runs/lows_<source>/ (Dec 28 2026): which way the European and American members take a storm's low, and four single runs, each
-      # source's newest 00z or 12z run read once when it is up (about 35 seconds for all six). A failure leaves a source out, or on its older run.
+      # latest/setup_lows.md and runs/lows_<source>/ (Dec 28 2026): which way the European and American members take a storm's low, the wind over Steamboat, and
+      # four single runs; each source's newest 00z or 12z run read once when it is up, two runs a check at most (about 40 seconds for one run of all six, 90 on the first day). A failure leaves a source out, or on its older run.
       - name: Which way the low goes, and four models (each new 00z and 12z run; a failure here doesn't block the others)
         if: always() && steps.archive.outcome == 'success'
         continue-on-error: true

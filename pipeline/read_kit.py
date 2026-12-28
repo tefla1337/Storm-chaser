@@ -18,6 +18,8 @@ WHAT FAILED OR IS STALE is named on the screen, and in the file where it would h
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
 WHAT IS DUE, by SCAN.md's own conditions: `watch` = a region has a GO or WATCH ahead (app_data.decisions()); `open` = that, or a Tier 1 or 2 bullet under its Ahead that isn't a SKIP or ruled out.
 The two pages of "The setup" come every time: whether it covers a storm can hang on today's draft, which no row has yet.
+A LOOK BACK (live/lookbacks.csv) is in `start`, because its first half is settled before any resort report is opened: what lookbacks.py prints and, for a storm due, the setup's two pages made again
+from the runs we had when its last `before` row was written (the season archive, runs-<season>; the pages' own scripts). Report rows from that storm's last morning on, if any are logged already, are left out of `start` and come with `runs`.
 No section of our words dated today (the overnight update was missed): a morning or afternoon gets the overnight's whole list.
 Needs only Python, git and what the scripts themselves need. Git Bash on Windows too: UTF-8 everywhere, no shell.
 """
@@ -49,10 +51,15 @@ SMALL = 28000      # bytes a file, with --small
 TOTAL = 500        # seconds for a whole stage: the Bash tool stops a command at 600
 PAGES = ("flow", "plumes", "obs", "site", "experts")
 STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branches")
-CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing", "setup_reads")
+CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing", "setup_reads", "lookbacks")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
 PATTERN = ("PMDEPD", "PMDMRD")
+LOOK = "look backs, open and due (lookbacks.py)"
 OUR_ROWS = ("the columns you will write, and each file's last 3 rows", "live/decisions.csv, every row")       # their rows quote HRRR, the RRFS, the CAIC WRF or the three-way average
+EAST = "**Colorado's east wind**"
+RULED = ("setup_reads", "lookbacks")      # their rules are their header (SCAN.md, "The setup")
+HAD_H = 7          # hours from a run's start until a main update can have used it: the afternoon writes about 9 hours after its 12z runs, the overnight 12 after its 00z
+HELD = "rows of live/reported.csv and live/reported_check.csv that `start` held back for the look back"
 GATE = "with a candidate for the short-range trial, once the provisional call is written down; with none, together with the rest"
 
 
@@ -280,6 +287,20 @@ def newer(line, runs):
     return False
 
 
+def look_backs(root, today):
+    """The last `before` row of each storm due a look back."""
+    import lookbacks as lb
+    return lb.due(lb.read(root / "live/lookbacks.csv"), f"{today}")
+
+
+def held_reports(root, due):
+    """{file: its report rows from the last morning of a storm due a look back}: what fell, not to be seen before its first half is settled."""
+    first, out = min((b["snow_to"] for b in due), default=None), {}
+    for f, col in (("reported", 0), ("reported_check", 1)) if first else ():
+        out[f] = [x for x in read(root, f"live/{f}.csv").splitlines() if re.match(r"\d{4}-", x) and (x.split(",") + [""])[col] >= first]
+    return {f: rows for f, rows in out.items() if rows}
+
+
 # ------------------------------------------------------------------ stage 1
 def our_side(kit, update, today):
     """What an update reads of the repo itself, in SCAN.md's order."""
@@ -304,10 +325,13 @@ def our_side(kit, update, today):
         kit.script(f"live/{p.name} (read_parts.py log)", "read_parts.py", "log", f"live/{p.name}", whole=lambda p=p: p.read_text(encoding="utf-8"))
     kit.step("the season note, live/season-*.md", lambda: max((root / "live").glob("season-*.md")).read_text(encoding="utf-8"))
     kit.step('TODO.md, "Dated"', lambda: between(read(root, "TODO.md"), "## Dated", "## "))
-    kit.step(OUR_ROWS[0], lambda: "\n".join(columns(root, f) for f in CSVS))
+    due = kit.ask("which look backs are due", lambda: look_backs(root, today), [], "run python3 pipeline/lookbacks.py by hand before you open any report")
+    held = kit.ask("the report rows to hold back for a look back", lambda: held_reports(root, due), {}, "today's reports may be in these files")
+    kit.script(LOOK, "lookbacks.py", f"{today}")
+    kit.step(OUR_ROWS[0], lambda: "\n".join(columns(root, f, held.get(f, ())) for f in CSVS))
     if update == "afternoon":
         kit.step(OUR_ROWS[1], lambda: "\n".join(x for x in read(root, "live/decisions.csv").splitlines() if not x.startswith("#")))
-    kit.step("live/reported.csv, the newest morning's rows", lambda: newest_reports(root))
+    kit.step("live/reported.csv, the newest morning's rows", lambda: newest_reports(root, held.get("reported", ())))
     try:
         watch = ahead(root, today)[0]
     except Exception as e:  # noqa: BLE001
@@ -318,14 +342,14 @@ def our_side(kit, update, today):
         kit.not_due("pipeline/RARITY.md section 6", "no GO or WATCH ahead")
 
 
-def columns(root, f):
-    text = read(root, f"live/{f}.csv").splitlines()
-    rows, rules = [x for x in text if not x.startswith("#")], [x for x in text if x.startswith("#")] if f == "setup_reads" else []      # its rules are its header (SCAN.md, "The setup")
+def columns(root, f, held=()):
+    text = [x for x in read(root, f"live/{f}.csv").splitlines() if x not in held]
+    rows, rules = [x for x in text if not x.startswith("#")], [x for x in text if x.startswith("#")] if f in RULED else []
     return "\n".join([f"--- live/{f}.csv", *rules, rows[0], *rows[1:][-3:]])
 
 
-def newest_reports(root):
-    rows = [x for x in read(root, "live/reported.csv").splitlines() if not x.startswith("#")]
+def newest_reports(root, held=()):
+    rows = [x for x in read(root, "live/reported.csv").splitlines() if not x.startswith("#") and x not in held]
     day = max(x.split(",", 1)[0] for x in rows[1:])
     return "\n".join([rows[0], *(x for x in rows[1:] if x.startswith(day + ","))])
 
@@ -343,9 +367,18 @@ def pull(kit):
 def start(update, now, kit, folder, small=False):
     sha, today = pull(kit), now.astimezone(MT).date()
     our_side(kit, update, today)
+    try:
+        due = look_backs(kit.root, today)
+        held = held_reports(kit.root, due)
+    except Exception:  # noqa: BLE001  our_side has named it
+        due, held = [], {}
+    if update == "overnight":
+        due = []      # the look back is the morning's
+    for at in sorted({b["when"] for b in due}):
+        kit.script(f"for the look back: the setup's two pages from the runs we had at {at} (setup_table.py, setup_lows.py)", "read_kit.py", "_had", at, limit=120)
     fresh(folder)
     files = write(folder, [(n, t) for n, t, _ in kit.pieces], small)
-    (folder / "state.json").write_text(json.dumps({"at": now.isoformat(), "head": rp.git("rev-parse", "HEAD", root=kit.root), "pieces": {n: t for n, t, _ in kit.pieces}}), encoding="utf-8")
+    (folder / "state.json").write_text(json.dumps({"at": now.isoformat(), "head": rp.git("rev-parse", "HEAD", root=kit.root), "held": held, "pieces": {n: t for n, t, _ in kit.pieces}}), encoding="utf-8")
     out = [f"{update} update, main at {sha}. The clock: {now.astimezone(MT):%a %b %d %Y, %H:%M} MT."]
     try:
         out += [f"{f} has sections dated: {'; '.join(ds)}" for f, ds in dates(kit.root)]
@@ -355,11 +388,14 @@ def start(update, now, kit, folder, small=False):
     if update == "overnight":
         out += ["", *early(kit), *section(kit, "### Late, missed, twice or refused"), *section(kit, "### Wait for the runs"),
                 "Do that wait now, then `python3 pipeline/read_kit.py runs overnight`, then read these files and that command's, all in one message."]
+    look = [*(f"LOOK BACK DUE: {b['where']}, reports {b['snow_from']} to {b['snow_to']}." for b in due),
+            "Settle its first half (shown, held: live/lookbacks.csv, its header) from the files above NOW, BEFORE YOU OPEN ANY RESORT REPORT."
+            + (f" Its last reports are logged already: they were left out of these files; don't open live/reported.csv, `runs {update}` prints them." if held else ""), ""] if due else []
     out += ["", *listing(kit, files, part="DECISIONS.md, the open logs, ROADMAP.md, TODO.md and every live/*.csv")]
     if update == "afternoon":
-        out += ["", *section(kit, "### Wait for the runs")]
+        out += ["", *look, *section(kit, "### Wait for the runs")]
     if update == "morning":
-        out += ["", *section(kit, "### Dispatch first"), "Then the browser pages and their rows in live/reported.csv, and after those: `python3 pipeline/read_kit.py runs morning`."]
+        out += ["", *section(kit, "### Dispatch first"), *look, "Then the browser pages and their rows in live/reported.csv, and after those: `python3 pipeline/read_kit.py runs morning`."]
     return out
 
 
@@ -510,6 +546,9 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.step(name, since)
         if any(held):
             kit.add(name, held[0], short=True)
+    held = state.get("held") if state else kit.ask("the report rows held back for a look back", lambda: held_reports(root, look_backs(root, today)), {}, "open live/reported.csv")
+    if held:
+        kit.add(HELD, "\n".join(x for f, rows in held.items() for x in (f"--- live/{f}.csv", *rows)))
     everything = update == "overnight" or kit.ask("whether the overnight update was missed", lambda: missed(root, today), True, "read as if it was")
     try:
         calls, open_ = ahead(root, today)
@@ -543,6 +582,7 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.page("flow", "latest/summary.md")
     else:
         kit.not_due("`flow` latest/trend.md and latest/summary.md", same)
+        kit.page("flow", "latest/trend.md", lambda text: between(text, EAST, "\n"))      # SCAN.md, "Always": read before any fam_total.py number at Winter Park
     kit.page("flow", "latest/nbm.md")
     kit.page("flow", "latest/nws.md")
     alta = [c for c in calls.get("utah", []) if c["site"] in ("CLN", "")]
@@ -639,7 +679,7 @@ def runs(update, now, kit, folder, small=False, began=None):
     return out
 
 
-# ------------------------------------------------------------------ two steps that spare a fetch, run as commands so they can be stopped
+# ------------------------------------------------------------------ steps with a fetch of their own, run as commands so they can be stopped
 def totals(asked):
     """nws_rows.py --total for each "SITE,FIRST,LAST", word for word, on one fetch of the grids."""
     import nws_rows as nr
@@ -662,6 +702,36 @@ def resort_windows(codes):
     return code
 
 
+def had(at):
+    """The setup's two pages as they stood at `at` (MT, YYYY-MM-DD HH:MM), made by their own scripts from the season archive's runs."""
+    import nws_rows as nr
+    import setup_lows as sl
+    import setup_table as st
+    now = dt.datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=MT).astimezone(dt.timezone.utc)
+    branch = nr.season_branch(now.astimezone(MT).date()).replace("storms-", "runs-", 1)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        git = lambda *a: subprocess.run(["git", "-C", tmp, *a], check=True, capture_output=True)  # noqa: E731
+        url = (rp.git("remote", "get-url", "origin") or "").strip()
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, tmp], check=True)
+        git("sparse-checkout", "set", "--no-cone", "/runs/setup_*/", "/runs/lows_*/")
+        git("checkout", "-q")
+
+        def runs_of(folder):
+            """{run: what it said}: those we had, of the day up to the newest one, none over two days old."""
+            have = {r: f for r, f in st.load(pathlib.Path(tmp) / "runs" / folder).items() if dt.timedelta(hours=HAD_H) <= now - r <= dt.timedelta(days=2)}
+            return {r: json.loads(f.read_text(encoding="utf-8")) for r, f in sorted(have.items()) if max(have) - r <= dt.timedelta(days=1)}
+        table = {m: x for m in st.MODELS if (x := runs_of(f"setup_{m}"))}
+        lows = {m: x for m in sl.SOURCES if (x := runs_of(f"lows_{m}"))}
+    if not table and not lows:
+        print(f"no run of the setup from before {at} MT is on {branch}: shown is \"can't tell\"")
+        return 1
+    got = {m: (max(x), x[max(x)]["places"]) for m, x in table.items()}
+    old = {m: (q, x[q]["places"]) for m, x in table.items() if (q := max(x) - dt.timedelta(days=1)) in x}
+    print(st.page(got, old, now))
+    print(sl.page(lows, now))
+    return 0
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -671,6 +741,8 @@ def main(argv=None):
         return totals(argv[1:])
     if argv[:1] == ["_windows"]:
         return resort_windows(argv[1:])
+    if argv[:1] == ["_had"]:
+        return had(argv[1])
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
     ap.add_argument("stage", choices=("start", "runs"))
     ap.add_argument("update", choices=UPDATES)

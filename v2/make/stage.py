@@ -1,0 +1,81 @@
+"""Make v2's copy of the storm map's page: python3 v2/make/stage.py MAPS OUT   (MAPS: folder `maps/` of branch `storm-maps`; OUT: the file to write, beside MAPS' files)
+
+The page itself isn't ours to change, so nothing is edited by hand here: this puts a few rules, sundate.js, measure.js and stage.js into a copy of its index.html. If a line it looks for has changed, it stops."""
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+src, out = pathlib.Path(sys.argv[1]) / "index.html", pathlib.Path(sys.argv[2])
+h = src.read_text(encoding="utf-8")
+if "function opened(" not in h:
+    # which runs a plan leaves out, and which may be back: the storm maps' own rule and words (openlist.py, from "Check storm maps against real terrain"), put in here until they are live there.
+    # Then delete openlist.py and this block
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run([sys.executable, HERE / "openlist.py", src, d + "/i.html"], check=True)
+        h = pathlib.Path(d, "i.html").read_text(encoding="utf-8")
+
+
+def put(was, now, n=1):
+    global h
+    if h.count(was) != n:
+        sys.exit(f"the map's page has {h.count(was)} of this, not {n}: {was[:80]}")
+    h = h.replace(was, now)
+
+
+CSS = """<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#5b8fd0}
+body>*:not(#map):not(#stgx){display:none!important}
+#map{position:fixed!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
+#stgx>*,#map .look,#map .pad{display:none!important}
+#map #comp{right:12px;top:12px;width:56px!important;height:56px!important}#map #sky{right:12px;top:76px;width:72px!important;height:auto!important}
+#load{color:#fff}
+@media(pointer:coarse){#tip{display:none!important}}
+</style>
+<script>/* A saved copy of the data is read as of when it was saved, or its forecast would count as stale */
+{const at=+new URLSearchParams(location.search).get('at'),R=Date;if(at){const t0=performance.now();window.Date=class extends R{constructor(...a){a.length?super(...a):super(at+performance.now()-t0)}static now(){return at+performance.now()-t0}}}}</script>
+"""
+put("</head>", CSS + "</head>")
+# nothing of the viewer's own saved choices is read or written: the page around the map decides
+put("localStorage.wind6||", "null||", 2)
+put("const keep=()=>{if(!EM)", "const keep=()=>{if(0)")
+put(".then(SPOT.arrived)", "")
+# the snow is a tint over the ground, not a coat of paint, in the colors v2's tables have for the same inches
+put("px(b.c,200)", "px(b.c.map((v,i)=>v*.55+[150,195,255][i]*.45|0),120)")
+put("edge=px([20,40,60],150)", "edge=px([20,40,60],60)")
+put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d9fec'],[5,'#2f64d8'],[6,'#4b37b4'],[8,'#7f249e'],[11,'#b8187e'],[15,'#dc2f4f'],[22,'#ff8a3c']]", "const RAMP=[[0,'#f3f9fd'],[2,'#c5e1f6'],[4.5,'#84c1f0'],[8,'#3a8ae0'],[12,'#1d2f86'],[17,'#861a9c'],[22,'#ff5a92']]")
+# closed areas get no pin, and no group of their own: the page names them under the plan (stage.js)
+put("C.forEach(a=>n[a.i]='×')", "")
+# where under half of an area is open, its line says so, and the plan's sentence goes to a fuller one of the same kind if there is one
+put("nm:short(a.n)}", "nm:short(a.n),part:a.hope?null:part(R,b)}")
+put("function through(R,a,up){", "const part=(R,a)=>{const on=a.r.filter(n=>R.st?.r[n]),op=on.filter(n=>R.st.r[n]!='c');return op.length*2<on.length?[op.length,on.length]:null};\nfunction through(R,a,up){")
+put("sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));", "sunUp(a,b)):y==2?(k?sunUp:dn):k==3?sunUp:sunUp));G.forEach(g=>g.sort((a,b)=>!!a.part-!!b.part));")
+put(".filter(a=>a!=A).sort((a,b)=>Math.hypot(", ".filter(a=>a!=A).sort((a,b)=>!!a.part-!!b.part||Math.hypot(")
+put(".sort((a,b)=>windy?b.v-a.v:b.f-a.f)[0],tr=", ".sort((a,b)=>!!a.part-!!b.part||(windy?b.v-a.v:b.f-a.f))[0],tr=")
+put("const t=short(a.n),W=t.length*7.3", "const t=a.nm||short(a.n),W=t.length*7.3")
+# the compass has a needle when there is no wind or sun to show
+put("text-anchor=\"middle\">N</text>${N?", "text-anchor=\"middle\">N</text>${N||arrow(W,1)||arrow(S,1)?'':'<path d=\"M0-19L7 2H-7Z\" fill=\"#fff\"/><path d=\"M0 23L7 2H-7Z\" fill=\"#fff\" opacity=\".35\"/>'}${N?")
+# Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
+put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
+u, g = ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")
+put(f"uniforms:{{{u}}},fragmentShader:'uniform vec4 {g};varying float y;", f"uniforms:{{{u},cs:LU.cs={{value:0}}}},fragmentShader:'uniform vec4 {g};uniform float cs;varying float y;")  # Scout's sun keeps a clear sky
+put("vec3(.70,.745,.79),y),la.w);", "vec3(.70,.745,.79),y),la.w*(1.-cs));")
+put("function layCv(k){", "function layCv(k){if(k[0]=='x')return SUNDATE.canvas(k.slice(1));")
+put("const litNow=()=>{", "const litNow=()=>{if(SUNDATE.on)return'lit-cloud';")
+put("S=o=>o.c==1&&o.hr?", "S=o=>o.c==6?SUNDATE.az:o.c==1&&o.hr?")
+put("vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.", "if(lk.w>1.5){/*CD*/gl_FragColor=vec4(wp,1.);return;}vec2 pv=vec2(pu.x,1.-pu.y);bool fine=po>0.")
+of = "fragmentShader:mat.full.replace(" if "fragmentShader:mat.full.replace(" in h else "fragmentShader:mat.fragmentShader.replace("  # the sharper page keeps the whole text apart
+put(of + "/\\/\\*C1", of + "'/*CD*/','if(texture2D(ct,pu).r<.03)discard;').replace(/\\/\\*C1")
+put("dn=null;if(d>6)return;", "dn=null;if(d>6)return;if(MEASURE.on){MEASURE.tap(p);return}")
+# far away a run's ribbon on the finer squares fades to about what the painted lines beside it look like, or the squares show as a patch of heavy lines
+put("fd=smoothstep(1.5,6.,L);", "fd=smoothstep(1.5,6.,L)*mix(1.,.4,smoothstep(2000.,4500.,L)*(1.-cs));")
+tail = "</script>"
+i = h.index("async function getBD()")
+j = h.index(tail, i)
+if h[:j].rstrip()[-1] != "}":
+    sys.exit("the map's script no longer ends in a block")
+k = h[:j].rstrip().rindex("}")
+h = h[:k] + "\n" + "\n".join((HERE / f).read_text(encoding="utf-8") for f in ("sundate.js", "measure.js", "stage.js")) + h[k:]
+out.write_text(h, encoding="utf-8")
+print(out, len(h) // 1000, "kB")

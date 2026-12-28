@@ -1,0 +1,91 @@
+name: Ski day plans for the new app
+
+# Where to ski on the next two days, for each of the eight mountains: words and a picture, read off the 3D map's own page (v2/make/skiday.js). It takes minutes without a
+# graphics card, so it runs beside the hourly build (app.yml), never in it, on the site that build just packed. The result goes to branch `plans` (generated, one commit), and
+# the next build takes it in. A mountain that fails keeps its last plan, and the page shows no plan for a day that has passed.
+# Runs after a build, when the last plans are two hours old, or were made before 2 pm MT and it is past that now: from then on the first plan is tomorrow's.
+on:
+  workflow_run:
+    workflows: ["Forecast web app"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "The id of the app build to read (its page must still be packed: one day)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: app-plans
+  cancel-in-progress: false
+
+jobs:
+  plans:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/Denver
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Check out the last plans (or start them)
+        run: bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plans plans
+
+      - name: Are they old enough?
+        id: due
+        run: |
+          at=$(git -C plans log -1 --format=%ct 2>/dev/null || echo 0)
+          half() { [ "$(date -d "@$1" +%H)" -ge 14 ] && date -d "@$1" +%F-late || date -d "@$1" +%F-early; }
+          now=$(date +%s)
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ $((now - at)) -ge 7200 ] || [ "$(half "$at")" != "$(half "$now")" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"
+          else echo "The last plans are $(((now - at) / 60)) minutes old: kept"; fi
+
+      # A build that published nothing has no page to read: nothing to do.
+      - name: Get the page that build packed
+        id: page
+        if: steps.due.outputs.yes == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          run-id: ${{ inputs.run || github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Unpack it
+        id: site
+        if: steps.page.outcome == 'success'
+        run: |
+          mkdir site && tar -xf artifact.tar -C site
+          if [ -f site/maps/stage.html ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::warning::this build has no 3D map to read the plans from"; fi
+
+      - name: Make the plans
+        if: steps.site.outputs.ok == 'true'
+        timeout-minutes: 15
+        run: |
+          pip install -q pillow
+          npm install --silent --no-save --prefix tools playwright-core@1.66.1
+          PLAYWRIGHT=$PWD/tools/node_modules/playwright-core CHROME=$(command -v google-chrome) main/v2/make/plans.sh site made | tee made.log
+          python3 main/v2/make/plans.py --to plans made/*
+
+      - name: Publish the plans branch (single commit)
+        if: steps.site.outputs.ok == 'true'
+        run: |
+          cd plans
+          echo "Where to ski on the next two days, for the new app (generated). Written by \`.github/workflows/app_plans.yml\` on main; one force-pushed commit, no history." > README.md
+          rm -rf .git
+          git init -q -b plans
+          git config user.name "forecast-app"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Ski day plans $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" plans
+
+      - name: Say so if a mountain failed
+        if: steps.site.outputs.ok == 'true'
+        run: "! grep '^::error::' made.log"

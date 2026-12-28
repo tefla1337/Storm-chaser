@@ -24,8 +24,8 @@ SHORT = ("hours page", "short-range-RRFS", "ran three_way", "ran center_read", "
 STUBS = ("read_parts", "read_kit", "hold_out", "app_radar", "owed", "three_way", "center_read", "rest_of_storm", "fam_total", "early_check")
 RUN = "2026122312"
 PAGES = {
-    "flow": {"manifest.json": json.dumps({"flow_status": {m: {"run": RUN} for m in rk.MODELS.values()}}), "latest/hours.md": "hours page HRRR",
-             **{f"latest/{x}.md": f"{x} page" for x in ("trend", "summary", "nbm", "nws", "cold_calm", "similar", "setup", "setup_lows")}},
+    "flow": {"manifest.json": json.dumps({"flow_status": {m: {"run": RUN} for m in rk.MODELS.values()}}), "latest/hours.md": "hours page HRRR", "latest/trend.md": "trend page\n\n**Colorado's east wind** (average): **EAST for the report of Fri 12/25**\n\n## CLN",
+             **{f"latest/{x}.md": f"{x} page" for x in ("summary", "nbm", "nws", "cold_calm", "similar", "setup", "setup_lows")}},
     "plumes": {"manifest.json": json.dumps({"products": {p: {"latest_by_site": {"CLN": RUN, "JHRV": RUN}} for p in ("ens", "rrfs")}}), "latest/alta.md": "alta page", "latest/lake-effect.md": "lake page",
                **{f"{p}/{RUN}/{c}.png": "picture" for p in ("ens", "rrfs") for c in ("CLN", "JHRV")}},
     "obs": {"latest/obs.md": "obs page", "latest/scorecard.md": "# Forecast scorecard\nsnow table\n\n### More\nlower down\n\n## Water at SNOTEL (diagnostic)\nwater table\n\n### Yet more\nlowest"},
@@ -65,7 +65,7 @@ def repo(watch=True, words="2026-12-23", inputs="", old=()):
         shutil.copytree(HERE / "fixtures" / "day" / "live", far / "live")
         stub = 'import pathlib, sys\nsys.stdout.reconfigure(encoding="utf-8")\nprint("ran", pathlib.Path(__file__).stem, *sys.argv[1:], "\\u2013")\n'
         put(far, {f"pipeline/{x}.py": stub for x in STUBS})
-        for x in ("SCAN.md", "RARITY.md", "experts.json"):
+        for x in ("SCAN.md", "RARITY.md", "experts.json", "lookbacks.py"):
             shutil.copy(HERE / x, far / "pipeline" / x)
         shutil.copy(HERE.parent / "ROADMAP.md", far)
         put(far, {f"playbook/{x}.md": f"card {x}" for x in ("decide", "patterns", "method", "chase-rules", "model-trust", "sites/alta-snowbird", "sites/colorado-local", "sites/jackson")})
@@ -147,7 +147,7 @@ NOT_IN_THE_KIT = {
     # run or read by hand, at the step that says so: the wait, the live trip's lines, one picture, a case, a page only sometimes needed
     "wait_runs.py", "avalanche.py", "plume_montage.py", "cases/INDEX.md", "latest/<CODE>.md", "rrfs/<YYYYMMDD>.csv", "data/drive.json", "nws/index.csv",
     # settings, other runs' files, and where a rule comes from
-    "pipeline/experts.json", "pipeline/obs.json", "obs.json", "PROJECT_INSTRUCTIONS.md", "SCAN-EARLY.md", "SCAN-SHORT.md", "pipeline/SCAN-EARLY.md", "pipeline/SCAN-NOTES.md", "pipeline/SCAN-SHORT.md", "research/PLAN.md",
+    "pipeline/experts.json", "pipeline/obs.json", "obs.json", "PROJECT_INSTRUCTIONS.md", "SCAN-EARLY.md", "SCAN-SHORT.md", "SCAN-NOTES.md", "pipeline/SCAN-EARLY.md", "pipeline/SCAN-NOTES.md", "pipeline/SCAN-SHORT.md", "research/PLAN.md",
     "research/backtest.md", "band_score.py", "read_kit.py", "read_parts.py", "early_check.py",
     "read_parts.py morning", "read_parts.py afternoon"}      # the last two: headings, `…, morning`; early_check.py: `start overnight` prints it (test_start_reads_whole)
 
@@ -162,7 +162,7 @@ def asked():
 
 def test_everything_scan_names_is_in_the_kit():
     names = asked()
-    assert len(names) > 35 and {"method.md", "latest/similar.md", "PMDMRD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py", "hold_out.py", "nws_rows.py", "center_read.py", "read_parts.py lifts"} <= names, sorted(names)
+    assert len(names) > 35 and {"lookbacks.py", "live/lookbacks.csv", "live/setup_reads.csv", "latest/setup.md", "latest/setup_lows.md", "method.md", "latest/similar.md", "PMDMRD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py", "hold_out.py", "nws_rows.py", "center_read.py", "read_parts.py lifts"} <= names, sorted(names)
     with repo(watch=True) as (near, _):
         got = "\n".join(heads(files) + "\n" + "\n".join(re.findall(r"(?m)^--- live/\w+\.csv$", "\n".join(files.values()))) for files in (go(stage, "afternoon", near)[1] for stage in ("start", "runs")))
         got += heads(go("runs", "afternoon", near, NOON + dt.timedelta(8))[1])      # Dec 31: the window's first day, so the lifts too
@@ -279,7 +279,7 @@ def test_start_outlives_a_missing_file():
 
 def test_one_missing_or_empty_input_stops_nothing():
     """Each file of ours the kit reads, gone and then empty: both stages write their files, with the pages after it still there."""
-    own = ["live/states.md", "live/overview.md", "live/reported.csv", "live/forecasts.csv", "live/decisions.csv", "live/experts.csv", "live/setup_reads.csv", "live/season-2026-27.md", "pipeline/obs.json", "pipeline/experts.json", "TODO.md"]
+    own = ["live/states.md", "live/overview.md", "live/reported.csv", "live/forecasts.csv", "live/decisions.csv", "live/experts.csv", "live/setup_reads.csv", "live/lookbacks.csv", "live/season-2026-27.md", "pipeline/obs.json", "pipeline/experts.json", "TODO.md"]
     with repo() as (near, _):
         real, kept = (rk.run, rk.pull, rk.fetch, rk.show), {}
         go("runs", "morning", near)      # the branches are here now
@@ -373,8 +373,9 @@ def test_only_what_is_due():
     with repo(watch=False, inputs=line) as (near, _):
         screen, files = go("runs", "morning", near)
         names, undue = heads(files), screen.split("Not due by SCAN.md")[1]
-        for x in ("climo.md", "cold_calm.md", "similar.md", "trend.md", "latest/alta.md", "app_radar.py"):
+        for x in ("climo.md", "cold_calm.md", "similar.md", "summary.md", "latest/alta.md", "app_radar.py"):
             assert x not in names and x in undue, x
+        assert "latest/trend.md and" in undue and body(files, "latest/trend.md").strip() == "**Colorado's east wind** (average): **EAST for the report of Fri 12/25**", "the page isn't due; its line for Winter Park's number always is"
         assert "nbm.md" in names and "nws.md" in names and "fam_total.py CLN" in names
         assert "trend.md" in heads(go("runs", "afternoon", near)[1]), "after noon it is read whatever its run"
         assert "RARITY" in go("start", "morning", near)[0].split("Not due")[1]
@@ -408,6 +409,72 @@ def test_the_setup_is_always_there():
         bad, text = screen.split("MISSING, STALE OR BROKEN")[1].split("Not due")[0], "\n".join(files.values())
         assert "`flow` latest/setup.md: European 00z 12/21 OLD; the other model is MISSING\n" in bad and "`flow` latest/setup_lows.md: FAILED" in bad, bad
         assert "rest of it" in text and "!! `flow` latest/setup_lows.md" in text and "alta page" in text and "nbm page" in text
+
+
+BEFORE = "before,setup,2026-12-18 13:50,Alta,2026-12-21,{},how cold it ends,colder,60,,,,,,opus-5.6/afternoon\n"
+
+
+def test_a_look_back_comes_before_any_report():
+    """What lookbacks.py prints is in every `start`. A storm due: said on the screen before the browser pages, with the runs we had; a report of its last morning, if logged already, is in no file until `runs`."""
+    with repo() as (near, far):
+        def log(rows):
+            put(near, {"live/lookbacks.csv": (HERE / "fixtures/day/live/lookbacks.csv").read_text(encoding="utf-8") + rows})
+        for update in rk.UPDATES:
+            log("")
+            screen, files = go("start", update, near)
+            text = body(files, "look backs, open and due")
+            assert "No look back is due." in text and "Columns: row,kind,when" in text and "LOOK BACK" not in screen and "_had" not in "\n".join(files.values()), update
+            assert "# One storm changes nothing" in body(files, "the columns you will write"), "its rules are its header"
+            assert "2026-12-23,alta,12" in body(files, "newest morning")
+            log(BEFORE.format("2026-12-24"))
+            screen, files = go("start", update, near)
+            assert "OPEN setup, Alta, reports 2026-12-21 to 2026-12-24" in body(files, "look backs, open and due") and "LOOK BACK" not in screen, "tomorrow's report is still to come"
+
+            log(BEFORE.format("2026-12-23"))
+            screen, files = go("start", update, near)
+            text = "\n".join(files.values())
+            assert "DUE setup, Alta, reports 2026-12-21 to 2026-12-23" in body(files, "look backs, open and due"), update
+            assert "2026-12-23,alta,12" not in text and "2026-12-23,alta,12" not in screen, (update, "today's report, before the first half is settled")
+            assert ("LOOK BACK DUE: Alta" in screen) == ("ran read_kit _had 2026-12-18 13:50" in text) == (update != "overnight"), "the morning's work, or that of the one doing the morning's"
+            if update == "morning":
+                assert screen.index("### Dispatch first") < screen.index("BEFORE YOU OPEN ANY RESORT REPORT") < screen.index("Then the browser pages")
+            files = go("runs", update, near)[1]
+            assert "2026-12-23,alta,12" in body(files, "held back for the look back"), "and nothing is lost"
+        log(BEFORE.format("2026-12-23") + "after,setup,2026-12-23 10:00,Alta,2026-12-21,2026-12-23,,,,that way,yes,yes,none,fine,opus-5.6/morning\n")
+        screen, files = go("start", "afternoon", near)
+        assert "LOOK BACK" not in screen and "2026-12-23,alta,12" in "\n".join(files.values()), "settled"
+        put(near, {"live/lookbacks.csv": "row\nx\n"})
+        screen, files = go("start", "morning", near)
+        assert "which look backs are due: FAILED" in screen and "before you open any report" in screen and "card method" in "\n".join(files.values())
+
+
+def test_the_runs_we_had():
+    """The setup's pages as they stood when the row was written: no run from after it, none too fresh to have been in, none days old."""
+    import setup_table as st
+    row = {"trough": None, "low": None, "jet": [90, 0], "dir": 270, "kt": 20, "c": -9.0, "moist": "dry", "in": 0.0}
+    one = lambda model, run: json.dumps({"run": run, "model": model, "places": {c: [{"h": h, **row} for h in (12, 24)] for c in st.PLACES}})  # noqa: E731
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+        far = pathlib.Path(t) / "far"
+        far.mkdir()
+        git("init", "-q", "-b", "runs-2026-27", cwd=far)
+        put(far, {f"runs/setup_{m}/{x}.json": one(m, x) for m, runs in (("ecmwf", ("2026121512", "2026121812", "2026121900")), ("gfs", ("2026121712", "2026121800", "2026121812"))) for x in runs})
+        git("add", "-A", cwd=far)
+        git("commit", "-qm", "runs", cwd=far)
+        real, rk.rp.git = rk.rp.git, lambda *a, **k: far.as_uri()
+        try:
+            def page(at):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    code = rk.main(["_had", at])
+                return code, out.getvalue()
+            code, text = page("2026-12-18 13:50")      # 20:50z
+            assert code == 0 and "Runs: European 12z 12/18; American 12z 12/18." in text, text
+            assert "since 12z 12/17" in text and "12z 12/15" not in text and "12/19" not in text.split("## ")[0], text
+            assert "Runs: American 00z 12/18" in page("2026-12-18 11:00")[1], "a 12z run isn't in at 18z"
+            code, text = page("2026-12-01 13:50")
+            assert code == 1 and "can't tell" in text
+        finally:
+            rk.rp.git = real
 
 
 def test_newer():
