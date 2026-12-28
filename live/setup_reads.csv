@@ -4,3 +4,5 @@
 # issued, time: MT. site: CLN, JHRV, or for a Colorado storm the scored resort with the most of ours (STORM, CABTP, SCEC2, CO070, SMASS). snow_from, snow_to: our number's biggest two report mornings in a row. number: our most likely over those two then, inches (a row over more mornings: split by NBM's shares).
 # lean: over, under or right (no lean). sure: 1 a hunch, 2 fairly, 3 very. why: under 20 words, what in the setup says so. writer: as in live/forecasts.csv.
 issued,time,site,snow_from,snow_to,number,lean,sure,why,writer
+2026-12-28,04:36,CLN,2027-01-02,2027-01-03,14,under,1,single runs pinch a low off to the southwest Saturday; brief weak northwest wind behind; little water,opus-5.6/scan
+2026-12-28,04:36,STORM,2027-01-03,2027-01-04,11,right,1,families part on the low over Nebraska or Texas; our number already sits between them,opus-5.6/scan
