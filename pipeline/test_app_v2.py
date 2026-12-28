@@ -225,6 +225,7 @@ def test_each_part_of_the_story_plays_its_own_days():
     # out of order, a weekday beside its own date, yesterday's name, and the turn of the year
     assert run({"overall": "The big one is Saturday.\n\nBefore that, a little Wednesday.\n\nSunday dropped 3 inches.\n\nThen by Monday morning, January 4, it clears."}) == [
         ["Saturday", "2027-01-02T12", "2027-01-03T12"], ["Wednesday", "2026-12-30T12", "2026-12-31T12"], None, None]    # Jan 4 is past the end of our own numbers here
+    assert run({"overall": "Snow Saturday night into Sunday."}) == [["Sat to Sun", "2027-01-02T12", "2027-01-04T12"]]                            # yesterday's name, but beside the day before it
 
 
 def test_every_day_shows_its_reasons_on_a_phone():

@@ -242,7 +242,7 @@ function daysIn(text) {
   for (const m of text.matchAll(new RegExp(`\\b(${month})\\.? (\\d{1,2})\\b|New Year['’]s (Day|Eve|morning)|\\b(${names.join("|")})\\b(?!['’]s|(?: morning| afternoon| evening| night)?,? (?:${month})\\b)`, "g"))) {
     if (m[1]) out.push(nearYear(`${String(MONTHS.indexOf(m[1].slice(0, 3)) + 1).padStart(2, "0")}-${m[2].padStart(2, "0")}`));
     else if (m[3]) out.push(nearYear(m[3] === "Eve" ? "12-31" : "01-01"));
-    else if (names.indexOf(m[4]) < 6) out.push(plus(D.today, names.indexOf(m[4])));
+    else if (names.indexOf(m[4]) < 6 || out.includes(plus(D.today, 5))) out.push(plus(D.today, names.indexOf(m[4]))); // yesterday's name is six days out only beside the day before it
   }
   return out.filter((d) => d >= D.today && d < plus(D.today, 40));
 }
@@ -310,7 +310,9 @@ function picks() {
     /* the days beside a number are the ones it covers: a morning of ours we can't split out is left to the models, not counted as none */
     one = (c, a, b, home) => {
       const L = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours" && m.v > 0);
-      return { c, home, v: L.length ? L.reduce((t, m) => t + m.v, 0) : null, when: L.length ? (home ? `by the ${md(L.at(-1).d)} report` : `${days2(L[0].d, L.at(-1).d)} reports`) : "No snow of ours in this stretch" };
+      /* none of ours: 0" when the models we start from are dry too, a dash when we truly have no number */
+      if (!L.length) return { c, home, v: (over(c, "nbm", a, b) ?? 9) < 0.5 ? 0 : null, when: `${days2(a, b)} reports` };
+      return { c, home, v: L.reduce((t, m) => t + m.v, 0), when: home ? `by the ${md(L.at(-1).d)} report` : `${days2(L[0].d, L.at(-1).d)} reports` };
     },
     co = SITES.filter((c) => MTN[c].region === "colorado")
       .map((c) => one(c, firstMorning(), end, true))
@@ -318,10 +320,28 @@ function picks() {
   return [...(x ? x.sites.filter((c) => MTN[c].region !== "colorado") : ["CLN", "JHRV"]).map((c) => one(c, from, to)), co];
 }
 const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MTN[k.c].slug}"><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b><span>${esc(NAME(k.c))}<small>${esc(k.v == null ? "no number of ours yet" : k.when)}</small></span></a>`).join("")}</div>`;
+/* Each call with its reason beside it, never behind a press (Aybars): our own sentence for it, and for a trip still being weighed how its case opens.
+   A first sentence that only lists inches is left to the numbers above. */
 const callRows = () =>
   ahead()
     .slice(0, 3)
-    .map((x) => `<a class="x-callrow" href="#chase"><span class="sign ${x.call || "none"}">${x.call || "Later"}</span><span><b>${esc(x.where)}, ${esc(x.when)}</b><small>${esc(decideWord(x) || cap(x.tier || ""))}${x.open ? ". See the whole case" : ""}</small></span></a>`)
+    .map((x) => {
+      const [one, more] = sentence(tidy(x.text || "")),
+        why = (one.match(/\d"/g) || []).length > 1 && more ? sentence(more)[0] : one,
+        d = decideWord(x);
+      return `<a class="x-callrow" href="#${x.open ? "case" : "chase"}"><span class="sign ${x.call || "none"}">${x.call || "Later"}</span><span><b>${esc(x.where)}, ${esc(x.when)}</b>${why ? `<span class="why">${inline(cap(why))}</span>` : ""}${x.open ? `<span class="why">${inline(cap(leads(x.take[0])))}</span>` : ""}${d ? `<small>${esc(d.replace(/[.]?$/, "."))}</small>` : ""}</span></a>`;
+    })
+    .join("");
+/* a paragraph's bold opening and the sentence after it, or its first sentence */
+const leads = (p) => {
+  const [a, b] = sentence(p);
+  return /^\*\*[^*]+\*\*$/.test(a) || a.length < 45 ? `${a} ${sentence(b)[0]}`.trim() : a;
+};
+/* A trip still being weighed keeps its whole case on Home, whatever our call, until it is settled (Aybars, Dec 28 2026). Its numbers are on the storm chasing page. */
+const caseHome = () =>
+  ahead()
+    .filter((x) => x.open)
+    .map((x, i) => `<section class="band x-case"${i ? "" : ' id="case"'}><h2>Still being weighed: ${esc(x.where)}</h2><p class="sub">${esc(x.when)}${x.call ? `. Our call is ${x.call}` : ""}. ${esc(decideWord(x).replace(/[.]?$/, "."))}</p><div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}</div><p class="row"><a class="btn" href="#choice${i || ""}">The numbers behind it, morning by morning</a></p></section>`)
     .join("");
 const headline = () => inline(D.overview.headline || opening(D.overview.overall));
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
@@ -494,6 +514,7 @@ function storyHome() {
   <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
   <div class="tale">${partsHtml(C, "How it plays out")}<p class="small x-whose">${WHOSE()}</p></div></section>
+  ${caseHome()}
   ${movedLine()}
   <section class="band" id="days15">${mornings15()}</section>${after15()}`;
 }
