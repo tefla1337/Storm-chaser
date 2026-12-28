@@ -25,6 +25,10 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `{mountain: {"d": date, "r": {run: g|p|o|h|c}}}`: groomed, partly groomed, open and not groomed, partly open, closed. The page reads it beside
   itself and falls back to the copy in `data.json`. A list that fails, uses a word it doesn't know or shows nothing open is named on stderr, and that mountain keeps
   the entry already in the output file, so run it over the last good copy.
+- **Closed runs in the ski plan** (Dec 28 2026, Aybars's yes): the newest list counts until it is over 7 days old. A closed run may be back if it was open in the 7 days
+  before the list, or is on hold or expected: it stays in the scores, the plan starts somewhere open and names it under "May be back" or "May still open". Any other closed
+  run is left out, and the plan says so. A list read at 11 am or later settles its own day. The site's `status.json` gives `seen` (last open day), `wait` and `at`, from
+  `pipeline/app_runs.py` on `main`; without them every closed run is left out. The safety line looks at every steep run, open or not. Undo: revert the one commit.
 - **How it is made** (`make/`, in order): terrain and runs `get`, `run`, `extend`, `hi`, `hi2`; wind `wind2` (the average
   of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
   `rates`; trees beside runs `lined.py --write` (after `rates.py --write`); then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
@@ -41,6 +45,12 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
 Hold the view still and the page draws it again up to 96 times (48 on phones) and averages: real shade, clean edges. Computers draw up to 28 squares of fine ground instead of 12, phones 7
 instead of 4, far ones lighter. Expected snowfall is drawn from the inches, with the inches on the edges; the numbers are the same. A run's line is striped orange and black where the ground
 under it falls 20 feet or more. How, timings and traps: `make/look/sharp/LOG.md`. Undo: revert the one commit; the ground files work with the older page too.
+
+## Faster to full detail (Dec 28 2026, Aybars's yes)
+Squares of finer ground are prepared by helpers beside the page (`maps/square.js`), up to 8 at once, 2 on phones: full detail in about 1 to 4 seconds on a computer, not 3 to 13, and about
+half the wait on Aybars's iPhone. Computers now go up to 40 squares, not 28, with 3D rock on 32, not 18. The picture, the plans and the numbers are the same. `?plain=1` opens the older way, which
+also takes over by itself if the helpers fail. `maps/square.js` holds copies of the page's own steps: **change both, and raise `?v=`**. How, timings and limits: `make/look/squares/README.md`.
+Undo: revert the merge of PR 349.
 
 ## Checked against the real mountains (Dec 27 2026)
 Aybars asked for the maps to be checked against real terrain. What changed in `maps/`:

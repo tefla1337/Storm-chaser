@@ -1,5 +1,5 @@
-# Squares prepared away from the page, several at once (Dec 27 2026). TEST COPY, not live
-Aybars asked if the maps could be 10 times faster with more detail. Goes live only on a yes.
+# Squares prepared away from the page, several at once (Dec 27 2026; live since Dec 28 2026)
+Aybars asked if the maps could be 10 times faster with more detail, tried a private copy on a phone, and said yes on Dec 27. Undo: revert the merge of PR 349.
 
 ## Where the time went (RTX 3090, Ryzen 5800X3D, Chrome, files from this computer, 1400 x 900)
 Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to full detail was: 10 to 13 s after flying to a steep spot, one square after another on the page's own thread, with freezes of 0.5 to 0.9 s. The download was a small part (23 MB; 12.8 s at 100 Mbit/s against 10.4 to 11.5 s with none).
@@ -12,7 +12,7 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 - The old way stays in the page: `?plain=1`, a browser without workers, or a worker that fails, doesn't start in 15 s or doesn't answer in 80 s. That ends all the workers and brings back the old limits (28, 22, 18). Tested with workers made silent and with a `square.js` that never came: full detail came back in both. The workers start with the first square, so a page without the map (`?embed=1`) starts none.
 
 ## Run
-`python patch.py <page in> <page out>` ; every edit must match exactly once. Made on storm-maps ebf83be2. `mkcopy.py` makes the private test copy.
+`python patch.py <page in> <page out>` ; every edit must match exactly once. The live page is storm-maps 2d6d5515 with this patch, which is in `maps/index.html` now: running it again on that page stops at the first edit. `mkcopy.py` makes the private test copy.
 **The steps in square.js are copies of load(), finer(), cliffs() and relief() in the page. Change both.** Raise `?v=` in patch.py when square.js changes.
 
 ## Measured
@@ -32,3 +32,7 @@ Going back to Tower Three: 0.1 s today, 1.5 s new. Not a slowdown: at phone size
 An earlier test loaded the page anew for each step and crashed right after today's way had finished. Seen once, cause not proven. (The next test's restart was Aybars reloading by mistake.)
 Memory at phone size on the computer: page 0.80 GB at most today, 0.85 GB new; graphics 1.38 and 1.35 GB. It does not grow over 20 views.
 Tested without errors: quick switches between all seven maps, snow depth, photo, lost graphics chip, workers failing.
+
+## Checked again on the ski plan change (Dec 28 2026, storm-maps 2d6d5515)
+All seven maps at a steep spot, computer size, full detail before and after: Jackson 12.3 and 2.5 s, Alta/Snowbird 12.8 and 3.5, A-Basin 5.6 and 1.5, Highlands 9.0 and 2.0, Steamboat 10.2 and 2.4, Winter Park 6.4 and 2.2, Copper 3.1 and 1.1. At most 0.004% of dots differ by more than 8 of 255.
+Ski plans: 112 small versions (seven maps, four hours, today and three days and winds picked by hand) say word for word what the page before said.
