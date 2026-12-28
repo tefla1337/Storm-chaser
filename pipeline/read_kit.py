@@ -17,6 +17,7 @@ a candidate for the trial once the provisional call is written down, with none t
 WHAT FAILED OR IS STALE is named on the screen, and in the file where it would have stood; the rest goes on. Every step that uses the network has a time limit, and all together TOTAL seconds. Steps that
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
 WHAT IS DUE, by SCAN.md's own conditions: `watch` = a region has a GO or WATCH ahead (app_data.decisions()); `open` = that, or a Tier 1 or 2 bullet under its Ahead that isn't a SKIP or ruled out.
+The two pages of "The setup" come every time: whether it covers a storm can hang on today's draft, which no row has yet.
 No section of our words dated today (the overnight update was missed): a morning or afternoon gets the overnight's whole list.
 Needs only Python, git and what the scripts themselves need. Git Bash on Windows too: UTF-8 everywhere, no shell.
 """
@@ -48,10 +49,10 @@ SMALL = 28000      # bytes a file, with --small
 TOTAL = 500        # seconds for a whole stage: the Bash tool stops a command at 600
 PAGES = ("flow", "plumes", "obs", "site", "experts")
 STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branches")
-CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing")
+CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing", "setup_reads")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
 PATTERN = ("PMDEPD", "PMDMRD")
-OUR_ROWS = ("the columns you will write, and each file's last 2 rows", "live/decisions.csv, every row")       # their rows quote HRRR, the RRFS, the CAIC WRF or the three-way average
+OUR_ROWS = ("the columns you will write, and each file's last 3 rows", "live/decisions.csv, every row")       # their rows quote HRRR, the RRFS, the CAIC WRF or the three-way average
 GATE = "with a candidate for the short-range trial, once the provisional call is written down; with none, together with the rest"
 
 
@@ -318,8 +319,9 @@ def our_side(kit, update, today):
 
 
 def columns(root, f):
-    rows = [x for x in read(root, f"live/{f}.csv").splitlines() if not x.startswith("#")]
-    return "\n".join([f"--- live/{f}.csv", rows[0], *rows[1:][-2:]])
+    text = read(root, f"live/{f}.csv").splitlines()
+    rows, rules = [x for x in text if not x.startswith("#")], [x for x in text if x.startswith("#")] if f == "setup_reads" else []      # its rules are its header (SCAN.md, "The setup")
+    return "\n".join([f"--- live/{f}.csv", *rules, rows[0], *rows[1:][-3:]])
 
 
 def newest_reports(root):
@@ -427,6 +429,17 @@ def fetch(kit, branches):
 def top_of(card):
     """The scorecard's snow table and its water table."""
     return card.split("\n### ", 1)[0].rstrip() + "\n\n" + between(card, "## Water at SNOTEL", "#").rstrip()
+
+
+def setup(kit, path):
+    """A page of the weather setup. It says itself which model's run is OLD or MISSING: named on the screen too."""
+    def make():
+        text = show(kit.root, "flow", path).decode("utf-8", "replace")
+        gone = [x for x in re.split(r"; |\. |\n", text.replace("Runs: ", "")) if re.search(r"\*\*OLD\*\*|\bMISSING\b", x)]
+        if gone:
+            kit.bad.append(f"`flow` {path}: {'; '.join(gone).replace('**', '').rstrip('.')}")
+        return text
+    kit.step(f"`flow` {path}", make)
 
 
 def discussions(kit, update, everything):
@@ -541,6 +554,8 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.page("flow", "latest/similar.md")
     else:
         kit.not_due("`flow` latest/similar.md", "no open Alta window")
+    for p in ("setup", "setup_lows"):
+        setup(kit, f"latest/{p}.md")
     if plume:
         kit.page("plumes", "latest/alta.md")
     else:

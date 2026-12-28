@@ -25,7 +25,7 @@ STUBS = ("read_parts", "read_kit", "hold_out", "app_radar", "owed", "three_way",
 RUN = "2026122312"
 PAGES = {
     "flow": {"manifest.json": json.dumps({"flow_status": {m: {"run": RUN} for m in rk.MODELS.values()}}), "latest/hours.md": "hours page HRRR",
-             **{f"latest/{x}.md": f"{x} page" for x in ("trend", "summary", "nbm", "nws", "cold_calm", "similar")}},
+             **{f"latest/{x}.md": f"{x} page" for x in ("trend", "summary", "nbm", "nws", "cold_calm", "similar", "setup", "setup_lows")}},
     "plumes": {"manifest.json": json.dumps({"products": {p: {"latest_by_site": {"CLN": RUN, "JHRV": RUN}} for p in ("ens", "rrfs")}}), "latest/alta.md": "alta page", "latest/lake-effect.md": "lake page",
                **{f"{p}/{RUN}/{c}.png": "picture" for p in ("ens", "rrfs") for c in ("CLN", "JHRV")}},
     "obs": {"latest/obs.md": "obs page", "latest/scorecard.md": "# Forecast scorecard\nsnow table\n\n### More\nlower down\n\n## Water at SNOTEL (diagnostic)\nwater table\n\n### Yet more\nlowest"},
@@ -190,7 +190,7 @@ def test_start_reads_whole():
             assert [x for x in SCAN.split("\n") if x][-1] in scan and set(filter(None, SCAN.split("\n"))) <= set(lines), "SCAN.md is there to its last line"
             order = [screen.find(x) for x in ("### Wait for the runs", "READ EVERY FILE")]
             assert {"overnight": 0 < order[0] < order[1], "afternoon": 0 < order[1] < order[0], "morning": order[0] == -1 and "### Dispatch first" in screen}[update], update
-        assert rk.columns(near, "timing").count("\n") <= 3 and "#" not in rk.columns(near, "timing").split("\n", 1)[1][:1], "a comment is not a row"
+        assert rk.columns(near, "timing").count("\n") <= 4 and "#" not in rk.columns(near, "timing").split("\n", 1)[1][:1], "a comment is not a row"
 
 
 def test_a_missed_update_is_said():
@@ -279,7 +279,7 @@ def test_start_outlives_a_missing_file():
 
 def test_one_missing_or_empty_input_stops_nothing():
     """Each file of ours the kit reads, gone and then empty: both stages write their files, with the pages after it still there."""
-    own = ["live/states.md", "live/overview.md", "live/reported.csv", "live/forecasts.csv", "live/decisions.csv", "live/experts.csv", "live/season-2026-27.md", "pipeline/obs.json", "pipeline/experts.json", "TODO.md"]
+    own = ["live/states.md", "live/overview.md", "live/reported.csv", "live/forecasts.csv", "live/decisions.csv", "live/experts.csv", "live/setup_reads.csv", "live/season-2026-27.md", "pipeline/obs.json", "pipeline/experts.json", "TODO.md"]
     with repo() as (near, _):
         real, kept = (rk.run, rk.pull, rk.fetch, rk.show), {}
         go("runs", "morning", near)      # the branches are here now
@@ -381,6 +381,33 @@ def test_only_what_is_due():
     with repo(inputs=line.replace("GEFS 12/23 12z", "GEFS 12/23 06z", 1)) as (near, _):
         names = heads(go("runs", "morning", near)[1])
         assert all(x in names for x in ("trend.md", "climo.md", "cold_calm.md", "similar.md", "RRFS")) and "latest/alta.md" not in names
+
+
+def test_the_setup_is_always_there():
+    """Its two pages at every update, a storm of ours or none, in the files read at once; its log's rules and last three rows (one a place) before the runs."""
+    line = "Inputs as issued: IFS 12/23 12z; AIFS 12/23 12z; GEFS 12/23 12z; AIGEFS 12/23 12z; WN2 12/23 12z; Utah ensemble 12/23 12z."
+    with repo(watch=False, inputs=line) as (near, far):
+        with (near / "live/setup_reads.csv").open("a", encoding="utf-8", newline="\n") as f:
+            f.write("".join(f"2026-12-2{n},13:30,CLN,2026-12-27,2026-12-28,8,over,1,guess {n},opus-5.6/afternoon\n" for n in range(4)))
+        git("commit", "-qam", "guesses", cwd=near)
+        for update in rk.UPDATES:
+            text = body(go("start", update, near)[1], "the columns you will write")
+            assert "issued,time,site,snow_from" in text and "# lean: over, under or right" in text, update
+            assert re.findall(r"guess \d", text) == ["guess 1", "guess 2", "guess 3"], (update, text)
+            files = go("runs", update, near)[1]
+            plain = {k: v for k, v in files.items() if not k.startswith("short-range")}
+            assert body(plain, "latest/setup.md").strip() == "setup page" and body(plain, "latest/setup_lows.md").strip() == "setup_lows page", update
+
+        # the branch has one page, and that one says a run is old; the other isn't there yet
+        page = "# The weather setup (generated)\n\nRuns: European 00z 12/21 **OLD**; the other model is MISSING. One run of each: a story.\n\nrest of it"
+        git("checkout", "-q", "flow", cwd=far)
+        put(far, {"latest/setup.md": page})
+        git("rm", "-q", "latest/setup_lows.md", cwd=far)
+        git("commit", "-qam", "later", cwd=far)
+        screen, files = go("runs", "overnight", near)
+        bad, text = screen.split("MISSING, STALE OR BROKEN")[1].split("Not due")[0], "\n".join(files.values())
+        assert "`flow` latest/setup.md: European 00z 12/21 OLD; the other model is MISSING\n" in bad and "`flow` latest/setup_lows.md: FAILED" in bad, bad
+        assert "rest of it" in text and "!! `flow` latest/setup_lows.md" in text and "alta page" in text and "nbm page" in text
 
 
 def test_newer():
