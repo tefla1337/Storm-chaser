@@ -431,6 +431,48 @@ def test_overview_drops_off_when_it_is_old():
     assert ad.overview(ROOT / "nowhere", day, "2026-12-22") == {"overall": None, "ai": None}
 
 
+DAYS = """<!-- days: 2026-12-26 to 2026-12-27 -->
+It snowed.
+
+<!-- days: 2026-12-28 to 2026-12-29 -->
+The Rockies go quiet.
+Still quiet.
+
+Colorado stays dry all week.
+
+<!-- days: 2027-01-02 to 2027-01-03; hangs on -->
+It hangs on the trough."""
+
+
+def test_the_days_each_paragraph_covers():
+    d, day = temp_main(), dt.date(2026, 12, 28)
+    def read(text):  # noqa: E306
+        (d / "live" / "overview.md").write_text(f"intro\n\n## Overall (2026-12-28, morning)\n{text}\n\n## Utah (2026-12-28, morning)\nSnow. <!-- note -->\n", encoding="utf-8")
+        return ad.overview(d, day, "2026-12-28")
+    got, plain = read(DAYS), "It snowed.\n\nThe Rockies go quiet.\nStill quiet.\n\nColorado stays dry all week.\n\nIt hangs on the trough."
+    assert got["overall"] == plain and got["utah"] == "Snow." and ad.story(DAYS)[2] == []
+    assert got["story"] == [{"from": "2026-12-26", "to": "2026-12-27", "hangs": False, "text": "It snowed."},
+                            {"from": "2026-12-28", "to": "2026-12-29", "hangs": False, "text": "The Rockies go quiet.\nStill quiet."},
+                            {"from": None, "to": None, "hangs": False, "text": "Colorado stays dry all week."},
+                            {"from": "2027-01-02", "to": "2027-01-03", "hangs": True, "text": "It hangs on the trough."}]
+    # a line apart from its paragraph, or right under the one before
+    assert read(DAYS.replace("-->\n", "-->\n\n").replace("\n\n<!--", "\n<!--")) == got
+    # none at all: as before, to the byte
+    assert ad.story("A.\n\n\nB -> C.  \nDays: a few.") == ("A.\n\n\nB -> C.  \nDays: a few.", [], []) and read(plain) == {k: v for k, v in got.items() if k != "story"}
+    # one that can't be read never shows, and takes no other paragraph with it
+    line = "<!-- days: 2026-12-28 to 2026-12-29 -->"
+    for bad in ("<!-- days: 2026-12-32 to 2026-12-33 -->", "<!-- days: 2026-12-29 to 2026-12-28 -->", "<!-- days: Monday to Tuesday -->", "<!-- 2026-12-28 to 2026-12-29 -->", "<!-- days: 2026-12-28 to 2026-12-29",
+                "<!- days: 2026-12-28 to 2026-12-29 ->", "days: 2026-12-28 to 2026-12-29 -->", "<-- days: 2026-12-28 to 2026-12-29 -->", "days: 2026-12-28 to 2026-12-29", "<!-- days: 2026-12-28 to 2026-12-29; maybe -->"):
+        x = read(DAYS.replace(line, bad))
+        assert x["overall"] == plain and x["story"][1] == {"from": None, "to": None, "hangs": False, "text": "The Rockies go quiet.\nStill quiet."}, (bad, x)
+        assert x["story"][::3] == got["story"][::3] and len(ad.story(DAYS.replace(line, bad))[2]) == 1, bad
+    assert read("<!-- days: soon -->\nIt snowed.") == {"overall": "It snowed.", "pm": False, "mid": True, "ai": None, "utah": "Snow."}
+    assert len(ad.story(line + "\n" + DAYS)[2]) == len(ad.story(DAYS + "\n\n" + line)[2]) == 1, "a line with no paragraph is named"
+    read(DAYS)
+    page = ad.build(d, NoGit(), dt.datetime(2026, 12, 28, 20, tzinfo=dt.timezone.utc), d, online=False)
+    assert page["overview"]["story"] == got["story"] and "<!-" not in json.dumps(page)
+
+
 def test_overview_sections_and_a_heading_it_does_not_know():
     d = temp_main()
     f = d / "live" / "overview.md"

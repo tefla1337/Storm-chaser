@@ -366,15 +366,24 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 
 **Overall:**
 
+> <!-- days: 2026-12-24 to 2026-12-26 -->
 > Christmas delivered where northwest flow usually delivers. Rendezvous Bowl picked up 14" of light, dry snow over Friday and Saturday's reports in light wind, and that's the best skiing in the region this weekend. Alta got 4" and Snowbird 3" of fluff on a settled base, Steamboat got 3", and I-70 an inch or two. One more weak wave comes through tonight. It should be good for another 3" or so at Jackson by Sunday morning, and not much anywhere else.
 >
-> After that it shuts off for a few days. Monday is the day to be outside, with sun everywhere and the lightest wind of the week, and Tuesday stays mild and mostly dry.
+> <!-- days: 2026-12-27 to 2026-12-29 -->
+> After that the Rockies get a few quiet days while California's next storm comes ashore. Monday is the day to be outside, with sun everywhere and the lightest wind of the week, and Tuesday stays mild and mostly dry.
 >
+> <!-- days: 2026-12-30 to 2027-01-01 -->
 > Then it gets interesting. California takes the brunt of a run of atmospheric rivers, and what makes it past the Sierra reaches Utah and the Tetons on Wednesday. I'm not in love with that first wave. It comes in warm and windy out of the southwest, with snow levels around 6,000 to 7,000 feet, so what falls at Alta will be dense, and the European cut it in half overnight. I have 9" at Alta and 11" at Jackson by New Year's morning.
 >
+> <!-- days: 2027-01-02 to 2027-01-03 -->
 > The one I care about is Saturday, January 2. It's colder, it grew overnight, and just about every model has it. I have 16" at Alta over Saturday and Sunday's reports, and it lands on top of that dense layer, which is the right order. It's also the first real storm of the year for Colorado: about 12" at Steamboat by Monday the 4th and 9" at Snowmass, and maybe a good Sunday on I-70, though I don't have a number there yet.
 >
+> <!-- days: 2027-01-02 to 2027-01-03; hangs on -->
 > So this comes down to Sunday, January 3, and where to be for it. I'm watching whether the storm comes inland in one piece, which keeps it cold and snowy for us, or breaks off to the south, which would favor southern Utah and southern Colorado. Monday's runs should tell us a lot.
+
+**What changed** (just the why, by [its row](#the-web-apps-overview)):
+
+> Evan Thayer, OpenSnow's Utah forecaster ([the post](https://opensnow.com/dailysnow/utah/post/46014)), and Jim Steenburgh, who writes the Wasatch Weather Weenies blog ([the post](https://wasatchweatherweenies.blogspot.com/2026/12/return-of-southern-track-storms.html)), both see a real chance that the January 2 storm slides south of Alta. I kept Alta at 14" because I'd already come down from 16" overnight for the same reason, and the newest NBM run held steady. A stronger NBM run took A-Basin and Copper up an inch. No other snow numbers moved.
 
 **A trip** (any bed and the parking sentence come after it):
 
@@ -499,8 +508,8 @@ The page gives each day a word by code (great, good, OK, rough), new snow includ
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
-| `## What changed (YYYY-MM-DD)` | 35, one sentence | This update against the last | **Why** it changed, or what kept it where it was. The page lists every number and call that moved right below, so never repeat those. Do name a best day newly named or withdrawn inside a call that stands: the list leaves it out. Never "no call changed" |
-| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`PMDEPD`; it starts at day 3, so nothing on the coast now) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
+| `## What changed (YYYY-MM-DD)` | 80, two to four plain sentences | This update against the last; for a post, its `url` in `live/experts.csv` | **Why** things moved, like [the model](#the-voice). A view shifted and our number didn't: say it held, and why. A forecaster by name, with who that is and a link to the post, never "both Utah forecasters". Last, when it's true: no other snow numbers moved. The page lists every number and call that moved right below, so don't go through them; do name a best day newly named or withdrawn inside a call that stands, which that list leaves out |
+| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`PMDEPD`, from day 3; before that, `QPFHSD` below) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
 | `## Overall (YYYY-MM-DD)` | 350 (aim for 250 to 300), in three to five paragraphs | The three states; `live/reported.csv` | The whole story, told once, in [its shape](#overall-its-shape) |
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
@@ -529,9 +538,10 @@ Otherwise give a stretch ("around New Year's"). Days 14 and 15, and the AI ensem
 
 It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days.
 
-**Rules** (every section but the AI and 15-day ones; Overall keeps only those marked †; What changed may name a call)
+**Rules** (every section but What changed, which goes by its row and the copyright rule, and the AI and 15-day ones; Overall keeps only those marked †)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
 - † No GO, WATCH or SKIP and no news about our calls ("No call changed").
+- † **Quiet or snowy where?** By region ("the Rockies"; "Utah, the Tetons and Colorado"), never a bare "it shuts off". A neighbor's storm on the map the same days (the Sierra, the Cascades, British Columbia, the Southwest) gets a clause, not a list of places: "The Rockies get two quiet days while California's next storm comes ashore." For the next three days that clause comes from WPC's snow discussion, its Western part (`curl -s "https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=QPFHSD&limit=1&fmt=text"`); not read, and no other source has it: leave the clause out.
 - † Days by name. Past a week, add the date once ("Wednesday, December 30").
 - † No run times, member counts, station codes or model names (Long range may say "the European and American models"; Overall may name one that changed the story, and the ones that part in [the setup](#the-setup)).
 - Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
@@ -551,6 +561,11 @@ Plain paragraphs in [the voice](#the-voice), no bold, labels or list (the early 
 4. What it means for him, and when we'll know more. An open trip gets a sentence at most; one already a SKIP or ruled out isn't mentioned.
 
 Inches are our own numbers or snow already fallen.
+
+**The days line.** The new app plays each paragraph on a map, so right above each one goes a line no page shows: `<!-- days: 2026-12-28 to 2026-12-29 -->`. Mountain calendar days, first and last included, when the weather happens and not the report mornings; none more than 15 days away.
+- Each line starts the day after the one before it ends: no gap, no overlap. The first may cover days already past.
+- What a storm hangs on repeats days already told: `<!-- days: 2027-01-01 to 2027-01-03; hangs on -->`. It sits outside that count.
+- Any other paragraph about the same days again, or about none, gets no line.
 
 ##### Standings for the states
 Take the first line whose whole test the state's detail meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (overnight and morning: that day; afternoon: the next), not about a call. A second line that fits goes in the sentences.
@@ -655,7 +670,7 @@ With every row and word written, in this order:
 
 ### Write step 8: final message
 His phone shows the first line. In this order:
-1. A GO or a new WATCH, if there is one: call, place, day. Then the What changed sentence (morning: [its own](#the-morning-update)).
+1. A GO or a new WATCH, if there is one: call, place, day. Then what changed, in one sentence with no link (morning: [its own](#the-morning-update)).
 2. The Headline (afternoon: the Next ski day's first sentence for each state that has one).
 3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force. The [parking sentence](#an-open-trip-told-in-paragraphs) too. **In the morning update of a Sunday whose 3 pm release covers Alta days** of an open window, or of a Utah trip in the season note (storm or not), it opens the message instead, behind only a GO or a new WATCH.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`.
