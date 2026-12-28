@@ -255,7 +255,8 @@ const howMany = (n) => ["none", "one", "two", "three", "four", "five", "six", "s
 /* The updates sort trips into tiers, a word that means nothing on the page: say what each one is. */
 const TIERS = { 1: "longer trip", 2: "short chase", 3: "day trip" };
 const plainly = (x) => (typeof x === "string" ? x.replace(/ \((?:under|see|in) (?:Utah|Colorado|Wyoming)\)|[;,] the next 15 days section has more/g, "").replace(/\bTier ([123])\b( trip\b)?/g, (_, n) => TIERS[n]) : Array.isArray(x) ? x.map(plainly) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, plainly(v)])) : x);
-/* The update's "Ahead" rows (app.json brief.rows) with their days and places read out of "Thu 12/31 – Sun 1/3" and "Alta, or Jackson". */
+/* The update's "Ahead" rows (app.json brief.rows) with their days and places read out of "Thu 12/31 – Sun 1/3" and "Alta, or Jackson".
+   open: a trip with paragraphs, still being weighed. Under a SKIP they are its second opinion alone, which stays until the trip is settled (pipeline/SCAN.md, "The second opinion"). */
 const WHEREIS = { CLN: /alta|snowbird/i, JHRV: /jackson/i, STORM: /steamboat/i, CABTP: /winter park/i, CO070: /copper/i, SCEC2: /a-basin|arapahoe/i, SMASS: /snowmass|aspen|highlands/i };
 function ahead() {
   const near = ([, m, d]) => {
@@ -267,7 +268,7 @@ function ahead() {
     .filter((x) => x.when)
     .map((x) => {
       const days = [...x.when.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(near);
-      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), take: x.take || [x.shoes, x.for, x.against].filter(Boolean), open: !!(x.take?.length || x.for || x.against || x.shoes) && x.call !== "SKIP" };
+      return { ...x, first: days[0], last: days.at(-1), sites: Object.keys(WHEREIS).filter((c) => WHEREIS[c].test(x.where)), take: x.take || [x.shoes, x.for, x.against].filter(Boolean), open: !!(x.take?.length || x.for || x.against || x.shoes) };
     })
     .filter((x) => x.first && !(x.call === "SKIP" && x.first <= asOf())); // a trip passed over is no decision any more once its days have begun
 }
@@ -276,7 +277,7 @@ function home() {
     rows = ahead(),
     trips = rows.filter((x) => x.open),
     top = topAll();
-  const to = (x) => (x.open ? `choice" data-jump="choice` : STORMS.find((s) => shared(s, x)) && x.call !== "SKIP" ? STORMS.map((s) => [shared(s, x), s.id]).sort((a, b) => b[0] - a[0])[0][1] : x.sites[0] ? MTN[x.sites[0]].slug : "mountains"),
+  const to = (x) => (x.open ? ((n) => `choice${n}" data-jump="choice${n}`)(trips.indexOf(x) || "") : STORMS.find((s) => shared(s, x)) && x.call !== "SKIP" ? STORMS.map((s) => [shared(s, x), s.id]).sort((a, b) => b[0] - a[0])[0][1] : x.sites[0] ? MTN[x.sites[0]].slug : "mountains"),
     dec = rows.length
       ? `<div class="todo">${rows
           .map((x) => {
@@ -321,7 +322,7 @@ const versions = (on) => !D.sample ? "" : `<p class="versions"><span>Compare:</s
 function shortHome() {
   const O = D.overview,
     rows = ahead(),
-    x = rows.find((x) => x.open),
+    x = rows.find((x) => x.open && x.call !== "SKIP"),
     sum = (c, a, b) => line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours").reduce((t, m) => t + m.v, 0);
   let top;
   if (x) {
@@ -434,8 +435,8 @@ function trip(x, i) {
     away = x.sites.filter((c) => MTN[c].region !== "colorado"),
     side = (c) => `<div class="side"><h3><a href="#${MTN[c].slug}">${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].full || D.sites[c].name)}</a></h3>
       <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number, on the ${days2(from, x.last)} reports</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}<p class="row">${ATLAS.doors(c, c === "CLN" ? "Alta" : D.sites[c].name, from, x.last)}</p></div>`;
-  return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
-  <div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
+  return `<section class="band trips" id="choice${i || ""}"><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>${x.call === "SKIP" ? "Still being weighed" : "The chase on the table"}: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
+  <div class="take cols">${(x.call === "SKIP" ? [tidy(x.text), ...x.take] : x.take).map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
   ${away.length ? `<div class="block"><h3 class="big3">Where our number comes from</h3><div class="pick2 why">${away.map((c) => gap(c, parts, from, x.last)).join("")}</div></div>` : ""}
   ${away.length ? colorado(from, x.last) : ""}
@@ -523,7 +524,7 @@ function seasons(C) {
       ? `Size alone isn't a reason to use a trip on this. ${g(k)}" in four days is a good Alta storm, not a rare one, and even the poorest of these ${howMany(W.length)} winters still had ${howMany(few)} more this big to come, with fluffier snow. ${
           q.word === "dense" || good.length < 2 ? `${good.length ? `Only ${good.length === 1 ? "one morning here has" : `${howMany(good.length)} mornings here have`} 6" or more that isn't heavy snow, so what I'd be going for is ${good.length === 1 ? fullDay(good[0].d) : "those"}, not the total.` : `None of its mornings has 6" or more that isn't heavy snow, so I'd want more than this to go.`}` : `What it has going for it is ${howMany(good.length)} mornings of 6" or more without heavy snow, and that's worth more than the total.`
         }`
-      : `Storms like this run short from here. In at least one of these ${W.length} winters only ${howMany(few)} this big came later with lighter snow, so I'd need a real reason to pass on it.`;
+      : `Storms like this run short from here. In at least one of these ${W.length} winters only ${howMany(few)} this big came later with lighter snow${C.call === "SKIP" ? "" : ", so I'd need a real reason to pass on it"}.`;
   return `<div class="winters"><h3>Is this the one to spend a trip on?</h3><p class="lead"><b>My read:</b> ${read}</p>
   <p>Below is every storm at Alta that brought ${g(k)}" or more in four days, winter by winter: ${Math.min(...n)} to ${Math.max(...n)} a winter, about ${Math.round(mean(n))} on average.</p>
   <div class="wt"><span></span><span class="wm">${months}</span>${W.map((w) => `<span class="wy"><b>${w.y.replace("-", "–")}</b><small>${Math.round(w.total)}"</small></span><span class="wl"><i class="now" style="left:${x(C.first)}%"></i>${w.s.map((z) => `<i class="ws${z.ratio >= 12 ? " li" : ""}" style="left:${x(plus(z.from, 1))}%;--s:${size(z.in)}px" data-tip="${esc(`<b>${md(z.from)}–${md(plus(z.from, 3))}, ${day(z.from).getFullYear()}</b>${g(z.in)}" in four days, ${z.ratio} to 1`)}"></i>`).join("")}</span>`).join("")}</div>
@@ -1282,8 +1283,8 @@ addEventListener("scroll", () => LAST && history.state?.n === LAST.n && (PLACE[L
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
 function route() {
   let p = location.hash.slice(1) || "home";
-  const jump = $(`#main #${CSS.escape(p)}`) && p === "choice";
-  if (jump) return $("#choice").scrollIntoView();
+  const jump = /^choice\d*$/.test(p) && $(`#main #${CSS.escape(p)}`);
+  if (jump) return jump.scrollIntoView();
   draws = [];
   hide();
   p = MOVED[p] || p;
@@ -1314,7 +1315,7 @@ function route() {
   const y = PLACE[LAST.n] || 0;
   scrollTo(0, y);
   if (y) requestAnimationFrame(() => scrollTo(0, y));
-  if (p === "choice") $("#choice")?.scrollIntoView();
+  if (/^choice\d*$/.test(p)) $(`#${p}`)?.scrollIntoView();
 }
 /* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
    instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */
