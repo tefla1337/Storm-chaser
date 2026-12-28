@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-28
+- The faster storm maps go live on all seven maps, after the ski plan change (Dec 27, "Yes", to "put the faster maps live tomorrow, after the ski plan change?"). Full detail comes in about a quarter of the time on a computer and half on their iPhone; plans and numbers are the same. → branch `storm-maps`, `make/look/squares/README.md`; PR 349
 - Steamboat's Why says, two to eight mornings out, when a storm looks mild (past ones often fell short) or cold (past ones more often beat the number); no number, range or call moves (decision card, "Yes, add the sentence"). → `m23`; `playbook/model-trust.md`, "Steamboat: a mild storm tends to fall short of the number"; PR 359
 
 ## 2026-12-27
