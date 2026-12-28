@@ -26,7 +26,7 @@ jobs:
   plans:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       TZ: America/Denver
     steps:
@@ -66,7 +66,7 @@ jobs:
 
       - name: Make the plans
         if: steps.site.outputs.ok == 'true'
-        timeout-minutes: 15
+        timeout-minutes: 25
         run: |
           pip install -q pillow
           npm install --silent --no-save --prefix tools playwright-core@1.66.1
