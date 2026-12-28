@@ -5903,9 +5903,9 @@ Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_pat
 ## Does our snow number miss in a steady way at the Colorado resorts? (PLAN §76; Dec 28 2026)
 
 **For Aybars: yes, in four ways, and the wind off the plains is the biggest.** Mending all of them on past winters makes the typical miss only 3 to 6% smaller, because most of a miss is still the storm itself. They matter most on the days they are about.
-1. **Wind from the east side, two or more mornings out: we say about twice what comes along I-70.** At Winter Park, Copper and A-Basin 42 to 75% of what the same number brings on other days, and Highlands 59% at three to eight. All models do it, and so did the 15 older winters. About one snowy morning in ten. By the last evening it has mostly gone from the forecast.
+1. **Wind from the east side, two or more mornings out: we say nearly twice what comes along I-70.** At Winter Park, Copper and A-Basin 42 to 75% of what the same number brings on other days, and Highlands 59% at three to eight. All models do it, and so did the 15 older winters. About one snowy morning in ten. The next morning's number misses less there (0.77, not sure).
 2. **Steamboat by temperature: the same miss as Alta's and Jackson's, as strong.** For each inch we say, its mild storms bring about six tenths of what its cold ones do. Every winter, every model, one to eight mornings out.
-3. **Windy storms at A-Basin and Winter Park bring about a third more** than the same number brings on calmer days.
+3. **Windy storms at A-Basin and Winter Park bring about a third more** than the same number brings on calmer days (Winter Park: from two mornings out).
 4. **How the number sits, resort by resort.** A-Basin's is too high, one morning to eight. Steamboat's next morning is too high beside its report, which is measured lower down than where we forecast. NBM ran far too low at Snowmass and Highlands: two to four mornings out it said 6"+ on 33 forecasts at Snowmass and 173 came.
 
 **What isn't there:** no general "southwest storms" or "northwest storms" rule, and no resort but Steamboat with a sure temperature miss.
@@ -5932,7 +5932,7 @@ Three stretches: **A** the next morning (NBM's 12z, averaged with HRRR's at Stea
 
 † Under 1 time in 100 by chance, but one winter of the four went the other way, so the rules don't call it. ‡ A Lead by rule, since all together don't show it there.
 
-- **East side** means the wind over northwest Colorado blows from between north-northeast and south-southeast. The models put too much *water* there (gauges 0.63), the snow ratio is fine. Both ensembles have it, the European less (0.71 and 0.61). It is the known "upslope" of `playbook/sites/colorado-local.md`: the front side of the range gets the storm, the ski side what spills over.
+- **East side** means the wind at about 10,000 feet over Steamboat comes from anywhere on the eastern half, from north round to south (350 to 180 degrees), on the average of the report's 24 hours. The models put too much *water* there (gauges 0.63), the snow ratio is fine. Both ensembles have it, the European less (0.71 and 0.61). It is the known "upslope" of `playbook/sites/colorado-local.md`: the front side of the range gets the storm, the ski side what spills over.
 - **Steamboat's temperature** is two things: mild storms bring less water than said (gauges 0.77), cold ones fluffier snow than Utah's ratio gives (1.32). Northwest wind and cold go together there, and the older winters don't show northwest by itself (1.01, 0.94), so temperature is the one to use.
 - **The other resorts by temperature:** Snowmass leans the same way (0.79, 0.83, 0.82), Winter Park a little (0.82, 0.91, 0.89), Copper and Highlands hardly (0.91 to 1.00), A-Basin if anything the other way (1.08, 1.29, 1.09).
 - **Told, not used:** Steamboat's windy storms bring less than said (0.81, 0.78), but in the older winters the gauges say the reverse (1.51). Three to eight mornings out, spring runs high (0.81; Steamboat 0.67) and November and December low at Winter Park (1.40): Leads.
