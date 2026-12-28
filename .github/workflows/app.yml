@@ -70,6 +70,7 @@ jobs:
       # The storm maps: a finished page kept on its own branch (its README), 550 MB, so main and `site` don't carry it. The copy an earlier build fetched is kept in
       # GitHub's cache: used as it is while the branch hasn't changed, and in place of a fetch that fails. How, and why: pipeline/storm_maps.sh.
       - name: The storm maps an earlier build kept
+        id: kept
         continue-on-error: true
         timeout-minutes: 2
         uses: actions/cache/restore@v4
@@ -81,8 +82,12 @@ jobs:
       - name: Copy the storm maps
         id: storm
         continue-on-error: ${{ github.event_name != 'pull_request' }}
-        timeout-minutes: 6
-        run: bash main/pipeline/storm_maps.sh get "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-maps
+        timeout-minutes: 7
+        env:
+          KEPT: ${{ steps.kept.outcome == 'success' && steps.kept.outputs.cache-matched-key || '' }}
+        run: |
+          [ -n "$KEPT" ] || rm -rf storm-maps        # a copy cut off while it was being unpacked
+          bash main/pipeline/storm_maps.sh get "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" storm-maps
 
       - name: Keep them for the next build
         if: steps.storm.outputs.new == 'true' && github.ref == 'refs/heads/main'
@@ -203,7 +208,7 @@ jobs:
           git config user.name "forecast-app"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Forecast app $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "Forecast app $(date -u +%Y-%m-%dT%H:%MZ)$([ -s maps/index.html ] || echo ", no storm maps")"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
 
       - name: Is GitHub Pages on?

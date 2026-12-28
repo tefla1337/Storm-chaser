@@ -39,6 +39,8 @@ def test_get():
         assert run(t, "get", url, d)[:2] == (0, ["new=true"])
         assert (d / "index.html").read_text() == "one" and (d / "version.txt").read_text().strip() == git(r, "rev-parse", "HEAD") and not (d / ".git").exists()
         assert run(t, "get", url, d)[:2] == (0, [])                                # unchanged: nothing fetched, nothing to keep again
+        (d / "index.html").unlink()
+        assert run(t, "get", url, d)[:2] == (0, ["new=true"]) and (d / "index.html").exists()   # half a copy isn't a copy
         (r / "maps" / "index.html").write_text("two")
         git(r, "commit", "-qam", "two")
 
@@ -71,6 +73,11 @@ def test_hold():
                 (s / "maps").mkdir()
                 (s / "maps" / "index.html").write_text("x")
             assert run(t, "hold", s)[0] == code, (minutes, maps)
+        s = t / "bare"                                                             # what is online has no maps either: a hold would only keep the forecast back
+        s.mkdir()
+        git(s, "init", "-q")
+        git(s, "commit", "-q", "--allow-empty", "-m", "Forecast app 2026-12-28T20:44Z, no storm maps")
+        assert run(t, "hold", s)[0] == 0
         (t / "new").mkdir()
         assert run(t, "hold", t / "new")[0] == 0                                    # never published before: nothing to keep up
 
