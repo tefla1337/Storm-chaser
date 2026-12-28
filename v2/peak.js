@@ -494,6 +494,18 @@ function peakLive(box, P, { ask, stop }) {
     /* room: how far in from each side its own buttons stay, clear of ours */
     say({ type: "map-frame", room: tall() ? [10, 10, 10, 10] : flat() ? [66, 14, 12, 14] : [112, 28, 16, 28], box: [b.left - a.left, b.top - a.top, b.width, b.height], bg: getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number), ...more });
   };
+  /* the map's compass, the size and with the needle our own map page gives it (make/stage.py): by itself it is a large empty circle until there is wind to show */
+  const compass = (doc) => {
+    const c = doc.getElementById("comp"),
+      needle = () => {
+        const g = c.querySelector("g");
+        if (g && !g.querySelector("path")) g.insertAdjacentHTML("beforeend", '<path d="M0-19L7 2H-7Z" fill="#fff"/><path d="M0 23L7 2H-7Z" fill="#fff" opacity=".35"/>');
+      };
+    if (!c) return;
+    c.style.width = c.style.height = "56px";
+    needle();
+    new MutationObserver(needle).observe(c, { childList: true });
+  };
   const load = () => {
     if (frame || !box.isConnected) return;
     frame = document.createElement("iframe");
@@ -505,7 +517,7 @@ function peakLive(box, P, { ask, stop }) {
       try {
         knows = [...frame.contentDocument.scripts].some((s) => s.textContent.includes("map-enter"));
       } catch {}
-      if (knows) return;
+      if (knows) return compass(frame.contentDocument);
       frame.remove();
       old = true;
       if (wanted) elsewhere();
