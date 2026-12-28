@@ -12,11 +12,11 @@ Sources: the members of ECMWF's ensemble and of NOAA's GEFS; the single runs of 
 apart over the West at 5 am MST (12z), days 2 to 8. Reading a run needs pygrib and numpy; the page does not.
   low         the deepest closed low at 500 mb from Utah to the eastern Plains (30 to 47 N, 94 to 112 W): heights at least 15 m higher all round it 4 degrees out
   south       below 39 N: over the southern Rockies or the southern Plains; north: from there up. The place named is under the middle of those members' lows
-  wind        700 mb over Steamboat, averaged over the 24 hours to 5 am: every 6 hours from the GEFS control, as in the Colorado finding (research/PLAN.md section 76), every 12 from the
-              single runs. East side: from 350 degrees round through east to 180
+  wind        700 mb over Steamboat, averaged over the 24 hours to 5 am: every 6 hours from the average of the GEFS members and from its control run alone, as in the Colorado finding
+              (PR 355, research/PLAN.md section 76), every 12 from the single runs. East side: from 350 degrees round through east to 180
 
 What each track brings at each mountain was here for an evening and came out (Dec 27 2026): on 13 past storms the split mixed in lows of other storms, called a gap clear where nothing
-fell, and favored Copper on two storms where it got the least. Before it returns, it needs a test of its own on past storms.
+fell, and changed from run to run (pipeline/SCAN-NOTES.md). Before it returns, it needs a test of its own on past storms.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -77,8 +77,8 @@ def wanted(client, m, run, h, fields):
 
 
 def member(client, run, n, h, what=("HGT", "500 mb")):
-    """One field of one GEFS member at one hour."""
-    f = f"gefs.{run:%Y%m%d}/{run:%H}/atmos/pgrb2ap5/ge{f'p{n:02d}' if n else 'c00'}.t{run:%H}z.pgrb2a.0p50.f{h:03d}"
+    """One field of one GEFS member at one hour: 0 is the control, "avg" the average of them all."""
+    f = f"gefs.{run:%Y%m%d}/{run:%H}/atmos/pgrb2ap5/ge{'avg' if n == 'avg' else f'p{n:02d}' if n else 'c00'}.t{run:%H}z.pgrb2a.0p50.f{h:03d}"
     r = next(r for r in baf.parse_idx(client.get(f + ".idx").decode()) if (r["var"], r["level"]) == what)
     return client.get(f, r["offset"], r["end"])
 
@@ -94,9 +94,10 @@ def read(m, run, client=None, value=west):
             member(client, run, 30, hours[-1])          # the last file first: a run that isn't all up is told at once
             jobs = [(n, h) for h in hours for n in range(31)]
             got = dict(zip(jobs, pool.map(lambda j: low(value(member(client, run, *j))), jobs)))
-            jobs = [(h, k) for h in range(hours[0] - 24, hours[-1] + 1, 6) for k in ("u7", "v7")]
-            wind = dict(zip(jobs, pool.map(lambda j: value(member(client, run, 0, j[0], (st.FIELDS[j[1]][1], "700 mb"))), jobs)))
-            return {"lows": {h: [got[n, h] for n in range(31)] for h in hours}, "wind": {h: mean(wind, range(h - 24, h + 1, 6)) for h in hours}}
+            jobs = [(n, h, k) for n in ("avg", 0) for h in range(hours[0] - 24, hours[-1] + 1, 6) for k in ("u7", "v7")]
+            wind = dict(zip(jobs, pool.map(lambda j: value(member(client, run, *j[:2], (st.FIELDS[j[2]][1], "700 mb"))), jobs)))
+            wind = {n: {j[1:]: v for j, v in wind.items() if j[0] == n} for n in ("avg", 0)}
+            return {"lows": {h: [got[n, h] for n in range(31)] for h in hours}, "average": {h: mean(wind["avg"], range(h - 24, h + 1, 6)) for h in hours}, "wind": {h: mean(wind[0], range(h - 24, h + 1, 6)) for h in hours}}
         if m == "ecmwf_ens":
             wanted(client, m, run, hours[-1], ("z5",))
             z = {h: fetch(wanted(client, m, run, h, ("z5",))) for h in hours}
@@ -130,6 +131,11 @@ def blowing(u, v):
     return [round(math.degrees(math.atan2(-u, -v))) % 360, round(st.KT * math.hypot(u, v))]
 
 
+def east(degrees):
+    """Whether a wind from there is on the east side."""
+    return not 180 <= degrees < 350
+
+
 def over(p):
     """The place a low is over, in words."""
     return "none" if p is None else min(OVER, key=lambda k: (OVER[k][0] - p[0]) ** 2 + ((OVER[k][1] - p[1]) * .77) ** 2)
@@ -148,7 +154,7 @@ def page(got, now):
     if not got:
         return "\n".join(L + ["MISSING: no run could be read.", ""])
     new = {m: max(x) for m, x in got.items()}
-    at = {m: {r: {part: ({r + dt.timedelta(hours=int(h)): v for h, v in y.items()} if part != "places" else {c: {r + dt.timedelta(hours=int(h)): v for h, v in q.items()} for c, q in y.items()}) for part, y in x.items() if part in ("lows", "wind", "places")}
+    at = {m: {r: {part: ({r + dt.timedelta(hours=int(h)): v for h, v in y.items()} if part != "places" else {c: {r + dt.timedelta(hours=int(h)): v for h, v in q.items()} for c, q in y.items()}) for part, y in x.items() if part in ("lows", "average", "wind", "places")}
                   for r, x in runs.items()} for m, runs in got.items()}
     L += ["Runs: " + "; ".join(f"{SOURCES[m][0]} {new[m]:%Hz %-m/%-d}" + (" **OLD**" if now - new[m] > dt.timedelta(hours=st.FRESH_H) else "") if m in new else f"{SOURCES[m][0]} **MISSING**" for m in SOURCES) + ".", "",
           "For words only: nothing here moves inches, a row or a call. Use: `pipeline/SCAN.md`, \"The setup\". What each word means: `pipeline/setup_lows.py`.", ""]
@@ -170,11 +176,11 @@ def page(got, now):
     if ones:
         L += ["## Four models: the low at 5 am", "", "| Morning | " + " | ".join(SOURCES[m][0] for m in ones) + " |", "|---|" + "---|" * len(ones)]
         L += [f"| {st.when(t, 0)} | " + " | ".join(over(x[t]) if t in (x := at[m][new[m]]["lows"]) else "not reached" for m in ones) + " |" for t in days] + [""]
-    blow = [m for m in ("gefs", *ones) if m in new]
+    blow = [(n, at[m][new[m]][part]) for m, part, n in [("gefs", "average", "American average of 31"), ("gefs", "wind", "one of the 31 (control)"), *((m, "wind", SOURCES[m][0]) for m in ones)] if m in new and part in at[m][new[m]]]
     if blow:
-        side = lambda w: f"{st.compass(w[0])} {w[1]} kt" + (", **east side**" if not 180 <= w[0] < 350 else "")          # noqa: E731
-        L += ["## The wind over Steamboat, 700 mb, the 24 hours to 5 am", "", "| Morning | " + " | ".join("American control" if m == "gefs" else SOURCES[m][0] for m in blow) + " |", "|---|" + "---|" * len(blow)]
-        L += [f"| {st.when(t, 0)} | " + " | ".join(side(x[t]) if t in (x := at[m][new[m]]["wind"]) else "not reached" for m in blow) + " |" for t in days] + [""]
+        side = lambda w: f"{st.compass(w[0])} {w[1]} kt" + ", **east side**" * east(w[0])          # noqa: E731
+        L += ["## The wind over Steamboat, 700 mb, the 24 hours to 5 am", "", "| Morning | " + " | ".join(n for n, _ in blow) + " |", "|---|" + "---|" * len(blow)]
+        L += [f"| {st.when(t, 0)} | " + " | ".join(side(x[t]) if t in x else "not reached" for _, x in blow) + " |" for t in days] + [""]
     if ones:
         L += ["## Four models at three places", "", f"Water in the 24 hours to 5 am, on each model's own grid, and how cold: {' / '.join(SOURCES[m][0] for m in ones)}.", "",
               "| 5 am | " + " | ".join(f"{n.split(' (')[0]}: water | cold" for n, *_ in st.PLACES.values()) + " |", "|---|" + "---|" * (2 * len(st.PLACES))]

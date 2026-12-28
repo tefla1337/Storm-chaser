@@ -154,6 +154,18 @@ with tempfile.TemporaryDirectory() as d:
     s.run(d, NOW + 9 * 24 * H, broken)
     check(asked == ["ecmwf", "gfs"], "one try each when an archive is down, then the page")
     check("MISSING" in (d / "latest/setup.md").read_text() and not list(d.glob("runs/*/*.json")), "nothing to read: said, and old runs are dropped after a week")
+with tempfile.TemporaryDirectory() as d:
+    d, asked, seen = pathlib.Path(d), [], []
+
+    def reader(m, run_):
+        asked.append((m, run_))
+        seen.append((d / "latest/setup.md").exists())
+        return world()
+    s.run(d, NOW, reader)
+    check(asked == [("ecmwf", RUN), ("ecmwf", RUN - 24 * H), ("gfs", RUN), ("gfs", RUN - 24 * H)] and "**What moved in the European** since" in (d / "latest/setup.md").read_text(), "on the first day the run a day older is read too, and what moved is there")
+    check(all(seen), "a page is there before the first read")
+    s.run(d, NOW + H, reader)
+    check(len(asked) == 4, "and nothing is read twice")
 
 # --- where it runs ---
 flow = (pathlib.Path(__file__).resolve().parent.parent / ".github/workflows/flow.yml").read_text()

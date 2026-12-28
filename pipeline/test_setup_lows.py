@@ -37,6 +37,7 @@ check(s.low(np.minimum(hole(34, -109, 60), hole(44, -98, 90))) == [44, -98], "of
 check([s.over(p) for p in ((42.5, -102), (37, -101), (36, -105.5), None)] == ["the Nebraska Panhandle", "western Kansas", "eastern New Mexico", "none"], "in words")
 check(s.ways([[38.5, -100], [39, -100], None, [45, -99]]) == ([[38.5, -100]], [[39, -100], [45, -99]]), "south is below 39 N, and a member without one isn't counted")
 check(s.blowing([-5, -5], [0, 0]) == [90, 10] and s.blowing([10, 0], [0, -10])[0] == 315 and s.blowing([5, -5], [-3, -3]) == [0, 6], "the average wind, and where it blows from")
+check([s.east(d) for d in (350, 355, 0, 90, 179, 180, 270, 349)] == [True] * 5 + [False] * 3, "the east side: 350 degrees round through east to 180")
 
 # --- reading: the hours, the right bytes, whole or not at all ---
 check(s.mornings(RUN) == [48, 72, 96, 120, 144, 168, 192] and s.mornings(RUN - 12 * H) == [60, 84, 108, 132, 156, 180], "5 am MST from either run, days 2 to 8")
@@ -80,7 +81,7 @@ def archive(m, gone=None, members=50):
         assert int(b) - int(a) == 9
         k, n = rows[int(a) // 10]
         if m == "gefs":
-            n = int(re.search(r"ge(?:p(\d\d)|c00)", name).group(1) or 0)
+            n = 77 if "geavg" in name else int(re.search(r"ge(?:p(\d\d)|c00)", name).group(1) or 0)
         return f"{k} {h} {n}".encode()
     return baf.Client(threads=4, retries=1, base=s.SOURCES[m][1], opener=opener)
 
@@ -89,7 +90,7 @@ def value(b):
     """Heights with a low that goes north for even members, water that grows a little an hour, 263.15 K at 700 mb, and a wind that turns from west to east at hour 120."""
     k, h, n = b.decode().split() if len(b.split()) == 3 else [*b.decode().split(), "0"]
     h, n = int(h), 0 if n == "None" else int(n)
-    return hole(43 if n % 2 == 0 else 35, -101) if k == "z5" and h >= 96 else 0 * LAT + {"z5": 5600., "p": h * .002, "t7": 263.15, "t6": 258.15, "u7": 10. if h < 120 else -10., "v7": 0.}[k]
+    return hole(43 if n % 2 == 0 else 35, -101) if k == "z5" and h >= 96 else 0 * LAT + {"z5": 5600., "p": h * .002, "t7": 263.15, "t6": 258.15, "u7": 10. if h < 120 or n == 77 else -10., "v7": 0.}[k]
 
 
 for m in s.SINGLES:
@@ -100,7 +101,7 @@ for m in s.SINGLES:
     check(s.read(m, RUN, archive(m, gone=192), value) is None, f"{m}: a run whose last file isn't up waits")
 g = s.read("gefs", RUN, archive("gefs"), value)
 check([len(v) for v in g["lows"].values()] == [31] * 7 and [len(x) for x in s.ways(g["lows"][120])] == [15, 16] and s.read("gefs", RUN, archive("gefs", gone=192), value) is None, "31 American members, or none")
-check(g["wind"][120] == [270, 12] and g["wind"][144] == [90, 19], "and its control's wind, every 6 hours")
+check(g["wind"][120] == [270, 12] and g["wind"][144] == [90, 19] and g["average"][144] == [270, 19], "its control's wind, every 6 hours, and the average of all its members'")
 e = s.read("ecmwf_ens", RUN, archive("ecmwf_ens"), value)
 check([len(x) for x in s.ways(e["lows"][96])] == [25, 25] and set(e) == {"lows"}, "50 European members")
 try:
@@ -144,7 +145,7 @@ with tempfile.TemporaryDirectory() as d:
     check("| Morning | South | North | No low | 00z 1/10: S / N / none |" in text and "| Thu 1/14 5 am | 25, the Texas Panhandle | 25, South Dakota | 0 | 25 / 25 / 0 |" in text and "| Thu 1/14 5 am | 15, the Texas Panhandle | 16, South Dakota | 0 | 15 / 16 / 0 |" in text, "how many go which way and over what, each ensemble, beside the run before")
     check("| Tue 1/12 5 am | 0 | 0 | 50 | 0 / 0 / 50 |" in text and "| Mon 1/18 5 am | 25, the Texas Panhandle | 25, South Dakota | 0 | not reached |" in text, "no low yet, and a morning the older run doesn't hold")
     check("| Morning | European | American | Canadian |" in text and "| Thu 1/14 5 am | South Dakota | South Dakota | South Dakota |" in text and "| Mon 1/18 5 am | South Dakota | South Dakota | not reached |" in text, "the single runs' low, without the one that is missing")
-    check("| Morning | American control | European | American | Canadian |" in text and "| Fri 1/15 5 am | W 12 kt | W 6 kt | W 6 kt | E 6 kt, **east side** |" in text and "| Sat 1/16 5 am | E 19 kt, **east side** |" in text, "the wind over Steamboat, and when it is on the east side")
+    check("| Morning | American average of 31 | one of the 31 (control) | European | American | Canadian |" in text and "| Fri 1/15 5 am | W 19 kt | W 12 kt | W 6 kt | W 6 kt | E 6 kt, **east side** |" in text and "| Sat 1/16 5 am | W 19 kt | E 19 kt, **east side** |" in text, "the wind over Steamboat, and when it is on the east side")
     check('| Thu 1/14 5 am | 1.89" / 0.00" / 0.00" | -10 / -10 / -10 C |' in text and "European / American / Canadian." in text, "water and cold, without the one that is missing")
     check(not re.search("[—–]", text) and "nothing here moves inches" in text, "no long dashes, and it says what it is not for")
     n = len(asked)
@@ -156,8 +157,9 @@ with tempfile.TemporaryDirectory() as d:
     got = {"ecmwf_ens": {RUN: json.loads((d / "runs/lows_ecmwf_ens/2027011012.json").read_text())}}
     check("| Thu 1/14 5 am | 25, the Texas Panhandle | 25, South Dakota | 0 |\n" in s.page(got, NOW) and "Four models" not in s.page(got, NOW).split("\n", 1)[1], "one run of one source")
     check("Thu 1/14" not in s.page(got, RUN + 97 * H) and "**OLD**" in s.page(got, RUN + 37 * H) and "MISSING: no run" in s.page({}, NOW), "a morning gone by is left out; old and empty are said")
-    s.run(d, NOW + 9 * 24 * H, lambda *_: None)
-    check(not list(d.glob("runs/*/*")), "old runs are dropped after a week")
+    asked.clear()
+    s.run(d, NOW + 9 * 24 * H, lambda *a: asked.append(a))
+    check(not list(d.glob("runs/*/*")) and len(asked) == 3 * len(s.SOURCES), "old runs are dropped after a week; with nothing up, it looks a day back and no further")
 
 flow = (pathlib.Path(__file__).resolve().parent.parent / ".github/workflows/flow.yml").read_text()
 step = flow[flow.index("- name: Which way the low goes"):flow.index("- name: Past storms like")]

@@ -249,7 +249,21 @@ def load(folder):
 def run(flow, now, reader=read):
     """Store each model's newest run if it isn't yet, and the one a day before it; write the page (fetch_flow.py clears latest/, so on every check)."""
     newest = now.replace(hour=now.hour // 12 * 12, minute=0, second=0, microsecond=0)
-    got, old = {}, {}
+
+    def write():
+        got, old = {}, {}
+        for m in MODELS:
+            have = load(flow / f"runs/setup_{m}")
+            for r in [r for r in have if now - r > dt.timedelta(days=KEEP_DAYS)]:
+                have.pop(r).unlink()
+            if have:
+                r = max(have)
+                got[m] = r, json.loads(have[r].read_text())["places"]
+                if (q := r - dt.timedelta(days=1)) in have:
+                    old[m] = q, json.loads(have[q].read_text())["places"]
+        (flow / "latest").mkdir(exist_ok=True)
+        (flow / "latest/setup.md").write_text(page(got, old, now))
+        return got
 
     def get(m, r, folder):
         """Whether the run is in hand: True, or None if it isn't up yet, or False if reading it failed."""
@@ -268,6 +282,7 @@ def run(flow, now, reader=read):
         tmp.write_text(text)
         tmp.replace(folder / f"{r:%Y%m%d%H}.json")
         return True
+    write()          # if the step runs out of time below, the page from the runs in hand is there
     for m in MODELS:
         folder = flow / f"runs/setup_{m}"
         for r in (newest - k * dt.timedelta(hours=12) for k in range(3)):
@@ -276,17 +291,7 @@ def run(flow, now, reader=read):
             if ok:
                 get(m, r - dt.timedelta(days=1), folder)          # what moved in a day needs it: read only when a check was missed, or on the first day
             break                                       # after a failure not an older run in its place: the time is for the other model and the page
-        have = load(folder)
-        for r in [r for r in have if now - r > dt.timedelta(days=KEEP_DAYS)]:
-            have.pop(r).unlink()
-        if have:
-            r = max(have)
-            got[m] = r, json.loads(have[r].read_text())["places"]
-            if (q := r - dt.timedelta(days=1)) in have:
-                old[m] = q, json.loads(have[q].read_text())["places"]
-    (flow / "latest").mkdir(exist_ok=True)
-    (flow / "latest/setup.md").write_text(page(got, old, now))
-    return got
+    return write()
 
 
 if __name__ == "__main__":
