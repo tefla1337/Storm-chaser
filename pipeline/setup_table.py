@@ -21,6 +21,7 @@ Where two runs part (apart()): a trough or low that moved, a low near only one, 
 because the finder comes and goes in a flat flow; the table shows it.
 """
 import datetime as dt
+import http.client
 import json
 import math
 import pathlib
@@ -77,9 +78,17 @@ def west(msg):
     return g.values[np.ix_(i, j)]
 
 
+def opener(req):
+    """One download. The step has 3 minutes for both models, and an hour later there is another, so it doesn't wait long. A reply that is cut off counts as a failed try, like any other."""
+    try:
+        return urllib.request.urlopen(req, timeout=20).read()
+    except http.client.HTTPException as e:
+        raise ConnectionError(f"{type(e).__name__}: {e}") from None
+
+
 def read(model, run, client=None, value=west):
     """{hour: {field: grid}} of one run, whole, or None if it is not all up yet."""
-    client = client or baf.Client(threads=16, retries=2, base=MODELS[model][1], opener=lambda req: urllib.request.urlopen(req, timeout=20).read())          # the step has 3 minutes for both models, and an hour later there is another
+    client = client or baf.Client(threads=16, retries=2, base=MODELS[model][1], opener=opener)
     try:
         client.get(path(model, run, max(HOURS))[1])
         at = dict(zip(HOURS, client.pool.map(lambda h: records(model, client.get(path(model, run, h)[1]).decode(), h), HOURS)))
@@ -238,27 +247,35 @@ def load(folder):
 
 
 def run(flow, now, reader=read):
-    """Store each model's newest run if it isn't yet, and write the page (fetch_flow.py clears latest/, so on every check)."""
+    """Store each model's newest run if it isn't yet, and the one a day before it; write the page (fetch_flow.py clears latest/, so on every check)."""
     newest = now.replace(hour=now.hour // 12 * 12, minute=0, second=0, microsecond=0)
     got, old = {}, {}
+
+    def get(m, r, folder):
+        """Whether the run is in hand: True, or None if it isn't up yet, or False if reading it failed."""
+        if r in load(folder):
+            return True
+        try:
+            x = reader(m, r)
+            if x is None:
+                return None
+            text = json.dumps({"run": f"{r:%Y%m%d%H}", "model": m, "places": reduce(x)}, separators=(",", ":"), allow_nan=False)
+        except Exception as e:                          # noqa: BLE001  the archive is someone else's: say so, try again next check
+            print(f"::warning::setup_table: {m} {r:%Y%m%d%H}: {type(e).__name__}: {e}"[:300])
+            return False
+        folder.mkdir(parents=True, exist_ok=True)
+        tmp = folder / f"{r:%Y%m%d%H}.tmp"          # renamed when whole: a cut-off write must not pass for a stored run
+        tmp.write_text(text)
+        tmp.replace(folder / f"{r:%Y%m%d%H}.json")
+        return True
     for m in MODELS:
         folder = flow / f"runs/setup_{m}"
         for r in (newest - k * dt.timedelta(hours=12) for k in range(3)):
-            if r in load(folder):
-                break
-            try:
-                x = reader(m, r)
-                if x is None:
-                    continue
-                text = json.dumps({"run": f"{r:%Y%m%d%H}", "model": m, "places": reduce(x)}, separators=(",", ":"), allow_nan=False)
-            except Exception as e:                          # noqa: BLE001  the archive is someone else's: say so, try again next check
-                print(f"::warning::setup_table: {m} {r:%Y%m%d%H}: {type(e).__name__}: {e}"[:300])
-                break                                       # not an older run in its place: the time is for the other model and the page
-            folder.mkdir(parents=True, exist_ok=True)
-            tmp = folder / f"{r:%Y%m%d%H}.tmp"          # renamed when whole: a cut-off write must not pass for a stored run
-            tmp.write_text(text)
-            tmp.replace(folder / f"{r:%Y%m%d%H}.json")
-            break
+            if (ok := get(m, r, folder)) is None:
+                continue
+            if ok:
+                get(m, r - dt.timedelta(days=1), folder)          # what moved in a day needs it: read only when a check was missed, or on the first day
+            break                                       # after a failure not an older run in its place: the time is for the other model and the page
         have = load(folder)
         for r in [r for r in have if now - r > dt.timedelta(days=KEEP_DAYS)]:
             have.pop(r).unlink()
