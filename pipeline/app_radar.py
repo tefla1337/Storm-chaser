@@ -212,13 +212,18 @@ def restate(j):
     return runs, water
 
 
-def warm(runs, water):
-    """{ensemble: {run: {place: C 400 m above the stake, a number each EVERY hours}}} for TESTED, read back from the average member's snow over its water (fam_total.warmth(), good to about 1.5 C), so a page can say
-    when a storm at WARM_AT is a warm one, where this chart ran high on past winters. A step with next to no water means nothing: average by water."""
+def warm(runs, water, crest):
+    """{ensemble: {run: {place: C 400 m above the stake, a number each EVERY hours}}} for TESTED, so a page can say when a storm at WARM_AT is a warm one, where this chart ran high on past winters.
+    The model's own temperature (`crest`), as fam_total.py takes it; a run without one is read back from the average member's snow over its water (fam_total.warmth(), good to about 1.5 C).
+    A step with next to no water means nothing: average by water."""
     import fam_total as ft
     import numpy as np
     bends = bent()
-    return {n: {r: {c: [round(float(x), 1) for x in ft.warmth(np.mean(at[c], 0) / 10, np.array(water[n][r][c]) / 100, TRIM[c], bends[c], EVERY)] for c in WARM_AT if c in at} for r, at in runs[n].items()} for n in TESTED if n in runs}
+
+    def at(n, r, c):
+        own = crest.get(n, {}).get(r, {}).get(c)
+        return [x / 10 for x in own] if own else [round(float(x), 1) for x in ft.warmth(np.mean(runs[n][r][c], 0) / 10, np.array(water[n][r][c]) / 100, TRIM[c], bends[c], EVERY)]
+    return {n: {r: {c: at(n, r, c) for c in WARM_AT if c in runs[n][r]} for r in runs[n]} for n in TESTED if n in runs}
 
 
 def at_hand(own):
@@ -262,11 +267,7 @@ def radar(maps, now, own=lambda: None):
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
     crest = {n: {r: crest[n][r] for r in v if r in crest.get(n, {})} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "early": early if early in runs.get("European", {}) else None, "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-<<<<<<< HEAD
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "warm": warm(runs, water), "single": single(maps)}, separators=(",", ":")))
-=======
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "crest": crest, "single": single(maps)}, separators=(",", ":")))
->>>>>>> origin/main
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "crest": crest, "warm": warm(runs, water, crest), "single": single(maps)}, separators=(",", ":")))
     return bad
 
 

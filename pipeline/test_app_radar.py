@@ -234,7 +234,9 @@ def test_a_storms_temperature_is_read_back_at_alta():
         water = np.arange(61) * 10                                                          # hundredths: a tenth of an inch a step
         inches = np.concatenate([[0], np.cumsum(times * utah * .1)]) * 10
         at = {"CLN": [inches.tolist()] * 3, "JHRV": [inches.tolist()] * 3}
-        got = ar.warm({n: {run: at} for n in ar.MODELS.values()}, {n: {run: {k: water.tolist() for k in at}} for n in ar.MODELS.values()})
+        got = ar.warm({n: {run: at} for n in ar.MODELS.values()}, {n: {run: {k: water.tolist() for k in at}} for n in ar.MODELS.values()}, {"American": {run: {"CLN": [-61] * 60}}})
+        assert got["American"].pop(run) == {"CLN": [-6.1] * 60} and got.pop("American") == {}           # the model's own, where the run has it
+        got["American"] = {run: ar.warm({"American": {run: at}}, {"American": {run: {k: water.tolist() for k in at}}}, {})["American"][run]}
         assert set(got) == set(ar.TESTED) and set(got["European"][run]) == {"CLN"} and len(got["American"][run]["CLN"]) == 60
         assert all(abs(x - c) < .3 for x in got["European"][run]["CLN"]), (c, got["European"][run]["CLN"])
 
