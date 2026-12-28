@@ -176,10 +176,10 @@ def recent(data, runs, five=None):
     return out
 
 
-def old_levels(data, runs):
+def old_levels(data, runs, level=None):
     """{place: the older winters' level}: what brings the American's water at the chart's cell, times Utah's ratio, to where our calls start (both families, Utah's own levels), on the six recent winters' forecasts. Past hour 84
-    the chart's own inches are that product times its trim; the few hours before it at Alta are taken as the same."""
-    level, _ = o.utah_level(data, runs)
+    the chart's own inches are that product times its trim; the few hours before it at Alta are taken as the same. level: Utah's, written down (regrade.LEVEL), in place of measuring it on this winter's runs."""
+    level = level or o.utah_level(data, runs)[0]
     fc = o.load(data, RECENT)
     out = {}
     for c in o.PLACES:

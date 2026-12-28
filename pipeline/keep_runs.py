@@ -30,7 +30,7 @@ utah_fam_read.py (its header says why), into utah/<name>-fam/.
 
 Snow for the next 15 days (Dec 24 2026; Aybars, on the ensemble runs behind the app's chart: "shouldnt we save those?"). --snow15 copies every run in
 the app's `data/radar.json` (branch `site`; app_radar.py, which holds the last five) to `snow15/<model>/<YYYYMMDDHH>.json` here: every member's running
-snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, `raised`, what the model's water was multiplied by, and `trim`, what its snow was (none before Dec 25 2026: 1), and `bend`, by temperature in its first hours, where `trim` doesn't apply (temperatures, factors, hours, level: app_radar.BEND and NEAR; a file without it had none). The European
+snow total at Alta and Jackson every 6 h to hour 360, in tenths of an inch, `water`, the average member's, in hundredths, `raised`, what the model's water was multiplied by, and `trim`, what its snow was (none before Dec 25 2026: 1), and `bend`, by temperature in its first hours, where `trim` doesn't apply (temperatures, factors, hours, level: app_radar.BEND and NEAR; a file without it had none), and `crest`, the average member's temperature 400 m above the stake for each 6 h, in tenths of a degree C (app_radar.mild; none in runs read before it was added, late Dec 2026). The European
 deterministic run too, one line a place, to a whole inch. Append-only: the first copy of a run stays.
 A run the page shows from our own early read (`early` in radar.json: app_radar.py, EARLY) is left out: Open-Meteo's copy of it comes about three hours later and is the one kept. If that copy is never read, the run is missing here.
 """
@@ -166,7 +166,7 @@ def keep_snow15(radar, archive_dir):
         dst = os.path.join(archive_dir, "snow15", model.lower().replace(" ", "-"), f"{stamp}.json")
         if os.path.exists(dst):
             continue
-        text = json.dumps({"run": run, "model": model, "raised": {c: j["raised"][c][model] for c in sums}} | ({"trim": {c: j["trim"][c] for c in sums}} if "trim" in j else {}) | ({"bend": {c: j["bend"][c] for c in sums if c in j["bend"]}} if "bend" in j else {}) | {"every_h": 6, "sum": sums} | ({"water": j["water"][model][run]} if model in j["water"] else {}), separators=(",", ":"))
+        text = json.dumps({"run": run, "model": model, "raised": {c: j["raised"][c][model] for c in sums}} | ({"trim": {c: j["trim"][c] for c in sums}} if "trim" in j else {}) | ({"bend": {c: j["bend"][c] for c in sums if c in j["bend"]}} if "bend" in j else {}) | {"every_h": 6, "sum": sums} | ({"water": j["water"][model][run]} if model in j["water"] else {}) | ({"crest": j["crest"][model][run]} if run in j.get("crest", {}).get(model, {}) else {}), separators=(",", ":"))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "w", encoding="utf-8") as fh:
             fh.write(text)

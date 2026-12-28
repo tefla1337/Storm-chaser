@@ -55,6 +55,22 @@ def test_a_members_snow_adds_up_at_the_right_hours():
     assert (got[0][50], got[0][52], got[0][54], got[0][60]) == (0, round(want * 5), round(want * 10), round(want * 10))
 
 
+def test_the_temperature_kept_is_the_waters():
+    got = answer(wet=(300, 324))
+    ground = am.STAKE["CLN"] * .3048
+    crest = float(np.interp(ground + 400, (3050, 4250), (-8, -15)))
+    fell, rain, c = ar.made(got, RUN, "CLN", "European")
+    assert c.shape == rain.shape and np.allclose(c, crest) and [np.array_equal(a, b) for a, b in zip((fell, rain), ar.snow(got, RUN, "CLN", "European"))] == [True, True]
+    assert ar.mild(c, rain) == [round(10 * crest)] * 60, "a dry step has the members' plain average"
+    got["temperature_700hPa"][:25] += 4                                                    # the wet members are the mild ones
+    got["temperature_600hPa"][:25] += 4
+    fell, rain, c = ar.made(got, RUN, "CLN", "European")
+    out = ar.mild(c, rain)
+    assert len(out) == 60 and set(out[50:54]) == {round(10 * (crest + 4))} and set(out[:50] + out[54:]) == {round(10 * (crest + 4 * 25 / 51))}, out
+    c, w = np.array([[-10.] * 6, [-4.] * 6]), np.array([[.1] * 6, [.2] * 3 + [0.] * 3])     # 0.6" at -10, 0.6" at -4
+    assert ar.mild(c, w) == [-70]
+
+
 def test_a_run_with_a_gap_is_refused():
     for harm in ("member", "hour"):
         got = answer(members=50) if harm == "member" else answer()
@@ -83,8 +99,13 @@ def test_runs_are_kept_and_one_ensemble_down_leaves_the_rest():
         held = lambda: {n: list(v) for n, v in json.loads((out / "radar.json").read_text())["runs"].items()}
         assert [x.split(":")[0] for x in ar.radar(out, now)] == ["American"]
         assert held() == {"European": ["2026-12-24T12:00Z"], "European AI": ["2026-12-24T12:00Z"]}
+        first = json.loads((out / "radar.json").read_text())
+        assert all(len(first["crest"][n]["2026-12-24T12:00Z"][c]) == 60 for n in ("European", "European AI") for c in ar.PLACES)
+        del first["crest"]                                                                 # as it was saved before the temperature was
+        (out / "radar.json").write_text(json.dumps(first))
         down, asked[:] = False, []
         assert ar.radar(out, now) == [] and set(asked) == {"ncep_gefs05"}                  # the other two are held
+        assert {n: list(v) for n, v in json.loads((out / "radar.json").read_text())["crest"].items()} == {"European": [], "European AI": [], "American": ["2026-12-24T12:00Z"]}
         run["t"] = RUN + dt.timedelta(hours=6)                                             # an 18z run is no row
         asked[:] = []
         assert ar.radar(out, now + dt.timedelta(hours=6)) == [] and asked == [] and set(map(len, held().values())) == {1}
@@ -115,14 +136,14 @@ def test_our_own_early_read_holds_the_place_until_open_meteo_has_the_run():
                     lambda: own | {"water": {c: [0] for c in ar.PLACES}}):
             assert build(bad)[1:] == (None, [old])
         j, early, runs = build(lambda: own)
-        assert (early, runs) == (new, [new, old]) and j["runs"]["European"][new] == total and j["water"]["European"][new] == own["water"]
+        assert (early, runs) == (new, [new, old]) and j["runs"]["European"][new] == total and j["water"]["European"][new] == own["water"] and list(j["crest"]["European"]) == [old]
         assert "our own early read from ECMWF's files" in ar.report(j).splitlines()[1] and "On the one day checked" in ar.report(j).splitlines()[1]
         assert build(lambda: None)[1:] == (new, [new, old])                                                 # it stays while the branch can't be read
         alone = j | {"runs": j["runs"] | {n: {old: j["runs"][n].get(old, j["runs"][n][new])} for n in ("European AI", "American")}, "water": j["water"] | {n: {old: j["water"][n][new]} for n in ("European AI", "American")}}
         assert 'the European ensemble\'s 00z 12/25 run, our own early read, averages 6" for the days both hold, against ' in ar.report(alone)      # tenths 0 to 58
         at[k["European"]] = RUN + dt.timedelta(hours=12)
         j, early, runs = build(lambda: own)
-        assert (early, runs) == (None, [new, old]) and j["runs"]["European"][new] != total                  # one run, now Open-Meteo's copy
+        assert (early, runs) == (None, [new, old]) and j["runs"]["European"][new] != total and list(j["crest"]["European"]) == [new, old]      # one run, now Open-Meteo's copy
         assert build(lambda: own)[0]["runs"] == j["runs"] and "early read" not in ar.report(j)
     finally:
         ar.newest, ar.read = was
@@ -157,7 +178,8 @@ def test_our_own_early_read_never_passes_for_open_meteo_s_when_that_copy_is_miss
         at[k["European"]] = second
         assert build(own(second, 2), 25) == (None, [am.iso(second), am.iso(first), am.iso(RUN)], ["2026122412", "2026122500", "2026122512"])
         for run in ("2026122500", "2026122512"):                                                            # both archived runs are Open-Meteo's
-            assert json.loads((out / f"season/snow15/european/{run}.json").read_text())["sum"]["CLN"][0][:3] not in ([0, 1, 2], [0, 2, 4])
+            kept = json.loads((out / f"season/snow15/european/{run}.json").read_text())
+            assert kept["sum"]["CLN"][0][:3] not in ([0, 1, 2], [0, 2, 4]) and len(kept["crest"]["CLN"]) == 60
     finally:
         ar.newest, ar.read = was
 
