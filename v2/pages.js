@@ -247,7 +247,7 @@ const over1 = (k) => !!k.last && (k.last < firstMorning() || (stillToCome(k) != 
         const b = k.call.before || k.call,
           told = D.sites[k.site].fell.days.filter((x) => x.in != null && x.d >= b.first && x.d <= b.last),
           got = told.reduce((t, x) => t + x.in, 0),
-          due = (day(b.last < asOf() ? b.last : asOf()) - day(b.first)) / 864e5 + 1;
+          due = Math.round((day(b.last < asOf() ? b.last : asOf()) - day(b.first)) / 864e5) + 1; // round: the clocks change in November
         return { site: k.site, ml: b.ml, fell: !told.length ? "no report" : `${told.length < due ? "at least " : ""}${g(Math.round(got))}"` }; // a missing morning is not 0"
 
       });

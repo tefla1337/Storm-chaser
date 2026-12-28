@@ -496,7 +496,7 @@ function peakLive(box, P, { ask, stop }) {
   };
   /* the map's compass, the size and with the needle our own map page gives it (make/stage.py): by itself it is a large empty circle until there is wind to show */
   const compass = (doc) => {
-    const c = doc.getElementById("comp"),
+    const c = doc?.getElementById("comp"),
       needle = () => {
         const g = c.querySelector("g");
         if (g && !g.querySelector("path")) g.insertAdjacentHTML("beforeend", '<path d="M0-19L7 2H-7Z" fill="#fff"/><path d="M0 23L7 2H-7Z" fill="#fff" opacity=".35"/>');
