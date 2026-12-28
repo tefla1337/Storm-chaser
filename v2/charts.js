@@ -174,7 +174,7 @@ const mph5 = (kt) => Math.round((kt * 1.151) / 5) * 5;
 const ramp = (p) =>
   p == null
     ? ""
-    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#252134));color:${p > 85 ? "light-dark(#fff,#13111c)" : p > 72 ? "light-dark(#12282b,#13111c)" : "inherit"}`; // whichever reads better on that shade
+    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#2e1c13));color:${p > 85 ? "light-dark(#fff,#1d110b)" : p > 58 ? "light-dark(#12282b,#1d110b)" : "inherit"}`; // whichever reads better on that shade
 function wetGrid(rowsOf) {
   const days = Array.from({ length: 15 }, (_, i) => plus(D.today, i));
   return `<div class="scroll"><div class="grid wet15"><span class="r"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><br>${num(d)}</span>`).join("")}${rowsOf
