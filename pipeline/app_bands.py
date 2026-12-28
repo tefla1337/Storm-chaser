@@ -9,7 +9,8 @@ a picture of a forecast. No brief, call or score reads it.
 OUR CALL (Dec 28 2026) rides along so the maps can open on it: windows() copies each storm's most likely number and likely range from data/app.json, the file
 the app itself shows, and never works out a number of its own. Its day and night boxes (day_split.py) are cut into 6 h steps by NBM's 6 h snow, evenly where
 NBM doesn't hold them, for playing the storm through; the last step is always our number. A storm under way with a number for the mornings left gives that one.
-It is written last and on every run, also onto a file kept because a model failed, so an old call never stays on the maps with newer ones in the app.
+It is written last and on every run, also onto a file kept because a model failed, so an old call never stays on the maps with newer ones in the app. If this
+copy itself fails, the job ends red and a new file goes out without "call": the maps then show the models.
 
 A MORNING is the 24 h from 12Z to 12Z (5 am MST), the report day the app uses. The list starts with the one under way and holds MORNINGS.
 WHICH RUN. For each morning and model: the newest run posted that holds all of its 24 h, so one that started by the morning's own start. Runs are
@@ -319,7 +320,7 @@ def windows(site):
                 boxes = [(t, n, 1) for t, n in day_split.pieces(first, last, first)]        # no model to time it by: evenly
             t, got = so_far(c["ml"], boxes, site.get("nbm6"))
             out.append({"first": c["first"], "last": c["last"], "days": c.get("head") or bv.window_text(first, last)[0], "issued": k["issued"], "in": c["ml"],
-                        "likely": c["band"] if "band" in c else bs.band(c["lo"], c["ml"], c["hi"]), "t": t, "so_far": got})
+                        "likely": c["band"] if "band" in c else None if bs.na_reason(c["lo"], c["ml"], c["hi"]) else bs.band(c["lo"], c["ml"], c["hi"]), "t": t, "so_far": got})
     return sorted(out, key=lambda x: x["first"])
 
 

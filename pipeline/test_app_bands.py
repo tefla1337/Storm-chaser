@@ -227,6 +227,8 @@ def test_a_storm_under_way_shows_what_is_left_and_the_mornings_it_gained():
     gained = [{"first": "2027-01-01", "last": "2027-01-01", "lo": 1., "ml": 2., "hi": 4.}, {"first": "2027-01-02", "last": "2027-01-02", "lo": 2., "ml": 3., "hi": 6.}]
     a, b = ab.windows({"calls": [card("2026-12-30", "2027-01-01", 12., rest=left, added=gained)]})
     assert (a["in"], a["days"], a["issued"], a["t"][0]) == (5, "Wed to Fri morning", "2026-12-31", "2026-12-30T12:00Z")
+    odd = [{"first": "2027-01-02", "last": "2027-01-02", "lo": 0., "ml": 1., "hi": 4.}]
+    assert ab.windows({"calls": [card("2026-12-30", "2027-01-01", 12., added=odd)]})[1]["likely"] is None          # the app shows no likely range there either
     assert (b["in"], b["days"], b["t"][-1]) == (3, "Fri to Sat morning", "2027-01-02T12:00Z") and tuple(b["likely"]) == tuple(ab.bs.band(2., 3., 6.))
 
 
