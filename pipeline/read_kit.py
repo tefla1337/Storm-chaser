@@ -11,9 +11,9 @@ WHAT IT WRITES. Outside the repo, in <temp folder>/storm-chaser-kit/<update>-<st
 so a cut read shows, and is small enough for the Read tool to give it whole (CAP). A source is copied word for word and a line is never split; one that runs past a file's end goes on in the
 next. It works nothing out itself: every page and number is the branch's own, or the output of the script SCAN.md names, run as SCAN.md runs it.
 In the repo it writes only what those scripts write: rows by `three_way.py --write` and live/owed.json by `owed.py` (neither in an afternoon update started after 9 pm).
-SHORT RANGE. The trial's products (SCAN.md, "Short-range guidance trial": the RRFS plumes, HRRR by the hour) and the app's own word for tomorrow go in files of their own, short-range-1.txt, ..., with the
-plumes beside them as pictures. They are opened at every update, but only once the provisional call is written down, or `Short-range check: none` when no site is checked. What Think and the rows need at every
-update (`three_way.py`, `center_read.py`, `rest_of_storm.py`, the lifts) is in the ordinary files, though the first two print a HRRR and an RRFS number for the next report.
+SHORT RANGE. Every piece that prints a number from HRRR, the RRFS or the CAIC WRF (SCAN.md, "Short-range guidance trial"): the hours, `three_way.py`, `center_read.py`, `rest_of_storm.py` (the three-way average),
+the lifts (HRRR's wind) and the RRFS plumes, with the app's own word for tomorrow, goes in files of its own, short-range-1.txt, ..., the plumes beside them as pictures. They are opened at every update (GATE): with
+a candidate for the trial once the provisional call is written down, with none together with the rest.
 WHAT FAILED OR IS STALE is named on the screen, and in the file where it would have stood; the rest goes on. Every step that uses the network has a time limit, and all together TOTAL seconds. Steps that
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
 WHAT IS DUE, by SCAN.md's own conditions: `watch` = a region has a GO or WATCH ahead (app_data.decisions()); `open` = that, or a Tier 1 or 2 bullet under its Ahead that isn't a SKIP or ruled out.
@@ -51,7 +51,7 @@ STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branche
 CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
 PATTERN = ("PMDEPD", "PMDMRD")
-GATE = "but only once the provisional call is written down, or `Short-range check: none` with its reason when no site is checked"
+GATE = "with a candidate for the short-range trial, once the provisional call is written down; with none, together with the rest"
 
 
 # ------------------------------------------------------------------ running things
@@ -377,7 +377,7 @@ def listing(kit, files, short=(), part=""):
     out += [f"  {p}   {b / 1000:.0f} KB" for p, b in files]
     out += [f"Only part of these is in the files, by SCAN.md; open the source when a step needs more of it: {part}."]
     if short:
-        out += [f"NOT YET: the short range. Open these at every update, {GATE} (SCAN.md, \"Short-range guidance trial\"), all in one message:"]
+        out += [f"HELD BACK: the short range. Open these at every update: {GATE} (SCAN.md, \"Short-range guidance trial\")."]
         out += [f"  {p}   {b / 1000:.0f} KB" for p, b in short]
     if kit.bad:
         out += ["MISSING, STALE OR BROKEN (for Data gaps, unless its own lines mend it):", *(f"  {x}" for x in kit.bad)]
@@ -572,22 +572,21 @@ def runs(update, now, kit, folder, small=False, began=None):
     else:
         kit.script("owed.py (the resorts to log a row for)", "owed.py", limit=120)
 
-    kit.script("three_way.py" + ("" if late else " --write (its rows are logged)"), "three_way.py", *([] if late else ["--write"]))
-    kit.script("center_read.py (the CAIC WRF)", "center_read.py")
+    # the short range: whatever prints HRRR, the RRFS or the CAIC WRF; nothing on the screen may quote it
+    kit.page("flow", "latest/hours.md", short=True)
+    kit.script("three_way.py" + ("" if late else " --write (its rows are logged)"), "three_way.py", *([] if late else ["--write"]), short=True)
+    kit.script("center_read.py (the CAIC WRF)", "center_read.py", short=True)
     if update == "overnight":
         kit.not_due("rest_of_storm.py", "this morning's reports aren't in: the morning update runs it")
     elif not kit.ask("the newest rows of live/reported.csv", lambda: newest_reports(root).split("\n")[-1].startswith(f"{today},"), False, "so today's reports can't be told"):
         kit.bad.append("rest_of_storm.py: NOT RUN, live/reported.csv has no row for today yet. Run it by hand once the reports are logged, before the rows")
     else:
-        kit.script("rest_of_storm.py", "rest_of_storm.py")
+        kit.script("rest_of_storm.py", "rest_of_storm.py", short=True)
     soon = f"{today + dt.timedelta(1)}"
     if any(a <= soon and b >= f"{today}" for a, b in open_.get("utah", [])):
-        kit.script("Snowbird's wind (read_parts.py lifts)", "read_parts.py", "lifts")
+        kit.script("Snowbird's wind (read_parts.py lifts)", "read_parts.py", "lifts", short=True)
     else:
         kit.not_due("read_parts.py lifts", "no Alta or Snowbird ski day of an open window today or tomorrow")
-
-    # the short range: nothing on the screen may quote it
-    kit.page("flow", "latest/hours.md", short=True)
     if update == "afternoon":
         kit.step(f"the app's own word for {soon} (`site` data/app.json, days)", lambda: "\n".join(
             f"{c}: {json.dumps(d, ensure_ascii=False)}" for c, s in json.loads(show(root, "site", "data/app.json"))["sites"].items() for d in s.get("days") or [] if d["d"] == soon), short=True)
@@ -600,7 +599,7 @@ def runs(update, now, kit, folder, small=False, began=None):
         kit.bad.append(f"plume pictures: FAILED ({type(e).__name__}: {e})")
     kit.add("RRFS plumes, the newest of each site (SCAN.md's cap: 1 per listed site, 2 at most)", "\n".join(map(str, more)) or "none saved", short=True)
     files = write(folder, [(n, t) for n, t, s in kit.pieces if not s], small)
-    short = write(folder, [(n, t) for n, t, s in kit.pieces if s], small, "short range ", f". SHORT RANGE: open it at every update, {GATE}")
+    short = write(folder, [(n, t) for n, t, s in kit.pieces if s], small, "short range ", f". SHORT RANGE: open it at every update: {GATE}")
     out = [f"{update} update, main at {(rp.git('rev-parse', '--short', 'HEAD', root=root) or '?').strip()}. The clock: {now.astimezone(MT):%H:%M} MT.", "", *listing(kit, files, short, "the scorecard, resort_windows.md, the discussions not named, the app's data")]
     if pics:
         out += ["Pictures, last of all (SCAN.md, \"Plume images, last\"): " + " , ".join(map(str, pics))]

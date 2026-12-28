@@ -20,7 +20,7 @@ import read_kit as rk  # noqa: E402
 
 NOON = dt.datetime(2026, 12, 23, 20, 10, tzinfo=dt.timezone.utc)      # Wed Dec 23, 1:10 pm MT
 SCAN = (HERE / "SCAN.md").read_text(encoding="utf-8")
-SHORT = ("hours page", "short-range-RRFS")          # what only the short range's files may hold; the pages below carry it
+SHORT = ("hours page", "short-range-RRFS", "ran three_way", "ran center_read", "ran rest_of_storm", "ran read_parts lifts")      # what only the short range's files may hold: all that prints HRRR, RRFS or CAIC WRF numbers
 STUBS = ("read_parts", "read_kit", "hold_out", "app_radar", "owed", "three_way", "center_read", "rest_of_storm", "fam_total", "early_check")
 RUN = "2026122312"
 PAGES = {
@@ -211,12 +211,15 @@ def test_the_short_range_is_apart():
             for w in SHORT:
                 assert w not in main and w not in screen, (update, w)
             assert "hours.md" in heads(files, True) and "hours.md" not in heads(files, False)
-            assert "ran three_way --write" in main and "ran center_read" in main and ("ran rest_of_storm" in main) == (update != "overnight"), "read at every update, provisional call or none"
+            held = "\n".join(v for k, v in files.items() if k.startswith("short-range"))
+            assert "ran three_way --write" in held and "ran center_read" in held and ("ran rest_of_storm" in held) == (update != "overnight"), "there, but held back"
             first = files["short-range-1.txt"].split("\n")[0]
             for text in (first, screen):
-                assert "at every update" in text and "only once the provisional call is written down, or `Short-range check: none`" in text, "a quiet day opens it too"
-            assert screen.index("NOT YET: the short range") < screen.index("short-range-1.txt")
+                assert "at every update" in text and "with a candidate for the short-range trial, once the provisional call is written down; with none, together with the rest" in text, "a quiet day opens it too"
+            assert screen.index("HELD BACK: the short range") < screen.index("short-range-1.txt")
             assert "short-range-RRFS-CLN" in files["short-range-1.txt"] and (rk.home(update, "runs") / f"short-range-RRFS-CLN-{RUN}.png").exists()
+        files = go("runs", "afternoon", near, NOON + dt.timedelta(8))[1]      # Dec 31: the lifts are due too
+        assert "read_parts.py lifts" in heads(files, True) and "read_parts.py lifts" not in heads(files, False), "HRRR's wind"
 
 
 def test_a_short_range_failure_tells_nothing_early():

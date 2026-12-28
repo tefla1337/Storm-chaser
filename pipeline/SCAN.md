@@ -30,8 +30,8 @@ Each message rereads the whole run so far: aim for 20 overnight, 35 in the morni
 | Start | `python3 pipeline/read_kit.py start <update>` · the project memory · *Morning:* the browser skill, and one tool search for `browser_batch`, `navigate`, `javascript_tool`, `computer` (Chrome's and its tab tools too, if Seth is due) |
 | Our side | Every file it named. Overnight: after the [wait](#wait-for-the-runs) and `runs`, together with theirs |
 | Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two. Rows go out beside the next pages |
-| Runs | `python3 pipeline/read_kit.py runs <update>`, time limit 10 minutes. Then every file it named but the `short-range` ones |
-| Short range | At every update: its `short-range` files (hours), once the [provisional call](#short-range-guidance-trial) is written down; no site to check: once `Short-range check: none` is · listed sites' RRFS plumes |
+| Runs | `python3 pipeline/read_kit.py runs <update>`, time limit 10 minutes. Then every file it named, but the `short-range` ones as below |
+| Short range | At every update, its `short-range` files (HRRR, RRFS and CAIC WRF numbers): with a candidate for the [trial](#short-range-guidance-trial), once the provisional call is written down; with none, together with the rest · listed sites' RRFS plumes |
 | Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
 | Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
