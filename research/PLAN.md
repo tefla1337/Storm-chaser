@@ -5097,6 +5097,7 @@ Highlands' report is also read against Snowmass's number in B and C, since the u
 - It is kind to itself: the setups were picked on these winters. Its size is a ceiling.
 - **The proposal by itself** (added after the first working-out, before it was scored): the round figures an update would use, and nothing else mended. An east-side wind counts half at Winter Park, Copper and A-Basin (B and C) and 0.6 at Highlands (C); Steamboat's mildest third counts 0.75 (C). Read on the mornings it touches, winter by winter.
 - A forecast without weather goes by the resort's one factor. In C's totals a ninth morning out keeps the plain number.
+- **After the last review** (Dec 27 2026, late evening MT; written before 0.6 was scored anywhere): the proposal shrinks to **Winter Park, two to eight mornings out**. It is the one place where the east side is a Steady miss in B and in C, holds in older winters, makes no winter worse, and leaves the share right at 6"+ no lower on the mornings touched, which is the reason that turned down Steamboat's cut. Copper, A-Basin and Highlands become a named reason to lean low, with no factor. The older winters say less snow but not half (0.66, 0.78), so 0.6 is scored once beside 0.5, on the same mornings. **0.6 is taken, unless 0.5 misses by less with the whole 95% range on that side in both stretches.**
 
 **What it leads to**
 

@@ -72,6 +72,20 @@ def asked(rs, stretch, draws):
     return L
 
 
+def sizes(rs, draws):
+    """Lines: Winter Park's east-side mornings at 0.5 and at 0.6, against the number as it is and against each other (section 76, part 5, "After the last review")."""
+    m = (cm.slices(rs)["east side"] == 1) & (rs.place == CODES.index("CABTP"))
+    L = cm.head("Winter Park, east-side wind", "Average miss", "Against as it is (95%)", "Against 0.6 (95%)", *(f"{y}-{(y + 1) % 100:02d}" for y in np.unique(rs.winter)), "Above", "6\"+ said / came / both", "6\"+ share right", "Forecasts / blocks")
+    for k in (1., .5, .6):
+        miss, change, span = compare(rs, rs.f * k, rs.f, draws, m)
+        _, against, wide = compare(rs, rs.f * k, rs.f * .6, draws, m)
+        by = [compare(rs, rs.f * k, rs.f, draws, m & (rs.winter == y))[1] if (m & (rs.winter == y)).any() else np.nan for y in np.unique(rs.winter)]
+        said, came, both, share = right((rs.f * k)[m], rs.r[m], 6)
+        L.append(cm.row("as it is" if k == 1 else f"times {k}", f"{miss:.2f}\"", *(f"{100 * c:+.0f}% ({100 * s[0]:+.0f} to {100 * s[1]:+.0f})" for c, s in ((change, span), (against, wide))), *("–" if np.isnan(x) else f"{100 * x:+.0f}%" for x in by),
+                        cm.pct(cm.above(rs.f * k, rs.r)[m].mean()), f"{said} / {came} / {both}", cm.pct(share), f"{m.sum()} / {len(np.unique(draws.block[m]))}"))
+    return L
+
+
 def right(f, r, bar):
     """(said, came, both, the share right: both over either)"""
     said, came, both = cm.said_came(f, r, bar)
@@ -129,7 +143,7 @@ def single(st, draws=cm.DRAWS):
     k, cell = versions(st.rs, st.name)
     dr = cm.redraws(st.rs, draws)
     cold, mild = cm.cuts(st.rs)[CODES.index("STORM")][0]
-    more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr)] if ASKED in k else []
+    more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr), "", "**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.", "", *sizes(st.rs, dr)] if ASKED in k else []
     return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), *more, ""], k
 
 

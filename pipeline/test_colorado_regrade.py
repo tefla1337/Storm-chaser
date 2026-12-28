@@ -52,6 +52,8 @@ check((far_[east & (rs.place == 1)] == .5).all() and (far_[east & (rs.place == 5
 half = rs._replace(r=rs.f * np.where(east & (rs.place == 1), .5, 1.))
 lines = [x for x in h.asked(half, "B", cm.redraws(half, 50)) if x.startswith("| Winter Park")]
 check(lines[0].count("-100%") >= 5, "and is a perfect fix, every winter, where an east-side wind brings just half")
+lines = h.sizes(half, cm.redraws(half, 50))[-3:]
+check(lines[1].startswith("| times 0.5 | 0.00\" | -100%") and "+0% (+0 to +0)" in lines[2] and "+0% (+0 to +0)" in lines[0] and lines[0].endswith(lines[1].split(" | ")[-1]), "the sizes at Winter Park are scored on the same mornings, against the number as it is and against 0.6")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_regrade.py"), "read", "x", "y", "z.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")
