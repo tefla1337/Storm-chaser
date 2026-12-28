@@ -103,6 +103,16 @@ def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
         assert all((d / f"assets/terrain-{k}-{t}.webp").exists() for t in ("night", "shade"))
 
 
+def test_a_mountain_with_a_picture_has_all_of_it():
+    js, home = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8"), ROOT / "v2" / "assets" / "peak"
+    for name in re.findall(r'pic: "(\w+)"', js):
+        assert all((home / f"{name}-{k}{s}.webp").exists() for k in ("mountain", "cloudy", "share") for s in ("", "-s"))
+        fixed = json.loads((home / f"{name}.json").read_text(encoding="utf-8"))
+        assert all(0 < v <= 1 for v in fixed["share"].values()) and all(len(x["line"]) > 1 and len(x["label"]) == 2 for x in fixed["lifts"].values())
+        areas = re.findall(r'^      \["([^"]+)", [\d.]+, [\d.]+(?:, "([^"]+)")?\],$', js, re.M)
+        assert len(areas) > 5 and all((key or n) in fixed["share"] for n, key in areas), areas
+
+
 def test_ski_day_plans():
     from PIL import Image
     t = pathlib.Path(tempfile.mkdtemp())

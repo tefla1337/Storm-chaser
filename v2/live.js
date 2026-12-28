@@ -16,9 +16,10 @@ const SAVED = () => [
   ...["app", "flow", "runs", "compare", "radar", "total", ...["height", "jet", "spread", "wet"].flatMap((x) => ["flow-" + x, "flow-ai-" + x]), ...["colorado", "utah", "wyoming"].map((x) => "snow-" + x)].map((x) => `data/${x}.json`),
 ];
 /* Files the page draws without when the site has none: a part of the hourly job that failed must not cost the whole saved copy. */
-const MAYBE = ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json"];
+const PAINTED = () => window.PEAK?.pics || [], // the mountains with a picture that takes our snowfall (peak.js)
+  MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
 /* Pictures a saved page can do without, but looks bare without: the mountains, small, and each one's plan. sw.js hands them out when the network doesn't. */
-const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
+const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
 
 /* Saves a build whole for sw.js to open with no signal. "done" goes in last, and only if the site was still on that build at the end, so a set is never half one build and half the
    next. One tab saves at a time. made: the build the site is on. True once that set can be opened. */
@@ -42,7 +43,7 @@ async function save(made) {
         await c.delete("done");
         await c.put("./", page);
         for (const u of SAVED().slice(1).map(bare)) await c.put(u, await get(u, u.startsWith("assets/") && !u.includes("/day-") ? "force-cache" : "no-cache"));
-        for (const u of MAYBE) {
+        for (const u of MAYBE()) {
           const r = await fetch(u, { cache: "no-cache" });
           if (ours(u, r)) await c.put(u, r);
           else if (u.includes("hours")) await c.put("data/track.json", await get("data/track.json", "no-cache"));

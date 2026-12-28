@@ -949,3 +949,8 @@ header #asof + .was { margin-left: 0; }
   #card .card5 :is(td, th) { padding: 7px 4px; }
   #card .card5 .grp th { padding-top: 18px; }
 }
+/* Long range on a phone: "Wed 30" fits its box, and "Deterministic" keeps clear of its number. */
+@media (max-width: 640px) {
+  #x-box15 .boxes > div { padding-inline: 1px; font-size: 12px; letter-spacing: -0.4px; }
+}
+.ranges .facts div { grid-template-columns: 112px 1fr; }
