@@ -282,7 +282,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .x-seg button:focus-visible { outline: 2px solid var(--hot); outline-offset: -2px; }
 /* a mountain's headline: the Blender picture, our snowfall over it, words on the page's own color */
-.summit { position: relative; overflow: hidden; height: clamp(600px, min(calc(100vh - var(--above, 100px)), 50vw), 1240px); background: var(--bg); isolation: isolate; }
+.summit { position: relative; overflow: hidden; height: max(var(--need, 0px), clamp(600px, min(calc(100vh - var(--above, 100px)), 50vw), 1240px)); background: var(--bg); isolation: isolate; }
 .summit .view { position: absolute; right: 0; top: 0; width: max(80vw, calc((min(calc(100vh - var(--above, 100px)), 50vw) - 60px) * 16 / 9)); max-width: 88vw; aspect-ratio: 16 / 9; }
 .summit .view img, .summit .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .summit .view img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 21%), linear-gradient(0deg, transparent 5%, #000 24%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 21%), linear-gradient(0deg, transparent 5%, #000 24%); mask-composite: intersect; }
@@ -313,7 +313,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .say { margin: 18px 0 0; max-width: 21em; font-size: 16px; line-height: 1.4; color: var(--dim); min-height: 5.6em; }
 .summit .say b { display: block; color: var(--ink); font-size: 18px; }
 @media (max-width: 1250px) {
-  .summit { height: 700px; }
+  .summit { height: max(var(--need, 0px), 640px); }
   .summit .much { margin-top: 14px; }
   .summit .much b { font-size: 104px; }
   .summit .say { min-height: 0; margin-top: 12px; width: 250px; }
@@ -365,11 +365,11 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .ramp .off { opacity: .32; }
 /* on a computer the picture slides up, and shrinks if it must, until the lifts' bottom stations stand clear of the player */
 @media (min-width: 1251px) {
-  .summit { --h: clamp(600px, min(calc(100vh - var(--above, 100px)), 50vw), 1240px); --free: calc(var(--h) - 136px); --tall: min(calc(max(80vw, calc((var(--h) - 60px) * 16 / 9)) * 9 / 16), 49.5vw, calc(var(--free) / .775)); }
+  .summit { --h: max(var(--need, 0px), clamp(600px, min(calc(100vh - var(--above, 100px)), 50vw), 1240px)); --free: calc(var(--h) - 136px); --tall: min(calc(max(80vw, calc((var(--h) - 60px) * 16 / 9)) * 9 / 16), 49.5vw, calc(var(--free) / .775)); }
   .summit .view { width: calc(var(--tall) * 16 / 9); max-width: none; top: min(0px, calc(var(--free) - var(--tall) * .872)); }
 }
-/* on a phone held upright */
-@media (max-width: 700px) {
+/* on a phone or tablet held upright, and in a narrow window (tall() in peak.js) */
+@media (max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px) {
   .summit { display: flex; flex-direction: column; height: auto; padding: 12px 0 18px; }
   .summit .cap { display: contents; }
   .summit h1, .summit .base, .summit .much, .summit .which, .summit .say, .summit .x-tl, .summit .ramp, .summit .whose { position: static; width: auto; margin-inline: 18px; }
@@ -391,12 +391,12 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .lifts path { stroke-width: 1.5px; }
   .summit .lifts path.under { stroke-width: 2.8px; }
   .summit .lifts rect { display: none; }
-  .summit .others { order: 7; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; list-style: none; margin: 14px 18px 0; padding: 0; }
+  .summit .others { order: 9; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; list-style: none; margin: 14px 18px 0; padding: 0; }
   .summit .others .spot { position: static; transform: none; display: flex; align-items: baseline; gap: 10px; }
   .summit .others .spot b { background: none; padding: 0; font-size: 18px; min-width: 52px; text-align: left; white-space: nowrap; }
   .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; text-shadow: none; }
   .summit .deck, .summit .deck .mapkey { display: contents; }
-  .summit .x-tl { position: relative; order: 5; margin-top: -8px; padding: 0; gap: 12px; grid-template-columns: 60px minmax(0, 1fr); z-index: 1; }
+  .summit .x-tl { position: relative; order: 6; margin-top: 14px; padding: 0; gap: 12px; grid-template-columns: 60px minmax(0, 1fr); z-index: 1; }
   .summit .x-bars a i { display: none; }
   .summit .playit { width: 60px; height: 60px; border-radius: 50%; }
   .summit .playit span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -405,12 +405,16 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .x-rail input { height: 34px; }
   .summit .x-rail input::-webkit-slider-thumb { width: 22px; height: 32px; margin-top: -13px; border-radius: 5px; }
   .summit .tdays, .summit .tdays button { height: 34px; line-height: 32px; font-size: 13px; }
-  .summit .deck .ramp { display: flex; order: 6; margin-top: 14px; }
+  .summit .deck .ramp { display: flex; order: 7; margin-top: 14px; }
   .summit .ramp i { flex: 1 1 0; min-width: 0; padding: 0 1px; height: 26px; font-size: 11px; letter-spacing: -.04em; }
-  .summit .deck .whose { order: 9; display: block; margin-top: 18px; font-size: 13.5px; }
-  .summit .which { order: 8; display: grid; gap: 6px; margin-top: 16px; justify-items: stretch; }
-  .summit .which button { min-height: 46px; border: 1px solid var(--line); }
-  .summit .say { order: 7; max-width: none; min-height: 3em; margin-top: 16px; }
+  .summit .deck .whose { order: 10; display: block; margin-top: 18px; font-size: 13.5px; }
+  /* the storms right under the picture they play on, side by side */
+  .summit .which { z-index: 1; order: 5; display: flex; gap: 8px; margin-top: 2px; }
+  .summit .which button { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 10px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1px 8px; border: 1px solid var(--line); font-size: 14px; }
+  .summit .which svg { width: 9px; height: 9px; padding: 5px; }
+  .summit .which span { grid-column: 1 / -1; white-space: nowrap; }
+  .summit .which i { display: none; }
+  .summit .say { order: 8; max-width: none; min-height: 3em; margin-top: 16px; }
   .summit .to3d { position: absolute; top: 12px; right: 18px; left: auto; width: auto; margin: 0; z-index: 6; }
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
@@ -424,7 +428,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 
 /* the same, held sideways: the picture fills the screen, every name on it, the player along the bottom */
 @media (max-height: 500px) and (orientation: landscape) {
-  .summit { --tall2: calc(100vh - var(--above, 56px)); height: var(--tall2); min-height: 0; padding: 0; overflow: hidden; }
+  .summit { --tall2: calc(100vh - var(--above, 56px) - var(--below, 0px)); height: var(--tall2); min-height: 0; padding: 0; overflow: hidden; }
   .summit .view { position: absolute; inset: calc((var(--tall2) - 80px) * -.05) 0 auto auto; margin: 0; width: calc((var(--tall2) - 80px) * 2.2); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: none; cursor: default; }
   .summit .lifts path { stroke-width: 1.8px; }
   .summit .lifts path.under { stroke-width: 3.2px; }
@@ -444,7 +448,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .to3d { top: 10px; right: max(16px, env(safe-area-inset-right)); }
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
-  .summit .to3d p { display: none; }
+  .summit .to3d p { display: none; padding: 6px 10px; border-radius: 6px; background: var(--bg); font-size: 14px; }
+  .summit.waiting .to3d p, .summit.lost .to3d p { display: block; }
   .summit .deck { position: absolute; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: 6px; width: auto; margin: 0; gap: 4px; }
   .summit .view .spot:nth-of-type(1) { margin-left: -16px; }
   .summit .view .spot:nth-of-type(2) { margin-left: 22px; }
@@ -465,8 +470,13 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .to3d { z-index: 6; }
 }
 .summit .which[hidden] { display: none; }
-.summit.plain .ramp { display: none; }
+.summit .which i { font-style: normal; }
+.summit.plain .ramp { visibility: hidden; }
+/* a small phone held sideways: the mountain needs the room of the menu along the bottom; the name at the top leads Home */
+@media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { body:has(.summit) #nav { display: none; } }
+@media (max-width: 350px) { .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }
 .mhead + .band .x-doors { display: none; } /* the photo has them on it */
+@media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) { .summit .spot:nth-of-type(2) { display: none !important; } }

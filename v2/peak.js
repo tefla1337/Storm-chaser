@@ -33,9 +33,15 @@ const PEAKS = {
    The storm maps have the same two lists (EDGE and COLS in maps/index.html). */
 const EDGES = [0, 3, 6, 10, 14, 18, 24],
   RADAR = ["#86b4d2", "#2464dc", "#17a06c", "#f2cb24", "#ef6b1f", "#b01530", "#641a8c"].map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
-/* a phone: smaller pictures (-s), a taller crop, the live map only when its button is pressed */
+/* a phone gets smaller pictures (-s). The two layouts for small screens are look.css's: tall(), everything stacked, and flat(), a phone held sideways. */
 const SLIM = matchMedia("(max-width: 700px), (max-height: 500px)").matches,
-  SIZED = SLIM ? "-s" : "";
+  SIZED = SLIM ? "-s" : "",
+  asks = (q) => () => matchMedia(q).matches,
+  tall = asks("(max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px)"),
+  flat = asks("(max-height: 500px) and (orientation: landscape)"),
+  small = () => tall() || flat();
+let UNDO = []; // what to put away when the page is left
+const later = (f) => UNDO.push(f);
 const bandSays = (i) => (i === EDGES.length - 1 ? `${EDGES[i]}"+` : i ? `${EDGES[i]}–${EDGES[i + 1]}"` : SLIM ? `0–${EDGES[1]}"` : `under ${EDGES[1]}"`);
 /* a snowfall color as it looks laid over the mountain, for the key (the shader's own sums, on sunlit snow) */
 const KEEP = 0.38,
@@ -230,7 +236,7 @@ function peakGl(cv, P) {
     gl.uniform3fv(at("w"), sky.w);
     gl.uniform1f(at("gain"), lift);
     gl.uniform1f(at("tick"), sky.tick || 0);
-    gl.uniform1f(at("side"), SLIM && innerHeight > innerWidth ? 0 : 1);
+    gl.uniform1f(at("side"), tall() ? 0 : 1);
     gl.uniform1f(at("fall"), sky.flakes);
     gl.uniform1f(at("blown"), sky.blown || 0);
     gl.uniform1f(at("lean"), sky.wind);
@@ -331,7 +337,7 @@ function flakes(cv) {
       lean = gust(time, wind),
       T = time * 0.3,
       /* a larger flake over the page's dark edges looks like a star, so they keep to the picture's bright middle */
-      side = SLIM && innerHeight > innerWidth ? () => 1 : (u) => ramp01(0.16, 0.32, u),
+      side = tall() ? () => 1 : (u) => ramp01(0.16, 0.32, u),
       shy = (u, v) => ramp01(0.12, 0.28, v) * (1 - ramp01(0.68, 0.84, v)) * side(u),
       pots = Array.from({ length: 5 }, () => new Path2D()), // four strengths, and the soft ones
       dot = (pot, a, b, c) => (c * k < 0.9 ? pot.rect(a - c, b - c, 2 * c, 2 * c) : (pot.moveTo(a + c, b), pot.arc(a, b, c, 0, 6.2832)));
@@ -414,7 +420,7 @@ function top(c, was, ground) {
   if (!P || OLD || !canDraw()) return was; // an older update's numbers aren't in bands.json
   WAS = was;
   return `<section class="summit" data-c="${c}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(both(s))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div></div>
-  <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${SLIM ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(both(s))}</b><span></span><i class="ramp"></i></p>
+  <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(both(s))}</b><span></span><i class="ramp"></i></p>
   <div class="cap"><h1>${esc(both(s))}</h1><p class="base">${ground}</p></div><div class="deck"></div></section>`;
 }
 const SAYS = { heavy: 11, fluffy: 15 };
@@ -426,7 +432,7 @@ function fill(box, P, L) {
   box.querySelector(".cap").insertAdjacentHTML(
     "beforeend",
     `<p class="much"><b></b><span>at the stake<small></small></span></p>
-  <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w))}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
+  <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
   <p class="say" aria-live="off"></p><ul class="others">${P.areas.filter((a) => !P.few.includes(a[0])).map((a) => spot("li", "", a)).join("")}</ul>`,
   );
   box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at the stake, spread over the mountain by height, from 26 winters of snow measured at four heights here. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
@@ -441,8 +447,10 @@ function saysAt(c, L, t, end) {
   if (t >= end) {
     const days = [];
     for (const w of L) for (let d = w.first; d <= w.last; d = plus(d, 1)) days.push(d);
-    const best = days.reduce((a, b) => (got(b) > got(a) ? b : a));
-    return got(best) < 0.5 ? "" : `<b>Biggest morning: ${fullDay(best)}, ${whole(got(best))}"</b>${kind(best)}`;
+    const most = Math.max(...days.map((d) => Math.round(got(d)))),
+      best = days.filter((d) => Math.round(got(d)) === most),
+      kinds = [...new Set(best.map(kind))];
+    return !most || best.length > 2 ? "" : `<b>Biggest morning${best.length > 1 ? "s" : ""}: ${best.map(fullDay).join(" and ")}, ${most}"${best.length > 1 ? " each" : ""}</b>${kinds.length > 1 ? "" : kinds[0]}`;
   }
   const today = mtDay(t - 5 * HOUR), // the day that began at 5 am
     next = plus(today, 1);
@@ -484,7 +492,7 @@ function peakLive(box, P, { ask, stop }) {
     const a = slot.getBoundingClientRect(),
       b = view.getBoundingClientRect();
     /* room: how far in from each side its own buttons stay, clear of ours */
-    say({ type: "map-frame", room: SLIM ? (innerHeight > innerWidth ? [10, 10, 10, 10] : [66, 14, 12, 14]) : [112, 28, 16, 28], box: [b.left - a.left, b.top - a.top, b.width, b.height], bg: getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number), ...more });
+    say({ type: "map-frame", room: tall() ? [10, 10, 10, 10] : flat() ? [66, 14, 12, 14] : [112, 28, 16, 28], box: [b.left - a.left, b.top - a.top, b.width, b.height], bg: getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number), ...more });
   };
   const load = () => {
     if (frame || !box.isConnected) return;
@@ -511,7 +519,8 @@ function peakLive(box, P, { ask, stop }) {
     slot.inert = false;
     pic.setAttribute("aria-pressed", "false");
     map.setAttribute("aria-pressed", "true");
-    hint.textContent = SLIM ? "Drag to turn, pinch to zoom" : "Drag to move, right-drag to turn, scroll to zoom";
+    if (document.activeElement === document.body) map.focus({ preventScroll: true }); // so that Escape is heard
+    hint.textContent = small() ? "Drag to turn, pinch to zoom" : "Drag to move, right-drag to turn, scroll to zoom";
     /* two answers can open it, but it flies in once: the map is over the picture by then, at the picture's own angle, and carries on into the mountain from there */
     fly ||= setTimeout(() => say({ type: "map-enter" }), 200);
   };
@@ -520,7 +529,7 @@ function peakLive(box, P, { ask, stop }) {
     if (old) return elsewhere();
     wanted = true;
     stop();
-    if (SLIM) (scrollTo({ top: 0, behavior: "instant" }), fit());
+    if (small()) (scrollTo({ top: 0, behavior: "instant" }), fit());
     const q = ask();
     tag.textContent = q.words;
     box.querySelector(".over .ramp").innerHTML = box.querySelector(".mapkey .ramp")?.innerHTML || "";
@@ -530,7 +539,11 @@ function peakLive(box, P, { ask, stop }) {
     if (on && awake) return show();
     box.classList.add("waiting");
     box.classList.remove("lost");
-    hint.textContent = SLIM ? "Loading the 3D map, 22 MB" : "Getting the live map ready";
+    hint.textContent = small() ? "Loading the 3D map, 22 MB" : "Getting the live map ready";
+    patience(45000);
+  };
+  const patience = (ms) => {
+    clearTimeout(late);
     late = setTimeout(() => {
       wanted = false;
       box.classList.remove("waiting");
@@ -540,7 +553,7 @@ function peakLive(box, P, { ask, stop }) {
       frame = null;
       ready = awake = false;
       sent = on = "";
-    }, 45000);
+    }, ms);
   };
   const shut = () => {
     if (!wanted) return;
@@ -572,6 +585,7 @@ function peakLive(box, P, { ask, stop }) {
     if (!frame || e.source !== frame.contentWindow) return;
     const m = e.data?.type;
     if (m === "map-hello") tell({ awake: wanted ? 1 : 0 });
+    if (wanted && !box.classList.contains("open") && (m === "map-hello" || m === "map-ready")) patience(120000); // it is coming, on a slow line
     if (m === "map-ready") {
       ready = true;
       snow();
@@ -580,8 +594,7 @@ function peakLive(box, P, { ask, stop }) {
       box.dataset.live = "ready";
       on = sent;
       /* the storm it really shows: not the one asked for once that one is over, and none of ours when it shows a model */
-      const shows = e.data.storm;
-      if (shows !== undefined && shows !== sent) tag.textContent = ask(shows).words;
+      if (e.data.storm !== undefined) tag.textContent = ask(e.data.storm).words;
       if (wanted && awake) show();
     }
     if (m === "map-frame-done") {
@@ -592,30 +605,33 @@ function peakLive(box, P, { ask, stop }) {
     if (m === "map-home-done") hide();
   };
   addEventListener("message", hear);
+  later(() => (removeEventListener("message", hear), clearTimeout(late), clearTimeout(fly)));
   /* on a phone held upright the map takes everything under the headline, down to the menu; sideways, the whole screen */
   const fit = () => {
-    if (SLIM) {
-      const up = innerHeight > innerWidth,
+    if (small()) {
+      const up = tall(),
         top = view.offsetTop,
         nav = up ? document.querySelector("#nav")?.offsetHeight || 0 : 0;
       box.style.setProperty("--vt", `${top}px`);
       slot.style.top = up ? `${top}px` : 0;
       slot.style.height = up ? `${Math.max(view.offsetHeight, innerHeight - nav - top - (box.getBoundingClientRect().top + scrollY) - 8)}px` : "100%";
     }
+    else slot.style.top = slot.style.height = "";
     tell();
   };
   const look = new ResizeObserver(() => (box.isConnected ? fit() : look.disconnect()));
   look.observe(box);
+  later(() => look.disconnect());
   pic.onclick = shut;
   map.onclick = open;
-  if (!SLIM) view.onclick = open;
+  view.onclick = () => small() || open();
   box.addEventListener("keydown", (e) => e.key === "Escape" && shut());
   const early = () => {
     if (!box.isConnected || frame || old) return;
     if (CLOCK.timer || document.hidden) return setTimeout(early, 1500);
     window.requestIdleCallback ? requestIdleCallback(load, { timeout: 1500 }) : load();
   };
-  if (!matchMedia("(pointer: coarse)").matches && innerWidth > 860 && !navigator.connection?.saveData) setTimeout(early, 900);
+  if (!matchMedia("(pointer: coarse)").matches && innerWidth > 860 && !small() && !navigator.connection?.saveData) setTimeout(early, 900);
   box.addEventListener("storm", () => ready && snow());
   map.onpointerenter = (e) => e.pointerType === "mouse" && !old && load();
 }
@@ -625,22 +641,34 @@ async function arrive() {
   if (!box) return;
   const back = (why) => {
     if (!box.isConnected) return;
+    const was = WAS;
+    leave();
     console.warn("the picture:", why?.message || why);
     stopClock();
     CLOCK.subs = [];
-    box.outerHTML = WAS;
+    box.outerHTML = was;
   };
   try {
     const c = box.dataset.c,
       P = PEAKS[c],
-      above = () => box.isConnected && box.style.setProperty("--above", `${Math.round(box.getBoundingClientRect().top + scrollY)}px`),
+      nav = document.querySelector("#nav"),
+      /* the room it has on a screen: what's above it, and the menu when that is fixed along the bottom */
+      above = () => {
+        if (!box.isConnected) return;
+        box.style.setProperty("--above", `${Math.round(box.getBoundingClientRect().top + scrollY)}px`);
+        box.style.setProperty("--below", `${getComputedStyle(nav).position === "fixed" ? nav.offsetHeight : 0}px`);
+      },
       drawing = peakGl(box.querySelector("canvas[role=img]"), P);
     above();
-    new ResizeObserver(above).observe(document.querySelector("header"));
+    const heads = new ResizeObserver(above);
+    heads.observe(document.querySelector("header"));
+    heads.observe(nav);
+    later(() => heads.disconnect());
     drawing.catch(() => {}); // heard below
     const [B, info] = await Promise.all([getJSON("data/bands.json"), getJSON(`assets/peak/${P.pic}.json`)]);
     if (!box.isConnected) return;
     const L = CALLS(B, P);
+    if (!L.length && (!B.maps?.[P.live]?.call || D.sites[c].calls.some((k) => k.last >= firstMorning() && k.ml > 0))) throw Error("our call isn't in bands.json");
     wireLifts(box, info);
     L.length ? play(box, c, P, L, info, drawing) : quiet(box, P, drawing, info);
     await drawing;
@@ -651,21 +679,65 @@ async function arrive() {
 const wireLifts = (box, info) => {
   box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L }) => ((d) => `<path class="under" d="${d}"/><path d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
   box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { label: [x, y] }]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
-  if (SLIM) new ResizeObserver(() => box.isConnected && placeLifts(box, info.lifts)).observe(box.querySelector(".view"));
+  const spots = new ResizeObserver(() => box.isConnected && small() && placeLifts(box, info.lifts));
+  spots.observe(box.querySelector(".view"));
+  later(() => spots.disconnect());
 };
 /* no storm of ours ahead: the mountain as it is, and the way into the live map */
 function quiet(box, P, drawing, info) {
   box.classList.add("quiet");
   box.querySelector(".cap").insertAdjacentHTML("beforeend", `<p class="say"><b>No storm in our forecast here yet.</b> The snow we expect goes on this picture when there is one.</p>`);
-  drawing.then((d) => {
-    if (!box.isConnected) return;
-    const again = () => d.draw(0, CLEAR, info.lift);
-    draws.push(again);
-    again();
-    box.classList.add("ready");
-  }, () => {});
+  let paint = null;
+  const again = () => paint?.draw(0, CLEAR, info.lift);
+  draws.push(again);
+  drawn(box, P, drawing, (d) => ((paint = d), again()));
   peakLive(box, P, { stop() {}, ask: () => ({ storm: "none", words: "No storm in our forecast here yet" }) });
 }
+/* The drawing, once it's there, and again after the browser took its memory back (phones do, for a page put away); until then the plain picture shows. ready(null): it is gone */
+function drawn(box, P, drawing, ready) {
+  const cv = box.querySelector("canvas[role=img]"),
+    up = (d) => {
+      if (!box.isConnected) return;
+      ready(d);
+      box.classList.add("ready");
+      box.classList.remove("plain");
+    },
+    lost = (e) => {
+      e.preventDefault();
+      ready(null);
+      box.classList.remove("ready");
+      box.classList.add("plain");
+    },
+    found = () => peakGl(cv, P).then(up, (e) => console.warn(e.message));
+  cv.addEventListener("webglcontextlost", lost);
+  cv.addEventListener("webglcontextrestored", found);
+  later(() => {
+    cv.removeEventListener("webglcontextlost", lost);
+    cv.removeEventListener("webglcontextrestored", found);
+    cv.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+  });
+  drawing.then(up, () => {});
+}
+/* The left column and the player never meet: the section is as tall as the two need. It only grows, so nothing moves while a storm plays. */
+function roomFor(box) {
+  const [cap, deck] = [box.querySelector(".cap"), box.querySelector(".deck")];
+  let most = 0,
+    wide = 0;
+  const see = new ResizeObserver(() => {
+    if (!box.isConnected || small()) return;
+    if (wide !== innerWidth) ((wide = innerWidth), (most = 0));
+    const need = cap.offsetTop + cap.offsetHeight + deck.offsetHeight + 30;
+    if (need > most) box.style.setProperty("--need", `${(most = need)}px`);
+  });
+  see.observe(cap);
+  see.observe(deck);
+  later(() => see.disconnect());
+}
+/* What our card for this storm says beside its number: it's partly on the ground (left), or the number is only for what is still to come (before: toCome() in charts.js). As on the rows under the picture */
+const under = (c, w) => {
+  const k = D.sites[c].calls.find((x) => x.last >= w.first && x.first <= w.last);
+  return !k ? {} : k.before ? { more: true } : k.left && !k.left.gap && k.left.in < w.in ? { got: k.left.got, more: false, rest: k.left.in } : {};
+};
 function play(box, c, P, L, info, drawing) {
   CLOCK.min = Math.min(Date.parse(D.made), L[0].T[0]);
   CLOCK.max = Math.max(...L.map((w) => w.T.at(-1)));
@@ -705,7 +777,9 @@ function play(box, c, P, L, info, drawing) {
     goal = done ? CLEAR : skyAt(mine(), t, info.looks_toward ?? 0);
     if (!done) paint?.more();
     much.querySelector("b").innerHTML = `${whole(v)}<u>"</u>`;
-    much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports`;
+    const u = w && done ? under(c, w) : {};
+    much.querySelector("span").firstChild.textContent = u.more ? "more at the stake" : "at the stake";
+    much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports${u.rest != null ? `. ${g(u.got)}" is reported, ${g(u.rest)}" isn't yet` : ""}` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports`;
     /* its words change once a day, and working them out is slow, so each day's are kept */
     const day = `${done ? "end" : mtDay(t - 5 * HOUR)} ${only}`;
     if (day !== said) say.innerHTML = SAID[day] ??= saysAt(c, mine(), t, end);
@@ -763,8 +837,7 @@ function play(box, c, P, L, info, drawing) {
   draws.push(() => put(CLOCK.t));
   wireTimeline(5);
   const picked = () => picks.find((b) => b.getAttribute("aria-pressed") === "true"),
-    /* open on the next storm: its range is our own. Both together have no range of ours, so they show only the most likely amounts */
-    first = picks.find((b) => b.dataset.storm === String(Math.max(0, L.findIndex((w) => w.likely)))) || picks[0];
+    first = picks[0]; // open on the next storm: its range is our own. Both together have none of ours, so they show only the most likely amounts
   box.querySelector(".playit").onclick = () => picked().click(); // the big Play goes on with whatever is picked
   peakLive(box, P, {
     stop: () => {
@@ -782,13 +855,16 @@ function play(box, c, P, L, info, drawing) {
   });
   choose(first);
   setClock(edge()[1], "start");
-  drawing.then((d) => {
-    if (!cv.isConnected) return;
+  roomFor(box);
+  drawn(box, P, drawing, (d) => {
     paint = d;
     put(CLOCK.t);
-    box.classList.add("ready");
-    if (SLIM) d.more(); // small enough there to have ready before Play
-  }, () => {});
+    if (SLIM) d?.more(); // small enough there to have ready before Play
+  });
 }
-return { pics: Object.values(PEAKS).map((x) => x.pic), top, arrive };
+function leave() {
+  for (const f of UNDO.splice(0)) f();
+  WAS = "";
+}
+return { pics: Object.values(PEAKS).map((x) => x.pic), top, arrive, leave };
 })();

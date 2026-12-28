@@ -1323,6 +1323,7 @@ function route() {
           : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"], ...window.STORY?.pages }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
   window.STORY?.leave();
+  window.PEAK?.leave();
   if (!(p === "go" && goDrawn)) $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
   goDrawn = false;
   try {
