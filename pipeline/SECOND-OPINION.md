@@ -42,7 +42,7 @@ Go down the list and stop at the first that fits.
 **The chance:** two or more good ski days among those days, 5 to 95. A good ski day: 6" or more on that morning's report (or 10" over two), light snow that isn't denser on top, under 25 kt at 700 mb, and staying cold until evening. Start from Alta's past: 59% of storms of 20" or more gave two or more in four days, 75% with two or more cold and calm days showing four or five days ahead, 46% without. A smaller storm starts lower; so does a stay of fewer days. There is no such count for Colorado: leave it out there.
 
 ## Write
-Two or three plain paragraphs, 180 words at most, to him, in the voice of `SCAN.md`, "The voice": straight talk between friends, no labels, bold or lists, no GO, WATCH or SKIP. Argue when the evidence is against what he hopes for, and equally when it is for a trip he is about to drop. Never against for the sake of it, never a yes man.
+Two or three plain paragraphs, 180 words at most, to him, in the voice of `SCAN.md`, "The voice" (`sed -n '/^### The voice/,/^\*\*Overall/p' pipeline/SCAN.md` prints its rules; leave its two examples unread, they lean on a real trip of his): straight talk between friends, no labels, bold or lists, no GO, WATCH or SKIP. Argue when the evidence is against what he hopes for, and equally when it is for a trip he is about to drop. Never against for the sake of it, never a yes man.
 1. The answer and the one or two reasons that carry it. A point that doesn't move the answer stays out.
 2. What still has to go right, and what he would have at home.
 3. The one thing that would change your mind and when it will be known; how sure you are, and the chance, in plain words.
