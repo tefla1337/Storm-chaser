@@ -670,8 +670,10 @@ async function arrive() {
     const L = CALLS(B, P);
     if (!L.length && (!B.maps?.[P.live]?.call || D.sites[c].calls.some((k) => k.last >= firstMorning() && k.ml > 0))) throw Error("our call isn't in bands.json");
     /* bands.json can be left from an update before this one: its numbers must be the page's own */
-    const ours = D.sites[c].calls.flatMap((k) => [k, k.rest, ...(k.added || [])]).filter(Boolean);
-    if (L.some((w) => !ours.some((k) => k.first === w.first && k.last === w.last && k.ml === w.in))) throw Error("bands.json holds an older call");
+    const same = (w, k) => k.first === w.first && k.last === w.last && k.ml === w.in,
+      ours = D.sites[c].calls.flatMap((k) => [k, k.rest, ...(k.added || [])]).filter(Boolean),
+      due = D.sites[c].calls.flatMap((k) => [k.rest || k, ...(k.added || []).filter((a) => a.first > (k.rest || k).last)]).filter((k) => k.ml && k.lo != null && k.hi != null); // what windows() in pipeline/app_bands.py puts there
+    if (L.some((w) => !ours.some((k) => same(w, k))) || due.some((k) => !B.maps[P.live].call.some((w) => same(w, k)))) throw Error("bands.json holds an older call");
     wireLifts(box, info);
     L.length ? play(box, c, P, L, info, drawing) : quiet(box, P, drawing, info);
     await drawing;
