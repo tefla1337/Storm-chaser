@@ -486,4 +486,5 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 /* The 15 days morning by morning: snow is blue here too, and a day fits its box. */
 .far .boxes .wet { background: color-mix(in oklab, #2f74b8 var(--q), var(--panel)); }
 .howto rect.w { fill: var(--soft); }
-@media (max-width: 640px), (min-width: 901px) and (max-width: 1250px) { .far .boxes div { font-size: 11.5px; letter-spacing: -.02em; padding-inline: 1px; } .far .boxes em { font-size: 11.5px; } }
+@media (max-width: 640px), (min-width: 901px) and (max-width: 1250px) { .far .boxes div { font-size: 11.5px; letter-spacing: -.02em; padding-inline: 1px; } .far .boxes :is(em, small) { font-size: 11.5px; } }
+@media (max-width: 370px) { .far .boxes div, .far .boxes :is(em, small) { font-size: 10px; } .same .md b { font-size: 10.5px; letter-spacing: -.03em; } }

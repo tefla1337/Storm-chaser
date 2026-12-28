@@ -659,6 +659,7 @@ async function arrive() {
     stopClock();
     CLOCK.subs = [];
     box.outerHTML = was;
+    document.querySelector(".up-high")?.removeAttribute("hidden");
   };
   try {
     const c = box.dataset.c,
@@ -836,7 +837,7 @@ function play(box, c, P, L, info, drawing) {
       runs = CLOCK.timer && !still;
     was = ms;
     now = { tint: go(now.tint ?? 1, tint), w: now.w.map((a, i) => go(a, aim.w[i] * (paint?.have() ?? 0))), flakes: go(now.flakes, aim.flakes), gale: go(now.gale, aim.gale), wind: aim === CLEAR ? now.wind : aim.wind, tick: (now.tick || 0) + (runs ? dt : 0), blown: (now.blown || 0) + (runs ? dt * 0.055 * gust(now.tick || 0, aim.wind || now.wind) : 0) };
-    paint?.draw(CLOCK.timer ? inch : banded(inch), now, info.lift);
+    paint?.draw(banded(inch), now, info.lift);
     fall(now.flakes, now.wind, runs ? dt : 0);
     const there = now.tint === tint && now.gale === aim.gale && now.flakes === aim.flakes && now.w.every((a, i) => a === aim.w[i]);
     if (CLOCK.timer || !there) frame = requestAnimationFrame(turn);

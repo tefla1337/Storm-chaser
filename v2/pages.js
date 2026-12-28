@@ -244,8 +244,12 @@ const over1 = (k) => !!k.last && (k.last < firstMorning() || (stillToCome(k) != 
     s.calls
       .filter((k) => over1(k.call))
       .map((k) => {
-        const b = k.call.before || k.call;
-        return { site: k.site, ml: b.ml, got: D.sites[k.site].fell.days.filter((x) => x.in != null && x.d >= b.first && x.d <= b.last).reduce((t, x) => t + x.in, 0) };
+        const b = k.call.before || k.call,
+          told = D.sites[k.site].fell.days.filter((x) => x.in != null && x.d >= b.first && x.d <= b.last),
+          got = told.reduce((t, x) => t + x.in, 0),
+          due = (day(b.last < asOf() ? b.last : asOf()) - day(b.first)) / 864e5 + 1;
+        return { site: k.site, ml: b.ml, fell: !told.length ? "no report" : `${told.length < due ? "at least " : ""}${g(Math.round(got))}"` }; // a missing morning is not 0"
+
       });
 const topAll = () => topOf(Math.max(...STORMS.flatMap((s) => s.calls.map((k) => k.call.hi)), 4));
 /* "~9"" reads "about 9"" on the page. */
@@ -284,11 +288,11 @@ function stormList() {
         rest = coming1.filter((k) => !big.includes(k)),
         done = ended(s);
       /* one that is over everywhere is a line at the end, not a heading over nothing */
-      if (!coming1.length && !open.length) return void (done.length && over.push(`<b>${esc(s.name)}:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${g(Math.round(x.got))}" (${i ? "" : "we had said "}${g(x.ml)}")`))}`));
+      if (!coming1.length && !open.length) return void (done.length && over.push(`<b>${esc(s.name)}:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${x.fell} (${i ? "" : "we had said "}${g(x.ml)}")`))}`));
       return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">${whenFalls(s)} On the ${days2(s.from, s.to)} reports.</p>
       ${markdown(s.say || "")}${kinds(s)}
       <a class="btn" href="#${s.id}">Models, map and skiing</a></div>
-      <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${done.length ? `<p class="small open"><b>${coming1.length ? "Finished elsewhere" : "Finished"}, by the reports:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${g(Math.round(x.got))}" (${i ? "" : "we had said "}${g(x.ml)}")`))}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
+      <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${done.length ? `<p class="small open"><b>${coming1.length ? "Finished elsewhere" : "Finished"}, by the reports:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${x.fell} (${i ? "" : "we had said "}${g(x.ml)}")`))}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
     }).join("");
   return `<section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="kk"><span class="k m"></span> Most likely</span> <span class="kk"><span class="k b"></span> Likely</span> <span class="kk"><span class="k w"></span> Possible</span> A thin line every ${stepOf(top)}", from 0" on the left.</p>${storms || "<p>No storm with a number of ours right now.</p>"}${over.length ? `<p class="small open">Finished, by the reports. ${over.join(". ")}.</p>` : ""}</section>`;
 }
@@ -730,7 +734,7 @@ function mountain(c) {
     head = window.PEAK?.top(c, photo, ground) || photo;
   return `${head}
   <section class="band tight">${head === photo ? "" : `<p class="x-doors">${ATLAS.doors(c)}</p>`}<nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>
-  <h2>Our numbers</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">The line: most likely. Bright bar: likely. Darker bar: possible.</p>${head !== photo ? "" /* the picture says it, place by place */ : ATLAS.height(c, ahead1.map((k) => [stillToCome(k) ?? k.ml, k.dates.replace(/ morning reports?$/, "")]))}` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
+  <h2>Our numbers</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">The line: most likely. Bright bar: likely. Darker bar: possible.</p><div class="up-high"${head !== photo ? " hidden" : "" /* the picture says it, place by place; back() in peak.js shows this if it can't */}>${ATLAS.height(c, ahead1.map((k) => [stillToCome(k) ?? k.ml, k.dates.replace(/ morning reports?$/, "")]))}</div>` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
   ${ATLAS.teaser(c)}
   <section class="band panel"><h2>Which days are good to be out</h2>${week([c])}${weekNote()}</section>
   <section class="band"><h2>What each model says, morning by morning</h2>${byMorning(c)}</section>
