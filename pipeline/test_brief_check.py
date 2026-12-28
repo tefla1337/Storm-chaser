@@ -1595,6 +1595,45 @@ def test_our_amounts_beside_the_models():
     lone("CHECK BY HAND", told('Down from our earlier 14" at Winter Park.'))
 
 
+def test_the_days_each_paragraph_covers():
+    head = "## Overall (2026-12-28)\nWords."
+    def told(*lines):  # noqa: E306
+        return V, head, "## Overall (2026-12-28)\n" + "\n\n".join(f"<!-- days: {x} -->\nWords." for x in lines)
+    fine = "2026-12-26 to 2026-12-27", "2026-12-28 to 2026-12-29", "2026-12-30 to 2027-01-01", "2027-01-02 to 2027-01-12", "2027-01-02 to 2027-01-03; hangs on"
+    assert nobrief(Q, told(*fine)) == [] == nobrief(Q, told(*fine[:2], *fine[4:], *fine[2:4]))
+    lone("can't be read", told("2026-12-28 to 2026-12-32"))
+    lone("can't be read", told("2026-12-29 to 2026-12-28"))
+    lone("can't be read", told("Monday to Tuesday"))
+    lone("can't be read", (V, head, "## Overall (2026-12-28)\nWords <!-- days: 2026-12-28 to 2026-12-29\nand more."))
+    lone("What changed: ", (V, "## What changed (2026-12-28)\nWords.", "## What changed (2026-12-28)\nWords <!-- days: 2026-12-28 to 2026-12-29\nand more."))
+    lone("follows one that ends 2026-12-29", told(fine[1], "2026-12-29 to 2027-01-01"))
+    lone("follows one that ends 2026-12-29", told(fine[1], "2026-12-31 to 2027-01-01"))
+    lone("follows one that ends 2027-01-01", told(fine[2], fine[1]))
+    lone("more than 15 days", told("2026-12-28 to 2027-01-13"))
+    lone("more than 15 days", told("2025-12-28 to 2026-12-28"))
+    assert nobrief(Q, told("2026-12-28 to 2027-01-12")) == []
+    # none at all, and forecasters with no name: asked about once the rule is on, at a main update
+    who = V, "## What changed (2026-12-28)\nWords.", "## What changed (2026-12-28)\nBoth Utah forecasters lean south."
+    assert nobrief(Q, who) == []
+    link = V, "lean south.", "lean south ([the post](https://opensnow.com/x))."
+    office = V, "Both Utah forecasters lean south.", "Salt Lake's forecasters came up."
+    with mock.patch.object(bc, "DAYS_FROM", "2026-12-28"):
+        lone("CHECK BY HAND: Overall has no days line")
+        lone("CHECK BY HAND: What changed says \"forecasters\"", told(*fine), who)
+        assert nobrief(Q, told(*fine), who, link) == [] == nobrief(Q, told(*fine), who, office)
+        assert not [x for x in short(edits=[(S, "I'm at 10", "I'm at 11")]) if "days line" in x], "a short update keeps the words it found"
+    assert any("can't be read" in x for x in short(edits=[(V, "## Overall (2026-12-28, afternoon)\n", "## Overall (2026-12-28, afternoon)\n<!-- days: x -->\nNew. ")]))
+
+
+def test_the_model_overall_follows_its_own_days_rule():
+    """SCAN.md's sample Overall: each paragraph its days, as the rule under "Overall, its shape" has them."""
+    scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
+    model = re.sub(r"(?m)^> ?", "", scan[scan.index("\n**Overall:**\n") + 14:scan.index("\n**What changed**")])
+    model = re.sub(r"(?m)^(?!<!--).+", "Words.", model)         # its own amounts are December 26's
+    out = nobrief(Q, (V, "## Overall (2026-12-28)\nWords.", "## Overall (2026-12-28)\n" + model))
+    assert model.count("<!-- days: ") == 5 and out == [], out
+
+
 def test_a_lows_track_names_no_mountain():
     say = lambda x: (S, "Warm at home.", f"Warm at home. {x}")  # noqa: E731
     for x in ("Over Nebraska and it wraps snow back into Steamboat and Winter Park, across Texas and they get much less.",      # as printed, Dec 27 and 28 2026

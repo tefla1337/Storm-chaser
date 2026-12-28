@@ -31,6 +31,8 @@ From HOME_FROM one in Utah or Jackson names Colorado in them when our own number
 At every update: a weekday that disagrees with its date (weekdays), and "deepest base of the winter" against live/reported.csv (deepest). Without a brief,
 an "our N"" in the overview's European and 15-day sections must be a row of ours (ours), and a sentence that has a low's track say which mountain gets
 more or less is asked about (tracks; SCAN.md, "The setup").
+The days lines above Overall's paragraphs can be read, follow each other day by day and stay within 15 days (story_days); from DAYS_FROM an Overall with none, and
+"forecasters" with no link in What changed, are asked about.
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 --short (class Short): a short update (SCAN-SHORT.md), after `save_update.py --short`. The words keep the last main update's headings, so they are read under those. Where it
@@ -63,6 +65,7 @@ MORNING_FROM = "2026-12-27"     # the first day with an overnight and a morning 
 TAKE_FROM = "2026-12-27"        # the first day whose open trips must be told in paragraphs (SCAN.md, "An open trip, told in paragraphs")
 HOME_FROM = "2026-12-27"        # the first day whose paragraphs must name a storm in Colorado on the trip's mornings (the same place)
 SECOND_FROM = "2026-12-29"      # the first day an update may owe an open trip its second opinion (SCAN.md, "The second opinion")
+DAYS_FROM = "2026-12-29"        # the first day whose Overall says which days each paragraph covers, and whose What changed links its forecasters (SCAN.md, "The web app's overview")
 HOME_BAR = {"SMASS": 10}        # inches, most likely; 6 at every other Colorado resort
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
@@ -924,7 +927,11 @@ class Updates(Check):
 
     def read_words(self):
         self.stamp = self.stamped()
-        self.states, self.over = self.current("states.md"), self.current("overview.md")     # an older section is no word of this update
+        import app_data as ad
+        self.states, told = self.current("states.md"), self.current("overview.md")          # an older section is no word of this update
+        self.over = {h: ad.story(b)[0] for h, b in told.items()}
+        self.told = ad.story(told.get("Overall", ""))[1:]
+        self.marks = [(h.split(" (")[0], x) for h, b in sections(self.file("overview.md")).items() if f"({self.day}" in h and not h.startswith("Overall") for x in ad.story(b)[2]]
         self.kept = self.last_evenings()
         self.models = {h.split(" (")[0]: b for h, b in sections(self.file("overview.md")).items() if h.startswith(tuple(f"{n} ({self.day}" for n in MODEL_PARTS))}
         self.notes = self.states.get("Notes", "")
@@ -1055,6 +1062,34 @@ class Updates(Check):
         for n in NOTES:
             if self.notes and not re.search(rf"(?m)^[\s>*_-]*{n}", self.notes) and not (n == NOTES[-1] and self.late()):
                 self.miss(f'Notes: no line starting "{n}"')
+        self.story_days()
+        self.who_said()
+
+    def story_days(self):
+        """The line above each of Overall's paragraphs that says which days it covers, as the app reads it (app_data.story())."""
+        paras, wrong = self.told
+        for x in wrong:
+            self.miss(f'Overall: "{x}"; write `<!-- days: YYYY-MM-DD to YYYY-MM-DD -->` right above its paragraph')
+        for h, x in self.marks:
+            self.miss(f'{h}: "{x}"; only Overall has days lines, so take the mark out')
+        before, dated = None, [p for p in paras if p["from"]]
+        for p in dated:
+            a, b = (dt.date.fromisoformat(p[k]) for k in ("from", "to"))
+            if max(abs(a - self.issued), abs(b - self.issued)) > dt.timedelta(15):
+                self.miss(f"Overall: the days line {a} to {b} is more than 15 days from this update")
+            if p["hangs"]:
+                continue
+            if before and a != before + dt.timedelta(1):
+                self.miss(f'Overall: the days line {a} to {b} follows one that ends {before}; each starts the day after the last, but one with "; hangs on"')
+            before = b
+        if self.day >= DAYS_FROM and self.over.get("Overall", "").strip() and not dated and not wrong and not isinstance(self, Short):
+            self.hand("Overall has no days line above any paragraph, so the app can't play it on the map (SCAN.md, \"Overall, its shape\")")
+
+    def who_said(self):
+        """Whose view moved: "both Utah forecasters" told him nothing (Aybars, Dec 28 2026). An office's ("Salt Lake's forecasters") says who."""
+        text = self.over.get("What changed", "")
+        if self.day >= DAYS_FROM and re.search(r"(?<!['’]s )\bforecasters\b", text) and "](http" not in text:
+            self.hand('What changed says "forecasters" and links no post: who are they?')
 
     def opening(self):
         """Our amounts in the words, each against our newest rows; the app draws the rest from the rows themselves."""
@@ -1403,7 +1438,7 @@ class Short(Updates):
     def run(self):
         steps = [self.look, self.saved, self.too_late, self.method, self.times]
         if self.new and not self.new.get("quiet"):
-            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks]
+            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks, self.story_days, self.who_said]
         elif self.slot >= "pm+16":                    # Colorado's rating for tomorrow is out: a GO that still says it isn't
             steps.append(self.go_lines)
         for f in steps:
