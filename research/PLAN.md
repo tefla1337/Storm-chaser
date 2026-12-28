@@ -4933,3 +4933,30 @@ So a false "Tells more" came up in none of 200 tries, and against §61's lead, a
 60. Done Dec 27: §70's test of more detail in Colorado's box past the end of NBM (`research/backtest.md`, "More than one word in Colorado's box past the end of NBM"): "much quieter", the odds of a 6" morning, a range from the five mountains' past reports, early or late, all four hold at all five, so they are put to Aybars.
 61. Done Dec 27: §71's test of early or late, and of a word only one ensemble says, past day 10 at Alta and Jackson (`research/backtest.md`, "…: early or late, and a word only one ensemble says"): both hold at both, Jackson's lean narrowly. The lean goes in the new app at both (Aybars, Dec 27, card); the word stays as it is.
 62. Done Dec 27: §73's test of lookalikes and a storm's center against our own start at Alta (`research/backtest.md`, "Do lookalikes, or where a storm's center goes, bring our own start at Alta closer?"): "Tells more, too little to use" and "Not shown". No change.
+
+## 74. Which 24 hours do Winter Park's, Snowmass's and Highlands' morning numbers cover? (rules fixed Dec 27 2026, before any past report there was set beside an hourly gauge)
+Aybars, Dec 27 2026: "Can you do some research here and check yourself? We might be able to look back in time and make some educated guesses".
+Two readings are open: the 24 hours to about 5 am, or only what fell since the stake was cleared at 4 pm. Section 6 says no clock is chosen by its fit to the
+forecasts, and that stands: **no forecast of ours or of any model is read here.** Only reports and rain-and-snow gauges.
+Seen before these rules: this December's reports beside the resort's own hourly boards at Snowmass and Highlands (12 mornings), and what the resorts, OpenSnow and
+the Aspen Times say. Not seen: any past winter.
+
+**Data.** Reported mornings, Nov 20 to Apr 15, winters 2020-21 to 2025-26, days OpenSnow marks as estimated left out (`private/`, never printed by day).
+Hourly PREC of the nearest SNOTEL gauges (AWDB; their clock is PST all year, turned into Mountain wall time), a day dropped where fewer than two gauges are whole:
+Winter Park 335, 1186, 970; Snowmass and Highlands 669, 737, 1101, 542; and five resorts whose 24 hours are stated: Copper 415, 485, 531; Arapahoe Basin
+505, 602, 935; Steamboat 825, 709, 457; Alta 766, 366, 628; Jackson 689, 1082. A gauge's running total is made never to fall (the highest so far), then the gauges are averaged.
+**Test 1, is daytime snow counted?** Report = a + b1 x NIGHT (4 pm to 5 am) + b2 x DAY (5 am to 4 pm the day before) + b3 x OLD (the 24 h before that). OLD is counted by no
+one, so b3/b1 shows how much late catch and noise alone give. Share of daytime snow counted: q = (b2 - b3)/b1 at the resort, over the median of the same at the five known resorts.
+About 1 = 24 hours; about 0 = since 4 pm. 95% interval by redrawing whole weeks, 1,000 times, the known resorts redrawn too.
+*Reading:* "24 hours" if the interval lies above 0.5, "since 4 pm" if below, else "not settled".
+*Check of the method, first:* at each known resort q against the other four must cover 1; and with the report there cut to its night share (report x NIGHT/(NIGHT + DAY)) it must fall below 0.5. If three
+or more of the five fail either, nothing is read.
+**Test 2, when does the day end?** The correlation of the report with the gauges' 24 h ending at each hour from midnight to noon. The best hour, less the known resorts' best hour less their stated
+one (their median), with the same redraws. A description, to the nearest couple of hours at most.
+**Also shown:** each winter's q by itself, since a habit can change; and this winter's reports beside the 5 am readings of the stake that OpenSnow's forecaster posts for Winter Park.
+**What may follow.** Nothing by itself. A clock entered from this is an inferred one, marked so, and needs Aybars's yes: on Dec 17 2026 he chose that a resort with no stated time stays a description.
+Snowmass's and Highlands' gauges are 20 to 31 km away, so a "not settled" there says little.
+**Changed after the first run (Dec 27 2026).** The first run passed the method check (5 of 5) and read Winter Park as 24 hours, 0.95 [0.73, 1.29], the day ending near 5 am [4, 6]. Snowmass and
+Highlands came out as nonsense (10 and 11), because "the highest so far" locks in a false reading: gauge 737 jumped 37" in one hour on Dec 22 2022 and fell back, and many midnight
+values are out of line with the hours on both sides. So, at every gauge alike and before the second run: an hour is left out if it reads more than 0.15" over the median of the next 7 days, or more than 0.3" under the
+median of the last 7. Nothing else changed.

@@ -123,7 +123,7 @@ check(len(sb.pick(gone, ("ours", "nbm", "nws"), 3)) == 24, "and stays where that
 
 
 def one(n, first, last=None, region="Jackson", rep=0, **f):
-    return {"site": n, "region": region, "first": D(2027, 1, first), "last": D(2027, 1, last or first), "lead": 1, "rep": rep, "f": f, "why": {}}
+    return {"site": n, "region": region, "first": D(2027, 1, first), "last": D(2027, 1, last or first), "lead": 1, "rep": rep, "guess": False, "f": f, "why": {}}
 
 
 quiet = one("a", 5, ours=1, nbm=2, rep=12)
@@ -161,8 +161,8 @@ check("ecmwf" not in late["f"] and "10 am" in late["why"]["ecmwf"], "a chart tha
 check("not saved" in only(snow(day, 5, 4), charts=[])["why"]["gefs"] or "10 am" in only(snow(day, 5, 4), charts=[])["why"]["gefs"], "a chart we don't have gives none")
 hid = only(snow(day, 5, 4), charts=[chart(day - dt.timedelta(1), flat=True)])
 check("ecmwf" not in hid["f"] and hid["why"]["ecmwf"] == "hidden under the other line", "two lines on top of each other, known only within inches, give no number")
-wp = only(snow(day, 5, 4, site="CABTP"))
-check(wp["why"]["ecmwf"] == wp["why"]["gefs"] == sb.NO_HOUR and "ours" in wp["f"], "Winter Park has no stated hour, so no chart number, and says why")
+sm = only(snow(day, 5, 4, site="SMASS"))
+check(sm["why"]["ecmwf"] == sm["why"]["gefs"] == sb.NO_HOUR and "ours" in sm["f"] and not sm["guess"], "Snowmass has no stated hour, so no chart number, and says why")
 gt = only(snow(day, 5, 4, site="GTFM"))
 check("ours" in gt["f"] and gt["why"]["gefs"] == "no Utah chart saved for this resort", "a Targhee call, which has a stated hour but no saved chart, builds without one")
 three = only(snow(day, 9, 9, to=day + dt.timedelta(2)))
@@ -175,6 +175,56 @@ check(only(snow(day, 5, 4, site="CO070"), short=at)["f"]["hrrr"] == 6, "at Coppe
 check(only(snow(D(2026, 12, 17), 5, 4)) is None and only(snow(D(2026, 12, 18), 5, 4)) is not None, "our calls count from those made Dec 17")
 check(only(snow(D(2027, 4, 30), 5, 4)) is not None and only(snow(D(2027, 4, 30), 5, 4, to=D(2027, 5, 1))) is None, "up to the Apr 30 report")
 check(only(snow(day, 5, 4, counted=False)) is None and only(snow(day, 5, 4, source="nws")) is None, "only our counted calls make a row")
+
+# ------------------------------------------------------------------ Winter Park, on inferred hours
+check(sb.INFERRED == {"CABTP": "05:00"} and not sb.sf.report_clocks(HERE.parent)["CABTP"], "Winter Park's 5 am is this page's guess; obs.json still states none")
+check([p.name for p in HERE.glob("*.py") if re.search(r"import side_by_side|side_by_side import", p.read_text())] == [HERE.joinpath("test_side_by_side.py").name],
+      "and no other script can read it")
+RUN = f"{day - dt.timedelta(1):%Y%m%d}12"      # 12z the day before = 5 am MST, so the report's 24 h are its hours 0 to 24
+SAVE = ["run_utc", "site", "part", "member", "var", "lead_h", "value_in", "point_lat", "point_lon", "point_km", "status", "note"]
+
+
+def at_wp(change=lambda main, runs: None, **k):
+    """The one row of a Winter Park call, from a made-up save: at the resort RRFS 6 (members 5 and 7) and HRRR 3, at the plume point 20 and 30, Utah's chart 9."""
+    def line(site, part, member, v, var="asnow"):
+        return [[RUN, site, part, member, var, h, v * h / 24, 39.9, -105.8, 1, "ok", ""] for h in ((0, 24) if part == "B" else (24,))]
+    with tempfile.TemporaryDirectory() as t:
+        paths = season(pathlib.Path(t), [snow(day, 5, 4, site="CABTP", **k)], [])
+        main, _, runs, posts = paths
+        (runs / "utah" / "cabtp-fam").mkdir()
+        (runs / "utah" / "cabtp-fam" / f"{C[0]['run']}.json").write_text(json.dumps(C[0]))
+        posts.write_text(posts.read_text() + f"ens-CABTP,{C[0]['run']},{day - dt.timedelta(1)}T12:00Z,{day - dt.timedelta(1)}T12:00Z,\n")
+        (runs / "rrfs").mkdir()
+        with (runs / "rrfs" / "20270105.csv").open("w", newline="") as f:
+            csv.writer(f).writerows([SAVE, *line("CABTP-resort", "A", "control", 5), *line("CABTP-resort", "A", "m001", 7), *line("CABTP", "A", "control", 20),
+                                     *line("CABTP", "A", "m001", 20), *line("CABTP-resort", "H", "hrrr", 3), *line("CABTP", "H", "hrrr", 30),
+                                     *line("CABTP", "B", "mean", 9, "snow_utah")])
+        (runs / "rrfs" / "20270105-log.csv").write_text(f"run_utc,site,part,status,detail\n{RUN},*,A,members,n=1 listed besides the control: m001\n{RUN},CABTP,B,verified,made up\n")
+        change(main, runs)
+        return sb.build(*paths)[0]
+
+
+wp = at_wp()
+check({m: round(v, 2) for m, v in wp["f"].items()} == {"ours": 5, "nbm": 4, "ecmwf": 5, "gefs": 8, "hrrr": 3, "rrfs": 6, "rrfs-utah": 9} and wp["guess"],
+      "Winter Park's models are summed over the 24 h to 5 am, HRRR and RRFS at the resort, and the row is marked")
+check(set(at_wp(lead=2)["f"]) == {"ours", "nbm"}, "HRRR and RRFS still join only a call for the next morning")
+
+
+def stated(main, runs):
+    p = main / "pipeline" / "obs.json"
+    x = json.loads(p.read_text())
+    x["reports"]["CABTP"][0]["report_mt"] = "05:00"
+    p.write_text(json.dumps(x))
+
+
+told = at_wp(stated)
+check(not told["guess"] and "ecmwf" in told["f"] and "hrrr" not in told["f"], "an hour stated in obs.json wins: no guess, and HRRR and RRFS come from the scorer's files")
+mixed = [dict(r, guess=i < 3) for i, r in enumerate(A)]
+text = sb.page(mixed, BEFORE)
+check('| All four, 3"+ said | 24 (3 by guessed hours) | 24 | — |' in text and '| HRRR, 3"+ said | 24 (3 by guessed hours) |' in text and '| NWS point forecast, 3"+ said | 24 | 24 |' in text,
+      "a line says how many of its rows are on guessed hours, where that touches it")
+check("= Winter Park, which" in text and "= Winter Park, which" not in sb.page(A, BEFORE), "and the page explains the guess only while a row rests on it")
+check('**NBM** | 24 (3 by guessed hours) | 24 | ' in sb.page(mixed, EARLY), "also once misses print")
 
 a = day - dt.timedelta(1)
 

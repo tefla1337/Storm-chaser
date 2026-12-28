@@ -5813,3 +5813,28 @@ None is left out at any mountain, and on mornings 11 to 14, which the box covers
 **What it changes.** Nothing yet. On his yes `pipeline/app_far.py` works out the lean for Alta and Jackson as it does for Colorado (`far_usual.json` gains their mornings 12 and 13), and the new app says it beside the word.
 
 **Limits.** At least the seventh look at these winters' reports, so no fresh proof; that comes with this winter's (`TODO.md`, Apr 30). Four readings at once: a lean that means nothing gets through 0 to 4 times in 60. Alta and Jackson share storms. The European is new since May 2026. 00z runs. It says which end does better against its own usual, not which morning. Rebuild: `far_lean.py` on `research-data` (`our-start/far-lean.md` is the page), seconds, nothing private.
+
+## Which 24 hours do Winter Park's, Snowmass's and Highlands' morning numbers cover?
+(Dec 27 2026, rules `research/PLAN.md` §74, code `research/report_hours.py`; Aybars: "look back in time and make some educated guesses". Gauges and reports only, no forecast read.)
+
+**Winter Park counted the whole 24 hours, daytime snow included, over six winters (2020-21 to 2025-26). Snowmass and Highlands probably did too, on weaker evidence.** The other reading was only what fell since the stake is cleared at 4 pm.
+
+| | share of daytime snow counted (1 = 24 h, 0 = since 4 pm) | same with the gauges' snow pillows | mornings after snow by day only: average report, 3"+ |
+|---|---|---|---|
+| Winter Park | 0.86 [0.66, 1.26] | 0.84 [0.52, 1.12] | 3.8", 6 of 9 |
+| Snowmass | 0.81 [0.51, 1.40] | 1.30 [0.72, 2.10] | 6.3", 21 of 23 |
+| Highlands | 0.81 [0.56, 1.37] | 1.29 [0.69, 2.13] | 4.8", 13 of 20 |
+
+- **The method was tried first on five resorts whose hours are stated** (Copper, A-Basin, Steamboat, Alta, Jackson): right at all five, and it told a made-up "since 4 pm" report from the real one at all five. That made-up report is cut with the same gauges, so it is an easy test; the reviewer's harder one, cut with a gauge left out of the fit, still told them apart (night only 0.04 to 0.27, 24 hours 0.67 to 1.27).
+- **When the day ends.** Winter Park near 5 am [4, 6]. Snowmass and Highlands can't be placed from gauges 20 to 31 km away [midnight, 7]. Two snow boards on the resort's own station page (`obs`, `aspen/`) were
+  wiped between 6 and 7 am after each snowfall of Dec 16 to 26 2026, not at 4 pm, and the page prints a 24 h total at 6 am. Nothing shows that the morning report comes from those boards, so 6 am is a guess. In 2003 the resort told the Aspen Times its number ran from about 8 am the day before.
+- **Winter Park beside a dated reading of the same stake.** OpenSnow's forecaster posts it for 24 and 12 hours to 5 am. Where the two differ the report followed the 24: Nov 29 2026 (7" and 4", reported 6"), Dec 7 (2" and 0"; the report, in the private file, was not 0).
+- **Why Snowmass and Highlands are weaker.** Their result leans on one cleaning step, "highest so far": without it the share is 0.43 and 0.33, but then the method also fails at four of the five known resorts, so that version says nothing either
+  way. For it: the snow pillows, which need no such step to show it (the report follows their 24 h better than their night, 0.62 against 0.49 and 0.63 against 0.53; reviewer's count), and the resort's boards on the three snowy mornings of Dec 22 to 24 2026,
+  where the report at Snowmass (7", 1", 1") was nearer the boards' 24 hours (6.1 to 7.9", 0.9 to 1.3", 0.8 to 1.0") than their snow since 4 pm (5.6 to 6.5", 0.5", 0.1 to 0.3").
+- **What this can't say.** Winter Park has cleared its stake at 4 pm only since Dec 15 2026. Since then two mornings tell the two readings apart and they split: Dec 23 fits 24 hours (2" and 1", reported 3"), Dec 25 fits since 4 pm (1" and 0", reported 0"),
+  each within an inch. Before that it was cleared about noon (from Nov 13 2026, a search copy of the resort's page; OpenSnow's label), and on Nov 29 and Dec 7 a 24 h number came out all the same, so 24 hours stays the better guess; when it was cleared in past winters isn't recorded. A snowy day that stops by 4 pm would settle it.
+- *How sure:* the pillow column (the script with `WTEQ` for `PREC`), the last column and the drop-one-winter runs (0.66 to 0.99 everywhere, not in the script) were added after the main result. Snowmass's interval only just clears the 0.5 line in the main run. Single winters swing from -0.1 to 1.6: too few snowy days to read one alone.
+
+**Proposal (needs Aybars's yes, since on Dec 17 2026 he kept resorts with no stated time to a description):** use 5 am at Winter Park, and more loosely 6 am at Snowmass, as inferred hours, so HRRR, RRFS and Utah's charts can be set beside their reports in `latest/side-by-side.md`,
+marked as inferred and kept out of every test already fixed (`research/PLAN.md` §11 among them). *Answered Dec 27 2026: "Only Winter Park"* (`pipeline/side_by_side.py`, "INFERRED HOURS").
