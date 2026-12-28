@@ -1505,7 +1505,7 @@ def test_a_second_opinion_under_an_open_trip():
     assert due(head, "", "2027-01-02") == [] and due(head, "", "2027-01-03") == due(head, "", "2027-01-08") == ["CHECK BY HAND"]
     plain = head.replace(" Decide Wednesday 1/6.", "")
     assert due(plain, "", "2027-01-03") == [] and due(plain, "", "2027-01-04") == ["CHECK BY HAND"] and due(plain, "", "2027-01-09") == []
-    assert due(plain.replace("WATCH", "SKIP"), "", "2027-01-04") == due(plain.replace("Tier 2", "Tier 3"), "", "2027-01-04") == [] == due(head.replace("Jan 9–11", "Dec 30–31").replace("1/6", "12/28"), "", "2026-12-28")
+    assert due(plain.replace("WATCH", "SKIP"), "", "2027-01-04") == ["CHECK BY HAND"] and due(plain.replace("Tier 2", "Tier 3"), "", "2027-01-04") == [] == due(head.replace("Jan 9–11", "Dec 30–31").replace("1/6", "12/28"), "", "2026-12-28")
 
 
 def test_a_second_opinion_on_a_trip_called_off():
@@ -1518,8 +1518,10 @@ def test_a_second_opinion_on_a_trip_called_off():
     assert [x[:4] for x in ask(skip + said, day="2027-01-07")] == ["MISS"] and "past the day to decide" in ask(skip + said, day="2027-01-07")[0]
     assert "is not the last `trip` row" in ask(skip + said, "")[0] and "a label, bold" in ask(skip + said.replace("little", "**little**"))[0]
     assert ask(skip) == [], "written, and taken out since"
-    assert [x[:13] for x in ask(skip, "")] == ["CHECK BY HAND"] and "called off today" in ask(skip, "")[0]
-    assert ask(skip, "", day="2027-01-05") == ask(skip, "", log=off) == ask(skip, "", log=was + off.replace(",2,", ",3,")) == [], "an earlier update's SKIP, one never open, a day trip"
+    assert [x[:13] for x in ask(skip, "")] == ["CHECK BY HAND"] and "is he still considering it" in ask(skip, "")[0]
+    assert ask(skip, "", day="2027-01-03") == ask(skip.replace("The trip is saved.", "You've ruled it out."), "") == ask(skip.replace("Tier 2", "Tier 3"), "") == [], "six days ahead, one he ruled out, a day trip"
+    late = row.replace("2027-01-06 20:00", "2027-01-09 06:00")
+    assert ask(skip + said, late, day="2027-01-09") == [] and [x[:4] for x in ask(skip + said, late, day="2027-01-10")] == ["MISS"], "he decides on the first ski day itself"
 
 
 def test_the_model_trip_passes_its_own_check():
