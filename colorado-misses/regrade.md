@@ -41,11 +41,11 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Snowmass | the rest | 1.35 | 1.32, 1.39 | 26 / 64 / 21 | 167 / 53 |
 | Highlands | the rest | 1.43 | 1.38, 1.51 | 25 / 59 / 22 | 150 / 48 |
 
-| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
-|---|---|---|---|---|---|
-| coldest third | 49% | 19% | 15% | 1.02 | 68 / 30 |
-| middle | 22% | 3% | 22% | 0.73 | 65 / 41 |
-| mildest third | 21% | 7% | 37% | 0.70 | 67 / 37 |
+| Steamboat, at the wettest hours | Reports above the number | Half again as much or more | Under half | Fell over said | Each winter | Forecasts / blocks |
+|---|---|---|---|---|---|---|
+| -9 C or colder | 43% | 15% | 11% | 0.98 | 1.01, 1.01, 0.92, 0.78 | 79 / 36 |
+| between | 23% | 7% | 32% | 0.70 | 0.65, 0.90, 0.63, 0.71 | 76 / 42 |
+| -5 C or milder | 22% | 7% | 36% | 0.74 | 0.85, 0.91, 0.55, 0.66 | 45 / 26 |
 
 ## B. Two to four mornings out, single mornings
 
@@ -99,11 +99,11 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Highlands | the rest | 1.73 | 1.64, 1.79 | 29 / 170 / 21 | 428 / 52 |
 | Highlands | east-side wind | 0.96 | 0.83, 1.06 | 1 / 1 / 0 | 29 / 10 |
 
-| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
-|---|---|---|---|---|---|
-| coldest third | 49% | 32% | 21% | 1.08 | 207 / 38 |
-| middle | 38% | 15% | 27% | 0.83 | 209 / 46 |
-| mildest third | 29% | 12% | 46% | 0.67 | 197 / 42 |
+| Steamboat, at the wettest hours | Reports above the number | Half again as much or more | Under half | Fell over said | Each winter | Forecasts / blocks |
+|---|---|---|---|---|---|---|
+| -9 C or colder | 45% | 29% | 22% | 1.05 | 1.14, 1.08, 0.89, 1.08 | 216 / 43 |
+| between | 37% | 16% | 32% | 0.81 | 0.90, 0.93, 0.69, 0.78 | 260 / 49 |
+| -5 C or milder | 32% | 12% | 43% | 0.70 | 0.94, 0.82, 0.48, 0.58 | 137 / 31 |
 
 **The proposal on the mornings it touches.** Steamboat's mildest third is from -5.4 C at 700 mb (coldest: -8.8 and under).
 
@@ -173,11 +173,11 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Highlands | the rest | 0.96 | 0.93, 0.99 | 288 / 497 / 178 | 2126 / 81 |
 | Highlands | east-side wind | 0.59 | 0.56, 0.63 | 24 / 18 / 12 | 160 / 37 |
 
-| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
-|---|---|---|---|---|---|
-| coldest third | 55% | 33% | 25% | 1.20 | 646 / 70 |
-| middle | 43% | 21% | 32% | 0.98 | 672 / 78 |
-| mildest third | 35% | 18% | 48% | 0.79 | 590 / 74 |
+| Steamboat, at the wettest hours | Reports above the number | Half again as much or more | Under half | Fell over said | Each winter | Forecasts / blocks |
+|---|---|---|---|---|---|---|
+| -9 C or colder | 53% | 31% | 26% | 1.16 | 1.30, 1.06, 1.13, 1.26, 1.08, 1.15 | 746 / 70 |
+| between | 43% | 21% | 35% | 0.95 | 0.87, 1.13, 0.95, 1.04, 0.92, 0.80 | 719 / 78 |
+| -5 C or milder | 34% | 17% | 49% | 0.77 | 0.89, 0.84, 0.85, 0.87, 0.67, 0.64 | 443 / 65 |
 
 **The proposal on the mornings it touches.** Steamboat's mildest third is from -5.5 C at 700 mb (coldest: -9.3 and under).
 
