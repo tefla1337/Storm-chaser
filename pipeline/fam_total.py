@@ -36,8 +36,9 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
 - Alta's start (card "Alta's start: the 15-day chart's middle, but in warm storms"): the ensembles' one number there, in the same windows, split or not. The families stay as drawn. Two ways:
   - The 15-day chart's, first morning November 18 to April 10, from CHART_FROM on: the middle of its European and American averages, from the newest run both have in snow15/ (keep_runs.py --snow15; app_radar.py made it), at
     most MAX_AGE_H old. Not used under 5", without such a run, or in a warm storm, where it reads high; a line then says which (research/backtest.md, "Do our odds of a big storm run short?").
-    Warm: WARM or more 400 m above the stake, both families together, averaged by water. The files hold no temperature, so it is read back from each 6 h of the average member's snow over its water: `trim` undone, then
-    app_radar.FIT; in a run's first hours `bend` and its level instead. One ratio there fits two temperatures, and the one at the bend's top (-14.5 C) or warmer is taken: a colder storm isn't warm either way.
+    Warm: WARM or more 400 m above the stake, both families together, averaged by water. The temperature is the model's own, `crest` in the file. Files saved before it was added (Dec 2026) have none: there it is read back from each 6 h of the average member's
+    snow over its water, `trim` undone, then app_radar.FIT; in a run's first hours `bend` and its level instead. One ratio there fits two temperatures, and the one at the bend's top (-14.5 C) or warmer is taken: a colder storm isn't warm either way.
+    Read back it is off by the wind, which the ratio carries too: about 1 C too cold near the line unless the wind is strong, so nearly half the warm storms passed for colder ones (research/PLAN.md section 75). The line printed says which it was.
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
 - Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
@@ -262,10 +263,10 @@ def warmth(snow, water, trim, bend, every):
 
 
 def chart(runs, ends, now):
-    """(run, {family: inches}, C 400 m above the stake) between ends in the newest chart run both families have, or None (header, Alta's start)."""
+    """(run, {family: inches}, C 400 m above the stake, whether that is the model's own in both files) between ends in the newest chart run both families have, or None (header, Alta's start)."""
     import numpy as np
     for run in sorted((p.stem for p in (runs / "snow15" / "european").glob("*.json")), reverse=True):
-        t0, inches, wet, heat = run_time(run), {}, 0, 0
+        t0, inches, wet, heat, own = run_time(run), {}, 0, 0, True
         if not 0 <= (now - t0).total_seconds() / 3600 <= MAX_AGE_H:
             continue
         try:
@@ -277,10 +278,16 @@ def chart(runs, ends, now):
                     raise ValueError("it began after the window starts")
                 inches[f], fell = snow[b] - snow[a], np.diff(water)[a:b]
                 wet += fell.sum()
-                heat += (fell * warmth(snow, water, j.get("trim", {}).get(ALTA, 1), j.get("bend", {}).get(ALTA, ([0, 1], [1, 1], 0, 1)), every)[a:b]).sum()
+                if ALTA in j.get("crest", {}):
+                    c = np.array(j["crest"][ALTA]) / 10
+                    if c.shape != (len(water) - 1,):
+                        raise ValueError("a step without its temperature")
+                else:
+                    c, own = warmth(snow, water, j.get("trim", {}).get(ALTA, 1), j.get("bend", {}).get(ALTA, ([0, 1], [1, 1], 0, 1)), every), False
+                heat += (fell * c[a:b]).sum()
         except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError, ZeroDivisionError):     # a broken file is no run
             continue
-        return run, inches, heat / wet if wet > 0 else 0.0
+        return run, inches, heat / wet if wet > 0 else 0.0, own
     return None
 
 
@@ -295,15 +302,15 @@ def chart_start(runs, site, first, lead, mornings, ends, now):
         return None, no + f"{e}; `pip install numpy` and run this again."
     if not got:
         return None, no + f"no saved run from the last {MAX_AGE_H} h holds these mornings for both the European and the American."
-    run, inches, warm = got[0], got[1], round(got[2], 1)
+    run, inches, warm, how = got[0], got[1], round(got[2], 1), "the model's own temperature" if got[3] else "read back from the chart's snow ratio, since the run was saved without its temperature"
     mid, age = round(sum(inches.values()) / 2, 1), (now - run_time(run)).total_seconds() / 3600
     label = f"{run[8:]}z {run_time(run):%a %-m/%-d} run" + f", STALE, {age:.0f} h old" * (age > STALE_H)
     if mid < RAISE_FROM:
         return None, no + f'its middle is {mid:.1f}", under {RAISE_FROM:.0f}" ({label}).'
     if warm >= WARM:
-        return None, no + f"a warm storm, where it reads high: about {warm:.1f} C 400 m above the stake, and {WARM:.0f} C or warmer counts ({label})."
+        return None, no + f"a warm storm, where it reads high: about {warm:.1f} C 400 m above the stake, {how}, and {WARM:.0f} C or warmer counts ({label})."
     each = " and ".join(f'{n} ({inches[f]:.1f}")' for f, n in CHART.items())
-    return (f"ALTA'S START: {mid:.0f}\", the middle of the 15-day chart's {each} averages for these mornings, split or not ({label}; about {warm:.1f} C 400 m above the stake, not a warm storm). "
+    return (f"ALTA'S START: {mid:.0f}\", the middle of the 15-day chart's {each} averages for these mornings, split or not ({label}; about {warm:.1f} C 400 m above the stake, {how}: not a warm storm). "
             "Quote Utah's families as they are; \"Long cold NW flow at Alta\" still goes first."), None
 
 

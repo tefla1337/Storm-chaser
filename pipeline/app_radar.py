@@ -35,6 +35,8 @@ Why: a wetter run, and water set to a gauge here and not there (research/backtes
 RATIO. `water` is the average member's water, so a day's snow over its water is that day's snow ratio. The page calls 11 to 1 or less dense and 15 to 1 or
 more light: two either side of Alta's usual 13.3, the median of 2004-2020 at the Collins stake, October to March, days of 4" or more (Tekoe, University of Utah, atmos.utah.edu a_tekoe.pdf).
 No such record was found for Jackson, so it gets Alta's cut-offs.
+CREST (Dec 2026) is the temperature the snow is made at: C 400 m above the stake for each 6 hours, tenths, the members' own weighed by their water. Alta's warm line is read from it (fam_total.py, "Alta's start"). Read back from a step's snow ratio instead, it came out about 1 C too cold
+near the line, since the ratio carries the wind too (research/PLAN.md section 75). Jackson's is kept for the end of the season, when its snow is graded by temperature. Runs read before it was added have none, nor does our own early read (EARLY), which the season's archive never gets.
 BEND and TRIM fit Utah's ratio to Alta's Collins stake, inches only, never the water. The formula is a straight line with temperature and Alta's snow is not: 400 m above the stake it makes too little
 near -14.5 C and too much near -7 C and warmer, and near -20 C. BEND is that shape, from 13 winters of 12-hour boards; on seven it never saw, the average miss a storm fell from 2.83" to 2.31".
 It needs the right temperature. On past ECMWF runs it beat a flat trim 3 days out (2.81" against 3.37") and not at 6 or 9, so it holds for a run's first 84 hours (NEAR, with the level left over on GFS weather)
@@ -124,7 +126,12 @@ def factor_added_up(code, inches, water):
 
 
 def snow(got, run, code, name, factor=None):
-    """Inches of snow and of water, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there. factor: in place of WATER (app_far.py)."""
+    """Inches of snow and of water, as in made()."""
+    return made(got, run, code, name, factor)[:2]
+
+
+def made(got, run, code, name, factor=None):
+    """Inches of snow and of water and C 400 m above the stake, [member, hour] each, in the run's 360 hours, or an error when the run isn't all there. factor: in place of WATER (app_far.py)."""
     import numpy as np
     i0 = got["time"].index(f"{run:%Y-%m-%dT%H:%M}")
     part = lambda n: got[n][:, i0:i0 + END + 1]
@@ -138,7 +145,15 @@ def snow(got, run, code, name, factor=None):
     hours, level = NEAR.get(code, (0, 1))
     by_hour = lambda ratio: np.repeat((ratio[:, :-1] + ratio[:, 1:]) / 2, STEP, axis=1)  # noqa: E731
     near, far = by_hour(np.clip(utah * bend(code, at[0] - 273.15), 2, 35) * level), by_hour(utah * TRIM.get(code, 1))
-    return water * np.concatenate([near[:, :hours], far[:, hours:]], 1), water
+    return water * np.concatenate([near[:, :hours], far[:, hours:]], 1), water, by_hour(at[0] - 273.15)
+
+
+def mild(crest, water):
+    """The average member's C 400 m above the stake over each EVERY hours, tenths: every member's hours weighed by their water, or all alike where nobody has any."""
+    import numpy as np
+    six = lambda v: v.reshape(len(v), -1, EVERY).sum((0, 2))  # noqa: E731
+    wet = six(water)
+    return np.round(10 * np.where(wet > 0, six(water * crest) / np.where(wet > 0, wet, 1), six(crest) / (len(crest) * EVERY))).astype(int).tolist()
 
 
 def reduce(fell):
@@ -149,14 +164,14 @@ def reduce(fell):
 
 
 def one(model, name, held):
-    """The newest 00z or 12z run of a model: (run, {place: every member's snow}, {place: the average member's water, hundredths of an inch}); None when it is held or the newest one is an 06z or 18z."""
+    """The newest 00z or 12z run of a model: (run, {place: every member's snow}, {place: the average member's water, hundredths of an inch}, {place: its temperature}); None when it is held or the newest one is an 06z or 18z."""
     run = newest(model)
     if run.hour % 12 or am.iso(run) in held:
         return None
-    got = {c: snow(read(model, p), run, c, name) for c, p in PLACES.items()}
+    got = {c: made(read(model, p), run, c, name) for c, p in PLACES.items()}
     if newest(model) != run:
         raise OSError("a newer run came in while this one was read")
-    return am.iso(run), {c: reduce(s) for c, (s, _) in got.items()}, {c: reduce(10 * w.mean(0, keepdims=True))[0] for c, (_, w) in got.items()}
+    return am.iso(run), {c: reduce(s) for c, (s, *_) in got.items()}, {c: reduce(10 * w.mean(0, keepdims=True))[0] for c, (_, w, _) in got.items()}, {c: mild(t, w) for c, (_, w, t) in got.items()}
 
 
 def raised(j, code):
@@ -210,16 +225,16 @@ def radar(maps, now, own=lambda: None):
     f = maps / "radar.json"
     try:
         j = json.loads(f.read_text())
-        (runs, water), early = restate(j), j.get("early")
+        (runs, water), crest, early = restate(j), j.get("crest", {}), j.get("early")
     except (OSError, ValueError, KeyError):
-        runs, water, early = {}, {}, None
+        runs, water, crest, early = {}, {}, {}, None
     bad = []
     with cf.ThreadPoolExecutor(len(MODELS)) as pool:
         for name, job in {n: pool.submit(one, k, n, runs.get(n, {}).keys() - ({early} if n == "European" else set())) for k, n in MODELS.items()}.items():
             try:
                 got = job.result()
                 if got:
-                    runs.setdefault(name, {})[got[0]], water.setdefault(name, {})[got[0]] = got[1:]
+                    runs.setdefault(name, {})[got[0]], water.setdefault(name, {})[got[0]], crest.setdefault(name, {})[got[0]] = got[1:]
                     if name == "European" and got[0] == early:
                         early = None
             except Exception as e:  # noqa: BLE001  one ensemble down must not take the others' rows
@@ -235,8 +250,9 @@ def radar(maps, now, own=lambda: None):
         print(f"::warning::our own early European read is not on the 15-day chart: {type(e).__name__}: {e}")
     runs = {n: {r: v for r, v in sorted(runs[n].items(), reverse=True)[:KEEP] if now - am.when(r) <= dt.timedelta(days=8)} for n in MODELS.values() if n in runs}
     water = {n: {r: water[n][r] for r in v} for n, v in runs.items()}
+    crest = {n: {r: crest[n][r] for r in v if r in crest.get(n, {})} for n, v in runs.items()}
     f.write_text(json.dumps({"made": am.iso(now), "early": early if early in runs.get("European", {}) else None, "places": {c: {k: p[k] for k in ("usual",)} for c, p in PLACES.items()},
-                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "single": single(maps)}, separators=(",", ":")))
+                             "raised": {c: WATER[c] | {"European deterministic": ONE[c]} for c in PLACES}, "trim": TRIM, "bend": bent(), "members": MEMBERS, "runs": runs, "water": water, "crest": crest, "single": single(maps)}, separators=(",", ":")))
     return bad
 
 
