@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28T22:56+00:00",
- "mb": 122.1,
+ "updated": "2026-12-28T22:59+00:00",
+ "mb": 122.9,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -426,6 +426,8 @@
   "rrfs/2026122718/JHRV.png": "88c3ccc265be7b01",
   "rrfs/2026122806/CLN.png": "04c3494f4501746c",
   "rrfs/2026122806/JHRV.png": "af6312df11c836e4",
+  "rrfs/2026122818/CLN.png": "0a69094557444cd3",
+  "rrfs/2026122818/JHRV.png": "7f5f177aff473994",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -1752,7 +1754,8 @@
     "flow/setup_gfs/2026122812.json",
     "flow/similar/2026122700.json",
     "flow/similar/2026122800.json",
-    "rrfs/2026122806/JHRV.png"
+    "rrfs/2026122806/JHRV.png",
+    "rrfs/2026122818/JHRV.png"
    ],
    "why": {
     "ens/2026122600/JHRV.png": "issued",
@@ -1843,7 +1846,8 @@
     "flow/setup_gfs/2026122812.json": "cycle",
     "flow/similar/2026122700.json": "cycle",
     "flow/similar/2026122800.json": "cycle",
-    "rrfs/2026122806/JHRV.png": "cycle"
+    "rrfs/2026122806/JHRV.png": "cycle",
+    "rrfs/2026122818/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -1950,6 +1954,7 @@
     "flow/similar/2026122700.json",
     "flow/similar/2026122800.json",
     "rrfs/2026122806/CLN.png",
+    "rrfs/2026122818/CLN.png",
     "text/alta/2026122600.json",
     "text/alta/2026122700.json",
     "text/alta/2026122800.json",
@@ -2049,6 +2054,7 @@
     "flow/similar/2026122700.json": "cycle",
     "flow/similar/2026122800.json": "cycle",
     "rrfs/2026122806/CLN.png": "cycle",
+    "rrfs/2026122818/CLN.png": "cycle",
     "text/alta/2026122600.json": "issued",
     "text/alta/2026122700.json": "cycle",
     "text/alta/2026122800.json": "cycle",
