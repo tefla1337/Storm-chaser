@@ -32,7 +32,7 @@ I trust the order of things, because the European and American models and the na
 By the second week the trough weakens and backs up toward the coast while a ridge builds over the Southwest, so I'd expect smaller storms with more room between them. What would change my mind is a trough that stays put instead. We should have a better feel for that by New Year's Eve.
 
 ## Colorado (2026-12-28)
-**In the crosshairs.** Dry and mild through New Year's Day, with Monday the sunniest. Then the first real storm of the new year arrives Saturday, January 2 and snows into Sunday, best at Steamboat. The catch is the low's track: too far south and I-70 gets little, and the models have parted on it.
+**In the crosshairs.** Dry and mild through New Year's Day, with Monday the sunniest. Then the first real storm of the new year arrives Saturday, January 2 and snows into Sunday, best at Steamboat. The catch is that the models have parted on where the low goes, so how much I-70 gets is still open.
 
 ## Utah (2026-12-28)
 **Wet, but on the warm side.** Two quiet days, then a mild, dense, windy storm from Wednesday, December 30. The colder one on Saturday, January 2 is still the prize, but it shrank a little because the trough may break off to the south first. Monday's midday runs should show whether it holds together.
