@@ -50,7 +50,7 @@ First `sed -n '/^## /p' live/states.md` and the parts of `live/states.md` and `l
 
 - **`night`:** he is asleep and the overnight update comes in four hours. Change something only when a GO or WATCH for the day after tomorrow or later appears or falls. **No number and no call for tomorrow after 9 pm:** it would never be graded.
 - **Rows:** `method` and `writer` as the read's second to last line prints them, that same clock on all of them (`<model>/short@HH:MM`; the model as in `SCAN.md`, "Method version"). No `three_way.py --write`, `owed.py`, `nws_rows.py`, `issue_record.py` or expert rows: those are the main updates'.
-- **Words:** edit in place. **Never change a heading's date or label,** and write nothing for a section that nothing moved. Plain short sentences, the name of the place, inches and days; a run goes by its z start ("the 12z European"); "NBM", never "Blend". A trip's paragraphs have no labels, bold or lists. The repo is public: nobody's plans or name but the skiing.
+- **Words:** edit in place. **Never change a heading's date or label,** and write nothing for a section that nothing moved. Plain short sentences, the name of the place, inches and days; a run goes by its z start ("the 12z European"); "NBM", never "Blend". A trip's paragraphs have no labels, bold or lists; the second opinion under them stays word for word, until the trip is a SKIP or settled: then it goes. The repo is public: nobody's plans or name but the skiing.
 
 ## 5. Save, check, push
 1. The sentence: what the new run showed and what it did to our forecast, 200 characters at most, plain words. Moved nothing: `The 12z European and American runs keep both New Year storms in Utah and Colorado; nothing moved.` It is also the message.

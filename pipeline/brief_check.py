@@ -62,6 +62,7 @@ THREE_FROM = "2026-12-25"       # the first day after three_way.py began to leav
 MORNING_FROM = "2026-12-27"     # the first day with an overnight and a morning update (SCAN.md, "The morning update"); before it the day's first did both
 TAKE_FROM = "2026-12-27"        # the first day whose open trips must be told in paragraphs (SCAN.md, "An open trip, told in paragraphs")
 HOME_FROM = "2026-12-27"        # the first day whose paragraphs must name a storm in Colorado on the trip's mornings (the same place)
+SECOND_FROM = "2026-12-29"      # the first day an update may owe an open trip its second opinion (SCAN.md, "The second opinion")
 HOME_BAR = {"SMASS": 10}        # inches, most likely; 6 at every other Colorado resort
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
@@ -84,6 +85,8 @@ NOT_SNOW = (r"\bwater(?:\s+(?:of|is|at|near|about))?[:\s(~]*$",
 MOVED_FROM = (r"\bfrom\s+(?:about\s+)?~?$", r"\s*(?:→|->)")
 # What an open trip's paragraphs leave out: bold, a list, a heading or a label with a colon ("In your shoes:"); and hold_out.py's sentence, as it prints it or reworded
 LABEL = re.compile(r"\*\*|__|^(?:[#>]|(?:\w+ ){0,3}\w+:(?:\s|$))|\b(?:the case (?:for|against)|in your shoes|my take)(?: right now)?:", re.I)
+SECOND = re.compile(r"\*\*Second opinion:\s*([^*]+?)\s*\.?\*\*\s*(.*)", re.S | re.I)      # its first paragraph, under a trip's own
+SECOND_WORDS = 200               # 180 asked for (SECOND-OPINION.md), a little slack
 HOLD_OUT = re.compile(r"\bpast winters\b[^.]*\b(?:hold(?:ing)? out|wait) for\b|\bholding out\b[^.]*\bgoing at\b", re.I)
 # and what makes one unclear, so never a MISS: words in its sentence for someone else's number, or not this forecast
 OTHERS = re.compile(r"\b(?:NWS|NBM|Blend|grids?|ensembles?|models?|OpenSnow|Joel|Sam|Evan|Alan|Seth|Jim|yesterday|reported|got|fell|fallen|bar|"
@@ -1133,8 +1136,12 @@ class Updates(Check):
             rest, days = self.trip(b)[0], days_of(head, self.issued)
             out = self.ruled_out(head, rest)
             if not TRIP.search(head) or set(CALL.findall(head)) == {"SKIP"} or out == "yes" or days and days[-1] < self.issued + dt.timedelta(self.pm):
+                if SECOND.search(b):
+                    self.miss(f'{self.listed} "{head}": a second opinion under a window that is a SKIP, ruled out or over; take it out (SCAN.md, "The second opinion")')
                 continue
             under = [x for x in (ad.QUESTION.split(x)[0].strip() for x in ad.paragraphs(b)[1:]) if x]
+            under, second = next(((under[:n], under[n:]) for n, x in enumerate(under) if SECOND.match(x)), (under, []))
+            self.second_opinion(head, rest, second, days)
             if not 2 <= len(under) <= 5 and (under or self.day >= TAKE_FROM):
                 what = f'{self.listed} "{head}": an open Tier 1-2 window with {len(under) or "no"} paragraph{"s" * (len(under) != 1)} under its bullet, not two to five, each indented two spaces after an empty line {where}'
                 if out == "ask" or not CALL.search(head) and set(CALL.findall(rest)) == {"SKIP"}:
@@ -1148,6 +1155,30 @@ class Updates(Check):
                     self.miss(f'{self.listed} "{head}": what past winters say to hold out for is weighed, not printed (SCAN.md, "Rarity")')
             if under and self.day >= HOME_FROM and days and {"Utah", "Jackson"} & set(regions_in(head)):
                 self.home_storm(head, " ".join(under), days)
+
+    def second_opinion(self, head, rest, said, days):
+        """SCAN.md, "The second opinion": under an open trip's own paragraphs, one of its five answers, short and plain, with its `trip` row; and by hand, one that looks due."""
+        import lookbacks as lb
+        where, log = '(SCAN.md, "The second opinion")', self.main / "live" / "lookbacks.csv"
+        spot = [{"Utah": "Alta"}.get(r, r) for r in regions_in(head)]
+        rows = [r for r in (lb.read(log) if log.exists() else []) if (r["row"], r["kind"]) == ("before", "trip") and r["where"] in spot and r["when"][:10] <= self.day
+                and days and r["snow_from"] <= f"{days[-1]}" and r["snow_to"] >= f"{days[0]}"]
+        if said:
+            answer, first = SECOND.match(said[0].replace("\u2019", "'")).groups()
+            known = {a.lower(): a for a in lb.ANSWERS}
+            if answer.lower() not in known:
+                self.miss(f'{self.listed} "{head}": its second opinion answers "{answer}", not one of {"; ".join(lb.ANSWERS)} {where}')
+            elif not rows or rows[-1]["way"] != known[answer.lower()]:
+                self.miss(f'{self.listed} "{head}": its second opinion, "{answer}", is not the last `trip` row for those days in live/lookbacks.csv {where}')
+            text = [x for x in (first, *said[1:]) if x]
+            if not 2 <= len(text) <= 3 or len(" ".join(text).split()) > SECOND_WORDS:
+                self.miss(f'{self.listed} "{head}": its second opinion is {len(text)} paragraphs, {len(" ".join(text).split())} words; two or three, 180 words {where}')
+            if any(LABEL.search(x) or CALL.search(x) for x in text):
+                self.miss(f'{self.listed} "{head}": a label, bold or a GO, WATCH or SKIP in its second opinion {where}')
+        elif not rows and self.day >= SECOND_FROM and days and days[0] > self.issued:
+            when = [d for d in (days_of(x, self.issued) for x in re.findall(r"\b[Dd]ecide\b[^.;]*", rest)) if d]
+            if min(d[0] for d in when) - self.issued <= dt.timedelta(3) if when else days[0] - self.issued <= dt.timedelta(5):
+                self.hand(f'{self.listed} "{head}": no second opinion, and none logged; is it due, or has he settled the trip? {where}')
 
     def home_storm(self, head, said, days):
         """SCAN.md, "An open trip, told in paragraphs": a real storm in Colorado on the trip's mornings still ahead is named in them."""

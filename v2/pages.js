@@ -24,6 +24,36 @@ let STORMS = [],
   FARWORD = null; // the mornings past the end of NBM in a word: active, around average or quiet (far-words.json, pipeline/app_far.py)
 
 /* ---- the storms (pipeline/storms.py): our numbers that share mornings, with the update's few words for each ---- */
+/* The days a storm's snow falls on, for its name (Aybars, Dec 28: named by its morning reports it read a day late). Added up over the mountains: what the reports hold,
+   then our own number for the mornings still to come, over its days and nights as the boxes show them (split, day_split.py), or evenly where it has no split.
+   Days at the ends are left out while they hold under 15% of the snow together: 1" on Friday before 13" on Saturday is a Saturday storm. With no snow in any of it,
+   every day it could fall on. A day runs from 5 am to 5 am, like the reports. */
+function fallsOn(s) {
+  const by = {},
+    seen = new Set(), // a mountain's morning counts once, though two of its numbers can be in one storm
+    add = (d, v) => (by[d] = (by[d] || 0) + v);
+  for (const { site, call: k } of s.calls) {
+    const told = new Map(D.sites[site].fell.days.filter((x) => x.in != null).map((x) => [x.d, x.in])),
+      left = [];
+    for (let m = k.last; m >= s.from; m = plus(m, -1)) {
+      if (told.has(m)) seen.has(site + m) || add(plus(m, -1), told.get(m));
+      else if (m >= k.first) left.push(plus(m, -1));
+      seen.add(site + m);
+    }
+    if (k.split?.length) k.split.forEach((p) => left.includes(mtDay(p.at)) && add(mtDay(p.at), p.in));
+    else for (const d of left) add(d, (stillToCome(k) ?? k.ml) / left.length);
+  }
+  let a = s.starts,
+    b = plus(s.to, -1),
+    spare = 0.15 * Object.values(by).reduce((p, q) => p + q, 0);
+  while (spare > 0 && a < b) {
+    const [p, q] = [by[a] || 0, by[b] || 0];
+    if (Math.min(p, q) >= spare) break;
+    spare -= Math.min(p, q);
+    p <= q ? (a = plus(a, 1)) : (b = plus(b, -1));
+  }
+  return [a, b];
+}
 function findStorms() {
   STORMS = ((OLD || D).storms || []).map((s) => ({
     ...s,
@@ -31,14 +61,25 @@ function findStorms() {
     first: s.first,
     last: s.last,
     id: `storm-${s.first.slice(5)}`,
-    name: s.name || `${s.first === s.last ? wd(s.first) : `${wd(s.first)}–${wd(s.last)}`} storm`,
     starts: plus(s.from, -1), // it starts falling the day before its first report
     calls: s.sites
       .flatMap((c) => D.sites[c].calls.filter((k) => k.first <= s.to && k.last >= s.from).map((k) => ({ site: c, call: k, first: k.first, last: k.last })))
       .filter((k) => !(OLD || D).storms.some((o) => o !== s && o.sites.includes(k.site) && shared(k, o) > shared(k, s)))
       .sort((a, b) => b.call.ml - a.call.ml),
   }));
+  for (const s of STORMS) {
+    s.falls = fallsOn(s);
+    s.name ||= `${s.falls[0] === s.falls[1] ? fullDay(s.falls[0]) : days1(s.falls)} storm`;
+  }
+  for (const s of STORMS.filter((s) => STORMS.some((o) => o !== s && o.name === s.name))) s.name += `, ${days2(...s.falls)}`; // the same days a week later
 }
+const days1 = ([a, b]) => (a === b ? wd(a) : `${wd(a)}–${wd(b)}`);
+/* "Falls Wed to Thu night", and which of those days hold most of it where they aren't all of them. */
+const whenFalls = (s) => {
+  const [a, b] = [s.starts, plus(s.to, -1)],
+    [c, d] = s.falls;
+  return `Falls ${a === b ? `${wd(a)} and ${wd(a)} night` : `${wd(a)} to ${wd(b)} night`}${c === a && d === b ? "" : `, most of it ${c === d ? wd(c) : `${wd(c)}${plus(c, 1) === d ? " and " : " to "}${wd(d)}`}`}.`;
+};
 /* How many mornings two spans have in common. */
 const shared = (a, b) => Math.max(0, (Math.min(day(a.last), day(b.last)) - Math.max(day(a.first), day(b.first))) / 864e5 + 1);
 /* The places with 3" or more on NBM in these mornings and no number of ours there. */
@@ -128,7 +169,7 @@ function matrix() {
     at = (d) => dates.indexOf(d);
   const braces = STORMS.map((s) => [s, Math.max(0, at(s.first)), at(s.last)])
     .filter(([s, , b]) => b >= 0 || (s.last > dates.at(-1) && s.first <= dates.at(-1)))
-    .map(([s, a, b]) => `<a class="brace" href="#${s.id}" style="--a:${a};--b:${b < 0 ? 14 : b}"><span class="full">${esc(s.name)}</span><span class="tiny">${s.first === s.last ? wd(s.first) : `${wd(s.first)}–${wd(s.last)}`}</span></a>`)
+    .map(([s, a, b]) => `<a class="brace" href="#${s.id}" style="--a:${a};--b:${b < 0 ? 14 : b}"><span class="full">${esc(s.name)}</span><span class="tiny"><small>falls</small>${days1(s.falls)}</span></a>`)
     .join("");
   const cell = (c) => (x) => {
     const why =
@@ -256,7 +297,7 @@ function home() {
         big = most.length ? most : coming1.slice(0, 1),
         rest = coming1.filter((k) => !big.includes(k)),
         done = ended(s);
-      return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">Falls ${wd(s.starts)} to ${wd(plus(s.to, -1))} night. On the ${days2(s.from, s.to)} reports.</p>
+      return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">${whenFalls(s)} On the ${days2(s.from, s.to)} reports.</p>
       ${markdown(s.say || "")}${kinds(s)}
       <a class="btn" href="#${s.id}">Models, map and skiing</a></div>
       <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${done.length ? `<p class="small open"><b>${coming1.length ? "Finished elsewhere" : "Finished"}, by the reports:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${g(Math.round(x.got))}" (${i ? "" : "we had said "}${g(x.ml)}")`))}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
@@ -264,7 +305,7 @@ function home() {
   return `<section class="band hero2 top"><h1>Where things stand</h1>
     <div class="a story">${versions(0)}${oldWords()}${looked()}${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.${D.sample === true && !OLD ? " This longer version is a sample of how the update could read." : ""}</p></div>
     <div class="b">${flowMap("flow-s", ["track", "shape"])}<div class="next"><h2>Decisions ahead</h2>${dec}</div></div></section>
-  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Highlands uses our Snowmass number. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
+  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Storms are named for the days the snow falls, one day before their columns. Highlands uses our Snowmass number. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
   ${changedTable()}
   ${trips.map(trip).join("")}
   <section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="kk"><span class="k m"></span> Most likely</span> <span class="kk"><span class="k b"></span> Likely</span> <span class="kk"><span class="k w"></span> Possible</span></p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>
@@ -298,7 +339,7 @@ function shortHome() {
     changed = changedTable(),
     long = (O.long || "").trim();
   return `<section class="band top short">${versions(1)}${oldWords()}${top}${later.length ? `<ul class="then">${later.map((r) => `<li><b>${esc(r.where)}, ${esc(r.when)}.</b> ${inline(sentence(tidy(r.text))[0])}</li>`).join("")}</ul>` : ""}</section>
-  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">New snow on each morning's 5 am report. Tap a storm or a mountain to go further in.</p>${matrix().replace(whereInchesStop(), (x) => (x ? `<details><summary>Why Colorado's inches stop first</summary>${x}</details>` : ""))}</section>
+  <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">New snow on each morning's 5 am report. Storms are named for the days the snow falls, one day before their columns. Tap a storm or a mountain to go further in.</p>${matrix().replace(whereInchesStop(), (x) => (x ? `<details><summary>Why Colorado's inches stop first</summary>${x}</details>` : ""))}</section>
   <section class="band two"><div class="story"><h2>Where things stand</h2>${looked()}${markdown(O.overall)}<p class="small">${cap(written())}.</p><p class="row"><a class="btn" href="#x-maps">Watch it on the maps</a></p></div>
   <div><h2>Storm by storm</h2><div class="todo">${STORMS.map((s) => {
     const live = s.calls.filter((k) => !over1(k.call)),
@@ -392,7 +433,7 @@ function trip(x, i) {
     ours = (c, a, b) => line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours").reduce((t, m) => t + m.v, 0),
     away = x.sites.filter((c) => MTN[c].region !== "colorado"),
     side = (c) => `<div class="side"><h3><a href="#${MTN[c].slug}">${c === "CLN" ? "Alta/Snowbird" : esc(D.sites[c].full || D.sites[c].name)}</a></h3>
-      <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number for ${days2(from, x.last)}</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}<p class="row">${ATLAS.doors(c, c === "CLN" ? "Alta" : D.sites[c].name, from, x.last)}</p></div>`;
+      <p class="big"><b>${g(ours(c, from, x.last))}"</b> <span>our number, on the ${days2(from, x.last)} reports</span></p>${tripGrid(c, from, x.last)}${WIND_AT[c] ? `<p class="feel"><b>Where you'd feel the wind.</b> ${WIND_AT[c][1]}</p>` : ""}<p class="row">${ATLAS.doors(c, c === "CLN" ? "Alta" : D.sites[c].name, from, x.last)}</p></div>`;
   return `<section class="band trips"${i ? "" : ' id="choice"'}><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>The chase on the table: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
   <div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
@@ -445,7 +486,7 @@ function longer(c, all, euro, ai, calls, hot) {
     top = calls.filter((k) => !k.left).reduce((t, k) => t + k.hi, 0);
   return `<details class="longer"><summary>Why ours says ${g(all)}" when the European says ${Math.round(euro)}"</summary><dl>
   <dt>It's mostly two ways of counting the same storm</dt><dd>The European, European AI and American in this table are corrected by us. Their grid is too coarse to see the mountain, so on their own they put too little water on it. We multiply that water up to what ${alta ? "Alta's snow stake has caught in past winters, about three times the European's" : "Rendezvous Bowl's stake has caught in past winters, about one and a half times the European's"}. The University of Utah starts from the same two ensembles, spreads the snow over the terrain its own way, and doesn't raise the total to match a stake. So its charts show less snow from the same models.</dd>
-  <dt>Why we start from the lower one</dt><dd>${alta ? `I tested both starts on six past winters. On average they were about as close as each other, but the corrected models overshot badly in warm storms, by more than 40%.${hot.length ? ` ${hot.length > 1 ? "These storms look" : `The ${days2(hot[0].from, hot[0].to)} storm looks`} warm, so that counts here.` : ""} For these mornings we start from the middle of Utah's two lines, with a tenth added from January 1, because reports from January to April have tended to beat it. For storms from January 4 on, our Alta number starts midway between the corrected European and American instead, as a trial, except when the storm is warm.` : `I tested both starts on six past winters. The corrected models did about as well as Utah's charts here and worse in warm storms, so our Jackson number still starts from the middle of Utah's two lines.`}</dd>
+  <dt>Why we start from the lower one</dt><dd>${alta ? `I tested both starts on six past winters. On average they were about as close as each other, but the corrected models overshot badly in warm storms, by more than 40%.${hot.length ? ` ${hot.length > 1 ? "These storms look" : `The ${esc(hot[0].name)} looks`} warm, so that counts here.` : ""} For these mornings we start from the middle of Utah's two lines, with a tenth added from January 1, because reports from January to April have tended to beat it. For storms from January 4 on, our Alta number starts midway between the corrected European and American instead, as a trial, except when the storm is warm.` : `I tested both starts on six past winters. The corrected models did about as well as Utah's charts here and worse in warm storms, so our Jackson number still starts from the middle of Utah's two lines.`}</dd>
   <dt>What moves it from there</dt><dd>NBM, the Weather Service and the forecasters. When they lean the same way, our number follows them.${ai != null ? ` The European AI's ${Math.round(ai)}" doesn't pull on it yet: it's too new to have a record at ${place}.` : ""}</dd>
   <dt>What that means for you</dt><dd>Read ${g(all)}" as our best single guess and ${Math.round(euro)}" as what you'd get if the European is right. That's inside our range: ${wide.head ? `for the ${esc(wide.dates.replace(/ morning reports?$/, ""))} reports alone we'd call up to ${g(wide.hi)}" possible` : `up to ${g(top)}" is possible`}.</dd></dl></details>`;
 }
@@ -534,8 +575,8 @@ function storm(id) {
     draws.push(draw);
     draw();
   });
-  return `<section class="band head"><nav class="subnav" aria-label="Storms">${STORMS.map((x) => `<a href="#${x.id}"${x === s ? ' aria-current="page"' : ""}><b>${esc(x.name)}</b><small>${days2(x.first, x.last)}</small></a>`).join("")}</nav>
-    <h1>${esc(s.name)}</h1><p class="lead">${inline(says1)}</p><p class="small">Falls ${wd(s.starts)} ${md(s.starts)} to ${wd(plus(s.to, -1))} night, ${md(plus(s.to, -1))}. On the ${days2(s.from, s.to)} morning reports.</p></section>
+  return `<section class="band head"><nav class="subnav" aria-label="Storms">${STORMS.map((x) => `<a href="#${x.id}"${x === s ? ' aria-current="page"' : ""}><b>${esc(x.name)}</b><small>${days2(...x.falls)}</small></a>`).join("")}</nav>
+    <h1>${esc(s.name)}</h1><p class="lead">${inline(says1)}</p><p class="small">${whenFalls(s)} On the ${days2(s.from, s.to)} morning reports.</p></section>
   <section class="band tight"><h2>How much</h2>${newerRuns(s.calls.map((k) => k.site))}<div class="rows">${s.calls.map((k) => row(k.site, k.call, max, all)).join("")}</div>
     <p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible. Boxes: our total, split by when NBM and the NWS have it falling. Odds are estimates.</p>
     ${unsaid(s).length ? `<p><b>No number from us yet for ${esc(unsaid(s).map((c) => D.sites[c].name).join(", "))}.</b> The models for them are in the table further down.</p>` : ""}
@@ -599,7 +640,7 @@ function card(c) {
     all = mine.reduce((t, x) => t + x.v, 0),
     big = [...s.calls].filter((k) => k.last >= firstMorning()).sort((p, q) => (stillToCome(q) ?? q.ml) - (stillToCome(p) ?? p.ml))[0],
     most = big && (stillToCome(big) ?? big.ml);
-  return `<a class="card" href="#${MTN[c].slug}"><img src="assets/card-${MTN[c].pic}.webp" alt="" loading="lazy" width="750" height="500"><h3>${c === "CLN" ? "Alta/Snowbird" : esc(s.name)}</h3><p><b>${mine.length ? `${g(all)}"` : "–"}</b> ${mine.length ? `by ${wd(end)}, ${md(end)}` : "no number of ours yet"}</p><small>${mine.length && most < all ? `${g(most)}" of it ${days2(big.first, big.last)}<br>` : ""}${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}<br>${last?.in ? `${g(last.in)}" on ${wd(last.d)}'s report` : `Nothing new ${wd(last.d)}`}${c === "SMASS" ? "<br>Our number is at Snowmass" : ""}</small></a>`;
+  return `<a class="card" href="#${MTN[c].slug}"><img src="assets/card-${MTN[c].pic}.webp" alt="" loading="lazy" width="750" height="500"><h3>${c === "CLN" ? "Alta/Snowbird" : esc(s.name)}</h3><p><b>${mine.length ? `${g(all)}"` : "–"}</b> ${mine.length ? `by ${wd(end)}, ${md(end)}` : "no number of ours yet"}</p><small>${mine.length && most < all ? `${g(most)}" of it on the ${days2(big.first, big.last)} reports<br>` : ""}${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}<br>${last?.in ? `${g(last.in)}" on ${wd(last.d)}'s report` : `Nothing new ${wd(last.d)}`}${c === "SMASS" ? "<br>Our number is at Snowmass" : ""}</small></a>`;
 }
 function mountains() {
   const d = D.next?.day,
@@ -644,7 +685,7 @@ const isWarm = (t, c, s) => (PLUME?.heat(t, c, s.from < firstMorning() ? firstMo
 function warmStorms(t, c, list) {
   const hot = list.filter((s) => isWarm(t, c, s));
   return hot.length
-    ? `<p class="hot"><b>${list.length > 1 ? `${hot.length > 1 ? "Warm storms" : "A warm storm"} on ${listed(hot.map((s) => days2(s.from, s.to)))}.` : "A warm storm."}</b> On six past winters the chart ran high in storms this warm, about 1.3 times what fell from January on and 1.7 times in November and December, so expect less than it shows.</p>`
+    ? `<p class="hot"><b>${list.length > 1 ? `${cap(listed(hot.map((s) => `the ${esc(s.name)}`)))} ${hot.length > 1 ? "are" : "is"} warm.` : "A warm storm."}</b> On six past winters the chart ran high in storms this warm, about 1.3 times what fell from January on and 1.7 times in November and December, so expect less than it shows.</p>`
     : "";
 }
 const listed = (v) => (v.length < 2 ? v.join("") : `${v.slice(0, -1).join(", ")} and ${v.at(-1)}`);
@@ -662,7 +703,7 @@ function mountain(c) {
     resort(r, c);
     snowMap(r);
   });
-  return `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}</p></div>${ahead1.length ? `<div class="call"><small>Our number</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>
+  return `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}</p></div>${ahead1.length ? `<div class="call"><small>Our number, by morning reports</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>
   <section class="band tight"><nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>
   <h2>Our numbers</h2>${c === "SMASS" ? `<p class="sub">Our number is made for and graded at Snowmass's stake, next door, because its report is steadier. It's a fair stand-in: on the 64 mornings since December 2020 when both reported 6" or more, Highlands averaged 8.9" and Snowmass 9.1".</p>` : ""}${own.length ? `<div class="rows">${own.map((k) => row(c, k, max, own)).join("")}</div><p class="small" style="margin-top:12px">Orange line: most likely. Solid bar: likely. Faint bar: possible.</p>${ATLAS.height(c, ahead1.map((k) => [stillToCome(k) ?? k.ml, k.dates.replace(/ morning reports?$/, "")]))}` : `<p>We have no number of our own for ${esc(s.name)} right now. The models are below.</p>`}</section>
   ${ATLAS.teaser(c)}

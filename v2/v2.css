@@ -338,8 +338,10 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 @media (max-width: 819px) {
   .mc.odd small { display: none; }
   .brace .full { display: none; }
-  .brace .tiny { display: inline; }
+  .brace .tiny { display: inline; font-size: 12px; }
+  .brace .tiny small { display: block; font-size: 12px; font-weight: 400; }
   .changes { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 359px) { .brace .tiny { font-size: 11px; letter-spacing: -.2px; } }
   .moves td:last-child { padding-left: 8px; }
 }
 /* the chase */
