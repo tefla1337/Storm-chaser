@@ -2468,10 +2468,10 @@
         return r;
       };
     const run = async () => {
-      const page = await get("./", "no-cache");
-      if (!/ src="app\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
+      const page = (await finished()) ? null : await get("./", "no-cache");
+      if (page && !/ src="app\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
       const c = await caches.open(name);
-      if (!(await finished()))
+      if (page)
         try {
           await c.delete("done");
           await c.put("./", page);

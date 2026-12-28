@@ -34,10 +34,10 @@ async function save(made) {
     };
   const bare = (u) => u.split("?")[0]; // a page opened from a set names its files with ?set=
   const run = async () => {
-    const page = await get("./", "no-cache");
-    if (!/ src="v2-live\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
+    const page = (await finished()) ? null : await get("./", "no-cache");
+    if (page && !/ src="v2-live\.js"/.test(await page.clone().text())) return false; // another app is up in this one's place: its own page saves it, with its own files
     const c = await caches.open(name);
-    if (!(await finished()))
+    if (page)
       try {
         await c.delete("done");
         await c.put("./", page);

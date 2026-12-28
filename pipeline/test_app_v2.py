@@ -74,7 +74,7 @@ def test_beside_and_in_front():
     assert old.replace(app_v2.NO_WORKER + "\n", "") == mine and old.index("serviceWorker") < old.index("app.js")
     # each app saves the page for no signal only while that page is its own, and both workers pass over a set with a script missing (tried in Chrome, Dec 27 2026: before, a
     # phone that opened its saved copy just after a switch kept one app's page with the other's scripts, and it never opened)
-    mark = lambda f: re.search(r'if \(!/ src="([\w.\\-]+)"/\.test\(await page', (d / f).read_text())[1].replace("\\", "")  # noqa: E731
+    mark = lambda f: re.search(r'if \(page && !/ src="([\w.\\-]+)"/\.test\(await page', (d / f).read_text())[1].replace("\\", "")  # noqa: E731
     assert f' src="{mark("v2-live.js")}"' in new and f' src="{mark("app.js")}"' in mine and mark("app.js") not in new and mark("v2-live.js") not in mine
     opened = [(ROOT / a / "sw.js").read_text().split("async function saved()")[1] for a in ("app", "v2")]
     assert opened[0] == opened[1] and "held.some" in opened[0]

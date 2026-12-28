@@ -126,7 +126,7 @@ jobs:
         timeout-minutes: 3
         run: |
           cd main
-          timeout 45 git fetch -q --depth 1 --filter=blob:none origin obs && git show FETCH_HEAD:scores/scored_snow.csv > ../scored_snow.csv || { echo "::warning::no scores: the season's NBM column stays empty"; rm -f ../scored_snow.csv; }
+          timeout 45 git fetch -q --depth 1 --filter=blob:none origin obs && timeout 45 git show FETCH_HEAD:scores/scored_snow.csv > ../scored_snow.csv || { echo "::warning::no scores: the season's NBM column stays empty"; rm -f ../scored_snow.csv; }
           if timeout 45 git fetch -q --depth 1 origin plans; then mkdir ../plans && git archive FETCH_HEAD | tar -x -C ../plans; else echo "::warning::no ski day plans yet"; fi
           python3 pipeline/app_v2.py ../site $([ "$NEW_APP" = front ] && echo --front) $([ -d ../plans ] && echo --plans ../plans) $([ -f ../scored_snow.csv ] && echo --scores ../scored_snow.csv)
 
