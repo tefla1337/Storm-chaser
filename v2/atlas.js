@@ -176,6 +176,7 @@ const ATLAS = (() => {
   function open() {
     if (frame || STILL()) return;
     if (!HERE().includes(S.p.key)) return void (E.querySelector(".wait").innerHTML = `This private copy holds the 3D ground for ${listed([...new Set(GROUNDS.filter((p) => HERE().includes(p.key)).map((p) => p.name))])} only.`);
+    if (SET) return void (E.querySelector(".wait").textContent = "The 3D map needs a signal. The rest of this page is saved.");
     E.classList.add("busy");
     frame = document.createElement("iframe");
     frame.title = `3D map of ${S.p.name}`;

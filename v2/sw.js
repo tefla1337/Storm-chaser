@@ -21,8 +21,16 @@ addEventListener("fetch", (e) => {
   if (e.request.mode === "navigate") {
     if ([home.pathname, home.pathname + "index.html"].includes(u.pathname)) e.respondWith(open(e.request, u.searchParams.has("saved")));
   } else if (set?.startsWith(OURS)) e.respondWith(from(set, u.origin + u.pathname));
-  else if (e.request.destination === "image" && u.pathname.startsWith(home.pathname + "assets/")) e.respondWith(fetch(e.request).catch(async () => (await caches.match(u.origin + u.pathname)) || Response.error()));
+  else if (e.request.destination === "image" && u.pathname.startsWith(home.pathname + "assets/")) e.respondWith(picture(e.request, u.origin + u.pathname));
 });
+
+async function picture(req, url) {
+  try {
+    return await fetch(req);
+  } catch {
+    return (await caches.match(url)) || (await caches.match(url.replace(/\.webp$/, "-s.webp"))) || Response.error(); // the small one of a large picture
+  }
+}
 
 async function from(set, url) {
   const r = (await caches.match(url, { cacheName: set })) || (await caches.match(url, { cacheName: FRAMES }));
