@@ -54,7 +54,7 @@ The totals barely moved at Alta. At Jackson the European and American have both 
 
 What holds my confidence down is Saturday at Alta. The American has a little over half of the European's snow that day, and the European deterministic run has only 5", far below its own ensemble. When the single run leaves its own members like that, I take it as a warning about the low breaking off, not as the answer.
 
-I don't believe the AI's big Monday, January 4 at Alta, because neither of the others has it. Later on, Saturday, January 9 stands out as the likeliest day for more at Alta, only a lean. For the trip go by our 10" and 14"; the chart runs higher because it leans on the European's Saturday.
+I don't believe the AI's big Monday, January 4 at Alta, because neither of the others has it. Later on, Saturday, January 9 stands out as the likeliest day for more at Alta, only a lean. Go by our 12" for Wednesday and Thursday's snow and 13" for Friday and Saturday's; the chart runs higher because it leans on the European's Saturday.
 
 ## Latest look (2026-12-28, 12:16 pm)
 The 12z European gives Alta more from Saturday's storm and Winter Park and I-70 much less, while the American ensemble is up slightly at both. That's one run, so nothing moved.
