@@ -461,59 +461,32 @@ def test_every_run_has_it_last_before_the_push():
 
 
 def test_scan_few_messages():
-    """SCAN.md's table of what goes in one message: its one fetch brings every branch the steps read, it keeps the order that matters, and the limit it states is the check's."""
+    """SCAN.md's table of what goes in one message keeps the order that matters, and the limit it states is the check's. What the kit holds: test_read_kit.py."""
     scan = (HERE / "SCAN.md").read_text(encoding="utf-8")
     part = scan.split("## Few messages, each a full one\n")[1].split("\n## ")[0]
     rows = dict(re.findall(r"(?m)^\| ([A-Z][\w ]+) \| (.+) \|$", part))
-    names = list(rows)
-    assert names.index("Fetch") < names.index("Pages") < names.index("Short range") < names.index("Numbers") < names.index("Live trip") < names.index("Rows") < names.index("Check"), names
-    assert names.index("Start") < names.index("Our side") < names.index("Wait") < names.index("Fetch"), names
+    names = [n for n in rows if n != "Message"]
+    assert names == ["Start", "Our side", "Morning pages", "Runs", "Short range", "Live trip", "Rows", "Check"], names
+    assert "read_kit.py start" in rows["Start"] and "read_kit.py runs" in rows["Runs"] and "project memory" in rows["Start"] and "browser_batch" in rows["Start"]
+    assert "but the short range's" in rows["Runs"] and "provisional call" in rows["Short range"] and "`three_way.py --write`" in rows["Short range"], "no short-range page before the provisional call"
     assert "blind" in rows["Live trip"] and "draft call" in rows["Live trip"] and "wait for its answer" in rows["Live trip"], rows["Live trip"]
     assert "day_split" not in rows["Rows"] and rows["Check"].index("day_split") < rows["Check"].index("save_update") < rows["Check"].index("preflight"), "the split comes once every row and word is written (Write step 7)"
-    assert "afternoon after it, `PMDEPD`" in rows["Wait"] and "discussions" not in rows["Fetch"] and re.search(r"time limit [3-9] minutes", rows["Discussions"])
-    assert rows["Discussions"].index("--refs") < rows["Discussions"].index("only the new ones"), rows["Discussions"]
-    assert "fetch each branch alone" in rows["Fetch"]
-    road = subprocess.run(["bash", "-c", re.search(r"`(sed [^`]+ROADMAP\.md)`", rows["Start"])[1]], cwd=HERE.parent, capture_output=True, text=True, encoding="utf-8").stdout
-    assert re.findall(r"(?m)^## (\d)", road) == ["1", "2", "3", "4"] and road.rstrip().split("\n")[-1].startswith("## 4"), "ROADMAP §1-3 and no more"
-    assert "provisional call" in rows["Short range"] and "`hours`" in rows["Short range"] and "hours" not in rows["Pages"], "no short-range page before the provisional call"
-    cmd = re.search(r"`(git fetch [^`]+)`", rows["Fetch"])[1]
-    got = set(re.search(r"for b in ([\w ]+);", cmd)[1].split())
+    assert "Pull before your first write" in part and "Never side by side" in part and "two that use the browser" in part
+    by_hand = part.split("**The kit fails:**")[1]
     asked = set(re.findall(r"git show origin/([\w-]+):", scan)) | set(re.findall(r"(?m)^  - `([\w-]+)`(?: \([^)]*\))?(?=:)", scan.split("- **Generated branches**")[1].split("\n- **")[0]))
-    assert {"flow", "plumes", "obs", "site", "experts", "climo"} <= got and asked - {"research-data"} <= got, (asked, got)
-    with tempfile.TemporaryDirectory() as t:   # the command itself, against a remote with those branches
+    assert asked - {"research-data"} <= set(re.findall(r"`([\w-]+)`", by_hand)), (asked, by_hand)
+    with tempfile.TemporaryDirectory() as t:   # the fetch by hand, against a remote with that branch
         run = lambda *a, cwd: subprocess.run(a, cwd=cwd, check=True, capture_output=True, text=True)  # noqa: E731
         far, near = pathlib.Path(t) / "far", pathlib.Path(t) / "near"
         run("git", "init", "-q", "-b", "main", str(far), cwd=t)
         run("git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x", cwd=far)
-        for b in got:
-            run("git", "branch", b, cwd=far)
+        run("git", "branch", "flow", cwd=far)
         run("git", "clone", "-q", "--single-branch", far.as_uri(), str(near), cwd=t)
-        run("bash", "-c", cmd, cwd=near)
-        for b in got:
-            run("git", "rev-parse", "--verify", f"refs/remotes/origin/{b}", cwd=near)
+        run(*re.search(r"`(git fetch [^`]+)`", by_hand)[1].split(), cwd=near)
+        run("git", "rev-parse", "--verify", "refs/remotes/origin/flow", cwd=near)
     said = int(re.search(r"\*\*`summary`: (\d+) characters at most", scan)[1])
     source = (HERE / "preflight.py").read_text(encoding="utf-8")
     assert f'len(d["summary"]) > {said}:' in source, said
-
-
-def test_scan_is_read_in_parts():
-    """SCAN.md's first line: its own commands, run as written, give back the whole file, none printing more than one call can, now and until the last part is full."""
-    scan = (HERE / "SCAN.md").read_bytes()
-    first = scan.decode("utf-8").splitlines()[2]
-    limit = 1024 * int(re.search(rb"A call prints (\d+) KB at most", scan)[1])
-    cmds = re.findall(r"`((?:head|tail) [^`]+)`", first)
-    assert "in five calls, all in one message" in first and len(cmds) == 5, first
-    last = int(re.fullmatch(r"tail -c \+(\d+) pipeline/SCAN\.md", cmds[-1])[1])
-    room = last - 1 + limit - len(scan)
-    assert room >= 0, f"SCAN.md is {-room} bytes too long for five parts: shorten it, or end the fifth command with `| head -c 28000` and add a sixth, `tail -c +{last + 28000} pipeline/SCAN.md`, to its first line"
-    with tempfile.TemporaryDirectory() as t:
-        copy = pathlib.Path(t) / "pipeline" / "SCAN.md"
-        copy.parent.mkdir()
-        for text in (scan, "é".encode() * (room // 2) + scan):   # as it is, and grown to the most five parts hold, every cut moved
-            copy.write_bytes(text)
-            parts = [subprocess.run(["bash", "-c", c], cwd=t, check=True, capture_output=True).stdout for c in cmds]
-            assert b"".join(parts) == text, "the parts leave some of the file out or repeat it: " + first
-            assert max(map(len, parts)) <= limit, f"over {limit} bytes, so a call would lose its end: {[len(p) for p in parts]}"
 
 
 def test_no_daily_file_can_turn_a_pull_request_red():

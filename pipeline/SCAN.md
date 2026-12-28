@@ -1,6 +1,6 @@
 # The app's updates: procedure
 
-**Read this file in five calls, all in one message** (`cat` is cut): `head -c 28000 pipeline/SCAN.md` · `tail -c +28001 pipeline/SCAN.md | head -c 28000` · `tail -c +56001 pipeline/SCAN.md | head -c 28000` · `tail -c +84001 pipeline/SCAN.md | head -c 28000` · `tail -c +112001 pipeline/SCAN.md`. A part may start or end in the middle of a line.
+**First, before you read anything: `python3 pipeline/read_kit.py start overnight`** (or `morning`, `afternoon`: yours). It pulls and writes everything you read before the runs, this file included, to a few numbered text files. **Open every one it names, whole, with the Read tool, all in one message,** then go on from [Few messages](#few-messages-each-a-full-one). If the command fails, the last lines there say what to read by hand.
 
 Three scheduled runs a day write the web app's words, snow numbers and calls by this file; four short ones between them read one new release each, by `pipeline/SCAN-SHORT.md` alone. Each starts when its news is in: the **overnight update** (opens at 4:05 am MT, in the cloud, waits for the 00z ensembles; it does the day's numbers, and nothing goes to his phone unless a GO or WATCH appears or falls), the **morning update** (9:35 am, when the forecasters' posts and most resort reports are up; shorter) and the **afternoon update** (opens at 1:05 pm, [waits for the 12z European ensemble](#wait-for-the-runs), writes by about 2). The short ones open at 12:15, 4:15, 6:15 and 11:15 pm. The early check, about 3:40 am, silent unless a GO covers that day: `pipeline/SCAN-EARLY.md`. Change steps here, not in the task prompts. Tiers and rules: `ROADMAP.md` §1–3. Why a step exists: `pipeline/SCAN-NOTES.md`, same headings. **The notes aren't part of the run's read.**
 
@@ -18,26 +18,24 @@ The task prompts were written for the old brief and can't be changed. **Where a 
 | Finish with the brief or update, the GitHub link to the brief file, "section 3.1", "a quiet day is short" | [Write step 8](#write-step-8-final-message) is the message, with the app's link; a quiet day keeps [every part](#rules-for-the-writing) |
 
 ## Few messages, each a full one
-Each message rereads the whole run so far, about 250,000 tokens: aim for 35 overnight, 50 in the morning, 45 after noon. This changes how things are read, never what, nor [the order](#run-order).
-- **What doesn't wait on an answer goes in one message,** as calls side by side (below, split by `·`). Commands sharing a call are joined by `;`. Page text, not screenshots (but the WeatherBell and trial charts).
-- **A call prints 28 KB at most,** or its end is lost. Below that print it whole, no `head` or `grep` first. **A read cut at the limit, by the tool or by you, is finished in the next message, never left.**
-- **Never side by side:** two calls that fetch (`git pull`, `git fetch`, `read_parts.py` but its `log`, the number scripts: they lock each other out), or two that use the browser. One of each is fine: the last pages' rows go out beside the next pages.
-- **Pull before your first write,** then not until the push: unsaved changes stop it.
+Each message rereads the whole run so far: aim for 20 overnight, 35 in the morning, 25 after noon. This changes how things are read, never what, nor [the order](#run-order).
+- **What doesn't wait on an answer goes in one message,** as calls side by side; commands sharing a call are joined by `;`. Page text, not screenshots (but the WeatherBell and trial charts).
+- **The kit's files are the reading, whole.** Don't open their sources again, or `grep` or `head` one instead. A call of your own prints 28 KB at most: what was cut is read in the next message, never left.
+- **Never side by side:** two calls that fetch (`git pull`, `git fetch`, the kit, `read_parts.py` but its `log`, the number scripts: they lock each other out), or two that use the browser. One of each is fine.
+- **Pull before your first write,** then not until the push: unsaved changes stop it. The kit pulls in `start`, and in `runs` but in the morning.
 
 | Message | Its calls |
 |---|---|
-| Start | One: the pull, any dispatch, `sed -n '/^## 1\./,/^## 4\./p' ROADMAP.md`, `… decisions > /tmp/decisions.txt` (`…` is `python3 pipeline/read_parts.py`) |
-| Our side | Playbook `decide`, `patterns`, `method` · `chase-rules` · `model-trust` · `sites/` · `states.md` · `overview.md` · the decisions, `head -c 28000` and `tail -c +28001` · each open call's `… log` · the season file, "Dated" in `TODO.md`, and the columns you will write: `for f in forecasts experts decisions reported reported_check timing; do grep -vm1 '^#' live/$f.csv; tail -n 2 live/$f.csv; done` · the project memory. *Morning:* the browser skill, and one tool search for `browser_batch`, `navigate`, `javascript_tool`, `computer` (Chrome's and its tab tools too, if Seth is due) |
-| Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two |
-| Wait | Not in the morning: [it](#wait-for-the-runs), with its pull. Overnight before Our side; afternoon after it, `PMDEPD`, `PMDMRD` and `… discussions AFDSLC` |
-| Fetch | One: `git fetch -q --depth 1 origin $(for b in flow plumes obs site experts climo; do echo +$b:refs/remotes/origin/$b; done)`, `… plumes`. If it fails, fetch each branch alone |
-| Pages | `trend`, `nbm` · `nws` · `summary`, `manifest.json`, `cold_calm` and `similar` if due · `alta`, `obs`, the scorecard's top · `compare.json`, `app_radar.py` · but in the afternoon, `PMDEPD`, `PMDMRD` |
-| Discussions | A call of its own, time limit 5 minutes. Overnight all four, last; morning `… discussions --refs`, then only the new ones, by name |
-| Short range | Only once the [provisional call](#short-range-guidance-trial) is written down: `hours` · the RRFS plumes |
-| Numbers | One: `three_way.py --write`, [`center_read.py`](#the-caic-wrf), `rest_of_storm.py`, `owed.py`, each `nws_rows.py --total` and `fam_total.py` you will quote, `… lifts` if [Snowbird's lifts](#late-lifts-at-snowbird) need it |
+| Start | `python3 pipeline/read_kit.py start <update>` · the project memory · *Morning:* the browser skill, and one tool search for `browser_batch`, `navigate`, `javascript_tool`, `computer` (Chrome's and its tab tools too, if Seth is due) |
+| Our side | Every file it named. Overnight: after the [wait](#wait-for-the-runs) and `runs`, together with theirs |
+| Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two. Rows go out beside the next pages |
+| Runs | `python3 pipeline/read_kit.py runs <update>`, time limit 10 minutes: branches, discussions, number scripts. Then every file it named but the short range's |
+| Short range | Only once the [provisional call](#short-range-guidance-trial) is written down: its `short-range` files (hours, `three_way.py --write`, [the CAIC WRF](#the-caic-wrf), `rest_of_storm.py`, lifts) · the RRFS plumes |
 | Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast, then avalanche and roads. The rows wait for its answer |
 | Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
+
+**The kit fails:** `git pull`; this file with the Read tool, to its last line; the [Always](#always) list, `ROADMAP.md` §1–3, "Dated" in `TODO.md`, and the header and last rows of each `live/*.csv` you will write. After the wait, fetch `flow`, `plumes`, `obs`, `site`, `experts` and `climo` one after another (`git fetch -q --depth 1 origin +flow:refs/remotes/origin/flow`), then each script as its step says.
 
 ## Run order
 The linked section is the step.
@@ -63,7 +61,7 @@ The linked section is the step.
 **Afternoon** (tomorrow first, then what moved): [its section](#the-afternoon-update).
 
 ### Late, missed, twice or refused
-First `git pull`, the clock (MT) and the dates in `live/states.md`:
+The kit's `start` pulls and prints the clock (MT) and the dates in `live/states.md`:
 
 | What | Do |
 |---|---|
@@ -92,22 +90,22 @@ Read by how close and how compelling a storm is, and by its tier.
 ### Dispatch first
 **First thing, once each (the overnight and afternoon updates [wait](#wait-for-the-runs) instead):** `for w in flow plumes obs; do gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/$w.yml/dispatches -f ref=main; done`
 
-Fetch the branches ~5–8 min later.
+Fetch the branches (the kit's `runs`) ~5–8 min later.
 
 ### Wait for the runs
 The overnight and afternoon updates. Other jobs fetch each run within minutes of its posting: wait for them, don't start them:
 1. `gh api -X POST repos/tefla1337/Storm-chaser/actions/workflows/obs.yml/dispatches -f ref=main`.
 2. Afternoon: `python3 pipeline/wait_runs.py --for euro --until 13:35`; overnight: `python3 pipeline/wait_runs.py --until 05:15`; **with the command's time limit set to 10 minutes** (it waits up to 8 a call). Exit 3: the same command again, at once. **Any other exit: go on.** 0: all in, and its last line names the run. 4: the cutoff came; paste its last line in Data gaps. Anything else: "couldn't check which runs are in".
-3. `git pull`, then fetch the branches (`obs` takes two minutes from its dispatch). Only if it said the European ensemble isn't in, or couldn't look: [dispatch](#dispatch-first) all three once, fetch 5–8 min later, and go on with what is there.
+3. `python3 pipeline/read_kit.py runs overnight` (or `afternoon`): it pulls and fetches the branches (`obs` takes two minutes from its dispatch). Only if it said the European ensemble isn't in, or couldn't look: [dispatch](#dispatch-first) all three once, run it 5–8 min later, and go on with what is there.
 
 A run that lands after the cutoff is the next update's; nothing is rerun for it. In daylight time (from Mar 14 2027) runs land an hour later on the clock: `--until 14:35` and `--until 06:15`, and the two open at 2:05 pm and 5:05 am.
 
 ### Always
-`…` ([above](#few-messages-each-a-full-one)) prints what an update needs of a big file, word for word. Each says what it left out, `LEFT OUT`; no such line: it was cut, read the rest. `READ WHOLE`: open that file. Any other exit 1: use what it printed and do what its lines say.
-- **Playbook:** `playbook/decide.md`, `patterns.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/` for any region with a signal.
+The kit reads all of this but the *Morning* items and the project memory; what each source is for, and how to read it, is here. `…` is `python3 pipeline/read_parts.py`: it prints what an update needs of a big file, word for word. Each says what it left out, `LEFT OUT`; no such line: it was cut, read the rest. `READ WHOLE`: open that file. Any other exit 1: use what it printed and do what its lines say.
+- **Playbook:** `playbook/decide.md`, `patterns.md`, `method.md`, `model-trust.md`, `chase-rules.md`; `playbook/sites/` for any region with a signal.
 - **`DECISIONS.md`:** `… decisions`. Before you propose or rule out anything: `… decisions --find <words>`. Sync: read the project memory file `/projects/01a26305-bd18-777f-98e1-c9274386a280/areas/storm-chaser.md` (the run's own memory or file tool; not found: "project memory not read" in Data gaps); any decision there that's missing from `DECISIONS.md` (not printed, and `--find` has nothing under two sets of its words) gets a line (dated as the memory says, "via chat"), committed with the update, without what a [public page](#nothing-personal) can't hold; one that overturns an older line says "replaces", and the old one is struck through. A `Decision log row:` line there goes to `live/decisions.csv` ([Write step 3](#write-step-3-open-calls-and-the-decision-log)).
 - **`live/`:** open (unverified) calls, each by `… log live/<file>.md` (its first lines: the call, and whether it changed; whole to verify one, or before changing its call), the latest `live/season-*.md` and, whole, `live/states.md` and `live/overview.md`.
-- **Generated branches** ([one fetch](#few-messages-each-a-full-one), then `git show origin/<branch>:<path>`):
+- **Generated branches** (the kit's `runs`; one page by hand: `git show origin/<branch>:<path>`):
   - `flow`:
     - `latest/trend.md`, `latest/summary.md` (6-hourly detail `latest/<CODE>.md` only if needed). A 06z/18z IFS header says where the older run takes over.
     - `latest/nbm.md`: NBM by ski morning. Its water stops 36 h after the run, and a "–" after that is not a dry day: for later days quote NBM's snow alone and take water from the ensembles, never from an older page or run, or from snow divided by a ratio. The "Gauge check only" line is for the scorer, never a forecast's number.
@@ -649,10 +647,10 @@ Every day, the Overnight list above, headings `(YYYY-MM-DD)`, rows `/scan`, expe
 
 ## The morning update
 The overnight update did the numbers; this one adds what people saw and wrote. Steps as above, but:
-1. [Dispatch](#dispatch-first), `git pull`, our words as the overnight left them. Then [resort snow reports](#resort-snow-reports) and what fell ([after a storm](#write-step-3-open-calls-and-the-decision-log)), [Colorado by resort](#colorado-by-resort), the station page [while a storm is falling](#while-a-storm-is-falling), the "Did you ski" line.
+1. The kit's `start` (it has our words as the overnight left them), then [dispatch](#dispatch-first). Then [resort snow reports](#resort-snow-reports) and what fell ([after a storm](#write-step-3-open-calls-and-the-decision-log)), [Colorado by resort](#colorado-by-resort), the station page [while a storm is falling](#while-a-storm-is-falling), the "Did you ski" line.
 2. **Posts:** OpenSnow, Jim, Seth on his trigger; WeatherBell where the [effort ladder](#effort-ladder) asks; any NWS discussion newer than the overnight read; nothing new: "no new posts" in Data gaps. [Expert log](#expert-log) `scan` = morning, and the [expert rows](#expert-rows) of what it read: `opensnow`, `steenburgh`, `linden`, and `opensnow-model` for each resort page.
    Then avalanche and road lines for every Tier 3 GO and live trip, whether or not anything else moved.
-3. **Newer numbers:** `nbm.md`, `nws.md`, `hours.md` for the next 60 hours; the [trial check](#short-range-guidance-trial). `trend.md`, the plumes and the 15-day chart only if their run is newer than the one in the `Inputs as issued:` line.
+3. **Newer numbers,** from the kit's `runs`: `nbm.md`, `nws.md`, `hours.md` for the next 60 hours; the [trial check](#short-range-guidance-trial). `trend.md`, the plumes and the 15-day chart only if their run is newer than the one in the `Inputs as issued:` line.
 4. **Think:** does a post, a report or a newer run move a number, a call, a best day or its reason? Our number moves on evidence, not because a forecaster differs. Each open trip's paragraphs are weighed again before the rows; words that still hold stay. A trip that is a live trip only now gets its blind second forecast here.
 5. **Rows,** `writer` ending `/morning`, only what moved, by the same rules as the [afternoon's](#the-afternoon-update) item 4 (but the expert rows of item 2); `three_way.py --write`, `owed.py` and, for a storm under way, `rest_of_storm.py` every day; no `nws_rows.py --write`, no `issue_record.py`.
 6. **Words:** as the afternoon's item 6, headings `, morning`. Always written: `## What changed` (since the overnight update), `## Overall`, `## Notes` (its `Inputs as issued:` line stays) and each state's Sources. No Next ski day part; an `### Early check` part stays.
@@ -661,7 +659,7 @@ The overnight update did the numbers; this one adds what people saw and wrote. S
 ## The afternoon update
 Every day. Steps as above, but:
 
-1. **Read, then wait, then write:** `git pull` and what doesn't come from the runs (his decisions, the season note, `PMDEPD` and `PMDMRD`, Salt Lake's discussion, the playbook, our last words and open calls); [wait for the runs](#wait-for-the-runs); then the rest of the table, and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a live trip for the first time gets what it would in the morning.
+1. **Read, then wait, then write:** the kit's `start` (his decisions, the season note, the playbook, our last words and open calls); [wait for the runs](#wait-for-the-runs); its `runs`, which has the rest of the table, and the [trial check](#short-range-guidance-trial), new candidates since the morning included. A trip now a live trip for the first time gets what it would in the morning.
 2. Read, text first. **Every source is quoted with its time.** What [Always](#always) has and this table doesn't (plume pictures, Colorado's `snow-summary` pages) stays as the morning read it, unless a window is flagged.
 
 | Source | In the afternoon |
