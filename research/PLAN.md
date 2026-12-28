@@ -5010,6 +5010,8 @@ Highlands' report is also read against Snowmass's number in B and C, since the u
 - Read: the average miss and its change (95%, blocks redrawn); the share of reports above the number; inches fallen over said; 6"+ said, came, both, and **the share right** (both, over mornings where either was), 12"+ too on C's totals of 2 and 3 mornings.
 - **"Better":** the average miss is smaller with the whole range on that side, and the share right at 6"+ is no lower. **"Worse"** the other way round. Else **"No clear difference"**. By setup has to beat one factor a resort as well to be worth its trouble.
 - It is kind to itself: the setups were picked on these winters. Its size is a ceiling.
+- **The proposal by itself** (added after the first working-out, before it was scored): the round figures an update would use, and nothing else mended. An east-side wind counts half at Winter Park, Copper and A-Basin (B and C) and 0.6 at Highlands (C); Steamboat's mildest third counts 0.75 (C). Read on the mornings it touches, winter by winter.
+- A forecast without weather goes by the resort's one factor. In C's totals a ninth morning out keeps the plain number.
 
 **What it leads to**
 
@@ -5022,7 +5024,7 @@ Highlands' report is also read against Snowmass's number in B and C, since the u
 | Lead | told as a lead, and only with the number chance gives beside it |
 | Nothing | said plainly: Colorado has no pattern like Alta's that these winters can show, and how big a one could still hide |
 
-**What it can see** (`tries`, invented reports on the real forecasts and mornings, 40 tries a cell and 120 where nothing is there; before any read). "Found" is a Steady miss or a Lead.
+**What it can see** (`tries`, invented reports on the real forecasts and mornings, 40 tries a cell and 120 where nothing is there; worked out before any read, written in here after it, see the findings). "Found" is a Steady miss or a Lead.
 
 | | A | B | C |
 |---|---|---|---|
@@ -5037,7 +5039,8 @@ Highlands' report is also read against Snowmass's number in B and C, since the u
 
 The older winters say "Holds" for 1.4 times the water 92% of the time at a place and nearly always at all three; with nothing there, 5 to 8%. So: a miss as large as Alta's shared by all the resorts would most likely show as something; one at a single resort is missed as often as found; 15% either way can't be seen at all.
 **Weak spots.** Forecast weather is one coarse model's 700 mb, with Steamboat's wind for all; it sorts days, no more. Cold and the time of winter go together, so a slice by one may be the other's. In March and April the next morning's run is missing the first of the report's 24 hours, and B's and C's 24 hours end an hour late; the older gauges' day is 1 am to 1 am, four hours off the forecast's. B's points sit off three resorts. Reports are read by hand, settle, and blow about, so a windy slice may be the stake's miss and not the number's; a stake in wind and a forecast that is wrong look the same here. Winter Park and Steamboat share few storms with the Elks, the I-70 three share most: five resorts are not five confirmations. NBM's summer of 2026 change can't be tested on any past winter.
-**This winter is locked** (`LOCK`): no forecast or report from it, except Utah's charts against raw forecasts for C's level.
+**Held toward 1:** a winter's level by 5 inches, a size's by 1 inch; a size with under ten other mornings takes every size together. In the code since before the read, written here after it.
+**This winter is locked** (`LOCK`): no forecast or report from it, except, forecasts only, Utah's charts against raw forecasts for C's level, and NBM against the American ensemble (`colorado_v5.py`, added after the read: has the new NBM's level moved?).
 **Work and checks (Aybars asked for several helpers who review each other):** shared tests `research/colorado_misses.py`; A and B `research/colorado_near.py` by one helper, C, the older winters and the gauges `research/colorado_far.py` by another. Rules and code reviewed on another model; each stretch read once; then each helper works out the other's main numbers again with code of its own, and the reviewer both. Tests: `pipeline/test_colorado_misses.py`, invented data. Tables without a day or a report: `research-data`, `colorado-misses/`. Reading: `research/backtest.md`.
 
 ## 77. Does a forecaster's read of the weather setup say when our number will be beaten? (rules fixed Dec 27 2026, before any of these reads was set beside a report)

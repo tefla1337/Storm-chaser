@@ -18,7 +18,9 @@ import colorado_misses as cm  # noqa: E402
 import colorado_near as near  # noqa: E402
 
 HELD = 20.                                                                        # inches that hold a factor toward 1
-NOW, ONE, SETUP = "as it is", "one factor a resort", "by setup"
+NOW, ONE, SETUP, ASKED = "as it is", "one factor a resort", "by setup", "the proposal"
+EAST = {"CABTP": .5, "CO070": .5, "SCEC2": .5, "HIGH": .6}                          # what Aybars is asked: an east-side wind two or more mornings out (Highlands three or more), of the number as it is
+MILD = .75                                                                        # and Steamboat's mildest third, three to eight mornings out
 CODES = list(cm.PLACES)
 
 
@@ -44,6 +46,30 @@ def factors(rs, cell):
             rest = m & (rs.winter != y)
             out[m & (rs.winter == y)] = (rs.r[rest].sum() + HELD) / (rs.f[rest].sum() + HELD)
     return out
+
+
+def proposal(rs, stretch):
+    """Each row's factor in the round figures an update would use, and nothing else mended. Rounded from the same winters: part 5's factors, each made without the winter it is used on, are the fairer test of their size."""
+    sl, out, at = cm.slices(rs), np.ones(len(rs.f)), lambda c: rs.place == CODES.index(c)  # noqa: E731
+    for c, k in EAST.items():
+        if stretch == "C" or (stretch == "B" and c != "HIGH"):
+            out[(sl["east side"] == 1) & at(c)] = k
+    if stretch == "C":
+        out[(sl["mildest third"] == 1) & at("STORM")] = MILD
+    return out
+
+
+def asked(rs, stretch, draws):
+    """Lines: the proposal on the mornings it touches, and winter by winter: a rule that holds only on the average of the winters isn't one."""
+    k = proposal(rs, stretch)
+    L = cm.head("Resort", "On those mornings", "Average miss as it is, with it", "Smaller or larger by (95%)", *(f"{y}-{(y + 1) % 100:02d}" for y in np.unique(rs.winter)), "Fell over said, before", "6\"+ said / came / both, before", "after", "Forecasts / blocks")
+    for p in np.unique(rs.place[k != 1]):
+        m = (rs.place == p) & (k != 1)
+        miss, change, span = compare(rs, rs.f * k, rs.f, draws, m)
+        by = [compare(rs, rs.f * k, rs.f, draws, m & (rs.winter == y))[1] if (m & (rs.winter == y)).any() else np.nan for y in np.unique(rs.winter)]
+        L.append(cm.row(cm.WHERE[p], "mildest third" if CODES[p] == "STORM" else "east-side wind", f"{np.abs(rs.r - rs.f)[m].mean():.2f}, {miss:.2f}\"", f"{100 * change:+.0f}% ({100 * span[0]:+.0f} to {100 * span[1]:+.0f})", *("–" if np.isnan(x) else f"{100 * x:+.0f}%" for x in by),
+                        f"{rs.r[m].sum() / rs.f[m].sum():.2f}", " / ".join(map(str, cm.said_came(rs.f[m], rs.r[m], 6))), " / ".join(map(str, cm.said_came((rs.f * k)[m], rs.r[m], 6))), f"{m.sum()} / {len(np.unique(draws.block[m]))}"))
+    return L
 
 
 def right(f, r, bar):
@@ -75,14 +101,14 @@ def table(rs, made, bars, dr):
             hits = [right(f[m], rs.r[m], b) for b in bars]
             _, over, wide = compare(rs, f, made[ONE], dr, m)
             L.append(cm.row(cm.WHERE[p], name, word(change, span, right(made[NOW][m], rs.r[m], 6)[3], right(f[m], rs.r[m], 6)[3]), f"{miss:.2f}\"", "–" if name == NOW else f"{100 * change:+.0f}% ({100 * span[0]:+.0f} to {100 * span[1]:+.0f})",
-                            f"{100 * over:+.0f}% ({100 * wide[0]:+.0f} to {100 * wide[1]:+.0f})" if name == SETUP else "–", cm.pct(cm.above(f, rs.r)[m].mean()), f"{rs.r[m].sum() / f[m].sum():.2f}",
+                            f"{100 * over:+.0f}% ({100 * wide[0]:+.0f} to {100 * wide[1]:+.0f})" if name in (SETUP, ASKED) else "–", cm.pct(cm.above(f, rs.r)[m].mean()), f"{rs.r[m].sum() / f[m].sum():.2f}",
                             *(x for a, b, c, d in hits for x in (f"{a} / {b} / {c}", cm.pct(d))), f"{m.sum()} / {len(np.unique(dr.block[m]))}"))
     return L
 
 
 def versions(rs, stretch):
     cell, one = cells(rs, stretch), factors(rs, np.zeros(len(rs.f), int))
-    return {NOW: np.ones(len(rs.f)), ONE: one, SETUP: np.where(cell == 5, one, factors(rs, cell))}, cell
+    return {NOW: np.ones(len(rs.f)), ONE: one, SETUP: np.where(cell == 5, one, factors(rs, cell))} | ({ASKED: proposal(rs, stretch)} if stretch != "A" else {}), cell
 
 
 NAMES = {0: "the rest", 1: "coldest third", 2: "mildest third", 3: "windiest third", 4: "east-side wind"}
@@ -101,7 +127,10 @@ def by_cell(rs, cell):
 
 def single(st, draws=cm.DRAWS):
     k, cell = versions(st.rs, st.name)
-    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), cm.redraws(st.rs, draws)), "", *by_cell(st.rs, cell), ""], k
+    dr = cm.redraws(st.rs, draws)
+    cold, mild = cm.cuts(st.rs)[CODES.index("STORM")][0]
+    more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr)] if ASKED in k else []
+    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), *more, ""], k
 
 
 def sums(n, have, rs, k, draws=cm.DRAWS):

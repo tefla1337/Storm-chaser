@@ -46,6 +46,12 @@ dr = cm.redraws(world, 100)
 made = {n: world.f * v for n, v in h.versions(world, "A")[0].items()}
 lines = [x for x in h.table(world, made, (6,), dr) if x.startswith("| Steamboat")]
 check("**Better**" in lines[2] and lines[0].startswith(f"| Steamboat | {h.NOW} | –") and h.word(.1, (.05, .2), .5, .4) == "**Worse**" and h.word(-.1, (-.2, -.05), .5, .4) == "No clear difference", "nearer on average and no worse at 6\" is better; nearer but worse at 6\" is not")
+far_, near_ = (h.proposal(rs, s) for s in "CB")
+check((far_[east & (rs.place == 1)] == .5).all() and (far_[east & (rs.place == 5)] == .6).all() and (near_[(rs.place == 5) | storm] == 1).all() and (far_[storm & (sl["mildest third"] == 1)] == .75).all() and (far_[~east & ~storm] == 1).all() and (h.proposal(rs, "A") == 1).all(),
+      "the proposal halves an east-side wind at the Divide, takes a quarter off Steamboat's mild storms far out, and touches nothing else")
+half = rs._replace(r=rs.f * np.where(east & (rs.place == 1), .5, 1.))
+lines = [x for x in h.asked(half, "B", cm.redraws(half, 50)) if x.startswith("| Winter Park")]
+check(lines[0].count("-100%") >= 5, "and is a perfect fix, every winter, where an east-side wind brings just half")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_regrade.py"), "read", "x", "y", "z.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")
