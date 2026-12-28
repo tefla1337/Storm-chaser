@@ -601,7 +601,7 @@ function roads() {
     .filter((x) => x !== "the canyon")
     .join(", ")}, Little Cottonwood and the resorts. This list is weather alerts only, not closures.</p>`;
 }
-/* A row a mountain, a column a day. On a phone one or two mountains have their days below each other; the full list turns into dayList(). */
+/* A row a mountain, a column a day. On a phone one or two mountains have their days below each other; the full list turns into miniWeek(). */
 function week(list) {
   const days = [...new Set(list.flatMap((c) => (D.sites[c].days || []).map((x) => x.d)))].sort();
   if (!days.length) return `<p>No current NWS grid, so the days can't be read.</p>`;
@@ -615,7 +615,7 @@ function week(list) {
           })
           .join("")}`,
     )
-    .join("")}</div></div>${list.length > 2 ? dayList(list, days) : ""}${whereTo(list)}`;
+    .join("")}</div></div>${list.length > 2 ? miniWeek(list, days) : ""}${whereTo(list)}`;
 }
 /* One mountain's day: its word, the reasons, and the new snow where the reasons don't already say it. */
 function dayAt(c, d) {
@@ -629,35 +629,31 @@ function dayAt(c, d) {
     tag: w.tag,
     why: whyDay(c, d, w),
     n: n ?? 0,
+    inches: inchesOf(w.why, n),
     more: n >= 1 && !w.why.some((x) => x.includes('" new')) ? `${Math.round(n)}" new` : "",
     tip: `<b>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}</b>${minus(w.lo)} to ${minus(w.hi)}°, feels ${minus(w.feel)}° midday<br>Gusts ${w.gust} mph<br>Cloud ${w.sky}%${n == null ? "" : `<br>On the morning report: ${got == null ? `${amount(n)} (${from === "ours" ? "our number" : "NBM"})` : `${g(got)}"`}`}`,
   };
 }
-/* The same table on a phone: a day at a time, best first, every reason in view. Mountains with the same word and reasons share a line. */
-function dayList(list, days) {
-  const rank = ["Great", "Good", "OK", "Rough"];
-  return `<div class="bydays">${days
-    .map((d) => {
-      const lines = [],
-        none = list.filter((c) => !dayAt(c, d));
-      for (const c of list) {
-        const x = dayAt(c, d);
-        if (!x) continue;
-        const why = [x.more, ...x.why].filter(Boolean).join(", "),
-          same = lines.find((y) => TAG[y.tag] === TAG[x.tag] && y.why === why);
-        if (same) same.at.push([c, x.tip]);
-        else lines.push({ tag: x.tag, why, n: x.n, at: [[c, x.tip]] });
-      }
-      lines.sort((p, q) => rank.indexOf(TAG[p.tag]) - rank.indexOf(TAG[q.tag]) || q.n - p.n);
-      const words = [...new Set(lines.map((x) => TAG[x.tag]))];
-      return `<h3>${fullDay(d)} <span>${md(d)}</span></h3><ul>${words
-        .map((t) => {
-          const these = lines.filter((x) => TAG[x.tag] === t);
-          return `<li><span class="tag ${these[0].tag}">${t}</span><div>${these.map((x) => `<p>${x.at.map(([c, tip]) => `<b tabindex="0" data-tip="${esc(tip)}">${esc(D.sites[c].name)}</b>`).join(", ")}: ${esc(x.why)}</p>`).join("")}</div></li>`;
-        })
-        .join("")}</ul>${none.length ? `<p class="none">No Weather Service forecast for ${listed(none.map((c) => esc(D.sites[c].name)))}.</p>` : ""}`;
-    })
-    .join("")}</div>`;
+/* The table at a phone's width, to scan: days down, mountains across, each box its word, the new snow and its reasons in a word each. */
+/* 6+2" is 6" on the 5 am report and 2" more by 11 am, as the reasons say it. */
+function inchesOf(why, n) {
+  const [, had, by11, more] = (why.find((x) => x.includes('" new')) || "").match(/^([\d.]+)" new( by 11 am)?(?:, (\d+)" more)?/) || [];
+  return by11 ? `+${had}"` : had ? `${had}${more ? `+${more}` : ""}"` : n >= 1 ? `${Math.round(n)}"` : "";
+}
+const BRIEF = [[/" new/, ""], [/^flat light until/, "flat early"], [/^flat light after/, "flat late"], [/^flat light/, "flat light"], ["partly sunny", "part sun"], ["mostly cloudy", "cloudy"], ["heavy snow", "heavy"], ["dry snow", "dry"]];
+const brief = (x) => (BRIEF.find(([k]) => (k.test ? k.test(x) : k === x)) || [, x])[1];
+function miniWeek(list, days) {
+  return `<div class="mini7" style="--sites:${list.length}"><span></span>${list.map((c) => `<b class="r">${esc(D.sites[c].name)}</b>`).join("")}${days
+    .map(
+      (d) =>
+        `<span class="d"><b>${wd(d)}</b>${num(d)}</span>${list
+          .map((c) => {
+            const x = dayAt(c, d);
+            return x ? `<span class="cell ${x.tag}" tabindex="0" data-tip="${esc(x.tip)}"><b>${TAG[x.tag]}</b>${x.inches ? `<em>${x.inches}</em>` : ""}${x.why.map(brief).filter(Boolean).map((t) => `<small>${esc(t)}</small>`).join("")}</span>` : `<span class="cell">–</span>`;
+          })
+          .join("")}`,
+    )
+    .join("")}</div>${days.some((d) => list.some((c) => /\+/.test(dayAt(c, d)?.inches))) ? `<p class="small mini7note">6+2" means 6" on the 5 am report and 2" more by 11 am. Heavy and dry are the snow.</p>` : ""}`;
 }
 /* A powder day's reasons. "Dry snow" only where the ratio is on the fluffy side of what the same page calls medium, or the two contradict each other. */
 const whyDay = (c, d, w) => (PLUME?.PLACE[c] && quality(c, d).word !== "light" ? w.why.filter((x) => x !== "dry snow") : w.why);
