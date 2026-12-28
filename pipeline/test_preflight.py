@@ -271,6 +271,22 @@ def test_setup_reads():
         one(words, (f, None, good.replace(old, new, 1)), n=n + 1)
 
 
+def test_lookbacks():
+    f = "live/lookbacks.csv"
+    n, _ = last(f)
+    good = 'before,setup,2026-12-28 04:30,Alta,2027-01-02,2027-01-03,"whether the low goes north, over Nebraska",north,60,,,,,,opus-5.6/scan\n'
+    after = "after,setup,2027-01-03 09:50,Alta,2027-01-02,2027-01-03,,,,that way,no,yes,none,the count of members was the thing to watch,opus-5.6/morning\n"
+    assert run((f, None, good)) == [] and run((f, None, good + after)) == []
+    for old, new, words in ((",60,", ",95,", "chance '95'"), ("Alta", "Snowbird", "where 'Snowbird'"), ("12-28 04:30", "12-28", "when '2026-12-28'"), ("2026-12-28", "2027-01-01", "two days or more before"),
+                            (",north,60,,,", ",north,60,that way,,", "went belongs to the other kind"), (",north,", ",,", "way is empty"), (",north,", ",no lean,", "chance 50")):
+        one(words, (f, None, good.replace(old, new, 1)), n=n + 1)
+    for old, new, words in (("that way", "north", "went 'north'"), ("2027-01-03 09:50", "2027-01-02 09:50", "waits for the last report"), (",none,", ",luck,", "miss 'luck'"), ("Alta", "Jackson", "answers no open storm"), ("2027-01-02,", "2027-01-03,", "answers no open storm")):
+        one(words, (f, None, good + after.replace(old, new, 1)), n=n + 2)
+    one("answers no open storm", (f, None, good + after + after), n=n + 3)
+    one("before the row above it", (f, None, good + after + good), n=n + 3)
+    one("before the row above it", (f, None, good + good.replace("04:30", "04:10")), n=n + 2)
+
+
 def test_reported():
     n, _ = last(R)
     good = "2026-12-23,copper,7,reported,28,20,05:30,2026-12-23,,report,,3\n"

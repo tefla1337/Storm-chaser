@@ -13,7 +13,7 @@ wrote it, and not as a red X on somebody's code:
 - the newest brief, until live/states.md is the newer of the two: every "On the radar" bullet becomes a row in the app, with no word lost;
 - live/states.md, where there is one: its three states, then Notes; headings and parts as app_data.py's own reader takes them; "Ahead" bullets
   as in the brief;
-- live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, setup_reads.csv, experts.csv: columns, dates, numbers, labels, and
+- live/forecasts.csv, decisions.csv, timing.csv, reported.csv, reported_check.csv, setup_reads.csv, lookbacks.csv, experts.csv: columns, dates, numbers, labels, and
   each reader's own refusals; no forecast row of today with a label the scorer won't grade; no value with a space around it, no log that lost its rows;
   no base of today that rose far more than its new snow (base_jumps);
 - live/updates/: every kept update opens;
@@ -53,6 +53,7 @@ import band_score as bs  # noqa: E402
 import brief_pointer  # noqa: E402
 import brief_visual as bv  # noqa: E402
 import log_answer  # noqa: E402
+import lookbacks as lookbacks_py  # noqa: E402
 import nws_rows  # noqa: E402
 import rules_check  # noqa: E402
 import save_update as su  # noqa: E402
@@ -64,6 +65,7 @@ COLUMNS = {
     "timing": "issued,site,ski_day,to_report,before_chair,lift_hours,after_close,basis,method,writer".split(","),
     "reported": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_24h,snow_since_close".split(","),
     "setup_reads": "issued,time,site,snow_from,snow_to,number,lean,sure,why,writer".split(","),
+    "lookbacks": lookbacks_py.COLUMNS.split(","),
     "stakes": "morning,resort,read_at,low,high,since,writer,note".split(","),
     "reported_check": "checked,morning,resort,row_24h,page,page_24h,result,writer,note".split(","),
     "experts": ("issued_utc,read_utc,scan,source,author,region,url,ref,summary,quote,site,stake,window_from,window_to,window_stated,"
@@ -97,7 +99,7 @@ def table(main, name):
         full = full or len(r) == len(want)
         bad += [f"{at} line {n}: {k} {v!r} has a space before or after it; take it out" for k, v in zip(want, r) if v != v.strip() and k not in FREE]
         rows.append((n, dict.fromkeys(want, "") | {k: v.strip() for k, v in zip(want, r)}))
-    if not rows and not bad and name not in ("timing", "stakes", "setup_reads"):          # no row of either had been logged by Dec 23 2026
+    if not rows and not bad and name not in ("timing", "stakes", "setup_reads", "lookbacks"):          # no row of either had been logged by Dec 23 2026
         bad.append(f"{at}: no rows left under the header; it only ever grows, so restore it (git log -- {at})")
     return rows, bad
 
@@ -288,6 +290,41 @@ def setup_reads(main):
                 why.append(f"two mornings in a row, the first 4 to {5 if r['site'] == 'JHRV' else 6} days after issued; this is {days} days and {(last - first).days + 1} mornings")
         if why:
             out.append(f"live/setup_reads.csv line {n}: {'; '.join(why)}")
+    return out
+
+
+LOOK = {"row": ("before", "after"), "kind": ("setup",), "where": ("Alta", "Jackson", "Colorado")}
+AFTER = {"went": ("that way", "other way", "neither"), "shown": ("yes", "no", "can't tell"), "held": ("yes", "partly", "no"), "miss": ("none", "cold", "track", "timing", "wind", "amount", "split", "other")}
+
+
+def lookbacks(main):
+    """live/lookbacks.csv: what each storm hung on, written before it and never after, and how it came out (its header; lookbacks.py)."""
+    rows, out = table(main, "lookbacks")
+    for n, r in rows:
+        before = r["row"] == "before"
+        why = [f"{k} {r[k]!r} is not one of {', '.join(v)}" for k, v in (LOOK | ({} if before else AFTER)).items() if r[k] not in v]
+        why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if not is_day(r[k])]
+        why += [f"{k} is empty" for k in (("hangs_on", "way") if before else ("lesson",)) if not r[k]]
+        why += [f"{k} belongs to the other kind of row" for k in (AFTER.keys() | {"lesson"} if before else ("hangs_on", "way", "chance")) if r[k]]
+        if before and not (r["chance"].isdigit() and 10 <= int(r["chance"]) <= 90):
+            why.append(f"chance {r['chance']!r} is not 10 to 90")
+        elif before and r["way"] == "no lean" and r["chance"] != "50":
+            why.append("no lean goes with chance 50")
+        if not is_day(r["when"][:10]) or not re.fullmatch(r"\d\d:\d\d", r["when"][11:]):
+            why.append(f"when {r['when']!r} is not YYYY-MM-DD HH:MM")
+        elif not why and before and (dt.date.fromisoformat(r["snow_from"]) - dt.date.fromisoformat(r["when"][:10])).days < 2:
+            why.append("a before row is written two days or more before the first report morning")
+        elif not why and not before and r["when"][:10] < r["snow_to"]:
+            why.append("an after row waits for the last report")
+        if why:
+            out.append(f"live/lookbacks.csv line {n}: {'; '.join(why)}")
+        if n != rows[0][0] and r["when"] < last:
+            out.append(f"live/lookbacks.csv line {n}: when {r['when']!r} is before the row above it; rows go in as they are written")
+        last = r["when"]
+    if rows and not out:
+        have = [r for _, r in rows]
+        settled = [s[1] for s in lookbacks_py.storms(have) if s[1]]
+        out += [f"live/lookbacks.csv line {n}: this after row answers no open storm: its place and mornings must be those of the last before row, and one storm gets one" for n, r in rows if r["row"] == "after" and not any(r is s for s in settled)]
     return out
 
 
@@ -490,7 +527,7 @@ def rules(main):
 def problems(main, now=None):
     """Every problem, in the order of the files, named by its path in the repo. A check that stops is a problem of its own, never a pass."""
     main, now, out = pathlib.Path(main).resolve(), now or dt.datetime.now(dt.timezone.utc), []
-    for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing), ("live/setup_reads.csv", setup_reads),
+    for name, f in (("the radar bullets", radar), ("live/briefs/", brief_pointer.problems), ("live/states.md", lambda m: states(m, now)), ("live/forecasts.csv", forecasts), ("live/forecasts.csv", lambda m: labels(m, now)), ("live/decisions.csv", decisions), ("live/timing.csv", timing), ("live/setup_reads.csv", setup_reads), ("live/lookbacks.csv", lookbacks),
                     ("live/reported.csv", reported), ("live/reported.csv", lambda m: base_jumps(m, now)), ("live/experts.csv", experts), ("live/updates/", kept), ("the picture", picture), ("the app's data", lambda m: app(m, now)),
                     ("playbook/chase-rules.md", live_trip), ("the scorer", scorer), ("the monthly rules check", rules)):
         try:
