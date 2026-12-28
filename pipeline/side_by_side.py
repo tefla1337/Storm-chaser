@@ -26,7 +26,7 @@ EACH MODEL'S NUMBER for a row, from what it had out on our issue date:
                     and where one line isn't found they have none. A site without a chart here (Targhee) has no number. Where the lines hide each other
                     and the total is only known as a range: its middle if the range is WIDE (1") or less, else no number.
   nws, opensnow-model   the logged row of the same issue date, site and mornings. NWS read at the old point: left out.
-  hrrr, rrfs, rrfs-utah   the scorer's next-morning rows, so only rows of one morning at lead 1. Copper and A-Basin are read at the
+  hrrr, rrfs, rrfs-utah   the scorer's next-morning rows, so only rows of one morning at lead 1. Copper, A-Basin and Winter Park are read at the
                     resort (HRRR, RRFS); Utah's chart where it is drawn. Their run is the 12z of our issue date (06z at Alta, and everywhere from Mar 14), so
                     often newer than what our row had.
   three-way         the three-model average logged that day (the last run's, which can be later than our row), same rows as those three. Its own mix holds two of them.
@@ -271,7 +271,9 @@ def page(rows, today):
            "added up over the same mornings from what it had out that day, which for HRRR, RRFS and the three-model average is often a later run than our call had. A description: no winner is named and no forecast changes because of it. " + when, "",
            "Miss = how far off, on average; lean = too much (+) or too little (-). Every storm counts once. A line needs "
            f"{MIN_ROWS} rows and {MIN_STORMS} storms before its misses print. \"3\"+ said\" = at least one of the line's forecasts had 3\" or more. "
-           "\"By guessed hours\" = Winter Park, which doesn't say which 24 hours its number covers: the models are added up to 5 am there, our best guess from six past winters. "
+           + ("\"By guessed hours\" = Winter Park, which doesn't say which 24 hours its number covers: the models are added up to 5 am there, our best guess from six past winters. "
+              if any(r["guess"] for r in rows) else "") +
+           "Utah's charts for Winter Park, Copper and A-Basin are drawn at the nearest pass or tunnel, 6 to 8 km from the resort. "
            "Definitions: `pipeline/side_by_side.py` on main.", ""]
     for name, a, b in sf.SLICE_LEADS:
         xs = [r for r in rows if a <= r["lead"] <= b]

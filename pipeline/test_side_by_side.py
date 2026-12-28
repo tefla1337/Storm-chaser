@@ -223,6 +223,7 @@ mixed = [dict(r, guess=i < 3) for i, r in enumerate(A)]
 text = sb.page(mixed, BEFORE)
 check('| All four, 3"+ said | 24 (3 by guessed hours) | 24 | — |' in text and '| HRRR, 3"+ said | 24 (3 by guessed hours) |' in text and '| NWS point forecast, 3"+ said | 24 | 24 |' in text,
       "a line says how many of its rows are on guessed hours, where that touches it")
+check("= Winter Park, which" in text and "= Winter Park, which" not in sb.page(A, BEFORE), "and the page explains the guess only while a row rests on it")
 check('**NBM** | 24 (3 by guessed hours) | 24 | ' in sb.page(mixed, EARLY), "also once misses print")
 
 a = day - dt.timedelta(1)
