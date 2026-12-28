@@ -66,5 +66,10 @@ First `sed -n '/^## /p' live/states.md` and the parts of `live/states.md` and `l
 
 ## 6. The message
 Posted once, in the run's own thread, which you then resolve if you can.
-- **`noon`, `utah`, `evening`:** the sentence, what changed first ("Alta's Saturday storm is down to 12" from 16".") or "Nothing moved" in it, then on its own line `https://tefla1337.github.io/Storm-chaser/`. Nothing else: no list, no numbers of the day, no question.
+- **`noon`, `utah`, `evening`:** the sentence, what changed first ("Alta's Saturday storm is down to 12" from 16".") or "Nothing moved" in it, then on its own line `https://tefla1337.github.io/Storm-chaser/`. Nothing else: no list, no numbers of the day, no question but the card below.
 - **`night`:** no message and no notification, unless a GO or WATCH appeared or fell; then as above, with the call first. Else end with the one line `Quiet: nothing for the phone.`
+
+**Is he considering this trip?** (`noon`, `utah`, `evening`, after the push.) `python3 pipeline/considering.py --due`. `Nothing to ask.`: done. It prints `ASK`:
+1. Post its question as a decision card in the run's own thread (`request_decision`), once, with the options it prints: the one that fits the trip's tier first and recommended (Tier 2 solo, Tier 1 with company). What each does, in plain words: a yes keeps the second opinion on, whatever we call the trip, until he settles it; no turns it off, and he can turn it back on. No such tool: the question as the message's last line, and the same line to the coordinator (`message_coordinator`).
+2. `python3 pipeline/considering.py --log asked --days <the days it prints>`, commit `live/considering.csv`, push. Don't resolve the thread.
+3. **His answer comes to that thread:** `git pull`, then `--log yes --days … --who solo` (or `--who company`, or `--log no`), `python3 pipeline/preflight.py`, commit, push, one line back to him, resolve. "Not sure yet": log nothing, he is asked once more near the trip; it counts as yes. In words instead of a tap: the same, and what he says he wants of the storm goes, dated, at the top of the trip's `live/` file. Change no call and no words here: the next main update does.
