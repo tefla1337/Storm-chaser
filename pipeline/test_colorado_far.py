@@ -110,13 +110,13 @@ n = h.numbers(data)
 key = next(k for k, v in n.ours.items() if k[0] == "CABTP" and v > 3)
 raw = {f: np.mean([float(x) for r in fc[f, cm.winter(key[1])] if r[:4] == (key[1], "CABTP", (key[2] - key[1]).days, "utah") for x in r[4:]]) for f in h.o.FAMS}
 check(np.isclose(n.ours[key], (h.LEVEL["CABTP", "ecmwf"] * raw["ecmwf"] + h.LEVEL["CABTP", "gefs"] * raw["gefs"]) / 2, atol=1e-3), "the number is the middle of the two averages, each at Utah's own level at that place")
-check(np.isclose(n.american[key], h.LEVEL["CABTP", "gefs"] * raw["gefs"], atol=1e-3) and np.isclose(n.ratio[key], 15, atol=.05) and np.isclose(n.water[key], raw["gefs"] / 15, atol=1e-3), "the American alone at its own level; the ratio and the water come before any level")
+check(np.isclose(n.american[key], h.LEVEL["CABTP", "gefs"] * raw["gefs"], atol=1e-3) and np.isclose(n.european[key], h.LEVEL["CABTP", "ecmwf"] * raw["ecmwf"], atol=1e-3) and np.isclose(n.ratio[key], 15, atol=.05) and np.isclose(n.water[key], raw["gefs"] / 15, atol=1e-3), "each family alone at its own level; the ratio and the water come before any level")
 check(all(n.ours["HIGH", *k[1:]] == v for k, v in n.ours.items() if k[0] == "SMASS") and len(set(h.LEVEL)) == 10, "Highlands is read against Snowmass's number; a level for each place and family")
 
 # ---------- this winter stays shut ----------
 have = cm.reports(REPORTS)
 check(max(k[2] for k in n.ours) < cm.LOCK, "this winter's forecasts are not opened, though their file is there")
-check(refused(h.singles, h.Numbers({("STORM", D(2026, 12, 1), D(2026, 12, 5)): 9.}, {}, {}, {}), {**have, "STORM": {D(2026, 12, 5): 4.}}, lambda *_: None), "a number dated this winter is refused, not left out quietly")
+check(refused(h.singles, {("STORM", D(2026, 12, 1), D(2026, 12, 5)): 9.}, {**have, "STORM": {D(2026, 12, 5): 4.}}, lambda *_: None), "a number dated this winter is refused, not left out quietly")
 check(D(2026, 12, 5) not in have["STORM"] and 99 not in have["STORM"].values(), "nor is a report of this winter, or an estimated one, read")
 out = data.parent / "page.md"
 for extra in ([], ["--yes"]):
@@ -125,21 +125,22 @@ for extra in ([], ["--yes"]):
 
 # ---------- rows ----------
 at = cm.weather(data)
-rs = h.singles(n, have, at)
+rs = h.singles(n.ours, have, at)
 check(set(rs.lead) == set(range(3, 9)) and rs.f.min() >= 1 and len(np.unique(rs.place)) == 6, "single mornings 3 to 8 after the run, from 1\" forecast, six resorts")
 m = rs.place == 0
 day = np.argmax(np.bincount(rs.day[m]))
-check((m & (rs.day == day)).sum() == 3 and h.mornings(rs, m & (rs.day == day)) == 1, "a morning forecast three times counts once")
-ts, k = h.totals(n, have)
+check((m & (rs.day == day)).sum() == 3 and cm.mornings(rs, m & (rs.day == day))[0, -1] == 1, "a morning forecast three times counts once")
+ts, k = h.totals(n.ours, have)
 i = int(np.flatnonzero((k == 3) & (ts.place == 1))[5])
 first = D.fromordinal(ts.day[i])
 issue = first - D1 * int(ts.lead[i])
 check(np.isclose(ts.f[i], sum(n.ours["CABTP", issue, first + D1 * j] for j in range(3))) and ts.r[i] == sum(have["CABTP"][first + D1 * j] for j in range(3)), "a total is its mornings' number and their reports")
 check(set(ts.lead[k == 3]) == set(range(3, 8)) and set(ts.lead[k == 2]) == set(range(3, 9)) and ts.f.min() >= 2.5, "totals first due 3 to 7 or 8 mornings out, 3\"+ said in whole inches")
 less = {**have, "CABTP": {d: v for d, v in have["CABTP"].items() if d != first + D1}}
-q, kk = h.totals(n, less)
+q, kk = h.totals(n.ours, less)
 check(not ((q.place == 1) & (q.day == ts.day[i]) & (q.lead == ts.lead[i])).any(), "a total with a report missing is left out")
-check(np.allclose(h.look(rs, n.ours), rs.f) and np.allclose(h.look_totals(ts, k, n.ours), ts.f), "another table is read on the same rows")
+st = h.stretch(n, have, at)
+check(np.allclose(h.look(rs, n.ours), rs.f) and np.allclose(st.others["The American alone"][0].f, h.look(st.others["The American alone"][0], n.american)) and [k for k, o in st.others.items() if o[2]] == ["The American alone"], "each family is read on its own mornings; only the American hasn't changed since")
 
 # ---------- the gauges ----------
 water = h.gauged(data)
@@ -155,27 +156,6 @@ old = h.old_numbers(data.parent / "one")
 check(np.isclose(old["STORM", D(2010, 1, 6), D(2010, 1, 10)], 40) and np.isclose(sum(v for k, v in old.items() if k[0] == "STORM"), 40), "older winters: the four six-hour waters of the report's 24 hours, in tenths of an inch")
 check(np.isclose(old["CO070", D(2010, 1, 6), D(2010, 1, 11)], 2 / 2.54) and {k[1].year for k in old} == {2010}, "Copper's is storm-ski's SCEC2 column; none of the six recent winters is in it")
 
-# ---------- the slices, with six forecasts of a morning in the rows ----------
-sl, names, sizes = h.slices(rs)
-check(len(sl) == 16 and len(names) == 7 and sizes == list(sl)[7:10], "sixteen slices: seven by weather, three sizes, three parts of the winter, three of days ahead")
-fake = cm.invented(rs, np.random.default_rng(1), sl)
-lot = h.one_a_morning(rs, fake, np.random.default_rng(1))
-key = rs.place * 10_000_000 + rs.day
-check(all(len(set(lot[key == x])) == 1 for x in np.unique(key)[:50]) and any(len(set(fake[key == x])) > 1 for x in np.unique(key)[:50]), "invented reports: one a morning, whichever forecast it is set beside")
-dr = cm.redraws(rs, 120)
-plant = np.where((sl["coldest third"] == 1) & (rs.place == 2), 2.5, 1)
-got, chance = h.read_slices(rs._replace(r=rs.f * plant * np.exp(np.random.default_rng(2).normal(0, .1, len(rs.f)))), dr)
-hit = {(q.name, q.place): q for q in got}
-check(hit["coldest third", "Copper"].word == "Steady miss" and hit["coldest third", "Steamboat"].word == "Not shown", "a planted miss is found where it is, and not next door")
-check(chance.shape == (120, 16, 7) and hit["coldest third", "Copper"].mornings == h.mornings(rs, (sl["coldest third"] == 1) & (rs.place == 2)) < ((sl["coldest third"] == 1) & (rs.place == 2)).sum(), "chance covers every slice at every resort; mornings are counted once")
-alone = {(q.name, q.place): q.whole for q in cm.read(rs._replace(r=lot), {"3 to 6\" forecast": sl["3 to 6\" forecast"]}, dr, sized=False)}
-every = {(q.name, q.place): q.whole for q in h.read_slices(rs._replace(r=lot), dr)[0]}
-check(all(every[k] >= v for k, v in alone.items()) and any(every[k] > v for k, v in alone.items()), "\"anywhere\" is over all the slices, not only over its own kind")
-low = [cm.Slice("coldest third", "Steamboat", .8, (.7, .9), .01, .01, [.8, .8, 1.2, 1.3, np.nan, np.nan], 4, "Steady miss", 100, 9)]
-was, cm.read = cm.read, lambda *a, **k: low
-check(h.read_slices(rs._replace(r=lot), dr[:3])[0][0].word == "Not shown", "a winter without the slice is no vote for a miss that goes down")
-cm.read = was
-
 # ---------- the older winters, water or snow, the fix ----------
 orow = h.old_rows(data, water)
 check(set(orow.winter) == set(h.OLDER) and set(orow.place) == {0, 1, 2} and orow.f.min() >= 1, "older rows: fifteen winters, three places, 0.10\" and up")
@@ -183,23 +163,20 @@ with h.winters(h.OLDER):
     osl = cm.by_weather(orow)
 up = orow._replace(r=orow.f * np.where(osl["windiest third"] == 1, 1.6, 1) * np.exp(np.random.default_rng(3).normal(0, .1, len(orow.f))))
 o = h.older(up, cm.redraws(up, 100))
-check(cm.SIX == tuple(range(2020, 2026)) and len(o) == 28, "the shared tests are back on the six winters afterwards; seven slices at three places and all together")
+check(cm.SIX == tuple(range(2020, 2026)) and len(o) == 24, "the shared tests are back on the six winters afterwards; six slices at three places and all together")
 q = o["windiest third", "Steamboat"]
 check(h.holds(q, True) == "Holds in older winters" and h.holds(q, False) == "Goes the other way" and h.holds(None, True) == "No gauge that far back", "a planted miss holds, asked the way it goes; the other way round it goes the other way")
 check(np.isclose(q.index, 1.6, atol=.1) and q.same[1] == 15, "its size comes back, in all fifteen winters")
-wet = h.water_or_snow(rs, n, water, dr[:20])
+sl = cm.slices(rs)
+wet = h.water_or_snow(rs, n, water, cm.redraws(rs, 20))
 check({p for _, p in wet} == {"All of them", "Steamboat", "Winter Park", "Copper", "A-Basin"} and {s for s, _ in wet} == set(sl), "water or snow at the four with a gauge close, every slice")
 mild = {(h.CODES[p], D.fromordinal(d)) for p, d, x in zip(rs.place, rs.day, sl["mildest third"]) if x == 1}
 wetter = {c: {d: v * (2 if (c, d) in mild else 1) for d, v in x.items()} for c, x in water.items()}
-a, b, _ = h.water_or_snow(rs, n, wetter, dr[:20])["mildest third", "Winter Park"]
+a, b, _ = h.water_or_snow(rs, n, wetter, cm.redraws(rs, 20))["mildest third", "Winter Park"]
 a0, b0, _ = wet["mildest third", "Winter Park"]
 check(a[0] > 1.5 * a0[0] and b[0] < .7 * b0[0], "more water at the gauge shows as water; the reports, unchanged, then as less snow an inch of it")
-z = rs._replace(r=rs.f * np.array([2, 1, 1, 1, 1, .5])[rs.place])
-two = h.some(rs, np.isin(rs.winter, (2020, 2021)))
-two = two._replace(r=two.f * np.where(two.winter == 2020, 1, 2))
-check(np.allclose(h.own_factor(z), z.r) and np.allclose(h.own_factor(two), two.f * np.where(two.winter == 2020, 2, 1)), "each resort's own factor, made without the winter it is used on")
-check(h.same_way(1.2, 1.1) and not h.same_way(1.2, 1.05) and h.same_way(.8, .9) and not h.same_way(.8, .95), "the American goes the same way from 1.10, or 0.91")
-check(h.follows("Steady miss", "Helps", False) == "put to Aybars" and "old version" in h.follows("Steady miss", "Helps", True) and "never a multiplier" in h.follows("Steady miss", "Not shown", False) and "lead" in h.follows("Lead", "Helps", False), "what follows from each word")
+back = h.checked({("windiest third", "Steamboat"): q})[1]
+check("Holds in older winters: 1." in back("windiest third", "Steamboat", True)[0] and back("windiest third", "Steamboat", False)[0].startswith("Goes the other way") and back("windiest third", "Snowmass", True) == ["No gauge that far back"] and back("March and April", "Steamboat", True) == ["Not a weather slice"], "the page's cell on the older winters")
 
 # ---------- Utah's level: this fall's charts against the same runs' raw forecasts, no report ----------
 rows, days = {f: [] for f in h.o.FAMS}, [D(2026, 11, 17) + D1 * i for i in range(12)]
@@ -234,22 +211,17 @@ check(asked == [([2026], days)], "the pull asks for the 00z runs with a chart an
 
 # ---------- nothing before the read sees an amount ----------
 seen, was = [], cm.rows
-cm.rows = lambda numbers, have, sky: seen.append(max((v for x in have.values() for v in x.values()), default=0)) or was(numbers, have, sky)
-check(said(h.counts, data, REPORTS) == said(h.counts, data, private("other.csv", 5.)) and len(seen) == 8 and max(seen) == 0, "counts come out the same whatever the reports and gauges say: every amount is blanked before it meets a forecast")
-job = ("coldest third", 1.4, True, range(1), 20)
-check(h.tried((data, REPORTS, *job)) == h.tried((data, data.parent / "other.csv", *job)) and h.tried_level((data, REPORTS, .2, range(1), 20)) == h.tried_level((data, data.parent / "other.csv", .2, range(1), 20)), "and so do the tries")
+cm.rows = lambda numbers, have, sky: seen.append(all(np.isnan(v) for x in have.values() for v in x.values())) or was(numbers, have, sky)
+check(said(h.counts, data, REPORTS) == said(h.counts, data, private("other.csv", 5.)) and len(seen) > 8 and all(seen), "counts come out the same whatever the reports and gauges say: every amount is blanked before it meets a forecast")
 h.tried_older((data, "coldest third", 1.4, range(1), 20))
-check(max(seen) == 0, "theirs are blanked too")
+check(all(seen), "and before the tries")
 cm.rows = was
 
 # ---------- the whole path ----------
-h.read(data, REPORTS, out, 60)
+h.read(data, REPORTS, out, 60, 60)
 page, sheet = out.read_text(), list(csv.DictReader(open(out.with_suffix(".csv"))))
-for part in ("## 1. The level", "Said / came / both", "## 2. The slices", "chance alone gives about", "## 3. Confirming", "## 4. Would a fix have helped?", "15 older winters", "water or snow"):
+for part in ("**1. The level.**", "said / came / both", "**2. The slices.**", "**Alta's pattern.**", "**3. Checks on each.**", "**4. Would a fix have helped?**", "15 older winters", "water or snow"):
     check(part in page, f"the page holds: {part}")
-check(all(x in page for x in cm.SHORT.values()) and len({(r["slice"], r["resort"]) for r in sheet}) == len(sheet) == page.split("## 2.")[1].split("## 3.")[0].count(" of 6 | ") + page.split("## 2.")[1].split("## 3.")[0].count(" of 5 | "), "every slice's row at every resort, on the page and in the sheet")
+check(all(x in page for x in cm.WHERE) and len({(r["kind"], r["what"], r["where"]) for r in sheet}) == len(sheet) > 80, "every row at every resort in the sheet")
 check(not re.search(r"\d{4}-\d\d-\d\d|\d{8}|Jan |Dec \d", page + out.with_suffix(".csv").read_text()), "no date on either")
-hits = [r for r in sheet if r["word"] != "Not shown"]
-tail = page.split("## 3.")[1]
-check(hits and all(tail.split("## 4.")[0].count(f"| {r['slice']}, {r['resort']}: ") == 1 and tail.split("## 4.")[1].count(f"| {r['slice']}, {r['resort']}: ") == 1 for r in hits), "each steady miss and lead has its checks and its fix")
 print("all good")

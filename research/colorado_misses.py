@@ -14,6 +14,7 @@ D1 = dt.timedelta(days=1)
 LOCK = dt.date(2026, 7, 1)                                                        # this winter's dated reads come first (Apr 30 2027)
 PLACES = {"STORM": "Steamboat", "CABTP": "Winter Park", "CO070": "Copper Mountain", "SCEC2": "Arapahoe Basin", "SMASS": "Aspen Snowmass", "HIGH": "Aspen Highlands"}
 SHORT = {"STORM": "Steamboat", "CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "SMASS": "Snowmass", "HIGH": "Highlands"}
+WHERE = [*SHORT.values(), "All of them"]
 WEATHER_AT = {"STORM": "STORM", "CABTP": "CABTP", "CO070": "SCEC2", "SCEC2": "SCEC2", "SMASS": "SCEC2", "HIGH": "SCEC2"}      # temperature; storm-ski/gefs.csv.gz: its "SCEC2" is 39.48 N 106.15 W, by Copper
 WIND_AT = "STORM"                                                                 # wind, for every resort: at the other two points 700 mb is down in the model's ground and hardly moves
 SIX = tuple(range(2020, 2026))                                                    # winters by the year they start
@@ -25,8 +26,8 @@ SHIFTS, DRAWS, SEED = 2000, 2000, 20261228
 LEVEL = {("STORM", "ecmwf"): 1.64, ("STORM", "gefs"): 1.65, ("CABTP", "ecmwf"): 1.75, ("CABTP", "gefs"): 1.85, ("CO070", "ecmwf"): 1.28, ("CO070", "gefs"): 1.40,
          ("SCEC2", "ecmwf"): 1.46, ("SCEC2", "gefs"): 1.58, ("SMASS", "ecmwf"): 1.45, ("SMASS", "gefs"): 1.44}
 BIG = 1.15                                                                        # a slice is worth a word from 15% more, or as much less, than the other days bring
-GAIN = .05                                                                        # a fix is worth a word from this much off the average miss
-CALM, OUR = "Not shown", ("Steady miss", "Lead")
+ANY = .025                                                                        # chance of one as far off anywhere on the list, under which it is a steady miss: with nothing there, about 1 page in 20 then holds one (section 76; the turned weather is a little too kind)
+CALM, OUR, HOLDS, ALTA = "Not shown", ("Steady miss", "Lead"), "Holds in older winters", "Alta's pattern"
 
 # one row a forecast morning: place, winter (its first year), lead (report mornings after the run's date), day (ordinal of the report morning), f inches forecast, r inches reported, t C and u, v m/s forecast at 700 mb
 Rows = collections.namedtuple("Rows", "place winter lead day f r t u v")
@@ -92,28 +93,32 @@ def bearing(u, v):
     return np.degrees(np.arctan2(-u, -v)) % 360
 
 
-FLOW = {"southwest wind": (180, 245), "west wind": (245, 290), "northwest wind": (290, 350)}      # degrees it blows from; the rest is "north to southeast"
 PARTS = {"November and December": (11, 12), "January and February": (1, 2), "March and April": (3, 4)}
+WEST = 180, 350                                                                   # degrees the wind blows from on the west side: nearly every snowy morning; the rest is the east side
 
 
 def cuts(rs):
-    """{place: the forecast temperatures and wind speeds that split its forecast mornings in thirds}: forecasts only."""
-    sp = np.hypot(rs.u, rs.v)
-    return {p: (np.nanquantile(rs.t[rs.place == p], [1 / 3, 2 / 3]), np.nanquantile(sp[rs.place == p], 2 / 3)) for p in np.unique(rs.place)}
+    """{place: (temperatures, wind speeds, directions on the west side)}, each the two that split its forecast mornings in thirds: forecasts only."""
+    sp, d, out = np.hypot(rs.u, rs.v), bearing(rs.u, rs.v), {}
+    west = (d >= WEST[0]) & (d < WEST[1])
+    for p in np.unique(rs.place):
+        m = rs.place == p
+        out[p] = tuple(np.nanquantile(x, [1 / 3, 2 / 3]) for x in (rs.t[m], sp[m], d[m & west]))
+    return out
 
 
 def by_weather(rs, cut=None):
-    """{slice: 1 in it, 0 not, -1 no weather}, the seven that the weather sorts."""
+    """{slice: 1 in it, 0 not, -1 no weather}, the six that the weather sorts."""
     cut, sp, d = cut or cuts(rs), np.hypot(rs.u, rs.v), bearing(rs.u, rs.v)
-    lo, hi, fast = (np.array([q(cut[p]) for p in rs.place]) if len(rs.place) else np.array([]) for q in (lambda c: c[0][0], lambda c: c[0][1], lambda c: c[1]))
-    out = {"coldest third": rs.t <= lo, "mildest third": rs.t >= hi, "windiest third": sp >= fast}
-    out |= {n: (d >= a) & (d < b) for n, (a, b) in FLOW.items()}
-    out["north to southeast wind"] = ~np.any(list(out.values())[3:], 0)
+    (cold, mild), (_, fast), (south, north) = np.array([cut[p] for p in rs.place]).reshape(-1, 3, 2).transpose(1, 2, 0)
+    west = (d >= WEST[0]) & (d < WEST[1])
+    out = {"coldest third": rs.t <= cold, "mildest third": rs.t >= mild, "windiest third": sp >= fast,
+           "southwest side": west & (d <= south), "northwest side": west & (d >= north), "east side": ~west}
     return {n: np.where(np.isnan(rs.t), -1, x.astype(int)) for n, x in out.items()}
 
 
 def slices(rs, cut=None):
-    """{slice: 1 in it, 0 not, -1 not known}: the seven the weather sorts and three parts of the winter. All ten are known when the forecast is made, and none is picked by its size."""
+    """{slice: 1 in it, 0 not, -1 not known}: the six the weather sorts and three parts of the winter. All nine are known when the forecast is made, and none is picked by its size."""
     month = np.array([dt.date.fromordinal(d).month for d in rs.day])
     return by_weather(rs, cut) | {n: np.isin(month, m).astype(int) for n, m in PARTS.items()}
 
@@ -215,7 +220,7 @@ def total(x, dr, m=None):
 
 
 Slice = collections.namedtuple("Slice", "name place index range own whole winters same word mornings storms")
-# index and its 95% range; own: how often chance alone gives one as far off; whole: how often the furthest of all ten slices at all the resorts is, by chance; winters: the index in each; same: how many went its way; storms: ten-day blocks
+# index and its 95% range; own: how often chance alone gives one as far off; whole: how often the furthest of all nine slices at all the resorts is, by chance; winters: the index in each; same: how many went its way; storms: ten-day blocks
 
 
 def enough(winters):
@@ -228,7 +233,7 @@ def spell(v, own, whole, winters):
     known = np.array(winters)[~np.isnan(winters)]
     same = int(np.sum((known > 1) == (v > 1)))
     fits = (v >= BIG or v <= 1 / BIG) and same >= enough(known) >= 3
-    return (OUR[0] if fits and whole < .05 else OUR[1] if fits and own < .05 else CALM), same
+    return (OUR[0] if fits and whole < ANY else OUR[1] if fits and own < .05 else CALM), same
 
 
 def odds(shifts):
@@ -247,8 +252,8 @@ def odds(shifts):
 
 
 def read(rs, sl, dr, shifts):
-    """[Slice]: the ten slices at every resort and all of them together, judged as one list."""
-    names, P, code = list(sl), len(PLACES), [*SHORT.values(), "All of them"]
+    """[Slice]: the nine slices at every resort and all of them together, judged as one list."""
+    names, P, code = list(sl), len(PLACES), WHERE
     real, held = (np.array([f(rs, x) for x in y]) for f, y in ((by_winter, sl.values()), (mornings, [x == 1 for x in sl.values()])))
     drawn = np.array([[index(rs, sl[s], w)[:, -1] for s in names] for w in dr.times[:, dr.block]])
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -261,6 +266,18 @@ def read(rs, sl, dr, shifts):
                 word, same = spell(v[-1], own[i, p], whole[i, p], v[:-1])
                 m = (sl[s] == 1) & ((rs.place == p) | (p == P))
                 out.append(Slice(s, code[p], v[-1], tuple(np.nanquantile(drawn[:, i, p], [.025, .975])), own[i, p], whole[i, p], list(v[:-1]), same, word, int(held[i, p, -1]), len(np.unique(b[m]))))
+    return out
+
+
+def mild_cold(rs, sl, dr, n=SHIFTS, seed=SEED):
+    """[Slice]: what the mildest third brought for each inch forecast beside the coldest third, at every resort and all together. The one thing asked with an answer in mind, since Alta's and Jackson's mild storms bring about 0.7 of what their cold ones do: so chance is one-sided, and the list isn't in it."""
+    s = np.where(sl["mildest third"] == 1, 1, np.where(sl["coldest third"] == 1, 0, np.where(sl["coldest third"] < 0, -1, 2)))
+    real, turn = by_winter(rs, s), turned(rs, {"": s}, n, seed)[:, 0, :, -1]
+    drawn, held, b, out = np.array([index(rs, s, w)[:, -1] for w in dr.times[:, dr.block]]), mornings(rs, s == 1), blocks(rs), []
+    for p in [len(PLACES), *range(len(PLACES))]:
+        v, own = real[p], float(np.mean(turn[:, p] <= real[p, -1]))
+        word, same = spell(v[-1], own, 1., v[:-1])
+        out.append(Slice("mild beside cold", WHERE[p], v[-1], tuple(np.nanquantile(drawn[:, p], [.025, .975])), own, np.nan, list(v[:-1]), same, ALTA if word == OUR[1] and v[-1] < 1 else CALM, int(held[p, -1]), len(np.unique(b[(s == 1) & ((rs.place == p) | (p == len(PLACES)))]))))
     return out
 
 
@@ -303,7 +320,7 @@ def kinds(rs, sizes, ahead=None):
 
 def levels(rs, dr, sizes, ahead=None):
     """{(what, place): Level}, those with 20 forecasts or more."""
-    return {(n, name): level(rs, dr, q) for n, m in kinds(rs, sizes, ahead).items() for p, name in enumerate([*SHORT.values(), "All of them"]) if (q := m & ((rs.place == p) | (p == len(PLACES)))).sum() >= 20}
+    return {(n, name): level(rs, dr, q) for n, m in kinds(rs, sizes, ahead).items() for p, name in enumerate(WHERE) if (q := m & ((rs.place == p) | (p == len(PLACES)))).sum() >= 20}
 
 
 def said_came(f, r, bar):
@@ -335,7 +352,7 @@ Fix = collections.namedtuple("Fix", "word factor gain range near winters over") 
 
 
 def helps(rs, dr, m, own=None):
-    """One factor for the rows m, made without the winter it is tried on. own: own_factor's numbers, for a slice."""
+    """One factor for the rows m, made without the winter it is tried on: does it bring the number nearer? It only says whether a miss found elsewhere is worth mending, so it asks no second proof. own: own_factor's numbers, for a slice."""
     f, r, y, new = rs.f, rs.r, rs.winter, rs.f.copy()
     for q in np.unique(y[m]):
         rest = m & (y != q)
@@ -344,7 +361,7 @@ def helps(rs, dr, m, own=None):
     gain, rng = 1 - miss(new)[m].sum() / miss(f)[m].sum(), np.nanquantile(1 - total(miss(new), dr, m) / np.maximum(total(miss(f), dr, m), 1e-9), [.025, .975])
     near = [miss(new)[m & (y == q)].sum() < miss(f)[m & (y == q)].sum() for q in np.unique(y[m])]
     over = np.nan if own is None else 1 - miss(new)[m].sum() / miss(own)[m].sum()
-    ok = gain >= GAIN and rng[0] > 0 and sum(near) >= enough(np.ones(len(near))) >= 3 and not over <= 0
+    ok = gain > 0 and sum(near) > len(near) / 2 and not over <= 0
     return Fix("Helps" if ok else CALM, float(best(f[m], r[m])), gain, tuple(rng), int(sum(near)), len(near), over)
 
 
@@ -359,7 +376,6 @@ def same_way(index, other):
 Stretch = collections.namedtuple("Stretch", "name title number rs lv key sizes ahead bars others extra", defaults=(None,))
 # rs: the slices' rows, single mornings of 1"+; lv: the level's, and key, what tells its mornings apart; sizes, ahead: as levels(); bars: inches for said and came
 # others: {another forecast: (its rs, its lv, whether today's version is the same)}; extra: (headings, f(slice, place, goes up) -> cells) for checks of a slice only this stretch has
-WHERE = [*SHORT.values(), "All of them"]
 pct = lambda v: "–" if np.isnan(v) else f"{100 * v:.0f}%"  # noqa: E731
 num = lambda v: "–" if np.isnan(v) else f"{v:.2f}"  # noqa: E731
 odd = lambda v: "under 1%" if v < .01 else f"{100 * v:.0f}%"  # noqa: E731
@@ -370,13 +386,13 @@ COLUMNS = ["stretch", "kind", "what", "where", "value", "low", "high", "chance_a
 
 
 def follows(word, fix, today, older=""):
-    """What section 76 says comes of a finding. today: a forecast that is the same version now shows it too."""
-    if word == OUR[1]:
-        return "told as a lead, beside the number chance gives"
+    """What section 76 says comes of a finding. today: a forecast that is the same version now shows it too. older: the 15 older winters' word."""
     if older == "Goes the other way":
         return "told, not proposed: older winters go the other way"
+    if word == OUR[1] and older != HOLDS:
+        return "told as a lead, beside the number chance gives"
     if fix != "Helps":
-        return "a named reason in the setup read, never a multiplier" if word == OUR[0] else "told, nothing changes"
+        return "told, nothing changes" if word.startswith("Runs") else "a named reason in the setup read, never a multiplier"
     return "put to Aybars" if today else "may be the old version's: a check on this winter's rows, Apr 30 2027"
 
 
@@ -403,6 +419,13 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
           *head("Slice", "Where", "Word", "Index (95%)", "Chance, alone / anywhere", *years, "Winters its way", "Mornings / blocks")]
     L += [row(s.name, s.place, bold(s.word), f"{s.index:.2f} ({s.range[0]:.2f} to {s.range[1]:.2f})", f"{odd(s.own)} / {odd(s.whole)}", *(num(s.winters[j]) for j in ys), f"{s.same} of {np.sum(~np.isnan(s.winters))}", f"{s.mornings} / {s.storms}") for s in got]
 
+    alta = mild_cold(rs, sl, dr, shifts)
+    L += ["", f"**Alta's pattern.** There, and at Jackson, mild storms bring about 0.7 of what cold ones do for each inch we say (section 75). The same here, asked by itself: the mildest third beside the coldest, same sizes, same winter. Under 1: mild ones bring less. Chance is of one this low.", "",
+          *head("Where", "Word", "Mild beside cold (95%)", "Chance", *years, "Winters its way", "Mild mornings / blocks")]
+    L += [row(s.place, bold(s.word), f"{s.index:.2f} ({s.range[0]:.2f} to {s.range[1]:.2f})", odd(s.own), *(num(s.winters[j]) for j in ys), f"{s.same} of {np.sum(~np.isnan(s.winters))}", f"{s.mornings} / {s.storms}") for s in alta]
+    named = {s.place for s in alta if s.word == ALTA}
+    flagged = [s._replace(word=ALTA) if s.place in named and s.name in ("coldest third", "mildest third") and s.word != OUR[0] else s for s in got]
+
     heads, cells = st.extra or ([], None)
     checks, fixes, own = [], [], own_factor(rs)
     for (what, where), v in lev.items():
@@ -416,8 +439,8 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
             fix = helps(lv, dl, kinds(lv, st.sizes, st.ahead)[what] & ((lv.place == p) | (p == len(PLACES))), None if what == "every size" else own_factor(lv))
             checks.append(row(f"{v.word}, {what}", where, pct(v.share), *went, *("–" for _ in heads), "Today's versions too" if today else "**May be the old version's**"))
             fixes.append((f"{v.word}, {what}", where, fix, follows(v.word, fix.word, today)))
-    for s in got:
-        if s.word in OUR:
+    for s in flagged:
+        if s.word != CALM:
             p, went, today = WHERE.index(s.place), [], False
             for name, (other, _, now) in st.others.items():
                 o = slices(other, cut)[s.name]
@@ -432,7 +455,7 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
     now = " and ".join(k for k, v in st.others.items() if v[2])
     L += ["", f"**3. Checks on each.** The same in other forecasts, on their own mornings of that size: share above for a level (the same way from 55%, or 45% and under), the index for a slice ({SAME:.2f}, or {1 / SAME:.2f} and under). Unchanged since those winters: {now}.", ""]
     L += [*head("What", "Where", "Here", *st.others, *heads, "Reading"), *checks] if checks else ["Nothing to check."]
-    L += ["", f"**4. Would a fix have helped?** One factor, made without the winter it is tried on. \"Helps\" from {GAIN:.0%} off the average miss, and more than the resort's own one factor takes off.", ""]
+    L += ["", f"**4. Would a fix have helped?** One factor, made without the winter it is tried on. \"Helps\": the average miss is smaller, in more than half the winters, and by more than the resort's own one factor makes it.", ""]
     if fixes:
         L += head("What", "Where", "Word", "Factor", "Average miss smaller by (95%)", "Winters nearer", "Against the resort's own factor", "What follows")
         L += [row(a, b, bold(f.word), f"{f.factor:.2f}", f"{100 * f.gain:.1f}% ({100 * f.range[0]:.1f} to {100 * f.range[1]:.1f})", f"{f.near} of {f.winters}", "–" if np.isnan(f.over) else f"{100 * f.over:+.1f}%", then) for a, b, f, then in fixes]
@@ -440,7 +463,7 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
         L.append("Nothing to fix.")
     r3 = lambda x: "" if np.isnan(x) else f"{x:.3f}"  # noqa: E731
     table = [[st.name, "level", what, where, *map(r3, (v.share, *v.range)), "", "", *map(r3, v.winters), "", v.n, v.storms, v.word] for (what, where), v in lev.items()]
-    table += [[st.name, "slice", s.name, s.place, *map(r3, (s.index, *s.range, s.own, s.whole, *s.winters)), s.same, s.mornings, s.storms, s.word] for s in got]
+    table += [[st.name, "slice", s.name, s.place, *map(r3, (s.index, *s.range, s.own, s.whole, *s.winters)), s.same, s.mornings, s.storms, s.word] for s in [*got, *alta]]
     return [*L, ""], table
 
 
@@ -460,7 +483,8 @@ def counts(st):
     line = lambda name, m: row(name, *(cell(m, p) for p in range(len(WHERE))))  # noqa: E731
     L = [f"## {st.name}. {st.title}: mornings of 1\"+ forecast with a report / ten-day blocks", "", *head("", *WHERE), line("All", rs.f > 0)]
     L += [line(f"{y}-{(y + 1) % 100:02d}", rs.winter == y) for y in np.unique(rs.winter)] + [line(n, x == 1) for n, x in sl.items()]
-    L += [row("With weather", *(pct(np.mean(~np.isnan(rs.t[at(rs.f > 0, p)]))) for p in range(len(WHERE)))), row("Temperature cuts, C", *(f"{cut[p][0][0]:.1f}, {cut[p][0][1]:.1f}" for p in range(len(PLACES))), ""), row("Windiest from, m/s", *(f"{cut[p][1]:.1f}" for p in range(len(PLACES))), "")]
+    L += [row("With weather", *(pct(np.mean(~np.isnan(rs.t[at(rs.f > 0, p)]))) for p in range(len(WHERE)))), row("Temperature cuts, C", *(f"{cut[p][0][0]:.1f}, {cut[p][0][1]:.1f}" for p in range(len(PLACES))), ""), row("Windiest from, m/s", *(f"{cut[p][1][1]:.1f}" for p in range(len(PLACES))), ""),
+          row("Direction cuts, degrees", *(f"{cut[p][2][0]:.0f}, {cut[p][2][1]:.0f}" for p in range(len(PLACES))), "")]
     L += ["", "The level's forecasts / ten-day blocks:", "", *head("", *WHERE)]
     L += [row(k, *(f"{(q := m & ((st.lv.place == p) | (p == len(PLACES)))).sum()} / {len(np.unique(blocks(st.lv)[q]))}" for p in range(len(WHERE)))) for k, m in kinds(st.lv, st.sizes, st.ahead).items()]
     return [*L, "", "Another forecast, its own mornings: " + "; ".join(f"{k} {mornings(o, o.f > 0)[-1, -1]}" for k, (o, _, _) in st.others.items()), ""]
@@ -495,8 +519,11 @@ def tried(job):
         if not q.low:
             got, own = read(rs, sl, few, turned(rs, sl, QUICK, k)), own_factor(rs)
             n["pages with a steady miss"] += any(s.word == OUR[0] for s in got)
+            for s in mild_cold(rs, sl, few, QUICK, k):
+                if q.effect == 1 or not q.one or s.place in (WHERE[at], WHERE[-1]):
+                    n["alta", "all" if s.place == WHERE[-1] else "one", s.word] += 1
             for s in got:
-                p, where = [*SHORT.values(), "All of them"].index(s.place), "all" if s.place == "All of them" else "one"
+                p, where = WHERE.index(s.place), "all" if s.place == "All of them" else "one"
                 if q.effect == 1 or s.name == q.slice_ and (not q.one or p in (at, len(PLACES))):
                     n["slice", where, s.word] += 1
                     fix = helps(rs, dr, (sl[s.name] == 1) & ((rs.place == p) | (p == len(PLACES))), own) if s.name == q.slice_ or k < 8 else None
@@ -508,11 +535,11 @@ def tried(job):
                 kind = what if what == "every size" else "a size" if what in q.sizes else "days ahead"
                 n["level", kind, "all" if where == "All of them" else "one", v.word] += 1
                 if what == "every size" and where != "All of them":
-                    n["level fix", helps(lv, dl, (lv.place == [*SHORT.values()].index(where)) & (lv.f >= min(a for a, _ in q.sizes.values()))).word] += 1
+                    n["level fix", helps(lv, dl, (lv.place == WHERE.index(where)) & (lv.f >= min(a for a, _ in q.sizes.values()))).word] += 1
     return n
 
 
-def tries(ex, st, k=80, workers=4):
+def tries(ex, st, k=40, workers=4):
     """Lines of a page: how often each word comes up on invented reports, on the real forecasts and mornings."""
     def run(slice_="coldest third", effect=1., one=False, low=0., k=k):
         return sum(ex.map(tried, [Job(st.rs, st.lv, st.key, st.sizes, st.ahead, slice_, effect, one, low, range(i, k, workers)) for i in range(workers)]), collections.Counter())
@@ -522,13 +549,13 @@ def tries(ex, st, k=80, workers=4):
         return lambda w: f"{n[(*key, w)] / whole:.0%}"
     none = run(k=3 * k)
     L = [f"## {st.name}. {st.title}", "", f"Nothing there, {none['tries']} tries: a page holds {sum(none['slice', w, OUR[0]] for w in ('one', 'all')) / none['tries']:.2f} steady misses and {sum(none['slice', w, OUR[1]] for w in ('one', 'all')) / none['tries']:.1f} leads; "
-         f"{none['pages with a steady miss'] / none['tries']:.0%} of pages hold a steady miss. A slice's fix \"helps\" in {of(none, 'fix', 'one')('Helps')} at a resort, {of(none, 'fix', 'all')('Helps')} at all.", "",
-         "| Planted | Where | Steady miss / Lead at a resort that has it | The same at all of them together | Its fix helps, at a resort / all | Word and fix, at a resort / all |", "|---|---|---|---|---|---|"]
-    for slice_, effect in [("coldest third", x) for x in (1.25, 1.4, 1.6)] + [("northwest wind", 1.4), ("northwest wind", 1.6), ("November and December", 1.4)]:
+         f"{none['pages with a steady miss'] / none['tries']:.0%} of pages hold a steady miss. {ALTA} comes up in {of(none, 'alta', 'one')(ALTA)} at a resort, {of(none, 'alta', 'all')(ALTA)} at all together. A slice's fix \"helps\" in {of(none, 'fix', 'one')('Helps')} and {of(none, 'fix', 'all')('Helps')}.", "",
+         "| Planted | Where | Steady miss / Lead at a resort that has it | The same at all of them together | Alta's pattern, at a resort / all | Its fix helps, at a resort / all | Word and fix, at a resort / all |", "|---|---|---|---|---|---|---|"]
+    for slice_, effect in [("coldest third", x) for x in (1.25, 1.4, 1.6)] + [("northwest side", 1.4), ("northwest side", 1.6), ("November and December", 1.4)]:
         for one in (True, False):
             n = run(slice_, effect, one)
             L.append(f"| {slice_}, {effect:g} times | {'one resort' if one else 'every resort'} | " + " | ".join(" / ".join(of(n, "slice", w)(x) for x in OUR) for w in ("one", "all"))
-                     + " | " + " | ".join(" / ".join(of(n, what, w)("Helps") for w in ("one", "all")) for what in ("fix", "both")) + " |")
+                     + " | " + " / ".join(of(n, "alta", w)(ALTA) for w in ("one", "all")) + " | " + " | ".join(" / ".join(of(n, what, w)("Helps") for w in ("one", "all")) for what in ("fix", "both")) + " |")
     L += ["", "| The number is under the middle by | Where | Runs low | About right | Not settled | Runs high | A fix helps |", "|---|---|---|---|---|---|---|"]
     for low in (0, .1, .2, .3):
         n = none if not low else run(low=low)

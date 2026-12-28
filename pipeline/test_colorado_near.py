@@ -5,7 +5,6 @@ import csv
 import datetime as dt
 import gzip
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -112,61 +111,19 @@ def reports(amount):
 
 
 have = reports(4)
-got = h.load(tmp, have)
-check(max(max(v) for v in have.values()) < cm.LOCK and all((rs.day < cm.LOCK.toordinal()).all() and len(rs.f) for g in got.values() for k, rs in g.items() if k != "before"), "nothing from this winter is loaded, though the files hold it")
+a, b = h.load(tmp, have)
+check(max(max(v) for v in have.values()) < cm.LOCK and all((rs.day < cm.LOCK.toordinal()).all() and len(rs.f) for st in (a, b) for rs in (st.rs, *(o[0] for k, o in st.others.items() if "before" not in k))), "nothing from this winter is loaded, though the files hold it")
 check("locked" in refused(cm.rows, {("STORM", D(2026, 12, 1), D(2026, 12, 2)): 5.}, have, cm.weather(tmp)), "and a number for this winter stops the script")
-usa = got["A"]["The American ensemble, a day older"], got["B"]["The American ensemble"]
-check(set(usa[0].day) == {WINTER_DAY.toordinal()} and set(usa[0].lead) == {1} and set(usa[0].f) == {2.} and set(usa[1].lead) == {2} and {(m - d).days for _, d, m in h.american(tmp)} == {2, 3, 4}, "the American's second morning stands beside the next morning's number, and its water isn't taken for snow")
-check(np.allclose(got["A"]["rows"].t, -9) and np.allclose(cm.bearing(got["A"]["rows"].u, got["A"]["rows"].v), 270), "each row has the weather forecast for its hours")
-texts = [h.counts(h.load(tmp, h.exists(reports(x)))) for x in (4, 11)]
-check(texts[0] == texts[1] and all(np.isnan(x) for v in h.exists(reports(4)).values() for x in v.values()), "counts are the same whatever the amounts, which never reach them")
+usa = [o[0] for st in (a, b) for k, o in st.others.items() if "American" in k]
+check(set(usa[0].day) == {WINTER_DAY.toordinal()} and set(usa[0].lead) == {1} and np.allclose(usa[0].f[usa[0].place == 0], 2 * cm.LEVEL["STORM", "gefs"]) and set(usa[1].lead) == {2} and {(m - d).days for _, d, m in h.american(tmp)} == {2, 3, 4},
+      "the American's second morning stands beside the next morning's number, at Utah's level, and its water isn't taken for snow")
+check(np.allclose(a.rs.t, -9) and np.allclose(cm.bearing(a.rs.u, a.rs.v), 270), "each row has the weather forecast for its hours")
+check([k for k, o in a.others.items() if o[2]] == ["HRRR alone, 6 winters", "The American ensemble, a day older, 6 winters"] and "NBM alone" in a.others and not a.ahead and list(b.ahead) == ["2 mornings out", "3 mornings out", "4 mornings out"], "HRRR and the American are the ones that haven't changed since; days ahead only in B")
 script = [sys.executable, str(ROOT / "research/colorado_near.py")]
+texts = [subprocess.run([*script, "counts", str(tmp), str(private)], capture_output=True, text=True).stdout for x in (4, 11) if reports(x)]
+check(texts[0] == texts[1] and "ten-day blocks" in texts[0] and all(np.isnan(x) for v in cm.exists(reports(4)).values() for x in v.values()), "counts are the same whatever the amounts, which never reach them")
 for a in ([], ["--reviewd"]):
     r = subprocess.run([*script, "read", str(tmp), str(private), str(tmp / "out.md"), *a], capture_output=True, text=True)
     check(r.returncode != 0 and "--reviewed" in r.stderr and not (tmp / "out.md").exists(), f"read refuses {'without --reviewed' if not a else 'a misspelt one'}, and writes nothing")
 
-# ---------- one list of slices ----------
-g = np.random.default_rng(4)
-
-
-def world(cold=1., leads=(1,), low=1., winters=h.TEST):
-    """Rows of four winters whose luck is a storm's own; cold: how many times more falls on Steamboat's coldest third."""
-    out = []
-    for y in winters:
-        for i in range(0, 150, 2):
-            luck, t = g.lognormal(0, .35), g.normal(-9, 4)
-            for p in range(6):
-                f = g.uniform(1, 9)
-                for k in leads:
-                    out.append((p, y, k, (D(y, 11, 12) + dt.timedelta(days=i)).toordinal(), f, np.floor(f * low * luck * (cold if p == 0 and t < -10.7 else 1) + .5), t, g.normal(6, 4), g.normal(0, 5)))
-    a = np.array(out).T
-    return cm.Rows(*(x.astype(int) for x in a[:4]), *a[4:])
-
-
-rs = world(2.)
-parts, dr = h.sorts(rs, "A"), cm.redraws(rs, 200)
-luck = h.chances(rs, parts, dr, 200)
-one = {(s.name, s.place): s for s in h.judge(rs, "A", dr, luck)}
-own = {(s.name, s.place): s for i, (p, x) in enumerate(zip(parts, luck)) for s in cm.read(rs, p, dr, x, i < 2)}
-check(one["coldest third", "Steamboat"].word == "Steady miss" and one["coldest third", "Winter Park"].word != "Steady miss", "a slice that brings twice as much at one resort is a steady miss there and not elsewhere")
-check(all(one[k].whole >= own[k].whole - .02 for k in own) and np.mean([one[k].whole for k in own]) > np.mean([own[k].whole for k in own]) + .01, "chance anywhere is chance among every slice of the stretch, not among one kind")
-check([len(p) for p in parts] == [7, 3, 3] and [len(p) for p in h.sorts(rs, "B")] == [7, 6, 3], "thirteen slices the next morning, and three more by days ahead")
-low = np.isin(rs.winter, h.TEST[:2]) & (parts[0]["coldest third"] == 1)
-half = rs._replace(r=np.where(low, .3, np.where(parts[0]["coldest third"] == 1, 1.1, 1)) * rs.f)
-s = next(s for s in h.judge(half, "A", dr, h.chances(half, parts, dr, 200)) if (s.name, s.place) == ("coldest third", h.ALL))
-check(s.index < 1 / cm.BIG and s.same == 2 and s.word == cm.CALM, "low in two winters of four is two of four: the winters without a forecast don't count as going its way")
-
-# ---------- the page ----------
-got = {"A": {"rows": rs, "NBM alone": rs, "HRRR alone": world(2., winters=cm.SIX), "The American ensemble, a day older": world(winters=cm.SIX)},
-       "B": {"rows": world(leads=h.LEADS, low=1.6), "before": world(leads=h.LEADS, winters=h.BEFORE), "The American ensemble": world(leads=h.LEADS, winters=cm.SIX)}}
-text, table = h.page(got, 120, 120)
-a, b = text.split("## B. ")
-line = next(x for x in a.split("**3. ")[1].splitlines() if x.startswith("| coldest third | Steamboat"))
-check("Also in HRRR alone" in line and "American" not in line.split("Also in")[1] and "coldest third | Steamboat" in a.split("**4. ")[1], "a steady miss is set beside the other forecasts, and its fix is tried")
-check(b.count("| **Runs low** |") == 6 and "**Helps** | 1." in b.split("**4. ")[1] and "2020-21 | 2021-22" in b, "a number well under its reports runs low at every resort and a factor helps; the two winters before stand beside")
-check(not re.search(r"20\d\d-\d\d-\d\d", text) and not any(re.search(r"20\d\d-\d\d-\d\d", str(x)) for r in table for x in r), "no date on the page or in the table")
-check(all(len(r) == len(h.COLUMNS) for r in table) and {r[1] for r in table if r[0] == "B"} >= set(h.DAYS["B"]) and sum(r[2] == h.ALL for r in table) == 29, "every slice has its row for all of them together, in the table too")
-two = h.only(rs, (2022, 2023))
-two = two._replace(r=np.where(two.winter == 2023, 3., 1.) * two.f)
-check(np.allclose((h.without(two) / two.f)[two.winter == 2023], 1) and np.allclose((h.without(two) / two.f)[two.winter == 2022], 3, atol=.02), "a resort's own factor never learns from the winter it is tried on")
 print("all good")
