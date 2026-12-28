@@ -404,7 +404,7 @@ function quality(c, first, last = first) {
     noons = {}; // a day's 11 AM step: a ski day is about 9 to 1
   for (const f of s.flow || []) if (mtDay(f.t) >= first && mtDay(f.t) <= last && mtHour(f.t) >= 9 && mtHour(f.t) <= 13) (noons[mtDay(f.t)] ??= []).push(f.kt[1]);
   const v = Object.values(noons).map(mean),
-    wind = v.length ? Math.round((Math.max(...v) * 1.151) / 5) * 5 : null,
+    wind = v.length ? mph5(Math.max(...v)) : null,
     blows = s.mornings.filter((m) => m.d > first && m.d <= plus(last, 1) && m.gust != null).map((m) => m.gust);
   return { slr, word: !slr ? "" : slr <= 11 ? "dense" : slr >= 15 ? "light" : "medium", wind, gust: blows.length ? Math.round(Math.max(...blows) / 5) * 5 : null };
 }
@@ -709,7 +709,7 @@ function mountain(c) {
   ${ATLAS.teaser(c)}
   <section class="band panel"><h2>Which days are good to be out</h2>${week([c])}${weekNote()}</section>
   <section class="band"><h2>What each model says, morning by morning</h2>${byMorning(c)}</section>
-  ${P.skiing || P.days ? `<section class="band panel two"><div class="md">${ourWords(P)}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>` : ""}
+  ${P.skiing || P.days ? `<section class="band panel two"><div class="md">${ourWords(P, [c])}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>` : `<section class="band panel"><div class="md">${dangerNow([c])}</div></section>`}
   ${nextDay([c])}
   <section class="band"><h2>Weather and wind on the mountain</h2><div id="resort"></div></section>
   <section class="band"><h2>Where the snow falls around it</h2><p class="sub">Colors are NBM, not our forecast. A number beside a resort is our most likely call. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>
