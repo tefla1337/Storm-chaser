@@ -640,9 +640,14 @@ function inchesOf(why, n) {
   const [, had, by11, more] = (why.find((x) => x.includes('" new')) || "").match(/^([\d.]+)" new( by 11 am)?(?:, (\d+)" more)?/) || [];
   return by11 ? `+${had}"` : had ? `${had}${more ? `+${more}` : ""}"` : n >= 1 ? `${Math.round(n)}"` : "";
 }
-const BRIEF = [[/" new/, ""], [/^flat light until/, "flat early"], [/^flat light after/, "flat late"], [/^flat light/, "flat light"], ["partly sunny", "part sun"], ["mostly cloudy", "cloudy"], ["heavy snow", "heavy"], ["dry snow", "dry"]];
-const brief = (x) => (BRIEF.find(([k]) => (k.test ? k.test(x) : k === x)) || [, x])[1];
+const BRIEF = [[/" new on /, (x) => x.match(/on [\d.]+"/)[0]], [/" new/, ""], [/^flat light until/, "flat early"], [/^flat light after/, "flat late"], [/^flat light/, "flat light"], ["partly sunny", "part sun"], ["mostly cloudy", "cloudy"]];
+const brief = (x) => {
+  const to = (BRIEF.find(([k]) => (k.test ? k.test(x) : k === x)) || [, x])[1];
+  return to.call ? to(x) : to;
+};
 function miniWeek(list, days) {
+  const all = days.flatMap((d) => list.map((c) => dayAt(c, d))).filter(Boolean),
+    note = [all.some((x) => x.inches.includes("+")) && `6+2" means 6" on the 5 am report and 2" more by 11 am.`, all.some((x) => x.why.some((t) => t.includes('" new on '))) && `4" on 6" means 6" the day before.`].filter(Boolean);
   return `<div class="mini7" style="--sites:${list.length}"><span></span>${list.map((c) => `<b class="r">${esc(D.sites[c].name)}</b>`).join("")}${days
     .map(
       (d) =>
@@ -653,7 +658,7 @@ function miniWeek(list, days) {
           })
           .join("")}`,
     )
-    .join("")}</div>${days.some((d) => list.some((c) => /\+/.test(dayAt(c, d)?.inches))) ? `<p class="small mini7note">6+2" means 6" on the 5 am report and 2" more by 11 am. Heavy and dry are the snow.</p>` : ""}`;
+    .join("")}</div>${note.length ? `<p class="small mini7note">${note.join(" ")}</p>` : ""}`;
 }
 /* A powder day's reasons. "Dry snow" only where the ratio is on the fluffy side of what the same page calls medium, or the two contradict each other. */
 const whyDay = (c, d, w) => (PLUME?.PLACE[c] && quality(c, d).word !== "light" ? w.why.filter((x) => x !== "dry snow") : w.why);

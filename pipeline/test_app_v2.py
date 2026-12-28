@@ -183,7 +183,7 @@ def test_every_day_shows_its_reasons_on_a_phone():
       """ + a[a.index("function dayAt("):a.index("/* A powder day's reasons.")] + """
       console.log(JSON.stringify([miniWeek(Object.keys(D.sites), ["x"]).replace(/ data-tip="[^"]*(?:"(?!>)[^"]*)*"/g, "").replace(/<[^>]*>/g, "|").replace(/[|]+/g, "|"), JSON.parse(process.argv[1]).map(brief)]));"""
     grid, words = json.loads(subprocess.run(["node", "-e", code, json.dumps(said)], capture_output=True, text=True, check=True).stdout)
-    assert '|OK|6+2"|heavy|flat early|Good|2"|part sun|Good|+7"|sunny|OK|1"|cloudy|–|' in grid, grid
+    assert '|OK|6+2"|heavy snow|flat early|Good|2"|part sun|Good|+7"|sunny|OK|1"|on 12"|cloudy|–|' in grid, grid
     assert all(w and max(map(len, w.split())) <= 7 for w in words), words                          # each fits a box a seventh of a phone wide
 
 
