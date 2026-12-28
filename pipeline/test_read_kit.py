@@ -155,14 +155,14 @@ NOT_IN_THE_KIT = {
 def asked():
     """What all of SCAN.md tells an update to read from files, branches and scripts, as SCAN.md writes it."""
     named = set(re.findall(r"`([^` ]*\.(?:md|json|csv))`", SCAN)) | {p for p in re.findall(r"git show origin/[\w-]+:([^`\s]+)", SCAN) if "<" not in p}
-    named |= {f"read_parts.py {c}" for c in re.findall(r"`(?:…|(?:python3 pipeline/)?read_parts\.py) ([a-z]+)", SCAN)} | set(re.findall(r"\bPMD\w+", SCAN))
+    named |= {f"read_parts.py {c}" for c in re.findall(r"`(?:…|(?:python3 pipeline/)?read_parts\.py) ([a-z]+)", SCAN)} | set(re.findall(r"\b(?:PMD|QPFH)\w+", SCAN))
     named |= set(re.findall(r"`(?:python3 pipeline/)?(\w+\.py)[ `]", SCAN))
     return {n for n in named - NOT_IN_THE_KIT if "storm-chaser.md" not in n}      # the project memory: the run's own tool
 
 
 def test_everything_scan_names_is_in_the_kit():
     names = asked()
-    assert len(names) > 35 and {"lookbacks.py", "live/lookbacks.csv", "live/setup_reads.csv", "latest/setup.md", "latest/setup_lows.md", "method.md", "latest/similar.md", "PMDMRD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py", "hold_out.py", "nws_rows.py", "center_read.py", "read_parts.py lifts"} <= names, sorted(names)
+    assert len(names) > 35 and {"lookbacks.py", "live/lookbacks.csv", "live/setup_reads.csv", "latest/setup.md", "latest/setup_lows.md", "method.md", "latest/similar.md", "PMDMRD", "QPFHSD", "read_parts.py windows", "data/radar.json", "ROADMAP.md", "TODO.md", "three_way.py", "hold_out.py", "nws_rows.py", "center_read.py", "read_parts.py lifts"} <= names, sorted(names)
     with repo(watch=True) as (near, _):
         got = "\n".join(heads(files) + "\n" + "\n".join(re.findall(r"(?m)^--- live/\w+\.csv$", "\n".join(files.values()))) for files in (go(stage, "afternoon", near)[1] for stage in ("start", "runs")))
         got += heads(go("runs", "afternoon", near, NOON + dt.timedelta(8))[1])      # Dec 31: the window's first day, so the lifts too
@@ -264,8 +264,30 @@ def test_what_is_broken_is_named_and_the_rest_comes():
         for x in ("branch `climo`: COULD NOT BE FETCHED", "branch `obs`: STALE", "owed.py (the resorts to log a row for): it ended with exit 3", "app_radar.py): NOT READ, it took too long", "`climo` latest/climo.md: FAILED"):
             assert x in bad, (x, bad)
         assert "!! owed.py" in text and "half of it" in text and "!! the 15-day chart" in text and "begun" in text and "!! `climo` latest/climo.md" in text
-        for x in ("trend page", "obs page", "PMDMRD text", "ran fam_total CLN", "hours page"):
+        for x in ("trend page", "obs page", "PMDMRD text", "QPFHSD text", "ran fam_total CLN", "hours page"):
             assert x in text, x
+
+
+def test_the_snow_discussion_from_either_server():
+    """WPC's heavy snow discussion isn't on the `experts` branch: IEM, then the NWS server, then a failure that says so; it asks for no row in the expert log."""
+    now = dt.datetime(2026, 12, 28, 19, tzinfo=dt.timezone.utc)
+    cfg = json.loads((HERE / "experts.json").read_text(encoding="utf-8"))["nws"]
+    body = b"FOUS11 KWBC 280839\nQPFHSD\n\nProbabilistic Heavy Snow and Icing Discussion\n339 AM EST Mon Dec 28 2026\n\n...Western U.S...\n"
+    web, show = rk.rp.web, rk.show
+    rk.show = lambda root, branch, path: b"issued_utc,pil,kind,has_long_term,bytes,fetched_utc,path\n"
+    try:
+        for url, said in ((rk.rp.iem("QPFHSD", cfg), "from IEM"), (cfg["fallback"]["QPFHSD"], "IEM IS DOWN: the NWS server =====")):
+            rk.rp.web = lambda urls, url=url: {url: b"054 \n" + body} if url in urls else {}
+            text = rk.pattern(HERE.parent, "QPFHSD", now)
+            assert said in text and "Western U.S" in text and "ref: none" in text, text
+        rk.rp.web = lambda urls: {}
+        try:
+            rk.pattern(HERE.parent, "QPFHSD", now)
+            raise AssertionError("nothing answered, and no failure")
+        except rk.rp.Whole:
+            pass
+    finally:
+        rk.rp.web, rk.show = web, show
 
 
 def test_start_outlives_a_missing_file():

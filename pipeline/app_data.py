@@ -258,14 +258,56 @@ def ahead(text):
     return [] if not text else radar(text) or [{"plain": re.sub(r"\s+", " ", re.sub(r"^- ", "", x)).strip()} for x in re.split(r"\n(?=- )", text)]
 
 
+DATES = r"\d{4}-\d\d-\d\d(?:\s+to\s+\d{4}-\d\d-\d\d)?(?:\s*;\s*hangs on\b)?"
+# a comment, whole or broken, and never the words beside it. In order: a whole one; a days line that lost a bracket or both; one with no dates to read; its end, left on the next line; a bare bracket
+END = r"(?:--+|[–—]-*)\s*>"
+MARK = re.compile(rf"<(?:!|--)[^<>]*?[-–—]\s*>|(?:<[\s!–—-]*|!?--+\s*)?\bdays\s*:\s*{DATES}(?:\s*[-–—]+\s*>)?|<[\s!–—-]*days\s*:[^.!?<>]*$|^\s*days\s*:[^.!?<>]*{END}|(?:\bto\s+)?{DATES}\s*{END}|<![-–—]*|<--+|{END}", re.I)
+DAYS_LINE = re.compile(r"<!--\s*days:\s*(\d{4}-\d\d-\d\d)\s+to\s+(\d{4}-\d\d-\d\d)\s*(;\s*hangs on)?\s*-->")
+
+
+def story(text):
+    """The days lines the updates write above Overall's paragraphs (pipeline/SCAN.md, "Overall, its shape"), taken out: (text as a reader sees it, its paragraphs, what is
+    wrong with a line). A paragraph is {"from", "to" (ISO; None with no line that can be read), "hangs", "text"}. A text with no mark comes back as it is."""
+    if not any(MARK.search(x) for x in text.split("\n")):
+        return text, [], []
+    paras, wrong, mark, lines = [], [], None, []
+
+    def end():
+        nonlocal mark
+        if lines:
+            paras.append((mark or {"from": None, "to": None, "hangs": False}) | {"text": "\n".join(lines).strip()})
+            mark = None
+            lines.clear()
+    for line in [*text.split("\n"), ""]:
+        marks, rest = MARK.findall(line), MARK.sub("", line)
+        if marks or not rest.strip():
+            end()
+        for x in marks:
+            m = DAYS_LINE.fullmatch(x.strip())
+            try:
+                a, b = (dt.date.fromisoformat(m[i]) for i in (1, 2))
+                good = a <= b
+            except (TypeError, ValueError):         # no days line at all; Feb 30
+                good = False
+            if mark or not good:
+                wrong.append(f"{x.strip()[:80]} " + ("has another days line under it, and no paragraph" if good else "can't be read"))
+            mark = {"from": m[1], "to": m[2], "hangs": bool(m[3])} if good else mark
+        if rest.strip():
+            lines.append(rest.rstrip())
+    if mark:
+        wrong.append("the last days line has no paragraph under it")
+    return "\n\n".join(p["text"] for p in paras), paras, wrong
+
+
 def overview(main, today, day):
     """live/overview.md, by section: {"overall", "ai"} always (None where there is nothing current); "headline", "long", "colorado", "utah", "wyoming", "pm"
     (Overall is the afternoon update's), "mid" (it is the morning one's), "aiDay", "aiRun" where there is one; "plume", "plumeDay", "plumeRun", the read above the 15-day snow chart, where there is one; "odd", headings it doesn't know. Every section shows only on the day of
-    the brief it restates (day: written_day()), "look" what a later short update saw (look()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
+    the brief it restates (day: written_day()); "story", Overall by paragraph with the days each is about (story()), where a days line can be read; "look" what a later short update saw (look()), but the notes on the two European ensembles and the 15-day read for two days (the page dates them)."""
     p = main / "live" / "overview.md"
     out = {"overall": None, "ai": None} | {"look": x for x in [look(main, today)] if x}
     for h, text in sections(p.read_text(encoding="utf-8")).items() if p.exists() else ():
         m = re.fullmatch(rf"({'|'.join(WORDS)}) \((\d{{4}}-\d\d-\d\d){sf.LABEL}(?:, run (\S+))?\)", h)
+        text, told, _ = story(text)
         try:
             on = m and dt.date.fromisoformat(m[2])
         except ValueError:          # Feb 30
@@ -280,6 +322,8 @@ def overview(main, today, day):
         elif m and m[2] == day and text.strip():
             by = sf.label_slot(m[3])
             out |= {WORDS[m[1]]: text} | ({"pm": by == "pm"} | ({"mid": True} if by == "mid" else {}) if m[1] == "Overall" else {})
+            if m[1] == "Overall" and any(p["from"] for p in told):
+                out["story"] = told
     return out
 
 

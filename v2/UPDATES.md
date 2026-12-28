@@ -6,10 +6,11 @@ morning update rewritten this way, and `pipeline/storms.py` and `pipeline/app_da
 ## `live/overview.md`
 1. **Overall: 250 to 300 words, told in order.** What just fell, the quiet days, the next storm, the one that matters, what to watch. Paragraphs, the way you'd tell a friend
    who skis. No bold openers, no list, no single dramatic sentence. "I" for our view. Our own numbers only: model amounts are on the page already and go stale within hours.
+   Above each paragraph, a line with the days it covers (in force since December 28; `pipeline/SCAN.md`, "Overall, its shape"). The app reads it as `overview.story`.
 2. **`## Storms` (after v2 is live).** One block a storm, for each one where our most likely is 3" or more somewhere. `python3 pipeline/storms.py` prints the headings;
    add a name after the last dot. Under it one or two plain paragraphs, no labels: what kind of storm it is, then how sure we are and what we're waiting to see. About 50 words, 80 at most.
    Words are matched to our numbers by date, so one that matches nothing is named as a problem on the page and never dropped in silence.
-3. **What changed: one or two sentences on why.** The table under it already lists which numbers moved and by how much, so don't repeat them.
+3. **What changed: two to four plain sentences on why** (in force since December 28: `pipeline/SCAN.md`, "The web app's overview" and "The voice"). The table under it lists every number that moved.
 
    **Long range** the same way: plain paragraphs, no bold leads such as "Where the snow goes." or "How sure."
 

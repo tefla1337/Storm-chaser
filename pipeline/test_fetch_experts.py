@@ -184,7 +184,7 @@ try:
         return ncfg["fallback"][pil].rsplit("/", 1)[1]
     def names(d):
         return [r["path"].rsplit("/", 1)[1] for r in rows(os.path.join(d, "nws", "index.csv"))]
-    assert set(ncfg["fallback"]) == set(ncfg["pils"])
+    assert set(ncfg["fallback"]) == {*ncfg["pils"], "QPFHSD"}      # read by read_kit.py, not saved
     tmp6 = tempfile.mkdtemp()
     def iem_day(when, local):  # IEM answering every product with one issuance
         def get(url, tries=3):

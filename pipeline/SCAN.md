@@ -122,8 +122,8 @@ The kit reads all but the *Morning* items and the project memory; what each sour
   - `research-data` `rarity/resort_windows.md`, only at WATCH or higher: `… windows <site code>`.
   - `plumes`: `latest/alta.md`; `… plumes` (`manifest.json` itself only if it says `READ WHOLE`).
 - **NWS discussions:** `… discussions`: each office's newest one whole, with the `ref` for the expert log. An office it names as `FAILED`: once more, then its last lines. Give each part its own "Issued" time.
-- **Pattern discussions** (IEM): `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
-- **IEM down:** `… discussions` turns to the NWS raw-text server, then the newest saved, and says so: name it in Data gaps. Pattern discussions: that server by hand (`fallback` in `pipeline/experts.json`), else the `experts` branch. Never take discussion text from api.weather.gov (it drops dashes: "2–4" can read "24").
+- **Pattern discussions** (IEM; the kit's `runs`): `QPFHSD` (WPC's heavy snow, days 1–3; its Western part), `PMDEPD` (WPC, days 3–7), `PMDMRD` (CPC 6–10 / 8–14).
+- **IEM down:** `… discussions` turns to the NWS raw-text server, then the newest saved, and says so: name it in Data gaps. Pattern discussions: that server by hand (`fallback` in `pipeline/experts.json`), else the `experts` branch (`QPFHSD` isn't saved there). Never take discussion text from api.weather.gov (it drops dashes: "2–4" can read "24").
 - *Morning:* **OpenSnow**, built-in browser (signed in), latest post text, ~6,000 characters each: `utah` (Evan), `jacksonhole` (Alan), `colorado` or `winterpark` (Joel), `aspensnowmass` (Sam). Paraphrase only.
 - *Morning:* **Jim Steenburgh's blog:** only if there's a post in the last 3 days.
 - **Plume images, last:** `ens/<run>/CLN.png` (Alta) and `ens/<run>/JHRV.png` (Jackson). Read the GEFS vs ECMWF split in the top panels; the Alta numbers cover the rest for Alta.
@@ -366,15 +366,24 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 
 **Overall:**
 
+> <!-- days: 2026-12-24 to 2026-12-26 -->
 > Christmas delivered where northwest flow usually delivers. Rendezvous Bowl picked up 14" of light, dry snow over Friday and Saturday's reports in light wind, and that's the best skiing in the region this weekend. Alta got 4" and Snowbird 3" of fluff on a settled base, Steamboat got 3", and I-70 an inch or two. One more weak wave comes through tonight. It should be good for another 3" or so at Jackson by Sunday morning, and not much anywhere else.
 >
-> After that it shuts off for a few days. Monday is the day to be outside, with sun everywhere and the lightest wind of the week, and Tuesday stays mild and mostly dry.
+> <!-- days: 2026-12-27 to 2026-12-29 -->
+> After that the Rockies get a few quiet days while California's next storm comes ashore. Monday is the day to be outside, with sun everywhere and the lightest wind of the week, and Tuesday stays mild and mostly dry.
 >
+> <!-- days: 2026-12-30 to 2027-01-01 -->
 > Then it gets interesting. California takes the brunt of a run of atmospheric rivers, and what makes it past the Sierra reaches Utah and the Tetons on Wednesday. I'm not in love with that first wave. It comes in warm and windy out of the southwest, with snow levels around 6,000 to 7,000 feet, so what falls at Alta will be dense, and the European cut it in half overnight. I have 9" at Alta and 11" at Jackson by New Year's morning.
 >
+> <!-- days: 2027-01-02 to 2027-01-03 -->
 > The one I care about is Saturday, January 2. It's colder, it grew overnight, and just about every model has it. I have 16" at Alta over Saturday and Sunday's reports, and it lands on top of that dense layer, which is the right order. It's also the first real storm of the year for Colorado: about 12" at Steamboat by Monday the 4th and 9" at Snowmass, and maybe a good Sunday on I-70, though I don't have a number there yet.
 >
+> <!-- days: 2027-01-02 to 2027-01-03; hangs on -->
 > So this comes down to Sunday, January 3, and where to be for it. I'm watching whether the storm comes inland in one piece, which keeps it cold and snowy for us, or breaks off to the south, which would favor southern Utah and southern Colorado. Monday's runs should tell us a lot.
+
+**What changed** (December 28's: copy its shape, never its facts or links; what it says is [its row](#the-web-apps-overview)'s):
+
+> Evan Thayer, OpenSnow's Utah forecaster ([the post](https://opensnow.com/dailysnow/utah/post/46014)), and Jim Steenburgh, who writes the Wasatch Weather Weenies blog ([the post](https://wasatchweatherweenies.blogspot.com/2026/12/return-of-southern-track-storms.html)), both see a real chance that the January 2 storm slides south of Alta. I kept Alta at 14" because I'd already come down from 16" overnight for the same reason, and the newest NBM run held steady. A stronger NBM run took A-Basin and Copper up an inch. No other snow numbers moved.
 
 **A trip** (any bed and the parking sentence come after it):
 
@@ -500,8 +509,8 @@ The page gives each day a word by code (great, good, OK, rough), new snow includ
 
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
-| `## What changed (YYYY-MM-DD)` | 35, one sentence | This update against the last | **Why** it changed, or what kept it where it was. The page lists every number and call that moved right below, so never repeat those. Do name a best day newly named or withdrawn inside a call that stands: the list leaves it out. Never "no call changed" |
-| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`PMDEPD`; it starts at day 3, so nothing on the coast now) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
+| `## What changed (YYYY-MM-DD)` | 80, two to four plain sentences | This update against the last; for a post, its `url` in `live/experts.csv` | **Why** things moved, like [the model](#the-voice). A view shifted and our number didn't: say it held, and why. A forecaster by name, with who that is and a link to the post, never "both Utah forecasters". Last, when it's true: "No other snow numbers moved." That follows a reason; "No call changed" alone is no What changed. The page lists every number and call that moved right below, so name only the ones whose reason you give; do name a best day newly named or withdrawn inside a call that stands, which that list leaves out |
+| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`QPFHSD` to day 3, then `PMDEPD`) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
 | `## Overall (YYYY-MM-DD)` | 350 (aim for 250 to 300), in three to five paragraphs | The three states; `live/reported.csv` | The whole story, told once, in [its shape](#overall-its-shape) |
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
@@ -530,16 +539,17 @@ Otherwise give a stretch ("around New Year's"). Days 14 and 15, and the AI ensem
 
 It makes no call and moves no logged number: where it differs from our own number for the same mornings, say which one he should go by and why. It may name models, their runs ("12z 12/24") and a few amounts. Long range points to it rather than say the same. If `radar.json` is missing or the command fails or says no run is shared (name that in Data gaps), or the run is the one the section already names and nothing else moved, leave the section as it is and don't redate it: the page dates it and drops it after two days.
 
-**Rules** (every section but the AI and 15-day ones; Overall keeps only those marked †; What changed may name a call)
+**Rules** (every section but the AI and 15-day ones; Overall keeps only those marked †; What changed keeps all but the number limit, and may name a call and the model or run behind a move, never a run-by-run list)
 - At most about one number a paragraph (days and dates don't count). No ranges, odds or per-resort lists: the page has those.
 - † No GO, WATCH or SKIP and no news about our calls ("No call changed").
+- † **Quiet or snowy where?** The paragraph plays beside a map of the whole West for its days, so the words should fit what's on it. Say which region is quiet or snowy, and give the biggest thing elsewhere in the frame a few words: "The Rockies get two quiet days while California's next storm comes ashore." A light habit, not a checklist. `QPFHSD` has the other regions for the next three days, `PMDEPD` after that.
 - † Days by name. Past a week, add the date once ("Wednesday, December 30").
 - † No run times, member counts, station codes or model names (Long range may say "the European and American models"; Overall may name one that changed the story, and the ones that part in [the setup](#the-setup)).
 - Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
 - Confidence in plain words with its reason: "fairly sure, because every model has it", not "medium confidence". Doubt about how much is not doubt that it snows: a storm every model has is "coming, amount open".
 - Say a thing once; a state gets only what is different there.
 - A quiet pattern gets the same care: what blocks the storms (ridge or trough), how long, what would break it, how it skis meanwhile.
-- † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)).
+- † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)). The view is theirs, so name them, here and in a trip's paragraphs, with who they are the first time ("Evan Thayer, OpenSnow's Utah forecaster"): "both Utah forecasters" tells him nothing. Only What changed needs the link.
 - Except in Long range, in this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
 A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
@@ -552,6 +562,11 @@ Plain paragraphs in [the voice](#the-voice), no bold, labels or list (the early 
 4. What it means for him, and when we'll know more. An open trip gets a sentence at most; one already a SKIP or ruled out isn't mentioned.
 
 Inches are our own numbers or snow already fallen.
+
+**The days line.** The new app plays each paragraph on a map, so right above each one goes a line no page shows: `<!-- days: 2026-12-28 to 2026-12-29 -->`. Mountain calendar days, first and last included, when the weather happens and not the report mornings; none more than 15 days away.
+- Each line starts the day after the one before it ends: no gap, no overlap. The first may cover days already past.
+- What a storm hangs on repeats days already told: `<!-- days: 2027-01-01 to 2027-01-03; hangs on -->`. It sits outside that count.
+- Any other paragraph about the same days again, or about none, gets no line.
 
 ##### Standings for the states
 Take the first line whose whole test the state's detail meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (overnight and morning: that day; afternoon: the next), not about a call. A second line that fits goes in the sentences.
@@ -656,7 +671,7 @@ With every row and word written, in this order:
 
 ### Write step 8: final message
 His phone shows the first line. In this order:
-1. A GO or a new WATCH, if there is one: call, place, day. Then the What changed sentence (morning: [its own](#the-morning-update)).
+1. A GO or a new WATCH, if there is one: call, place, day. Then what changed, in one sentence with no link (morning: [its own](#the-morning-update)).
 2. The Headline (afternoon: the Next ski day's first sentence for each state that has one).
 3. Any question and the "Did you ski" line. With a Tier 1 or 2 trip in play, here and under Ahead, say whether now is a sensible time to hold a bed that cancels free, how he travels (`chase-rules.md`), and what the cancellation deadline would force. The [parking sentence](#an-open-trip-told-in-paragraphs) too. **In the morning update of a Sunday whose 3 pm release covers Alta days** of an open window, or of a Utah trip in the season note (storm or not), it opens the message instead, behind only a GO or a new WATCH.
 4. The app: `https://tefla1337.github.io/Storm-chaser/`.
@@ -668,7 +683,7 @@ Every day, the Overnight list above, headings `(YYYY-MM-DD)`, rows `/scan`, expe
 - **The *Morning* items aren't read or written:** resort reports, stakes, what fell and how our calls did, the "Did you ski" line, OpenSnow, Jim, WeatherBell, the weather-station page [while a storm falls](#while-a-storm-is-falling), the Thursday season note. Name none of them in Data gaps; "posts and reports come with the morning update" once in Notes. Words that rest on yesterday's posts stay, dated.
 - **A storm already falling** keeps yesterday's "still to come" row: the new one needs this morning's reports.
 - **Today is decided.** No `call` row, no new or changed call and no snow number for a ski day that is today: he decided last evening, or the early check tells him. How today looks to ski (Overall, Days) is written as usual.
-- **A GO for today** (`python3 pipeline/early_check.py` says `CHECK`, or a `/5am` row is there): his page is in use until he leaves about 5:15. Start writing only once the early check's commit is on `main`, or at 5:15. Keep word for word, under the new date: that state's `### Early check`, `### Next ski day` and `### Avalanche and roads` parts, its bullet for today, and the first paragraph of `## Overall`, the check's sentence included.
+- **A GO for today** (`python3 pipeline/early_check.py` says `CHECK`, or a `/5am` row is there): his page is in use until he leaves about 5:15. Start writing only once the early check's commit is on `main`, or at 5:15. Keep word for word, under the new date: that state's `### Early check`, `### Next ski day` and `### Avalanche and roads` parts, its bullet for today, and the first paragraph of `## Overall`, the check's sentence and its days line included (mend the line if the next one no longer starts the day after it).
 - **A new or changed call** for any later day is made and logged here as at any update; the morning's message tells him. A blind second forecast due is made here, before our call is written up, from what this run has: neither has today's posts.
 - **Avalanche and road lines:** Colorado's as printed. Utah's and Bridger-Teton's ratings come out about 7 am: "today's rating comes with the morning update".
 - No message: end with one line, what changed. Only if a GO or WATCH appeared or fell since the last message: that, in one or two sentences, and the app's link.
@@ -726,7 +741,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Expert log
 `live/experts.csv`, append only (columns: its header).
-- **Which posts:** every post the run read: NWS discussions, `PMDEPD`/`PMDMRD`, OpenSnow Daily Snow posts, Jim's blog, Seth's (and Chris's) posts. One row per number-bearing statement about our regions (snow, water or snow level for a place that is or contains a target); a post with none gets one row with the numbers blank. OpenSnow's `snow-summary` numbers are a model, not a post: `opensnow-model` rows only.
+- **Which posts:** every post the run read: NWS discussions, `PMDEPD`/`PMDMRD`, OpenSnow Daily Snow posts, Jim's blog, Seth's (and Chris's) posts; not `QPFHSD`, which the `experts` branch doesn't save. One row per number-bearing statement about our regions (snow, water or snow level for a place that is or contains a target); a post with none gets one row with the numbers blank. OpenSnow's `snow-summary` numbers are a model, not a post: `opensnow-model` rows only.
 - **One post, one key** (the checker's `post_key`; the only test of "same post", for this rule and the quote limit): `source` plus `ref` for NWS/WPC/CPC (the archive path) and OpenSnow (the post id); `source` plus `url` (the post's own permalink, not a listing or profile page) for Jim, Seth and Chris. A blank `ref` or a shared stamp never makes two posts one. A post whose key is already in the file is not logged again.
 - **Log as stated, never convert.** No snow ratio applied, no zone number moved to a site, no range turned into a most likely ("8-14" is lo 8, hi 14, `snow_ml` blank unless they name one). Feet to inches is the only arithmetic. A zone-wide number keeps `site` blank and the zone in `stake` ("mountains", "upper Cottonwoods"). `site` only when they name the resort or its stake. One row per expert, stake and window: "6-12 above 8,000 ft, 2-4 valleys" is two rows.
 - **Wording:** "up to 6" is hi 6, lo blank; "6+" or "6 or more" is lo 6, hi blank; "a foot" or "about a foot" is `snow_ml` 12; "1-2 feet" is 12-24; "Trace-2" is lo 0, hi 2 with `note` Trace; "an inch or less" is hi 1. Keep their words for the window in `window_stated`; the dates are our reading of them. Probabilities and other numbers go in `summary` or `confidence`.
