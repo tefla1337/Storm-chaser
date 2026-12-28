@@ -5303,6 +5303,45 @@ Six winters, 2020-21 to 2025-26: totals of 2 or 3 mornings, first due 3 to 8 day
 
 Table: `research-data`, `our-start/regrade.md`. Scripts: `research/regrade.py`, `pipeline/test_regrade.py`.
 
+## Does reading a storm's temperature right mend the warm storms at Alta? (PLAN §75; Dec 28 2026)
+
+**For Aybars: it takes out part of the extra, not all of it. Live since December 27, on your yes.** On past storms the computed starting number for warm Alta storms came to 1.22 times what fell. With the storm's temperature read right it is 1.11. Half of the reports should be above a good number: 32% were, now 39%. From January to April 10, the months it matters for now, it goes from 1.16 to 1.04, and from 35% above to 45%. The average miss in warm storms goes from 5.8" to 5.5", a lean that could be luck. Nearly all colder storms stay as they are.
+**What was wrong.** The rule says a warm storm keeps the older, lower start, because the 15-day chart reads high in them. But the temperature was worked back from the chart's own snow ratio, which depends on the wind too. Near the line, in anything but strong wind, that came out about 1 C colder than the model had it. So nearly half of the warm totals passed for cold ones and got the chart's number. The mend saves the model's own temperature with each run and uses it. This is the rule as it was meant, not a new one.
+
+Six winters, 2020-21 to 2025-26, §51's totals of 2 or 3 mornings where the two raw forecasts average 6"+. Rules and code were reviewed twice and fixed before the one run (ceab50f). `m14` is the rule as it stood, `own` the mend, now `m21`.
+
+**1. Put to Aybars.** By §51's words "No clear difference" over all storms: average miss -0.04" (-0.10 to +0.02), closer in 3 of 6 winters. It could hardly say more, since only 258 of 3,962 totals change.
+
+| The 258 totals it changes, 36 storms | Average miss | Forecast over what fell | Reports above it (half is right) |
+|---|---|---|---|
+| `m14` | 5.31" | 1.21 | 30% |
+| `own` | 4.75" | 1.01 | 44% |
+
+| Warm storms at Alta (-7 C or warmer 400 m above the stake) | Totals / storms | Average miss, `m14` to `own` | Forecast over what fell | Reports above it |
+|---|---|---|---|---|
+| All | 555 / 41 | 5.77" to 5.47" | 1.22 to 1.11 | 32% to 39% |
+| January 1 to April 10 | 346 / 26 | 4.92" to 4.74" | 1.16 to 1.04 | 35% to 45% |
+| November and December | 209 / 16 | 7.17" to 6.69" | 1.34 to 1.25 | 27% to 29% |
+
+- **How sure.** On warm storms the miss is 0.29" smaller, -0.70 to +0.11, closer in 3 of 6 winters: a lean, not proof, on 33 storms. Most of the gain is in 2022-23 and 2024-25; in 2020-21, 2021-22 and 2025-26 the mend was further off, and from January on there is none without 2022-23 (0.05" worse). On the 258 totals it is -0.56" (-1.39 to +0.33), closer on 156 and further on 102 (the reviewer's counts). The case for it is that the rule was carried out wrong, and that the totals it moves came out better on the whole, not worse.
+- **What it does.** It mostly lowers the number: 243 of the 258 totals go down, and all of them together from 14.3" to 11.9" on average.
+- **What it costs.** A storm changes sides of the line between runs a day apart more often, 5.0% of the time against 3.0%. When it does, our number moves less: 3.2" at the median, not 4.1".
+- **Other storms** are nearly untouched (0.93 of what fell, 49% of reports above). The mend does change 20 totals of 9 storms that the tables count as colder, on average upward, and those it misses by more (3.5" to 4.4"). Odds of 12"+ in warm storms: said 44% before, 39% now, came 34%.
+
+**2. A gradual line in place of a sharp one: no,** on forecasts alone (it steadied our number by 4% where 20% was asked).
+
+**3. "Older warm storms came in nearer today's start."** The 15 older winters have no chart, so both starts are stand-ins made from five members of one model (281 calls, 69 storms). The one for the older start missed warm storms by 6.85", the one for the chart by 7.71"; closer in 10 of 15 winters. So the level warm storms came in at was nearer the lower start before these six winters too. It doesn't show that the line at -7 C is right, or that the chart reads high only in warm storms. January to April 10 alone: 6.79" against 7.99", 11 of 15. In November and December the chart's stand-in was nearer (6.41" against 7.15"), on 13 storms.
+
+**What stays wrong**
+- **November and December.** Warm storms there got 1.25 times what fell even with the mend, and it can't do more: the older start was as high. The two sets of winters disagree (0.73 of what fell on the older ones), so nothing is proposed on 16 and 13 storms. The chart's start begins with storms due January 4, so nothing here bears on it before next November.
+- **The line and the lower start were found on these six winters,** which flatters both versions. The first unread ones are this winter's, read Apr 30 (`TODO.md`), both ways: as it ran, and read back.
+- The past temperature is a stand-in, off by 0.6 to 0.9 C itself. On the newest full run the read-back went from 0.4 C too mild to 1.2 too cold on totals of 5"+, mostly 0.5 to 1 too cold.
+- Jackson's number has no temperature in it and doesn't change.
+
+**On the newest full run** (00z Dec 27 2026, a test copy): of 25 totals of two and three mornings two would come out on the other side, both around New Year's Day: the reports of January 1 and 2 (8" by the chart) are a warm storm at -6.9 C, where the read-back said -7.4, and those of December 31 to January 2 (13") at -6.9, where it said -7.1. Neither is touched live, since this start only begins with totals first due January 4, and from there on all of that run's storms are cold enough to stay on the chart both ways.
+
+Pages: `research-data`, `our-start/warm-line.md` and `our-start/regrade.md`. Scripts: `research/warm_line.py`, `research/regrade.py`.
+
 ## The app's word for a ski day, once new snow counts (read Dec 26 2026; rules in `PLAN.md` §54)
 
 **Verdict: a matter of taste.** The new words order past days better than the old ones, but among days with an account the gain is 6 points with a range that just touches zero, so by the rules the record can't tell the two apart there. Everything else asked for held. It went to Aybars as his choice, not as a proven gain, and he took it (Dec 26).
@@ -5838,3 +5877,64 @@ None is left out at any mountain, and on mornings 11 to 14, which the box covers
 
 **Proposal (needs Aybars's yes, since on Dec 17 2026 he kept resorts with no stated time to a description):** use 5 am at Winter Park, and more loosely 6 am at Snowmass, as inferred hours, so HRRR, RRFS and Utah's charts can be set beside their reports in `latest/side-by-side.md`,
 marked as inferred and kept out of every test already fixed (`research/PLAN.md` §11 among them). *Answered Dec 27 2026: "Only Winter Park"* (`pipeline/side_by_side.py`, "INFERRED HOURS").
+
+## Which other kinds of storm does our number miss the same way at Alta and Jackson? (PLAN §78; Dec 28 2026)
+
+**For Aybars: no new pattern is worth a fix, at either place.** Six other kinds of storm were looked at over 21 winters: wind direction, wind speed, time of winter, size, how bunched the snow is, and how far apart the ensemble's members are. Two came out as a miss of their own, too small or too unsteady to use: mending either gained nothing.
+**The one that matters is the one we knew, temperature, and it is strong at both.** For each inch we say, mild storms bring about three quarters of what cold ones do at Alta and about seven tenths at Jackson, on the older winters and on the recent six alike.
+**Jackson's number isn't clearly too low.** It adds up to 0.82 of what fell, but a number that half the reports beat would add up to 0.89 there, because a few huge storms carry the sum. The gap between the two could just be luck.
+**What changes: nothing in a forecast.**
+
+Totals of 2 mornings, first due 4 to 6 days out (4 and 5 at Jackson), where our number is 6"+. *Recent:* 2020-21 to 2025-26, our real computed number. *Older:* 2004-05 to 2018-19, five members of the American ensemble brought to our number's level, a stand-in. Alta 1,237 older totals (291 storms) and 477 recent (105); Jackson 682 (240) and 241 (83). Rules and code were reviewed three times and fixed before the one run (67981d9).
+
+**Snow for each inch we said, the last kind over the first** (1.00: no pattern). In brackets 95%, whole winters redrawn. Temperature is taken out of the other six first.
+
+| | Alta: older winters | Recent six | Reading | Jackson: older | Recent | Reading |
+|---|---|---|---|---|---|---|
+| *Known:* **mild against cold** | **0.75 (0.65 to 0.88)** | **0.78** | A miss of its own | **0.72 (0.63 to 0.80)** | **0.65** | A miss of its own |
+| Northerly wind against southerly | 0.91 (0.78 to 1.06) | 1.08 | Not shown | 0.99 (0.88 to 1.10) | 1.06 | Not shown |
+| Strong wind against light | 1.09 (0.96 to 1.24) | 0.84 | Not shown | 1.04 (0.89 to 1.24) | 1.08 | Not shown |
+| From March 1 against before January | 1.15 (1.02 to 1.29) | 1.22 | **A miss of its own** | 1.07 (0.82 to 1.34) | 1.02 | Not shown |
+| Big against small | 0.81 (0.73 to 0.90) | 1.02 | Not shown | 0.88 (0.79 to 0.99) | 0.92 | **A miss of its own** |
+| In one burst against spread out | 0.99 (0.93 to 1.06) | 0.81 | Not shown | 1.03 (0.90 to 1.18) | 0.91 | Not shown |
+| Members far apart against agreeing | 0.87 (0.76 to 1.00) | 0.98 | Not shown | 0.99 (0.86 to 1.12) | 1.06 | Not shown |
+
+- **Both finds: "Real, too little to use".** *Late winter at Alta* wants 1.15 times our number, but on its own that makes the miss 9% larger on the older winters and half a percent larger on the recent six. *Big storms at Jackson* want 0.95, which gains 0.1%; on our number as it is, 2.6% on the older winters and minus 2.8% on the recent six. With nothing there at all, at least one find among the twelve looks came up in about 1 try in 4, so either could be luck. *Late winter at Alta* shows only once temperature is taken out (1.03 on the older winters before that).
+- **Temperature shows most in the reports above our number** (half is right). Jackson: 57% of cold storms on the older winters and 66% on the recent six, 30% and 42% of mild ones. Alta: 45% and 54%, 31% and 35%. So a cold Jackson storm more often beats our number than not, and a mild one at either place more often falls short.
+- **Big storms at Alta** came in short on the older winters (0.81), not on the recent six (1.02), where the number is really ours. That is the stand-in or those winters. Which of the two can't be told, and it isn't shown for our number now.
+- **What it could see:** a kind of storm that brings a quarter less than we say was found 8 to 9 times in 10 for size, bunching and members apart, 5 to 8 in 10 for wind and time of winter. A miss of 15% was found 3 or 4 times in 10, one of 20% 5 or 6. So a miss of 15 to 20% could well still be there, in any of them. "Not shown" isn't "no pattern".
+
+**How our number sits.** "Not settled" at Alta: 40% of reports above it on the older winters (34 to 45), 48% on the recent six. "Centered" at Jackson: 46% (41 to 53) and 54% (47 to 60). On §51's own totals:
+
+| Recent six | Forecast over what fell | With half of the reports above | Apart |
+|---|---|---|---|
+| Alta | 0.96 | 0.90 | -0.05 (-0.22 to +0.05) |
+| Jackson | 0.82 | 0.89 | +0.07 (-0.00 to +0.16) |
+
+- **At Jackson that is close to the edge.** 55% of reports beat our number (50 to 61), and the range of the gap just touches 0. The number that would center it is about a tenth higher, and it would shrink the average miss by half a percent. The April 30 grade already tries just that, a tenth more with a lean on temperature (`TODO.md`), on storms nobody has read.
+
+**Limits.** The older winters rest on the stand-in, 30% apart from our number at Alta and 18% at Jackson. All of these winters had been read before for near relatives. Whole-winter ranges on six winters are too narrow. Only the end groups are tested, one feature at a time. The computed number only: what NBM, the experts and judgment add isn't graded here. *Beside it, no reading:* with §75's mend in, Alta's table reads the same, with mild over cold at 0.77 and 0.81.
+
+Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_patterns.py`, `pipeline/test_miss_patterns.py`.
+
+## Does a forecaster's read of the weather setup say when our number will be beaten?
+(Dec 28 2026, rules `research/PLAN.md` §77, code `research/setup_lean.py`, page `past-storms/setup-lean.md` on `research-data`. Aybars, Dec 27: "review the broader synoptics and factor that in as like a heuristic and informational expert layer".)
+
+**Not shown, at Alta or at Jackson.** Three textbook reasons to expect more than the models say (many hours of deep, moist wind into the mountain, air that rises freely, the jet well to the south) were added up over 21 winters of storms 4 to 6 mornings out (4 and 5 at Jackson) where our number was 6" or more. A storm "leans up" when at least two more of them speak for it than against, "leans down" the other way round; seven in ten do neither. It couldn't be shown that storms leaning up brought more for each inch we said than storms leaning down.
+
+| Snow for each inch we said, storms leaning up over storms leaning down (95% range) | 15 older winters (the stand-in's number) | the recent six (ours) |
+|---|---|---|
+| Alta | 1.02 (0.82 to 1.25) | 1.10 |
+| Jackson | 1.00 (0.79 to 1.31) | 0.99 |
+
+1.00 is "tells nothing". Temperature's own lean is taken out; with it in, 1.07 and 1.15 at Alta, 1.09 and 1.06 at Jackson. Storms with a lean, older winters: 103 down and 103 up at Alta, 83 and 74 at Jackson.
+
+- **What it rules out and what it can't.** Storms leaning up don't bring half again as much as those leaning down: the test finds a lean that big 8 times in 10, and the ranges end at 1.25 and 1.31. A lean of up to a quarter or so either way could hide in here.
+- **None of the three showed anything alone** (older winters, every range includes 1; no reading): hours of moist wind 1.00 at Alta and 0.96 at Jackson, freely rising air 1.05 and 1.04, side of the jet 0.97 and 1.06. The recent six at Jackson went 1.30 for the hours and 0.75 for the jet, the opposite of each other, on 83 storms in all.
+- **The likely reason** (a guess): the models have the jet, the moisture and the stability in them, and the inches already carry it. Our number gives storms leaning up 1.08 times (Alta) and 1.14 times (Jackson) as much, against those leaning down, as the American model's water alone does.
+- **What the setup is still good for** isn't asked here: how the storm skis (cold and calm, §34), which mountain the wind favors, what the forecast hangs on, how sure to be.
+- **Beside the Teton card** "Orographic forcing vs warm-front waves" (`playbook/model-trust.md`; lean high on wind into the range with the jet over or south): it was written from ten cycles against the forecasts of the day, not our number. This is the first look at our number, and it shows no reason in the setup to go further above it. (At Jackson the recent six brought 1.10, 1.25 and 1.17 in the three groups; that is about what a number with half the reports above it shows, since a few huge storms carry the sum, §78.) The jet check is narrower than the card (a jet right overhead votes down) and warm-front waves weren't picked out, so the card isn't refuted. Its wording is a question for Aybars (`IMPROVE.md`).
+
+**What follows (§77's words for "Not shown"):** an update may explain the setup and how it will ski, but takes neither the over nor the under because of these three. The number doesn't move. §77 also has this winter's leans logged and graded after Apr 30: nothing logs them yet, and how is put to Aybars.
+
+*How sure:* one run, after two reviews on another model. The first found a step that could have shown a lean that wasn't there at Alta; it was fixed before any report was opened. The first try at the run stopped before printing or writing anything (its output path was taken); the second, on the same code, is this one. The fields are the average of five members of one American ensemble, read days ahead; a person looking at every model the night before might see more, and that isn't tested here.
