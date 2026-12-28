@@ -1142,7 +1142,7 @@ async function farOut() {
           fell = all(t, c, to) - all(t, c, from),
           water = rain(t, c, to) - rain(t, c, from),
           slr = snow > 0 && fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0;
-        return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}${to - from < 4 ? `<i class="part">${(to - from) * 6} h</i>` : ""}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
+        return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}${to - from < 4 ? `<i class="part">${(to - from) * 6} h</i>` : ""}<b>${wet ? `${snow}"` : `0"`}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
       })
       .join("")}</div><p class="sub">${cutsOf(t).some(([a, b]) => b - a < 4) ? "The first and last boxes hold only the hours marked, where the run starts and stops. " : ""}The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
   };
@@ -1488,7 +1488,7 @@ function whenItFalls(k, all) {
   return `<p class="cap when">${head}</p><div class="boxes" style="--n:${cols.length}">${cols
     .map(([at, label]) => {
       const x = mine.find((y) => y.at === at);
-      return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${x.in ? g(x.in) + '"' : "–"}</b>${label}</div>` : '<div class="out"></div>';
+      return x ? `<div${x.in ? ` class="wet" style="--q:${Math.min(100, Math.round(18 + x.in * 23))}%"` : ""}><b>${g(x.in)}"</b>${label}</div>` : '<div class="out"></div>';
     })
     .join("")}</div>`;
 }

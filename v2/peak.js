@@ -682,7 +682,14 @@ async function arrive() {
 const wireLifts = (box, info) => {
   box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L }) => ((d) => `<path class="under" d="${d}"/><path d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
   box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { label: [x, y] }]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
-  const spots = new ResizeObserver(() => box.isConnected && small() && placeLifts(box, info.lifts));
+  const home = () =>
+    box.querySelectorAll(".names span").forEach((e) => {
+      const [x, y] = info.lifts[e.textContent].label;
+      e.hidden = false;
+      e.style.left = `${x}%`;
+      e.style.top = `${y}%`;
+    });
+  const spots = new ResizeObserver(() => box.isConnected && (small() ? placeLifts(box, info.lifts) : home()));
   spots.observe(box.querySelector(".view"));
   later(() => spots.disconnect());
 };
@@ -763,12 +770,18 @@ function play(box, c, P, L, info, drawing) {
     only = null, // one storm's place in L, or null for all of them
     said = "",
     SAID = {};
+  /* A color stands for a band our number is inside: at exactly 14" the top of the mountain is still 10 to 14". The live map draws no band that is reached by less than a quarter inch (calm() on its page). */
+  const most = Math.max(...Object.values(info.share)),
+    banded = (v) => {
+      const e = EDGES.findLast((x) => x && v * most >= x);
+      return e && v * most < e + 0.25 ? (e - 0.05) / most : v;
+    };
   const mine = () => (only == null ? L : [L[only]]),
     edge = () => (only == null ? [CLOCK.min, CLOCK.max] : [L[only].T[0], L[only].T.at(-1)]);
   /* The whole scale, with the colors this storm doesn't reach dimmed: one key from its first hour to its last */
   const key = () => {
-    const most = sum(mine(), edge()[1]) * Math.max(...Object.values(info.share));
-    ramp.innerHTML = RADAR.map(laid).map((k, i) => `<i${EDGES[i] >= most ? ' class="off"' : ""} style="background:rgb(${k});color:${k[0] * 0.3 + k[1] * 0.59 + k[2] * 0.11 > 125 ? "#13211d" : "#fff"}">${bandSays(i)}</i>`).join("");
+    const high = banded(sum(mine(), edge()[1])) * most;
+    ramp.innerHTML = RADAR.map(laid).map((k, i) => `<i${EDGES[i] >= high ? ' class="off"' : ""} style="background:rgb(${k});color:${k[0] * 0.3 + k[1] * 0.59 + k[2] * 0.11 > 125 ? "#13211d" : "#fff"}">${bandSays(i)}</i>`).join("");
   };
   const put = (t) => {
     const v = sum(mine(), t),
@@ -780,9 +793,10 @@ function play(box, c, P, L, info, drawing) {
     goal = done ? CLEAR : skyAt(mine(), t, info.looks_toward ?? 0);
     if (!done) paint?.more();
     much.querySelector("b").innerHTML = `${whole(v)}<u>"</u>`;
-    const u = w && done ? under(c, w) : {};
+    const u = w && done ? under(c, w) : {},
+      begun = !w && done && mine().map((x) => under(c, x)).find((x) => x.more || x.rest != null); // several storms, the first already falling
     much.querySelector("span").firstChild.textContent = u.more ? "more at the stake" : "at the stake";
-    much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports${u.rest != null ? `. ${g(u.got)}" is reported, ${g(u.rest)}" isn't yet` : ""}` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports`;
+    much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports${u.rest != null ? `. ${g(u.got)}" is reported, ${g(u.rest)}" isn't yet` : ""}` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports${begun ? (begun.more ? ", still to come" : `. ${g(begun.got)}" of it is reported`) : ""}`;
     /* its words change once a day, and working them out is slow, so each day's are kept */
     const day = `${done ? "end" : mtDay(t - 5 * HOUR)} ${only}`;
     if (day !== said) say.innerHTML = SAID[day] ??= saysAt(c, mine(), t, end);
@@ -808,7 +822,7 @@ function play(box, c, P, L, info, drawing) {
       runs = CLOCK.timer && !still;
     was = ms;
     now = { tint: go(now.tint ?? 1, tint), w: now.w.map((a, i) => go(a, aim.w[i] * (paint?.have() ?? 0))), flakes: go(now.flakes, aim.flakes), gale: go(now.gale, aim.gale), wind: aim === CLEAR ? now.wind : aim.wind, tick: (now.tick || 0) + (runs ? dt : 0), blown: (now.blown || 0) + (runs ? dt * 0.055 * gust(now.tick || 0, aim.wind || now.wind) : 0) };
-    paint?.draw(inch, now, info.lift);
+    paint?.draw(CLOCK.timer ? inch : banded(inch), now, info.lift);
     fall(now.flakes, now.wind, runs ? dt : 0);
     const there = now.tint === tint && now.gale === aim.gale && now.flakes === aim.flakes && now.w.every((a, i) => a === aim.w[i]);
     if (CLOCK.timer || !there) frame = requestAnimationFrame(turn);
