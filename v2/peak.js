@@ -669,6 +669,9 @@ async function arrive() {
     if (!box.isConnected) return;
     const L = CALLS(B, P);
     if (!L.length && (!B.maps?.[P.live]?.call || D.sites[c].calls.some((k) => k.last >= firstMorning() && k.ml > 0))) throw Error("our call isn't in bands.json");
+    /* bands.json can be left from an update before this one: its numbers must be the page's own */
+    const ours = D.sites[c].calls.flatMap((k) => [k, k.rest, ...(k.added || [])]).filter(Boolean);
+    if (L.some((w) => !ours.some((k) => k.first === w.first && k.last === w.last && k.ml === w.in))) throw Error("bands.json holds an older call");
     wireLifts(box, info);
     L.length ? play(box, c, P, L, info, drawing) : quiet(box, P, drawing, info);
     await drawing;
