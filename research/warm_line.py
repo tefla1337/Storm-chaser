@@ -29,7 +29,7 @@ NEAR = -9, -5                                                                   
 STEADIER = .20                                                                    # fade in place of own: how much less it has to move from one run to the next before its miss is looked at at all
 BANDS = (-99, -13), (-13, -11), (-11, -9), (-9, -7), (-7, -5), (-5, 99)
 PUT, KEEP = "Put to Aybars", "Not put forward"
-HOLDS, NOT = "The warm line holds on older winters", "It doesn't hold on older winters"
+HOLDS, NOT = "Older warm storms came in nearer today's start", "Older warm storms came in no nearer today's start"
 PARTS = {"January 1 to April 10": True, "November and December": False}           # the tenth's months, and those before them
 
 
@@ -38,7 +38,7 @@ def fade(r):
     x = rg.chart_or_why(r._replace(read=-10.))                                    # the chart's middle whatever the temperature, or why there is none
     if x is None or isinstance(x, str):
         return rg.m13(r)
-    share = min(max((-6 - round(r.warm, 1)) / 2, 0), 1)
+    share = min(max((-6 - round(r.crest, 1)) / 2, 0), 1)
     return share * x + (1 - share) * rg.m13(r)
 
 
@@ -64,7 +64,7 @@ def moves(ps, name):
 
 def crossed(ps, name):
     """Does the pair change sides of the warm line? Only m14 and own have one."""
-    c = (lambda r: r.read) if name == "m14" else (lambda r: r.warm)
+    c = (lambda r: r.read) if name == "m14" else (lambda r: r.crest)
     return np.array([(round(c(a), 1) >= rg.WARM) != (round(c(b), 1) >= rg.WARM) for a, b in ps])
 
 
@@ -211,7 +211,7 @@ def page(rows, blind, old, share):
     now, chart, fell, season = np.array([q[1] for q in old]), np.array([q[2] for q in old]), np.array([q[0].y for q in old], float), np.array([q[0].season for q in old])
     words, m, n, by, winters = older_words(now, chart, fell, season)
     L += [f"**3. {words}.** Warm storms, {len(old)} calls of {rg.separate([q[0] for q in old])} storms: the stand-in for today's start misses by {inch(m)}, the one for the chart by {inch(n)}; today's is closer in {by} of {winters} winters.", "",
-          "The older winters have five members of the American and nothing else. Each stand-in is their start times what today's start, or the chart's middle, is of the same five members' in the recent winters' warm storms. So this says at which level warm storms came in, not whether the chart sorts them better. No word on the parts below.", "",
+          "The older winters have five members of the American and nothing else. Each stand-in is their start times what today's start, or the chart's middle, is of the same five members' in the recent winters' warm storms. So this says at which level warm storms came in. It doesn't say that the chart reads high in warm storms only, nor whether it sorts them better. No word on the parts below.", "",
           "| Warm storms, older winters | Calls / storms | Average miss, today's (times) | The chart's (times) | Over what fell, today's | The chart's | Reports above today's (half is right) | Above the chart's | Winters today's is closer |", "|" + "---|" * 9]
     for name, t in PARTS.items():
         q = np.array([tenth(c) == t for c, *_ in old])

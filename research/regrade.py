@@ -36,9 +36,9 @@ RANGED = 4                                                                      
 AGREE, NONE = 5, "No clear difference"                                            # of the six winters, how many have to go the same way before a word is said
 APART = 5                                                                         # days between first mornings: storms of their own
 
-Row = collections.namedtuple("Row", "place day first n season utah chart read warm y")
+Row = collections.namedtuple("Row", "place day first n season utah chart read crest warm y")
 # utah: the middle of Utah's two rebuilt lines; chart: the middle of the 15-day chart's two averages, None without one; read: C 400 m above the stake read back from the chart's snow ratio, as the live rule does;
-# warm: the same from the model; y: what fell, None unread
+# crest: the model's own there, weighed as the live rule weighs it (each family's average member, by the chart's water); warm: the same over all members alike, which the kinds of storm below are cut by; y: what fell, None unread
 
 
 # ---------- the versions: what our number was, or would have been ----------
@@ -72,8 +72,8 @@ def m14(r):
 
 
 def own(r):
-    """m14 on the model's own temperature: section 75. The live chart saves it by 6 hours; here it is the past forecasts' stand-in, the two families weighed by their raw water."""
-    return m14(r._replace(read=r.warm))
+    """m14 on the model's own temperature: section 75. The live chart saves it by 6 hours; here it is the past forecasts' stand-in."""
+    return m14(r._replace(read=r.crest))
 
 
 Version = collections.namedtuple("Version", "name number what")
@@ -81,7 +81,7 @@ VERSIONS = [
     Version("plain", plain, "the middle of Utah's two lines, standing in for everything up to m12"),
     Version("m13", m13, "at Alta a tenth more from January 1 to April 10"),
     Version("m14", m14, "at Alta the 15-day chart's middle, but in warm storms: -7 C or warmer 400 m above the stake, read back from the chart's own snow ratio"),
-    Version("own", own, "a draft: `m14` on the model's own temperature, since the one read back comes out about 1 C too cold near the line"),
+    Version("own", own, "a draft: `m14` on the model's own temperature, since on past forecasts the one read back came out about 1 C too cold near the line"),
 ]
 LIVE = "own"
 
@@ -114,9 +114,10 @@ def gather(data, reports=None, seasons=SEASONS):
                 back[t.day] = [read_back(*(fc[f, c, t.day][k].mean(1) * o.WATER[c][n] for k in ("chart", "water"))) for f, n in o.FAMS.items()]
             part = [b[t.first + i] for b in back.get(t.day, ()) for i in range(t.n)]
             wet = sum(w for _, w in part)
+            heat, fell = (sum(o.WATER[c][n] * fc[f, c, t.day][k].mean(1)[t.first - o.MORNINGS[0]:][:t.n].sum() for f, n in o.FAMS.items()) for k in ("warm", "water"))
             y = o.fell(have, t) if reports else None
             if not reports or y is not None:
-                out[c].append(Row(c, t.day, t.first, t.n, t.season, sum(t.utah.values()) / 2, o.corrected(t), sum(x * w for x, w in part) / wet if wet > 0 else 0., t.warm, y))
+                out[c].append(Row(c, t.day, t.first, t.n, t.season, sum(t.utah.values()) / 2, o.corrected(t), sum(x * w for x, w in part) / wet if wet > 0 else 0., float(heat / fell) if fell > 0 else 0., t.warm, y))
         unlocked([r.day + dt.timedelta(days=r.first + r.n - 1) for r in out[c]])
     return out
 

@@ -33,9 +33,9 @@ def refused(f, *a):
     return ""
 
 
-def row(first=D(2025, 1, 10), lead=4, n=2, utah=10., chart=14., read=-10., place="CLN", warm=-10., y=10.):
+def row(first=D(2025, 1, 10), lead=4, n=2, utah=10., chart=14., read=-10., place="CLN", warm=-10., y=10., crest=None):
     """first: the date of the first report morning."""
-    return g.Row(place, first - dt.timedelta(days=lead), lead, n, o.p15.winter(first), utah, chart, read, warm, y)
+    return g.Row(place, first - dt.timedelta(days=lead), lead, n, o.p15.winter(first), utah, chart, read, warm if crest is None else crest, warm, y)
 
 
 # ---------- the versions ----------
@@ -52,6 +52,7 @@ check(all(close(one("m14", r), 11) for r in (small, none, warm)), "a chart under
 check(g.chart_or_why(row(chart=4.9, read=-5.)) == "warm" and g.chart_or_why(row(chart=0., read=0.)) == "under 5", "warm is looked at before under 5, but a dry chart isn't a warm storm")
 check(one("m14", row(read=-7.1)) == 14 and one("m14", row(chart=4.96)) == 4.96, "the lines at -7 C and 5 inches, rounded as the live command rounds them")
 check([one("own", row(read=a, warm=b)) for a, b in ((-10., -7.), (-7., -10.), (-10., -7.1), (-10., -7.04))] == [11, 14, 14, 11] and one("own", row(chart=4.9, warm=-5.)) == one("own", row(chart=None)) == 11, "own: the same line on the model's own temperature")
+check(one("own", row(warm=-5., crest=-8.)) == 14 and one("own", row(warm=-8., crest=-5.)) == 11, "weighed as the live rule weighs it, not over all members alike")
 check(all(v.number(row(place="JHRV")) == 10 for v in g.VERSIONS), "one number at Jackson")
 
 
@@ -131,7 +132,7 @@ o.water_factors = lambda data: {(c, f, s): o.WATER[c][n] for c in o.PLACES for f
 
 
 def one_run(root, day):
-    """One invented forecast, twice: as the live 15-day chart saves it (snow15/, every 6 h) and as the past forecasts are kept (our-start/, a row a morning). Four members, one far wetter than the rest, so an average isn't a middle member;
+    """One invented forecast, twice: as the live 15-day chart saves it (snow15/, every 6 h) and as the past forecasts are kept (our-start/, a row a morning). Four members of one family, one far wetter than the rest, so an average isn't a middle member, and two of the other, 1.5 C colder, so members can't be counted alike;
     a temperature a morning, warm on mornings 5 and 6, next to dry on 7 to 9. The model's own is 3 C milder than the one its snow was made at, so the two versions part."""
     rng, warmth = np.random.default_rng(3), [-12., -12., -10., -11.5, -9., -5., -5.5, -10., -12., -11.]
     dry, wetter, files = [1.] * 7 + [.2] * 3, np.array([.3, .6, .9, 2.6]), []
@@ -139,12 +140,14 @@ def one_run(root, day):
     for f, name in o.FAMS.items():
         morning = np.maximum((np.arange(40) * 6 - 12) // 24 + 1, 1)              # the report morning each step ends up in; 12z cuts them
         t = np.array([warmth[min(m, 10) - 1] for m in morning])
+        t = t - (0 if f == "ecmwf" else 1.5)
         raw = rng.uniform(.03, .09, (4, 40)) * wetter[:, None] * [dry[min(m, 10) - 1] for m in morning]
+        raw = raw if f == "ecmwf" else raw[2:]
         ratio = (t - ar.FIT[0]) / ar.FIT[1] * np.where(np.arange(40) * 6 + 6 <= ar.NEAR["CLN"][0], ar.NEAR["CLN"][1] * ar.bend("CLN", t), ar.TRIM["CLN"])
         hourly = lambda v: np.repeat(v / 6, 6, 1) * o.WATER["CLN"][name]  # noqa: E731,B023
         files.append((name.lower(), {"run": f"{day:%Y%m%d}00", "every_h": 6, "sum": {"CLN": ar.reduce(hourly(raw * ratio))}, "water": {"CLN": ar.reduce(10 * hourly(raw).mean(0, keepdims=True))[0]}, "trim": ar.TRIM, "bend": ar.bent(), "crest": {"CLN": [round(10 * (x + 3)) for x in t]}}))
         with gzip.open(root / f"our-start/{day.year - (day.month < 7)}-{f}.csv.gz", "wt") as h:
-            h.write("issue,place,morning,what,m0,m1,m2,m3\n")
+            h.write("issue,place,morning,what," + ",".join(f"m{i}" for i in range(len(raw))) + "\n")
             for m in o.MORNINGS:
                 k = morning == m
                 for w, v in (("water", raw), ("chart", raw * ratio), ("utah", raw * 5), ("warm", raw * (t + 3))):
@@ -165,9 +168,9 @@ with tempfile.TemporaryDirectory() as tmp:
         for r in chain:
             _, inches, read, own = ft.chart(root / v.name, (noon(r.first - 1), noon(r.first + r.n - 1)), noon(0) + dt.timedelta(hours=5))
             said = command(day + dt.timedelta(days=r.first), r.first, r.n, r.utah, files=saved)
-            if abs(sum(inches.values()) / 2 - r.chart) > .1 or abs(read - (r.warm if v is now else r.read)) > .3 or own != (v is now) or said != f"{v.number(r):.0f}":
-                off.append((v.name, r.first, r.n, inches, r.chart, read, r.read, r.warm, said, v.number(r)))
-        kinds[v.name] = {w if isinstance(w := g.chart_or_why(r if v is before else r._replace(read=r.warm)), str) else "used" for r in chain}
+            if abs(sum(inches.values()) / 2 - r.chart) > .1 or abs(read - (r.crest if v is now else r.read)) > (.1 if v is now else .3) or own != (v is now) or said != f"{v.number(r):.0f}":
+                off.append((v.name, r.first, r.n, inches, r.chart, read, r.read, r.crest, said, v.number(r)))
+        kinds[v.name] = {w if isinstance(w := g.chart_or_why(r if v is before else r._replace(read=r.crest)), str) else "used" for r in chain}
 check(len(chain) == 11 and not off and all(k == {"used", "warm", "under 5"} for k in kinds.values()) and any(now.number(r) != before.number(r) for r in chain),
       f"one invented forecast, saved as the live chart saves it and as the past ones are kept: the same inches, temperature and start for all {len(chain)} totals, with its temperature ({now.name}) and without ({before.name}) {off[:2]} {kinds}")
 
@@ -186,12 +189,12 @@ with tempfile.TemporaryDirectory() as tmp:
     fewer = g.gather(root, odd, (2024, 2025))["CLN"]
     page = g.page(rows)
 o.water_factors = keep
-check(all(r.y is None for r in blind["CLN"]) and [r[:9] for r in blind["CLN"]] == [r[:9] for r in rows["CLN"]], "without the reports, the same rows and nothing of what fell")
+check(all(r.y is None for r in blind["CLN"]) and [r[:10] for r in blind["CLN"]] == [r[:10] for r in rows["CLN"]], "without the reports, the same rows and nothing of what fell")
 check({(r.first, r.n) for r in rows["CLN"]} == {(m, 2) for m in range(3, 9)} | {(m, 3) for m in range(3, 8)}, "totals of 2 or 3 mornings, first due 3 to 8 out")
 gone = {(r.day, r.first, r.n) for r in rows["CLN"]} - {(r.day, r.first, r.n) for r in fewer}
 check(gone and all(0 <= (D(2025, 1, 20) - d).days - first < n for d, first, n in gone), "a missing report takes out the totals that need it, for every version")
 some = next(r for r in rows["CLN"] if r.first == 5 and r.n == 2 and r.day == D(2025, 1, 2))
-check(abs(some.read + 10) < .15 and abs(some.warm + 10) < .01 and some.chart > some.utah > 0, "the storm's temperature read back and the model's own, the chart above Utah's lines")
+check(abs(some.read + 10) < .15 and abs(some.warm + 10) < .01 and abs(some.crest + 10) < .01 and some.chart > some.utah > 0, "the storm's temperature read back and the model's own, the chart above Utah's lines")
 
 ts = g.stormy(rows["CLN"])
 x = g.numbers(ts)

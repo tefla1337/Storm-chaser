@@ -34,7 +34,7 @@ def refused(*a):
 
 
 def row(warm=-10., first=D(2025, 1, 10), lead=4, n=2, utah=10., chart=20., read=-10., y=None):
-    return g.Row("CLN", first - dt.timedelta(days=lead), lead, n, o.p15.winter(first), utah, chart, read, warm, y)
+    return g.Row("CLN", first - dt.timedelta(days=lead), lead, n, o.p15.winter(first), utah, chart, read, warm, warm, y)
 
 
 def call(warm=-6., first=D(2010, 1, 10), now=10., y=10., lead=4):
@@ -51,7 +51,7 @@ check(off[14] > -.1 and off[14] < .1 and -1.3 < off[10] < -1 and all(a < b for a
 # ---------- from one run to the next ----------
 later = lambda r, **k: r._replace(day=r.day + dt.timedelta(days=1), first=r.first - 1, **k)  # noqa: E731
 a, b = row(-7.5, read=-8.), row(-10., D(2025, 2, 1), lead=5)
-rows = [a, later(a, warm=-6.5, read=-7.4), b, later(b, chart=24.), row(-10., D(2025, 3, 1)), row(-10., D(2025, 3, 9), utah=2., chart=3.), later(row(-10., D(2025, 3, 9), utah=2., chart=3.))]
+rows = [a, later(a, warm=-6.5, crest=-6.5, read=-7.4), b, later(b, chart=24.), row(-10., D(2025, 3, 1)), row(-10., D(2025, 3, 9), utah=2., chart=3.), later(row(-10., D(2025, 3, 9), utah=2., chart=3.))]
 ps = w.a_day_apart(rows)
 check(ps == [(rows[0], rows[1]), (rows[2], rows[3])], "the same mornings from the run a day later, where the first is a storm and the second is there")
 check([w.moves(ps, k).tolist() for k in ("m14", "own")] == [[0, 4], [9, 4]] and close(w.moves(ps, "fade")[0], 4.5), "how far each version's number moves")
@@ -82,14 +82,14 @@ with tempfile.TemporaryDirectory() as tmp:
 check(got and all(close(c.middle, 1.8 / .9 * 4 * c.n) for c in got) and {round(c.warm, 6) for c in got} == {-6., -11.}, "calls from the first five members alone, their inches and temperature")
 check(all(close(c.now, c.middle * (1.1 if w.tenth(c) else 1)) for c in got) and {c.first for c in got} == set(range(4, 9)) and {w.tenth(c) for c in got} == {True, False}, "4 to 8 mornings out, with the tenth from January 1")
 warm = [c for c in got if c.warm > -7]
-both = [g.Row("CLN", c.day, c.first, c.n, c.season, c.middle * .8, c.middle * (1.2 if w.tenth(c) else 1.4), -10., -10., None) for c in got]
+both = [g.Row("CLN", c.day, c.first, c.n, c.season, c.middle * .8, c.middle * (1.2 if w.tenth(c) else 1.4), -10., -10., -10., None) for c in got]
 s = w.shares(both, got)
 check(close(s[True][0], .8) and close(s[True][1], 1.2 / 1.1) and close(s[False][0], .8) and close(s[False][1], 1.4), "today's start and the chart's middle over the five members' start, each part of the winter by itself")
 q = w.sides([call(), call(-7.1), call(first=D(2009, 12, 20))], {True: (.9, 1.1), False: (.7, 1.)})
 check([(round(a, 6), round(b, 6)) for _, a, b in q] == [(9, 11), (7, 10)], "the stand-ins, warm calls only")
 
 n = lambda *v: np.array(v, float)  # noqa: E731
-check(w.older_words(n(9, 9, 9), n(12, 12, 12), n(9, 9, 12), n(1, 2, 3))[0] == w.HOLDS, "holds: closer on average and in two winters of three")
+check(w.older_words(n(9, 9, 9), n(12, 12, 12), n(9, 9, 12), n(1, 2, 3))[0] == w.HOLDS, "nearer: closer on average and in two winters of three")
 check(w.older_words(n(9, 9, 9), n(12, 12, 12), n(9, 12, 12), n(1, 2, 3))[0] == w.NOT and w.older_words(n(9, 9, 9), n(12, 12, 12), n(9, 9, 30), n(1, 2, 3))[0] == w.HOLDS, "not when it is further off")
 check(w.older_words(n(9, 9), n(12, 12), n(0, 12), n(1, 2))[0] == w.NOT, "nor in just half of the winters")
 
@@ -100,8 +100,8 @@ rng = np.random.default_rng(1)
 rows = [row(t, D(s, m, 1) + dt.timedelta(days=i), lead, 2, 8., 16. + lead, t - 1, float(rng.integers(2, 25))) for s in range(2021, 2025) for m in (1, 12) for i in range(12) for lead in (4, 5) for t in ((-10., -7.8, -6.5, -5.)[i % 4],)]
 old = [(c, .9 * c.now, 1.1 * c.now) for s in range(2005, 2012) for m in (1, 12) for i in range(3) for c in (call(first=D(s, m, 14 + i), y=float(rng.integers(2, 25))),)]
 page = w.page(rows, rows, old, {True: (.9, 1.1), False: (.9, 1.1)})
-check(all(re.search(p, page) for p in (r"\*\*1\. .*: (Put to Aybars|Not put forward)\.\*\*", r"\*\*2\. .*: (no, on the forecasts alone|its miss has to be looked at)\.\*\*", r"\*\*3\. (The warm line holds|It doesn't hold) on older winters\.\*\*")), "the three readings, each with its words")
-check("not whether the chart sorts them better" in page and "| January 1 to April 10 | 21 / 7 |" in page and "| November and December | 21 / 7 |" in page and "\u2014" not in page and "\u2013" not in page, "the parts of the winter apart, the limit, no long dash")
+check(all(re.search(p, page) for p in (r"\*\*1\. .*: (Put to Aybars|Not put forward)\.\*\*", r"\*\*2\. .*: (no, on the forecasts alone|its miss has to be looked at)\.\*\*", r"\*\*3\. Older warm storms came in (no nearer|nearer) today's start\.\*\*")), "the three readings, each with its words")
+check("nor whether it sorts them better" in page and "| January 1 to April 10 | 21 / 7 |" in page and "| November and December | 21 / 7 |" in page and "\u2014" not in page and "\u2013" not in page, "the parts of the winter apart, the limit, no long dash")
 table = [x for x in page.splitlines() if x.startswith("|")]
 check(len({x.count("|") for x in table}) == 1, "a whole table")
 check("--reviewed" in refused("run", "nowhere", "out.md") and refused("run") == w.__doc__, "no result before the review")

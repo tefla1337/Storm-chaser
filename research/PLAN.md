@@ -4986,19 +4986,21 @@ median of the last 7. Nothing else changed.
 | **-7 to -5** | 387 | **-1.0** | **37%** |
 | -5 and up | 168 | -1.0 | 98% |
 
-- So 248 of the 555 warm totals passed for colder ones and got the chart's number, and 17 others were read as warm. One live run (18z Dec 27 2026, both ensembles, a windy storm): 0.5 C too cold from -9 to -7 C, right from -7 to -5.
+- So 248 of the 555 warm totals passed for colder ones, 245 of them got the chart's number (the other 3 fall outside the chart's months), and 17 others were read as warm.
+- *Those are past forecasts,* where the model's own temperature is itself a stand-in. Live, the two newest runs read back 0.5 C too cold from -9 to -7 C. From -7 to -5 it was right on the 18z of December 27, a windy storm, and 0.8 too cold on three 6-hour steps of the American 00z. So the size of the gap live is not settled; that it leans cold in all but strong wind follows from the arithmetic.
 - **It is a mistake in how a rule is carried out, not a new rule.** From January 4 a new idea waits for the monthly date, a mistake is mended the same day (`pipeline/REVIEW.md`).
 
 **The mend, `own`:** `m14` with the model's own temperature in place of the one read back. The line stays at -7 C, the card's own. No other line is tried: this data has been read by temperature too often to pick one on it.
-- *In the regrade* (`research/regrade.py`, a new line in `VERSIONS`) the temperature is the past forecasts' stand-in (§41: made from the heights of pressure levels, off by 0.6 to 0.9 C itself), the two families weighed by their raw water. Live they are weighed by the chart's water: 0.06 C apart on average, another side of the line on 19 of 3,965 totals.
+- *In the regrade* (`research/regrade.py`, a new line in `VERSIONS`) the temperature is the past forecasts' stand-in (§41: made from the heights of pressure levels, off by 0.6 to 0.9 C itself), weighed as the live command weighs it: each family's average member, by the chart's water. The kinds of storm in the tables stay cut as §51 cuts them, by all members alike (0.06 C apart on average, another side of the line on 19 of 3,965 totals).
 - *Live,* `app_radar.py` saves the temperature it makes the snow at (`crest`: tenths of a degree for each 6 hours, all members weighed by their water), `keep_runs.py` keeps it with the run, and `fam_total.py` uses it. A run saved without it is still read back, and the line printed says which it was.
 
 **A gentler line, `fade`:** the same temperature, and the chart's part of the number goes in a straight line from all of it at -8 C to none at -6 C, the rest being `m13`'s, so that a storm near the line can't jump. A chart under 5" or missing: `m13`, as now.
 
 **Readings, fixed in advance**
-1. **`own` against `m14`,** by §51's words on all totals of 6"+. Since it mends a mistake, it is **put to Aybars** unless it reads "Worse on past storms" or its average miss on the totals it changes is larger than `m14`'s there. (The second covers the first.) "No clear difference" is the likely word: it changes 273 totals of 38 storms.
+1. **`own` against `m14`,** by §51's words on all totals of 6"+. Since it mends a mistake, it is **put to Aybars** unless it reads "Worse on past storms" or its average miss on the totals it changes is larger than `m14`'s there. (The second covers the first.) "No clear difference" is the likely word: it changes 258 totals of 36 storms, 243 of them down, 14.3" to 11.9" on average.
 2. **`fade` in place of `own`** only if all three hold: between runs a day apart, for the same mornings, on storms where either run is from -9 to -5 C, the 90th percentile of how far our number moves is at least 20% smaller; its average miss is at most 0.5% larger on all totals; and at most 1% larger from -9 to -5 C.
-3. **Does the line itself hold on winters it wasn't chosen on?** Warm storms (-7 C or warmer) on §46's 15 older winters at Alta, calls of 6"+ first due 4 to 8 mornings out: does today's start miss by less than the chart's middle would? **"The warm line holds on older winters"** if it does on average and in more than half of the winters; otherwise "It doesn't hold on older winters", and then the proposal says so first, and that the mend carries out a rule whose reason is in doubt. It doesn't change reading 1.
+3. **At which level did warm storms come in, on winters the line wasn't chosen on?** Warm storms (-7 C or warmer) on §46's 15 older winters at Alta, calls of 6"+ first due 4 to 8 mornings out: does today's start miss by less than the chart's middle would? **"Older warm storms came in nearer today's start"** if it does on average and in more than half of the winters; otherwise "Older warm storms came in no nearer today's start", and then the proposal says so first, and that the mend carries out a rule whose reason is in doubt. It doesn't change reading 1.
+   - *It says nothing for the line itself.* A chart that read high at every temperature would pass too, and §46 found that on these winters its stand-in missed by more over all storms (7.62" against 7.18").
    - Nov-Dec and January 1 to April 10 are printed apart, with no word. This is where the mend can't help: before January `m13` is only Utah's middle, and it ran 1.24 of what fell in warm storms already.
    - *Five members.* The older winters have five members of the American, not two whole ensembles, and no chart. In the recent winters' warm storms today's start is 0.91 of what the same five members give (0.75 in November and December), and the chart's middle 1.15 (1.06). So both numbers get a stand-in: the five members' start times those shares, from forecasts alone. Taking the five members' start for today's, as first planned, would have set today's start a tenth to a third too high and tilted the answer.
    - What it can show is the level warm storms came in at, not whether the chart tells a big warm storm from a small one better.
@@ -5007,8 +5009,8 @@ median of the last 7. Nothing else changed.
 
 | Runs a day apart, same mornings (3,208 pairs) | `m14` | `own` | `fade` |
 |---|---|---|---|
-| Change sides of the line | 3.0% | 5.2% | no line |
-| Then our number moves, median / nine in ten under | 4.1 / 9.9" | 3.3 / 8.2" | |
+| Change sides of the line | 3.0% | 5.0% | no line |
+| Then our number moves, median / nine in ten under | 4.1 / 9.9" | 3.2 / 8.2" | |
 | All pairs, median / nine in ten under | 2.3 / 6.0" | 2.3 / 5.9" | 2.3 / 5.8" |
 | Near the line (1,181 pairs) | 2.4 / 6.1" | 2.3 / 6.0" | 2.3 / 5.8" |
 
@@ -5018,14 +5020,14 @@ So the mend makes a storm change sides more often, since more storms sit near th
 
 | | Winters swing | The older rule right | The mend right | Neither closer |
 |---|---|---|---|---|
-| Reading 1: put to Aybars | 0 | 14% | 87% | 45% |
-| | 0.2 | 20% | 81% | 46% |
-| §51's word on `own` against `m14`, Worse / Closer | 0 | 21% / 0% | 0% / 20% | 4% / 3% |
-| | 0.2 | 17% / 0% | 1% / 18% | 5% / 4% |
+| Reading 1: put to Aybars | 0 | 15% | 86% | 44% |
+| | 0.2 | 21% | 81% | 46% |
+| §51's word on `own` against `m14`, Worse / Closer | 0 | 19% / 0% | 0% / 18% | 3% / 3% |
+| | 0.2 | 17% / 1% | 1% / 17% | 5% / 4% |
 
 | | Winters swing | Today's start right | The chart right | Neither closer |
 |---|---|---|---|---|
-| Reading 3: "holds" (281 calls, 69 storms, 15 winters) | 0 | 86% | 4% | 31% |
+| Reading 3: "nearer" (281 calls, 69 storms, 15 winters) | 0 | 86% | 4% | 31% |
 | | 0.2 | 77% | 7% | 34% |
 
 **The regrade's table gets a column, for every version:** "Reports above it (half is right)", the share of reports over the number. "Forecast over what fell" adds up inches, and a few very big storms, which no single number can call, carry that sum: with scatter like ours a number half the reports beat adds up to about 0.84 of what fell. So under 1 isn't a miss by itself, and `m14`'s 0.96 over all storms needn't mean it runs a little low.
@@ -5036,7 +5038,9 @@ So the mend makes a storm change sides more often, since more storms sit near th
 - Nothing on Jackson: its number has no temperature in it (§§45 and 46). Its temperature is saved beside Alta's from now on, for the April 30 grade.
 - The next morning's number and everything under 3 mornings out don't use this start.
 
-**What may follow.** One card to Aybars: the number before and after on the newest runs, the regrade's lines, and what stays wrong. With his yes the version takes the next free `m` number in `pipeline/SCAN.md`, in `VERSIONS` and in `pipeline/SCAN-NOTES.md`, all in the commit that brings it live. The April 30 grade of the chart's start (`TODO.md`) then reads the rule both ways: as it ran, and with the temperature read back throughout.
+**What may follow.** *Put to Aybars:* one card with the number before and after on the newest runs, the regrade's lines, what it costs (a storm changes sides between runs more often) and what stays wrong. *Not put forward:* `fam_total.py` keeps reading the temperature back, and only the saving of it goes in, which changes no number and gives April 30 both ways to grade. With his yes the version takes the next free `m` number in `pipeline/SCAN.md`, in `VERSIONS` and in `pipeline/SCAN-NOTES.md`, all in the commit that brings it live. The April 30 grade of the chart's start (`TODO.md`) then reads the rule both ways: as it ran, and with the temperature read back throughout.
+
+**Changed after the first review, before any result** (Dec 28; a reviewer on another model): `own` weighed all members alike, and now weighs as the live command does (258 totals changed, not 273); reading 3's words claimed the line holds, more than it tests; "1 C too cold" is said of past forecasts only; what happens on "Not put forward" is written down.
 
 **Built in** `research/regrade.py` (`own`, the column), `research/warm_line.py` (`counts` and `trial` open no report; `run` refuses without `--reviewed`), and the live side in `pipeline/app_radar.py`, `keep_runs.py`, `fam_total.py`. Tests: `test_warm_line.py`, `test_regrade.py`, `test_app_radar.py`, `test_keep_runs.py`, `test_fam_total.py`, invented data. `test_regrade.py` ties the live command to `own` on runs that hold their temperature and to `m14` on those that don't.
 **Order of work:** (1) these rules, the code and its tests; (2) review by another model, before any result; (3) one run each of `regrade.py run` and `warm_line.py run` (`our-start/regrade.md` and `warm-line.md` on `research-data`); (4) the reading in `research/backtest.md`; (5) the card.
