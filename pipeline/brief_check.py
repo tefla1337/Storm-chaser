@@ -1197,6 +1197,11 @@ class Updates(Check):
         return [r for r in (lb.read(log) if log.exists() else []) if (r["row"], r["kind"]) == ("before", "trip") and r["where"] in spot and r["when"][:10] <= self.day
                 and days and r["snow_from"] <= f"{days[-1]}" and r["snow_to"] >= f"{days[0]}"]
 
+    def said_no(self, days):
+        """Has he said he isn't considering a trip on those days (considering.py)?"""
+        import considering as cs
+        return cs.answer(cs.table(self.main / "live/considering.csv"), (f"{days[0]}", f"{days[-1]}"))[0] == "no"
+
     def closed_opinion(self, b, head, rest, days, skip):
         """The same section, for a window that isn't open: under a SKIP it stays through the day to decide; under one ruled out or over it goes. By hand: a near one with none."""
         import app_data as ad
@@ -1207,7 +1212,7 @@ class Updates(Check):
             self.second_opinion(head, rest, said, days)
         elif SECOND.search(b):
             self.miss(f'{self.listed} "{head}": a second opinion under a window that is ruled out or over, or a SKIP past the day to decide; take it out (SCAN.md, "The second opinion")')
-        elif skip and ahead and not rows and self.day >= SECOND_FROM and days[0] - self.issued <= dt.timedelta(5):
+        elif skip and ahead and not rows and self.day >= SECOND_FROM and days[0] - self.issued <= dt.timedelta(5) and not self.said_no(days):
             self.hand(f'{self.listed} "{head}": a SKIP with no second opinion logged; is he still considering it? (SCAN.md, "The second opinion")')
 
     def second_opinion(self, head, rest, said, days):
@@ -1226,7 +1231,7 @@ class Updates(Check):
                 self.miss(f'{self.listed} "{head}": its second opinion is {len(text)} paragraphs, {len(" ".join(text).split())} words; two or three, 180 words {where}')
             if any(LABEL.search(x) or CALL.search(x) for x in text):
                 self.miss(f'{self.listed} "{head}": a label, bold or a GO, WATCH or SKIP in its second opinion {where}')
-        elif not rows and self.day >= SECOND_FROM and days and days[0] > self.issued:
+        elif not rows and self.day >= SECOND_FROM and days and days[0] > self.issued and not self.said_no(days):
             when = [d for d in (days_of(x, self.issued) for x in re.findall(r"\b[Dd]ecide\b[^.;]*", rest)) if d]
             if min(d[0] for d in when) - self.issued <= dt.timedelta(3) if when else days[0] - self.issued <= dt.timedelta(5):
                 self.hand(f'{self.listed} "{head}": no second opinion, and none logged; is it due, or has he settled the trip? {where}')

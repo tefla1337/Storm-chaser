@@ -1,0 +1,4 @@
+# Is he considering this trip? What he said, and when he was asked (pipeline/considering.py, its header). Append only, written by that script:
+# python3 pipeline/considering.py --log asked|yes|no --days A..B [--who solo|company]. Public: yes or no and solo or company, never why or with whom.
+when,ski_from,ski_to,said,who
+2026-12-28 14:18,2026-12-31,2027-01-03,yes,solo

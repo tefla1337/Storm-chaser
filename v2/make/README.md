@@ -25,7 +25,7 @@ live app's a little; its total snow map is the same one, by Kuchera's ratio. The
 In v2 since the night of Dec 26 2026, for all seven maps (eight mountains): the coordinator's choice while Aybars slept, not Aybars's answer, so it stays easy to take out (below). How it reaches the live site: "On the live site", below.
 Why it is laid out this way: branch `design/map-and-forecast`, `#proposal`. The code:
 - `v2/atlas.js`: the page, its words, and the doors to it (a mountain's page and a trip, nowhere else). `v2/skiday.json` and `assets/day-*.webp`: each mountain's plan, so other pages show it without loading a map.
-- `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour) and `measure.js` (measure a drop) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone.
+- `make/stage.py` builds `stage.html`, a copy of the storm maps' page cut down to the map, with `stage.js` (takes orders from the page), `sundate.js` (sun and shade at any date and hour) and `measure.js` (measure a drop) put in. The maps' own page is never edited, and `stage.py` stops with the line's text if one it changes is gone. It takes both the page before and after the maps' snowfall view changed (Dec 28 2026), so either can be on `storm-maps`.
 - `make/readings.py` puts the newest open and closed reading into the copy's `data.json`, and the days table's sun into its `storm.json`, so the two pages can't disagree about the light.
 - `make/skiday.js` and `plans.py` draw the plans.
 
