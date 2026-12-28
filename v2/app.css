@@ -1762,6 +1762,87 @@ h1.long {
     align-self: end;
   }
 }
+.mini7,
+.mini7note {
+  display: none;
+}
+@media (max-width: 760px) {
+  .bigweek {
+    display: none;
+  }
+  .mini7note {
+    display: block;
+  }
+  .mini7 {
+    display: grid;
+    grid-template-columns: 30px repeat(var(--sites), minmax(0, 1fr));
+    gap: 2px;
+    margin: 14px -6px 6px;
+    font-family: var(--face);
+    line-height: 1.12;
+    text-align: center;
+  }
+}
+.mini7 .r {
+  align-self: end;
+  font-size: 11.5px;
+  white-space: normal;
+  overflow-wrap: normal;
+  padding-bottom: 3px;
+}
+.mini7 .d {
+  align-self: center;
+  text-align: left;
+  font-size: 14px;
+}
+.mini7 .d b {
+  display: block;
+}
+.mini7 .cell {
+  padding: 6px 1px 5px;
+  border-radius: 4px;
+}
+.mini7 .cell > * {
+  display: block;
+  font-style: normal;
+}
+.mini7 .cell b {
+  font-size: 15px;
+}
+.mini7 .cell em {
+  font-size: 15px;
+  font-weight: 700;
+}
+.mini7 .cell small {
+  font-size: 12.5px;
+  margin-top: 1px;
+}
+@media (max-width: 374px) {
+  .mini7 .r {
+    font-size: 9.5px;
+  }
+  .mini7 .cell b,
+  .mini7 .cell em {
+    font-size: 13px;
+  }
+  .mini7 .cell small {
+    font-size: 11.5px;
+  }
+}
+.mini7 .great {
+  background: light-dark(#1d6b41, #9fdcb4);
+  color: light-dark(#fff, #0d2417);
+}
+.mini7 .good,
+.mini7 .nice {
+  background: light-dark(#dcefe1, #1f4a30);
+}
+.mini7 .ok {
+  background: light-dark(#e6e4ee, #302c40);
+}
+.mini7 .rough {
+  background: light-dark(#f6cfd0, #5e2430);
+}
 .suns {
   display: inline-flex;
   gap: 3px;
