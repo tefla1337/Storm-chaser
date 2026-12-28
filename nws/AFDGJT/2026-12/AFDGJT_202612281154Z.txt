@@ -1,0 +1,73 @@
+FXUS65 KGJT 281154
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+454 AM MST Mon Dec 28 2026
+
+.KEY MESSAGES...
+
+- Daytime highs will climb to above normal this week. 
+
+- Dry weather is expected through Tuesday. Warmer and wetter
+  weather returns later this week as moisture from an 
+  atmospheric river enters the region.
+
+&&
+
+.DISCUSSION...
+Issued at 529 PM MST Sun Dec 27 2026
+
+INCREASING TEMPERATURES AND DRY WEATHER THROUGH TUESDAY:
+
+A high-amplitude, upper-level ridge will allow for a period of 
+warm and dry weather through Tuesday. On Monday, high 
+temperatures will warm to near or just above normal, and on 
+Tuesday highs are forecast to increase by a few more degrees. 
+This gradual warming is expected to persist through most of the
+week, but moisture advection and a pattern shift will lead to 
+increasing chances of precipitation during the later half of the
+week.
+
+LOOKING AHEAD: 
+
+An Atmospheric River (AR) looks to impact much of the West this
+week. Current guidance has moisture associated with this AR
+beginning to advect into our CWA on Wednesday. Despite the 
+increase in moisture, forcing will be limited while ridging 
+aloft persists, so any chances of rain and/or snow showers are 
+forecast to favor the high terrain on Wednesday and Thursday. 
+Forcing is expected to increase late in the week as a trough 
+propagates across the West. Guidance keeps the most anomalous 
+moisture associated with the AR to our west and southwest, but 
+the increased forcing with the trough passage could allow for 
+widespread precipitation late in the week. Flow with this system
+looks to primarily be southwesterly and warm, which introduces 
+uncertainty regarding snow levels. Additionally, ensemble 
+guidance shows substantial differences between ensembles and 
+between respective ensemble members. So, confidence still 
+remains low in the details regarding this late week system.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z TUESDAY/...
+Issued at 452 AM MST Mon Dec 28 2026
+
+VFR conditions are expected to prevail over the next 24 hours
+with clear skies and light, terrain driven winds to start the
+day this morning. Enhanced drainage winds are possible as well.
+Cloud cover will increase late in the day through the evening.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...GF/TGJT
+AVIATION...TGJT
