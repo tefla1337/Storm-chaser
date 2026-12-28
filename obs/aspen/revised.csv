@@ -189,3 +189,15 @@ snowmass,2026,12/25,20:00,unstated,Burn,Wind,mph,,11,filled,2026-12-26T08:12Z
 snowmass,2026,12/25,20:00,unstated,Burn,Wind Dir,deg,,224,filled,2026-12-26T08:12Z
 snowmass,2026,12/25,20:00,unstated,Burn,Max Gust,mph,,29,filled,2026-12-26T08:12Z
 snowmass,2026,12/25,20:00,unstated,Burn,Batt,V,,11.73,filled,2026-12-26T08:12Z
+highlands,2026,12/26,16:00,unstated,Loge,Temp,°F,,21,filled,2026-12-27T06:11Z
+highlands,2026,12/26,16:00,unstated,Loge,Wind Spd,mph,,4,filled,2026-12-27T06:11Z
+highlands,2026,12/26,16:00,unstated,Loge,Wind Dir,deg,,237,filled,2026-12-27T06:11Z
+highlands,2026,12/26,16:00,unstated,Loge,Max Gust,mph,,7,filled,2026-12-27T06:11Z
+highlands,2026,12/26,16:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-27T06:11Z
+highlands,2026,12/26,16:00,unstated,Loge,Batt,V,,14.12,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Temp,°F,,18,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Wind Spd,mph,,3,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Wind Dir,deg,,252,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Max Gust,mph,,6,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-27T06:11Z
+highlands,2026,12/26,17:00,unstated,Loge,Batt,V,,13.12,filled,2026-12-27T06:11Z
