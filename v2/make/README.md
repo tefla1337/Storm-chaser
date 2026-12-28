@@ -54,7 +54,7 @@ For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps 
 | `NEW_APP` | The page people open | The other one |
 |---|---|---|
 | `beside` | today's app | v2, on live data, at `v2.html` |
-| `front` | v2 | today's app, at `old.html`, with a link in v2's foot |
+| `front` | v2 (`v2.html` leads there too) | today's app, at `old.html`, with a link in v2's foot |
 
 - **Launch:** change `beside` to `front` and push to main; the build that starts puts it up. **Going back:** change it to `beside`. A phone follows either way by itself, its copy for no signal included (tried on a phone-sized browser both ways, Dec 27 2026).
 - Before each publish every page of v2 is opened (`app_open.py site PAGE`). If one doesn't draw, today's app goes out in its place on the same forecast and the job ends red. Its maps are drawn beside the deploy, like today's.

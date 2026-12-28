@@ -4,7 +4,7 @@
 SITE_DIR is the folder app.yml builds: app/'s pages, data/ and, when they could be copied, maps/. Run it last, when all of that is in. The two apps share data/, assets/ and maps/;
 v2's own scripts and styles go in under names that start with "v2-", so neither can overwrite the other's.
   without --front  today's app stays the page people open, and v2 is at v2.html, on live data
-  --front          v2 is the page people open, and today's app is at old.html. Taking the word out again is the whole way back
+  --front          v2 is the page people open, today's app is at old.html, and v2.html leads to the first. Taking the word out again is the whole way back
 Writes, and app.yml publishes:
   v2-*, season.json, alta.json, skiday.json, assets/*   the pages, and the small files they read
   data/hours/       the newest storm track by the hour: head.json is data/track.json without its lines, then one file an hour with that hour's pressure and thickness. The whole
@@ -28,6 +28,8 @@ KEPT = 2                                    # storm track runs in data/hours/: t
 PAGES = (".js", ".css")
 NO_WORKER = """<script>/* Beside the app, not in its place (pipeline/app_v2.py): this page must not save itself as the copy that opens with no signal */
 Object.defineProperty(navigator, "serviceWorker", { value: undefined });</script>"""
+MOVED = """<!DOCTYPE html><meta charset="utf-8"><title>Storm Chaser</title><script>location.replace("./" + location.hash)</script><p><a href="./">Storm Chaser is here now</a></p>
+"""                                         # v2.html once v2 is in front: links and tabs from its trial still open it, at the same page
 LINES = ("p", "c", "t")                     # what an hour of track.json holds besides its picture's name: pressure, highs and lows, thickness
 
 
@@ -110,6 +112,8 @@ def lay(site, front):
         (site / "old.html").write_text(old.replace("<head>", "<head>\n" + NO_WORKER, 1), encoding="utf-8")
         shutil.copy(V2 / "sw.js", site / "sw.js")
     (site / ("index.html" if front else "v2.html")).write_text(page, encoding="utf-8")
+    if front:
+        (site / "v2.html").write_text(MOVED, encoding="utf-8")
 
 
 def main(site, front=False, new=None, scores=None):

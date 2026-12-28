@@ -70,7 +70,8 @@ def test_beside_and_in_front():
     new = (d / "v2.html").read_text()
     d = site()
     assert run(d, front=True)[0] == []
-    old = (d / "old.html").read_text()
+    old, moved = (d / "old.html").read_text(), (d / "v2.html").read_text()
+    assert 'location.replace("./" + location.hash)' in moved and "v2-" not in moved                                                # a tab left open on the trial's address
     assert (d / "index.html").read_text() == new and (d / "sw.js").read_text() == (ROOT / "v2" / "sw.js").read_text()
     assert old.replace(app_v2.NO_WORKER + "\n", "") == mine and old.index("serviceWorker") < old.index("app.js")
     # each app saves the page for no signal only while that page is its own, and both workers pass over a set with a script missing (tried in Chrome, Dec 27 2026: before, a

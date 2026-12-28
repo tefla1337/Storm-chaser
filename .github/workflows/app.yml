@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
 
 env:
-  NEW_APP: beside     # beside or front
+  NEW_APP: front      # front or beside
 
 permissions:
   contents: write
