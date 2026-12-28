@@ -4960,3 +4960,60 @@ Snowmass's and Highlands' gauges are 20 to 31 km away, so a "not settled" there 
 Highlands came out as nonsense (10 and 11), because "the highest so far" locks in a false reading: gauge 737 jumped 37" in one hour on Dec 22 2022 and fell back, and many midnight
 values are out of line with the hours on both sides. So, at every gauge alike and before the second run: an hour is left out if it reads more than 0.15" over the median of the next 7 days, or more than 0.3" under the
 median of the last 7. Nothing else changed.
+
+## 76. Does our snow number miss in a steady way at the Colorado resorts? (rules fixed Dec 27 2026, before any of these forecasts was sorted by weather beside a report)
+**Why (Aybars, Dec 27):** "fixing that known to miss pattern on the snow totals for both Alta and Jackson, but analyzing if there's any patterns like that we've missed for Colorado resorts as well. That is a super high priority." Alta's and Jackson's showed up only when past storms were regraded (§51), and that never covered Colorado.
+**Gate:** the most likely number at Steamboat, Winter Park, Copper, A-Basin and Snowmass, and the named reasons to move off it. **Next use:** the storm of January 2 to 4. Nothing goes live from this: a changed number needs Aybars's yes, and a rebuilt start its regrade (`pipeline/REVIEW.md`).
+
+**What is tested: the number a call starts from, in three stretches**
+
+| | Number | Winters | Stands in for |
+|---|---|---|---|
+| **A. The next morning** | NBM, 12z run of the day before, hourly, at the resort's own point (Steamboat, Winter Park, Copper, A-Basin, Snowmass, Highlands). At Steamboat, A-Basin and Copper the plain average of it and HRRR's 12z run | 4, 2022-23 on | the start of `three_way.py` (no past Utah RRFS chart), NBM alone at the others |
+| **B. Two to four mornings out** | NBM, 06z run, a morning at a time, at the points it was saved at (Winter Park, Copper and A-Basin 6 to 8 km off the resort) | 4, 2022-23 on; the 2 before a description | NBM on later days |
+| **C. Three to eight mornings out** | the middle of the European and the American average, 00z, each member's water times Utah's ratio, at the level of Utah's own charts (measured on this fall's charts, forecasts only, as §41) | 6, 2020-21 on | the ensembles' one number of `fam_total.py` |
+
+Highlands' report is also read against Snowmass's number in B and C, since the updates name Highlands for skiing off that number.
+- **Reports:** the resorts' own morning numbers (private file), estimated mornings out, 5 am to 5 am. Steamboat's is mid-mountain, so nothing here speaks for its summit, which is what we forecast. Winter Park's and Snowmass's hours are inferred (§74).
+- **A morning counts from 1" forecast.** It is picked by the forecast, never by what fell.
+- **Read before on these winters:** NBM's level by size at the five (§9), NBM in northwest wind at Steamboat (§19, "Not shown") and Winter Park (§12, too thin), the ensembles' level at all five (§§63, 66). **Not read:** any of it by temperature, wind strength or part of the winter, or by wind elsewhere.
+
+**1. The level: is the number itself right?** At each resort and stretch, on the size live calls use (single mornings in A and B; totals of 2 and 3 mornings in C, 3"+): the share of reports above the number in whole inches, a tie counting half. The number is meant as the middle outcome, so half is right. Inches fallen over inches said are printed beside it and decide nothing: snow is skewed, so a well-placed middle adds up to less than what fell (about 0.84 at a scatter of 0.6).
+- **"Runs low":** 60% or more above, the whole 95% range over 50%, and every winter but one on that side (every one of four). **"Runs high":** the same the other way. **"About right":** the range inside 40 to 60%. Else **"Not settled"**.
+- Beside: said and came at 6" (and 12" in C), each winter.
+
+**2. The slices: does it miss more in some setup?** Twelve or fifteen, all known when the forecast is made:
+- **Seven by weather:** the coldest and the mildest third of the resort's forecast mornings, the windiest third, and wind from the southwest (180 to 245 degrees), west (245 to 290), northwest (290 to 350) and north to southeast (the rest). All from one forecast, the American control run's 700 mb over the report's 24 hours (`storm-ski/gefs.csv.gz`, every other day, so the newest run of that date or the day before), at Steamboat, Winter Park or Copper, whichever is nearest. A *forecast* on purpose: sorting by the weather that came would sort by whether the storm came.
+- **Eight by date:** 1 to 3", 3 to 6", 6"+ forecast; November and December, January and February, March and April; in B and C also near and far (B: 2, 3, 4 mornings; C: 3 to 4, 5 to 6, 7 to 8).
+- **The index:** what fell in the slice over what would have fallen had the number missed there as on the resort's *other* mornings of that size, that winter. 1.00: the setup makes no difference. Taking the winter's own level out matters, since it swings by half from one winter to the next in Colorado (§66).
+- Read at each resort and at all together.
+
+| Word | When |
+|---|---|
+| **Steady miss** | the index is 1.15 or more, or 0.87 or less; every winter but one goes that way (every one of four); and one this far off *anywhere among all the slices and resorts of that stretch* comes up by chance under 1 time in 20 |
+| **Lead** | the same, but only the slice alone is under 1 in 20. The page says how many leads chance alone gives, so a list no longer than that is a list of nothing |
+| **Not shown** | the rest |
+
+- **Chance, for weather:** each winter's weather is turned round against its snow by a random number of mornings, 2,000 times, all resorts and leads together, so storms and spells keep their length and only the tie between them is broken. **For dates and sizes** that isn't possible, so ten-day blocks are redrawn whole within each winter, 2,000 times. The size slices partly say what any forecast does: picked for being big, it tends to be too big.
+
+**3. Confirming a Steady miss or a Lead,** in this order. All are printed; none is skipped because another failed.
+1. **Another forecast, same mornings:** does the slice go the same way (1.10 or more, 0.91 or less) in HRRR (A) and in the American ensemble alone (all stretches)? Both are today's versions, unchanged since December and September 2020. NBM went to v5 in May 2026 and the European changed the same month, so a miss only they have may be gone: it is called **"may be the old version's"**.
+2. **Winters never read for this:** 15 older ones, 2004-05 to 2018-19, the same control run's water at Steamboat, Winter Park and Copper against the gauge by each (Tower, Berthoud Summit, Copper Mountain), sorted the same way (weather slices only). **"Holds in older winters"** if it goes the same way with chance under 1 in 20 one-sided; **"Goes the other way"**; else **"Can't tell"**. Water, one model: it can back a miss in water, not one in how fluffy the snow is.
+3. **Water or snow?** The same index for gauge water over forecast water, and for the report over gauge water times Utah's ratio, where a gauge is close (Steamboat, Winter Park, Copper, A-Basin by Grizzly Peak).
+
+**4. Would a fix have helped?** For each "Runs low", "Runs high", Steady miss and Lead: one factor, the one that brings the average miss lowest, made without the winter it is tried on. **"Helps":** the average miss on those mornings shrinks by 5% or more, the whole 95% range above 0, all winters but one nearer (every one of four). A slice's factor has to beat the resort's own overall factor too, or it is only the level again.
+
+**What it leads to**
+
+| | What follows |
+|---|---|
+| Steady miss, or a level off, that **helps**, and isn't only the old version's | put to Aybars with its size, the storms behind it and a test copy on this winter's newest forecasts |
+| The same, "may be the old version's" | a check on this winter's rows in the Apr 30 2027 reads; no change now |
+| Steady miss that doesn't help | a named reason in the setup read (the thread that writes it), never a multiplier |
+| Lead | told as a lead, and only with the number chance gives beside it |
+| Nothing | said plainly: Colorado has no pattern like Alta's that these winters can show, and how big a one could still hide |
+
+**What it can see** (`tries`, invented reports, before any real one is sorted): printed on the PR and added here before the read. Expect it to be coarse: 4 to 6 winters, 20 to 40 storms a slice.
+**Weak spots.** Forecast weather is one coarse model's 700 mb, near the ground on the Divide; it sorts days, no more. B's points sit off three resorts. Reports are read by hand, settle, and blow about, so a windy slice may be the stake's miss and not the number's; a stake in wind and a forecast that is wrong look the same here. Winter Park and Steamboat share few storms with the Elks, the I-70 three share most: five resorts are not five confirmations. NBM's summer of 2026 change can't be tested on any past winter.
+**This winter is locked** (`LOCK`): no forecast or report from it, except Utah's charts against raw forecasts for C's level.
+**Work and checks (Aybars asked for several helpers who review each other):** shared tests `research/colorado_misses.py`; A and B `research/colorado_near.py` by one helper, C, the older winters and the gauges `research/colorado_far.py` by another. Rules and code reviewed on another model; each stretch read once; then each helper works out the other's main numbers again with code of its own, and the reviewer both. Tests: `pipeline/test_colorado_misses.py`, invented data. Tables without a day or a report: `research-data`, `colorado-misses/`. Reading: `research/backtest.md`.
