@@ -180,7 +180,7 @@ const ATLAS = (() => {
     E.classList.add("busy");
     frame = document.createElement("iframe");
     frame.title = `3D map of ${S.p.name}`;
-    frame.src = `maps/stage.html?${new URLSearchParams({ m: S.p.map, show: "snow", at: Date.parse(D.made) + 6e4 })}`;
+    frame.src = `maps/stage.html?${new URLSearchParams({ m: S.p.map, show: "snow", ...(D.sample && { at: Date.parse(D.made) + 6e4 }) })}`; // a copy's map stands still at its own hour; live, it keeps the clock
     E.querySelector(".a-map").prepend(frame);
     clearTimeout(late);
     late = setTimeout(() => {

@@ -56,7 +56,7 @@ async function save(made) {
   if (made === D.made) file.set = name;
   return true;
 }
-/* The storm track's next two days, so the map the page opens on isn't blank, then the pictures. */
+/* The storm track's next two days and the hour each storm's page opens on, so those maps aren't blank, then the pictures. */
 async function extras(c) {
   const g = await ((await c.match("data/hours/head.json")) || (await c.match("data/track.json"))).json(),
     from = Date.now() - 6 * 36e5,
@@ -65,9 +65,10 @@ async function extras(c) {
       const r = (u.startsWith("data/") && (await caches.match(u))) || (await fetch(u, { cache: how, signal: AbortSignal.timeout(20000) }));
       if (ours(u, r)) await c.put(u, r);
     };
+  const opens = STORMS.map((x) => g.frames[pickFrame(g, null, Date.parse(`${x.starts}T18:00Z`))]);
   for (const x of g.frames) {
     const t = Date.parse(g.run) + x.h * 36e5;
-    if (t >= from && t <= from + 54 * 36e5) for (const u of [x.at, x.img]) if (u) await put("data/" + u, "default");
+    if ((t >= from && t <= from + 54 * 36e5) || opens.includes(x)) for (const u of [x.at, x.img]) if (u) await put("data/" + u, "default");
   }
   for (const u of PICTURES()) await put(u, u.includes("/day-") ? "no-cache" : "force-cache");
 }

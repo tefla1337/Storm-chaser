@@ -309,7 +309,7 @@ function shortHome() {
 }
 function tripPage() {
   const L = ahead().filter((x) => x.open);
-  return L.length ? L.map(trip).join("") : `<section class="band head"><h1>No trip on the table</h1><p class="lead">When one is, the whole case for it is here.</p></section>`;
+  return L.length ? L.map(trip).join("").replace("<h2>", '<h2 role="heading" aria-level="1">') /* the page's own title, at the size it has on Home */ : `<section class="band head"><h1>No trip on the table</h1><p class="lead">When one is, the whole case for it is here.</p></section>`;
 }
 /* What moved between the last two written updates: our calls and our snow numbers (save_update.py), one row each, sorted by storm. */
 /* Up or down by so much. The same blue for more and brown for less as the maps that show a change. */
