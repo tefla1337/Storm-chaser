@@ -173,7 +173,7 @@ def test_a_mountain_page_says_why():
     a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     code = """const markdown = String, written = () => "written Mon", cap = String, dangerNow = () => "", roadWords = (x) => x;
       """ + a[a.index("function ourWords("):a.index("const links = ")] + """
-      console.log(ourWords({ why: "**I'm at 13\".**", sources: "NBM 18z" }, []) + "|" + ourWords({ skiing: "Soft." }, []));"""
+      console.log(ourWords({ why: "**I'm at 13 inches.**", sources: "NBM 18z" }, []) + "|" + ourWords({ skiing: "Soft." }, []));"""
     both, neither = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout.split("|")
     assert "Why these numbers" in both and "I'm at 13" in both and "NBM 18z" in both, both
     assert "<details" not in neither, neither
