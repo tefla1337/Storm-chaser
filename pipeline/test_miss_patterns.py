@@ -40,7 +40,7 @@ check([m.month(D(2020, 12, 31)), m.month(D(2021, 1, 1)), m.month(D(2021, 3, 1))]
 
 # ---- our number, as section 51 has it ----
 Row = m.rg.Row
-r = Row("CLN", D(2021, 1, 10), 4, 2, 2020, 10., 16., -8., -6., None)
+r = Row("CLN", D(2021, 1, 10), 4, 2, 2020, 10., 16., -8., -6., -6., None)
 check(m.our_numbers([r])[r.day, 4][0] == 16 and abs(m.our_numbers([r], own=True)[r.day, 4][0] - 11) < 1e-9, "m14 as it runs, and with its warm line read by the model's own temperature")
 check(not m.our_numbers([r._replace(n=3), r._replace(first=3)]), "only totals of two mornings first due 4 to 6 days out")
 

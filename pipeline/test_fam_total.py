@@ -301,8 +301,8 @@ def test_alta_start():
 JAN = dt.datetime(2027, 1, 1, 17, tzinfo=dt.timezone.utc)      # 10 am MST
 
 
-def chart(water, c, run="2027010100", steps=60, corrected=True):
-    """One saved 15-day chart run at Alta: `water` inches every 6 h at `c` C 400 m above the stake (or one for each step), made into snow as app_radar.py does; two members, a fifth either side."""
+def chart(water, c, run="2027010100", steps=60, corrected=True, own=None):
+    """One saved 15-day chart run at Alta: `water` inches every 6 h at `c` C 400 m above the stake (or one for each step), made into snow as app_radar.py does; two members, a fifth either side. own: the temperature saved with it, none in the older files."""
     each = lambda x: x if isinstance(x, list) else [x] * steps  # noqa: E731
     snow, wet = [0.0], [0.0]
     for i, (w, t) in enumerate(zip(each(water), each(c))):
@@ -310,7 +310,7 @@ def chart(water, c, run="2027010100", steps=60, corrected=True):
         snow.append(snow[-1] + w * by * (t - ar.FIT[0]) / ar.FIT[1])
         wet.append(wet[-1] + w)
     return {"run": run, "every_h": 6, "sum": {"CLN": [[round(10 * k * x) for x in snow] for k in (.8, 1.2)]}, "water": {"CLN": [round(100 * x) for x in wet]},
-            **({"trim": {"CLN": ar.TRIM["CLN"]}, "bend": ar.bent()} if corrected else {})}
+            **({"trim": {"CLN": ar.TRIM["CLN"]}, "bend": ar.bent()} if corrected else {}), **({} if own is None else {"crest": {"CLN": [round(10 * x) for x in each(own)]}})}
 
 
 def alta(*charts, first="2027-01-04", last="2027-01-05", now=JAN, gefs=(22, 22, 22, 22), missing=(), site="CLN"):
@@ -350,6 +350,23 @@ def test_a_warm_storm_at_alta_starts_as_before():
         assert ("the 15-day chart's European (" in alta(("european", chart(eu, -12)), ("american", chart(us, -4.5)))) == bool(start), "both families together, by water"
 
 
+def test_the_models_own_temperature_decides_where_the_file_has_it():
+    both = lambda c, own: tuple((f, chart(.2, c, own=own)) for f in ft.CHART)  # noqa: E731
+    out = alta(*both(-8.2, -6.4))                                     # the ratio reads -8.2, the model had -6.4
+    assert OLD in out and NOT + "a warm storm, where it reads high: about -6.4 C 400 m above the stake, the model's own temperature, and -7 C or warmer counts" in out, out
+    assert "about -8.2 C 400 m above the stake, the model's own temperature: not a warm storm)" in (out := alta(*both(-6.4, -8.2))) and "of the 15-day chart's" in out, out
+    assert "the model's own temperature: not" in alta(*both(-9, -7.06)) and "a warm storm" in alta(*both(-9, -7.04)), "to a tenth, and -7.0 counts"
+    out = alta(*both(-10, None))
+    assert "read back from the chart's snow ratio, since the run was saved without its temperature: not a warm storm)" in out, out
+    mixed = ("european", chart(.2, -10, own=-6)), ("american", chart(.2, -10))
+    assert "about -8.0 C 400 m above the stake, read back" in (out := alta(*mixed)), "one file with, one without: each by what it has, and the line says so\n" + out
+    wet = [.1] * 14 + [.4] * 46                                       # the window is hours 60 to 108: 4 steps at 0.1", 4 at 0.4"
+    out = alta(*((f, chart(wet, -10, own=[-10] * 14 + [-5] * 46)) for f in ft.CHART))
+    assert "about -6.0 C" in out, "each step by its water\n" + out
+    short = chart(.2, -10, own=[-6] * 59)
+    assert NOT + "no saved run" in alta(("european", short), ("american", short)), "a step without its temperature: no run"
+
+
 def test_the_charts_temperature_in_the_bends_hours():
     for c in (-14, -10, -7.5, -5, 0):
         for j in (chart(.5, c), chart(.5, c, corrected=False)):       # a run saved before the corrections has neither
@@ -366,7 +383,7 @@ def test_the_chart_starts_with_the_morning_of_january_4():
     assert ft.CHART_FROM == dt.date(2027, 1, 4)
     out = alta(*((f, j | {"run": "2026123100"}) for f, j in both), first="2027-01-03", last="2027-01-04", now=JAN - dt.timedelta(days=1))
     assert OLD in out and out == alta(first="2027-01-03", last="2027-01-04", now=JAN - dt.timedelta(days=1)), "what was printed before, and nothing more"
-    was, ft.chart = ft.chart, lambda *a: ("2027010100", {"european": 12.0, "american": 8.0}, -10.0)
+    was, ft.chart = ft.chart, lambda *a: ("2027010100", {"european": 12.0, "american": 8.0}, -10.0, True)
     try:
         start = lambda y, m, d, site="CLN", lead=3, n=3: ft.chart_start(None, site, dt.date(y, m, d), lead, n, None, JAN)  # noqa: E731
         for day, ok in (((2027, 1, 3), 0), ((2027, 1, 4), 1), ((2027, 4, 10), 1), ((2027, 4, 11), 0), ((2027, 11, 17), 0), ((2027, 11, 18), 1), ((2028, 1, 1), 1)):
