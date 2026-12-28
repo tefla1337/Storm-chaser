@@ -41,6 +41,12 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Snowmass | the rest | 1.35 | 1.32, 1.39 | 26 / 64 / 21 | 167 / 53 |
 | Highlands | the rest | 1.43 | 1.38, 1.51 | 25 / 59 / 22 | 150 / 48 |
 
+| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
+|---|---|---|---|---|---|
+| coldest third | 49% | 19% | 15% | 1.02 | 68 / 30 |
+| middle | 22% | 3% | 22% | 0.73 | 65 / 41 |
+| mildest third | 21% | 7% | 37% | 0.70 | 67 / 37 |
+
 ## B. Two to four mornings out, single mornings
 
 | Resort | Version | Against the number as it is | Average miss | Smaller or larger by (95%) | Against one factor | Above | Fell over said | 6"+ said / came / both | 6"+ share right | Forecasts / blocks |
@@ -92,6 +98,12 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Snowmass | east-side wind | 1.35 | 1.19, 1.47 | 1 / 8 / 0 | 33 / 12 |
 | Highlands | the rest | 1.73 | 1.64, 1.79 | 29 / 170 / 21 | 428 / 52 |
 | Highlands | east-side wind | 0.96 | 0.83, 1.06 | 1 / 1 / 0 | 29 / 10 |
+
+| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
+|---|---|---|---|---|---|
+| coldest third | 49% | 32% | 21% | 1.08 | 207 / 38 |
+| middle | 38% | 15% | 27% | 0.83 | 209 / 46 |
+| mildest third | 29% | 12% | 46% | 0.67 | 197 / 42 |
 
 **The proposal on the mornings it touches.** Steamboat's mildest third is from -5.4 C at 700 mb (coldest: -8.8 and under).
 
@@ -160,6 +172,12 @@ Rules: `research/PLAN.md` section 76. Script: `research/colorado_regrade.py`. To
 | Snowmass | east-side wind | 0.77 | 0.73, 0.83 | 24 / 33 / 12 | 173 / 42 |
 | Highlands | the rest | 0.96 | 0.93, 0.99 | 288 / 497 / 178 | 2126 / 81 |
 | Highlands | east-side wind | 0.59 | 0.56, 0.63 | 24 / 18 / 12 | 160 / 37 |
+
+| Steamboat | Reports above the number | Half again as much or more | Under half | Fell over said | Forecasts / blocks |
+|---|---|---|---|---|---|
+| coldest third | 55% | 33% | 25% | 1.20 | 646 / 70 |
+| middle | 43% | 21% | 32% | 0.98 | 672 / 78 |
+| mildest third | 35% | 18% | 48% | 0.79 | 590 / 74 |
 
 **The proposal on the mornings it touches.** Steamboat's mildest third is from -5.5 C at 700 mb (coldest: -9.3 and under).
 
