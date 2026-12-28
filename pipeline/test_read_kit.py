@@ -415,10 +415,12 @@ BEFORE = "before,setup,2026-12-18 13:50,Alta,2026-12-21,{},how cold it ends,cold
 
 
 def test_a_look_back_comes_before_any_report():
-    """What lookbacks.py prints is in every `start`. A storm due: said on the screen before the browser pages, with the runs we had; a report of its last morning, if logged already, is in no file until `runs`."""
+    """What lookbacks.py prints is in every `start`. A storm due: said on the screen before the browser pages, with the runs we had; no report from its first morning on is in any file until `runs`."""
     with repo() as (near, far):
         def log(rows):
             put(near, {"live/lookbacks.csv": (HERE / "fixtures/day/live/lookbacks.csv").read_text(encoding="utf-8") + rows})
+        checks = rk.read(near, "live/reported_check.csv").rstrip("\n") + "\n"
+        put(near, {"live/reported_check.csv": checks + "".join(f"2026-12-23,{d},alta,9,a page,9,match,x,\n" for d in ("2026-12-20", "2026-12-21"))})
         for update in rk.UPDATES:
             log("")
             screen, files = go("start", update, near)
@@ -435,11 +437,16 @@ def test_a_look_back_comes_before_any_report():
             text = "\n".join(files.values())
             assert "DUE setup, Alta, reports 2026-12-21 to 2026-12-23" in body(files, "look backs, open and due"), update
             assert "2026-12-23,alta,12" not in text and "2026-12-23,alta,12" not in screen, (update, "today's report, before the first half is settled")
+            for day in ("2026-12-21", "2026-12-22"):
+                assert f"\n{day},alta," not in text and f"2026-12-23,{day},alta" not in text, (update, day, "one of the storm's own mornings, its first included")
+            assert "2026-12-20,alta,0" in body(files, "newest morning") and "2026-12-23,2026-12-20,alta" in text, "the morning before the storm is shown"
+            assert "Its reports logged so far were left out" in screen or update == "overnight"
             assert ("LOOK BACK DUE: Alta" in screen) == ("ran read_kit _had 2026-12-18 13:50" in text) == (update != "overnight"), "the morning's work, or that of the one doing the morning's"
             if update == "morning":
                 assert screen.index("### Dispatch first") < screen.index("BEFORE YOU OPEN ANY RESORT REPORT") < screen.index("Then the browser pages")
             files = go("runs", update, near)[1]
-            assert "2026-12-23,alta,12" in body(files, "held back for the look back"), "and nothing is lost"
+            text = body(files, "held back for the look back")
+            assert all(x in text for x in ("2026-12-21,alta,0", "2026-12-22,alta,7", "2026-12-23,alta,12", "2026-12-23,2026-12-21,alta")), "and nothing is lost"
         log(BEFORE.format("2026-12-23") + "after,setup,2026-12-23 10:00,Alta,2026-12-21,2026-12-23,,,,that way,yes,yes,none,fine,opus-5.6/morning\n")
         screen, files = go("start", "afternoon", near)
         assert "LOOK BACK" not in screen and "2026-12-23,alta,12" in "\n".join(files.values()), "settled"

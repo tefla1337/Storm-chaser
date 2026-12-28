@@ -294,8 +294,8 @@ def look_backs(root, today):
 
 
 def held_reports(root, due):
-    """{file: its report rows from the last morning of a storm due a look back}: what fell, not to be seen before its first half is settled."""
-    first, out = min((b["snow_to"] for b in due), default=None), {}
+    """{file: its report rows from the first morning on of a storm due a look back}: what fell, not to be seen before its first half is settled."""
+    first, out = min((b["snow_from"] for b in due), default=None), {}
     for f, col in (("reported", 0), ("reported_check", 1)) if first else ():
         out[f] = [x for x in read(root, f"live/{f}.csv").splitlines() if re.match(r"\d{4}-", x) and (x.split(",") + [""])[col] >= first]
     return {f: rows for f, rows in out.items() if rows}
@@ -390,7 +390,7 @@ def start(update, now, kit, folder, small=False):
                 "Do that wait now, then `python3 pipeline/read_kit.py runs overnight`, then read these files and that command's, all in one message."]
     look = [*(f"LOOK BACK DUE: {b['where']}, reports {b['snow_from']} to {b['snow_to']}." for b in due),
             "Settle its first half (shown, held: live/lookbacks.csv, its header) from the files above NOW, BEFORE YOU OPEN ANY RESORT REPORT."
-            + (f" Its last reports are logged already: they were left out of these files; don't open live/reported.csv, `runs {update}` prints them." if held else ""), ""] if due else []
+            + (f" Its reports logged so far were left out of these files; don't open live/reported.csv, `runs {update}` prints them." if held else ""), ""] if due else []
     out += ["", *listing(kit, files, part="DECISIONS.md, the open logs, ROADMAP.md, TODO.md and every live/*.csv")]
     if update == "afternoon":
         out += ["", *look, *section(kit, "### Wait for the runs")]
