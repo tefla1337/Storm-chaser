@@ -2072,7 +2072,7 @@
        pick {call, name, site, leave, why (only when there is no `read`, or the day is off)}   rival {name, site, say, button, url} or null
        resorts [{site, name, gauge_in, more {"9","12","16"}: [low, high] from `from`, tapers, stake null or {in: [low, high], since}}]; null = not read
          stake: by eye, this morning's reading less last evening's, so since is one time for all ("5:20 pm"); no evening reading: since is that stake's own
-         ("last cleared, noon or 4 pm"). Can't read it: null, and the gauge's number stands there under its own name and hours.
+         (Winter Park's: "4 pm"). Can't read it: null, and the gauge's number stands there under its own name and hours.
        stakes {at: the pictures' time, example: true only when the numbers are made up}
        read [two paragraphs]: the write-up. 80 to 110 words in all, casual, Aybars's voice: plain and direct, a skier talking to a friend; a weather word is fine
          where it's the right one. Why the pick, what fell, what's left and when it quits, where the models split, the drive. Facts only from this page's own

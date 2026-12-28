@@ -318,7 +318,7 @@ def test_the_go_page():
       at("2026-12-23T10:55Z"); out.late = goPage(e);
       at("2026-12-22T10:55Z");
       let x = copy(); x.resorts[1].gauge_in = x.resorts[1].stake = null; delete x.resorts[1].more["9"]; out.gap = goPage(x);
-      x = copy(); x.resorts[1].stake = { in: [3, 5], since: "last cleared, noon or 4 pm" }; delete x.stakes.example; out.stake = goPage(x);
+      x = copy(); x.resorts[1].stake = { in: [3, 5], since: "4 pm" }; delete x.stakes.example; out.stake = goPage(x);
       x = copy(); x.pick.call = "SKIP"; out.off = goPage(x);
       x = copy(); x.pick.why = x.read[0] = "<img src=x>"; x.rival.url = "javascript:alert(1)"; out.safe = goPage(x);
       x = copy(); x.road.day = "2026-12-21"; out.nodrive = goPage(x);
@@ -349,7 +349,7 @@ def test_the_go_page():
     assert "as of 3:55 am" in text("day") and "Leave by 5:15" in text("day")
     assert text("day").count("Not read") == 1 and text("gap").count("Not read") == 3      # the foot's heading; then the stake and the 9 am range too
     assert '2" deeper gauge, since 4 pm Gauges nearby' in " ".join(text("day").split()) and 'Gauges nearby, 4 pm to 3 am: 4", 5", 2" deeper' in text("day") and '4", not read, 2" deeper' in text("gap")
-    assert '3–5"' in text("stake") and "since last cleared, noon or 4 pm" in text("stake") and "Example stakes" in text("day") and "Example stakes" not in text("stake")
+    assert '3–5"' in text("stake") and "since 4 pm" in text("stake") and "Example stakes" in text("day") and "Example stakes" not in text("stake")
     order = [text("day").index(x) for x in ("Leave by", "On the stakes", "still gets the nod", "Still to come", "How it'll ski", "Where to ski", "The drive", "Avalanche danger")]
     said = " ".join(json.loads(example)["read"])
     assert order == sorted(order) and 80 <= len(said.split()) <= 110 and not re.search(r"roads? (is|are) (fine|clear|good)|\bdry\b|report", said, re.I)

@@ -40,7 +40,7 @@ CAMS = {"CO070": ("Copper", "copper", HOST.format("fb469125-f1f3-459f-aeb4-98cb6
         "JHRV": ("Jackson (Raymer)", "jacksonhole-raymer", JACKSON,
                  "Raymer, 9,360 ft, not Rendezvous Bowl. When it is wiped is NOT KNOWN, so say \"on the board\", never \"overnight\" or \"new\". Read the post on the "
                  "right: 2 is its lowest number, a mark every 2 inches")}
-OTHERS = {"CABTP": ("Winter Park", "wiped noon or 4 pm, not settled"), "SCEC2": ("A-Basin", "wiped 5 am"), "SMASS": ("Snowmass and Highlands", "wiped 4 pm"),
+OTHERS = {"CABTP": ("Winter Park", "wiped 4 pm, by the resort's page"), "SCEC2": ("A-Basin", "wiped 5 am"), "SMASS": ("Snowmass and Highlands", "wiped 4 pm"),
           "STORM": ("Steamboat", "wipe not settled, 4 pm or 5 am"), "GTFM": ("Targhee", "wipe not known")}
 
 
