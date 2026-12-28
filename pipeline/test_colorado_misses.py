@@ -82,6 +82,7 @@ same[rs.winter == 2023] = day < 20                                              
 hits = [cm.index(rs, same)[-1, 3], *cm.turned(rs, {"spell": same}, 50)[:, 0, -1, 3]]
 check(np.nanstd(hits) > .02 and turn.shape == (N, 9, 7, 7), "the weather is turned round within a winter, so a spell stays a spell")
 hole = {"x": np.where((rs.place == 3) & (rs.day % 4 == 0), -1, sl["coldest third"])}
+check(np.allclose(cm.over_day([36, 42, 48, 60]), [.125, .25, .375, .25]) and np.allclose(cm.over_day([60, 72, 84]), [.25, .5, .25]), "a day's weather is weighed by time, though the run keeps its first hours closer together")
 check(np.isfinite(cm.turned(rs, hole, 5)[:, 0, 3, -1]).all(), "a resort's morning without weather borrows another's, and doesn't spoil the turn")
 some = [cm.by_luck(q := world(k, luck=.6), cm.slices(q), cm.turned(q, cm.slices(q), N), 60) for k in (1, 2)]
 check(all(0 < a < 6 and b < .4 for a, b in some), "chance alone gives a few leads a page and hardly a steady miss")

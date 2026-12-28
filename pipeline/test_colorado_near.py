@@ -41,7 +41,7 @@ def near(a, b):
 
 # ---------- a small archive: hour h of the 12z run brings h mm, the six hours to hour h of the 06z run h mm ----------
 tmp = pathlib.Path(tempfile.mkdtemp())
-for f in ("blend/asnow1h/12z", "blend/asnow", "hrrr", "storm-ski", "colorado-chart"):
+for f in ("blend/asnow1h/12z", "blend/asnow", "hrrr", "storm-ski", "alta-or-home"):
     (tmp / f).mkdir(parents=True)
 z = lambda run, hour, lead: f"{dt.datetime(run.year, run.month, run.day, hour) + dt.timedelta(hours=lead):%Y-%m-%dT%HZ}"  # noqa: E731
 NBM = ["run_date", "cycle_utc", "site", "lead_start_h", "lead_end_h", "period_h", "valid_start", "valid_end", "asnow", "units", "grid_km"]
@@ -75,11 +75,11 @@ with gzip.open(tmp / "storm-ski/gefs.csv.gz", "wt", newline="") as f:
     w = csv.writer(f)
     w.writerow(["run", "kind", "hour", "CLN", "JHRV", "CABTP", "SCEC2", "STORM"])
     w.writerows([run, k, t, 0, 0, *[v] * 3] for run in (before(WINTER_DAY, 2), before(SUMMER_TIME)) for k, v in (("t", -9), ("u", 9), ("v", 0)) for t in range(6, 133, 6))
-for y in cm.SIX:
-    with gzip.open(tmp / f"colorado-chart/{y}-gefs.csv.gz", "wt", newline="") as f:
+for y, fam in ((y, fam) for y in cm.SIX for fam in ("gefs", "ecmwf")):
+    with gzip.open(tmp / f"alta-or-home/{y}-{fam}.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["issue", "place", "morning", "what", "m0", "m1"])
-        w.writerows([before(WINTER_DAY, 2), p, k, what, 0, v] for p in set(h.FIVE.values()) for k in range(2, 6) for what, v in (("snow", 2 * k), ("water", 99)) if y == 2023)
+        w.writerows([before(WINTER_DAY, 2), p, k, what, 0, v if fam == "gefs" else 50] for p in set(h.FIVE.values()) for k in range(2, 10) for what, v in (("utah", 2 * k), ("water", 99)) if y == 2023)
 
 # ---------- the clock ----------
 n, hr = h.hourly(tmp)

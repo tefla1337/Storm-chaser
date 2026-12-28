@@ -6,16 +6,14 @@ Usage:
     colorado_near.py tries  DATA REPORTS [A|B]                 what the tests can see, on invented reports: whether a report exists, never an amount
     colorado_near.py read   DATA REPORTS OUT.md --reviewed     the one read; every slice also in OUT.csv. No date and no single report leaves
 
-DATA is a research-data checkout (blend/asnow, blend/asnow1h/12z, hrrr, storm-ski, colorado-chart). REPORTS is the private report file, read where it is.
+DATA is a research-data checkout (blend/asnow, blend/asnow1h/12z, hrrr, storm-ski, alta-or-home). REPORTS is the private report file, read where it is.
 
 The clock. A report is the 24 hours to 5 am Mountain: 12Z to 12Z in standard time, 11Z to 11Z in daylight time.
     A, the 12z run of the day before: its hours 1 to 24. In daylight time its hours 1 to 23, so the first of the report's 24 hours is missing: it was over before the run began.
     B, the 06z run: four six-hour periods to 12Z. Past hour 36 there is nothing finer, so in daylight time the 24 hours end an hour late (6 am).
 A missing hour, period or run gives no number: nothing is filled in, and no other run stands in. Where the start is an average, both have to be there.
 """
-import csv
 import datetime as dt
-import gzip
 import pathlib
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -29,6 +27,7 @@ import colorado_misses as cm  # noqa: E402
 import formula_fit as ff  # noqa: E402
 import hrrr_archive_fetch as hf  # noqa: E402
 import hrrr_score as hs  # noqa: E402
+import our_start as o  # noqa: E402
 import replay as rp  # noqa: E402
 
 AT = {"STORM": "R-STEAMBOAT", "CABTP": "R-WINTERPARK", "CO070": "R-COPPER", "SCEC2": "R-ABASIN", "SMASS": "R-SNOWMASS", "HIGH": "R-HIGHLANDS"}
@@ -82,17 +81,10 @@ def ahead(asnow):
     return out
 
 
-def american(data):
-    """The American ensemble's average, water times Utah's ratio at the level of Utah's own chart (colorado-chart/, 00z), mornings 2 to 4 after its date."""
-    out = {}
-    for y in cm.SIX:
-        with gzip.open(data / f"colorado-chart/{y}-gefs.csv.gz", "rt") as h:
-            for issue, place, m, what, *v in csv.reader(h):
-                if what == "snow" and int(m) in LEADS and "" not in v:
-                    d = dt.date.fromisoformat(issue)
-                    for c in (c for c, p in FIVE.items() if p == place):
-                        out[c, d, d + int(m) * cm.D1] = float(np.mean(np.array(v, float))) * cm.LEVEL[place, "gefs"]
-    return out
+def american(data, seasons=cm.SIX, folder=far.FOLDER):
+    """The American ensemble's average, water times Utah's ratio at the level of Utah's own chart (00z), mornings 2 to 4 after its date: stretch C's American, days earlier."""
+    fc = o.load(data, seasons, ("utah",), folder=folder)
+    return {(c, d, d + m * cm.D1): float(v["utah"][m - o.MORNINGS[0]].mean()) * cm.LEVEL[p, "gefs"] for (f, p, d), v in fc.items() if f == "gefs" for c, at in FIVE.items() if at == p for m in LEADS}
 
 
 def load(data, have):

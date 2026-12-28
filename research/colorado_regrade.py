@@ -23,7 +23,7 @@ CODES = list(cm.PLACES)
 
 
 def cells(rs, stretch):
-    """Each row's setup: 0 the rest; at Steamboat 1 the coldest third, 2 the mildest; at Winter Park and A-Basin 3 the windiest; 4 an east-side wind anywhere, not for the next morning."""
+    """Each row's setup: 0 the rest; at Steamboat 1 the coldest third, 2 the mildest; at Winter Park and A-Basin 3 the windiest; 4 an east-side wind anywhere, not for the next morning; 5 no forecast weather, which goes by the resort's one factor."""
     sl, out = cm.slices(rs), np.zeros(len(rs.f), int)
     at = lambda *names: np.isin(rs.place, [CODES.index(c) for c in names])  # noqa: E731
     out[(sl["coldest third"] == 1) & at("STORM")] = 1
@@ -31,6 +31,7 @@ def cells(rs, stretch):
     out[(sl["windiest third"] == 1) & at("CABTP", "SCEC2")] = 3
     if stretch != "A":
         out[sl["east side"] == 1] = 4
+    out[np.isnan(rs.t)] = 5
     return out
 
 
@@ -80,8 +81,8 @@ def table(rs, made, bars, dr):
 
 
 def versions(rs, stretch):
-    cell = cells(rs, stretch)
-    return {NOW: np.ones(len(rs.f)), ONE: factors(rs, np.zeros(len(rs.f), int)), SETUP: factors(rs, cell)}, cell
+    cell, one = cells(rs, stretch), factors(rs, np.zeros(len(rs.f), int))
+    return {NOW: np.ones(len(rs.f)), ONE: one, SETUP: np.where(cell == 5, one, factors(rs, cell))}, cell
 
 
 NAMES = {0: "the rest", 1: "coldest third", 2: "mildest third", 3: "windiest third", 4: "east-side wind"}
@@ -91,7 +92,7 @@ def by_cell(rs, cell):
     """Lines: the factor of each setup from every winter, and what the number says there against what came."""
     L = cm.head("Resort", "Setup", "Factor, all winters", "Lowest and highest without one winter", "6\"+ said / came / both", "Forecasts / blocks")
     b = cm.blocks(rs)
-    for key in np.unique(rs.place * 10 + cell):
+    for key in np.unique((rs.place * 10 + cell)[cell < 5]):
         m = rs.place * 10 + cell == key
         each = np.unique(factors(rs, cell)[m])
         L.append(cm.row(cm.WHERE[key // 10], NAMES[key % 10], f"{(rs.r[m].sum() + HELD) / (rs.f[m].sum() + HELD):.2f}", f"{each.min():.2f}, {each.max():.2f}", " / ".join(map(str, cm.said_came(rs.f[m], rs.r[m], 6))), f"{m.sum()} / {len(np.unique(b[m]))}"))
@@ -104,13 +105,13 @@ def single(st, draws=cm.DRAWS):
 
 
 def sums(n, have, rs, k, draws=cm.DRAWS):
-    """C's totals of 2 and 3 mornings, each morning at its own factor; a morning under 1" stays as it is. The same totals in every version: those the number itself says 3"+."""
+    """C's totals of 2 and 3 mornings, each morning at its own factor; a morning under 1", or the ninth out (a fifth of the totals end on it), stays as it is, so the gain is a little too small here. The same totals in every version: those the number itself says 3"+."""
     day, made = cm.dt.date.fromordinal, {}
     ts, size = far.totals(n.ours, have)
     for name, v in k.items():
         new = dict(n.ours) | {(CODES[p], day(d - lead), day(d)): f * x for p, lead, d, f, x in zip(rs.place, rs.lead, rs.day, rs.f, v)}
         made[name] = np.array([sum(new[CODES[p], day(d - lead), day(d + i)] for i in range(j)) for p, lead, d, j in zip(ts.place, ts.lead, ts.day, size)])
-    return ["## C. Three to eight mornings out, totals of 2 and 3 mornings", "", *table(ts, made, (6, 12), cm.redraws(ts, draws)), ""]
+    return ["## C. Three to eight mornings out, totals of 2 and 3 mornings", "", "A total's ninth morning out, and one under 1\", keeps the plain number in every version.", "", *table(ts, made, (6, 12), cm.redraws(ts, draws)), ""]
 
 
 def read(data, have, out, draws=cm.DRAWS):

@@ -15,7 +15,7 @@ LOCK = dt.date(2026, 7, 1)                                                      
 PLACES = {"STORM": "Steamboat", "CABTP": "Winter Park", "CO070": "Copper Mountain", "SCEC2": "Arapahoe Basin", "SMASS": "Aspen Snowmass", "HIGH": "Aspen Highlands"}
 SHORT = {"STORM": "Steamboat", "CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "SMASS": "Snowmass", "HIGH": "Highlands"}
 WHERE = [*SHORT.values(), "All of them"]
-WEATHER_AT = {"STORM": "STORM", "CABTP": "CABTP", "CO070": "SCEC2", "SCEC2": "SCEC2", "SMASS": "SCEC2", "HIGH": "SCEC2"}      # temperature; storm-ski/gefs.csv.gz: its "SCEC2" is 39.48 N 106.15 W, by Copper
+WEATHER_AT = {"STORM": "STORM", "CABTP": "CABTP", "CO070": "SCEC2", "SCEC2": "CABTP", "SMASS": "SCEC2", "HIGH": "SCEC2"}      # temperature, the nearest point; storm-ski/gefs.csv.gz: its "SCEC2" is 39.48 N 106.15 W, by Copper, 29 km from A-Basin; Berthoud's is 21
 WIND_AT = "STORM"                                                                 # wind, for every resort: at the other two points 700 mb is down in the model's ground and hardly moves
 SIX = tuple(range(2020, 2026))                                                    # winters by the year they start
 WET = 1.0                                                                         # inches forecast: a morning counts from here
@@ -53,6 +53,13 @@ def exists(have):
     return {c: dict.fromkeys(days, np.nan) for c, days in have.items()}
 
 
+def over_day(hours):
+    """Each hour's share of the time they span, for an average: the run keeps every 6 hours at first, then every 12."""
+    half = np.diff(hours) / 2
+    w = np.append(half, 0) + np.append(0, half)
+    return w / w.sum()
+
+
 def weather(data, last=LOCK):
     """f(place, issue date, report morning) -> (t, u, v) forecast at 700 mb over the report's 24 hours (12z to 12z), from the American control run of the issue date, or the day before it; None without one. Temperature is the nearest point's, wind Steamboat's.
     One source for every number, so a slice means the same everywhere, and it is a forecast: what a storm turned out to be never sorts it."""
@@ -66,9 +73,9 @@ def weather(data, last=LOCK):
         for run in (issue, issue - D1):
             if run in runs:
                 end = 24 * (morning - run).days + 12
-                hours = [h for h in {h for _, h in runs[run]} if end - 24 <= h <= end]
+                hours = sorted(h for h in {h for _, h in runs[run]} if end - 24 <= h <= end)
                 if len(hours) >= 2 and max(hours) >= end - 6:
-                    got = tuple(float(np.mean([runs[run][k, h][q] for h in hours])) for k, q in zip("tuv", (WEATHER_AT[place], WIND_AT, WIND_AT)))
+                    got = tuple(float(over_day(hours) @ [runs[run][k, h][q] for h in hours]) for k, q in zip("tuv", (WEATHER_AT[place], WIND_AT, WIND_AT)))
                     if not np.isnan(got).any():
                         return got
         return None
@@ -414,7 +421,7 @@ def section(st, shifts=SHIFTS, draws=DRAWS):
     ys = [j for j, y in enumerate(SIX) if (rs.winter == y).any()]
     years, lo = [f"{SIX[j]}-{(SIX[j] + 1) % 100:02d}" for j in ys], min(a for a, _ in st.sizes.values())
     L = [f"## {st.name}. {st.title}", "", st.number, "",
-         f"**1. The level.** Share of reports above the number in whole inches, a tie counting half, from {lo + .5:.0f}\"+ said; 50% is right. Inches fallen over said, and said, came and both, are beside it and decide nothing.", "",
+         f"**1. The level.** Share of reports above the number in whole inches, a tie counting half, from {lo + .5:.0f}\"+ said; 50% is right. Inches fallen over said, and said, came and both{' (these from 1\"+ said)' if lo < 2 else ''}, are beside it and decide nothing.", "",
          *head("Resort", "Word", "Above (95%)", *years, "Fell over said", *(f"{b}\"+ said / came / both" for b in st.bars), "Forecasts / blocks")]
     for p, name in enumerate(WHERE):
         if v := lev.get(("every size", name)):
