@@ -44,21 +44,21 @@ def recent(data):
         o.WINDOWS = keep
 
 
-def fields(x):
-    """(member, 6 h) of one run at Alta: inches of water, 700 mb temperature C and wind m/s in the middle of each step."""
-    i, mid = list(past.PTS).index("CLN"), np.array(past.WET) - 3
+def fields(x, place="CLN"):
+    """(member, 6 h) of one run at a place: inches of water, 700 mb temperature C and wind m/s in the middle of each step."""
+    i, mid = list(past.PTS).index(place), np.array(past.WET) - 3
     t, u, v = (np.array([np.interp(mid, past.AIR, m) for m in x[k][:, :, i]]) for k in "tuv")
     return x["p"][:, :, i] / 25.4, t, np.hypot(u, v)
 
 
-def ratio_fit(data, runs):
+def ratio_fit(data, runs, place="CLN"):
     """(a, b, c): Utah's published ratio as section 46 rebuilt it on the older winters' heights, from the 700 mb temperature and wind saved for the matches; and how close the two are, on the dates both have. Weighed by water."""
-    a, b, c = o.RATIO["ecmwf", "CLN"]
+    a, b, c = o.RATIO["ecmwf", place]
     rows, mid = [], np.array(past.WET) - 3
     for w in sorted({past.ski.winter(d) for d in runs if past.ski.winter(d) < RECENT}):
-        for (place, d), v in bo.temps(data / "our-start/older", w).items():
-            if place == "CLN" and d in runs:
-                p, t, wind = fields(runs[d])
+        for (at_place, d), v in bo.temps(data / "our-start/older", w).items():
+            if at_place == place and d in runs:
+                p, t, wind = fields(runs[d], place)
                 at = lambda z: np.array([np.interp(mid, bo.HOURS, m) for m in z])          # noqa: E731
                 rows.append(np.stack([p, t, wind, np.clip(a + b * at(v["t"]) + c * at(v["wind"]), 2, 35)], -1).reshape(-1, 4))
     p, t, wind, r = np.concatenate(rows).T
