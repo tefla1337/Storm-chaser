@@ -167,6 +167,23 @@ def test_nothing_in_the_state_file_goes_missing_unnamed():
     assert set(look(text.replace("## Utah (2026-12-23, afternoon)", "## Utah (2026-12-24)"))) == {"colorado", "wyoming", "notes", "odd"}, "one wrong date hides one state"
 
 
+def test_the_early_checks_sentence_keeps_the_kept_days():
+    """An early check puts its sentence in Overall's first paragraph, under the days line: the evening's words otherwise, so the evening's split stays."""
+    told = "## Overall (2026-12-23)\n<!-- days: 2026-12-23 to 2026-12-24 -->\nSnow.\n"
+    d, seen = folder(states=STATES, overview=told), []
+    logs(d)
+    subprocess.run(["git", "-C", str(d), "init", "-q"], check=True)
+    u = json.loads(su.save(d, NOW - dt.timedelta(hours=9), None).read_text(encoding="utf-8"))
+    assert u["overview"]["overall"] == "Snow." and u["overview"]["story"] == [{"from": "2026-12-23", "to": "2026-12-24", "hangs": False, "text": "Snow."}]
+    real = su.day_split.add
+    try:
+        su.day_split.add = lambda *a, keep=False, **k: seen.append(keep) or real(*a, keep=keep, **k)
+        (d / "live" / "overview.md").write_text(told.replace("Snow.", "**Wednesday 3:50 am:** go. Snow."), encoding="utf-8")
+        assert su.snapshot(d, NOW, None)["overview"]["story"][0]["text"] == "**Wednesday 3:50 am:** go. Snow." and seen == [True]
+    finally:
+        su.day_split.add = real
+
+
 def test_words_nobody_saved_are_not_given_an_older_time():
     d = folder(states=STATES, overview="## Overall (2026-12-23)\nMorning.\n")
     logs(d)
