@@ -13,6 +13,10 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-28
+- The faster storm maps go live on all seven maps, after the ski plan change (Dec 27, "Yes", to "put the faster maps live tomorrow, after the ski plan change?"). Full detail comes in about a quarter of the time on a computer and half on their iPhone; plans and numbers are the same. → branch `storm-maps`, `make/look/squares/README.md`; PR 349
+- Steamboat's Why says, two to eight mornings out, when a storm looks mild (past ones often fell short) or cold (past ones more often beat the number); no number, range or call moves (decision card, "Yes, add the sentence"). → `m23`; `playbook/model-trust.md`, "Steamboat: a mild storm tends to fall short of the number"; PR 359
+
 ## 2026-12-27
 - Our number is cut when an east wind is forecast (decision card, "Yes, cut it in an east wind", then "contingent on the Pr Passing review"). The card asked for half at Winter Park, Copper and A-Basin and six tenths at Highlands, two to eight mornings out. Three review rounds left half of the ensembles' number at Winter Park, three to eight out, where the ensemble's average wind is east; the other three lean low in words, and NBM isn't cut. → `m22`; `playbook/model-trust.md`, "East wind: half of the ensembles' number at Winter Park"; `research/PLAN.md` §76
 - The new app (v2) goes on the live site beside today's app, at `v2.html`; the page people open stays today's. Launching it, by changing `NEW_APP` to `front`, is a separate yes (decision card, "Yes, put it beside today's"). → `.github/workflows/app.yml`; `v2/make/README.md`, "On the live site"; PR 351

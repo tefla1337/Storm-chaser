@@ -18,6 +18,11 @@ const [OUT, ...only] = process.argv.slice(2),
       [k, r] = m.split(":"),
       p = await b.newPage({ viewport: { width: 780, height: 416 }, deviceScaleFactor: 1.6 });
     await p.route("**/blank", (q) => q.fulfill({ contentType: "text/html", body: `<style>body{margin:0}iframe{width:780px;height:416px;border:0}</style><iframe id="f"></iframe>` }));
+    /* Without a graphics card a frame takes seconds, and the map asks for the next one at once, which leaves no time to load. One frame in 0.7 s halves the wait; words and picture come out the same. */
+    await p.addInitScript(() => {
+      const frame = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (f) => setTimeout(() => frame(f), 700);
+    });
     let busy = 0;
     p.on("request", () => busy++);
     p.on("requestfinished", () => busy--);
@@ -46,18 +51,18 @@ const [OUT, ...only] = process.argv.slice(2),
             setTimeout(() => done(got), 9000);
           });
           f.src = `/maps/stage.html?${new URLSearchParams({ m, show: "snow", at })}`;
-          setTimeout(() => no(Error(`${m}: no plan in 3 minutes`)), 180000);
+          setTimeout(() => no(Error(`${m}: no plan in 5 minutes`)), 300000);
         }),
       [m, Date.parse(app.made) + 6e4, new Date(Date.parse(app.made) + 3 * 36e5).toISOString().slice(0, 10)], // from 2 pm the first day worth a picture is tomorrow
     );
-    await p.waitForFunction(() => document.getElementById("f").contentWindow.TREES.shown > 0, null, { polling: 1000, timeout: 180000 }); // the trees come last, and a picture without them looks right enough to miss
+    await p.waitForFunction(() => document.getElementById("f").contentWindow.TREES.shown > 0, null, { polling: 1000, timeout: 300000 }); // the trees come last, and a picture without them looks right enough to miss
     for (let calm = 0; calm < 3; calm = busy ? 0 : calm + 1) await p.waitForTimeout(1000); // the trees' own pictures and the finer ground
     await p.evaluate(async () => {
       const w = document.getElementById("f").contentWindow;
       for (let i = 0; i < 6; i++) await new Promise((k) => w.requestAnimationFrame(k)); // everything that has come is drawn within a few frames
     });
     await p.evaluate(() => (document.getElementById("f").contentWindow.requestAnimationFrame = () => 0)); // drawing on and on, without a graphics card, leaves no time for the picture
-    await p.screenshot({ path: `${OUT}/day-${slug}.png` });
+    await p.screenshot({ path: `${OUT}/day-${slug}.png`, timeout: 120000 });
     await p.close();
     const areas = data[k].areas.filter((a) => !r || a.n.startsWith(r + ": ")),
       B = bands.maps[k],
