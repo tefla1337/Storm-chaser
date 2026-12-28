@@ -65,7 +65,7 @@ def repo(watch=True, words="2026-12-23", inputs="", old=()):
         shutil.copytree(HERE / "fixtures" / "day" / "live", far / "live")
         stub = 'import pathlib, sys\nsys.stdout.reconfigure(encoding="utf-8")\nprint("ran", pathlib.Path(__file__).stem, *sys.argv[1:], "\\u2013")\n'
         put(far, {f"pipeline/{x}.py": stub for x in STUBS})
-        for x in ("SCAN.md", "RARITY.md", "experts.json", "lookbacks.py"):
+        for x in ("SCAN.md", "RARITY.md", "experts.json", "lookbacks.py", "considering.py"):
             shutil.copy(HERE / x, far / "pipeline" / x)
         shutil.copy(HERE.parent / "ROADMAP.md", far)
         put(far, {f"playbook/{x}.md": f"card {x}" for x in ("decide", "patterns", "method", "chase-rules", "model-trust", "sites/alta-snowbird", "sites/colorado-local", "sites/jackson")})
