@@ -359,16 +359,29 @@ const ATLAS = (() => {
     if (!P.length) return `<section class="band panel"><h2>Where to ski</h2><p>The plan for a day on the hill follows the hourly forecast, so it comes a day or two ahead.</p></section>`;
     return `<section class="band panel a-tease"><h2>Where to ski ${wd(P[0][1][0]) ? day(P[0][1][0]).toLocaleDateString("en-US", { weekday: "long" }) : ""}</h2><div class="${P.length > 1 ? "two" : "one"}">${P.map(([p, [, x]]) => `<div class="t1"><a href="#map-${p.slug}" class="pic"><img src="assets/day-${p.slug}.webp" alt="${esc(p.name)} from the air, with the areas numbered in the order to ski them" width="1200" height="640" loading="lazy"></a><div>${P.length > 1 ? `<h3>${esc(p.name)}</h3>` : ""}<p>${esc(x.say)}</p><ol>${order1(x).filter((q) => !q.no).slice(0, x.first ? 4 : 3).map((q) => `<li><i${q.tree ? ' class="t"' : ` style="background:${esc(q.color)}"`}></i><b>${esc(listed((q.areas.some((a) => !a.hope) ? q.areas.filter((a) => !a.hope) : q.areas).slice(0, 2).map((a) => a.n)))}</b> <span>${esc(q.name)}${q.areas.every((a) => a.hope) ? ", if the resort opens it" : ""}</span></li>`).join("")}</ol><a class="btn" href="#map-${p.slug}">${STILL() ? "See the whole plan" : "Go through the day on the map"}</a></div></div>`).join("")}</div></section>`;
   }
+  /* Snow at a height against the rest of the mountain, by the storm maps' own rule (rise() on their page): straight lines between measured heights and flat above the
+     last where a mountain has a curve (pipeline/app_bands.json: Jackson), a steady rate elsewhere. */
+  const rise = ({ curve: c, g, ref }) =>
+    c
+      ? (ft) => {
+          let i = 1;
+          while (i < c.length - 1 && ft > c[i][0]) i++;
+          const [a, p] = c[i - 1],
+            [b, q] = c[i];
+          return Math.max(0.2, p + ((q - p) * (Math.min(ft, c.at(-1)[0]) - a)) / (b - a));
+        }
+      : (ft) => Math.min(1.6, Math.max(0.4, 1 + (g * (ft - ref)) / 1000));
   /* Our number is for the stake. What that makes at the lowest and highest lifts, by how much more that mountain usually gets with height. */
   function height(site, calls) {
     const p = places(site)[0],
       F = SKIDAY?.[p.slug],
       [inches, dates] = calls.sort((a, b) => b[0] - a[0])[0] || [0];
     if (!F?.g || inches < 3) return "";
-    const E = (x) => Math.min(1.6, Math.max(0.4, 1 + (F.g * (x - F.ref)) / 1000)),
+    const E = rise(F),
       at = (x) => Math.round((inches * E(x)) / E(F.stake)),
-      [lo, hi] = [at(F.base), at(F.top)];
-    return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at ${site === "SMASS" ? "Snowmass's" : "the"} stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft)${F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`}.</p>`;
+      [lo, hi] = [at(F.base), at(F.top)],
+      above = F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : hi === Math.round(inches) ? ` and about the same <b>${hi}"</b> at the top (${ft(F.top)} ft)` : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`;
+    return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at ${site === "SMASS" ? "Snowmass's" : "the"} stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft)${above}.</p>`;
   }
   /* The way in: straight to the day's plan when there is one (for a trip, one that falls inside it), else the bare ground */
   function doors(site, name, from = "", last = "9") {

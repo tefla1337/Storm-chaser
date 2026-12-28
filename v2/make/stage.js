@@ -25,7 +25,7 @@ const STAGE = (() => {
       n = w * h,
       k = BD.ends.findIndex((e) => Date.parse(e) == Date.parse(snow.end)),
       wind = k >= 0 && B.wind[k],
-      E = (ft) => Math.min(1.6, Math.max(0.4, 1 + (B.g * (ft - B.ref)) / 1000)),
+      E = rise(B), // the map's own snow by height, with Jackson's measured curve
       ms = k < 0 ? [] : runOf("avg", k) ? THREE_ : runOf("nbm", k) ? ["nbm"] : [],
       L = ms.map((m) => given(m, k, ms.length > 1)[0].map((p) => [p[0], p[1], p[3] / E(p[2]) / ms.length])),
       C = 10,
