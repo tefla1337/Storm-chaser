@@ -1,0 +1,208 @@
+stretch,kind,what,where,value,low,high,chance_alone,chance_any,w2020,w2021,w2022,w2023,w2024,w2025,winters_same_way,n,blocks,word
+A,level,every size,Steamboat,0.323,0.268,0.384,,,,,0.352,0.436,0.254,0.211,,223,60,Runs high
+A,level,every size,Winter Park,0.641,0.577,0.705,,,,,0.714,0.615,0.667,0.500,,160,64,Not settled
+A,level,every size,Copper,0.516,0.451,0.579,,,,,0.543,0.500,0.598,0.379,,161,61,About right
+A,level,every size,A-Basin,0.365,0.293,0.439,,,,,0.390,0.338,0.394,0.312,,171,66,Runs high
+A,level,every size,Snowmass,0.665,0.601,0.730,,,,,0.680,0.614,0.641,0.740,,142,51,Runs low
+A,level,every size,Highlands,0.720,0.636,0.803,,,,,0.722,0.742,0.812,0.556,,118,45,Runs low
+A,level,every size,All of them,0.512,0.473,0.550,,,,,0.550,0.527,0.514,0.420,,975,71,About right
+A,level,"2""",Steamboat,0.490,0.364,0.606,,,,,0.375,0.643,0.542,0.350,,48,37,Not settled
+A,level,"2""",Winter Park,0.691,0.568,0.811,,,,,0.750,,0.750,,,47,33,Not settled
+A,level,"2""",Copper,0.612,0.500,0.720,,,,,0.667,0.583,0.714,,,49,38,Not settled
+A,level,"2""",A-Basin,0.448,0.336,0.559,,,,,0.553,0.545,0.353,0.318,,58,41,Not settled
+A,level,"2""",Snowmass,0.784,0.662,0.894,,,,,0.711,0.917,,,,44,31,Not settled
+A,level,"2""",Highlands,0.788,0.628,0.922,,,,,0.633,,,,,33,25,Not settled
+A,level,"2""",All of them,0.618,0.549,0.684,,,,,0.632,0.715,0.632,0.420,,279,65,Not settled
+A,level,"3 to 5""",Steamboat,0.364,0.244,0.488,,,,,0.484,0.375,0.333,0.115,,81,48,Runs high
+A,level,"3 to 5""",Winter Park,0.658,0.581,0.742,,,,,0.771,0.529,0.688,0.571,,79,47,Runs low
+A,level,"3 to 5""",Copper,0.513,0.422,0.612,,,,,0.520,0.478,0.600,0.467,,78,47,Not settled
+A,level,"3 to 5""",A-Basin,0.357,0.253,0.468,,,,,0.304,0.269,0.500,0.308,,77,48,Not settled
+A,level,"3 to 5""",Snowmass,0.639,0.543,0.736,,,,,0.587,0.500,0.722,0.833,,72,44,Not settled
+A,level,"3 to 5""",Highlands,0.692,0.594,0.792,,,,,0.717,0.750,0.650,,,60,36,Runs low
+A,level,"3 to 5""",All of them,0.529,0.477,0.587,,,,,0.552,0.495,0.572,0.467,,447,69,About right
+A,level,"6""+",Steamboat,0.202,0.131,0.278,,,,,0.196,0.360,0.058,0.200,,94,44,Runs high
+A,level,"6""+",Winter Park,0.529,0.378,0.670,,,,,,0.600,,,,34,25,Not settled
+A,level,"6""+",Copper,0.382,0.224,0.540,,,,,,,0.458,,,34,29,Not settled
+A,level,"6""+",A-Basin,0.250,0.106,0.393,,,,,,0.231,0.250,,,36,26,Not settled
+A,level,"6""+",Snowmass,0.538,0.371,0.711,,,,,,,,,,26,21,Not settled
+A,level,"6""+",Highlands,0.700,0.521,0.870,,,,,,,,,,25,20,Not settled
+A,level,"6""+",All of them,0.363,0.309,0.419,,,,,0.393,0.400,0.318,0.347,,249,54,Runs high
+A,slice,coldest third,All of them,1.092,1.004,1.188,0.064,0.950,,,1.102,1.077,1.115,1.053,4,369,42,Not shown
+A,slice,coldest third,Steamboat,1.393,1.243,1.586,0.001,0.007,,,1.304,1.354,1.497,2.073,4,83,33,Steady miss
+A,slice,coldest third,Winter Park,0.994,0.814,1.198,0.995,1.000,,,1.112,0.927,0.848,1.142,2,60,34,Not shown
+A,slice,coldest third,Copper,0.953,0.790,1.165,0.704,1.000,,,0.891,0.953,1.143,0.752,3,61,34,Not shown
+A,slice,coldest third,A-Basin,0.830,0.647,1.019,0.081,0.964,,,0.725,1.072,0.670,0.837,3,59,34,Not shown
+A,slice,coldest third,Snowmass,1.179,0.981,1.464,0.074,0.964,,,1.150,1.172,1.396,1.029,4,56,31,Not shown
+A,slice,coldest third,Highlands,1.040,0.894,1.257,0.719,1.000,,,1.173,0.916,1.020,0.887,2,50,27,Not shown
+A,slice,mildest third,All of them,0.844,0.741,0.945,0.001,0.101,,,0.893,0.915,0.821,0.749,4,369,51,Lead
+A,slice,mildest third,Steamboat,0.782,0.654,0.905,0.003,0.130,,,0.861,0.907,0.660,0.716,4,83,42,Lead
+A,slice,mildest third,Winter Park,0.759,0.589,0.944,0.016,0.450,,,0.637,0.827,0.799,0.727,4,60,40,Lead
+A,slice,mildest third,Copper,0.902,0.754,1.050,0.216,1.000,,,1.044,0.850,0.957,0.790,3,61,41,Not shown
+A,slice,mildest third,A-Basin,0.882,0.697,1.103,0.191,1.000,,,1.249,0.783,0.993,0.696,3,59,38,Not shown
+A,slice,mildest third,Snowmass,0.825,0.669,0.977,0.028,0.788,,,0.779,0.995,0.726,0.833,4,56,35,Lead
+A,slice,mildest third,Highlands,0.976,0.767,1.190,0.889,1.000,,,1.007,1.114,0.907,0.742,2,50,34,Not shown
+A,slice,windiest third,All of them,1.003,0.902,1.083,0.951,1.000,,,0.980,0.975,1.039,1.033,2,369,47,Not shown
+A,slice,windiest third,Steamboat,0.810,0.707,0.913,0.000,0.076,,,0.840,0.777,0.801,0.843,4,83,40,Lead
+A,slice,windiest third,Winter Park,1.133,0.894,1.343,0.223,1.000,,,1.032,1.147,1.329,0.975,3,60,37,Not shown
+A,slice,windiest third,Copper,1.114,0.877,1.338,0.268,1.000,,,1.096,1.288,1.132,0.862,3,61,37,Not shown
+A,slice,windiest third,A-Basin,1.232,1.018,1.444,0.038,0.838,,,1.210,1.099,1.309,1.329,4,59,36,Lead
+A,slice,windiest third,Snowmass,0.845,0.713,0.983,0.091,0.976,,,0.779,0.786,0.818,1.118,3,56,33,Not shown
+A,slice,windiest third,Highlands,1.078,0.914,1.258,0.357,1.000,,,1.249,0.910,0.941,1.462,2,50,29,Not shown
+A,slice,southwest side,All of them,0.948,0.874,1.025,0.324,1.000,,,0.919,1.060,0.979,0.842,3,350,46,Not shown
+A,slice,southwest side,Steamboat,0.974,0.838,1.124,0.708,1.000,,,0.911,1.089,0.974,1.024,2,81,38,Not shown
+A,slice,southwest side,Winter Park,0.937,0.777,1.149,0.522,1.000,,,0.856,1.230,1.046,0.518,2,56,36,Not shown
+A,slice,southwest side,Copper,0.872,0.738,1.026,0.154,1.000,,,0.898,0.930,0.833,0.811,4,58,32,Not shown
+A,slice,southwest side,A-Basin,1.006,0.827,1.218,0.880,1.000,,,0.880,0.957,1.411,0.707,1,55,33,Not shown
+A,slice,southwest side,Snowmass,0.867,0.708,1.021,0.150,1.000,,,0.848,1.011,0.753,0.894,3,53,31,Not shown
+A,slice,southwest side,Highlands,1.059,0.834,1.290,0.502,1.000,,,1.121,1.092,0.929,0.942,2,47,29,Not shown
+A,slice,northwest side,All of them,1.108,1.008,1.232,0.058,0.939,,,1.207,1.146,1.033,1.018,4,350,49,Not shown
+A,slice,northwest side,Steamboat,1.298,1.105,1.536,0.000,0.023,,,1.508,1.217,1.282,1.106,4,81,45,Steady miss
+A,slice,northwest side,Winter Park,1.148,0.931,1.366,0.226,1.000,,,1.312,1.304,0.886,1.028,3,56,39,Not shown
+A,slice,northwest side,Copper,1.152,0.981,1.378,0.166,1.000,,,1.413,1.168,1.062,1.013,4,58,40,Not shown
+A,slice,northwest side,A-Basin,0.848,0.690,1.042,0.113,0.993,,,1.074,0.948,0.637,0.945,3,55,36,Not shown
+A,slice,northwest side,Snowmass,1.079,0.898,1.307,0.401,1.000,,,1.018,1.040,1.159,1.125,4,53,36,Not shown
+A,slice,northwest side,Highlands,1.017,0.840,1.241,0.875,1.000,,,0.865,1.065,1.174,0.877,2,47,31,Not shown
+A,slice,east side,All of them,0.727,0.446,0.993,0.009,0.182,,,0.574,0.691,0.425,1.157,3,58,12,Not shown
+A,slice,November and December,All of them,0.995,0.899,1.093,0.918,1.000,,,1.053,1.019,0.984,0.900,2,314,25,Not shown
+A,slice,November and December,Steamboat,0.942,0.768,1.145,0.482,1.000,,,1.049,1.299,0.815,0.637,2,68,20,Not shown
+A,slice,November and December,Winter Park,1.071,0.867,1.288,0.506,1.000,,,1.075,1.304,0.928,1.033,3,52,22,Not shown
+A,slice,November and December,Copper,1.037,0.850,1.271,0.659,1.000,,,0.977,0.773,1.122,1.181,2,51,21,Not shown
+A,slice,November and December,A-Basin,1.000,0.815,1.227,0.969,1.000,,,1.451,0.742,0.960,0.779,3,59,22,Not shown
+A,slice,November and December,Snowmass,1.027,0.828,1.228,0.650,1.000,,,1.035,0.918,1.126,0.993,2,45,16,Not shown
+A,slice,November and December,Highlands,0.894,0.725,1.108,0.206,1.000,,,0.868,0.764,0.995,1.052,3,39,15,Not shown
+A,slice,January and February,All of them,1.072,0.953,1.197,0.106,0.993,,,0.940,1.094,1.254,1.022,3,453,26,Not shown
+A,slice,January and February,Steamboat,1.099,0.921,1.312,0.196,1.000,,,0.983,0.911,1.317,1.704,2,105,26,Not shown
+A,slice,January and February,Winter Park,1.010,0.792,1.242,0.892,1.000,,,0.828,1.106,1.278,0.692,2,71,23,Not shown
+A,slice,January and February,Copper,1.093,0.901,1.301,0.132,0.999,,,1.046,1.159,1.255,0.804,3,73,25,Not shown
+A,slice,January and February,A-Basin,1.157,0.918,1.406,0.072,0.964,,,0.828,1.388,1.349,1.034,3,74,25,Not shown
+A,slice,January and February,Snowmass,0.972,0.829,1.182,0.766,1.000,,,0.873,1.088,1.075,0.918,2,65,22,Not shown
+A,slice,January and February,Highlands,1.130,0.940,1.411,0.152,1.000,,,1.043,1.193,1.190,1.116,4,65,22,Not shown
+A,slice,March and April,All of them,0.922,0.819,1.023,0.121,0.995,,,1.017,0.884,0.804,1.086,2,391,26,Not shown
+A,slice,March and April,Steamboat,0.893,0.761,1.021,0.204,1.000,,,0.974,0.885,0.848,0.789,4,74,19,Not shown
+A,slice,March and April,Winter Park,0.904,0.719,1.146,0.421,1.000,,,1.048,0.727,0.811,1.357,2,71,24,Not shown
+A,slice,March and April,Copper,0.914,0.763,1.113,0.147,0.999,,,0.972,0.979,0.703,1.179,3,74,25,Not shown
+A,slice,March and April,A-Basin,0.842,0.692,1.034,0.091,0.984,,,0.840,0.814,0.741,1.171,3,69,25,Not shown
+A,slice,March and April,Snowmass,0.996,0.798,1.198,0.946,1.000,,,1.131,0.958,0.832,1.139,2,57,18,Not shown
+A,slice,March and April,Highlands,0.994,0.771,1.174,0.895,1.000,,,1.116,1.036,0.911,0.645,2,46,15,Not shown
+A,slice,mild beside cold,All of them,0.818,0.721,0.922,0.003,,,,0.861,0.872,0.786,0.753,4,369,51,Alta's pattern
+A,slice,mild beside cold,Steamboat,0.660,0.553,0.784,0.000,,,,0.807,0.774,0.608,0.500,4,83,42,Alta's pattern
+A,slice,mild beside cold,Winter Park,0.790,0.602,1.018,0.060,,,,0.627,0.892,0.874,0.721,4,60,40,Not shown
+A,slice,mild beside cold,Copper,0.918,0.749,1.123,0.256,,,,1.030,0.865,0.826,1.068,2,61,41,Not shown
+A,slice,mild beside cold,A-Basin,1.019,0.811,1.326,0.583,,,,1.450,0.846,1.224,0.799,2,59,38,Not shown
+A,slice,mild beside cold,Snowmass,0.758,0.568,0.957,0.006,,,,0.778,0.811,0.576,0.965,4,56,35,Alta's pattern
+A,slice,mild beside cold,Highlands,0.957,0.751,1.169,0.427,,,,0.890,1.080,0.916,0.916,3,50,34,Not shown
+B,level,every size,Steamboat,0.388,0.336,0.443,,,,,0.503,0.436,0.289,0.305,,687,60,Not settled
+B,level,every size,Winter Park,0.482,0.426,0.537,,,,,0.572,0.451,0.482,0.404,,576,68,About right
+B,level,every size,Copper,0.514,0.452,0.573,,,,,0.557,0.504,0.527,0.457,,518,69,About right
+B,level,every size,A-Basin,0.381,0.317,0.443,,,,,0.462,0.415,0.407,0.233,,510,68,Runs high
+B,level,every size,Snowmass,0.694,0.636,0.755,,,,,0.702,0.634,0.681,0.804,,373,56,Runs low
+B,level,every size,Highlands,0.726,0.670,0.777,,,,,0.680,0.745,0.816,0.663,,341,51,Runs low
+B,level,every size,All of them,0.503,0.466,0.538,,,,,0.574,0.510,0.484,0.415,,3005,74,About right
+B,level,"2""",Steamboat,0.432,0.344,0.518,,,,,0.526,0.545,0.333,0.312,,140,54,Not settled
+B,level,"2""",Winter Park,0.558,0.488,0.631,,,,,0.685,0.438,0.529,0.500,,206,61,Not settled
+B,level,"2""",Copper,0.534,0.448,0.617,,,,,0.615,0.538,0.490,0.447,,205,67,Not settled
+B,level,"2""",A-Basin,0.466,0.379,0.545,,,,,0.582,0.413,0.500,0.300,,219,65,Not settled
+B,level,"2""",Snowmass,0.683,0.613,0.751,,,,,0.625,0.703,0.685,0.741,,150,51,Runs low
+B,level,"2""",Highlands,0.699,0.610,0.775,,,,,0.628,0.750,0.756,0.636,,136,47,Runs low
+B,level,"2""",All of them,0.554,0.497,0.604,,,,,0.616,0.552,0.548,0.462,,1056,74,Not settled
+B,level,"3 to 5""",Steamboat,0.459,0.393,0.528,,,,,0.613,0.492,0.361,0.310,,295,60,Not settled
+B,level,"3 to 5""",Winter Park,0.475,0.399,0.550,,,,,0.516,0.471,0.547,0.333,,260,61,Not settled
+B,level,"3 to 5""",Copper,0.492,0.407,0.576,,,,,0.492,0.462,0.529,0.474,,239,59,About right
+B,level,"3 to 5""",A-Basin,0.322,0.240,0.402,,,,,0.326,0.420,0.364,0.194,,225,61,Runs high
+B,level,"3 to 5""",Snowmass,0.721,0.624,0.811,,,,,0.728,0.677,0.641,0.917,,190,43,Runs low
+B,level,"3 to 5""",Highlands,0.769,0.681,0.853,,,,,0.715,0.793,0.855,0.789,,175,39,Runs low
+B,level,"3 to 5""",All of them,0.521,0.474,0.563,,,,,0.592,0.541,0.504,0.409,,1384,72,About right
+B,level,"6""+",Steamboat,0.280,0.206,0.362,,,,,0.307,0.340,0.195,0.291,,252,48,Runs high
+B,level,"6""+",Winter Park,0.355,0.245,0.472,,,,,0.100,0.433,0.289,0.441,,110,36,Runs high
+B,level,"6""+",Copper,0.534,0.364,0.709,,,,,,0.517,0.586,,,74,31,Not settled
+B,level,"6""+",A-Basin,0.303,0.162,0.452,,,,,,0.409,0.300,0.182,,66,27,Runs high
+B,level,"6""+",Snowmass,0.591,0.361,0.810,,,,,,0.250,,,,33,20,Not settled
+B,level,"6""+",Highlands,0.600,0.382,0.816,,,,,,0.542,,,,30,19,Not settled
+B,level,"6""+",All of them,0.365,0.306,0.427,,,,,0.353,0.403,0.348,0.333,,565,60,Runs high
+B,level,2 mornings out,Steamboat,0.335,0.279,0.396,,,,,0.393,0.431,0.230,0.265,,245,59,Runs high
+B,level,2 mornings out,Winter Park,0.517,0.445,0.588,,,,,0.627,0.522,0.471,0.403,,179,66,About right
+B,level,2 mornings out,Copper,0.540,0.470,0.611,,,,,0.587,0.439,0.633,0.469,,164,65,Not settled
+B,level,2 mornings out,A-Basin,0.415,0.344,0.483,,,,,0.521,0.487,0.392,0.244,,177,67,Not settled
+B,level,2 mornings out,Snowmass,0.722,0.661,0.786,,,,,0.740,0.672,0.697,0.795,,135,50,Runs low
+B,level,2 mornings out,Highlands,0.714,0.642,0.784,,,,,0.677,0.742,0.846,0.579,,124,45,Runs low
+B,level,2 mornings out,All of them,0.510,0.471,0.549,,,,,0.574,0.528,0.491,0.409,,1024,73,About right
+B,level,3 mornings out,Steamboat,0.470,0.405,0.536,,,,,0.640,0.482,0.369,0.375,,219,58,About right
+B,level,3 mornings out,Winter Park,0.490,0.426,0.550,,,,,0.570,0.445,0.500,0.429,,196,65,About right
+B,level,3 mornings out,Copper,0.541,0.465,0.617,,,,,0.557,0.571,0.529,0.500,,169,67,Not settled
+B,level,3 mornings out,A-Basin,0.380,0.303,0.454,,,,,0.461,0.417,0.406,0.222,,163,62,Runs high
+B,level,3 mornings out,Snowmass,0.703,0.622,0.788,,,,,0.679,0.641,0.694,0.929,,116,44,Runs low
+B,level,3 mornings out,Highlands,0.762,0.695,0.830,,,,,0.667,0.758,0.846,0.909,,107,41,Runs low
+B,level,3 mornings out,All of them,0.531,0.489,0.571,,,,,0.597,0.534,0.511,0.458,,970,71,About right
+B,level,4 mornings out,Steamboat,0.365,0.302,0.431,,,,,0.509,0.397,0.266,0.284,,223,57,Not settled
+B,level,4 mornings out,Winter Park,0.443,0.382,0.509,,,,,0.511,0.402,0.474,0.382,,201,63,Not settled
+B,level,4 mornings out,Copper,0.468,0.399,0.532,,,,,0.524,0.500,0.433,0.415,,185,64,Not settled
+B,level,4 mornings out,A-Basin,0.347,0.274,0.417,,,,,0.375,0.349,0.423,0.233,,170,62,Runs high
+B,level,4 mornings out,Snowmass,0.656,0.585,0.732,,,,,0.679,0.591,0.650,0.725,,122,50,Runs low
+B,level,4 mornings out,Highlands,0.705,0.627,0.778,,,,,0.697,0.734,0.750,0.594,,110,45,Runs low
+B,level,4 mornings out,All of them,0.468,0.422,0.512,,,,,0.550,0.471,0.452,0.386,,1011,70,About right
+B,slice,coldest third,All of them,1.065,0.950,1.198,0.303,1.000,,,1.021,1.085,1.060,1.182,4,570,47,Not shown
+B,slice,coldest third,Steamboat,1.366,1.166,1.646,0.001,0.073,,,1.160,1.460,1.464,1.923,4,125,44,Lead
+B,slice,coldest third,Winter Park,0.985,0.819,1.155,0.975,1.000,,,1.041,1.070,0.799,0.993,2,100,41,Not shown
+B,slice,coldest third,Copper,1.030,0.858,1.200,0.737,1.000,,,0.941,1.056,1.107,1.053,3,100,40,Not shown
+B,slice,coldest third,A-Basin,0.752,0.575,0.940,0.016,0.528,,,0.799,0.896,0.530,0.764,4,89,39,Lead
+B,slice,coldest third,Snowmass,1.094,0.913,1.336,0.419,1.000,,,1.012,0.961,1.454,1.352,3,82,35,Not shown
+B,slice,coldest third,Highlands,1.016,0.841,1.251,0.889,1.000,,,1.017,0.908,1.234,1.136,3,74,31,Not shown
+B,slice,mildest third,All of them,0.857,0.714,0.999,0.017,0.566,,,1.097,0.868,0.850,0.678,3,562,56,Not shown
+B,slice,mildest third,Steamboat,0.669,0.525,0.831,0.000,0.008,,,0.949,0.626,0.648,0.571,4,120,48,Steady miss
+B,slice,mildest third,Winter Park,0.773,0.597,0.975,0.028,0.714,,,1.007,0.789,0.804,0.610,3,104,48,Not shown
+B,slice,mildest third,Copper,0.858,0.665,1.057,0.158,1.000,,,1.167,0.839,1.014,0.613,2,96,46,Not shown
+B,slice,mildest third,A-Basin,1.058,0.796,1.380,0.732,1.000,,,1.414,1.103,1.082,0.848,3,90,45,Not shown
+B,slice,mildest third,Snowmass,0.924,0.740,1.094,0.404,1.000,,,1.081,1.033,0.809,0.781,2,80,42,Not shown
+B,slice,mildest third,Highlands,1.014,0.817,1.206,0.886,1.000,,,1.154,1.077,0.850,0.878,2,72,39,Not shown
+B,slice,windiest third,All of them,1.041,0.908,1.177,0.589,1.000,,,0.966,0.982,1.109,1.118,2,604,52,Not shown
+B,slice,windiest third,Steamboat,0.795,0.667,0.943,0.033,0.756,,,0.646,0.736,0.899,0.947,4,128,44,Lead
+B,slice,windiest third,Winter Park,1.343,1.112,1.594,0.009,0.411,,,1.226,1.486,1.420,1.158,4,112,48,Lead
+B,slice,windiest third,Copper,1.045,0.842,1.276,0.649,1.000,,,0.857,1.137,1.026,1.114,3,103,44,Not shown
+B,slice,windiest third,A-Basin,1.318,1.051,1.633,0.016,0.448,,,1.163,1.331,1.340,1.386,4,100,45,Lead
+B,slice,windiest third,Snowmass,0.913,0.737,1.107,0.366,1.000,,,0.963,0.736,0.963,1.042,3,84,39,Not shown
+B,slice,windiest third,Highlands,1.071,0.889,1.264,0.572,1.000,,,1.234,0.841,1.088,1.279,3,77,36,Not shown
+B,slice,southwest side,All of them,0.986,0.853,1.129,0.853,1.000,,,1.074,0.871,0.932,1.026,2,594,55,Not shown
+B,slice,southwest side,Steamboat,0.853,0.689,1.049,0.130,0.996,,,0.854,0.672,0.879,1.096,3,128,48,Not shown
+B,slice,southwest side,Winter Park,1.013,0.774,1.283,0.893,1.000,,,1.106,0.754,1.067,0.991,2,110,52,Not shown
+B,slice,southwest side,Copper,0.918,0.763,1.076,0.398,1.000,,,1.073,0.771,0.896,0.851,3,100,49,Not shown
+B,slice,southwest side,A-Basin,1.195,0.915,1.564,0.107,0.988,,,1.260,1.159,1.380,0.822,3,99,49,Not shown
+B,slice,southwest side,Snowmass,1.000,0.824,1.186,0.981,1.000,,,1.077,1.163,0.751,1.071,3,81,40,Not shown
+B,slice,southwest side,Highlands,1.084,0.895,1.299,0.503,1.000,,,1.281,1.079,0.708,1.319,3,76,37,Not shown
+B,slice,northwest side,All of them,1.162,1.030,1.335,0.035,0.724,,,1.219,1.225,1.064,1.117,4,556,58,Lead
+B,slice,northwest side,Steamboat,1.426,1.193,1.719,0.001,0.027,,,1.394,1.660,1.296,1.099,4,122,49,Lead
+B,slice,northwest side,Winter Park,1.153,0.936,1.469,0.261,1.000,,,1.183,1.325,0.791,1.374,3,98,53,Not shown
+B,slice,northwest side,Copper,1.073,0.905,1.325,0.500,1.000,,,1.035,1.128,0.976,1.155,3,92,50,Not shown
+B,slice,northwest side,A-Basin,0.858,0.702,1.057,0.196,1.000,,,0.912,0.896,0.630,1.177,3,91,50,Not shown
+B,slice,northwest side,Snowmass,1.133,0.960,1.349,0.227,1.000,,,1.245,0.964,1.340,1.056,3,79,43,Not shown
+B,slice,northwest side,Highlands,1.220,1.032,1.487,0.082,0.974,,,1.236,1.171,1.586,0.786,3,74,39,Not shown
+B,slice,east side,All of them,0.566,0.398,0.706,0.000,0.004,,,0.456,0.657,0.465,0.699,4,110,16,Steady miss
+B,slice,east side,Winter Park,0.387,0.213,0.572,0.001,0.010,,,0.260,0.565,0.239,0.334,4,26,16,Steady miss
+B,slice,east side,A-Basin,0.691,0.378,0.995,0.135,0.998,,,0.739,0.885,0.489,0.509,4,20,14,Not shown
+B,slice,November and December,All of them,1.033,0.897,1.172,0.623,1.000,,,1.135,0.966,1.134,0.841,2,432,26,Not shown
+B,slice,November and December,Steamboat,1.073,0.831,1.396,0.655,1.000,,,1.314,1.497,0.894,0.664,2,93,20,Not shown
+B,slice,November and December,Winter Park,1.309,1.036,1.652,0.061,0.940,,,1.618,1.294,1.386,0.930,3,79,26,Not shown
+B,slice,November and December,Copper,1.031,0.801,1.280,0.754,1.000,,,0.932,0.739,1.366,0.914,1,73,23,Not shown
+B,slice,November and December,A-Basin,1.046,0.811,1.294,0.653,1.000,,,1.252,0.597,1.219,0.916,2,83,25,Not shown
+B,slice,November and December,Snowmass,0.928,0.731,1.128,0.336,1.000,,,0.972,0.737,1.034,0.914,3,56,18,Not shown
+B,slice,November and December,Highlands,0.798,0.632,1.008,0.005,0.143,,,0.838,0.695,0.831,0.832,4,48,17,Lead
+B,slice,January and February,All of them,1.036,0.900,1.170,0.433,1.000,,,0.938,0.985,1.132,1.147,2,611,26,Not shown
+B,slice,January and February,Steamboat,1.019,0.795,1.318,0.826,1.000,,,0.909,0.795,1.339,1.675,2,138,26,Not shown
+B,slice,January and February,Winter Park,1.086,0.795,1.421,0.521,1.000,,,0.703,1.192,1.343,0.936,2,106,25,Not shown
+B,slice,January and February,Copper,1.059,0.855,1.299,0.509,1.000,,,1.121,1.111,1.027,0.943,3,99,25,Not shown
+B,slice,January and February,A-Basin,1.194,0.897,1.510,0.049,0.892,,,0.802,1.451,1.235,1.215,3,98,26,Not shown
+B,slice,January and February,Snowmass,0.927,0.785,1.123,0.493,1.000,,,0.965,0.858,0.908,1.000,3,85,25,Not shown
+B,slice,January and February,Highlands,1.006,0.810,1.269,0.923,1.000,,,1.123,0.912,0.912,1.189,2,85,25,Not shown
+B,slice,March and April,All of them,0.918,0.806,1.051,0.148,0.999,,,0.949,0.994,0.777,1.021,3,544,27,Not shown
+B,slice,March and April,Steamboat,0.814,0.653,1.030,0.188,1.000,,,0.820,0.867,0.761,0.773,4,96,20,Not shown
+B,slice,March and April,Winter Park,0.747,0.580,0.969,0.051,0.867,,,0.874,0.725,0.547,1.066,3,121,26,Not shown
+B,slice,March and April,Copper,0.979,0.798,1.232,0.807,1.000,,,0.978,1.119,0.751,1.258,2,102,26,Not shown
+B,slice,March and April,A-Basin,0.876,0.707,1.138,0.231,1.000,,,0.983,0.954,0.676,0.980,4,100,26,Not shown
+B,slice,March and April,Snowmass,1.152,0.939,1.380,0.090,0.976,,,1.073,1.414,1.101,1.055,4,66,18,Not shown
+B,slice,March and April,Highlands,1.180,0.912,1.528,0.061,0.931,,,1.054,1.396,1.218,0.837,3,59,15,Not shown
+B,slice,mild beside cold,All of them,0.840,0.712,0.998,0.025,,,,1.054,0.831,0.813,0.707,3,562,56,Not shown
+B,slice,mild beside cold,Steamboat,0.584,0.448,0.747,0.000,,,,0.908,0.534,0.582,0.477,4,120,48,Lead
+B,slice,mild beside cold,Winter Park,0.879,0.682,1.160,0.184,,,,0.988,0.797,1.020,0.760,3,104,48,Not shown
+B,slice,mild beside cold,Copper,0.869,0.679,1.137,0.150,,,,1.181,0.827,0.873,0.748,3,96,46,Not shown
+B,slice,mild beside cold,A-Basin,1.328,1.028,1.810,0.944,,,,1.468,1.139,1.611,1.192,4,90,45,Not shown
+B,slice,mild beside cold,Snowmass,0.808,0.649,0.990,0.052,,,,1.029,1.009,0.604,0.687,2,80,42,Not shown
+B,slice,mild beside cold,Highlands,0.943,0.774,1.182,0.364,,,,1.057,1.089,0.746,0.806,2,72,39,Not shown
