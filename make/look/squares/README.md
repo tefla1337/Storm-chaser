@@ -26,5 +26,7 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 | Graphics memory, Alta/Snowbird from across | 1.06 GB | 1.41 GB |
 | One picture, same view | 2.2 ms | 2.9 ms |
 
-Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to 0.05 s. A real phone: a guess of 3 to 4 times. NOT tested on an iPhone.
+Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to 0.05 s. 
+Real iPhone (iOS 18.7, inside the Claude app, Dec 27 2026, one run each): Tower Three 9.4 to 11.6 s today, 4.4 s new. Longest freeze 0.22 to 0.24 s today, 0.41 s new. The test then crashed after today's way had finished Corbet's, about when the page was to load again for the new way. Cause not proven: that test loaded the whole map anew for each step. The next test switches ways in one page load.
+Memory at phone size on the computer: page 0.80 GB at most today, 0.85 GB new; graphics 1.38 and 1.35 GB. It does not grow over 20 views.
 Tested without errors: quick switches between all seven maps, snow depth, photo, lost graphics chip, workers failing.
