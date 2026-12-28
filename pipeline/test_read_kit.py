@@ -222,6 +222,26 @@ def test_the_short_range_is_apart():
         assert "read_parts.py lifts" in heads(files, True) and "read_parts.py lifts" not in heads(files, False), "HRRR's wind"
 
 
+def test_our_rows_since_the_start_are_held_back():
+    """A second `runs`: the pull moved main, and the first one's three_way.py and a short update have logged rows with short-range numbers."""
+    with repo() as (near, far):
+        go("start", "afternoon", near)
+        put(far, {"playbook/method.md": "card two"})
+        git("commit", "-qam", "two", cwd=far)
+        text = go("runs", "afternoon", near)[1]
+        assert "rows were added" not in "\n".join(text.values()), "no row yet"
+        for name, row in (("forecasts", "2026-12-23,CLN,2026-12-23,2026-12-23,,,,7.7,,three-way,HRRR 9.1 RRFS 6.3,,,2026-12-24,2026-12-24,,,,,\n"),
+                          ("decisions", WATCH.replace("trip", "HRRR 9.1 at Alta"))):
+            with (near / f"live/{name}.csv").open("a", encoding="utf-8", newline="\n") as f:
+                f.write(row)
+        files = go("runs", "afternoon", near)[1]
+        main = "\n".join(v for k, v in files.items() if not k.startswith("short-range"))
+        held = body({k: v for k, v in files.items() if k.startswith("short-range")}, "CHANGED SINCE")
+        assert "HRRR 9.1" not in main and "three-way" not in main, "not before the provisional call"
+        assert "+card two" in main and main.count("rows were added or changed") == 2, "said there"
+        assert "three-way,HRRR 9.1 RRFS 6.3" in held and "HRRR 9.1 at Alta" in held, "and nothing is lost"
+
+
 def test_a_short_range_failure_tells_nothing_early():
     with repo() as (near, _):
         kit = rk.Kit(near)
@@ -305,6 +325,10 @@ def test_each_step_gets_its_dates():
         files = go("runs", "afternoon", near, NOON + dt.timedelta(8))[1]      # Dec 31: the storm's first report is in
         assert "ran hold_out 2026-12-31 " in body(files, "hold_out.py") and "2027-01-01" not in body(files, "hold_out.py"), "not tomorrow's date"
         assert "ran fam_total CLN 2027-01-01 2027-01-01 " in body(files, "fam_total.py CLN") and "CLN,2027-01-01,2027-01-01" in body(files, "nws_rows.py --total")
+        with (near / "live/forecasts.csv").open("a", encoding="utf-8", newline="\n") as f:      # a number for the rest of that storm: its mornings, but still the storm's own first one for hold_out.py
+            f.write("2026-12-31,CLN,2026-12-31,2026-12-31,0.5,0.2,1,6,low,system,rest of the storm,3,10,2027-01-01,2027-01-01,,,,m19,opus-5.5/afternoon\n")
+        assert ("CLN", "2027-01-01", "2027-01-01", "2026-12-31") in rk.windows(near, dt.date(2026, 12, 31))
+        assert "ran hold_out 2026-12-31 " in body(go("runs", "afternoon", near, NOON + dt.timedelta(8))[1], "hold_out.py")
     with repo(watch=False) as (near, _):
         assert "hold_out" not in heads(go("runs", "afternoon", near)[1])
 

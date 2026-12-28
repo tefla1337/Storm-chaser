@@ -12,7 +12,7 @@ so a cut read shows, and is small enough for the Read tool to give it whole (CAP
 next. It works nothing out itself: every page and number is the branch's own, or the output of the script SCAN.md names, run as SCAN.md runs it.
 In the repo it writes only what those scripts write: rows by `three_way.py --write` and live/owed.json by `owed.py` (neither in an afternoon update started after 9 pm).
 SHORT RANGE. Every piece that prints a number from HRRR, the RRFS or the CAIC WRF (SCAN.md, "Short-range guidance trial"): the hours, `three_way.py`, `center_read.py`, `rest_of_storm.py` (the three-way average),
-the lifts (HRRR's wind) and the RRFS plumes, with the app's own word for tomorrow, goes in files of its own, short-range-1.txt, ..., the plumes beside them as pictures. They are opened at every update (GATE): with
+the lifts (HRRR's wind) and the RRFS plumes, with the app's own word for tomorrow and the rows of ours that changed since `start` (OUR_ROWS), goes in files of its own, short-range-1.txt, ..., the plumes beside them as pictures. They are opened at every update (GATE): with
 a candidate for the trial once the provisional call is written down, with none together with the rest.
 WHAT FAILED OR IS STALE is named on the screen, and in the file where it would have stood; the rest goes on. Every step that uses the network has a time limit, and all together TOTAL seconds. Steps that
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
@@ -51,6 +51,7 @@ STALE_H = {"climo": 8 * 24}      # else 18 h (SCAN.md, "Stale or missing branche
 CSVS = ("forecasts", "experts", "decisions", "reported", "reported_check", "timing")
 MODELS = {"IFS": "ecmwf_ifs025_ensemble", "AIFS": "ecmwf_aifs025_ensemble", "GEFS": "ncep_gefs05", "AIGEFS": "ncep_aigefs025", "WN2": "google_weathernext2_ensemble"}   # as issue_record.py names them
 PATTERN = ("PMDEPD", "PMDMRD")
+OUR_ROWS = ("the columns you will write, and each file's last 2 rows", "live/decisions.csv, every row")       # their rows quote HRRR, the RRFS, the CAIC WRF or the three-way average
 GATE = "with a candidate for the short-range trial, once the provisional call is written down; with none, together with the rest"
 
 
@@ -302,9 +303,9 @@ def our_side(kit, update, today):
         kit.script(f"live/{p.name} (read_parts.py log)", "read_parts.py", "log", f"live/{p.name}", whole=lambda p=p: p.read_text(encoding="utf-8"))
     kit.step("the season note, live/season-*.md", lambda: max((root / "live").glob("season-*.md")).read_text(encoding="utf-8"))
     kit.step('TODO.md, "Dated"', lambda: between(read(root, "TODO.md"), "## Dated", "## "))
-    kit.step("the columns you will write, and each file's last 2 rows", lambda: "\n".join(columns(root, f) for f in CSVS))
+    kit.step(OUR_ROWS[0], lambda: "\n".join(columns(root, f) for f in CSVS))
     if update == "afternoon":
-        kit.step("live/decisions.csv, every row", lambda: "\n".join(x for x in read(root, "live/decisions.csv").splitlines() if not x.startswith("#")))
+        kit.step(OUR_ROWS[1], lambda: "\n".join(x for x in read(root, "live/decisions.csv").splitlines() if not x.startswith("#")))
     kit.step("live/reported.csv, the newest morning's rows", lambda: newest_reports(root))
     try:
         watch = ahead(root, today)[0]
@@ -389,20 +390,27 @@ def listing(kit, files, short=(), part=""):
 
 # ------------------------------------------------------------------ stage 2
 def changed(kit, update, today, state):
-    """What has changed since `start` in the files already read, as lines taken out (-) and put in (+). Only after a pull that brought something: until then any change is the run's own."""
+    """(what has changed since `start` in the files already read, as lines taken out (-) and put in (+); the same for OUR_ROWS, for the short range's files).
+    Only after a pull that brought something: until then any change is the run's own."""
     head = rp.git("rev-parse", "HEAD", root=kit.root)
     if head and head == state.get("head"):
-        return ""
+        return "", ""
     again = Kit(kit.root, max(0, kit.left(90)))
     our_side(again, update, today)
-    out = []
+    out, held = [], []
     for name, text, _ in again.pieces:
         had = state["pieces"].get(name)
+        if had == text:
+            continue
+        to = out
+        if name in OUR_ROWS:
+            out += [f"--- CHANGED: {name}: rows were added or changed. They can quote the short range, so they are in its files, under this same heading", ""]
+            to = held
         if had is None:
-            out += [f"--- NEW: {name}", text, ""]
-        elif had != text:
-            out += [f"--- CHANGED: {name}", *[x for x in difflib.unified_diff(had.split("\n"), text.split("\n"), lineterm="", n=1) if not x.startswith(("---", "+++"))], ""]
-    return "\n".join(out)
+            to += [f"--- NEW: {name}", text, ""]
+        else:
+            to += [f"--- CHANGED: {name}", *[x for x in difflib.unified_diff(had.split("\n"), text.split("\n"), lineterm="", n=1) if not x.startswith(("---", "+++"))], ""]
+    return "\n".join(out), "\n".join(held)
 
 
 def fetch(kit, branches):
@@ -480,7 +488,15 @@ def runs(update, now, kit, folder, small=False, began=None):
     if not unsaved:
         pull(kit)
     if state:
-        kit.step("CHANGED SINCE YOU READ IT (a pull; your own unsaved rows show too)", lambda: changed(kit, update, today, state) or "nothing")
+        name, held = "CHANGED SINCE YOU READ IT (a pull; your own unsaved rows show too)", []
+
+        def since():
+            text, rows = changed(kit, update, today, state)
+            held.append(rows)
+            return text or "nothing"
+        kit.step(name, since)
+        if any(held):
+            kit.add(name, held[0], short=True)
     everything = update == "overnight" or kit.ask("whether the overnight update was missed", lambda: missed(root, today), True, "read as if it was")
     try:
         calls, open_ = ahead(root, today)
