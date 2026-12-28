@@ -29,7 +29,8 @@ From TAKE_FROM an open Tier 1-2 window of "Ahead" is told in paragraphs under it
 without hold_out.py's sentence (HOLD_OUT); an amount in them is only ever by hand.
 From HOME_FROM one in Utah or Jackson names Colorado in them when our own number there, on mornings it shares, is a real storm (home_storm).
 At every update: a weekday that disagrees with its date (weekdays), and "deepest base of the winter" against live/reported.csv (deepest). Without a brief,
-an "our N"" in the overview's European and 15-day sections must be a row of ours (ours).
+an "our N"" in the overview's European and 15-day sections must be a row of ours (ours), and a sentence that has a low's track say which mountain gets
+more or less is asked about (tracks; SCAN.md, "The setup").
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 --short (class Short): a short update (SCAN-SHORT.md), after `save_update.py --short`. The words keep the last main update's headings, so they are read under those. Where it
@@ -854,6 +855,9 @@ class Check:
     def ours(self):
         """Without a brief only (Updates.ours)."""
 
+    def tracks(self):
+        """Without a brief only (Updates.tracks)."""
+
     def morning_reads(self):
         """Without a brief only (Updates.morning_reads)."""
 
@@ -873,7 +877,7 @@ class Check:
 
     def run(self):
         for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines, self.morning_reads,
-                  self.weekdays, self.deepest, self.ours, self.files):
+                  self.weekdays, self.deepest, self.ours, self.tracks, self.files):
             try:
                 f()
             except Exception as e:  # noqa: BLE001  a check that breaks is not a pass
@@ -887,6 +891,11 @@ OVERVIEW = ("What changed", "Headline", "Overall", "Long range", *STATES)    # t
 MODEL_PARTS = ("AI and regular European", "Next 15 days")                    # headed "(day, run ...)"; mostly the models' amounts, so only "our N"" is read
 OUR = re.compile(rf'\b[Oo]ur\b([^.;:"()]{{0,50}}?)((?:(?:\s*,|\s+and|\s+then|\s+plus)*\s+(?:about\s+|~\s*)?{AMOUNT.pattern})+)(?!\s+(?:[\w-]+\s+){{0,2}}(?:bar|mark|line|threshold|base|stake)\b)')     # "our 12" bar for a trip" is no forecast
 PARTS = ("Why", "Skiing", "Days", "Sources")                                 # in every state, at every update
+# A low's track, a mountain and more or less snow in one sentence (SCAN.md, "The setup": a track names no mountain). A trough's path, and a sentence that says the track doesn't tell, are left alone.
+TRACK = re.compile(r"\b(?:Nebraska|Kansas|Oklahoma|Texas|New Mexico|Panhandle|lows?(?:['’]s)? (?:\w+ ){0,2}(?:tracks?|goes|leaves|passes)|(?:north|south)(?:ern)? (?:half of (?:that|the) )?track)\b", re.I)
+MOUNTAIN = re.compile(rf"\b(?:{'|'.join(NAMES.values())}|Snowbird|Highlands|I-70|(?:north|south|central)(?:ern)? mountains)\b")
+SHARE = re.compile(r"\b(?:more|less|little|nothing|the most|the least|best|snowier|drier|wetter|wrap\w*|favou?r\w*|miss(?:es)?)\b", re.I)
+NO_PICK = re.compile(r"n['’]t (?:pick|say|tell|show)\b|\bno mountain\b", re.I)
 BAR = re.compile(rf'{NUM}\s*[–-]\s*{NUM}"\s+(?:that\s+)?(?:a|the|this)\s+(?:[\w-]+\s+){{0,2}}trip\s+(?:needs|takes|wants)\b')     # what a trip needs, no forecast
 # Whose amount is it, in words nobody checks by eye first? THEIRS: a source or an old report, before the amount in its own clause. BOTH: we are in that clause
 # too. SAID: how our own forecast is put. MAYBE: a condition or a depth. DEPTH: a base, before or after its amount. In doubt it is asked about, by hand.
@@ -1084,6 +1093,12 @@ class Updates(Check):
                             self.hand(f"{what}: not in our newest rows; an earlier number of ours, or no amount of ours?")
                         else:
                             self.miss(f"{what}: none of our newest rows has it")
+
+    def tracks(self):
+        """A low's track that is said to give a mountain more or less snow: never settled here, asked about by hand."""
+        for s in dict.fromkeys(re.split(r"(?<=[.!?])\s+", norm(self.fresh(self.text)))):
+            if TRACK.search(s) and MOUNTAIN.search(s) and SHARE.search(s) and not NO_PICK.search(s):
+                self.hand(f'"{s[:160]}": a low\'s track names no mountain (SCAN.md, "The setup"); take it out, or do the runs that go that way show it?')
 
     def amounts(self):
         for r in self.rows:
@@ -1357,7 +1372,7 @@ class Short(Updates):
     def run(self):
         steps = [self.look, self.saved, self.too_late, self.method, self.times]
         if self.new and not self.new.get("quiet"):
-            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours]
+            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks]
         elif self.slot >= "pm+16":                    # Colorado's rating for tomorrow is out: a GO that still says it isn't
             steps.append(self.go_lines)
         for f in steps:
