@@ -56,5 +56,5 @@ What holds my confidence down is still the size of that Saturday, with the Ameri
 
 After that, Tuesday, January 5 is the likeliest day for more at both places, only a lean. For the trip go by our 10" and 16" at Alta; the chart runs higher on the second storm because it leans on the European's Saturday.
 
-## Latest look (2026-12-27, 12:16 pm)
-Nothing moved. The 12z European run cuts Colorado's Jan 2-4 storm by about 70% at Winter Park, Copper and A-Basin; the American ensemble keeps it. The Alta and Jackson calls stand.
+## Latest look (2026-12-27, 6:16 pm)
+Nothing moved. The 18z European run holds New Year's snow at Alta and adds some at Jackson; the 18z American ensemble keeps the January 2 storm in Utah and Colorado.
