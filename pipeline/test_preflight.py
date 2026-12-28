@@ -284,6 +284,22 @@ def test_lookbacks():
         one(words, (f, None, good + after.replace(old, new, 1)), n=n + 2)
     one("answers no open storm", (f, None, good + after + after), n=n + 3)
     one("before the row above it", (f, None, good + after + good), n=n + 3)
+    one("decide_by belongs to a trip's before row", (f, None, good[:-1] + ",2026-12-28 20:00,\n"), n=n + 1)
+    # a trip: a second opinion and how it came out
+    trip = 'before,trip,2026-12-28 14:10,Alta,2026-12-31,2027-01-03,the cold comes in on time,"Good, not a trip",25,,,,,,opus-5.6/afternoon,2026-12-29 20:00,\n'
+    then = "after,trip,2027-01-04 09:50,Alta,2026-12-31,2027-01-03,,,,passed,no,yes,timing,the cold came a day late,opus-5.6/morning,,1 of 4\n"
+    look = trip.replace("12-28 14:10", "12-29 16:10").replace("Good, not a trip", "Yes, it's good")
+    colorado = trip.replace("Alta", "Colorado").replace(",25,", ",,")
+    assert run((f, None, trip)) == run((f, None, trip + look + then)) == run((f, None, good.replace("04:30", "04:31") + trip)) == run((f, None, colorado)) == run((f, None, trip + then.replace(",1 of 4", ","))) == []
+    for old, new, words in (("Good, not a trip", "Skip it", "way 'Skip it'"), (",25,", ",97,", "chance '97' is not 5 to 95"), (",25,", ",,", "chance ''"), ("2026-12-29 20:00", "Tuesday before work", "and nothing else"), ("2026-12-29 20:00", "2026-12-28 09:00", "written after decide_by"),
+                            ("2027-01-03", "2027-01-04", "5 ski days"), ("2026-12-31", "2026-12-28", "7 ski days"), (",2026-12-29 20:00,", ",2026-12-29 20:00,1 of 4", "good_days belongs to a trip's after row")):
+        one(words, (f, None, trip.replace(old, new, 1)), n=n + 1)
+    one("chance is left empty in Colorado", (f, None, trip.replace("Alta", "Colorado")), n=n + 1)
+    assert run((f, None, trip + then.replace("passed", "not said"))) == []
+    one("before its first ski day", (f, None, trip.replace("2026-12-28 14:10", "2026-12-31 05:10").replace("2026-12-29 20", "2026-12-31 20")), n=n + 1)
+    for old, new, words in (("passed", "that way", "went 'that way'"), ("2027-01-04 09:50", "2027-01-03 09:50", "the morning after the last ski day"), ("1 of 4", "1 of 3", "good_days '1 of 3'"), ("1 of 4", "5 of 4", "good_days '5 of 4'"), ("Alta", "Jackson", "answers no open storm")):
+        one(words, (f, None, trip + then.replace(old, new, 1)), n=n + 2)
+    one("or is for Colorado", (f, None, colorado + then.replace("Alta", "Colorado")), n=n + 2)
     one("before the row above it", (f, None, good + good.replace("04:30", "04:10")), n=n + 2)
 
 
@@ -497,7 +513,7 @@ def test_scan_few_messages():
     assert "but the `short-range` ones" in rows["Runs"] and "with a candidate for the [trial](#short-range-guidance-trial), once the provisional call is written down" in rows["Short range"], "no short-range page before the provisional call"
     assert "At every update" in rows["Short range"] and "with none, together with the rest" in rows["Short range"], "a quiet day opens it too"
     assert "print it whole, no `head` or `grep` first" in part and "by the tool or by you, is finished in the next message" in part and "missing, stale or in part: open it" in part
-    assert "blind" in rows["Live trip"] and "draft call" in rows["Live trip"] and "wait for its answer" in rows["Live trip"], rows["Live trip"]
+    assert "blind" in rows["Live trip"] and "draft call" in rows["Live trip"] and "second opinion" in rows["Live trip"] and "wait for their answers" in rows["Live trip"], rows["Live trip"]
     assert "day_split" not in rows["Rows"] and rows["Check"].index("day_split") < rows["Check"].index("save_update") < rows["Check"].index("preflight"), "the split comes once every row and word is written (Write step 7)"
     assert "Pull before your first write" in part and "Never side by side" in part and "two that use the browser" in part
     by_hand = part.split("**The kit fails:**")[1]

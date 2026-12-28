@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""What is open and who is due a look back in live/lookbacks.csv (pipeline/SCAN.md, "The setup"; what each column holds: the file's header).
+"""What is open and who is due a look back in live/lookbacks.csv (pipeline/SCAN.md, "The setup" and "The second opinion"; what each column holds: the file's header).
 
 Usage:
     lookbacks.py [YYYY-MM-DD]      as of that morning (default today, MT): each storm still ahead with its last `before` row, each storm due its `after` row (its last report
                                    morning has come and it has none), and any miss that has now come in three storms
 
-A storm is one kind and place, and mornings that share a day or touch. One system over two or three places counts once toward the three.
+A trip (kind trip) is due the morning after its last ski day. A storm is one kind and place, and mornings that share a day or touch. One system over two or three places counts once toward the three, and so does one
+told both as a storm and as a trip.
 """
 import csv
 import datetime as dt
@@ -14,11 +15,13 @@ import sys
 import zoneinfo
 
 FILE, TIMES = pathlib.Path(__file__).resolve().parent.parent / "live/lookbacks.csv", 3
-COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer"
+COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer,decide_by,good_days"
+
+ANSWERS = ("Yes, it's good", "Yes, but not those days", "Big, not good", "Good, not a trip", "Can't say yet")      # a trip row's `way` (SECOND-OPINION.md)
 
 
 def read(path=FILE):
-    return list(csv.DictReader(x for x in path.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")))
+    return list(csv.DictReader((x for x in path.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")), restval=""))      # rows from before the trip's columns are short
 
 
 def meet(a, b, gap=1):
@@ -44,7 +47,8 @@ def storms(rows):
 
 
 def due(rows, today):
-    return [before[-1] for before, after in storms(rows) if not after and before[-1]["snow_to"] <= today]
+    ended = lambda b: b["snow_to"] < today if b["kind"] == "trip" else b["snow_to"] <= today          # noqa: E731  a trip's last ski day is not over on its own morning
+    return [before[-1] for before, after in storms(rows) if not after and ended(before[-1])]
 
 
 def often(rows):
@@ -58,7 +62,7 @@ def often(rows):
 
 def text(rows, today):
     def say(word, b):
-        return f"{word} {b['kind']}, {b['where']}, reports {b['snow_from']} to {b['snow_to']}. Written {b['when']}: hangs on: {b['hangs_on']} | way: {b['way']} | chance {b['chance']}"
+        return f"{word} {b['kind']}, {b['where']}, {'ski days' if b['kind'] == 'trip' else 'reports'} {b['snow_from']} to {b['snow_to']}. Written {b['when']}: hangs on: {b['hangs_on']} | way: {b['way']} | chance {b['chance'] or 'none'}"
     late = due(rows, today)
     L = [say("OPEN", before[-1]) for before, after in storms(rows) if not after and before[-1] not in late]
     L += [say("DUE", b) for b in late] or ["No look back is due."]

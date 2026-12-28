@@ -11,6 +11,7 @@ from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import lookbacks as lb  # noqa: E402
 import brief_check as bc  # noqa: E402
 
 DAY = HERE / "fixtures" / "day"     # live/ as saved on Dec 23 2026 (test_preflight.py)
@@ -1352,7 +1353,7 @@ NEW_YEAR = ("- **Dec 31 – Jan 3 · Alta, or Jackson (Tier 1 heads-up).** Mild 
             "I'm treating it as the Tier 1 trip unless you say otherwise. Decide Sunday 12/27.\n")
 
 
-def near(bullet, day="2026-12-25", pm=False, log="", cases=False, rows=""):
+def near(bullet, day="2026-12-25", pm=False, log="", cases=False, rows="", looks=None):
     """What the call checks alone say of one "Ahead" bullet on a day, with these decisions.csv rows."""
     stamp = f"({day}, afternoon)" if pm else f"({day})"
     with tempfile.TemporaryDirectory() as t:
@@ -1360,6 +1361,8 @@ def near(bullet, day="2026-12-25", pm=False, log="", cases=False, rows=""):
         p.mkdir()
         for name, text in {"states.md": f"## Utah {stamp}\n### Ahead\n{bullet}", "overview.md": "", "forecasts.csv": FHEAD + rows, "decisions.csv": DHEAD + log}.items():
             (p / name).write_text(text, encoding="utf-8")
+        if looks is not None:
+            (p / "lookbacks.csv").write_text(",".join(lb.COLUMNS.split(",")) + "\n" + looks, encoding="utf-8")
         c = bc.Updates(t, day, "pm" if pm else "am", now=mt(day, "18:00"))
         c.radar_calls()
         c.near_windows()
@@ -1477,6 +1480,32 @@ def test_an_open_trip_is_told_in_paragraphs():
         home = f"2026-12-27,STORM,2027-01-01,2027-01-02,7,system,,3,12,2027-01-02,2027-01-03,{M},m/pm@17:20\n"
         asked = [x for x in nobrief({**files, F: files[F] + home}, (S, "Warm at home.", "Warm."), **k) if "never name Colorado" in x]
         assert len(asked) == 1 and '7" at Steamboat' in asked[0], (k, asked)
+
+
+def test_a_second_opinion_under_an_open_trip():
+    head = '- **Jan 9–11 · Alta (Tier 2): WATCH.** ~5" at Alta. Decide Wednesday 1/6.\n\n  I\'d wait.\n\n  Warm at home.'
+    said = "\n\n  **Second opinion: big, not good.** Cover the inches and little is left.\n\n  It has to turn cold by Saturday."
+    row = 'before,trip,2027-01-03 14:10,Alta,2027-01-09,2027-01-11,the cold comes in on time,"Big, not good",30,,,,,,m/pm,2027-01-06 20:00,\n'
+    ask = lambda bullet, looks=row, day="2027-01-04", **k: [x for x in near(bullet + "\n", day, cases=True, looks=looks, **k) if "second opinion" in x or "paragraph" in x]  # noqa: E731
+    assert ask(head + said) == ask(head + said, pm=True) == ask(head + said, day="2027-01-10") == [], "not counted among the trip's own two to five, nor its bold a label"
+    assert ask(head) == [], "logged, and taken out since: he settled it"
+    five = "\n\n  More." * 3
+    assert ask(head + five + said) == [] and "with 6 paragraphs" in ask(head + five + "\n\n  More." + said)[0]
+    assert ask(head.replace("I'd wait.\n\n  ", "") + said)[0].count("with 1 paragraph under") == 1, "it doesn't stand in for the trip's own words"
+    for old, new, words in (("big, not good", "skip it", 'answers "skip it"'), ("big, not good", "yes, it’s good", "is not the last `trip` row"), ("little is left.", "**little** is left.", "a label, bold"), ("little is left.", "it's a SKIP.", "GO, WATCH or SKIP"),
+                            ("little is left.", "little is left. " + "More. " * 200, "words; two or three"), ("It has to turn", "One.\n\n  Two.\n\n  Three.\n\n  It has to turn", "5 paragraphs")):
+        out = ask(head + said.replace(old, new))
+        assert len(out) == 1 and out[0].startswith("MISS") and words in out[0], (new[:30], out)
+    assert "is 1 paragraphs" in ask(head + said.split("\n\n  It has")[0])[0] and [x[:4] for x in ask(head.replace("WATCH", "SKIP") + said)] == ["MISS"], "one paragraph is too few, and a SKIP keeps none"
+    for looks in ("", row.replace("Alta", "Jackson"), row.replace("2027-01-09,2027-01-11", "2027-01-16,2027-01-18")):
+        assert "is not the last `trip` row" in ask(head + said, looks)[0]
+    assert ask(head + said.replace("big, not good", "yes, it's good"), row + row.replace("03 14:10", "04 04:30").replace("Big, not good", "Yes, it's good")) == [], "a second look's answer is the one that counts"
+    # none, and none logged: asked by hand from three days before he decides, or five before the first ski day when no day is said
+    due = lambda *x, **k: [y[:13] for y in ask(*x, **k)]  # noqa: E731
+    assert due(head, "", "2027-01-02") == [] and due(head, "", "2027-01-03") == due(head, "", "2027-01-08") == ["CHECK BY HAND"]
+    plain = head.replace(" Decide Wednesday 1/6.", "")
+    assert due(plain, "", "2027-01-03") == [] and due(plain, "", "2027-01-04") == ["CHECK BY HAND"] and due(plain, "", "2027-01-09") == []
+    assert due(plain.replace("WATCH", "SKIP"), "", "2027-01-04") == due(plain.replace("Tier 2", "Tier 3"), "", "2027-01-04") == [] == due(head.replace("Jan 9–11", "Dec 30–31").replace("1/6", "12/28"), "", "2026-12-28")
 
 
 def test_the_model_trip_passes_its_own_check():

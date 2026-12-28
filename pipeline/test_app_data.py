@@ -330,6 +330,8 @@ def test_an_open_trips_paragraphs_become_take():
         assert ad.radar(t) == [want | {"ask": "is it free?"}], ad.radar(t)
     assert ad.radar(TRIP.replace(" " + decide, "") + f"\n  {decide}\n") == [want], "the day we decide, a paragraph of its own at the end"
     assert "decide" not in ad.radar(TRIP.replace(" " + decide, ""))[0], "one inside the talk stays there"
+    second = ["**Second opinion: good, not a trip.** I wouldn't spend this trip on it.", "It has to turn cold."]
+    assert ad.radar(TRIP.rstrip("\n") + "".join(f"\n\n  {x}" for x in second) + "\n") == [want | {"take": take + second}], "a second opinion comes last, its answer in bold"
     assert ad.radar(TRIP + "\nNot the bullet's.\n") is None
     old = ad.radar(TRIP.replace("I'd keep", "**In your shoes:** I'd keep"))[0]
     assert "take" not in old and old["shoes"].startswith("I'd keep it") and "parking" in old["decide"], "a labeled one is read as before, no word lost"

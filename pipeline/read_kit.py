@@ -18,7 +18,7 @@ WHAT FAILED OR IS STALE is named on the screen, and in the file where it would h
 fetch run one after another, because git locks them out of each other; only fam_total.py, which clones to folders of its own, runs four at a time.
 WHAT IS DUE, by SCAN.md's own conditions: `watch` = a region has a GO or WATCH ahead (app_data.decisions()); `open` = that, or a Tier 1 or 2 bullet under its Ahead that isn't a SKIP or ruled out.
 The two pages of "The setup" come every time: whether it covers a storm can hang on today's draft, which no row has yet.
-A LOOK BACK (live/lookbacks.csv) is in `start`, because its first half is settled before any resort report is opened: what lookbacks.py prints and, for a storm due, the setup's two pages made again
+A LOOK BACK (live/lookbacks.csv; a storm, or a trip that had a second opinion) is in `start`, because its first half is settled before any resort report is opened: what lookbacks.py prints and, for a storm due, the setup's two pages made again
 from the runs we had when its last `before` row was written (the season archive, runs-<season>; the pages' own scripts). Report rows from that storm's last morning on, if any are logged already, are left out of `start` and come with `runs`.
 No section of our words dated today (the overnight update was missed): a morning or afternoon gets the overnight's whole list.
 Needs only Python, git and what the scripts themselves need. Git Bash on Windows too: UTF-8 everywhere, no shell.
@@ -388,7 +388,7 @@ def start(update, now, kit, folder, small=False):
     if update == "overnight":
         out += ["", *early(kit), *section(kit, "### Late, missed, twice or refused"), *section(kit, "### Wait for the runs"),
                 "Do that wait now, then `python3 pipeline/read_kit.py runs overnight`, then read these files and that command's, all in one message."]
-    look = [*(f"LOOK BACK DUE: {b['where']}, reports {b['snow_from']} to {b['snow_to']}." for b in due),
+    look = [*(f"LOOK BACK DUE: {b['where']}, {'a trip, ski days' if b['kind'] == 'trip' else 'reports'} {b['snow_from']} to {b['snow_to']}." for b in due),
             "Settle its first half (shown, held: live/lookbacks.csv, its header) from the files above NOW, BEFORE YOU OPEN ANY RESORT REPORT."
             + (f" Its reports logged so far were left out of these files; don't open live/reported.csv, `runs {update}` prints them." if held else ""), ""] if due else []
     out += ["", *listing(kit, files, part="DECISIONS.md, the open logs, ROADMAP.md, TODO.md and every live/*.csv")]
