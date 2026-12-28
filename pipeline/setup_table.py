@@ -13,7 +13,7 @@ Models: ECMWF's single run (its open data, from Google's mirror) and NOAA's GFS 
 Reading a run needs pygrib and numpy; the page does not. A run counts once its last file is up.
   trough   lowest 500 mb heights along the place's latitude (2.5 degrees either side averaged), at least 45 m under the highest within 15 degrees on each side: the nearest one, miles west or east
   low      a 500 mb low with heights at least 15 m higher all round it 4 degrees out, within 1,000 miles: the nearest one
-  jet      the 250 mb wind, 2.5 degrees of longitude either side averaged: the nearest of its peaks within 16 degrees of latitude that has 85% of the strongest, and how far north or south
+  jet      the 250 mb wind, 2.5 degrees of longitude either side averaged: the nearest of its peaks within 16 degrees of latitude that has 85% of the strongest and, if any does, 70 kt, and how far north or south
   wind, C  at 700 mb; at the divide 600 mb, since the ground there is above the models' 700 mb
   moisture deep: humidity 85% or more at 700 mb and 70% or more at 500; low: only the first; dry: neither (section 77's lines)
   water    the 12 hours to that time on the model's own grid, inches: for when it snows, never how much

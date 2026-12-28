@@ -92,6 +92,7 @@ blow = lambda at, kt: (kt / s.KT) * np.exp(-((LAT - at) / 3) ** 2)          # no
 j = s.jet(blow(36, 120), 0 * LAT, *ALTA)
 two = lambda a, b: s.jet(blow(36, a) + blow(50, b), 0 * LAT, *ALTA)          # noqa: E731
 check(two(100, 110)[1] < 0 and two(80, 110)[1] > 0, "of two jets about as strong, the nearer; else the stronger")
+check(two(66, 75)[0] == 75, "a jet under 70 knots gives way to one over it")
 check(j == [120, round(-4.577 * s.MILES)] and s.jet(blow(47, 90), 0 * LAT, *ALTA)[1] > 0, "the jet's strength and its side")
 
 
@@ -156,6 +157,6 @@ with tempfile.TemporaryDirectory() as d:
 
 # --- where it runs ---
 flow = (pathlib.Path(__file__).resolve().parent.parent / ".github/workflows/flow.yml").read_text()
-step = flow[flow.index("- name: The weather setup"):flow.index("- name: Past storms like")]
+step = flow[flow.index("- name: The weather setup"):flow.index("- name: Which way the low goes")]
 check("continue-on-error: true" in step and "timeout-minutes" in step and "pygrib" in step and "setup_table.py run archive" in step and step.count("- name") == 1, "a step of the flow workflow, time-limited, never fatal")
 print("setup_table: all passed")
