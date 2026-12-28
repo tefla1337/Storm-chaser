@@ -5899,3 +5899,74 @@ Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_pat
 **What follows (§77's words for "Not shown"):** an update may explain the setup and how it will ski, but takes neither the over nor the under because of these three. The number doesn't move. §77 also has this winter's leans logged and graded after Apr 30: nothing logs them yet, and how is put to Aybars.
 
 *How sure:* one run, after two reviews on another model. The first found a step that could have shown a lean that wasn't there at Alta; it was fixed before any report was opened. The first try at the run stopped before printing or writing anything (its output path was taken); the second, on the same code, is this one. The fields are the average of five members of one American ensemble, read days ahead; a person looking at every model the night before might see more, and that isn't tested here.
+
+## Does our snow number miss in a steady way at the Colorado resorts? (PLAN §76; Dec 28 2026)
+
+**For Aybars: yes, in four ways, and the wind off the plains is the biggest.** Mending all of them on past winters makes the typical miss only 3 to 6% smaller, because most of a miss is still the storm itself. They matter most on the days they are about.
+1. **Wind from the east side, two or more mornings out: we say about twice what comes along I-70.** At Winter Park, Copper and A-Basin 42 to 75% of what the same number brings on other days, and Highlands 59% at three to eight. All models do it, and so did the 15 older winters. About one snowy morning in ten. By the last evening it has mostly gone from the forecast.
+2. **Steamboat by temperature: the same miss as Alta's and Jackson's, as strong.** For each inch we say, its mild storms bring about six tenths of what its cold ones do. Every winter, every model, one to eight mornings out.
+3. **Windy storms at A-Basin and Winter Park bring about a third more** than the same number brings on calmer days.
+4. **How the number sits, resort by resort.** A-Basin's is too high, one morning to eight. Steamboat's next morning is too high beside its report, which is measured lower down than where we forecast. NBM ran far too low at Snowmass and Highlands: two to four mornings out it said 6"+ on 33 forecasts at Snowmass and 173 came.
+
+**What isn't there:** no general "southwest storms" or "northwest storms" rule, and no resort but Steamboat with a sure temperature miss.
+**What changes now: nothing.** What could is at the end, for Aybars to say.
+
+Three stretches: **A** the next morning (NBM's 12z, averaged with HRRR's at Steamboat, Copper and A-Basin; winters 2022-23 to 2025-26), **B** two to four mornings out (NBM's 06z, the same winters), **C** three to eight (the middle of the European and American averages at Utah's snow ratio and level; winters 2020-21 to 2025-26). Rules, code and a trial on invented reports were reviewed three times and fixed before the one run. Reports are the resorts' own.
+
+**The kinds of storm.** What fell for each inch said, over the same resort's other mornings of that size and winter (1.00: no difference; 95%, ten-day blocks redrawn). **Bold:** a Steady miss, which with nothing there turns up on 1 page in 12 to 25. *Slanted:* a Lead, of which a page holds about two by luck.
+
+| | A: next morning | B: 2 to 4 out | C: 3 to 8 out | 15 older winters, water (B's days; C's) |
+|---|---|---|---|---|
+| East side wind, all together | 0.77 (0.52 to 1.00) | 0.60 (0.44 to 0.76)† | **0.63 (0.51 to 0.78)** | 0.59; 0.71 |
+| at Winter Park | too few | **0.42 (0.24 to 0.60)** | **0.53 (0.40 to 0.68)** | 0.73; 0.81 |
+| at Copper | too few | *0.56 (0.29 to 0.89)* | **0.56 (0.41 to 0.74)** | 0.66; 0.73 |
+| at A-Basin | too few | 0.75 (0.44 to 1.07) | *0.60 (0.41 to 0.84)* | no gauge |
+| at Highlands, Snowmass | too few | too few | **0.59**, *0.73* | no gauge |
+| Mild beside cold, Steamboat | **0.67 (0.57 to 0.79)** | *0.58 (0.45 to 0.73)*‡ | **0.60 (0.51 to 0.74)** | 0.77; 0.78 |
+| Mild beside cold, all together | **0.84 (0.73 to 0.95)** | 0.85 (0.71 to 1.01) | **0.85 (0.74 to 0.98)** | 0.80; 0.76 |
+| Coldest third, Steamboat | **1.46 (1.28 to 1.67)** | **1.42 (1.21 to 1.70)** | **1.33 (1.15 to 1.51)** | 1.21; 1.20 |
+| Windiest third, A-Basin | *1.33 (1.10 to 1.58)* | *1.29 (1.04 to 1.58)* | **1.46 (1.22 to 1.73)** | no gauge |
+| Windiest third, Winter Park | 1.14 (0.92 to 1.35) | *1.38 (1.13 to 1.65)* | **1.35 (1.15 to 1.58)** | 1.55; 1.32 |
+| Northwest side, Steamboat | **1.33 (1.14 to 1.56)** | **1.43 (1.20 to 1.72)** | *1.18 (1.03 to 1.35)* | 1.01; 0.94 |
+| Northwest side, all together | 1.09 (0.99 to 1.22) | *1.16 (1.02 to 1.32)* | 1.00 (0.90 to 1.13) | 1.09; 1.08 |
+
+† Under 1 time in 100 by chance, but one winter of the four went the other way, so the rules don't call it. ‡ A Lead by rule, since all together don't show it there.
+
+- **East side** means the wind over northwest Colorado blows from between north-northeast and south-southeast. The models put too much *water* there (gauges 0.63), the snow ratio is fine. Both ensembles have it, the European less (0.71 and 0.61). It is the known "upslope" of `playbook/sites/colorado-local.md`: the front side of the range gets the storm, the ski side what spills over.
+- **Steamboat's temperature** is two things: mild storms bring less water than said (gauges 0.77), cold ones fluffier snow than Utah's ratio gives (1.32). Northwest wind and cold go together there, and the older winters don't show northwest by itself (1.01, 0.94), so temperature is the one to use.
+- **The other resorts by temperature:** Snowmass leans the same way (0.79, 0.83, 0.82), Winter Park a little (0.82, 0.91, 0.89), Copper and Highlands hardly (0.91 to 1.00), A-Basin if anything the other way (1.08, 1.29, 1.09).
+- **Told, not used:** Steamboat's windy storms bring less than said (0.81, 0.78), but in the older winters the gauges say the reverse (1.51). Three to eight mornings out, spring runs high (0.81; Steamboat 0.67) and November and December low at Winter Park (1.40): Leads.
+
+**How the number sits.** Share of reports above it, half is right; from 2" said in A and B, 3" in C.
+
+| | A | B | C | Same in models that haven't changed since? |
+|---|---|---|---|---|
+| Steamboat | **32%, runs high** | 39%, not settled | 46%, about right | HRRR yes, less so (42%) |
+| Winter Park | 64%, not settled | 48%, about right | 44%, not settled | – |
+| Copper | 52%, about right | 51%, about right | 43%, not settled | – |
+| A-Basin | **37%, runs high** | **38%, runs high** | **34%, runs high** | Yes |
+| Snowmass | **67%, runs low** | **69%, runs low** | 45%, not settled | A: HRRR yes (67%). B: no |
+| Highlands | **72%, runs low** | **73%, runs low** | **40%, runs high** | A: HRRR a little (57%). B: no |
+
+- **When we say 6"+ it is too much at every stretch taken together** (36, 37 and 40% of reports above; Steamboat 20% the next morning), and we say it too seldom (A: said 249, came 373, both 176). A number that is right half the time does both.
+- **NBM changed in May 2026, and its level here has moved.** Beside the American ensemble, which hasn't changed, this fall's NBM (16 days, no report read) says more at Snowmass than in any 16-day stretch of the four winters above (0.75 of the American; 0.33 to 0.64 before) and less at Steamboat than in nearly all (0.77; 0.83 to 2.05). So the old NBM misses at Snowmass, Highlands and Steamboat may be smaller or gone. **No factor made on the old version should be put on the new one.** A few storms only: April's check decides.
+
+**What mending would have done** on the same past mornings, each winter's factors made from the others (`colorado_regrade.py`; rules written after the read, before this was worked out; setups picked on these winters, so this is the most it could do).
+
+| | Average miss | 6"+ mornings, share right | Where it helped most |
+|---|---|---|---|
+| A | 2.18 to 2.05", -6% (-10 to -1), Better | 39 to 46% | Steamboat -16%; A-Basin -6%; at Snowmass, Highlands and Winter Park the miss didn't shrink for sure, but 6"+ days were caught more often |
+| B | 2.45 to 2.39", -3% (-6 to 0), Better | 25 to 34% | Highlands -10%; Snowmass's 6"+ days, 12 to 35% right (old NBM) |
+| C, totals | 3.57 to 3.48", -3% (-4 to -1), Better | 50 to 51% | A-Basin -11%, but it then says 6"+ less often and is right less often (32 to 30%) |
+
+On the mornings it is about, the east-side factor alone took 41% off Winter Park's miss in C, 33% off Copper's and 29% off all together's.
+
+**What could change (each needs Aybars's yes):**
+- **East side:** two or more mornings out, count about half of the ensembles' number at Winter Park, Copper and A-Basin and six tenths at Highlands, and say so. The strongest case: every check holds, it is about the models' water, and the rule can be read off a map.
+- **Steamboat:** three to eight mornings out, a quarter more in cold storms (the coldest third), a quarter less in mild ones.
+- **Wind on the Divide:** three to eight mornings out, lean a quarter to a third up at Winter Park in the windiest storms; at A-Basin that about cancels its running high (calm storms 0.7, windy ones 1.1).
+- **Not NBM's level**, at any resort, until April's rows from the new version are in.
+
+**Limits.** Six winters at most, and a miss under about 15% can't be seen here: "not shown" isn't "not there". One at a single resort is missed as often as found. Weather is sorted by one coarse model with Steamboat's wind for all. Highlands is read against Snowmass's number, so those two aren't two proofs. Reports are what the resorts say, and Steamboat's is from mid-mountain. The computed number only, not what experts and judgment add; Utah's RRFS, part of today's next-morning start, has too few past storms here. An edit just before the read cut most of `research/PLAN.md` out of one commit (737c34d); the rules' text was put back afterwards from the commit before, and two passages (Alta's pattern "checked as itself", part 5) went into the file only then, though the code holding them was committed first.
+
+Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`, `colorado_far.py`, `colorado_regrade.py`, `colorado_v5.py`, shared tests `colorado_misses.py`.
