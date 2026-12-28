@@ -5,6 +5,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -127,6 +128,28 @@ def test_ski_day_plans():
     shutil.copytree(d / "data" / "plans", d2 / "data" / "plans")
     bad, _ = run(d2, new=t / "nowhere")
     assert bad == ["the ski day plans"] and json.loads((d2 / "skiday.json").read_text()) == got
+
+
+def test_a_storm_is_named_for_the_days_its_snow_falls():
+    if not shutil.which("node"):
+        return
+    a, b = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("charts.js", "pages.js"))
+    cut = lambda js, x, y: js[js.index(x):js.index(y, js.index(x))]  # noqa: E731
+    code = """const D = { today: "2026-12-28", sites: { A: { fell: { days: [{ d: "2026-12-26", in: 3 }, { d: "2026-12-27", in: 1 }, { d: "2026-12-28", in: 2 }] } } } };
+      const day = (s) => new Date(`${s}T12:00`), wd = (s) => day(s).toLocaleDateString("en-US", { weekday: "short" });
+      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + cut(b, "const stillToCome = ", "\n") + "\n" + cut(b, "function fallsOn(", "function findStorms(") + cut(b, "const whenFalls = ", "\n};") + """\n};
+      console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([from, to, split]) => {
+        const s = { from, to, starts: plus(from, -1), calls: [{ site: "A", call: { first: from, last: to, ml: 10, split: split.map(([at, n]) => ({ at, in: n })) } }] };
+        s.falls = fallsOn(s);
+        return [...s.falls, whenFalls(s)]; })));"""
+    ask = [["2026-12-31", "2027-01-01", [["2026-12-30T12:00Z", 3], ["2026-12-31T00:00Z", 4], ["2026-12-31T12:00Z", 2], ["2027-01-01T00:00Z", 1]]],      # Alta's, as it stood that day
+           ["2027-01-02", "2027-01-03", [["2027-01-01T12:00Z", 0], ["2027-01-02T00:00Z", 1], ["2027-01-02T12:00Z", 8], ["2027-01-03T00:00Z", 5]]],
+           ["2027-01-08", "2027-01-08", []],
+           ["2026-12-26", "2026-12-28", [["2026-12-25T12:00Z", 1], ["2026-12-26T12:00Z", 1], ["2026-12-27T12:00Z", 20]]], ["2026-12-26", "2026-12-28", []],
+           ["2026-12-28", "2026-12-30", [["2026-12-27T12:00Z", 9], ["2026-12-28T12:00Z", 1], ["2026-12-29T12:00Z", 9]]]]                                                # under way, and over
+    got = json.loads(subprocess.run(["node", "-e", code, json.dumps(ask)], capture_output=True, text=True, check=True).stdout)
+    assert got == [["2026-12-30", "2026-12-31", "Falls Wed to Thu night."], ["2027-01-02", "2027-01-02", "Falls Fri to Sat night, most of it Sat."],
+                   ["2027-01-07", "2027-01-07", "Falls Thu and Thu night."]] + [["2026-12-25", "2026-12-27", "Falls Fri to Sun night."]] * 2 + [["2026-12-27", "2026-12-29", "Falls Sun to Tue night."]], got
 
 
 if __name__ == "__main__":
