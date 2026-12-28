@@ -18,7 +18,7 @@ The pattern turns on Wednesday. A deep trough off the West Coast sends river aft
 
 Then comes the colder storm on Saturday, January 2, and I like it a little less than I did on Sunday. I have about 14" at Alta by Sunday morning, most of it falling during the day Saturday. Colorado gets its turn from Saturday night into Sunday, with about 11" at Steamboat and 9" at Winter Park by Monday morning, January 4.
 
-What changed is the shape of the trough. If it crosses in one piece, Alta gets the big cold day we've been waiting for. The latest European and American runs pinch a low off over the Southwest first, which hands the best of it to southern Utah and Arizona. Where that low goes next matters at home too: over Nebraska and it wraps snow back into Steamboat and Winter Park, across Texas and they get much less. The New Year's trip hangs on that, and Monday's midday runs are the ones to settle it.
+What changed is the shape of the trough. If it crosses in one piece, Alta gets the big cold day we've been waiting for. The latest European and American runs pinch a low off over the Southwest first, which hands the best of it to southern Utah and Arizona. The New Year's trip hangs on that, and Monday's midday runs are the ones to settle it. At home the two model families are split on where that low goes next, over Nebraska or across Texas. That doesn't tell me which Colorado mountain does best, so I wouldn't pick one yet.
 
 ## Long range (2026-12-28)
 It's a wet pattern for the West through the first week of January, and after that it fades more than it ends.
