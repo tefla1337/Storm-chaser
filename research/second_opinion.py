@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Two counts behind pipeline/SECOND-OPINION.md, Dec 28 2026. Descriptions of past winters, no test: they set no bar and move no number.
 
-  python3 research/second_opinion.py <work>     work: a folder with the research-data branch's folders and the climo branch's data/alta_collins_daily.csv
+  python3 research/second_opinion.py <work>     work: a folder with the research-data branch's folders at its top, the climo branch's data/alta_collins_daily.csv
+                                                and a copy of rendezvous-bowl/rb_daily.csv
 
 described: the storm Aybars said would make a trip a yes (Dec 27 2026; "I don't want you to look at this and then be like ... this was the standard"), at Alta, 22 winters. Three report
   mornings in a row on open dates (chase_bar.OPEN_NOW), earliest first, at least 5 days apart: 18"+ in all; 12:1 or lighter over all, or a first morning of 3"+ at 10:1 or lighter with most of
