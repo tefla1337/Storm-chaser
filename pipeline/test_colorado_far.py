@@ -245,7 +245,7 @@ cm.rows = was
 # ---------- the whole path ----------
 h.read(data, REPORTS, out, 60)
 page, sheet = out.read_text(), list(csv.DictReader(open(out.with_suffix(".csv"))))
-for part in ("## 1. The level", "Said / came / both", "## 2. The slices", "Chance alone gives about", "## 3. Confirming", "## 4. Would a fix have helped?", "15 older winters", "water or snow"):
+for part in ("## 1. The level", "Said / came / both", "## 2. The slices", "chance alone gives about", "## 3. Confirming", "## 4. Would a fix have helped?", "15 older winters", "water or snow"):
     check(part in page, f"the page holds: {part}")
 check(all(x in page for x in cm.SHORT.values()) and len({(r["slice"], r["resort"]) for r in sheet}) == len(sheet) == page.split("## 2.")[1].split("## 3.")[0].count(" of 6 | ") + page.split("## 2.")[1].split("## 3.")[0].count(" of 5 | "), "every slice's row at every resort, on the page and in the sheet")
 check(not re.search(r"\d{4}-\d\d-\d\d|\d{8}|Jan |Dec \d", page + out.with_suffix(".csv").read_text()), "no date on either")

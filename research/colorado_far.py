@@ -435,7 +435,8 @@ def results(n, have, sky, gauge, old, draws=cm.DRAWS):
     rs = singles(n, have, sky)
     dr, (sl, names, sizes) = cm.redraws(rs, draws), slices(rs)
     rows, chance = read_slices(rs, dr)
-    out["slices"], out["luck"], out["names"], out["sizes"] = rows, cm.by_luck(rs, sl, chance), names, sizes
+    out["picked"] = [*sizes, *LEADS]                                               # the slices any forecast has something in, with nothing there
+    out["slices"], out["luck"], out["names"] = rows, cm.by_luck(rs, sl, chance[:, [s not in out["picked"] for s in sl]]), names
     american, other = rs._replace(f=look(rs, n.american)), own_factor(rs)
     out["american"] = {(s, NAMES[p]): v for s in sl for p, v in enumerate(cm.index(american, sl[s], sized=s not in sizes)[:, -1])}
     out["own"] = {NAMES[p]: float(cm.best(rs.f[rs.place == p], rs.r[rs.place == p])) for p in np.unique(rs.place)}
@@ -457,6 +458,7 @@ def same_way(index, american):
 
 def page(v):
     hits = [q for q in v["slices"] if q.word != cm.CALM]
+    tally = lambda picked: " and ".join(f"{sum(q.word == w for q in hits if (q.name in v['picked']) == picked)} {n}" for w, n in ((cm.OUR[1], "leads"), (cm.OUR[0], "steady misses")))  # noqa: E731
     L = ["# Colorado three to eight mornings out: does our snow number miss in a steady way?", "", "Rules: `research/PLAN.md` section 76, stretch C. Script: `research/colorado_far.py`. Shares and totals only; no report is listed. Brackets: 95%. "
          "The number: the middle of the European and the American average at Utah's own level (" + "; ".join(f"{cm.SHORT[c]} {LEVEL[c, 'ecmwf']:.2f} and {LEVEL[c, 'gefs']:.2f}" for c in ah.HOME) + "). Highlands' reports are set against Snowmass's number.", "",
          "## 1. The level", "", "Totals of 2 and 3 mornings, 3\"+ said. Half the reports above the number is right.", "",
@@ -467,9 +469,10 @@ def page(v):
         L.append(f"| {NAMES[p]} | **{word}** | {pct(s)} ({100 * r[0]:.0f} to {100 * r[1]:.0f}) | " + " | ".join(map(pct, each)) + f" | {over:.2f} | {', '.join(map(pct, x['length']))} | {pct(x['alone'])} | {x['n']} / {x['blocks']} |")
     L += ["", "Said / came / both, totals at each size:", "", f"| Resort, size | All | {YEARS} |", "|---|---|" + "---|" * len(cm.SIX)]
     L += [f"| {NAMES[p]}, {b}\"+ | " + " | ".join(" / ".join(map(str, x["bars"][b, w])) for w in (0, *cm.SIX)) + " |" for p, x in lv for b in (6, 12)]
-    L += ["", "## 2. The slices", "", f"Single mornings, 1\"+ forecast. The index: what fell in the slice over what the number's misses on the resort's other mornings of that size, that winter, would have given; 1.00 is no difference. Chance alone gives about {v['luck'][0]:.1f} leads and "
-          f"{v['luck'][1]:.2f} steady misses on this page, before the winters are counted. There are {sum(q.word == cm.OUR[1] for q in v['slices'])} and {sum(q.word == cm.OUR[0] for q in v['slices'])}. "
-          "The sizes partly say what any forecast does: picked for being big, it is too big. So do the days ahead: nearer runs are sharper, so their 1\"+ mornings are picked for being bigger (`tries` finds both with nothing there). Highlands and Snowmass share one number, so they are not two confirmations. A morning is counted once at a resort, however many of its six forecasts are in.", "",
+    L += ["", "## 2. The slices", "", f"Single mornings, 1\"+ forecast. The index: what fell in the slice over what the number's misses on the resort's other mornings of that size, that winter, would have given; 1.00 is no difference. "
+          f"By weather and by part of the winter there are {tally(False)}; chance alone gives about {v['luck'][0]:.1f} leads and {v['luck'][1]:.2f} steady misses there, before the winters are counted. By size and by days ahead there are {tally(True)}, but these come up "
+          "with nothing there too (`tries`): a forecast picked for being big is too big, one picked for being small too small, and nearer runs are sharper. "
+          "Highlands and Snowmass share one number, so they are not two confirmations. A morning is counted once at a resort, however many of its six forecasts are in.", "",
           f"| Slice, resort | Word | Index | By chance: this slice, anywhere | {YEARS} | Winters its way | Mornings / ten-day blocks |", "|---|---|---|---|" + "---|" * (len(cm.SIX) + 2)]
     for q in v["slices"]:
         word = f"**{q.word}**" if q.word != cm.CALM else q.word
