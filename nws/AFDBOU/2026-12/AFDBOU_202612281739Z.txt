@@ -1,0 +1,81 @@
+FXUS65 KBOU 281739
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1039 AM MST Mon Dec 28 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year. 
+
+- Warming trend for the second half of the week, with well-above
+  normal temperatures expected on New Year's Eve.  
+
+- Attention turns to a potentially impactful storm system January
+  2-4, though considerable uncertainty remains.
+
+&&
+
+.DISCUSSION /Through Sunday/...
+Issued at 1036 PM MST Sun Dec 27 2026
+
+The onset of subsidence was clear earlier this evening with a burst 
+of stronger gusts making their way into the lower elevations of the 
+Front Range foothills. Our typical windy spots in JeffCo and Boulder 
+County saw a few gusts between 65-75 mph, but the average magnitudes 
+were roughly 40-50 mph leading up to sunset. Conditions have since 
+improved, and winds will continue to diminish through the night 
+tonight. 
+
+NNW flow aloft will gradually diminish through the day on Monday as 
+the upper-level ridge moves east over the Rockies. A mostly mild 
+and dry period is expected across the forecast area to round out 
+the year, with only a slight chance for light mountain snow for 
+the latter half of the work week as deeper moisture begins moving 
+into western Colorado by Thursday. Temperatures will generally 
+remain above normal through the week, with afternoon highs in the 
+40s across the plains and 30s in the mountain valleys on Monday 
+and Tuesday, before a more pronounced warming trend is expected 
+from Wednesday onward. 
+
+Attention turns to next weekend, where the storm potential 
+continues to look like the more intriguing setup we have seen in 
+a while. For now, we're still in the period of "sit and wait" as 
+ensembles still show some subtle run-to-run differences that 
+translate to a large spread of potential outcomes for Colorado. 
+That said, there remains strong consistency in the development of 
+a closed low east of the Rockies between 1/2 to 1/4. As we get 
+closer to the weekend, we'll begin to get a better handle on the 
+system's track, timing, and potential impacts across Colorado. In 
+particular, we'll be watching how the low evolves; the potential 
+for upslope flow along the Front Range and Palmer Divide, and 
+where the best overlap of moisture and lift develops. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Tuesday/...
+Issued at 1038 AM MST Mon Dec 28 2026
+
+VFR conditions will prevail through the TAF period. Winds across all 
+three TAF sites are light and variable, and are expected to stay 
+that way for the next couple hours before settling into light 
+easterly flow around 20-21Z. After sunset, winds are expected to 
+become southeasterly, then south/southwesterly as drainage sets in 
+overnight. Around 16-17Z tomorrow morning, winds should turn 
+predominantly westerly, becoming north/northwesterly by 20Z. Skies 
+should be mostly clear today, with some scattered to broken mid/high 
+level cloud cover (above 15,000 ft) building overnight and staying 
+over the area through tomorrow.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...9
+AVIATION...AGS
