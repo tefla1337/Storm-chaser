@@ -24,6 +24,11 @@ def put(was, now, n=1):
     h = h.replace(was, now)
 
 
+def either(*lines):
+    """The one of these the page has: it changes on its own branch, and both pages have to work while a change is on its way."""
+    return next((x for x in lines if x in h), lines[0])
+
+
 CSS = """<style>
 html,body{height:100%;margin:0;overflow:hidden;background:#5b8fd0}
 body>*:not(#map):not(#stgx){display:none!important}
@@ -39,12 +44,17 @@ body>*:not(#map):not(#stgx){display:none!important}
 put("</head>", CSS + "</head>")
 # nothing of the viewer's own saved choices is read or written: the page around the map decides
 put("localStorage.wind6||", "null||", 2)
-put("const keep=()=>{if(!EM)", "const keep=()=>{if(0)")
+put(either("const keep=()=>{if(!EM&&!PN)", "const keep=()=>{if(!EM)"), "const keep=()=>{if(0)")
 put(".then(SPOT.arrived)", "")
 # the snow is a tint over the ground, not a coat of paint, in the colors v2's tables have for the same inches
 put("px(b.c,200)", "px(b.c.map((v,i)=>v*.55+[150,195,255][i]*.45|0),120)")
 put("edge=px([20,40,60],150)", "edge=px([20,40,60],60)")
-put("const RAMP=[[0,'#fff6c8'],[1,'#d5ea94'],[2,'#86d29a'],[3,'#40c4c6'],[4,'#3d9fec'],[5,'#2f64d8'],[6,'#4b37b4'],[8,'#7f249e'],[11,'#b8187e'],[15,'#dc2f4f'],[22,'#ff8a3c']]", "const RAMP=[[0,'#f3f9fd'],[2,'#c5e1f6'],[4.5,'#84c1f0'],[8,'#3a8ae0'],[12,'#1d2f86'],[17,'#861a9c'],[22,'#ff5a92']]")
+ramp = h[h.index("const RAMP=[["):h.index("]].map(([v,c])=>") + 2]
+put(ramp, "const RAMP=[[0,'#f3f9fd'],[2,'#c5e1f6'],[4.5,'#84c1f0'],[8,'#3a8ae0'],[12,'#1d2f86'],[17,'#861a9c'],[22,'#ff5a92']]")
+put(either("v=Math.min(47.9,v);", "v=Math.min(21.99,v);"), "v=Math.min(21.99,v);")          # where these colors end
+put(either("(.74+.20*pow(1.-fract(y),2.2))*o", ".90*o"), ".90*o")          # one even tint per band, as before
+if "const tiny=l=>st.m=='jackson'&&" in h:      # the maps' snowfall view leaves out three small base lifts at Jackson; Scout shows every lift
+    put("const tiny=l=>st.m=='jackson'&&", "const tiny=l=>false&&")
 # closed areas get no pin, and no group of their own: the page names them under the plan (stage.js)
 put("C.forEach(a=>n[a.i]='×')", "")
 # where under half of an area is open, its line says so, and the plan's sentence goes to a fuller one of the same kind if there is one
@@ -58,7 +68,7 @@ put("const t=short(a.n),W=t.length*7.3", "const t=a.nm||short(a.n),W=t.length*7.
 put("text-anchor=\"middle\">N</text>${N?", "text-anchor=\"middle\">N</text>${N||arrow(W,1)||arrow(S,1)?'':'<path d=\"M0-19L7 2H-7Z\" fill=\"#fff\"/><path d=\"M0 23L7 2H-7Z\" fill=\"#fff\" opacity=\".35\"/>'}${N?")
 # Scout's own: the sun on any date (sundate.js) as one more color layer over an evenly lit mountain, and measuring a drop (measure.js)
 put("const lk=o=>", "let SUNDATE={on:0},MEASURE={on:0,draw(){}};const lk=o=>o.c==6?{['x'+SUNDATE.key]:1}:")
-u, g = ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")
+u, g = ("la:LU.la,ac:LU.ac,pk:PSKY.k,pr:PSKY.r", "la,ac,pk;uniform vec2 pr") if "pk:PSKY.k,pr:PSKY.r},fragmentShader:'uniform vec4 la,ac,pk;uniform vec2 pr;varying float y;" in h else ("la:LU.la,ac:LU.ac", "la,ac") if "uniforms:{la:LU.la,ac:LU.ac},fragmentShader:'uniform vec4 la,ac;varying float y;" in h else ("la:LU.la", "la")
 put(f"uniforms:{{{u}}},fragmentShader:'uniform vec4 {g};varying float y;", f"uniforms:{{{u},cs:LU.cs={{value:0}}}},fragmentShader:'uniform vec4 {g};uniform float cs;varying float y;")  # Scout's sun keeps a clear sky
 put("vec3(.70,.745,.79),y),la.w);", "vec3(.70,.745,.79),y),la.w*(1.-cs));")
 put("function layCv(k){", "function layCv(k){if(k[0]=='x')return SUNDATE.canvas(k.slice(1));")
