@@ -264,7 +264,9 @@ def test_the_maps_say_which_update_they_show():
     data = pathlib.Path(tempfile.mkdtemp())
     (data / "bands.json").write_text(json.dumps({"made": "x", "maps": {"jackson": {}}}))
     app = {"made": "2026-12-30T01:00Z", "sites": {"JHRV": {"calls": [card("2026-12-31", "2026-12-31", 4.)]}}}
-    for up, want in (({"at": "2026-12-29T20:23Z"}, "2026-12-29T20:23Z"), ({"at": None}, None), (None, None)):
+    at = "2026-12-29T20:23Z"
+    same, moved = ({"at": None, "changed": {"since": at, "calls": [], "numbers": n}} for n in ([], [{"site": "JHRV"}]))
+    for up, want in (({"at": at}, at), (same, at), (moved, None), ({"at": None}, None), (None, None), ("odd", None)):
         (data / "app.json").write_text(json.dumps(app | {"updates": up}))
         ab.put_calls(data)                                                  # no radar.json at all: still our call
         j = json.loads((data / "bands.json").read_text())
@@ -278,12 +280,28 @@ def test_wind_and_density_ride_beside_the_steps():
     assert ab.upper_wind(site, t) == [{"mph": 23, "deg": 250, "f": 14}, None, {"mph": 46, "deg": 300, "f": 32}, None]
     run = "2026-12-30T06:00Z"
     # 6 h steps from the run: tenths of an inch of snow for each member, hundredths of water for the run
-    radar = {"runs": {"European": {run: {"JHRV": [[0, 0, 20, 22, 60], [0, 0, 40, 42, 80]]}}, "American": {run: {"JHRV": [[0, 0, 10, 12, 50]]}}},
+    radar = {"runs": {"European": {run: {"JHRV": [[0, 0, 20, 22, 60], [0, 0, 40, 42, 80]]}}, "American": {run: {"JHRV": [[0, 0, 10, 12, 50]]}}, "European AI": {run: {}}},
              "water": {"European": {run: {"JHRV": [0, 0, 20, 22, 50]}}, "American": {run: {"JHRV": [0, 0, 10, 11, 30]}}}}
     # first step: 3 and 1 inches are 2 on average, over .15 of water; the second has .2 of an inch; the third 3.8 over .235
     assert ab.density(radar, "JHRV", t) == [13, None, 16]
     assert ab.density(radar, "JHRV", [*t, "2026-12-31T12:00Z"])[-1] is None          # past the run's end
     assert ab.density(radar, "STORM", t) is None and ab.density({}, "JHRV", t) is None
+    # a run the European AI doesn't have yet isn't the app's run
+    new = {k: {m: v[m] | {"2026-12-30T12:00Z": v[m].get(run)} for m in v if m != "European AI"} for k, v in radar.items()}
+    new["runs"]["European AI"] = {run: {}}
+    assert ab.density(new, "JHRV", t) == [13, None, 16]
+
+
+def test_an_odd_value_beside_our_call_never_costs_the_call():
+    site = {"calls": [card("2026-12-31", "2026-12-31", 4.)]}
+    want = ab.windows(site)[0]
+    flow = [{"t": want["t"][0], "dir": 250, "kt": [1, 2, 3], "c": None}]
+    run = "2026-12-30T06:00Z"
+    for radar in ({"runs": {m: {run: {"JHRV": [[None] * 9]}} for m in ("European", "American", "European AI")}, "water": {m: {run: {"JHRV": [None] * 9}} for m in ("European", "American")}},
+                  {"runs": {m: {"odd": None} for m in ("European", "American", "European AI")}, "water": {m: {"odd": []} for m in ("European", "American")}}, [1]):
+        got = ab.windows(site | {"flow": flow}, radar, "JHRV")[0]
+        assert got["wind"] is None and got["density"] is None
+        assert {k: got[k] for k in ("in", "likely", "t", "so_far")} == {k: want[k] for k in ("in", "likely", "t", "so_far")}
 
 
 if __name__ == "__main__":

@@ -29,7 +29,9 @@ ft]]} (x, y in m from the map's north-west corner), curve [[ft, share of the sta
 Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
 bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "curve" where set, "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
 "s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...],
-"call": [{"first", "last": report mornings, "days": in words, "issued", "in": most likely inches at the stake, "likely": [low, high] or null, "t": [ISO], "so_far": [inches by each t]}]}}}
+"call": [{"first", "last": report mornings, "days": in words, "issued", "in": most likely inches at the stake, "likely": [low, high] or null, "t": [ISO], "so_far": [inches by each t],
+"wind": [{"mph", "deg" it comes from, "f": air temperature} or null per t] or null, "density": [inches of snow to one of water, or null, per step between two t] or null}]}},
+"as_of": when the app's data was made, "update": when we made the update the calls are from, or null where a number has moved since}
 """
 import argparse
 import concurrent.futures as cf
@@ -316,9 +318,11 @@ def upper_wind(site, times):
 def density(radar, code, times):
     """Inches of snow to one of water in each step between these times, the European and American ensembles together, as the app sums it (v2/pages.js, quality();
     radar.json has snow in tenths, water in hundredths).
+    The run is the app's too: the newest that all three ensembles hold, the European AI's included. For a whole day use quality(): steps don't add up.
     None where a step has under half an inch, and None in all for a resort the 15-day chart doesn't hold (all but Alta and Jackson)."""
     snow, water = ([(radar.get(k) or {}).get(m) or {} for m in ("European", "American")] for k in ("runs", "water"))
-    run = max((x for x in set(snow[0]) & set(snow[1]) & set(water[0]) & set(water[1]) if all(q[x].get(code) for q in snow + water)), default=None)
+    held = set((radar.get("runs") or {}).get("European AI") or {}).intersection(*snow, *water)
+    run = max((x for x in held if all(q[x].get(code) for q in snow + water)), default=None)
     if run is None:
         return None
     mean = lambda v: sum(v) / len(v)                                        # noqa: E731
@@ -330,6 +334,21 @@ def density(radar, code, times):
         wet = mean([q[run][code][int(b)] - q[run][code][int(a)] for q in water]) / 100 if held else 0
         out.append(round(fell / wet) if fell >= .5 and wet > 0 else None)
     return out
+
+
+def extra(what, *a):
+    """What rides beside our call never costs the call: anything odd in its source leaves it out, with a line in the job's log."""
+    try:
+        return what(*a)
+    except Exception as e:                                                  # noqa: BLE001
+        print(f"{what.__name__} left out: {type(e).__name__}: {e}")
+        return None
+
+
+def named(updates):
+    """When we made the update these numbers are from. "at" is None once the words on the page were edited after it was saved; if no number or call moved since, it is still that one."""
+    since = updates.get("changed") or {}
+    return updates.get("at") or (since.get("since") if not since.get("calls") and not since.get("numbers") else None)
 
 
 def windows(site, radar=None, code=None):
@@ -348,18 +367,18 @@ def windows(site, radar=None, code=None):
             t, got = so_far(c["ml"], boxes, site.get("nbm6"))
             out.append({"first": c["first"], "last": c["last"], "days": c.get("head") or bv.window_text(first, last)[0], "issued": k["issued"], "in": c["ml"],
                         "likely": c["band"] if "band" in c else None if bs.na_reason(c["lo"], c["ml"], c["hi"]) else bs.band(c["lo"], c["ml"], c["hi"]), "t": t, "so_far": got,
-                        "wind": upper_wind(site, t), "density": density(radar or {}, code, t)})
+                        "wind": extra(upper_wind, site, t), "density": extra(density, radar or {}, code, t)})
     return sorted(out, key=lambda x: x["first"])
 
 
 def put_calls(data):
-    """Our newest call onto the bands file there is, with when the app it is from was made ("as_of") and which update of ours its words are ("update",
-    None when they were never saved as one)."""
+    """Our newest call onto the bands file there is, with when the app it is from was made ("as_of") and when we made that update ("update", None when a
+    number moved after the last one saved)."""
     f, app = data / "bands.json", json.loads((data / "app.json").read_text())
     if not f.exists():
         return
     j, sites = json.loads(f.read_text()), app["sites"]
-    j["as_of"], j["update"] = app.get("made"), (app.get("updates") or {}).get("at")
+    j["as_of"], j["update"] = app.get("made"), extra(named, app.get("updates") or {})
     try:
         radar = json.loads((data / "radar.json").read_text())
     except (OSError, ValueError):
