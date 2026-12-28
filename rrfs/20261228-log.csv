@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2026122818,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026122818,*,A,fetch,requests=236 MB=58.4
 2026122818,*,A,done,"requests=236 MB=58.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122818,CABTP,B,verified,"13 hours, worst 0.0017 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122818,CLN,B,unverified,visible member ending 1.421 matches no NOAA member (nearest off 0.018)
+2026122818,CO070,B,verified,"13 hours, worst 0.0043 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122818,JHRV,B,unverified,visible member ending 1.025 matches no NOAA member (nearest off 0.020)
+2026122818,SCEC2,B,verified,"13 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122818,SMASS,B,verified,"13 hours, worst 0.0035 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026122818,STORM,B,verified,"13 hours, worst 0.0031 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026122818,*,H,fetch,requests=6 MB=2.5
 2026122818,*,H,done,"requests=6 MB=2.5 fetches=1 leads=14,38"
