@@ -44,7 +44,6 @@ header .bar { max-width: none; padding: 0 max(16px, calc((100vw - var(--w)) / 2)
 #nav svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 #nav a[aria-current] svg { stroke: var(--hot); }
 #asof { font-size: 14px; color: var(--dim); opacity: 1; }
-#asks { color: var(--ink); }
 html { scroll-padding-top: 72px; }
 footer { background: #17393d; }
 @media (max-width: 819px) {
@@ -240,12 +239,14 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .btn { text-decoration: none; display: inline-flex; align-items: center; color: var(--ink); }
 @media (max-width: 819px) {
   h1 { font-size: 29px; }
-  .sr.lite { padding: 7px 0 6px; }
+  .sr.lite { padding: 7px 0 6px; grid-template-columns: minmax(0, 1fr) auto; }
+  .sr.lite h3 { font-size: 21px; }
   .sr.lite .plot { grid-column: 1; margin-left: 2px; }
   .sr.lite .said { grid-column: 2; align-self: center; min-width: 92px; text-align: right; }
   .sr.lite .said span { display: none; }
   .st { padding: 18px 0; }
 }
+@media (max-width: 350px) { .sr.lite h3 { font-size: 19px; } }
 
 /* a trip, day by day */
 .trip { display: grid; grid-template-columns: 76px repeat(var(--n), minmax(0, 1fr)); gap: 4px; margin: 14px 0 18px; align-items: stretch; }

@@ -134,7 +134,7 @@ function markdown(text) {
   return out.join("");
 }
 const sentence = (s) => {
-  const m = (s || "").match(/^(.+?[.!?])(?:\s+|$)([\s\S]*)/);
+  const m = (s || "").match(/^((?:\b[ap]\.m\.|.)+?[.!?])(?:\s+|$)([\s\S]*)/);
   return m ? [m[1], m[2]] : [s || "", ""];
 };
 
@@ -174,7 +174,7 @@ const mph5 = (kt) => Math.round((kt * 1.151) / 5) * 5;
 const ramp = (p) =>
   p == null
     ? ""
-    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#252134));color:${p > 85 ? "light-dark(#fff,#13111c)" : p > 72 ? "light-dark(#12282b,#13111c)" : "inherit"}`; // whichever reads better on that shade
+    : `background:color-mix(in oklab, var(--indigo) ${Math.round(p * 0.9)}%, light-dark(#efedf6,#2e1c13));color:${p > 85 ? "light-dark(#fff,#1d110b)" : p > 58 ? "light-dark(#12282b,#1d110b)" : "inherit"}`; // whichever reads better on that shade
 function wetGrid(rowsOf) {
   const days = Array.from({ length: 15 }, (_, i) => plus(D.today, i));
   return `<div class="scroll"><div class="grid wet15"><span class="r"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><br>${num(d)}</span>`).join("")}${rowsOf
@@ -1549,7 +1549,7 @@ function row(c, k, max, all, lite) {
     })
     .join("");
   if (lite)
-    return `<article class="sr lite"><div class="who"><h3><a href="#${MTN[c].slug}">${esc(both(s).replace(" and ", "/"))}</a></h3></div><div class="num"><b>${g(k.ml)}"</b>${move}</div>
+    return `<article class="sr lite"><div class="who"><h3><a href="#${MTN[c].slug}">${esc(both(s)).replace(" and ", "/<wbr>")}</a></h3></div><div class="num"><b>${g(k.ml)}"</b>${move}</div>
   <div class="plot" role="img" aria-label="${esc(s.name)}: most likely ${g(k.ml)} inches, likely ${k.band ? `${g(k.band[0])} to ${g(k.band[1])}` : "not given"}, possible ${g(k.lo)} to ${g(k.hi)}">${ticks.map((t) => `<i class="tick" style="left:${p(t)}%"></i>`).join("")}<i class="w" style="left:${p(k.lo)}%;width:${p(k.hi) - p(k.lo)}%"></i>${k.band ? `<i class="b" style="left:${p(k.band[0])}%;width:${p(k.band[1]) - p(k.band[0])}%"></i>` : ""}<i class="m" style="left:${p(k.ml)}%"></i></div>
   <p class="said">${k.band ? `<b>Likely ${g(k.band[0])}–${g(k.band[1])}"</b><span>, possible ${g(k.lo)}–${g(k.hi)}"</span>` : `Possible ${g(k.lo)}–${g(k.hi)}"`}${got.length ? `. ${g(sum)}" so far` : ""}</p></article>`;
   return `<article class="sr"><div class="who"><h3>${esc(both(s))}</h3><small>${c === "SMASS" ? "Snowmass's stake" : esc(s.fell.stake)}, ${s.fell.about ? "about " : ""}${s.fell.ft.toLocaleString("en-US")}&nbsp;ft</small></div>

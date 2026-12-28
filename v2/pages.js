@@ -272,7 +272,33 @@ function ahead() {
     })
     .filter((x) => x.first && !(x.call === "SKIP" && x.first <= asOf())); // a trip passed over is no decision any more once its days have begun
 }
+/* Each storm still ahead with our number everywhere it snows. On Home, and on the storm chasing page (story.js). */
+function stormList() {
+  const top = topAll(),
+    storms = STORMS.map((s) => {
+      const open = unsaid(s).map((c) => D.sites[c].name),
+        coming1 = s.calls.filter((k) => !over1(k.call)),
+        most = coming1.filter((k) => k.call.ml >= 3),
+        big = most.length ? most : coming1.slice(0, 1),
+        rest = coming1.filter((k) => !big.includes(k)),
+        done = ended(s);
+      return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">${whenFalls(s)} On the ${days2(s.from, s.to)} reports.</p>
+      ${markdown(s.say || "")}${kinds(s)}
+      <a class="btn" href="#${s.id}">Models, map and skiing</a></div>
+      <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${done.length ? `<p class="small open"><b>${coming1.length ? "Finished elsewhere" : "Finished"}, by the reports:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${g(Math.round(x.got))}" (${i ? "" : "we had said "}${g(x.ml)}")`))}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
+    }).join("");
+  return `<section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="kk"><span class="k m"></span> Most likely</span> <span class="kk"><span class="k b"></span> Likely</span> <span class="kk"><span class="k w"></span> Possible</span></p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>`;
+}
+/* Home: the story that moves the map. If story.js didn't come or can't draw this update, today's page stands in. */
 function home() {
+  try {
+    return STORY.home();
+  } catch (e) {
+    console.warn("story.js:", e);
+    return plainHome();
+  }
+}
+function plainHome() {
   const O = D.overview,
     rows = ahead(),
     trips = rows.filter((x) => x.open),
@@ -290,26 +316,14 @@ function home() {
           .flatMap((r) => (calls(r).length ? calls(r) : [undefined]).map((c) => [r, c, callText(r, c)]))
           .map(([r, c, [a, b]]) => `<div>${sign(c)}<span><b>${esc(D.regions[r].name)}: ${esc(a)}</b><small>${esc(b)}</small></span></div>`)
           .join("")}</div>`;
-  const long = (O.long || "").split(/\n\s*\n/),
-    storms = STORMS.map((s) => {
-      const open = unsaid(s).map((c) => D.sites[c].name),
-        coming1 = s.calls.filter((k) => !over1(k.call)),
-        most = coming1.filter((k) => k.call.ml >= 3),
-        big = most.length ? most : coming1.slice(0, 1),
-        rest = coming1.filter((k) => !big.includes(k)),
-        done = ended(s);
-      return `<article class="st" id="at-${s.id}"><div class="words"><h3><a href="#${s.id}">${esc(s.name)}</a></h3><p class="when">${whenFalls(s)} On the ${days2(s.from, s.to)} reports.</p>
-      ${markdown(s.say || "")}${kinds(s)}
-      <a class="btn" href="#${s.id}">Models, map and skiing</a></div>
-      <div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}${rest.length ? `<p class="small open"><b>Less than 3":</b> ${rest.map((k) => `${esc(D.sites[k.site].name)} ${g(k.call.ml)}"${k.call.left?.got > k.call.ml ? ` (${g(k.call.left.got)}" already reported${k.site === "SMASS" ? " at Snowmass" : ""})` : ""}`).join(", ")}.</p>` : ""}${done.length ? `<p class="small open"><b>${coming1.length ? "Finished elsewhere" : "Finished"}, by the reports:</b> ${listed(done.map((x, i) => `${esc(graded(x.site))} ${g(Math.round(x.got))}" (${i ? "" : "we had said "}${g(x.ml)}")`))}.</p>` : ""}${open.length ? `<p class="small open"><b>No number from us yet:</b> ${esc(open.join(", "))}. NBM has 3" or more there.</p>` : ""}</div></article>`;
-    }).join("");
+  const long = (O.long || "").split(/\n\s*\n/);
   return `<section class="band hero2 top"><h1>Where things stand</h1>
     <div class="a story">${versions(0)}${oldWords()}${looked()}${markdown(O.overall)}<p class="small">${cap(written())}. The maps and tables run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.${D.sample === true && !OLD ? " This longer version is a sample of how the update could read." : ""}</p></div>
     <div class="b">${flowMap("flow-s", ["track", "shape"])}<div class="next"><h2>Decisions ahead</h2>${dec}</div></div></section>
   <section class="band panel" id="days15"><h2>The next 15 mornings</h2><p class="sub">Inches of new snow on each morning's 5 am report, so Saturday's column is what falls from Friday morning on. Storms are named for the days the snow falls, one day before their columns. Highlands uses our Snowmass number. Tap a storm or a mountain to go further in.</p>${matrix()}</section>
   ${changedTable()}
   ${trips.map(trip).join("")}
-  <section class="band"><h2>Storm by storm</h2><p class="sub">Our numbers for each storm, all on one scale. <span class="kk"><span class="k m"></span> Most likely</span> <span class="kk"><span class="k b"></span> Likely</span> <span class="kk"><span class="k w"></span> Possible</span></p>${storms || "<p>No storm with a number of ours right now.</p>"}</section>
+  ${stormList()}
   ${
     long.length > 1
       ? `<section class="band panel"><h2>Why, and what comes after</h2><div class="cols">${markdown(long.join("\n\n"))}</div><p class="row"><a class="btn" href="#x-maps">See it on the maps</a><a class="btn" href="#x-snow">15 days of snow, member by member</a></p></section>`
@@ -357,6 +371,12 @@ function tripPage() {
 /* Up or down by so much. The same blue for more and brown for less as the maps that show a change. */
 const moved = (d) =>
   `<span class="move ${d > 0 ? "up" : "down"}"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d > 0 ? "M8 13.5V3M3.2 7.6L8 2.8l4.8 4.8" : "M8 2.5V13M3.2 8.4L8 13.2l4.8-4.8"}"/></svg></i><span><b>${g(Math.abs(d))}"</b> ${d > 0 ? "more" : "less"}</span></span>`;
+/* Our calls that changed, a line each */
+const callMoves = (c) =>
+  (c?.calls || []).map(({ region, now, was }) => {
+    const x = now || was;
+    return `<li>${now ? sign(now) : `<span class="sign none">Off</span>`}<span>${now && !was ? "New: " : ""}<b>${esc(x.site ? code(x.site) : D.regions[region].name)}, ${esc(range(x.from, x.to))}</b>${was && now ? `, was ${esc(was.call)}${was.call === now.call ? ` for ${esc(range(was.from, was.to))}` : ""}` : now ? "" : `, was ${esc(was.call)}`}${now?.best ? `. Best day looks like ${fullDay(now.best)}` : ""}.</span></li>`;
+  });
 function changedTable() {
   if (OLD) return "";
   const c = D.updates?.changed,
@@ -379,10 +399,7 @@ function changedTable() {
       );
     }
   const order = [...STORMS.map((s) => s.name), "Other mornings"].filter((n) => by[n]),
-    said = (c?.calls || []).map(({ region, now, was }) => {
-      const x = now || was;
-      return `<li>${now ? sign(now) : `<span class="sign none">Off</span>`}<span>${now && !was ? "New: " : ""}<b>${esc(x.site ? code(x.site) : D.regions[region].name)}, ${esc(range(x.from, x.to))}</b>${was && now ? `, was ${esc(was.call)}${was.call === now.call ? ` for ${esc(range(was.from, was.to))}` : ""}` : now ? "" : `, was ${esc(was.call)}`}${now?.best ? `. Best day looks like ${fullDay(now.best)}` : ""}.</span></li>`;
-    });
+    said = callMoves(c);
   return `<section class="band changes" id="changed"><div class="head2"><h2>What we changed${c ? ` since ${mt(c.since)}` : ""}</h2>${why ? `<div class="md">${markdown(why)}</div>` : ""}${newerRuns(SITES)}${said.length ? `<ul class="newcalls">${said.join("")}</ul>` : ""}</div>
   ${order.length ? `<div><p class="sub">Only the places where our own snow number, or the range around it, moved. Everywhere else it stands as it was.</p><div class="scroll"><table class="tbl moves"><thead><tr><th>Mountain</th><th>Morning reports</th><th class="n">Our number now</th><th class="n">Before</th><th>Change</th></tr></thead>${order.map((n) => `<tbody><tr class="grp"><th colspan="5">${esc(n)}</th></tr>${by[n].join("")}</tbody>`).join("")}</table></div></div>` : `<p class="sub">Nothing. Every snow number and call of ours stands as it was.</p>`}</section>`;
 }
@@ -781,7 +798,7 @@ function exploreHome() {
       ["", `<p>${notes.length ? `Notes on ${howMany(notes.length) === String(notes.length) ? notes.length : howMany(notes.length)} forecasters and offices, from the national centers to the local ones.` : "No notes yet today."}</p>`],
     ];
   return `<section class="band head"><h1>Explore</h1><p class="lead">The models themselves, to look through on your own. It runs from the big picture down to one morning, so if it has been a few days, start at the top.</p></section>
-  <section class="band tight walk">${ASKS.map(([q, ids], i) => `<div class="leg"><div class="q"><h2>${q}</h2>${now[i][1]}<div class="go">${ids.map((k) => `<a href="#${k}"><b>${TOOLS[k][0]}</b><small>${TOOLS[k][2]}</small></a>`).join("")}</div></div>${now[i][0]}</div>`).join("")}</section>`;
+  <section class="band tight walk">${ASKS.map(([q, ids], i) => `<div class="leg"><div class="q"><h2>${q}</h2>${now[i][1]}<div class="go">${ids.map((k) => `<a href="#${k}"><b>${TOOLS[k][0]}</b><small>${TOOLS[k][2]}</small></a>`).join("")}</div></div>${now[i][0]}</div>`).join("")}<p class="row to-back"><a class="btn" href="#back">Look back: how we've done</a></p></section>`;
 }
 function explore(id = "x-maps") {
   const [name, about] = TOOLS[id],
@@ -1283,7 +1300,7 @@ addEventListener("scroll", () => LAST && history.state?.n === LAST.n && (PLACE[L
 const bySlug = (p) => SITES.find((c) => MTN[c].slug === p);
 function route() {
   let p = location.hash.slice(1) || "home";
-  const jump = /^choice\d*$/.test(p) && $(`#main #${CSS.escape(p)}`);
+  const jump = /^(choice\d*|changed|case\d*)$/.test(p) && $(`#main #${CSS.escape(p)}`);
   if (jump) return jump.scrollIntoView();
   draws = [];
   hide();
@@ -1299,10 +1316,18 @@ function route() {
         ? [() => storm(p), "home", STORMS.find((s) => s.id === p)?.name || "Storm"]
         : p in TOOLS
           ? [() => explore(p), "explore", TOOLS[p][0]]
-          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"] }[p] || [home, "home", ""];
+          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"], ...window.STORY?.pages }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
+  window.STORY?.leave();
   if (!(p === "go" && goDrawn)) $("#main").innerHTML = (p === "go" || onMap ? "" : goBar() + oldNote()) + html();
   goDrawn = false;
+  try {
+    window.STORY?.arrive(p);
+  } catch (e) {
+    setTimeout(() => {
+      throw e; // the page still reads without its moving map, and the check that opens every page (app_open.py) still hears of it
+    });
+  }
   askCount();
   const app = D.sample ? "Storm Chaser v2" : "Storm Chaser";
   document.title = title ? `${title} | ${app}` : app;
@@ -1315,7 +1340,7 @@ function route() {
   const y = PLACE[LAST.n] || 0;
   scrollTo(0, y);
   if (y) requestAnimationFrame(() => scrollTo(0, y));
-  if (/^choice\d*$/.test(p)) $(`#${p}`)?.scrollIntoView();
+  if (/^(choice\d*|changed|case\d*)$/.test(p)) $(`#${p}`)?.scrollIntoView();
 }
 /* What a box or a word says when you point at it or tap it. A finger's pointerover names what it touched. The click after it can name a button nearby
    instead (iPhones do that) or, on a plain box, never come. So the click only counts when no pointerover came, or from the keyboard. */

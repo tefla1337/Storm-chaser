@@ -205,6 +205,15 @@ def test_words_nobody_saved_are_not_given_an_older_time():
     assert got["at"] is None and len(got["earlier"]) == 2 and got["changed"]["since"] == "2026-12-23T17:34Z" and got["moved"] == []
 
 
+def test_words_mended_after_the_save_are_still_that_update():
+    save = lambda **w: {"overview": {"changed": "Alta is up two.", "pm": True, "long": "a"} | w, "brief": {"day": "2026-12-28"}}  # noqa: E731
+    page = {"changed": "Alta is up two.", "pm": True, "long": "a word put right"}
+    assert su.same_but_mended(save(), page, {"day": "2026-12-28"})
+    assert not su.same_but_mended(save(), page | {"changed": "Alta is back down."}, {"day": "2026-12-28"})     # the next update, not saved yet
+    assert not su.same_but_mended(save(pm=None), page, {"day": "2026-12-28"})                                  # the afternoon's words over the morning's What changed
+    assert not su.same_but_mended(save(), page, {"day": "2026-12-29"}) and not su.same_but_mended(save(changed=None), page | {"changed": None}, {"day": "2026-12-28"})
+
+
 HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to\n"
 
 

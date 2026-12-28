@@ -635,7 +635,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
     L = LOOK,
     P = lambert(V.lon, V.lat);
   const w = cv.clientWidth,
-    h = Math.round(Math.min(w * (w < 560 ? 1 : 0.68), 720)),
+    h = cv.stageH?.() || Math.round(Math.min(w * (w < 560 ? 1 : 0.68), 720)), // stageH, count and flow: set by story.js
     ctx = sizeCanvas(cv, h),
     [W, H, fold] = fine(w, h),
     S = Math.max(w / V.w, h / V.h);
@@ -645,7 +645,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   };
   const lonlat = (x, y) => P.from((x - w / 2) / S, (h / 2 - y) / S);
   /* Pixel -> grid position, the ground and its light, kept until the canvas changes size or view. */
-  const id = [view, w].join();
+  const id = [view, w, h].join();
   if (cv.track?.id !== id) {
     const pos = { gx: new Float32Array(W * H), gy: new Float32Array(W * H) },
       place = (x, y) => lonlat((x + 0.5) / fold, (y + 0.5) / fold),
@@ -701,7 +701,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
     count: g.frames.length,
   };
   if (ratio) {
-    places(ctx, to, w, true, L);
+    cv.count ? counted(ctx, to, cv.count, L) : places(ctx, to, w, true, L);
     return {
       ...shown,
       sites: Object.fromEntries(Object.entries(g.sites).map(([c, v]) => [c, v[shown.k].map((x, i) => Math.max(0, x - (v[start]?.[i] ?? 0)))])),
@@ -799,7 +799,7 @@ async function drawTrack(cv, view, k, t, dir = "data/", between = 0, ratio = nul
   seen.push(...room);
   tag(msl, 940, 1060, 4, { near: [-114, -108.5, -103], west: [-120, -108, -100], wide: [-146, -128, -112, -100] }[view], iso);
   if (thick) tag(thick, 4800, 5940, 60, { near: [-112.5, -104.5], west: [-116, -103], wide: [-138, -120, -104] }[view], cold);
-  places(ctx, to, w, true, L);
+  cv.count ? counted(ctx, to, cv.count, L) : places(ctx, to, w, true, L);
   return {
     ...shown,
     partial: !thick,
@@ -832,7 +832,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
     ]);
   k = pickFrame(g, k, at0);
   const w = cv.clientWidth,
-    h = Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 660)),
+    h = cv.stageH?.() || Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 660)),
     ctx = sizeCanvas(cv, h),
     [W, H, fold] = fine(w, h);
   const S = Math.max(w / 1.32, h / 0.72),
@@ -842,10 +842,21 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
     const [x, y] = LCC.to(lon, lat);
     return [w / 2 + x * S, h / 2 - y * S];
   };
-  const z = (g.frames[k].fine ||= finer(decode(g, k), g.nx, g.ny)),
+  let z = (g.frames[k].fine ||= finer(decode(g, k), g.nx, g.ny)),
     hour = g.frames[k].h;
+  /* flow: a moment between two frames is drawn between them, so the shape glides while the story plays */
+  if (cv.flow && at0 != null && k > 0) {
+    const a = g.frames[k - 1],
+      want = Math.max(g.frames[0].h, Math.min(hour, (at0 - Date.parse(g.run)) / 36e5)),
+      part = (want - a.h) / (hour - a.h);
+    if (part < 0.999) {
+      const p = (a.fine ||= finer(decode(g, k - 1), g.nx, g.ny));
+      z = { ...z, v: Float32Array.from(z.v, (v, i) => p.v[i] + (v - p.v[i]) * part) };
+      hour = want;
+    }
+  }
   /* Pixel -> grid position, kept until the canvas changes size. */
-  if (cv.geo?.w !== w) {
+  if (cv.geo?.w !== w || cv.geo.h !== h) {
     const gx = new Float32Array(W * H),
       gy = new Float32Array(W * H);
     for (let p = 0; p < W * H; p++) {
@@ -853,7 +864,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
       gx[p] = lo - g.w;
       gy[p] = g.n - la;
     }
-    cv.geo = { w, gx, gy };
+    cv.geo = { w, h, gx, gy };
   }
   const G = cv.geo,
     t = new Date(Date.parse(g.run) + hour * 36e5),
