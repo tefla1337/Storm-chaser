@@ -61,3 +61,4 @@ const JOB={
   const a=[65535,65535,65535],b=[0,0,0];let ez=0;for(let i=0;i<n;i++){for(let c=0;c<3;c++){const v=P[i*4+c];if(v<a[c])a[c]=v;if(v>b[c])b[c]=v}ez=Math.max(ez,Math.abs(E[i]))}const mid=(o,c)=>hd.lo[o]+(a[c]+b[c])/2*hd.st,sp=[mid(0,0),mid(1,2),mid(2,1),Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/2*hd.st+ez];
   F.H5=null;return ship({P,N1,N2,A,W,E,I,C,cw,ch,hot,sp,lo:hd.lo,st:hd.st},P,N1,N2,A,W,E,I,C)}};
 onmessage=async e=>{const m=e.data;if(m.off){S.delete(m.sk);return}let F=S.get(m.sk);if(!F)S.set(m.sk,F={});try{const[r,t]=await JOB[m.k](F,m);postMessage({id:m.id,r},t)}catch(x){postMessage({id:m.id,err:String(x&&x.message||x),missing:x instanceof Missing})}};
+postMessage({up:1});

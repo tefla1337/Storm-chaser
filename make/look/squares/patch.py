@@ -6,9 +6,11 @@ def sub(a,b,n=1):
     assert t.count(a)==n,(t.count(a),a[:120]);t=t.replace(a,b)
 # --- the workers. A square stays with one worker, which keeps its heights and rock between steps. ?plain=1 = the old way. Anything that fails turns them off and the old way takes over
 sub("const FINE=(()=>{const T=768,","""const SQ=(()=>{const small=matchMedia('(pointer:coarse)').matches,R={ok:0,n:0};if(!gl||!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap||!window.DecompressionStream||new URLSearchParams(location.search).get('plain')=='1')return R;
- const W=[],P=new Map;let id=0,sk=0;R.n=window.SQN||(small?2:Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)-2)));const off=w=>{R.ok=0;for(const[k,p]of P)if(!w||p.w==w){P.delete(k);p.n(Error('worker'))}};
- try{for(let i=0;i<R.n;i++){const w=new Worker('square.js?v=1');w.n=0;w.onmessage=e=>{const d=e.data,p=P.get(d.id);if(!p)return;P.delete(d.id);w.n--;if(d.err){const x=Error(d.err);x.missing=d.missing;p.n(x)}else p.y(d.r)};w.onerror=()=>off(w);W.push(w)}R.ok=1}catch(e){return R}
- R.take=()=>({sk:++sk,wk:W.reduce((a,b)=>b.n<a.n?b:a)});R.run=(F,k,m,t)=>new Promise((y,n)=>{const w=F.wk;w.n++;P.set(++id,{y,n,w});try{w.postMessage({id,k,sk:F.sk,...m},t||[])}catch(e){P.delete(id);w.n--;n(e)}});R.leave=F=>{if(F.wk)F.wk.postMessage({off:1,sk:F.sk});F.wk=null};return R})();
+ // the workers start with the first square. One that dies, doesn't start in 15 s or doesn't answer in 80 s of open page (its downloads give up at 60) ends them all, and the page goes on the old way
+ const W=[],P=new Map;let id=0,sk=0,tm=0;R.n=small?2:Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)-2));R.ok=1;
+ const off=()=>{if(!R.ok)return;R.ok=0;clearInterval(tm);tm=0;for(const w of W)w.terminate();W.length=0;R.lost?.();const a=[...P.values()];P.clear();for(const p of a)p.n(Error('worker'))},tick=()=>{if(!P.size){clearInterval(tm);tm=0;return}for(const p of P.values())if(++p.t>(p.w.up?16:3))return off()};
+ const start=()=>{for(let i=0;i<R.n;i++){const w=new Worker('square.js?v=2');w.n=0;w.onmessage=e=>{const d=e.data;w.up=1;const p=P.get(d.id);if(!p)return;P.delete(d.id);w.n--;if(d.err){const x=Error(d.err);x.missing=d.missing;p.n(x)}else p.y(d.r)};w.onerror=off;W.push(w)}};
+ R.take=()=>{if(!W.length&&R.ok)try{start()}catch(e){off()}return{sk:++sk,wk:W.length?W.reduce((a,b)=>b.n<a.n?b:a):null}};R.run=(F,k,m,t)=>new Promise((y,n)=>{const w=F.wk;if(!R.ok||!w)return n(Error('worker'));w.n++;P.set(++id,{y,n,w,t:0});tm||=setInterval(tick,5000);try{w.postMessage({id,k,sk:F.sk,...m},t||[])}catch(e){P.delete(id);w.n--;n(e)}});R.leave=F=>{if(F.wk&&R.ok)F.wk.postMessage({off:1,sk:F.sk});F.wk=null};return R})();
 const FINE=(()=>{const T=768,""")
 # --- phones and computers: one thing at a time goes on the graphics chip, each in its own turn
 sub(" let DJ=null,CJ=null;"," const TB=20;let line=Promise.resolve();const turn=f=>{const p=line.then(async()=>{if(small||moving()||performance.now()-rst>TB)await rest();return f()});line=p.catch(()=>{});return p},url=u=>new URL(u,location.href).href;\n let DJ=null,CJ=null;")
@@ -50,8 +52,9 @@ sub(" return{at,drop,open,paint,",""" const WARM={ready:Promise.resolve(),ms:0};
  return{warm:WARM,at,drop,open,paint,""")
 sub("if(busy2>(small?0:big?2:1))break;","if(SQ.ok?busy2+making>SQ.n+(small?0:1):busy2>(small?0:big?2:1))break;")
 # --- computers: the time saved goes into reach. 40 squares not 28, half-meter ground on 36 not 22, rock on 32 not 18; past 650 m the lighter grade, as before
-sub("MAX0=small?7:big?28:8","MAX0=small?7:big?SQ.ok?40:28:8")
-sub("NF=big?22:8","NF=big?SQ.ok?36:22:8")
-sub("NC=big?18:6","NC=big?SQ.ok?32:18:6")
+sub("MAX0=small?7:big?28:8,","")
+sub("RC0=big?2.2:1,L=new Map;let S=null,","RC0=big?2.2:1,L=new Map;let MAX0=small?7:big?SQ.ok?40:28:8,NF=big?SQ.ok?36:22:8,NC=big?SQ.ok?32:18:6;SQ.lost=()=>{if(big){MAX0=28;NF=22;NC=18}};let S=null,")
+sub("NF=big?22:8,","")
+sub("NC=big?18:6,","")
 open(sys.argv[2],'w',encoding='utf-8',newline='\n').write(t)
 print('ok',len(t))

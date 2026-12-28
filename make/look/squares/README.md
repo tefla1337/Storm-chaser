@@ -9,7 +9,7 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 - The page only hands the results to the graphics chip. The picture is the same (0.004% of dots differ by more than 8 of 255 at Tower Three).
 - Shader programs are readied while the mountain loads.
 - Computers: 40 squares, not 28; half-meter ground on 36, not 22; 3D rock on 32, not 18. No new files: the site grows only by square.js (14 KB).
-- The old way stays in the page: `?plain=1`, a browser without workers, or a worker that fails.
+- The old way stays in the page: `?plain=1`, a browser without workers, or a worker that fails, doesn't start in 15 s or doesn't answer in 80 s. That ends all the workers and brings back the old limits (28, 22, 18). Tested with workers made silent and with a `square.js` that never came: full detail came back in both. The workers start with the first square, so a page without the map (`?embed=1`) starts none.
 
 ## Run
 `python patch.py <page in> <page out>` ; every edit must match exactly once. Made on storm-maps ebf83be2. `mkcopy.py` makes the private test copy.
@@ -26,7 +26,7 @@ Drawing was never the wait on this computer: 1.5 to 2.3 ms a picture. Getting to
 | Graphics memory, Alta/Snowbird from across | 1.06 GB | 1.41 GB |
 | One picture, same view | 2.2 ms | 2.9 ms |
 
-Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to 0.05 s. 
+Phone-sized page on the same computer: 4.7 s to 1.5 s, and 7.3 s to 1.7 s with the main thread slowed 2 times (that slowing does not reach workers). Longest freeze 0.83 s to about 0.05 s from the second view on; the first view after opening still has one of about 0.5 s (0.8 to 1.2 s before). 
 Real iPhone (iOS 18.7, inside the Claude app, Dec 27 2026), all in one page load, no crash. Tower Three 6.8 s today, 3.3 s new; Corbet's 5.5 and 2.8 s (each the average of 2). Six views in a row 18.0 and 14.4 s. Longest freeze mostly 0.15 to 0.25 s today, 0.1 s new; right after opening the new way had 0.4 s in 2 of 4 loads.
 Going back to Tower Three: 0.1 s today, 1.5 s new. Not a slowdown: at phone size on the computer, today's way stays with a leftover square (1_3 instead of 2_3), the new way brings the right one.
 An earlier test loaded the page anew for each step and crashed right after today's way had finished. Seen once, cause not proven. (The next test's restart was Aybars reloading by mistake.)
