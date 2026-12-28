@@ -603,7 +603,7 @@ function roads() {
 function week(list) {
   const days = [...new Set(list.flatMap((c) => (D.sites[c].days || []).map((x) => x.d)))].sort();
   if (!days.length) return `<p>No current NWS grid, so the days can't be read.</p>`;
-  return `<div class="scroll${list.length > 2 ? " wide" : ""}"><div class="week" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
+  return `<div class="scroll${list.length > 2 ? " bigweek" : ""}"><div class="week" style="--days:${days.length};--sites:${list.length}"><span class="d"></span>${days.map((d) => `<span class="d ${[0, 6].includes(day(d).getDay()) ? "we" : ""}"><b>${wd(d)}</b> ${num(d)}</span>`).join("")}${list
     .map(
       (c) =>
         `<b class="r">${esc(D.sites[c].name)}</b>${days
@@ -633,10 +633,11 @@ function dayAt(c, d) {
 }
 /* The same table on a phone: a day at a time, best first, every reason in view. Mountains with the same word and reasons share a line. */
 function dayList(list, days) {
-  const rank = ["great", "good", "nice", "ok", "rough"];
+  const rank = ["Great", "Good", "OK", "Rough"];
   return `<div class="bydays">${days
     .map((d) => {
-      const lines = [];
+      const lines = [],
+        none = list.filter((c) => !dayAt(c, d));
       for (const c of list) {
         const x = dayAt(c, d);
         if (!x) continue;
@@ -645,14 +646,14 @@ function dayList(list, days) {
         if (same) same.at.push([c, x.tip]);
         else lines.push({ tag: x.tag, why, n: x.n, at: [[c, x.tip]] });
       }
-      lines.sort((p, q) => rank.indexOf(p.tag) - rank.indexOf(q.tag) || q.n - p.n);
+      lines.sort((p, q) => rank.indexOf(TAG[p.tag]) - rank.indexOf(TAG[q.tag]) || q.n - p.n);
       const words = [...new Set(lines.map((x) => TAG[x.tag]))];
       return `<h3>${fullDay(d)} <span>${md(d)}</span></h3><ul>${words
         .map((t) => {
           const these = lines.filter((x) => TAG[x.tag] === t);
           return `<li><span class="tag ${these[0].tag}">${t}</span><div>${these.map((x) => `<p>${x.at.map(([c, tip]) => `<b tabindex="0" data-tip="${esc(tip)}">${esc(D.sites[c].name)}</b>`).join(", ")}: ${esc(x.why)}</p>`).join("")}</div></li>`;
         })
-        .join("")}</ul>`;
+        .join("")}</ul>${none.length ? `<p class="none">No Weather Service forecast for ${listed(none.map((c) => esc(D.sites[c].name)))}.</p>` : ""}`;
     })
     .join("")}</div>`;
 }

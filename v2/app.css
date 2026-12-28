@@ -1763,7 +1763,7 @@ h1.long {
   display: none;
 }
 @media (max-width: 760px) {
-  .scroll.wide:has(> .week) {
+  .bigweek {
     display: none;
   }
   .bydays {
@@ -1801,6 +1801,11 @@ h1.long {
 }
 .bydays p b {
   white-space: nowrap;
+  text-decoration: underline dotted var(--dim) 1px;
+  text-underline-offset: 4px;
+}
+.bydays .none {
+  color: var(--dim);
 }
 .suns {
   display: inline-flex;

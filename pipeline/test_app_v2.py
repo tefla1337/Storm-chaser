@@ -157,14 +157,14 @@ def test_every_day_shows_its_reason_on_a_phone():
         return
     a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     code = """const TAG = { great: "Great", good: "Good", nice: "Good", ok: "OK", rough: "Rough" }, esc = String, wd = String, md = String, fullDay = String, minus = String, amount = String, g = String;
-      const coming = () => null, whyDay = (c, d, w) => w.why;
+      const coming = () => null, listed = (x) => x.join(" and "), whyDay = (c, d, w) => w.why;
       const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
       const D = { sites: { A: at("Alta", "ok", ["flat light"], 2), B: at("Basin", "good", ["sunny"], 0), C: at("Copper", "nice", ["sunny"], 0), J: at("Jackson", "ok", ['8" new', "windy"], 8), S: at("Steamboat") } };
       """ + a[a.index("function dayAt("):a.index("/* A powder day's reasons.")] + """
       console.log(dayList(Object.keys(D.sites), ["x"]).replace(/ data-tip="[^"]*(?:"(?!>)[^"]*)*"/g, "").replace(/<[^>]*>/g, "|").replace(/[|]+/g, "|"));"""
     got = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
-    order = ["|Good|", "Basin", "Copper", ": sunny|", "|OK|", "Jackson", ': 8" new, windy|', "Alta", ': 2" new, flat light|']  # best word first, then the most snow
-    assert [got.find(x) for x in order] == sorted(got.find(x) for x in order) and all(x in got for x in order) and "Steamboat" not in got, got
+    order = ["|Good|", "Basin", "Copper", ": sunny|", "|OK|", "Jackson", ': 8" new, windy|', "Alta", ': 2" new, flat light|', "|No Weather Service forecast for Steamboat.|"]  # best word first, then the most snow
+    assert [got.find(x) for x in order] == sorted(got.find(x) for x in order) and all(x in got for x in order), got
 
 
 if __name__ == "__main__":
