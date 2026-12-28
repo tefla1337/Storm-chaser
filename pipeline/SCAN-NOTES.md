@@ -456,5 +456,6 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
   - `m19`, from 2026-12-27 (the merge commit of the PR that added `pipeline/read_parts.py`; correct the date if it merges later): the same sources and rules, less of four of them read: `DECISIONS.md`, open logs, the discussions
     and the resort windows by command, whole only to verify a log or change its call, or when the command says so (§1).
   - `m20`, from 2026-12-27 (the merge commit of the PR that added `pipeline/center_read.py`; correct the date if it merges later): every main update also reads the Colorado avalanche center's 2 km model and comments on it. It is told to move no number, range or call by it; the bump is because the writer now sees one more forecast before the rows.
+  - `m21`, from 2026-12-28 (the merge commit of the PR that added `pipeline/setup_table.py`; correct the date if it merges later): for a 6"+ storm at Alta or Jackson 2 to 7 days away, the morning and afternoon updates also read where the trough, low and jet are in the European's and the American's own run. It is told to move no number by it; the bump is for the same reason.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.

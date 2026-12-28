@@ -4960,3 +4960,21 @@ Snowmass's and Highlands' gauges are 20 to 31 km away, so a "not settled" there 
 Highlands came out as nonsense (10 and 11), because "the highest so far" locks in a false reading: gauge 737 jumped 37" in one hour on Dec 22 2022 and fell back, and many midnight
 values are out of line with the hours on both sides. So, at every gauge alike and before the second run: an hour is left out if it reads more than 0.15" over the median of the next 7 days, or more than 0.3" under the
 median of the last 7. Nothing else changed.
+
+## 80. Are the guesses made from the weather setup this winter any good? (rules fixed Dec 28 2026, before the first guess was written)
+**Why:** §77 asked it of three textbook checks on past winters and the answer was "Not shown". A writer who looks at the whole setup, the ensembles and the forecasters may do better. `pipeline/SCAN.md`, "The setup", has the updates write one guess a storm out of sight (`live/setup_reads.csv`): over our number, under it, or right.
+**Gate:** whether an update may ever say "I'd take the over" because of the setup. **Next use:** next winter's first storm at Alta or Jackson.
+
+**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place, every morning reported (`obs`, as `score_forecasts.py` reads them). Both places together. The number is the row's own.
+**The figure:** §77's: snow that fell for each inch we said, storms guessed over against storms guessed under. Range: storms redrawn 10,000 times, 95%, Alta and Jackson on the same mornings as one storm.
+
+| Guesses with a lean | What is said |
+|---|---|
+| fewer than 20 | **Too few.** The list, and how many went the way guessed. No word on skill, whatever the count looks like |
+| 20 or more, the whole range above 1.00 | **Tells more.** One proposal to Aybars: the update may say the lean, with its record |
+| 20 or more, anything else | **Not shown.** Out of sight stays; Aybars is told, and asked if the guess is worth its line |
+
+**When:** Fri Apr 30 2027 with the winter's other reads, then every April until there are 20.
+**What to expect:** about 17 such storms a winter at Alta and 14 at Jackson, many of them the same storm. If a third get a lean, that is about ten guesses a winter, so this winter most likely says "Too few". With 20 the test sees only a big gift: over-storms bringing twice what under-storms bring. That is what one row a storm can do; it costs nearly nothing, and past winters can't stand in for it, since a writer may know how those storms ended.
+
+**Beside it, no reading:** by `sure`; and from the stored runs (`runs-<season>`, `setup_ecmwf` and `setup_gfs`), for storms 4 to 6 days out where the two were 4 C or more apart while it snowed, which of them had the temperature that came (the same model's own 12-hour forecast for that time). That decides how a storm skis, and every storm has an answer.
