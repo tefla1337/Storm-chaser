@@ -133,16 +133,16 @@ def kinds(rs, mean):
 def lines(rs, group, names, draws):
     """One line a group: what half does there."""
     years = np.unique(rs.winter)
-    L = cm.head("Mornings", "Fell over said", "Average miss, full and half", "Half against full (95%)", *(f"{y}-{(y + 1) % 100:02d}" for y in years), "Above the full number, above half", "6\"+ said / came / both, full", "at half", "Forecasts / blocks")
+    L = cm.head("Mornings", "Fell over said", "Average miss, full and half", "Half against full (95%)", *(f"{y}-{(y + 1) % 100:02d}" for y in years), "Above the full number, above half", "6\"+ said / came / both, full", "at half", "Share right, full and half", "Forecasts / blocks")
     for i, n in enumerate(names):
         m = group == i
         if m.sum() < 5:
-            L.append(cm.row(n, *["too few"] * (len(years) + 6), f"{m.sum()}"))
+            L.append(cm.row(n, *["too few"] * (len(years) + 7), f"{m.sum()}"))
             continue
         miss, change, span = rg.compare(rs, rs.f * .5, rs.f, draws, m)
         by = [rg.compare(rs, rs.f * .5, rs.f, draws, m & (rs.winter == y))[1] if (m & (rs.winter == y)).any() else np.nan for y in years]
         L.append(cm.row(n, f"{rs.r[m].sum() / rs.f[m].sum():.2f}", f"{np.abs(rs.r - rs.f)[m].mean():.2f}, {miss:.2f}\"", f"{100 * change:+.0f}% ({100 * span[0]:+.0f} to {100 * span[1]:+.0f})", *("–" if np.isnan(x) else f"{100 * x:+.0f}%" for x in by),
-                        f"{cm.pct((rs.r > rs.f)[m].mean())}, {cm.pct((rs.r > rs.f / 2)[m].mean())}", " / ".join(map(str, cm.said_came(rs.f[m], rs.r[m], 6))), " / ".join(map(str, cm.said_came(rs.f[m] / 2, rs.r[m], 6))), f"{m.sum()} / {len(np.unique(draws.block[m]))}"))
+                        f"{cm.pct((rs.r > rs.f)[m].mean())}, {cm.pct((rs.r > rs.f / 2)[m].mean())}", " / ".join(map(str, cm.said_came(rs.f[m], rs.r[m], 6))), " / ".join(map(str, cm.said_came(rs.f[m] / 2, rs.r[m], 6))), ", ".join(cm.pct(rg.right(rs.f[m] * x, rs.r[m], 6)[3]) for x in (1, .5)), f"{m.sum()} / {len(np.unique(draws.block[m]))}"))
     return L
 
 
@@ -191,7 +191,7 @@ def read(data, have, saved, page, draws=cm.DRAWS):
         dr, k = cm.redraws(rs, draws), kinds(rs, mean)
         d = cm.bearing(rs.u, rs.v)
         part = np.select([is_east(d) & ((d >= a) | (d < b) if a > b else (d >= a) & (d < b)) for a, b in PARTS.values()], range(len(PARTS)), -1)
-        L += [f"## {name}", "", f"{(k < 0).sum()} forecasts of {len(k)} without an average wind.", "", *lines(rs, k, KINDS, dr), "", "The control run's east side in three parts (described only):", "", *lines(rs, part, PARTS, dr), "", "The cut: either wind on the east side.", "", *lines(rs, np.where((k >= 0) & (k < 3), 0, -1), ["either east"], dr), "", spells(rs, (k >= 0) & (k < 3)), ""]
+        L += [f"## {name}", "", f"{(k < 0).sum()} forecasts of {len(k)} without an average wind.", "", *lines(rs, k, KINDS, dr), "", "The control run's east side in three parts (described only):", "", *lines(rs, part, PARTS, dr), "", "The cut as proposed: the average on the east side, whatever the one run says.", "", *lines(rs, np.where((k == 0) | (k == 2), 0, -1), ["the average east"], dr), "", spells(rs, (k == 0) | (k == 2)), ""]
     page.write_text("\n".join(L))
 
 
