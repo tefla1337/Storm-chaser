@@ -279,13 +279,13 @@ def setup_reads(main):
     rows, out = table(main, "setup_reads")
     for n, r in rows:
         why = [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("issued", "snow_from", "snow_to") if not is_day(r[k])]
-        why += [f"{k} {r[k]!r} is not one of {', '.join(v)}" for k, v in (("site", ("CLN", "JHRV")), ("lean", ("over", "under", "right")), ("sure", ("1", "2", "3"))) if r[k] not in v]
+        why += [f"{k} {r[k]!r} is not one of {', '.join(v)}" for k, v in (("site", ("CLN", "JHRV", "STORM", "CABTP", "SCEC2", "CO070", "SMASS")), ("lean", ("over", "under", "right")), ("sure", ("1", "2", "3"))) if r[k] not in v]
         why += [f"number {r['number']!r} is not a number of inches"] * (sf.num(r["number"]) is None)
         if not why:
             issued, first, last = (dt.date.fromisoformat(r[k]) for k in ("issued", "snow_from", "snow_to"))
             days = (first - issued).days
-            if last - first != dt.timedelta(1) or not 4 <= days <= (6 if r["site"] == "CLN" else 5):
-                why.append(f"two mornings in a row, the first 4 to {6 if r['site'] == 'CLN' else 5} days after issued; this is {days} days and {(last - first).days + 1} mornings")
+            if last - first != dt.timedelta(1) or not 4 <= days <= (5 if r["site"] == "JHRV" else 6):
+                why.append(f"two mornings in a row, the first 4 to {5 if r['site'] == 'JHRV' else 6} days after issued; this is {days} days and {(last - first).days + 1} mornings")
         if why:
             out.append(f"live/setup_reads.csv line {n}: {'; '.join(why)}")
     return out

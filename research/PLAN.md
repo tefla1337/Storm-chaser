@@ -5210,7 +5210,8 @@ So 0.82 is about what a centered number would show **if** storms vary by the 0.6
 **Why:** §77 asked it of three textbook checks on past winters and the answer was "Not shown". A writer who looks at the whole setup, the ensembles and the forecasters may do better. `pipeline/SCAN.md`, "The setup", has the updates write one guess a storm out of sight (`live/setup_reads.csv`): over our number, under it, or right.
 **Gate:** whether an update may ever say "I'd take the over" because of the setup. **Next use:** next winter's first storm at Alta or Jackson.
 
-**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place (rows whose mornings overlap or touch are one storm), both mornings reported (`obs`, as `score_forecasts.py` reads them). Both places together. The number is the row's own.
+**What counts:** rows whose first report morning was 4 to 6 days after `issued` (4 or 5 at Jackson), the first row of a storm and place (rows whose mornings overlap or touch are one storm), both mornings reported (`obs`, as `score_forecasts.py` reads them). Alta and Jackson together. The number is the row's own.
+**Colorado (added Dec 27 2026, 10:30 pm MT, on Aybars's ask, before the first guess was written):** one row a storm, at the scored resort with the most of ours, by the same table on its own count, never pooled with Alta and Jackson: our numbers there may miss in their own way, which would pass for skill or hide it.
 **The figure:** §77's: snow that fell for each inch we said, storms guessed over against storms guessed under. Range: storms redrawn 10,000 times, 95%, an Alta and a Jackson row that share a morning drawn together. Temperature's lean stays in: there are too few storms to take it out, so the count is also given for cold and mild storms apart.
 
 | Guesses with a lean | What is said |
