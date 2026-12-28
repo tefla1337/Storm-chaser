@@ -208,7 +208,7 @@ function follow(cv, view, layer = () => "track") {
           shown = await drawTrack(cv, view, k, null, "data/", k + 1 < hs.length ? Math.min(1, (hour - hs[k]) / (hs[k + 1] - hs[k])) : 0);
           for (let i = k + 1; i < Math.min(k + 9, g.frames.length); i++) for (const f of [rainPicture(g, i), hourLines(g.frames[i])]) f.catch(() => {});
         }
-        cv.dataset.drawn = layer();
+        if (want == null) cv.dataset.drawn = layer();
       } catch (e) {
         if (cv.clientWidth) console.error(e); // put away while its files were on the way
       }
