@@ -33,3 +33,8 @@ run_utc,site,part,status,detail
 2026122812,STORM,B,verified,"14 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026122812,*,H,fetch,requests=12 MB=4.3
 2026122812,*,H,done,"requests=12 MB=4.3 fetches=1 leads=1,23,24,25"
+2026122818,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026122818,*,A,fetch,requests=236 MB=58.4
+2026122818,*,A,done,"requests=236 MB=58.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2026122818,*,H,fetch,requests=6 MB=2.5
+2026122818,*,H,done,"requests=6 MB=2.5 fetches=1 leads=14,38"
