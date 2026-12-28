@@ -6,6 +6,10 @@ Usage:
 
 DATA and REPORTS as in colorado_near.py. Totals and shares only leave. Needs numpy. Tests: pipeline/test_colorado_regrade.py.
 """
+import collections
+import csv
+import datetime as dt
+import gzip
 import pathlib
 import sys
 
@@ -86,6 +90,40 @@ def sizes(rs, draws):
     return L
 
 
+def wettest(data, last=cm.LOCK):
+    """f(issue date, report morning) -> 700 mb temperature over Steamboat at the wettest 6 hours of the report's 24, as flow's table gives it (there the European members' middle, here the American control run, its 12-hour steps joined by a line); nan without a run."""
+    runs = collections.defaultdict(lambda: {"p": {}, "t": {}})
+    with gzip.open(data / "storm-ski/gefs.csv.gz", "rt") as h:
+        for r in csv.DictReader(h):
+            if r["kind"] in "pt" and r["STORM"] and (d := dt.date.fromisoformat(r["run"])) < last:
+                runs[d][r["kind"]][int(r["hour"])] = float(r["STORM"])
+
+    def at(issue, morning):
+        for run in (issue, issue - cm.D1):
+            if run in runs:
+                end, wet, air = 24 * (morning - run).days + 12, runs[run]["p"], sorted(runs[run]["t"].items())
+                hours = [h for h in range(end - 18, end + 1, 6) if h in wet]
+                if len(hours) == 4 and air and air[-1][0] >= end - 6:
+                    return float(np.interp(max(hours, key=wet.get), *zip(*air)))
+        return np.nan
+    return at
+
+
+EDGES = -9, -5                                                              # C, as the card "Steamboat: a mild storm tends to fall short of the number" reads them
+
+
+def by_temperature(rs, air):
+    """Lines: Steamboat's forecasts of 2" or more by `air`, the temperature at the wettest hours: where the number sat among what came."""
+    m, q = (rs.place == CODES.index("STORM")) & ~np.isnan(air) & (rs.f >= 2), rs.r / rs.f
+    L = cm.head("Steamboat, at the wettest hours", "Reports above the number", "Half again as much or more", "Under half", "Fell over said", "Each winter", "Forecasts / blocks")
+    for name, k in ((f"{EDGES[0]} C or colder", air <= EDGES[0]), ("between", (air > EDGES[0]) & (air < EDGES[1])), (f"{EDGES[1]} C or milder", air >= EDGES[1])):
+        k = k & m
+        if k.any():
+            each = [f"{rs.r[w].sum() / rs.f[w].sum():.2f}" for y in np.unique(rs.winter[m]) if (w := k & (rs.winter == y)).any()]
+            L.append(cm.row(name, cm.pct(cm.above(rs.f, rs.r)[k].mean()), cm.pct((q[k] >= 1.5).mean()), cm.pct((q[k] < .5).mean()), f"{rs.r[k].sum() / rs.f[k].sum():.2f}", ", ".join(each), f"{k.sum()} / {len(np.unique(cm.blocks(rs)[k]))}"))
+    return L
+
+
 def right(f, r, bar):
     """(said, came, both, the share right: both over either)"""
     said, came, both = cm.said_came(f, r, bar)
@@ -139,12 +177,12 @@ def by_cell(rs, cell):
     return L
 
 
-def single(st, draws=cm.DRAWS):
+def single(st, air, draws=cm.DRAWS):
     k, cell = versions(st.rs, st.name)
     dr = cm.redraws(st.rs, draws)
     cold, mild = cm.cuts(st.rs)[CODES.index("STORM")][0]
     more = ["", f"**The proposal on the mornings it touches.** Steamboat's mildest third is from {mild:.1f} C at 700 mb (coldest: {cold:.1f} and under).", "", *asked(st.rs, st.name, dr), "", "**The size at Winter Park.** 0.6 is taken, unless 0.5 misses by less with the whole range on that side in B and in C.", "", *sizes(st.rs, dr)] if ASKED in k else []
-    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), *more, ""], k
+    return [f"## {st.name}. {st.title}, single mornings", "", *table(st.rs, {n: st.rs.f * v for n, v in k.items()}, (6,), dr), "", *by_cell(st.rs, cell), "", *by_temperature(st.rs, np.array([air(m - dt.timedelta(int(n)), m) for d, n in zip(st.rs.day, st.rs.lead) for m in [dt.date.fromordinal(int(d))]])), *more, ""], k
 
 
 def sums(n, have, rs, k, draws=cm.DRAWS):
@@ -160,7 +198,8 @@ def sums(n, have, rs, k, draws=cm.DRAWS):
 def read(data, have, out, draws=cm.DRAWS):
     n = far.numbers(data)
     st = far.stretch(n, have, cm.weather(data))
-    parts = [single(x, draws) for x in (*near.load(data, have), st)]
+    air = wettest(data)
+    parts = [single(x, air, draws) for x in (*near.load(data, have), st)]
     cm.write(out, "What mending Colorado's steady misses would have done", "colorado_regrade.py", [(L, []) for L, _ in parts] + [(sums(n, have, st.rs, parts[-1][1], draws), [])])
     out.with_suffix(".csv").unlink()                                              # no rows: the page is all of it
 

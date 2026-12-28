@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Checks for the regrade of Colorado's past mornings (research/PLAN.md section 76, part 5). Invented data only; no network, no pytest.
 Run: python3 pipeline/test_colorado_regrade.py        (exits 1 on the first failure)"""
+import gzip
 import datetime as dt
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 import numpy as np
 
@@ -54,6 +56,18 @@ lines = [x for x in h.asked(half, "B", cm.redraws(half, 50)) if x.startswith("| 
 check(lines[0].count("-100%") >= 5, "and is a perfect fix, every winter, where an east-side wind brings just half")
 lines = h.sizes(half, cm.redraws(half, 50))[-3:]
 check(lines[1].startswith("| times 0.5 | 0.00\" | -100%") and "+0% (+0 to +0)" in lines[2] and "+0% (+0 to +0)" in lines[0] and lines[0].endswith(lines[1].split(" | ")[-1]), "the sizes at Winter Park are scored on the same mornings, against the number as it is and against 0.6")
+air = np.repeat([-9., -8., -5.], 40)
+warm = cm.Rows(np.zeros(120, int), np.full(120, 2023), np.full(120, 3), np.arange(120) * 3 + 738800, np.full(120, 4.), np.repeat([8., 4., 1.], 40), air, np.full(120, 5.), np.zeros(120))
+L = h.by_temperature(warm, air)[-3:]
+check(L[0].startswith("| -9 C or colder | 100% | 100% | 0% | 2.00 | 2.00 | 40") and L[1].startswith("| between | 50% | 0% | 0% | 1.00 | 1.00 | 40") and L[2].startswith("| -5 C or milder | 0% | 0% | 100% | 0.25 | 0.25 | 40"), "Steamboat by temperature: above, half again, under half, and each edge on its own side")
+with tempfile.TemporaryDirectory() as d:
+    (pathlib.Path(d) / "storm-ski").mkdir()
+    with gzip.open(pathlib.Path(d) / "storm-ski/gefs.csv.gz", "wt") as g:
+        g.write("run,kind,hour,STORM\n" + "".join(f"2023-01-01,p,{x},{9 if x == 54 else 99 if x == 36 else 1}\n" for x in range(6, 73, 6)) + "".join(f"2023-01-01,t,{x},{-x / 6}\n" for x in (36, 48, 60, 72)))
+    at = h.wettest(pathlib.Path(d))
+D = h.dt.date
+check(at(D(2023, 1, 1), D(2023, 1, 3)) == -9 and at(D(2023, 1, 2), D(2023, 1, 3)) == -9, "the temperature at the wettest 6 hours of the report's own 24, between two 12-hour steps, and from the day before's run when there is none")
+check(np.isnan(at(D(2023, 1, 1), D(2023, 1, 5))) and np.isnan(at(D(2023, 1, 9), D(2023, 1, 10))), "nothing past the run's end, nothing without a run")
 r = subprocess.run([sys.executable, str(ROOT / "research/colorado_regrade.py"), "read", "x", "y", "z.md"], capture_output=True, text=True)
 check(r.returncode != 0 and "--reviewed" in r.stderr, "read refuses without --reviewed")
 print("all good")

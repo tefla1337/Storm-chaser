@@ -126,6 +126,12 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 **Evidence:** `[backtest: 86 forecasts of 37 mornings in 24 spells, six winters, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: average miss 3.49 to 1.59", nearer in every winter, 24 of 25 false 6"+ mornings gone and 1 of 6 right ones. `[case:1 colorado-2024-04-27]`
 **Against:** this wind was chosen after seeing four kinds of morning; 15 older winters show the miss by less (0.78, not half, sorted by the control run, so they back the miss, not this way of picking mornings); the computed number only, not a call.  **Reviewed:** 2026-12-28
 
+### Steamboat: a mild storm tends to fall short of the number
+**Rule:** two to eight mornings out, Steamboat's mild storms have come in at about seven tenths of the number, its cold ones a little over it. Words only: the number, the range and the call stay.  **Status:** prior (backtest; words only)
+**When:** a Steamboat storm of 3"+ of ours whose snowy days in `flow` `latest/summary.md` (Storm Peak Lab's table, the °C) are -5 or milder in both models, or -9 or colder in both. In between, or one model each way: say nothing.  **Do:** one sentence in Steamboat's Why, as past storms and never as a new number. Mild: they fell short of what was said about two times in three, and came in under half of it nearly half the time. Cold: about as likely over as under, and half again as much came about three times in ten. Never a factor: a cut would lose most of the 6"+ mornings called right.
+**Evidence:** `[backtest: 353 mild and 962 cold forecasts of 2"+, up to six winters, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: fell over said 0.70 and 0.77 mild, 1.05 and 1.16 cold (two to four, three to eight out), mild below cold every winter; 15 older winters agree.
+**Against:** the next morning it doesn't show (mild 0.74, the ones between 0.70); weaker in January and February alone; the computed numbers against the mid-mountain report, not our call at the summit stake; sorted by the American control run, not the two models of the table.  **Reviewed:** 2026-12-28
+
 ### Fast NW-flow front: families split by side of the Divide
 **Rule:** when ECMWF and GEFS split on a fast cold front, expect ECMWF-plus west of the Divide (Park Range, Elks)
 and GEFS or less along it; widen each side's range past its family, not to the envelope.  **Status:** observed
