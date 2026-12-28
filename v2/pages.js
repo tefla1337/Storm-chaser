@@ -668,7 +668,7 @@ function mountain(c) {
   ${ATLAS.teaser(c)}
   <section class="band panel"><h2>Which days are good to be out</h2>${week([c])}${weekNote()}</section>
   <section class="band"><h2>What each model says, morning by morning</h2>${byMorning(c)}</section>
-  ${P.skiing || P.days ? `<section class="band panel two"><div class="md">${ourWords(P, [c])}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>` : ""}
+  ${P.skiing || P.days ? `<section class="band panel two"><div class="md">${ourWords(P, [c])}</div><div><h2>What the forecasters say</h2><p class="sub">Our short notes, newest first. The full posts are theirs.</p>${says(D.experts[r] || [])}</div></section>` : `<section class="band panel"><div class="md">${dangerNow([c])}</div></section>`}
   ${nextDay([c])}
   <section class="band"><h2>Weather and wind on the mountain</h2><div id="resort"></div></section>
   <section class="band"><h2>Where the snow falls around it</h2><p class="sub">Colors are NBM, not our forecast. A number beside a resort is our most likely call. Tap one morning, then a later one to add up everything between.</p><div id="snow"></div></section>

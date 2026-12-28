@@ -566,7 +566,7 @@ function danger(d, list) {
         .map(([c, a]) => `<a href="${esc(a.link)}">${esc(D.sites[c].name)}</a>`)
         .join(
           ", ",
-        )}<small>${[+n ? "" : cap(word) + ".", why.length ? `Main problem: ${why.join(", ")}.` : "", old ? "This is the latest rating; the next one isn't out." : "", warn.length ? `The feed also shows an avalanche ${warn[0][1].warn} at ${warn.map(([c]) => D.sites[c].name).join(", ")}: read it.` : ""].filter(Boolean).join(" ")}</small></div></li>`;
+        )}<small>${[+n ? "" : cap(word) + ".", why.length ? `Main problem: ${why.join(", ")}.` : "", old ? `This is the latest rating, ${Date.parse(v[0][1].until) < Date.now() ? "which ended" : "good until"} ${mt(v[0][1].until, { weekday: "long", hour: "numeric" })}; the next one isn't out.` : "", warn.length ? `The feed also shows an avalanche ${warn[0][1].warn} at ${warn.map(([c]) => D.sites[c].name).join(", ")}: read it.` : ""].filter(Boolean).join(" ")}</small></div></li>`;
     })
     .join("")}</ul><p class="small">For the backcountry zone around each resort, not the resort's own runs. From avalanche.org.</p>`;
 }
@@ -1627,16 +1627,16 @@ function whatFell(r) {
    that line out. Only that line: a road closed for avalanche control stays. */
 const roadWords = (t) =>
   (t || "")
-    .split(/\n(?=[-*+] |avalanche|roads?\b)/i)
-    .filter((x) => !/^(?:[-*+]\s+)?\**avalanche(?: danger)?(?: \([^)]*\))?\**:/i.test(x) || /\b(?:clos|control|mitigat)/i.test(x))
+    .split(/\n(?![ \t])/)
+    .filter((x) => !/^(?:[-*+]\s+)?\**avalanche(?: danger)?(?: \([^)]*\))?\**:/i.test(x) || /\b(?:clos(?!ed connection)|control|mitigat)/i.test(x))
     .join("\n")
     .replace(/^([-*+]\s+)Roads: /gm, "$1"); // the heading says it
+const dangerNow = (sites, d = D.next?.day || D.today) => `<h3>Avalanche danger, backcountry, ${wd(d)} ${num(d)}</h3>${danger(d, sites)}`;
 /* What our update says about one state (live/states.md): how it should ski and when first, the reasoning a tap away. */
 /* v2: without the update's "why" and "sources", which quote model amounts from earlier runs and before correction; a storm's page says why. */
 function ourWords(p, sites) {
-  const d = D.next?.day || D.today,
-    some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : "");
-  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}<h3>Avalanche danger, backcountry, ${wd(d)} ${num(d)}</h3>${danger(d, sites)}${some(roadWords(p.roads), "Roads")}`;
+  const some = (t, h) => (t ? `<h3>${h}</h3>${markdown(t)}` : "");
+  return `<h2>How it should ski</h2><p class="small">Our read, ${written()}.</p>${markdown(p.skiing || "")}${some(p.days, "Best days")}${dangerNow(sites)}${some(roadWords(p.roads), "Roads")}`;
 }
 
 const links = (r) => [

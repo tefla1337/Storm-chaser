@@ -1793,7 +1793,7 @@ h1.long {
     min-height: 50px;
     padding: 7px 0 5px;
     text-align: center;
-    font-size: 15px;
+    font-size: min(15px, 4vw);
   }
   .week.many .cell i {
     display: block;
