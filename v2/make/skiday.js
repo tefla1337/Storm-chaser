@@ -69,7 +69,7 @@ const [OUT, ...only] = process.argv.slice(2),
       /* two resorts share one map: a known spot belongs to the one whose area is nearest */
       spots = (known[k] || []).flatMap((l, i) => (!r || data[k].areas.reduce((a, b) => (Math.hypot(a.x - l.x, a.y - l.y) <= Math.hypot(b.x - l.x, b.y - l.y) ? a : b)).n.startsWith(r) ? [i] : [])),
       all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {};
-    all[slug] = { days: says, spots, g: B.g, ref: B.ref, stake: STAKE[slug], base: Math.min(...areas.map((a) => a.e[0])), top: Math.max(...areas.map((a) => a.e[1])) };
+    all[slug] = { days: says, spots, g: B.g, ref: B.ref, ...(B.curve && { curve: B.curve }), stake: STAKE[slug], base: Math.min(...areas.map((a) => a.e[0])), top: Math.max(...areas.map((a) => a.e[1])) };
     fs.writeFileSync(file, JSON.stringify(all));
     console.log(slug, Object.keys(says), all[slug].base, all[slug].top);
   }
