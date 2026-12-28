@@ -120,6 +120,12 @@ gust forecasts have verified untrimmed. Wind-board and closure thresholds: see p
 
 ## Colorado
 
+### East wind: half of the ensembles' number at Winter Park
+**Rule:** on a report morning three to eight out with an east wind forecast, the ensembles' number at Winter Park counts half.  **Status:** prior (trial; Aybars, Dec 27 2026; graded after April 30 2027)
+**When:** `flow` `latest/trend.md` names the morning EAST (`pipeline/east_wind.py`: the American ensemble's average wind at 700 mb over Steamboat). "Not known": cut nothing and say so in Data gaps.  **Do:** split the ensembles' number (the middle of the two families in `fam_total.py CABTP`, split or not) by report morning, count half of each named one, add up, and start the most likely there. NBM and forecasters' amounts are weighed as usual and never cut; on a named morning NBM above that start is no reason by itself to go back up. Lean low, with no factor: Winter Park where the line has the wind in the control run but not in the average, or two days out; Copper, A-Basin and Highlands wherever Winter Park is cut or leans. Why says which morning was cut and from what, and when the number moved because a morning became named, stopped being named or came inside three days: the rule's jump, not the storm's. An east wind is never a reason to raise Winter Park, Copper or A-Basin: the plains side gets that snow.
+**Evidence:** `[backtest: 86 forecasts of 37 mornings in 24 spells, six winters, research/backtest.md "Does our snow number miss in a steady way at the Colorado resorts?"]`: average miss 3.49 to 1.59", nearer in every winter, 24 of 25 false 6"+ mornings gone and 1 of 6 right ones. `[case:1 colorado-2024-04-27]`
+**Against:** this wind was chosen after seeing four kinds of morning; 15 older winters show the miss by less (0.78, not half, sorted by the control run, so they back the miss, not this way of picking mornings); the computed number only, not a call.  **Reviewed:** 2026-12-28
+
 ### Fast NW-flow front: families split by side of the Divide
 **Rule:** when ECMWF and GEFS split on a fast cold front, expect ECMWF-plus west of the Divide (Park Range, Elks)
 and GEFS or less along it; widen each side's range past its family, not to the envelope.  **Status:** observed

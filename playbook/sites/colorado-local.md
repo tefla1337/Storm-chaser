@@ -24,7 +24,8 @@ NWS Boulder (AFDBOU) covers all three plus I-70 and Berthoud Pass.
   afternoon or next morning beats the morning report. `[case:1 colorado-2024-12-27]`
 - East-wind upslope storms pile snow just east of the Divide; Winter Park, Loveland and A-Basin get
   much less, while Copper and Breck can catch spillover from South Park. Plains thunderstorms can
-  cut it off. `[case:1 colorado-2024-04-27]` `[expert: Joel Gratz, 2024-04-27]`
+  cut it off. What it does to our number: `model-trust.md`, "East wind: half of the ensembles' number at Winter Park".
+  `[case:1 colorado-2024-04-27]` `[expert: Joel Gratz, 2024-04-27]`
 - Can miss out when storms track south or the flow stays SW (Feb 2026: Winter Park 11" in five days
   while Aspen got 24–28"). `[case:1 colorado-2026-02-18]`
 
