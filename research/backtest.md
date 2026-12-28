@@ -5838,3 +5838,42 @@ None is left out at any mountain, and on mornings 11 to 14, which the box covers
 
 **Proposal (needs Aybars's yes, since on Dec 17 2026 he kept resorts with no stated time to a description):** use 5 am at Winter Park, and more loosely 6 am at Snowmass, as inferred hours, so HRRR, RRFS and Utah's charts can be set beside their reports in `latest/side-by-side.md`,
 marked as inferred and kept out of every test already fixed (`research/PLAN.md` §11 among them). *Answered Dec 27 2026: "Only Winter Park"* (`pipeline/side_by_side.py`, "INFERRED HOURS").
+
+## Which other kinds of storm does our number miss the same way at Alta and Jackson? (PLAN §78; Dec 28 2026)
+
+**For Aybars: no new pattern is worth a fix, at either place.** Six other kinds of storm were looked at over 21 winters: wind direction, wind speed, time of winter, size, how bunched the snow is, and how far apart the ensemble's members are. Two showed a small miss. Mending either gained nothing.
+**The one that matters is the one we knew, temperature, and it is strong at both.** For each inch we say, mild storms bring about three quarters of what cold ones do at Alta and about seven tenths at Jackson, on the older winters and on the recent six alike.
+**Jackson's number isn't clearly too low.** It adds up to 0.82 of what fell, but a number that half the reports beat would add up to 0.89 there, because a few huge storms carry the sum. The gap between the two could be luck.
+**What changes: nothing in a forecast.**
+
+Totals of 2 mornings, first due 4 to 6 days out (4 and 5 at Jackson), where our number is 6"+. *Recent:* 2020-21 to 2025-26, our real computed number. *Older:* 2004-05 to 2018-19, five members of the American ensemble brought to our number's level, a stand-in. Alta 1,237 older totals (291 storms) and 477 recent (105); Jackson 682 (240) and 241 (83). Rules and code were reviewed three times and fixed before the one run (67981d9).
+
+**Snow for each inch we said, the last kind over the first** (1.00: no pattern). In brackets 95%, whole winters redrawn. Temperature is taken out of the other six first.
+
+| | Alta: older winters | Recent six | Reading | Jackson: older | Recent | Reading |
+|---|---|---|---|---|---|---|
+| *Known:* **mild against cold** | **0.75 (0.65 to 0.88)** | **0.78** | A miss of its own | **0.72 (0.63 to 0.80)** | **0.65** | A miss of its own |
+| Northerly wind against southerly | 0.91 (0.78 to 1.06) | 1.08 | Not shown | 0.99 (0.88 to 1.10) | 1.06 | Not shown |
+| Strong wind against light | 1.09 (0.96 to 1.24) | 0.84 | Not shown | 1.04 (0.89 to 1.24) | 1.08 | Not shown |
+| From March 1 against before January | 1.15 (1.02 to 1.29) | 1.22 | **A miss of its own** | 1.07 (0.82 to 1.34) | 1.02 | Not shown |
+| Big against small | 0.81 (0.73 to 0.90) | 1.02 | Not shown | 0.88 (0.79 to 0.99) | 0.92 | **A miss of its own** |
+| In one burst against spread out | 0.99 (0.93 to 1.06) | 0.81 | Not shown | 1.03 (0.90 to 1.18) | 0.91 | Not shown |
+| Members far apart against agreeing | 0.87 (0.76 to 1.00) | 0.98 | Not shown | 0.99 (0.86 to 1.12) | 1.06 | Not shown |
+
+- **Both finds: "Real, too little to use".** *Late winter at Alta* wants 1.15 times our number, but on its own that makes the miss 9% larger on the older winters and half a percent larger on the recent six. *Big storms at Jackson* want 0.95, which gains 0.1%. With nothing there at all, at least one find among the twelve looks came up in about 1 try in 4, so one of the two could be luck.
+- **Temperature shows most in the reports above our number** (half is right). Jackson: 57% of cold storms on the older winters and 66% on the recent six, 30% and 42% of mild ones. Alta: 45% and 54%, 31% and 35%. So a cold Jackson storm more often beats our number than not, and a mild one at either place more often falls short.
+- **Big storms at Alta** came in short on the older winters (0.81), not on the recent six (1.02), where the number is really ours. That is the stand-in, or those winters, and not a miss of our number now.
+- **What it could see:** a kind of storm that brings a quarter less than we say was found 8 to 9 times in 10 for size, bunching and members apart, 5 to 8 in 10 for wind and time of winter. A miss of 15% mostly gets by. So a tenth or so may still be hiding, in any of them.
+
+**How our number sits.** "Not settled" at Alta: 40% of reports above it on the older winters (34 to 45), 48% on the recent six. "Centered" at Jackson: 46% (41 to 53) and 54% (47 to 60). On §51's own totals:
+
+| Recent six | Forecast over what fell | With half of the reports above | Apart |
+|---|---|---|---|
+| Alta | 0.96 | 0.90 | -0.05 (-0.22 to +0.05) |
+| Jackson | 0.82 | 0.89 | +0.07 (-0.00 to +0.16) |
+
+- **At Jackson that is close to the edge.** 55% of reports beat our number (50 to 61), and the range of the gap just touches 0. The number that would center it is about a tenth higher, and it would shrink the average miss by half a percent. The April 30 grade already tries just that, a tenth more with a lean on temperature (`TODO.md`), on storms nobody has read.
+
+**Limits.** The older winters rest on the stand-in, 30% apart from our number at Alta and 18% at Jackson. All of these winters had been read before for near relatives. Whole-winter ranges on six winters are too narrow. Only the end groups are tested, one feature at a time. The computed number only: what NBM, the experts and judgment add isn't graded here. *Beside it, no reading:* with §75's mend in, Alta's table reads the same, with mild over cold at 0.77 and 0.81.
+
+Page: `research-data`, `our-start/miss-patterns.md`. Scripts: `research/miss_patterns.py`, `pipeline/test_miss_patterns.py`.
