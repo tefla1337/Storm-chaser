@@ -5841,9 +5841,9 @@ marked as inferred and kept out of every test already fixed (`research/PLAN.md` 
 
 ## Which other kinds of storm does our number miss the same way at Alta and Jackson? (PLAN §78; Dec 28 2026)
 
-**For Aybars: no new pattern is worth a fix, at either place.** Six other kinds of storm were looked at over 21 winters: wind direction, wind speed, time of winter, size, how bunched the snow is, and how far apart the ensemble's members are. Two showed a small miss. Mending either gained nothing.
+**For Aybars: no new pattern is worth a fix, at either place.** Six other kinds of storm were looked at over 21 winters: wind direction, wind speed, time of winter, size, how bunched the snow is, and how far apart the ensemble's members are. Two came out as a miss of their own, too small or too unsteady to use: mending either gained nothing.
 **The one that matters is the one we knew, temperature, and it is strong at both.** For each inch we say, mild storms bring about three quarters of what cold ones do at Alta and about seven tenths at Jackson, on the older winters and on the recent six alike.
-**Jackson's number isn't clearly too low.** It adds up to 0.82 of what fell, but a number that half the reports beat would add up to 0.89 there, because a few huge storms carry the sum. The gap between the two could be luck.
+**Jackson's number isn't clearly too low.** It adds up to 0.82 of what fell, but a number that half the reports beat would add up to 0.89 there, because a few huge storms carry the sum. The gap between the two could just be luck.
 **What changes: nothing in a forecast.**
 
 Totals of 2 mornings, first due 4 to 6 days out (4 and 5 at Jackson), where our number is 6"+. *Recent:* 2020-21 to 2025-26, our real computed number. *Older:* 2004-05 to 2018-19, five members of the American ensemble brought to our number's level, a stand-in. Alta 1,237 older totals (291 storms) and 477 recent (105); Jackson 682 (240) and 241 (83). Rules and code were reviewed three times and fixed before the one run (67981d9).
@@ -5860,10 +5860,10 @@ Totals of 2 mornings, first due 4 to 6 days out (4 and 5 at Jackson), where our 
 | In one burst against spread out | 0.99 (0.93 to 1.06) | 0.81 | Not shown | 1.03 (0.90 to 1.18) | 0.91 | Not shown |
 | Members far apart against agreeing | 0.87 (0.76 to 1.00) | 0.98 | Not shown | 0.99 (0.86 to 1.12) | 1.06 | Not shown |
 
-- **Both finds: "Real, too little to use".** *Late winter at Alta* wants 1.15 times our number, but on its own that makes the miss 9% larger on the older winters and half a percent larger on the recent six. *Big storms at Jackson* want 0.95, which gains 0.1%. With nothing there at all, at least one find among the twelve looks came up in about 1 try in 4, so one of the two could be luck.
+- **Both finds: "Real, too little to use".** *Late winter at Alta* wants 1.15 times our number, but on its own that makes the miss 9% larger on the older winters and half a percent larger on the recent six. *Big storms at Jackson* want 0.95, which gains 0.1%; on our number as it is, 2.6% on the older winters and minus 2.8% on the recent six. With nothing there at all, at least one find among the twelve looks came up in about 1 try in 4, so either could be luck. *Late winter at Alta* shows only once temperature is taken out (1.03 on the older winters before that).
 - **Temperature shows most in the reports above our number** (half is right). Jackson: 57% of cold storms on the older winters and 66% on the recent six, 30% and 42% of mild ones. Alta: 45% and 54%, 31% and 35%. So a cold Jackson storm more often beats our number than not, and a mild one at either place more often falls short.
-- **Big storms at Alta** came in short on the older winters (0.81), not on the recent six (1.02), where the number is really ours. That is the stand-in, or those winters, and not a miss of our number now.
-- **What it could see:** a kind of storm that brings a quarter less than we say was found 8 to 9 times in 10 for size, bunching and members apart, 5 to 8 in 10 for wind and time of winter. A miss of 15% mostly gets by. So a tenth or so may still be hiding, in any of them.
+- **Big storms at Alta** came in short on the older winters (0.81), not on the recent six (1.02), where the number is really ours. That is the stand-in or those winters. Which of the two can't be told, and it isn't shown for our number now.
+- **What it could see:** a kind of storm that brings a quarter less than we say was found 8 to 9 times in 10 for size, bunching and members apart, 5 to 8 in 10 for wind and time of winter. A miss of 15% was found 3 or 4 times in 10, one of 20% 5 or 6. So a miss of 15 to 20% could well still be there, in any of them. "Not shown" isn't "no pattern".
 
 **How our number sits.** "Not settled" at Alta: 40% of reports above it on the older winters (34 to 45), 48% on the recent six. "Centered" at Jackson: 46% (41 to 53) and 54% (47 to 60). On §51's own totals:
 
