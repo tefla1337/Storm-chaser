@@ -46,6 +46,12 @@ Hold the view still and the page draws it again up to 96 times (48 on phones) an
 instead of 4, far ones lighter. Expected snowfall is drawn from the inches, with the inches on the edges; the numbers are the same. A run's line is striped orange and black where the ground
 under it falls 20 feet or more. How, timings and traps: `make/look/sharp/LOG.md`. Undo: revert the one commit; the ground files work with the older page too.
 
+## Faster to full detail (Dec 28 2026, Aybars's yes)
+Squares of finer ground are prepared by helpers beside the page (`maps/square.js`), up to 8 at once, 2 on phones: full detail in about 1 to 4 seconds on a computer, not 3 to 13, and about
+half the wait on Aybars's iPhone. Computers now go up to 40 squares, not 28, with 3D rock on 32, not 18. The picture, the plans and the numbers are the same. `?plain=1` opens the older way, which
+also takes over by itself if the helpers fail. `maps/square.js` holds copies of the page's own steps: **change both, and raise `?v=`**. How, timings and limits: `make/look/squares/README.md`.
+Undo: revert the merge of PR 349.
+
 ## Checked against the real mountains (Dec 27 2026)
 Aybars asked for the maps to be checked against real terrain. What changed in `maps/`:
 - **Jackson without spring snow.** Its laser scan was flown on May 29 and 30, 2021, with snow still on (11 feet in Corbet's). It was taken out with a snow-free scan from August 2008,
