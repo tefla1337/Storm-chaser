@@ -30,6 +30,8 @@ NO_WORKER = """<script>/* Beside the app, not in its place (pipeline/app_v2.py):
 Object.defineProperty(navigator, "serviceWorker", { value: undefined });</script>"""
 MOVED = """<!DOCTYPE html><meta charset="utf-8"><title>Storm Chaser</title><script>location.replace("./" + location.hash)</script><p><a href="./">Storm Chaser is here now</a></p>
 """                                         # v2.html once v2 is in front: links and tabs from its trial still open it, at the same page
+BACK = """<a href="./" style="flex:none;color:#fff;font-weight:600;white-space:nowrap">New app</a>
+    """                                     # in old.html's bar, before its "asks" link
 LINES = ("p", "c", "t")                     # what an hour of track.json holds besides its picture's name: pressure, highs and lows, thickness
 
 
@@ -109,7 +111,7 @@ def lay(site, front):
         old = (site / "index.html").read_text(encoding="utf-8")
         if "v2-" in old:
             raise ValueError("this site already opens on v2: copy app/ in again first")
-        (site / "old.html").write_text(old.replace("<head>", "<head>\n" + NO_WORKER, 1), encoding="utf-8")
+        (site / "old.html").write_text(old.replace("<head>", "<head>\n" + NO_WORKER, 1).replace('<a id="asks"', BACK + '<a id="asks"', 1), encoding="utf-8")
         shutil.copy(V2 / "sw.js", site / "sw.js")
     (site / ("index.html" if front else "v2.html")).write_text(page, encoding="utf-8")
     if front:

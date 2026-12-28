@@ -97,8 +97,21 @@ function runsShown() {
     run = (n, t) => (t ? `${n} ${zrun(t)}` : null);
   return `<p>Model runs shown: ${[run("European ensemble", R.ens?.European), run("flow maps", D.flow?.run), run("storm track", D.track), run("total snow", D.runList.total?.[0]), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}${FRONT ? ' <a href="old.html">Open the app before this one</a>.' : ""}</p>`;
 }
+/* The app before this one, a tap away for as long as it is kept (old.html, on the same data): at the page with the same things on it. */
+const WAS = { home: "today", back: "today", mountains: "days", explore: "outlook", long: "outlook", alta: "utah", jackson: "wyoming", go: "go" };
+function wasLink() {
+  if (!FRONT || SET) return; // it isn't in the saved copy
+  const a = document.createElement("a");
+  Object.assign(a, { className: "was", href: "old.html", textContent: "Old app" });
+  a.onclick = () => {
+    const p = location.hash.slice(1).replace(/^map-/, "") || "home";
+    a.href = `old.html#${WAS[p] || (p.startsWith("x-") ? "outlook" : SITES.some((c) => MTN[c].slug === p) ? "colorado" : "today")}`;
+  };
+  $("header .bar").append(a);
+}
 /* Once the page is drawn. */
 function goLive() {
+  wasLink();
   goLook(); // on a GO morning every page says so at the top
   ageNote();
   const newer = async () => {

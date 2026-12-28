@@ -73,7 +73,7 @@ def test_beside_and_in_front():
     old, moved = (d / "old.html").read_text(), (d / "v2.html").read_text()
     assert 'location.replace("./" + location.hash)' in moved and "v2-" not in moved                                                # a tab left open on the trial's address
     assert (d / "index.html").read_text() == new and (d / "sw.js").read_text() == (ROOT / "v2" / "sw.js").read_text()
-    assert old.replace(app_v2.NO_WORKER + "\n", "") == mine and old.index("serviceWorker") < old.index("app.js")
+    assert old.replace(app_v2.NO_WORKER + "\n", "").replace(app_v2.BACK, "") == mine and app_v2.BACK in old and old.index("serviceWorker") < old.index("app.js")
     # each app saves the page for no signal only while that page is its own, and both workers pass over a set with a script missing (tried in Chrome, Dec 27 2026: before, a
     # phone that opened its saved copy just after a switch kept one app's page with the other's scripts, and it never opened)
     mark = lambda f: re.search(r'if \(page && !/ src="([\w.\\-]+)"/\.test\(await page', (d / f).read_text())[1].replace("\\", "")  # noqa: E731

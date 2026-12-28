@@ -929,3 +929,7 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .odd1 + .d { margin-top: 18px; }
 .odd1 { margin-bottom: 18px; }
 .block > h3 + .chips, .block > h3 + div { margin-top: 12px; }
+/* The link to the app before this one (live.js, wasLink). */
+header .was { flex: none; margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+header #asof + .was { margin-left: 0; }
+@media (max-width: 1180px) { header #asof + .was { margin-left: auto; } }
