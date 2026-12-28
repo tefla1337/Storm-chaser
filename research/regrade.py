@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """The same past storms on every version of our computed storm total at Alta and Jackson.
-Rules, readings and limits: research/PLAN.md section 51. On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
+Rules, readings and limits: research/PLAN.md section 51; warm storms at Alta (`m21`), section 75 (warm_line.py has the rest of it). On section 41's data and code (our_start.py) and section 46's odds (big_odds.py).
 
 Usage:
     regrade.py counts DATA                      totals, storms, how often each version differs: opens no report
-    regrade.py trial  DATA                      how often each reading comes up on invented reports: opens no report
+    regrade.py trial  DATA                      how often each reading comes up on invented reports: opens no report (about a minute, on four cores)
     regrade.py run    DATA OUT.md --reviewed    the table (for research-data our-start/regrade.md), printed too
 
 DATA is a research-data checkout: our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/.
 A new version: one function of a Row below, and one line in VERSIONS. Never edit an old one, and write its numbers in it: the live rule moves on, the old version must not.
+A version nobody has said yes to yet is a draft: it has a word for a name, and takes its m number from pipeline/SCAN.md in the commit that brings it live. LIVE names the one pipeline/fam_total.py follows in this checkout.
 A version that changes the range rule needs a range of its own here first; so far there is one for all (band_score.py --range).
 """
 import collections
 import datetime as dt
+import multiprocessing
 import pathlib
 import sys
 
@@ -34,9 +36,9 @@ RANGED = 4                                                                      
 AGREE, NONE = 5, "No clear difference"                                            # of the six winters, how many have to go the same way before a word is said
 APART = 5                                                                         # days between first mornings: storms of their own
 
-Row = collections.namedtuple("Row", "place day first n season utah chart read warm y")
+Row = collections.namedtuple("Row", "place day first n season utah chart read crest warm y")
 # utah: the middle of Utah's two rebuilt lines; chart: the middle of the 15-day chart's two averages, None without one; read: C 400 m above the stake read back from the chart's snow ratio, as the live rule does;
-# warm: the same from the model; y: what fell, None unread
+# crest: the model's own there, weighed as the live rule weighs it (each family's average member, by the chart's water); warm: the same over all members alike, which the kinds of storm below are cut by; y: what fell, None unread
 
 
 # ---------- the versions: what our number was, or would have been ----------
@@ -69,12 +71,19 @@ def m14(r):
     return m13(r) if x is None or isinstance(x, str) else x
 
 
+def m21(r):
+    """m14 on the model's own temperature: section 75. The live chart saves it by 6 hours; here it is the past forecasts' stand-in."""
+    return m14(r._replace(read=r.crest))
+
+
 Version = collections.namedtuple("Version", "name number what")
 VERSIONS = [
     Version("plain", plain, "the middle of Utah's two lines, standing in for everything up to m12"),
     Version("m13", m13, "at Alta a tenth more from January 1 to April 10"),
-    Version("m14", m14, "at Alta the 15-day chart's middle, but in warm storms"),
+    Version("m14", m14, "at Alta the 15-day chart's middle, but in warm storms: -7 C or warmer 400 m above the stake, read back from the chart's own snow ratio"),
+    Version("m21", m21, "`m14` on the model's own temperature, saved with each run, since on past forecasts the one read back came out about 1 C too cold near the line"),
 ]
+LIVE = "m21"
 
 
 # ---------- the storms ----------
@@ -105,9 +114,10 @@ def gather(data, reports=None, seasons=SEASONS):
                 back[t.day] = [read_back(*(fc[f, c, t.day][k].mean(1) * o.WATER[c][n] for k in ("chart", "water"))) for f, n in o.FAMS.items()]
             part = [b[t.first + i] for b in back.get(t.day, ()) for i in range(t.n)]
             wet = sum(w for _, w in part)
+            heat, fell = (sum(o.WATER[c][n] * fc[f, c, t.day][k].mean(1)[t.first - o.MORNINGS[0]:][:t.n].sum() for f, n in o.FAMS.items()) for k in ("warm", "water"))
             y = o.fell(have, t) if reports else None
             if not reports or y is not None:
-                out[c].append(Row(c, t.day, t.first, t.n, t.season, sum(t.utah.values()) / 2, o.corrected(t), sum(x * w for x, w in part) / wet if wet > 0 else 0., t.warm, y))
+                out[c].append(Row(c, t.day, t.first, t.n, t.season, sum(t.utah.values()) / 2, o.corrected(t), sum(x * w for x, w in part) / wet if wet > 0 else 0., float(heat / fell) if fell > 0 else 0., t.warm, y))
         unlocked([r.day + dt.timedelta(days=r.first + r.n - 1) for r in out[c]])
     return out
 
@@ -153,7 +163,7 @@ def grade(rows, x):
     """One version's numbers x beside what fell."""
     y, first = np.array([r.y for r in rows], float), np.array([r.first for r in rows])
     q = first >= RANGED
-    out = dict(n=len(rows), storms=separate(rows), miss=np.abs(x - y).mean(), over=x.sum() / y.sum() if y.sum() else np.nan, ranged=int(q.sum()), inside=np.nan, top=np.nan, said=np.nan, came=np.nan)
+    out = dict(n=len(rows), storms=separate(rows), miss=np.abs(x - y).mean(), over=x.sum() / y.sum() if y.sum() else np.nan, above=((y > x) + (y == x) / 2).mean(), ranged=int(q.sum()), inside=np.nan, top=np.nan, said=np.nan, came=np.nan)
     if q.any():
         lo, _, hi = bo.spread(x[q], first[q])
         out |= dict(inside=((lo <= y[q]) & (y[q] <= hi)).mean(), top=(y[q] > hi).mean(), said=bo.chances(x[q], first[q])[:, 0].mean(), came=(y[q] >= bo.LINES[0]).mean())
@@ -216,18 +226,31 @@ def tied(old, new, make, swing, tries=400):
     return center
 
 
-def trial(data, tries=2000, n=1000):
+HELD = {}                                                                         # {place: what every cell of a trial shares}, filled before the workers start
+
+
+def tried(job):
+    """One cell of the trial: the line it prints."""
+    c, a, b, truth, swing, tries = job
+    ts, got, dr, make = HELD[c]
+    center = tied(got[a], got[b], make, swing) if truth is None else got[truth]
+    seen = [against(ts, got[a], got[b], make(center, k, swing), dr) for k in range(tries)]
+    worse, closer = (sum(v["words"].startswith(w) for v in seen) / tries for w in ("Worse", "Closer"))
+    above, below = (np.mean([f(v["range"]) for v in seen]) for f in (lambda r: r[0] > 0, lambda r: r[1] < 0))
+    return f"{o.PLACES[c]}, {b} against {a}, {'neither closer' if truth is None else f'{truth} right'}, winters swing {swing}: Worse {worse:.1%}, Closer {closer:.1%}, neither word {1 - worse - closer:.1%}; the interval alone {above:.1%}, {below:.1%}"
+
+
+def trial(data, tries=1000, n=1000):
     """How often each word comes up on invented reports when the older version is right, when the newer one is, and when neither is closer; beside it, what the interval alone would have said."""
+    jobs = []
     for c, rows in gather(data).items():
         ts = stormy(rows)
-        got, dr, make = numbers(ts), draws(ts, n), inventor(ts)
-        for a, b in pairs(got):
-            for swing in (0, .2):
-                for truth, center in ((f"{a} right", got[a]), (f"{b} right", got[b]), ("neither closer", tied(got[a], got[b], make, swing))):
-                    seen = [against(ts, got[a], got[b], make(center, k, swing), dr) for k in range(tries)]
-                    worse, closer = (sum(v["words"].startswith(w) for v in seen) / tries for w in ("Worse", "Closer"))
-                    above, below = (np.mean([f(v["range"]) for v in seen]) for f in (lambda r: r[0] > 0, lambda r: r[1] < 0))
-                    print(f"{o.PLACES[c]}, {b} against {a}, {truth}, winters swing {swing}: Worse {worse:.1%}, Closer {closer:.1%}, neither word {1 - worse - closer:.1%}; the interval alone {above:.1%}, {below:.1%}", flush=True)
+        HELD[c] = ts, numbers(ts), draws(ts, n), inventor(ts)
+        jobs += [(c, a, b, truth, swing, tries) for a, b in pairs(HELD[c][1]) for swing in (0, .2) for truth in (a, b, None)]
+    print(f"{tries} sets of invented reports a line", flush=True)
+    with multiprocessing.get_context("fork").Pool(4) as pool:
+        for line in pool.imap(tried, jobs):
+            print(line, flush=True)
 
 
 def page(got_rows):
@@ -236,7 +259,9 @@ def page(got_rows):
          "Rules: `research/PLAN.md` section 51. Script: `research/regrade.py`. Totals of 2 or 3 mornings first due 3 to 8 days out, winters 2020-21 to 2025-26, inches at the Collins stake and Rendezvous Bowl. The same storms for every version. Brackets are 95% intervals, for these winters: too narrow for the next one.", "",
          "**The computed number only, not our calls:** what Claude's judgment adds can't be rerun. Utah's lines are rebuilt. The rules were chosen on these winters, so the newest version is flattered; the range widths and Alta's bend were fitted on some of them too. No logged call is changed, and this winter's storms aren't in it.", "",
          f"**\"{NONE}\" is the usual answer and clears nothing:** on invented reports a change the size of the tenth gets it 4 times in 5. \"Worse\" and \"Closer\" need the interval clear of 0 and at least {AGREE} of the six winters the same way. Even so one of them comes up about 1 time in 6 when neither version is closer and winters swing.", "",
-         f"**The floor:** a total counts when its two raw forecasts, the middle of Utah's two lines and the middle of the 15-day chart's two averages, average {FLOOR}\"+. It leans on the chart at Alta, which runs higher than Utah there, so it picks more of the chart's highs and tilts against `m14`. \"Every total\" has no floor.", "",
+         f"**The floor:** a total counts when its two raw forecasts, the middle of Utah's two lines and the middle of the 15-day chart's two averages, average {FLOOR}\"+. It leans on the chart at Alta, which runs higher than Utah there, so it picks more of the chart's highs and tilts against `m14` and what follows it. \"Every total\" has no floor.", "",
+         "**\"Forecast over what fell\" under 1 isn't a miss by itself.** It adds up inches, and a few very big storms, which no single number can call, carry the sum: on invented reports with the scatter of ours, a number that half the reports beat adds up to about 0.84 of what fell. "
+         "Whether a version runs high or low shows in \"Reports above it\", the share of reports over the number: half is right, fewer means it runs high, more that it runs low.", "",
          *(f"- **{v.name}:** {v.what}." for v in VERSIONS), ""]
     for c, rows in got_rows.items():
         ts, name = stormy(rows), o.PLACES[c]
@@ -247,17 +272,17 @@ def page(got_rows):
         for a, b in ps:
             v = against(ts, got[a], got[b])
             L += [f"- **{b} against {a}: {v['words']}.** Average miss {inch(v['gap'], v['range'])}, plus is worse; closer in {v['closer']} of the {v['winters']} winters it changed; another number on {v['changed']} of {len(ts)} totals, {v['storms']} storms."]
-        L += [""] * bool(ps) + ["| Storms | Version | Totals / storms | Average miss | Forecast over what fell | Inside the range | Over the top | 12\"+ said / came | Totals with a range |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [""] * bool(ps) + ["| Storms | Version | Totals / storms | Average miss | Forecast over what fell | Reports above it (half is right) | Inside the range | Over the top | 12\"+ said / came | Totals with a range |", "|---|---|---|---|---|---|---|---|---|---|"]
         for group, f in GROUPS.items():
             k = np.array([f(r) for r in ts])
             q = [r for r, z in zip(ts, k) if z]
             for v in shown if q else ():
                 g = grade(q, got[v][k])
-                L.append(f"| {group} | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | {pc(g['inside'])} | {pc(g['top'])} | {pc(g['said'])} / {pc(g['came'])} | {g['ranged']} |")
+                L.append(f"| {group} | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | {pc(g['above'])} | {pc(g['inside'])} | {pc(g['top'])} | {pc(g['said'])} / {pc(g['came'])} | {g['ranged']} |")
         for v, x in numbers(rows).items():
             if v in shown:
                 g = grade(rows, x)
-                L.append(f"| Every total | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | | | | |")
+                L.append(f"| Every total | {v if ps else 'all versions'} | {g['n']} / {g['storms']} | {g['miss']:.2f}\" | {g['over']:.2f} | {pc(g['above'])} | | | | |")
         L.append("")
         if ps:
             L += ["Average miss, newer less older, by kind of storm. After each interval: in how many of the winters it changed the newer one was closer, and how many storms it changed.", "",
