@@ -317,7 +317,7 @@ def newest(pil, raw, nws, saved, now):
     if not live and not old:
         raise Whole(pil, "IEM, the NWS server and the `experts` branch gave nothing")
     texts = [t for _, t in live] + [t for i, t in old if not live or i < live[0][0]]
-    return texts, "IEM IS DOWN: " + ("the NWS server" if live else "THE NEWEST SAVED COPY, which may not be the newest issued") + ("" if live and has_section(live[0][1], pil) else ", from the `experts` branch")
+    return texts, "IEM IS DOWN: " + ("the NWS server" if live else "THE NEWEST SAVED COPY, which may not be the newest issued") + ("" if not old or live and has_section(live[0][1], pil) else ", from the `experts` branch")
 
 
 def discussions(pils, cfg, now, get, index, show, refs_only=False):

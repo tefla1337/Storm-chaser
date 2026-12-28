@@ -931,6 +931,7 @@ class Updates(Check):
         self.states, told = self.current("states.md"), self.current("overview.md")          # an older section is no word of this update
         self.over = {h: ad.story(b)[0] for h, b in told.items()}
         self.told = ad.story(told.get("Overall", ""))[1:]
+        self.marks = [(h.split(" (")[0], x) for h, b in sections(self.file("overview.md")).items() if f"({self.day}" in h and not h.startswith("Overall") for x in ad.story(b)[2]]
         self.kept = self.last_evenings()
         self.models = {h.split(" (")[0]: b for h, b in sections(self.file("overview.md")).items() if h.startswith(tuple(f"{n} ({self.day}" for n in MODEL_PARTS))}
         self.notes = self.states.get("Notes", "")
@@ -1069,6 +1070,8 @@ class Updates(Check):
         paras, wrong = self.told
         for x in wrong:
             self.miss(f'Overall: "{x}"; write `<!-- days: YYYY-MM-DD to YYYY-MM-DD -->` right above its paragraph')
+        for h, x in self.marks:
+            self.miss(f'{h}: "{x}"; only Overall has days lines, so take the mark out')
         before, dated = None, [p for p in paras if p["from"]]
         for p in dated:
             a, b = (dt.date.fromisoformat(p[k]) for k in ("from", "to"))

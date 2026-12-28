@@ -1604,6 +1604,8 @@ def test_the_days_each_paragraph_covers():
     lone("can't be read", told("2026-12-28 to 2026-12-32"))
     lone("can't be read", told("2026-12-29 to 2026-12-28"))
     lone("can't be read", told("Monday to Tuesday"))
+    lone("can't be read", (V, head, "## Overall (2026-12-28)\nWords <!-- days: 2026-12-28 to 2026-12-29\nand more."))
+    lone("What changed: ", (V, "## What changed (2026-12-28)\nWords.", "## What changed (2026-12-28)\nWords <!-- days: 2026-12-28 to 2026-12-29\nand more."))
     lone("follows one that ends 2026-12-29", told(fine[1], "2026-12-29 to 2027-01-01"))
     lone("follows one that ends 2026-12-29", told(fine[1], "2026-12-31 to 2027-01-01"))
     lone("follows one that ends 2027-01-01", told(fine[2], fine[1]))

@@ -276,7 +276,7 @@ def test_the_snow_discussion_from_either_server():
     web, show = rk.rp.web, rk.show
     rk.show = lambda root, branch, path: b"issued_utc,pil,kind,has_long_term,bytes,fetched_utc,path\n"
     try:
-        for url, said in ((rk.rp.iem("QPFHSD", cfg), "from IEM"), (cfg["fallback"]["QPFHSD"], "IEM IS DOWN: the NWS server")):
+        for url, said in ((rk.rp.iem("QPFHSD", cfg), "from IEM"), (cfg["fallback"]["QPFHSD"], "IEM IS DOWN: the NWS server =====")):
             rk.rp.web = lambda urls, url=url: {url: b"054 \n" + body} if url in urls else {}
             text = rk.pattern(HERE.parent, "QPFHSD", now)
             assert said in text and "Western U.S" in text and "ref: none" in text, text

@@ -466,6 +466,16 @@ def test_the_days_each_paragraph_covers():
         x = read(DAYS.replace(line, bad))
         assert x["overall"] == plain and x["story"][1] == {"from": None, "to": None, "hangs": False, "text": "The Rockies go quiet.\nStill quiet."}, (bad, x)
         assert x["story"][::3] == got["story"][::3] and len(ad.story(DAYS.replace(line, bad))[2]) == 1, bad
+    # one inside a paragraph, left open or short of a bracket: the mark goes, every word stays, and it is named
+    d1 = "2026-12-28 to 2026-12-29"
+    for bad, words in ((f"A para <!-- days: {d1}\nB.", "A para B."), (f"A. <-- days: {d1} --> B.", "A. B."), (f"A. <!-- days: {d1} B.", "A. B."), (f"<!-- days: {d1} It snowed.", "It snowed."), (f"A. !-- days: {d1} --> B.", "A. B."),
+                       (f"A. days: {d1}; hangs on\nB.", "A. B."), ("A <!-- days: 2026-12-28\nto 2026-12-29 -->\nB.", "A B."), ("It snowed at Alta. -->", "It snowed at Alta."), ("A. <!-- It snowed.", "A. It snowed."), ("A. <! B.", "A. B."),
+                       ("A <!-- days: Monday to Tuesday\nB.", "A B."), (f"It snowed.<!-- days: {d1} -- >\nB.", "It snowed. B."), (f"A. <!— days: {d1} —>\nB.", "A. B."), ("A. —> B.", "A. B.")):
+        x = read(bad)
+        assert " ".join(x["overall"].split()) == words and ad.story(bad)[2] and not ad.MARK.search(x["overall"]), (bad, x)
+    # words that only look like one
+    for fine in ("Days: 3 in a row at Alta.", "Powder days: 2 of 3.", "14\" -> 12\" at Alta - for now -- and < 6\" at Vail."):
+        assert ad.story(fine) == (fine, [], [])
     assert read("<!-- days: soon -->\nIt snowed.") == {"overall": "It snowed.", "pm": False, "mid": True, "ai": None, "utah": "Snow."}
     assert len(ad.story(line + "\n" + DAYS)[2]) == len(ad.story(DAYS + "\n\n" + line)[2]) == 1, "a line with no paragraph is named"
     read(DAYS)

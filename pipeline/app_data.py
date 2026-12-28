@@ -258,15 +258,17 @@ def ahead(text):
     return [] if not text else radar(text) or [{"plain": re.sub(r"\s+", " ", re.sub(r"^- ", "", x)).strip()} for x in re.split(r"\n(?=- )", text)]
 
 
-COMMENT = re.compile(r"<!-.*?->")
-HALF_MARK = re.compile(r"^\s*(?:<!|<?[!-]*\s*days\s*:\s*\d).*|.*-->\s*$", re.I)        # a comment left open, or a days line that lost a bracket
+DATES = r"\d{4}-\d\d-\d\d(?:\s+to\s+\d{4}-\d\d-\d\d)?(?:\s*;\s*hangs on\b)?"
+# a comment, whole or broken, and never the words beside it. In order: a whole one; a days line that lost a bracket or both; one with no dates to read; its end, left on the next line; a bare bracket
+END = r"(?:--+|[–—]-*)\s*>"
+MARK = re.compile(rf"<(?:!|--)[^<>]*?[-–—]\s*>|(?:<[\s!–—-]*|!?--+\s*)?\bdays\s*:\s*{DATES}(?:\s*[-–—]+\s*>)?|<[\s!–—-]*days\s*:[^.!?<>]*$|^\s*days\s*:[^.!?<>]*{END}|(?:\bto\s+)?{DATES}\s*{END}|<![-–—]*|<--+|{END}", re.I)
 DAYS_LINE = re.compile(r"<!--\s*days:\s*(\d{4}-\d\d-\d\d)\s+to\s+(\d{4}-\d\d-\d\d)\s*(;\s*hangs on)?\s*-->")
 
 
 def story(text):
     """The days lines the updates write above Overall's paragraphs (pipeline/SCAN.md, "Overall, its shape"), taken out: (text as a reader sees it, its paragraphs, what is
-    wrong with a line). A paragraph is {"from", "to" (ISO; None with no line that can be read), "hangs", "text"}. A text with no comment comes back as it is."""
-    if not any("<!-" in x or HALF_MARK.match(x) for x in text.split("\n")):
+    wrong with a line). A paragraph is {"from", "to" (ISO; None with no line that can be read), "hangs", "text"}. A text with no mark comes back as it is."""
+    if not any(MARK.search(x) for x in text.split("\n")):
         return text, [], []
     paras, wrong, mark, lines = [], [], None, []
 
@@ -277,9 +279,7 @@ def story(text):
             mark = None
             lines.clear()
     for line in [*text.split("\n"), ""]:
-        marks, rest = COMMENT.findall(line), COMMENT.sub("", line)
-        if HALF_MARK.match(rest):
-            marks, rest = [*marks, rest], ""
+        marks, rest = MARK.findall(line), MARK.sub("", line)
         if marks or not rest.strip():
             end()
         for x in marks:
