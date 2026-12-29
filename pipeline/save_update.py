@@ -85,9 +85,10 @@ def looked(main, now, said):
 
 
 def still(old, new):
-    """Do two saved updates hold the same words, numbers, timing and calls?"""
+    """Do two saved updates hold the same words, numbers, timing and calls? Words only mended between them are the same ones."""
     moved = changes(old, new["calls"], new["decisions"], dt.date.fromisoformat(new["written"]))
-    return old["written"] == new["written"] and old["timing"] == new["timing"] and not any(moved.values()) and same_words(old, new["overview"], new["states"], new["brief"])
+    return old["written"] == new["written"] and old["timing"] == new["timing"] and not any(moved.values()) and (
+        same_words(old, new["overview"], new["states"], new["brief"]) or same_but_mended(old, new["overview"], new["brief"]))
 
 
 def save(main, now, page, short=False):
@@ -147,7 +148,7 @@ def same_but_mended(update, words, b):
     """Are the page's words `update` with something in them put right since it was saved? A mended update keeps its What changed; the next update writes its own. Without this, the
     words were taken for a new update, compared with their own first version, and the page said nothing had changed (Dec 28 2026)."""
     said = words.get("changed")
-    return bool(said) and said == update["overview"].get("changed") and not update.get("short") and b.get("day") == update["brief"].get("day") and all(
+    return bool(said) and said == update["overview"].get("changed") and b.get("day") == update["brief"].get("day") and all(
         words.get(k) == update["overview"].get(k) for k in ("mid", "pm"))
 
 
