@@ -1,4 +1,5 @@
 """Tests for app_open.py: python3 pipeline/test_app_open.py   (opens Chrome when there is one; no network)"""
+import json
 import pathlib
 import re
 import shutil
@@ -88,6 +89,36 @@ def test_a_map_check_cut_short_says_where():
         assert ao.maps(d) == {"days": "A is blank", "utah": None}
     finally:
         ao.TABS, (ao.LONGEST, ao.QUIET, ao.AGAIN), ao.CHROME, ao.drive = every, limits, chrome, drive
+
+
+def test_what_fits_on_a_phone():
+    """Each page has one thing on it: what a reader would trip over is named, and what is meant to be so is left alone."""
+    if not ao.CHROME:
+        print("   no Chrome here: skipped")
+        return
+    pages = {
+        "good": ('<p style="font-size:60px">14"<span style="font-size:14px;margin-left:-12px">at the stake</span></p>', None),       # the inch mark hangs over the words
+        "a table that slides": ('<div style="overflow-x:auto"><p style="width:900px">' + "one two three " * 9 + "</p></div>", None),
+        "for screen readers": ('<p>Alta</p><p style="position:absolute;clip:rect(0 0 0 0);top:60px">Jackson</p>', None),
+        "folded": ('<p>Alta</p><div style="height:0;overflow:hidden"><p style="margin:0">Jackson</p></div><p>Copper</p>', None),
+        "a bar over the page": ('<div style="position:fixed;top:0;left:0;background:#000"><p>Menu Menu Menu</p></div><p style="margin-top:-60px">Alta Snowbird</p>', None),
+        "names collide": ('<div style="display:grid;grid-template-columns:60px 60px;font-size:20px"><b>Alta/Snowbird</b><b>Jackson</b></div>', 'words over words: "Alta/Snowbird" on "Jackson"'),
+        "a box over a number": ('<p style="margin:0">9–19"</p><p style="margin:-16px 0 0;position:relative;background:#eee">6 or more</p>', 'words over words: "9–19"" on "6 or more"'),
+        "too wide": ('<p style="white-space:nowrap">' + "one two three " * 9 + "</p>", "slides sideways by"),
+        "cut": ('<div style="overflow:hidden"><p style="white-space:nowrap">' + "one two three " * 9 + "</p></div>", "cut off at the side: one two three"),
+    }
+    every, ao.TABS = ao.TABS, [n.replace(" ", "-") for n in pages]
+    try:
+        d = pathlib.Path(tempfile.mkdtemp())
+        (d / "index.html").write_text(f"""<!DOCTYPE html><meta charset="utf-8"><style>body {{ margin: 20px; }}</style><nav style="height:1px;overflow:hidden"></nav><main id="main"></main><script>
+const P = {json.dumps({t: h for t, (h, _) in zip(ao.TABS, pages.values())})}, t = location.hash.slice(1);
+document.querySelector("nav").innerHTML = `<a href="#${{t}}" aria-current="page"></a>`; document.querySelector("main").innerHTML = `<h1>${{t}}</h1>` + P[t];</script>""")
+        got = ao.phone(d)
+    finally:
+        ao.TABS = every
+    for (name, (_, want)), said in zip(pages.items(), got.values()):
+        assert (said is None) if want is None else (said or "").startswith("at ") and want in said, (name, said)
+        assert want is None or all(f"at {w}, " in said for w in ao.PHONES), (name, said)
 
 
 def test_what_the_phone_saves():
