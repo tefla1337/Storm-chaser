@@ -1,0 +1,153 @@
+FXUS02 KWBC 290819
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+319 AM EST Tue Dec 29 2026
+
+Valid 12Z Fri Jan 01 2027 - 12Z Tue Jan 05 2027
+
+
+...Major Multi-day Excessive Rainfall/Flooding and Heavy Mountain 
+Snow/Wind event to gradually shift inland from California to the 
+Great Basin/Southwest before emerging over the Plains this weekend...
+
+
+...Overview...
+
+A deep East Pacific trough moves onshore and intensifies into a 
+cutoff low this weekend, while it spreads heavy rain, heavy
+mountain snow and strong winds to Southern California, the Great
+Basin and Four Corners. The cutoff low generates surface
+cyclogenesis and the resulting dynamic system goes on to produce 
+heavy rainfall, wind and heavy snow concerns across the Central
+U.S. early next week. A downstream ridge stationed over the 
+Central U.S. begins to degrade and shift east under the influence 
+of the aforementioned upstream wave. This will support above 
+average to record temperatures. Meanwhile, negatively tilted 
+shortwave energy over southeastern Canada pivots across the 
+Northeast, while producing lake effect snow across the Great Lakes,
+then redevelops into a closed low over the Atlantic. Another East 
+Pacific disturbance enters the Pac NW late this weekend into early 
+next week, bringing renewed chances for impactful heavy rain and 
+heavy mountain snow to the Pacific Northwest down through central 
+California.
+
+
+...Guidance/Predictability Assessment...
+
+Models are in good agreement regarding the overall synoptic pattern
+evolution mentioned above during the medium range period beginning
+New Years Day. Varying blends consisting of mostly deterministic
+and Ai guidance are used to capture the details associated with 
+the closed mid-level waves in the West/Central U.S. and East 
+through day 5. There's a notable amount of uncertainty with the 
+approaching East Pacific trough on days 6 and 7, so the Euro mean 
+is favored with some deterministic Euro/GFS/Canadian input on day 6
+specifically to capture the depth of the Central U.S. low. On day 
+7, some ECAIFS and GEFS mean are used to mitigate all the spread 
+illustrated by the rest of the models.
+
+
+...Weather/Hazards Highlights...
+
+The medium range period begins this Friday (New Years Day) with an
+ongoing soaker across much of California, the Great 
+Basin and into the Southwest. Heavy rainfall is expected to
+continue for much of the area, save for the higher elevations of
+the Sierra Nevada where heavy snowfall is likely. A moderate risk
+(at least 40% chance) of excessive rainfall leading to flash 
+flooding is in effect from Monterey County down through San Diego 
+County. Saturated soils will make for dangerous conditions 
+favoring mudslides and landslides. Urban areas and burn scars will
+be especially vulnerable to runoff. Scattered flash flooding is
+also possible across the broader Great Basin and Southwest on
+Friday.
+
+The surface wave redevelops into a dynamic and sprawling mid-
+latitude cyclone in the lee of the Rockies, spreading heavy 
+rain/snow and high winds into southern portions of the 
+Intermountain West/Rockies/High Plains into the weekend. There's 
+an increasing signal for heavy rainfall with some severe weather 
+potential over the Central/Southern U.S., through early next week.
+ 
+Another round of heavy precipitation arrives across the Pacific 
+Northwest to North-Central California on Sunday, but with much less
+persistent stream of moisture than the lead system. Given the 
+recent heavy rainfall, flash flooding will likely be a concern once
+again. Temperatures will be well above average across portions of 
+the North-Central U.S. on Sunday and Monday. Minimum temperatures 
+may be tied or broken for portions of the Northern Plains, Upper 
+Midwest and Upper Great Lakes during this time.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
