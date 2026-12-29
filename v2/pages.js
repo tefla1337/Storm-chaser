@@ -1422,7 +1422,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     $("#foot").innerHTML = `${!D.sample ? runsShown() : `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>`}
     <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
     addEventListener("hashchange", route);
-    document.fonts?.ready.then(redraw);
+    Promise.all(["700 14px NationalPark", "800 30px StakeFigures"].map((f) => document.fonts?.load(f))).then(redraw, redraw); // the maps are drawn, not set, so they need both fonts in hand
     route();
     if (!D.sample) goLive();
   } catch (e) {
