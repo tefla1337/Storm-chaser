@@ -1,0 +1,72 @@
+FXUS65 KPIH 291150
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+450 AM MST Tue Dec 29 2026
+
+.KEY MESSAGES...
+
+- Dry conditions continue through Tuesday evening
+
+- Long-duration precipitation event Wednesday through Friday
+  night with heavy mountain snow and a mix for lower valleys
+
+- Some ranges across the central mountains and along the Montana
+  border may see 2-4 feet of snow. Extensive mountain winter 
+  storm watches in effect Wednesday through Friday.
+
+&&
+
+.DISCUSSION...
+Issued at 245 AM MST Tue Dec 29 2026
+
+Main impact remains winter storm to affect southeast Idaho
+Wednesday through Friday. Worst conditions still expected in the
+central mountains extending east through the Centennial
+mountains where very heavy mountain snow in the 1 to 3 foot
+range is expected. Very high confidence in the heavy snow in the
+central mountains. Some models indicating now cooler conditions
+Thursday with perhaps a better chance for snow for Snake River
+Plain but due to the high uncertainty did not jump on this
+solution and still have changing to rain Thursday afternoon
+with light snow amounts but there is at least a low chance of 
+heavier snow in lower elevations on Thursday. Also expect 
+precipitation to start as snow Wednesday morning in lower 
+elevations. But due to uncertainties on timing of the warming 
+and cooling temperatures in lower elevations kept the snow 
+amounts low. Snow levels rise to 5500 to 6000 feet Wednesday and
+back to over 5 thousand feet on Thursday as well. So still 
+thinking this will mainly be a mountain heavy snow event. Expect
+some southerly winds gusts in the 25 to 40 mph range Wednesday 
+as well. Periods of rain and snow will continue all the way into
+next week with only Sunday looking dry. Cooler more seasonal 
+temperatures expected Sunday into next Tuesday with snow levels 
+back to valley floors.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z WEDNESDAY/...
+Issued at 448 AM MST Tue Dec 29 2026
+
+VFR conditions continuing today with some high and mid level
+cloud cover. Expect deteriorating conditions after 06Z at SUN
+with snow moving in and visibility dropping from 3 to 1 mile in
+snow with IFR ceilings. Have some snow and MVFR to IFR
+conditions at PIH, IDA, and DIJ after 10Z Wednesday morning and
+mixed rain and snow at BYI.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Watch from late tonight through late Thursday 
+night for IDZ064-066-067.
+Winter Storm Watch from this evening through Friday afternoon 
+for IDZ068-069-071>075.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...GK
