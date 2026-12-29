@@ -462,7 +462,7 @@ function trip(x, i) {
   return `<section class="band trips" id="choice${i || ""}"><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>${x.call === "SKIP" ? "Still being weighed" : "The chase on the table"}: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
   <div class="take cols">${(x.call === "SKIP" ? [tidy(x.text), ...x.take] : x.take).map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
-  ${typeof STORY === "undefined" ? "" : STORY.held(away)}
+  ${typeof STORY === "undefined" ? "" : STORY.held(away, x)}
   ${away.length ? `<div class="block"><h3 class="big3">Where our number comes from</h3><div class="pick2 why">${away.map((c) => gap(c, parts, from, x.last)).join("")}</div></div>` : ""}
   ${away.length ? colorado(from, x.last) : ""}
   ${seasons(x)}</section>`;

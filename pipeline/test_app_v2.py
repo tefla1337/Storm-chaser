@@ -255,10 +255,11 @@ def test_the_maps_and_charts_of_a_card_come_from_the_forecast():
       console.log(JSON.stringify([
         at([none, n(10, N), n(10, N)], [none, n(10, S), n(10, S)]), at([none, none, n(10, W)], [none, none, n(10, E)]), at([none, n(10, N), n(10, N)], [none, n(10, N), n(10, N)]),
         at([none, [...n(1, N), ...n(9, null)], none], [none, [...n(1, S), ...n(9, null)], none]), at([none, none, n(10, N)], [none, none, [...n(5, N), ...n(5, null)]]),
-        lowAt(t0, t0 + 10 * HOUR), whereLow([-111.5, 40.5]), whereLow([-112.5, 36]), whereLow([-104, 40.5]), whereLow(null),
+        lowAt(t0, t0 + 10 * HOUR), lowThen([null, [-110, 40, 60], [-104, 38, 60]], t0 + 114 * HOUR), lowThen([null, [-110, 40, 60], null], t0 + 111 * HOUR), lowThen([null, [-110, 40, 60], null], t0 + 112 * HOUR),
+        lowThen([null, [-126, 40, 60], [-104, 38, 60]], t0 + 114 * HOUR), whereLow([-111.5, 40.5]), whereLow([-112.5, 36]), whereLow([-104, 40.5]), whereLow(null),
         mapFor({ p: "A ridge builds." }), mapFor({ p: "Snow." }), mapFor({ p: "x", still: true }), mapFor({ p: "A ridge.", show: ["runs", "jet"] })]));"""
     got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
-    assert got == [[1, "North of Utah", 100], [2, "West of Utah", 100], None, None, [2, "North of Utah", 50], -1, "over Alta", "325 miles south of Alta", "400 miles east of Alta", "not cut off",
+    assert got == [[1, "North of Utah", 100], [2, "West of Utah", 100], None, None, [2, "North of Utah", 50], -1, [-107, 39, 60], [-110, 40, 60], None, None, "over Alta", "325 miles south of Alta", "400 miles east of Alta", "no closed low here",
                    "pattern", "snow", "pattern", "jet"], got
 
 
@@ -282,7 +283,7 @@ def test_has_our_number_held():
     code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
       plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
     """ + fn + """
-    const h = steady("A", 14);
+    const h = steady("A", D.sites.A.calls, 14);
     console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
     draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
     dots, said, dates = draw(few)
