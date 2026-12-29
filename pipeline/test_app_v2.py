@@ -352,6 +352,11 @@ def test_snow_by_height_is_the_storm_maps_own():
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
 
 
+def test_the_page_signs_its_messages_to_the_live_map():
+    peak = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8")
+    assert "const say = (m) => {" in peak and "=> frame?.contentWindow?.postMessage(" not in peak  # as an arrow's own value the message has no sender in Safari, and the map never flies in
+
+
 if __name__ == "__main__":
     for name, f in list(globals().items()):
         if name.startswith("test_"):
