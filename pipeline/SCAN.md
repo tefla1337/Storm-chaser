@@ -328,7 +328,7 @@ Alta only: `flow` `latest/similar.md` finds, for each 00z run, the ten storms si
 What drives a storm and what it hangs on, read off the maps and not off someone's words about them. `flow` `latest/setup.md`: the trough, any closed low, the jet, the wind, how cold and how deep the moisture, in the European's and the American's own run, every 12 hours to day 7; then where the two part and what moved in a day. What each column is: `pipeline/setup_table.py`.
 Aybars, Dec 27 2026: "Yes, for each storm we track", "for Colorado storms too", and "*this* voice is the one that goes beyond regurgitating ensemble numbers".
 - **When:** every main update, for each Alta, Jackson or Colorado storm with 6" or more of ours over two report mornings in a row, the first of them 2 to 7 days away: its newest row, or today's draft (over more mornings: the biggest two, by NBM's shares; one morning: with the wetter neighbor). Colorado is one storm and one read, at whichever scored resort has the most; its table is the I-70 divide's. No such storm, no page, or both runs marked OLD: say nothing. One model missing or OLD: use the other, and leave out where they part; a source marked OLD or MISSING on `setup_lows.md` doesn't count.
-- **What:** two to four sentences where the storm is told anyway: the [paragraphs](#an-open-trip-told-in-paragraphs) of the trip it falls in, else [Overall](#overall-its-shape), inside its length. What brings the snow; the one thing it hangs on; what each way would mean for how it skis (light or heavy, wind, which day), read off the runs that go that way and never off the track by itself; what to look for, and by when. It takes the place of what the trip said of the trough or the split, never a second telling. A trip with two storms: one read, on the one it hangs on. A trip's storm that is Colorado's too: the fork is told in the trip, and Overall gets a sentence or two: that Colorado's storm hangs on it too, which way most lean, and that it doesn't pick a mountain. Where it argues with something we said, say so. For example, Colorado on Dec 27 2026 (how it talks, never its facts): "It comes down to which way the low leaves. Most of the American members cut it off over the Texas Panhandle, and one of them even swings the wind over northern Colorado around to the north and east, and on that wind Winter Park has tended to fall short of what was promised. The European leans the other way, out over Nebraska with a real west wind behind it. I wouldn't pick a mountain off either one, and Monday's midday runs are the next real look."
+- **What:** one full telling, the ["hangs on" card](#overall-its-shape) of Overall. What brings the snow; the one thing it hangs on, and what each model does there; what each way would mean for how it skis (light or heavy, wind, which day), read off the runs that go that way and never off the track by itself; what to look for, and by when. The [paragraphs](#an-open-trip-told-in-paragraphs) of a trip it falls in get a sentence or two: which way we lean, and what that means for the trip. Two such storms: the card is about the one the most hangs on, a trip's first; the other's fork is a sentence in its own card. Where it argues with something we said, say so. For example, Colorado on Dec 27 2026 (how it talks, never its facts): "It comes down to which way the low leaves. Most of the American members cut it off over the Texas Panhandle, and one of them even swings the wind over northern Colorado around to the north and east, and on that wind Winter Park has tended to fall short of what was promised. The European leans the other way, out over Nebraska with a real west wind behind it. I wouldn't pick a mountain off either one, and Monday's midday runs are the next real look."
 - A time's water is what fell in the 12 hours before it: 5 am holds the night, 5 pm the day.
 - **The one thing it hangs on** is the gap in "Where the two part" or "What moved" that would change the skiing most: a warm run beside a cold one first, which told the most on 13 past storms. No gap there: take it from the ensembles or a forecaster, or say it hangs on little. These are two single runs: how likely each way is comes from the ensembles (`fam_total.py`, `trend.md`, and the page below). The trough's place can jump from one trough to the next between two rows, so don't tell its path from it.
 - **Which way the low goes:** `flow` `latest/setup_lows.md` counts it over the European and the American members, morning by morning, with the last day's older runs beside it, then four single runs. Speak of a low only when half of one ensemble or more has one on a morning when any of the four models has 0.10" or more at the storm's place (that page's last table): on others it is another storm's. Say in words how many lean each way ("most", "about four in five": in Overall too) and whether the two ensembles agree; a few members' change since the last run is nothing, a third of all its members over two or three runs is worth a sentence (it moved; not where it goes next). **A track names no mountain and no amount, and isn't cold or mild by itself:** tried on 13 past storms, what a track seemed to bring where changed from run to run (`SCAN-NOTES.md`). How cold each run ends is its own column. This holds for every line we write, a state's Why and its words in the overview too, and for one carried over from the last update, ours or a forecaster's. **Never** "over Nebraska and it wraps snow back into Steamboat and Winter Park, across Texas and they get much less": a line like it is carried from one update to the next, and the members didn't bear it out. Say where the low may go, and that it doesn't pick a mountain. `brief_check.py` catches the plain cases only.
@@ -364,22 +364,31 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 - It says once, at the end, what would change my mind, or what I don't believe.
 - No labels, bold, statistics, percentages, ranks or lists of evidence (AI and regular European, and Next 15 days, may give a few numbers or member shares from the models).
 
-**Overall:**
+**Overall** (December 28's afternoon, told as cards):
 
-> <!-- days: 2026-12-24 to 2026-12-26 -->
-> Christmas delivered where northwest flow usually delivers. Rendezvous Bowl picked up 14" of light, dry snow over Friday and Saturday's reports in light wind, and that's the best skiing in the region this weekend. Alta got 4" and Snowbird 3" of fluff on a settled base, Steamboat got 3", and I-70 an inch or two. One more weak wave comes through tonight. It should be good for another 3" or so at Jackson by Sunday morning, and not much anywhere else.
+> <!-- days: 2026-12-29 to 2026-12-29; show: snow, days -->
+> Tuesday is the last quiet day, and Jackson is the place to have it. The sun is out, the wind is light, and Monday's 5" of light snow at Rendezvous Bowl is still soft.
 >
-> <!-- days: 2026-12-27 to 2026-12-29 -->
-> After that the Rockies get a few quiet days while California's next storm comes ashore. Monday is the day to be outside, with sun everywhere and the lightest wind of the week, and Tuesday stays mild and mostly dry.
+> Alta is sunny too, with a little more wind on top. Northern Colorado is mostly groomers on a thin, firm base, and the high cloud makes the light patchy on I-70, so home can wait for the weekend.
 >
-> <!-- days: 2026-12-30 to 2027-01-01 -->
-> Then it gets interesting. California takes the brunt of a run of atmospheric rivers, and what makes it past the Sierra reaches Utah and the Tetons on Wednesday. I'm not in love with that first wave. It comes in warm and windy out of the southwest, with snow levels around 6,000 to 7,000 feet, so what falls at Alta will be dense, and the European cut it in half overnight. I have 9" at Alta and 11" at Jackson by New Year's morning.
+> <!-- days: 2026-12-30 to 2027-01-01; show: snow, amounts, timing -->
+> On Wednesday the pattern opens up. A deep trough, the dip in the jet stream that carries storms, sits off the West Coast and aims river after river of moisture at California. What gets past the Sierra reaches Utah and the Tetons, and it grew this afternoon. I have about 14" at Rendezvous Bowl and 12" at Alta by New Year's morning.
 >
-> <!-- days: 2027-01-02 to 2027-01-03 -->
-> The one I care about is Saturday, January 2. It's colder, it grew overnight, and just about every model has it. I have 16" at Alta over Saturday and Sunday's reports, and it lands on top of that dense layer, which is the right order. It's also the first real storm of the year for Colorado: about 12" at Steamboat by Monday the 4th and 9" at Snowmass, and maybe a good Sunday on I-70, though I don't have a number there yet.
+> I'm not in love with how it skis. It's mild and windy out of the southwest, with snow levels near 6,000 to 7,000 feet, so all of it is dense. At Jackson the most falls Wednesday night, which makes Thursday the deep morning there, in flat light. Alta gets more of its share on Thursday, so its deep morning is New Year's Day, and that's when the wind starts to ease.
 >
-> <!-- days: 2027-01-02 to 2027-01-03; hangs on -->
-> So this comes down to Sunday, January 3, and where to be for it. I'm watching whether the storm comes inland in one piece, which keeps it cold and snowy for us, or breaks off to the south, which would favor southern Utah and southern Colorado. Monday's runs should tell us a lot.
+> Colorado mostly watches this one go by to the north.
+>
+> <!-- days: 2027-01-02 to 2027-01-03; show: snow, amounts, timing -->
+> The one I care about lands Saturday, January 2. It's the colder storm, and it falls on top of that dense layer, which is the right order. I have about 13" at Alta by Sunday morning, a bit dense for Alta but a good deal better than what's under it. Jackson only gets the edge, about 5".
+>
+> It's also Colorado's first real storm of the year, about 11" at Steamboat and 9" at Winter Park by Monday morning. It starts Saturday night and keeps going through Sunday, so Sunday is new snow with cold and wind on top, and Monday is the calm morning after.
+>
+> <!-- days: 2027-01-02 to 2027-01-03; hangs on; show: models, lows, runs, forecasters -->
+> What it hangs on is whether that trough crosses in one piece or pinches off a low to the south. By Saturday evening most of the American runs have closed one off, level with Utah or south of it. About half of the European runs haven't closed one at all yet. The two main runs show it best: the European has its low almost over Alta, and the American has its down near the Grand Canyon.
+>
+> At Alta the main European run snows right through Saturday night, and the main American one leaves it nearly dry. That dry run is mostly on its own, though. Nearly all the other American runs still bring Alta a real morning, about 15" on average against the European's 21". So I don't doubt the storm, only its size, and my 13" sits near the bottom of the pile partly because Salt Lake's own forecast dropped by a third today.
+>
+> Salt Lake's forecasters have most of their guidance taking the low across Arizona or southern Utah. In Colorado the two models carry it out over Nebraska or over Kansas, and that doesn't tell me which mountain wins. Tuesday's midday runs are the next real look. If the main American run comes back toward the rest of its own, I'll feel better about Alta.
 
 **What changed** (December 28's: copy its shape, never its facts or links; what it says is [its row](#the-web-apps-overview)'s):
 
@@ -511,8 +520,8 @@ The page gives each day a word by code (great, good, OK, rough), new snow includ
 | Section | Words, at most | From | What it says |
 |---|---|---|---|
 | `## What changed (YYYY-MM-DD)` | 80, two to four plain sentences | This update against the last; for a post, its `url` in `live/experts.csv` | **Why** things moved, like [the model](#the-voice). A view shifted and our number didn't: say it held, and why. A forecaster by name, with who that is and a link to the post, never "both Utah forecasters". Last, when it's true: "No other snow numbers moved." That follows a reason; "No call changed" alone is no What changed. The page lists every number and call that moved right below, so name only the ones whose reason you give; do name a best day newly named or withdrawn inside a call that stands, which that list leaves out |
-| `## Headline (YYYY-MM-DD)` | 30 (aim for 20), 1–2 sentences | Think; for the rest of the West, WPC (`QPFHSD` to day 3, then `PMDEPD`) and CPC (`PMDMRD`) | How the whole West looks, coast to Rockies: stormy, dry, cold, mild, and the part that is the exception. No model names, no amounts |
-| `## Overall (YYYY-MM-DD)` | 350 (aim for 250 to 300), in three to five paragraphs | The three states; `live/reported.csv` | The whole story, told once, in [its shape](#overall-its-shape) |
+| `## Headline (YYYY-MM-DD)` | A title of 25 to 45 characters (60 at most), then one sentence, two at most, 30 words in all | Think; for the rest of the West, WPC (`QPFHSD` to day 3, then `PMDEPD`) and CPC (`PMDMRD`) | [Below](#headline-its-shape) |
+| `## Overall (YYYY-MM-DD)` | 650 (aim for 400 to 550; a quiet week 200 to 300) | The three states; `live/reported.csv`; `story_charts.py` | The whole story, told once, as three to five cards, in [its shape](#overall-its-shape) |
 | `## Long range (YYYY-MM-DD)` | 240 (aim for 200) | WPC, CPC (6–10 and 8–14 day), the experts read; `compare.json` (below; `west` is the whole West, to day 15); `flow` `trend.md` (our places only, to day 10) | About 1 to 2+ weeks out, in the shape below |
 | `## Colorado (…)`, `## Utah (…)`, `## Wyoming (…)` | 60 each | The state's detail, that state's experts | A [standing](#standings-for-the-states) in bold, then two or three sentences: the next snow, what comes after, the catch |
 | `## AI and regular European (YYYY-MM-DD, run <run>)`, at every update; **never ", morning" or ", afternoon"**, or the page drops it | 240 | `compare.json` | Below |
@@ -545,7 +554,7 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - † No GO, WATCH or SKIP and no news about our calls ("No call changed").
 - † **Quiet or snowy where?** The paragraph plays beside a map of the whole West for its days, so the words should fit what's on it. Say which region is quiet or snowy, and give the biggest thing elsewhere in the frame a few words: "The Rockies get two quiet days while California's next storm comes ashore." A light habit, not a checklist. `QPFHSD` has the other regions for the next three days, `PMDEPD` after that.
 - † Days by name. Past a week, add the date once ("Wednesday, December 30").
-- † No run times, member counts, station codes or model names (Long range may say "the European and American models"; Overall may name one that changed the story, and the ones that part in [the setup](#the-setup)).
+- † No run times, member counts, station codes or model names (Long range may say "the European and American models"; Overall may name one that changed the story, and its "hangs on" card names the ones that part).
 - Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
 - Confidence in plain words with its reason: "fairly sure, because every model has it", not "medium confidence". Doubt about how much is not doubt that it snows: a storm every model has is "coming, amount open".
 - Say a thing once; a state gets only what is different there.
@@ -553,21 +562,59 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)). The view is theirs, so name them, here and in a trip's paragraphs, with who they are the first time ("Evan Thayer, OpenSnow's Utah forecaster"): "both Utah forecasters" tells him nothing. Only What changed needs the link.
 - Except in Long range, in this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.
 
-A good Headline (copy its shape, never its words): "Stormy on the West Coast. In the Rockies, a frigid start to a quiet week, except for one good storm aimed at the Tetons."
+##### Headline, its shape
+Home sets the first sentence very large and the rest small under it. Aybars, Dec 28 2026: "Our current headline is three lines", so make it "more descriptive/short".
+- **The title:** who gets what, and when, the way a skier would say it aloud. One statement, no full stop, colon or dash inside it, a full stop after it. The next thing worth knowing at our mountains, never the whole West, a list of places or a mood ("A pattern to watch"). No amounts, model names or calls.
+- **The sentence under it:** the rest of the West, and what comes after. It doesn't say the title again.
+
+| | Title | Under it |
+|---|---|---|
+| Two storms coming | Dense snow Wednesday, a colder storm Saturday. | California takes the brunt midweek. Tuesday is the last quiet day in the Rockies. |
+| A quiet week | Dry until Sunday, with sun at Jackson. | A ridge holds over the Rockies, and what storms there are go into British Columbia. |
+| A big one | The Tetons get the big storm Friday. | It reaches Alta that night, and Colorado only on its last day. |
+| Snowing now | Alta's best morning is Thursday. | The snow ends overnight, and the whole West dries out for the weekend. |
 
 ##### Overall, its shape
 Plain paragraphs in [the voice](#the-voice), no bold, labels or list (the early check's dated first sentence is the only bold allowed: [`SCAN-EARLY.md`](SCAN-EARLY.md), "Write it in two places"), by the rules under "Here and in Overall" in [an open trip](#an-open-trip-told-in-paragraphs). In this order:
 1. What has fallen and how it skis (overnight that ends with yesterday's reports: name the day). In the afternoon start from the next ski day instead, and what fell is only what he'd be skiing on.
 2. What is happening now, and why.
 3. What is coming, storm by storm, and when it dries out.
-4. What it means for him, and when we'll know more. An open trip gets a sentence at most; one already a SKIP or ruled out isn't mentioned.
+4. What it hangs on, and when we'll know more. An open trip gets a sentence at most; one already a SKIP or ruled out isn't mentioned.
 
-Inches are our own numbers or snow already fallen.
+Inches are our own numbers or snow already fallen; in the "hangs on" card also what a named model brings, a rounded number or two, never without ours beside it.
 
-**The days line.** The new app plays each paragraph on a map, so right above each one goes a line no page shows: `<!-- days: 2026-12-28 to 2026-12-29 -->`. Mountain calendar days, first and last included, when the weather happens and not the report mornings; none more than 15 days away.
+**Told as cards.** The app shows Overall as a stack of cards, one open at a time, filling the space beside the map, with charts set between its paragraphs. Aybars, Dec 28 2026: "I want more detail for how it plays out", and "I don't want to be just optimizing this for today's forecast, but for all future forecasts". So the storm decides how many cards there are and what is on them:
+- **One card a stretch:** the quiet days before, each storm whole (never cut over two cards, or its charts go with only one), the dry-out after. A lone dry day between storms goes with the one before it.
+- **Two or three short paragraphs a card,** 30 to 70 words each, a quiet stretch often one. The first says what happens and where; the next ones how it skis, which morning, why, or who is left out. Detail, never padding: a card with nothing more to say is short.
+- **The "hangs on" card,** one at most, for the storm [the setup](#the-setup) covers, right after that storm's own card. It says what each model does and where (the European closes the low over Utah, the American lets it pinch off over Arizona), then what those runs do to the snow, then whom we lean toward, why, and when we'll know. A main run that stands apart from its own ensemble is worth saying. When nothing real hangs, no such card.
+
+**The days line** opens each card, right above its first paragraph, and no page shows it: `<!-- days: 2026-12-30 to 2027-01-01; show: snow, amounts, timing -->`. Mountain calendar days, first and last included, when the weather happens and not the report mornings; none more than 15 days away.
 - Each line starts the day after the one before it ends: no gap, no overlap. The first may cover days already past.
-- What a storm hangs on repeats days already told: `<!-- days: 2027-01-01 to 2027-01-03; hangs on -->`. It sits outside that count.
-- Any other paragraph about the same days again, or about none, gets no line.
+- The "hangs on" card repeats its storm's days and sits outside that count: `<!-- days: 2027-01-02 to 2027-01-03; hangs on; show: models, lows, runs -->`.
+- The card's other paragraphs get no line, or they would become cards of their own.
+
+**`show`** names one map, then one to three charts in the order the paragraphs argue from them: the first chart lands under the first paragraph, the second under the second. Choose what the point rests on, and say in the words what it shows, so that nobody needs the chart to follow the story or the legend to follow the chart. No chart fits: name only the map, and the page picks.
+
+| Map | When the paragraph is about |
+|---|---|
+| `snow` | Snow crossing the West, or none. The usual one |
+| `pattern` | A trough, a ridge, or why it stays dry |
+| `models` | The European's and the American's main runs, one above the other: where they part |
+| `jet` | Where the jet stream points a storm |
+| `moisture` | How far inland an atmospheric river, or any wet stretch, reaches |
+
+| Chart | Shows | Name it when |
+|---|---|---|
+| `days` | How each mountain skis, up to three days | A quiet stretch: where to be |
+| `amounts` | Our number and its range, place by place | A storm with several places in it |
+| `timing` | Day and night halves, and light or heavy snow, at the two places that get the most | Which morning, or how it skis |
+| `size` | Our number against that mountain's own past | A storm big or small for the place is the point |
+| `runs` | Every run of the three ensembles, with our number through them. Alta and Jackson only | How sure we are, or why ours is lower |
+| `mornings` | Each model's average, morning by morning. Alta and Jackson only | The models pick different days |
+| `lows` | Where each model has the low at the time they part most | The fork is the low's place, and the command below draws it |
+| `forecasters` | What the state's forecasters say | One of them parts from us or from the models |
+
+`amounts`, `timing`, `size`, `runs` and `mornings` need a storm with a number of ours. The page draws `lows`, `runs` and `mornings` from the models, so before writing a storm's words: `python3 pipeline/story_charts.py <first day> <last day>`, a pair for each storm, all in one command (after `git fetch -q --depth 1 origin +site:refs/remotes/origin/site`, if the kit hasn't). It prints what they show. Say it in words ("most", "about half"), and where it says nothing to draw, don't name that chart. The [setup](#the-setup) pages count lows by other lines and at other hours: in this card, go by the chart.
 
 ##### Standings for the states
 Take the first line whose whole test the state's detail meets, from the top; the last takes what is left. It is about snow at our resorts in the state (Wyoming: Jackson and Targhee) over the 7 days from the ski day the words are for (overnight and morning: that day; afternoon: the next), not about a call. A second line that fits goes in the sentences.
