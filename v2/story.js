@@ -86,7 +86,7 @@ function timeline({ storms = true } = {}) {
   const bars = STORMS.map((s) => {
     const a = Math.max(0, pct(at5(plus(s.from, -1)))),
       b = Math.min(100, pct(at5(s.to)));
-    return b > 1 ? `<a href="#${s.id}" style="left:${a}%;width:${b - a}%" title="${esc(s.name)}"><span>${esc(s.name.replace(/ storm$/, ""))}</span>${/ storm$/.test(s.name) ? "<i> storm</i>" : ""}</a>` : "";
+    return b > 1 && b - a > 1 ? `<a href="#${s.id}" style="left:${a}%;width:${b - a}%" title="${esc(s.name)}"><span>${esc(s.name.replace(/ storm$/, ""))}</span>${/ storm$/.test(s.name) ? "<i> storm</i>" : ""}</a>` : "";
   }).join("");
   return `<div class="x-tl"><button type="button" class="playit"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3l12 7-12 7z"/><path class="q" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><span>Play</span></button>
   <div class="x-rail">${storms ? `<div class="x-bars">${bars}</div>` : ""}<input type="range" min="0" max="${Math.round(span / HOUR)}" step="0.5" value="0" aria-label="Forecast time"><div class="tdays">${days.join("")}</div></div></div>`;
