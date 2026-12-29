@@ -97,10 +97,30 @@ def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
     faces = re.findall(r"url\(([^)]+)\)", (d / "v2-fonts.css").read_text())
     names = re.search(r'\["(400[^\]]+)\]\.map', live)[1].replace('"', "").split(", ")
     assert {f"assets/barlow-{n}.woff2" for n in names} == {f.strip("\"'") for f in faces} and all((d / f.strip("\"'")).exists() for f in faces)
+    ours = re.findall(r'url\("([^"]+)"\)', (d / "v2-type.css").read_text())                    # the page's own two, and what no signal needs of them
+    assert len(ours) == 2 and all((d / f).exists() and f'"{f}"' in live for f in ours) and page.index("v2-look.css") < page.index("v2-type.css")
     for n in ("assets/outline.json", "assets/normal500.json", "season.json", "alta.json", "skiday.json"):
         assert n in live and (d / n).exists(), n
     for k in ("wide", "near", "colorado", "utah", "wyoming"):
         assert all((d / f"assets/terrain-{k}-{t}.webp").exists() for t in ("night", "shade"))
+
+
+def test_home_headline_long_or_short():
+    """One statement is set largest and the rest goes under it; a long one steps down; a date's full stop is no end of a sentence."""
+    pick = lambda f, a: re.search(rf"^const {a} = (?:.*;$|[\s\S]*?^}};)", (ROOT / "v2" / f).read_text(encoding="utf-8"), re.M)[0]  # noqa: E731
+    code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headline") + """
+      const say = (h, overall) => ((D = { overview: { headline: h, overall } }), headline());
+      console.log(JSON.stringify([say("Dense snow for Utah Wednesday. California gets more."), say("Quiet week, powder next weekend"), say("Snow from Jan. 2 to Jan. 4 in Utah. Then dry."),
+        say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go."), say("The U.S. model is wet. Utah waits."), say("Storm on Fri. and Sat. for Utah.")]));"""
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-600:]
+    a, b, c, two, three, none, empty, ask, us, fri = json.loads(r.stdout)
+    assert a == '<h1>Dense snow for Utah Wednesday</h1><p class="x-more">California gets more.</p>' and b == "<h1>Quiet week, powder next weekend</h1>"
+    assert "Jan. 4 in Utah" in c.split("</h1>")[0] and 'class="len2"' in two and 'class="len3"' in three
+    assert none == "<h1>The opening</h1>" and empty == "<h1></h1>" and ask.startswith("<h1>Why wait?</h1>")
+    assert us.startswith("<h1>The U.S. model is wet") and fri == "<h1>Storm on Fri. and Sat. for Utah</h1>"
+    css = (ROOT / "v2" / "type.css").read_text(encoding="utf-8")
+    assert all(f"h1.{k} " in css for k in ("len2", "len3"))
 
 
 def test_a_mountain_with_a_picture_has_all_of_it():
@@ -271,6 +291,28 @@ def test_an_update_can_ask_for_every_map_and_chart_the_page_has():
     maps = re.findall(r"(\w+): \"", re.search(r"const MAPS = \{(.*?)\};", s)[1])
     charts = re.findall(r"^  (\w+): \(k", re.search(r"const CHARTS = \{(.*?)\n\};", s, re.S)[1], re.M)
     assert maps + charts and set(maps + charts) == set(app_data.SHOW), (maps, charts)
+
+
+def test_has_our_number_held():
+    """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
+    if not shutil.which("node"):
+        return
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    fn = s[s.index("function steady("):s.index("/* The block a trip")]
+    few = [{"day": "2027-01-01", "pm": False, "ml": 10}, {"day": "2027-01-01", "pm": True, "ml": 6}, {"day": "2027-01-02", "pm": False, "at": "1:30 pm", "ml": 8.5}, {"day": "2027-01-02", "pm": False, "at": "6:30 pm", "ml": 8.5}]
+    many = [{"day": f"2027-01-{d:02}", "pm": False, "at": at, "ml": 6 + (d * 5 + i * 3) % 9} for d in range(1, 15) for i, at in enumerate(("4:05 am", "9:35 am", "1:15 pm", "4:05 pm"))]
+    code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
+      plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
+    """ + fn + """
+    const h = steady("A", D.sites.A.calls, 14);
+    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
+    draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    dots, said, dates = draw(few)
+    assert len(dots) == 4 and dates == 2 and [x[2] for x in said] == [8.5, 8.5, 6, 10], (dots, said, dates)      # the last number, then each one where it moved, newest first
+    assert [round((x - 30) / 148 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
+    dots, said, dates = draw(many)
+    assert len(dots) == 56 and dates <= 11 and said[0][2] == many[-1]["ml"]
+    assert all(abs(a[0] - b[0]) > 21 or abs(a[1] - b[1]) > 12 for i, a in enumerate(said) for b in said[:i]), said
 
 
 def test_every_day_shows_its_reasons_on_a_phone():
