@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [build] **On the narrowest phones (320 px) a two-digit amount is wider than its box in the day grid, so half its inch mark falls outside (critic note, Claude, Dec 29 2026).** *Evidence:* Home at 320 px, Alta's 12" in the 15 mornings; `app_open.py --phone` passes it, because it measures words against words and the page's edge, not against their own box. It fits at 390.
+  *Proposal:* take it into the phone redesign, and have `--phone` name any amount wider than its colored box. (Claude, Dec 29)
 - [weight] **Look back draws a chart for every finished storm, and the list never ends (critic note, Claude, Dec 29 2026).** *Evidence:* nine storms from one week of Dec 2026 already make nine charts with their lists, each about 500 px tall or more, one under another on a phone. `lookBack()` keeps every storm with three or more numbers, so a full winter would be dozens.
   *Proposal:* show the newest six, and the rest behind a picker by mountain, before February. (Claude, Dec 29)
 - [advocate] **The card's "When it falls" chart can name one mountain in its bars and another in its snow and wind chips (critic note, Claude, Dec 29 2026).** *Evidence:* the first update with story cards: the Jan 2–3 card drew bars for Alta and Steamboat, and under them chips for Alta and Jackson (`whenFig` takes the two places with the most snow, `kinds` always Alta and Jackson). Read on the live page.
