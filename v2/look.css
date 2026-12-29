@@ -599,3 +599,17 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .x-duo figcaption { position: absolute; z-index: 2; left: 6px; top: 6px; margin: 0; padding: 2px 8px; font-size: 13.5px; background: #1b110dd9; border-radius: 4px; }
   .x-duo figcaption span { display: none; }
 }
+/* Has our number held? */
+.holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: 0 40px; } /* a column a place, as above it */
+.steady { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 6px 26px; margin-top: 12px; }
+.steady figure { margin: 0 0 12px; }
+.steady figcaption { font-size: 16px; margin-bottom: 4px; }
+.steady figcaption b { font-weight: 650; }
+.steady svg { width: 100%; display: block; overflow: visible; }
+.steady path { fill: none; stroke: var(--hot); stroke-width: 2.2; stroke-linejoin: round; }
+.steady line { stroke: var(--line); }
+.steady line.zero, .steady line.tick { stroke: var(--dim); }
+.steady circle { fill: var(--hot); }
+.steady text { font: 700 14px/1 var(--face); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.steady text.d { font-weight: 450; font-size: 13px; fill: var(--dim); }
+.steady text.d[text-anchor="end"] { text-anchor: end; }

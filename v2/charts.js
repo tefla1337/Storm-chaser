@@ -1236,13 +1236,13 @@ ${daysOf(t)
   const line = (n, t, c) => Array.from({ length: LAST + 1 }, (_, i) => [i, avg(n, t, c, i)]);
   /* Where the members stand on one morning of the plume: how many are near each amount, as a curve, and under each tick the share that gets at least that.
      One model: its curve, the middle half dark. All: a curve each, and the share is the European's and American's, each counting the same. */
-  const spread = (t, c, only, i) => {
-    const all = Object.keys(PLACE).flatMap((x) => (only ? [only] : names).flatMap((n) => r.runs[n][t][x].map((m) => m[i] / 10))).sort((a, b) => a - b),
+  const spread = (t, c, only, i, own = false) => {
+    const all = (own ? [c] : Object.keys(PLACE)).flatMap((x) => (only ? [only] : names).flatMap((n) => r.runs[n][t][x].map((m) => m[i] / 10))).sort((a, b) => a - b),
       most = Math.max(4, all[Math.floor(all.length * 0.985)]),
       step = [1, 2, 5, 10, 20].find((v) => most / v <= 6) || 50,
       top = step * Math.ceil((most * 1.02) / step),
       W = roomy(),
-      L = 12,
+      L = 40,
       R = 18,
       H = 128,
       x = (v) => L + ((W - L - R) * v) / top,
@@ -1252,6 +1252,11 @@ ${daysOf(t)
       curve = (m) => at.map((v) => m.reduce((s, y) => s + Math.exp(-0.5 * ((v - y) / wide) ** 2) + Math.exp(-0.5 * ((v + y) / wide) ** 2), 0) / m.length),
       set = (only ? [only] : names).map((n) => ({ n, m: of(n), d: curve(of(n)) })),
       high = Math.max(...set.flatMap((s) => s.d)),
+      /* the axis up: the share of a model's runs within half a tick of an amount, from the curve's own smoothing */
+      near = step / 4,
+      part = (d) => (100 * d * 2 * near) / (wide * Math.sqrt(2 * Math.PI)),
+      up1 = [5, 10, 20, 25, 50].find((v) => part(high) / v <= 4) || 50,
+      ups = Array.from({ length: Math.floor(part(high) / up1) + 1 }, (_, k) => k * up1),
       y = (d) => 24 + H * (1 - d / high),
       path = (d, a = 0, b = top) => at.map((v, k) => [v, d[k]]).filter(([v]) => v >= a && v <= b).map(([v, q], k) => `${k ? "L" : "M"}${x(v).toFixed(1)} ${y(q).toFixed(1)}`).join(""),
       ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, k) => k * step),
@@ -1272,12 +1277,12 @@ ${daysOf(t)
               clear = (v) => v >= 12 && !o.some((p) => Math.abs(p.px - e.px) < 4 * (p.s.n.length + e.s.n.length) + 8 && Math.abs(p.at - v) < 16);
             return [...o, { ...e, at: [0, -15, -30, 26, 42, 58].map((v) => Math.max(12, at) + v).find(clear) ?? at }];
           }, [])
-          .map((e) => `<text x="${e.px}" y="${e.at}" text-anchor="middle" class="v halo">${e.s.n}</text>`)
+          .map((e) => `<text x="${e.px}" y="${e.at}" text-anchor="middle" class="v halo" style="fill:color-mix(in oklab, ${COLOR[e.s.n]} 72%, var(--ink))">${e.s.n}</text>`)
           .join("");
     return `<p class="lands"><span><b>${Math.round(q1)} to ${Math.round(q3)}"</b> half of the members</span><span><b>${Math.round(lo)} to ${Math.round(hi)}"</b> 8 in 10 of them</span></p>
 <svg class="spread" width="${W}" height="${H + 78}" role="img" aria-label="How many members are near each amount: half between ${Math.round(q1)} and ${Math.round(q3)} inches">
-<line x1="${x(0)}" x2="${x(top)}" y1="${base}" y2="${base}" stroke="var(--dim)"/>${inner}
-${ticks.map((v) => `<text x="${x(v)}" y="${base + 22}" text-anchor="${v ? (v === top ? "end" : "middle") : "start"}" class="v">${v}"</text>${v ? `<text x="${x(v)}" y="${base + 40}" text-anchor="${v === top ? "end" : "middle"}">${reach1(v)}%</text>` : ""}`).join("")}</svg><p class="small">The percent under each amount is the share of ${only ? `the ${only}'s members` : "European and American members"} that get at least that much.</p>`;
+${ups.map((v) => ((yy) => `<line x1="${L}" x2="${x(top)}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${v}%</text>`)(y((v / part(high)) * high))).join("")}<line x1="${x(0)}" x2="${x(top)}" y1="${base}" y2="${base}" stroke="var(--dim)"/>${inner}
+${ticks.map((v) => `<text x="${x(v)}" y="${base + 22}" text-anchor="${v ? (v === top ? "end" : "middle") : "start"}" class="v">${v}"</text>${v ? `<text x="${x(v)}" y="${base + 40}" text-anchor="${v === top ? "end" : "middle"}">${reach1(v)}%</text>` : ""}`).join("")}</svg><p class="small">Up the side: the share of a model's runs within ${g(near)}" of an amount. Under each amount: the share of ${only ? `the ${only}'s members` : "European and American members"} that get at least that much.</p>`;
   };
   /* the shared scale of a row of charts: [lowest tick, highest, step]. Every member fits, the wildest too; the curves start at the lowest one, not at 0. */
   const reach = (t) => {
@@ -1312,8 +1317,8 @@ ${ticks.map((v) => `<text x="${x(v)}" y="${base + 22}" text-anchor="${v ? (v ===
     r, runs, names, MIX, PLACE, daysOf, COLOR, FELL, LAST, bars, boxes, grid, trends, reach, end, lone, all, abreast,
     /* only: one model, with its members; without it, the average of each. Both places share the scale. */
     spread,
-    adding: (t, c, only = "", upto = LAST) => {
-      const places = Object.keys(PLACE),
+    adding: (t, c, only = "", upto = LAST, own = false) => {
+      const places = own ? [c] : Object.keys(PLACE),
         beside = (x) => (!only || only === "European" ? lone(t, x) : []),
         most = Math.max(...places.flatMap((x) => [...(only ? r.runs[only][t][x].map((m) => m[LAST] / 10) : names.map((n) => avg(n, t, x, LAST))), ...beside(x).map(([, v]) => v)]));
       return lines(

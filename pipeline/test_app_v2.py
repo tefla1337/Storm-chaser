@@ -271,6 +271,28 @@ def test_an_update_can_ask_for_every_map_and_chart_the_page_has():
     assert maps + charts and set(maps + charts) == set(app_data.SHOW), (maps, charts)
 
 
+def test_has_our_number_held():
+    """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
+    if not shutil.which("node"):
+        return
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    fn = s[s.index("function steady("):s.index("/* The block a trip")]
+    few = [{"day": "2027-01-01", "pm": False, "ml": 10}, {"day": "2027-01-01", "pm": True, "ml": 6}, {"day": "2027-01-02", "pm": False, "at": "1:30 pm", "ml": 8.5}, {"day": "2027-01-02", "pm": False, "at": "6:30 pm", "ml": 8.5}]
+    many = [{"day": f"2027-01-{d:02}", "pm": False, "at": at, "ml": 6 + (d * 5 + i * 3) % 9} for d in range(1, 15) for i, at in enumerate(("4:05 am", "9:35 am", "1:15 pm", "4:05 pm"))]
+    code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
+      plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
+    """ + fn + """
+    const h = steady("A", 14);
+    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
+    draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    dots, said, dates = draw(few)
+    assert len(dots) == 4 and dates == 2 and [x[2] for x in said] == [8.5, 8.5, 6, 10], (dots, said, dates)      # the last number, then each one where it moved, newest first
+    assert [round((x - 30) / 148 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
+    dots, said, dates = draw(many)
+    assert len(dots) == 56 and dates <= 11 and said[0][2] == many[-1]["ml"]
+    assert all(abs(a[0] - b[0]) > 21 or abs(a[1] - b[1]) > 12 for i, a in enumerate(said) for b in said[:i]), said
+
+
 def test_every_day_shows_its_reasons_on_a_phone():
     if not shutil.which("node"):
         return
