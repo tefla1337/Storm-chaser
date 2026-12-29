@@ -4,7 +4,7 @@ One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message
 
 ## Gate, before anything else
 On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its first line decides:
-- **`STOP: no GO covers today`**: [the surprise alarm](#the-surprise-alarm), and nothing else of this file.
+- **`STOP: no GO covers today`**: [the surprise alarm](#the-surprise-alarm), with the parts it links to, and nothing else of this file.
 - **Any other `STOP: …`** (already done, or past 5:30 am, when he has left): end the run there. No other read but the chat's row below, no commit, **no message of any kind**, and never mark the thread resolved: it holds the connection to his PC.
 - **`CHECK: …`**: go on. It has already printed when to leave, the overnight gauges, Aspen's own sensors when Snowmass is named, whether Copper has reported, and the NWS alerts. For Colorado that covers Winter Park, Copper and A-Basin, named or not: they share the drive.
 - **Neither, or an error:** not a STOP. Go by hand ([If something is missing](#if-something-is-missing)).
@@ -13,12 +13,12 @@ On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its
 
 ## The surprise alarm
 Only after `STOP: no GO covers today`, once the chat's row above has been looked for. Aybars asked to be woken (Dec 28 2026, `DECISIONS.md`) when a big night nobody called shows on a stake. Most mornings it is over in a minute, in silence. How it decides, and how it did on past winters: the header of `pipeline/surprise_check.py`.
-1. `pip install -q numpy pygrib && python3 pipeline/surprise_check.py`. First line `STOP: …`, or an error: end the run, no message, no commit.
-2. `LOOK: Steamboat (rings at 5" or more)`: read those stakes, and only those, by [The stake](#the-stake)'s way and its rules for what is readable; Snowmass is read on Aspen Highlands' stake. 4 minutes at most. **Not readable, no browser, an old or wiped picture: `none`. Never a guess: a wrong number here wakes him for nothing.**
+1. `pip install -q numpy pygrib && timeout 240 python3 pipeline/surprise_check.py`. First line `STOP: …`, an error or no line: end the run, no message, no commit.
+2. `LOOK: Steamboat (rings at 5" or more)`: read those stakes, and only those, by [The stake](#the-stake)'s way and its rules for what is readable. Its clock is not this one: here 4 minutes from the `LOOK` line, whatever the time. Without the browser, Copper alone can still be read, with its `stake_cams.py`. Snowmass is read on Aspen Highlands' stake. **`none` when it isn't readable, wasn't reached, was wiped a moment ago, or nothing says when it was last cleared, or that was over 25 hours ago. Never a guess: a wrong number here wakes him for nothing.**
 3. `python3 pipeline/surprise_check.py ring "Steamboat=6-7" Copper=none`, one for each mountain on the `LOOK` line, the low end as low as it could honestly be. It writes `live/surprises.csv`.
 4. `STOP: …`: no message. `RING: …`: one message at once, 60 words at most, nothing [personal](SCAN.md#nothing-personal), before anything is pushed:
-   `**Surprise snow at Steamboat: 6 to 7" on the stake at 3:41, and nobody called it.** Last evening's models had 4". Leave by 4:15 if you want it. This isn't a GO: roads and avalanche weren't checked. Steamboat's report comes later.` Link that last sentence to the resort's own snow report page, only if you have its address.
-   The leave time is the [table](#when-to-leave)'s, or `now`. Several mountains: the closest to Denver first. An NWS warning isn't looked for, so none is claimed.
+   `**Surprise snow at Steamboat: 6 to 7" on the stake at 3:41, since 4 pm.** Last evening's models had 4", and there was no GO. Leave by 4:15 if you want it. Roads and avalanche weren't checked. Steamboat's own report comes later.`
+   Since when is always said, from the stake's label. Snowmass: "on Aspen Highlands' stake". Never "nobody called it": only the models were looked at. The leave time is [When to leave](#when-to-leave)'s, or `now`. Several mountains: the closest to Denver first. An NWS warning isn't looked for, so none is claimed.
 5. Commit `live/surprises.csv` alone (`Surprise alarm YYYY-MM-DD`) and push, ring or not. No `call` row, no app words: the morning update does those. Refused twice: leave it, no second message.
 
 ## Steps

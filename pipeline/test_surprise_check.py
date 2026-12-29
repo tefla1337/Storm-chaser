@@ -110,6 +110,21 @@ def test_ring_rings_logs_and_stays_quiet():
     assert run([], now + 5 * H, d).startswith("STOP: outside")
 
 
+def test_the_first_line_is_the_answer_whatever_the_readers_print():
+    def noisy(*x):
+        print("gauges: try 1 of 3 failed")
+        return dict.fromkeys(sc.SITES), []
+    now = dt.datetime(2026, 12, 16, 10, 41, tzinfo=UTC)
+    with mock.patch.object(sc, "gauge_water", noisy), mock.patch.object(sc, "forecasts", lambda end: (sc_forecast(), [])), contextlib.redirect_stderr(io.StringIO()):
+        assert run([], now, pathlib.Path(tempfile.mkdtemp())).startswith("LOOK: ")
+        assert run([], now.replace(month=7), pathlib.Path(tempfile.mkdtemp())) == "STOP: out of season"
+
+
+def sc_forecast():
+    """A dry evening, a big night."""
+    return {n: dict.fromkeys(sc.SITES, 0.0 if n.startswith(("eve", "day")) else 5.0) for n, *_ in sc.wanted(WINTER)}
+
+
 def test_the_check_and_the_words_agree():
     here = pathlib.Path(__file__).resolve().parent
     early, notes = (here / "SCAN-EARLY.md").read_text(encoding="utf-8"), (here / "SCAN-NOTES.md").read_text(encoding="utf-8")

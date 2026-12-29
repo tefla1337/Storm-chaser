@@ -12,7 +12,7 @@
 
 THE HINT (asked for by Aybars, Dec 28 2026; tested in research/PLAN.md section 81 and backtest.md, "Would a 4 am alarm"). The test's own numbers, live:
   evening  NBM's 12z run for 5 to 11 am the day before, then the average of HRRR's and NBM's 18z runs to 5 am. At the bar at any of the five, the morning
-           was called, or could have been: no alarm.
+           was called, or could have been: no alarm. Our own call isn't read: one of 5 to 9 inches without a GO can still ring, so the message never says nobody called it.
   runs     NBM for the day (12z, 18z, to 5 pm), then the average of NBM's 00z and HRRR (00z to 1 am, then its 1 am run to 5 am).
   gauge    water since 5 am the day before to the newest hour by 2 am, the average of the test's SNOTEL gauges for the mountain.
   A mountain hints when runs reach two thirds of its bar OR its gauges GAUGE inches of water. On four past winters that pointed to 27 of 39 surprises on 68 nights:
@@ -23,6 +23,7 @@ BAR: 6 inches, his for a drive; 10 at Snowmass, whose stake on his page is Highl
 A part that can't be read says so and never counts as a hint; with no evening number at all it can't be told what was called, and the answer is STOP.
 Needs numpy and pygrib. Tests: test_surprise_check.py."""
 import argparse
+import contextlib
 import csv
 import datetime as dt
 import json
@@ -41,6 +42,7 @@ SITES = {"CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "STORM":
 BAR = dict.fromkeys(SITES, 6.0) | {"SMASS": 10.0}
 GAUGES = {"CABTP": (335, 1186, 970), "CO070": (415, 485, 531), "SCEC2": (505, 602, 935), "STORM": (825, 709, 457), "SMASS": (669, 737, 1101, 542)}   # research/report_hours.py's
 SHARE, GAUGE, LESS = 2 / 3, 0.35, 1.0
+SEASON = (11, 12, 1, 2, 3, 4)
 FIRST, LAST = dt.time(3), dt.time(5)         # Mountain: the message is no use after he would have had to leave
 LOG = HERE.parent / "live" / "surprises.csv"
 FIELDS = ("morning", "resort", "evening", "runs", "gauge", "stake_low", "stake_high", "rang", "read_at")
@@ -188,14 +190,18 @@ def main(argv=None, log=LOG, keep=pathlib.Path(tempfile.gettempdir()) / "surpris
                     r = rows[c]
                     w.writerow([f"{t:%F}", SITES[c], *("" if r[k] is None else round(r[k], 2) for k in ("evening", "runs", "gauge")), *((f"{v:g}" for v in x) if x else ("", "")),
                                 "yes" if c in woke else "no", f"{t:%H:%M}"])
-        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on the stake" for c in woke) if woke else
+        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on {'Aspen Highlands' if c == 'SMASS' else 'the'} stake" for c in woke) if woke else
               "STOP: " + ("too late" if t.time() >= LAST else "no stake shows it"))
+        return 0
+    if t.month not in SEASON:
+        print("STOP: out of season")
         return 0
     if not FIRST <= t.time() < LAST:
         print(f"STOP: outside the alarm's hours ({t:%-H:%M})")
         return 0
-    f, gaps = forecasts(end)
-    water, dry = gauge_water(end, now)
+    with contextlib.redirect_stdout(sys.stderr):              # the readers print their retries; the first line out is the answer
+        f, gaps = forecasts(end)
+        water, dry = gauge_water(end, now)
     rows = numbers(f, water)
     line, look = decide(rows)
     print(line)

@@ -119,7 +119,8 @@ function wireTimeline(speed) {
 function counted(ctx, to, say, L) {
   const face = getComputedStyle(document.body).fontFamily,
     put = (s, x, y, size, weight, align, fill) => {
-      ctx.font = `${weight} ${size}px ${face}`;
+      const ours = /^<?\d+"$/.test(s); // our inches, in the stake's figures (type.css); a name or a time is in the page's letters
+      ctx.font = ours ? `${weight} ${size * (size > 21 ? 1.28 : 1.12)}px StakeFigures, ${face}` : `${weight} ${size}px ${face}`;
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
       ctx.lineJoin = "round";
@@ -374,7 +375,14 @@ const caseHome = () =>
     .filter((x) => x.open)
     .map((x, i) => `<section class="band x-case" id="case${i || ""}"><h2>Still being weighed: ${esc(x.where)}</h2><p class="sub">${esc(x.when)}${x.call ? `. Our call is ${x.call}` : ""}.${decideWord(x) ? ` ${esc(decideWord(x).replace(/[.]?$/, "."))}` : ""}</p><div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}</div><p class="row"><a class="btn" href="#choice${i || ""}">The numbers behind it, morning by morning</a></p></section>`)
     .join("");
-const headline = () => inline(D.overview.headline || opening(D.overview.overall));
+/* A page's own line, as large as its length allows (type.css): one statement, up to 60 characters, is set largest; longer ones step down. */
+const bigLine = (s) => `<h1${s.length > 95 ? ' class="len3"' : s.length > 60 ? ' class="len2"' : ""}>${inline(s)}</h1>`;
+/* Home's: the headline's first sentence, large and without its full stop, and whatever follows it at reading size below. */
+const headline = () => {
+  const all = D.overview.headline || opening(D.overview.overall) || "",
+    [first, rest] = /^\S.*?\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thu(?:rs)?|Fri|Sat|Sun|St|Mt|vs|No|U\.S)\. /.test(sentence(all)[0] + " ") ? [all, ""] : sentence(all);
+  return `${bigLine(first.replace(/([^.])\.$/, "$1"))}${rest ? `<p class="x-more">${inline(rest)}</p>` : ""}`;
+};
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
 /* Every number still ahead against the last update's, held ones too, so that "nothing else moved" can be read off it. The same reading of updates.changed as pages.js's
    changedTable(): what moved, a first number, one now only for what is still to fall, one for other mornings, one dropped. */
@@ -894,7 +902,7 @@ function storyHome() {
   CLOCK.max = lastOurs();
   CLOCK.t = CLOCK.min;
   const C = (TOLD = chapters());
-  return `<section class="x-read"><div class="mast">${oldWords()}${looked()}<h1>${headline()}</h1><div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div></div>
+  return `<section class="x-read"><div class="mast">${oldWords()}${headline()}<div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div>${looked()}</div>
   <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame x-solo"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div><div class="x-duo" hidden></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
   <div class="tale">${deckHtml(C)}<p class="small x-whose">${WHOSE()}</p></div></section>
@@ -943,7 +951,7 @@ function storyStart() {
         const L = M.one && lowThen(M.one, t); // its main run, the one the lines are
         if (L) {
           const [x, y] = to(L[0], L[1]);
-          ctx.font = "800 26px Overpass, Arial, sans-serif";
+          ctx.font = "800 26px NationalPark, Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.lineWidth = 5;
@@ -1030,7 +1038,7 @@ function longPage() {
     return { p, html: markdown(p), from, to, mute: !(to > from), layer: doubt ? "spread" : "shape", name: !i ? "All 15 days" : doubt ? "Where the runs disagree" : late ? "The second week" : `${wd(mtDay(from))} to ${wd(mtDay(to - 6 * HOUR))}` };
   });
   const t = PLUME?.runs[0];
-  return `<section class="x-read x-far"><div class="mast"><h1>${inline(sentence(P[0] || "The long range")[0])}</h1><div class="x-under">${stamp()}</div></div>
+  return `<section class="x-read x-far"><div class="mast">${bigLine(sentence(P[0] || "The long range")[0].replace(/\.$/, ""))}<div class="x-under">${stamp()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame"><canvas role="img" aria-label="Troughs and ridges, day by day for 15 days"></canvas></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button><p class="mapkey"></p></div></div>
   <div class="tale">${C15.length ? partsHtml(C15, "The pattern") : "<p>No words on the long range in this update.</p>"}</div></section>
   ${t ? `<section class="band"><h2>How much, all 15 days</h2><p class="sub">Every model run is a dot, over the snow it brings by ${wd(mtDay(Date.parse(t) + 360 * HOUR))}, ${md(mtDay(Date.parse(t) + 360 * HOUR))}. Dots piled up mean the runs agree.</p><div id="x-dots15" class="ens2"></div></section>
@@ -1094,18 +1102,61 @@ function board() {
     })
     .join("")}</div>${passed.length ? `<ul class="passed">${passed.join("")}</ul>` : ""}`;
 }
+/* How our number for each storm has moved, update by update: steadiness is one of the things a trip waits on. */
+function steady(c, calls, high) {
+  /* the hour an update was written: its own clock time when it has one ("1:15 pm"), or about when that kind comes (app_data.py, "trend") */
+  const hour = (t) => {
+    const [, h, m, half] = /^(\d+)(?::(\d+))?\s*([ap])m/i.exec(t.at || "") || [];
+    return h ? (h % 12) + (m || 0) / 60 + (half.toLowerCase() === "p" ? 12 : 0) : t.mid ? 10 : t.pm ? 16 : 5;
+  };
+  if (!calls.length) return "";
+  const step = [5, 10, 20].find((v) => (high + 1) / v <= 5) || 50,
+    top = Math.ceil((high + 1) / step) * step;
+  return `<div class="steady">${calls
+    .map((k) => {
+      const T = k.trend.map((t) => ({ ...t, at: Date.parse(`${t.day}T00:00Z`) + hour(t) * HOUR })),
+        w = 330,
+        h = 172,
+        L = 30,
+        d0 = T[0].day,
+        days = Math.round((Date.parse(T.at(-1).day) - Date.parse(d0)) / 864e5) + 1,
+        x = (ms) => L + ((ms - Date.parse(d0)) / 864e5 / days) * (w - L - 4),
+        y = (v) => 16 + (h - 46) * (1 - v / top);
+      /* a number at each dot where it moved and at the last one: under the line at a low before a rise, and left out where it would sit on a newer one */
+      const said = [];
+      for (let i = T.length - 1; i >= 0; i--) {
+        if (i < T.length - 1 && T[i - 1]?.ml === T[i].ml) continue;
+        const at = { i, x: x(T[i].at), y: y(T[i].ml) + (T[i + 1]?.ml > T[i].ml ? 21 : -10) };
+        if (said.every((k) => Math.abs(k.x - at.x) > 21 || Math.abs(k.y - at.y) > 12)) said.push(at);
+      }
+      const every = Math.ceil(days / 11); // dates a phone has room for
+      return `<figure><figcaption><b>${esc(NAME(c))}, ${esc(k.dates.replace(/ morning reports?$/, ""))}</b></figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Our number update by update: ${T.map((t) => `${md(t.day)}, ${t.ml} inches`).join("; ")}">${Array.from({ length: top / step + 1 }, (_, i) => i * step)
+        .map((v) => `<line class="${v ? "" : "zero"}" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text class="d" x="${L - 6}" y="${y(v) + 4.5}" text-anchor="end">${v}"</text>`)
+        .join("")}${Array.from({ length: days }, (_, i) => plus(d0, i))
+        .map((d, i) => `${i ? `<line class="tick" x1="${x(Date.parse(d))}" x2="${x(Date.parse(d))}" y1="${y(0)}" y2="${y(0) + 5}"/>` : ""}${i % every ? "" : `<text class="d" x="${x(Date.parse(d) + 12 * HOUR)}" y="${h - 9}">${i ? num(d) : md(d)}</text>`}`)
+        .join("")}<path d="M${T.map((t) => `${x(t.at)} ${y(t.ml)}`).join("L")}"/>${T.map((t, i) => `<circle cx="${x(t.at)}" cy="${y(t.ml)}" r="${i === T.length - 1 ? 5.5 : 3.5}"><title>${md(t.day)}: ${g(t.ml)}"</title></circle>`).join("")}${said.map((k) => `<text x="${k.x}" y="${k.y}">${g(T[k.i].ml)}"</text>`).join("")}</svg></figure>`;
+    })
+    .join("")}</div>`;
+}
+/* The block a trip's case carries: its own storms at every away place, all on one scale so they compare. An update's number for other mornings than the storm has now isn't in trend. */
+function held(sites, trip) {
+  const mine = (c) => (D.sites[c]?.calls || []).filter((k) => !k.left && k.trend?.length > 1 && k.last >= firstMorning() && k.last >= trip.first && k.first <= trip.last),
+    all = sites.flatMap(mine).flatMap((k) => k.trend.map((t) => t.ml));
+  return all.length ? `<div class="block"><h3 class="big3">Has our number held?</h3><p class="small">Inches we called for, by the day we called it. Each dot is one update, and the last is our number now. A storm starts over here when its mornings change.</p><div class="holds">${sites.map((c) => steady(c, mine(c), Math.max(...all))).join("")}</div></div>` : "";
+}
 /* The case for each trip and the storms below it are the ones pages.js has always made (trip, stormList). */
 function chasePage() {
   const trips = ahead().filter((x) => x.open),
     x = trips.find((k) => k.call !== "SKIP") || trips[0],
     d = x && decideWord(x);
-  return `<section class="band chase"><h1>${x ? `${esc(x.where)}: ${x.call === "SKIP" ? "our call is to skip it" : esc(d ? d.charAt(0).toLowerCase() + d.slice(1) : x.when)}` : "No trip on the table right now"}</h1>${stamp()}${board()}</section>
+  return `<section class="band chase">${bigLine(x ? `${x.where}: ${x.call === "SKIP" ? "our call is to skip it" : d ? d.charAt(0).toLowerCase() + d.slice(1) : x.when}` : "No trip on the table right now")}${stamp()}${board()}</section>
   ${trips.map(trip).join("")}
   ${stormList()}`;
 }
 
 /* ---- coming and going: pages.js calls these from route() ---- */
 window.STORY = {
+  held,
   home: storyHome,
   /* #choice: older links to a trip's case, which Home used to carry */
   pages: { chase: [chasePage, "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [chasePage, "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
