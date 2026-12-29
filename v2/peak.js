@@ -519,6 +519,7 @@ function peakLive(box, P, { ask, stop }) {
     awake = false, // it has drawn itself since it was last hidden
     late = 0,
     fly = 0,
+    theirs = false, // it shows a model's snow, not ours
     old = false, // the storm maps there are can't do this yet
     angled = null; // they can open at this picture's own angle; if not, the map opens its usual way, the size of its frame, without the flight in
   const sees = () => {
@@ -585,7 +586,7 @@ function peakLive(box, P, { ask, stop }) {
     pic.setAttribute("aria-pressed", "false");
     map.setAttribute("aria-pressed", "true");
     if (document.activeElement === document.body) map.focus({ preventScroll: true }); // so that Escape is heard
-    hint.textContent = small() ? "Drag to turn, pinch to zoom" : "Drag to move, right-drag to turn, scroll to zoom";
+    hint.textContent = small() ? (theirs ? "A model's snow, not our forecast" : "Drag to turn, pinch to zoom") : "Drag to move, right-drag to turn, scroll to zoom";
     /* two answers can open it, but it flies in once: the map is over the picture by then, at the picture's own angle, and carries on into the mountain from there */
     if (angled) fly ||= setTimeout(() => say({ type: "map-enter" }), 200);
   };
@@ -660,6 +661,8 @@ function peakLive(box, P, { ask, stop }) {
       on = sent;
       /* the storm it really shows: not the one asked for once that one is over, and none of ours when it shows a model */
       if (e.data.storm !== undefined) tag.textContent = ask(e.data.storm).words;
+      theirs = e.data.storm !== undefined && ask(e.data.storm).storm === "none" && ask().storm !== "none"; // our number is on the page, a model's on the map: a phone, which has no line over the map, says so on it
+      box.classList.toggle("theirs", theirs);
       if (wanted && awake) show();
     }
     if (m === "map-frame-done") {
