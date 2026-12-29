@@ -491,7 +491,9 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 
 /* ---- Home's story as a stack of cards: one open, filling the pane beside the map (Aybars, Dec 28 2026) ---- */
 .x-read:not(.x-far) { grid-template-rows: auto auto 1fr; }
-.x-read:not(.x-far) .tops { grid-column: 1 / -1; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 20px clamp(36px, 4vw, 84px); margin-bottom: 30px; }
+.x-read:not(.x-far) .tops { grid-column: 1 / -1; }
+@media (min-width: 1001px) { .x-read:not(.x-far) .tops { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 20px clamp(36px, 4vw, 84px); margin-bottom: 30px; } }
+@media (max-width: 350px) { .x-read .x-lead3 b { font-size: 40px; } .x-read .x-lead3 span { font-size: 13px; letter-spacing: -.02em; } }
 .x-read:not(.x-far) .x-beside { grid-row: 3; }
 .x-read:not(.x-far) .tale { grid-row: 3; }
 @media (min-width: 1001px) { .x-read .x-solo { height: clamp(320px, calc(100vh - 270px), 900px); } }
