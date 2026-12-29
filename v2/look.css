@@ -453,7 +453,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
   .summit .to3d p { display: none; position: absolute; right: 0; top: calc(var(--vt, 130px) + 26px); margin: 0; padding: 6px 10px; border-radius: 6px; background: var(--bg); font-size: 14px; white-space: nowrap; }
-  .summit.waiting .to3d p, .summit.lost .to3d p { display: block; }
+  .summit.waiting .to3d p, .summit.lost .to3d p, .summit.open.theirs .to3d p { display: block; }
+  .summit.open.theirs .to3d p { right: 56px; } /* beside the map's compass */
   .summit .live { inset: auto 0; margin: 0; }
   .summit.open .cap { visibility: visible; opacity: 1; }
   .summit.open .below, .summit.open .x-tl, .summit.open .ramp, .summit.open .whose, .summit.open .say, .summit.open .others, .summit.open .which { opacity: 0; visibility: hidden; }
@@ -487,7 +488,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
   .summit .to3d p { display: none; padding: 6px 10px; border-radius: 6px; background: var(--bg); font-size: 14px; }
-  .summit.waiting .to3d p, .summit.lost .to3d p { display: block; }
+  .summit.waiting .to3d p, .summit.lost .to3d p, .summit.open.theirs .to3d p { display: block; }
   .summit .deck { position: absolute; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: 6px; width: auto; margin: 0; gap: 4px; }
   .summit .view .spot:nth-of-type(1) { margin-left: -16px; }
   .summit .view .spot:nth-of-type(2) { margin-left: 22px; }

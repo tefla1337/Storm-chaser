@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-28
+- Winter Park's picture is the newer one, turned further toward Mary Jane ("Yes I like the winter park more"). → `v2/assets/peak/winterpark*` (Aybars, Dec 28 2026)
 - Copper, Winter Park, Highlands and Steamboat's pictures are approved ("all approved"), so every mountain in v2 has one. The storm maps' Aspen Highlands page takes our Snowmass number, as the rest of the app does ("yes assuming this was accurate"; checked: no Highlands call is made, and 64 shared mornings averaged 8.9" there and 9.1" at Snowmass), once that page names Snowmass's stake. → `from` in `v2/peak.js` (Aybars, Dec 28 2026)
 - v2 should launch with a picture of every mountain on its page, our snowfall laid on it ("I want the pictures ready. It's not launch ready if not"), later "If we have to launch without, then we launch without, but i think we can pull it off". Alta, Snowbird and Mineral Basin are approved ("Love these"), three pictures on one page sharing Alta's call; no other goes in before he has approved it. (Aybars, Dec 28 2026)
 - Lettering for v2, "Sign + stake", "Love it. Push it.": National Park for words, tall snow-stake figures only for our number or what fell, the name as a sign plate; and sizes in clear steps, with a short, descriptive Home headline set very large. → `v2/type.css`
