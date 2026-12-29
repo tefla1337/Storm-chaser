@@ -288,7 +288,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .trip { grid-template-columns: 62px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
   .trip .l { font-size: 13px; }
   .trip .q { font-size: 13px; }
-  .wt { grid-template-columns: 90px minmax(0, 1fr); }
+  .wt { grid-template-columns: 112px minmax(0, 1fr); }
   .wy { padding-right: 8px; }
   .wy b { font-size: 15px; }
   .wy small { font-size: 13px; }
@@ -812,8 +812,9 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
   .a-side { flex: none; height: var(--sheet); border: 0; border-radius: 14px 14px 0 0; margin-top: -14px; z-index: 2; background: var(--bg); padding: 0 16px calc(72px + env(safe-area-inset-bottom, 0px)); transition: height .22s; }
   .grab { display: block; position: sticky; top: 0; z-index: 1; width: calc(100% + 32px); margin: 0 -16px; height: 34px; border: 0; background: var(--bg); touch-action: none; }
   .grab::after { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 3px; background: var(--dim); opacity: .55; }
-  .a-key { left: 8px; bottom: 22px; gap: 3px 9px; padding: 6px 9px; font-size: 13px; max-width: calc(100% - 150px); }
+  .a-key { left: 8px; bottom: 22px; gap: 3px 6px; padding: 6px 8px; font-size: 12.5px; max-width: calc(100% - 164px); }
   .a-key i { width: 12px; height: 12px; }
+  .a-key span { gap: 5px; }
   .a-see { right: 8px; bottom: 22px; }
   .a-see .z, .a-see [data-see="above"] { display: none; }
   .atlas[data-sheet="2"] :is(.a-key, .a-see) { display: none; }
@@ -975,4 +976,10 @@ header #asof + .was { margin-left: 0; }
   .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
   .trip .q b { font-size: 12.5px; }
   .kinds span:nth-of-type(odd) { font-size: 0; }
+}
+@media (max-width: 480px) { .wt { grid-template-columns: 90px minmax(0, 1fr); } }
+/* a tablet: two columns of a page side by side leave a day less room than a phone does */
+@media (min-width: 820px) and (max-width: 1240px) {
+  .grid15 .days s { display: none; }
+  .trip .q b { font-size: 15.5px; letter-spacing: -.01em; }
 }
