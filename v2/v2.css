@@ -930,6 +930,11 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .odd1 + .d { margin-top: 18px; }
 .odd1 { margin-bottom: 18px; }
 .block > h3 + .chips, .block > h3 + div { margin-top: 12px; }
+/* The link to the app before this one (live.js, wasLink). */
+header .was { flex: none; margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+header #asof + .was { margin-left: 0; }
+@media (max-width: 1180px) { header #asof + .was { margin-left: auto; } }
+@media (max-width: 350px) { header .was { font-size: 13px; } body header .bar { gap: 8px; padding-inline: 12px; } header #asks { padding-inline: 8px; font-size: 13px; } }
 /* Fifteen days by mountain: on a phone all fifteen fit, each mountain's name on a line of its own above its boxes. */
 .wet15 { grid-template-columns: minmax(96px, 1.6fr) repeat(15, minmax(38px, 1fr)); }
 .wet15 .d s { text-decoration: none; }
