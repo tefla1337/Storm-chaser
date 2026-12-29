@@ -377,7 +377,7 @@ function flakes(cv) {
 }
 /* where an amount may move to, nearest first: up to 26 of the screen's pixels */
 const NUDGES = Array.from({ length: 27 * 27 }, (_, i) => [((i % 27) - 13) * 2, (Math.floor(i / 27) - 13) * 2]).filter(([x, y]) => Math.hypot(x, y) <= 26).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
-/* On a phone the lifts' names are small, and each goes to the first free spot along its own lift, clear of the amounts and of each other. One that finds none is left off. */
+/* Each lift's name (small on a phone) goes to the first free spot along its own lift, clear of the amounts and of each other. One that finds none is left off. */
 function placeLifts(box, lifts) {
   const view = box.querySelector(".view"),
     W = view.clientWidth,
@@ -756,16 +756,7 @@ const wireLifts = (box, info) => {
   box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L, of }) => ((d) => `<path class="under${of ? " next" : ""}" d="${d}"/><path${of ? ' class="next"' : ""} d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
   box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { of }]) => `<span data-lift="${esc(n)}"${of ? ' class="next"' : ""}>${of ? `${esc(of)}: ` : ""}${esc(n)}</span>`).join("");
   box.querySelector(".crests").innerHTML = (info.crests || []).map(([n, x, y]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
-  /* names set by hand where every lift has a spot for one (Jackson, on a computer); else each finds its own */
-  const byHand = Object.values(info.lifts).every((l) => l.label),
-    home = () =>
-      box.querySelectorAll(".names span").forEach((e) => {
-        const [x, y] = info.lifts[e.dataset.lift].label;
-        e.hidden = false;
-        e.style.left = `${x}%`;
-        e.style.top = `${y}%`;
-      });
-  const spots = new ResizeObserver(() => box.isConnected && (small() || !byHand ? placeLifts(box, info.lifts) : home()));
+  const spots = new ResizeObserver(() => box.isConnected && placeLifts(box, info.lifts));
   spots.observe(box.querySelector(".view"));
   later(() => spots.disconnect());
 };

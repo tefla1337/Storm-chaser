@@ -327,7 +327,6 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .say { min-height: 0; margin-top: 12px; width: 250px; }
   .summit .spot b { font-size: 16px; min-width: 38px; padding: 4px 6px; }
   .summit .spot span { font-size: 13px; }
-  .summit:where([data-c="JHRV"]) .spot:nth-of-type(2) { display: none; }
 }
 .summit .lifts { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .summit .lifts path { fill: none; stroke: #c1122f; stroke-width: 1.7; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
