@@ -4,7 +4,7 @@ Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overni
 every section, so an old one drops off the page by itself.
 
 ## What changed (2026-12-29, morning)
-The American members on Utah's overnight charts lost much of the January 2 storm, so Alta came down an inch for it, and Evan Thayer, OpenSnow's Utah forecaster ([the post](https://opensnow.com/dailysnow/utah/post/46038)), sees most of Saturday's snow going to southern Utah. The same members fell across Colorado and Grand Junction's forecasters cut Steamboat, so every Colorado resort came down an inch. Jackson's weekend wave lost an inch too. No other snow numbers moved.
+I took Alta up to 17" from 14" for the New Year's storm. The newest NBM run jumped to 37" there, and both the European and the American members have come up since last night. I stopped well short of NBM because this is warm, dense, windy snow, where the models usually run high, and Salt Lake's own grid is about 15". It doesn't help the January 2 storm, which is the one the trip hangs on. No other snow numbers moved.
 
 ## Headline (2026-12-29, morning)
 Deep snow reaches Jackson Wednesday night.
@@ -17,7 +17,7 @@ Tuesday is the last quiet day in the Rockies, while a huge storm comes ashore in
 Alta is nearly as nice, with more wind up top by evening. In northern Colorado it's groomers on a thin, firm base, and Wednesday and Thursday are the sunnier days there.
 
 <!-- days: 2026-12-30 to 2027-01-01; show: snow, amounts, timing -->
-On Wednesday the door opens. A deep trough, the dip in the jet stream that carries storms, is parked off the West Coast and pumping moisture into California, where the Sierra gets feet. A good stream gets around the north end and runs into the Tetons and then the Wasatch. I have about 16" at Rendezvous Bowl and 14" at Alta by New Year's morning.
+On Wednesday the door opens. A deep trough, the dip in the jet stream that carries storms, is parked off the West Coast and pumping moisture into California, where the Sierra gets feet. A good stream gets around the north end and runs into the Tetons and then the Wasatch. I have about 16" at Rendezvous Bowl and 17" at Alta by New Year's morning.
 
 Jackson does it better. Its snow starts Wednesday morning and is heaviest that night, so Thursday is the deep morning, in flat light but without much wind, and it has trended colder. Alta gets its snow in a longer drip through Thursday and Thursday night with a strong south wind, so its deeper morning is New Year's Day.
 
@@ -72,6 +72,9 @@ Alta looks good on all three. The European and the AI both come out well above a
 
 The American made the big move. It had been below normal at Alta, and it jumped by about 14" for the same days in one run. Part of that is New Year's Eve, which is now its biggest day there, while the European and the AI still have Saturday, January 2 on top. At Jackson all three agree on Thursday, New Year's Eve.
 
-They agree less on the storm that matters. For Saturday the American has half of the European's snow at Alta. Go by our numbers for those mornings, 14" by New Year's and 13" more by Sunday, since the chart runs higher than Utah's own charts do.
+They agree less on the storm that matters. For Saturday the American has half of the European's snow at Alta. Go by our numbers for those mornings, 17" by New Year's and 13" more by Sunday, since the chart runs higher than Utah's own charts do.
 
 What I don't believe is the single European run, which gets Alta to 100". Much of that is three more big days from January 10 on, and its own members don't have them. They spread that snow over the whole week, which means a wet pattern, not a storm to circle.
+
+## Latest look (2026-12-29, 12:16 pm)
+Alta's New Year's storm is up to 17" from 14": NBM jumped and the American and European members came up. The January 2 storm holds at 13", and no call changed.
