@@ -5427,3 +5427,61 @@ The six are all that is tried; no threshold is moved afterward.
 **Limits said now:** one model cell and one stand-in evening number a mountain; HRRR at its nearest cell; the gauges are miles from the stakes, and their false readings are taken out with later hours that a live check wouldn't have, and a mountain with one gauge in hand uses that one; in daylight time 5 to 6 am the day before is in neither number; before a mountain opens it may report nothing, so a ring then counts as for nothing; four winters.
 **Review (Dec 28, a different model, before any report was read):** two code faults mended (the under-12 line, rounding at a threshold), the held-out bar and these limits added; it worked out the evening's and the runs' numbers again on its own and they matched.
 Code: `research/surprise_alarm.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 82. Is the hour-by-hour shape of a ski morning real enough to show? (rules fixed Dec 28 2026, before any of these forecasts' changes inside a morning was set beside a reading)
+**Why.** Aybars said yes (Dec 28) to showing how a day skis hour by hour, 9 am to 1 pm, when he usually skis. Today one word covers 5 am to 5 pm. An hourly strip says something new only if the forecast knows which end of the morning is better; if it doesn't, it is one number drawn five times. **Gate:** whether the app may say "calmer later" or "flat light early". It moves no snow amount, GO or WATCH, and no day's word: changing the word to read 9 am to 1 pm needs its own yes.
+
+**Already seen, so not blind.** §50 and §53 read HRRR's wind at these stations in these winters (size, hourly miss, side), and §57 how early or late it turns. The light check (`research/light_check.py`) read HRRR's direct sun by the hour from Nov 15 to Dec 21 2026; no day of that is used. Nobody has asked whether the change *inside* a morning is right.
+
+**The morning:** the stamps 9, 10, 11 am, noon and 1 pm Mountain. *Early* is the mean of 9 and 10, *late* the mean of noon and 1. December to March. Forecast: HRRR's 00z run (5 pm the evening before, 6 in summer time).
+
+**Wind.** Six mountains, Dec 2020 to Mar 2026: §53's files, stations, cleaning and cells, times the page's factor today. A day needs all four stamps on both sides.
+- *A call* is a day the forecast has late and early 5 mph or more apart. *Right* is the measured wind moving the same way by 2.5 mph or more; *wrong* is anything else.
+- *The usual:* what habit alone would have scored on that day: 0 if the wind didn't move by 2.5 mph; if it did, the share of the other winters' moving days at that mountain that went the way called.
+
+**Light.** NOAA's two sunshine stations of the light check (Boulder 14 W on Niwot Ridge, Moose beside Jackson Hole), Dec 2022 to Mar 2026. Four hours, ending 10 am to 1 pm. An hour is flat when its direct beam is under 120 W/m2; the forecast's is the mean of its two ends, the measured one worked out as in `light_check.py`. An hour of day (UTC) in which a station never saw the sun all winter is shade, and is left out.
+- *A call* is a day the forecast has both flat and sunny hours among them, all four in hand. It is scored by its pairs of one flat and one sunny hour: *right* if the sunny one was measured sunny and the flat one flat, *wrong* the other way about, and *no change* when the two were alike. The day's score is right pairs over all pairs.
+- *The usual:* the same for each pair: 0 if the two hours were alike that day; if they differed, how often they stood the way called on the other winters' days when they differed.
+
+**The bars, wind and light each alone, stations pooled**
+
+| Reading | Needs | What follows |
+|---|---|---|
+| **Holds** | 60 calls or more in 25 weeks or more; right 60% or more; at least 15 points over the usual, more than 0 in 95% of redraws of whole weeks (1,000, seed 82); and over the usual at no fewer than two thirds of the stations with 15 calls or more | A mockup of the strip with that part drawn by the hour, to Aybars |
+| **Leans** | 60 calls in 25 weeks, over the usual in 95% of redraws and right more often than the other way about, but short of another line | The strip may say it in words marked as a lean, never as an hour |
+| **Not shown** | Anything else | That part stays one value for the whole morning |
+| **Too few** | Under 60 calls or 25 weeks | Same as not shown |
+
+A redraw takes every mountain's days of a week together. **Printed beside, deciding nothing:** each station; calls for a rise and a fall apart; calls of 10 mph or more; the change missed when none was called; for light, how the calls that go flat to sunny and sunny to flat did; and, by the stations' own gusts, how often 5 am to 5 pm reached 35 mph while 9 to 1 did not, which is how often today's word warns of wind outside his hours.
+
+**Weak spots, known now.** Summit wind is not lift wind, and nothing says when a lift holds. Two sunshine stations stand in for eight resorts, neither on a ski hill, and light by the hour has a daily habit (low sun early), which is why the usual is taken off. The 5 pm run is one of several: the app's is newer in the morning. Temperature is left out because its climb through a morning is ordinary, and new snow by the hour has no gauge fine enough here; the app already prints both models' snow by part of the day, ungraded.
+
+**What a "Holds" does not say.** Only that later is calmer, windier, sunnier or flatter; never a clock time ("by noon", "until 11"), which this doesn't measure. Forecast changes under 5 mph aren't graded, so the strip draws them flat. The wind speaks for the six Colorado summits, not Alta, Snowbird or Jackson, and a mountain under its own usual gets no wind strip. The light's 60% is hard to reach, since "no change" counts against it; it stays. The speed factors were learned partly on these winters, and the avalanche center's rows may stand half an hour before the forecast's stamp at three mountains.
+
+**Review (Dec 28, a different model, before any forecast's change was set beside a reading):** the usual first counted days when nothing changed, so a forecast that only knew which mornings are restless beat it; made-up ones with no idea of the order read "Leans" (+27 points). Mended as above; they now read "Not shown". The limits in the paragraph before this were added.
+
+**After this** the strip's look goes to Aybars as a mockup, whatever holds.
+Code: `research/ski_hours.py`.
+
+## 83. Should a ski day's word take its gusts from 9 am to 1 pm? (rules fixed Dec 28 2026, before any gust of those hours was set beside a reading or a rating)
+**Why.** Aybars usually skis about 9 to 1 (Dec 25). The app's word for a day takes the strongest gust from 5 am to 5 pm (`pipeline/app_days.py`), and §82 found that on a quarter of the days a Colorado summit gusted to 35 mph, it stayed under that from 9 to 1. **Gate:** which hours the gust in the day's word comes from. The lines (30, 35 and 45 mph), the cold, the light and the snow stay as they are; no snow amount, GO or WATCH moves. Any change needs Aybars's yes. The lines on lifts that may be held and on what to ski would keep the whole day's gust, and a windier afternoon would be said beside the word.
+
+**Already seen, so not blind.** Every rating used here was read with the whole-day word in §54, its days named one by one. The stations' gusts were counted in §82. Not seen: any forecast gust for 9 to 1, or a word made from one.
+
+**Two arms, both NBM's hourly gust at the app's own forecast points, from the 06z run of the day** (11 pm the evening before): *whole*, the most of the hours 5 am to 5 pm; *his*, the most of 9, 10, 11 am, noon and 1 pm. The live page takes the NWS grid's, which is not archived but is given by the hour.
+
+1. **Does it know his hours better?** The six Colorado summits of §53, December to March, winters 2020-21 to 2025-26, every third day counted from Dec 1 of each winter. Truth: the station's strongest gust from 9 to 1, by §82's cleaning, all five hours in hand. Of two days at the same mountain whose measured gusts differ by 5 mph or more, how often the arm puts the windier one higher (a tie counts half); the mean of the mountains with 60 days or more, Snowmass and Highlands first averaged as one, since they share a forecast point. Whole weeks are redrawn, all mountains together (300 draws, seed 83).
+2. **Do the words get worse?** §54's two readings, days, ratings, code and measure, with each arm's gust in the word, everything else the same: how often the better day has the better word. Redrawn as there.
+
+| Outcome | What it needs | What follows |
+|---|---|---|
+| **Goes to Aybars as better** | In 1 *his* beats a coin (50%) and beats *whole*, each in 95% of redraws. In 2 it loses no more than 2 points on the days with an account | A card with a before and after |
+| **Goes to him as a matter of taste** | In 1 *his* beats a coin in 95% and is no lower than *whole*, but not in 95%; 2 as above | The same card, saying the record can't tell them apart |
+| **Dropped** | Anything else | The hours stay |
+
+**Printed beside, deciding nothing:** each mountain; how many past days change their word, up and down, each with an account by name; Aybars's own days; days whose word gets better though NBM has 45 or more from 2 to 5 pm; the fresh days' reading, which speaks of the snow alone and so can hardly judge wind; the days lost to a missing hour.
+
+**Weak spots, known now.** *His* is sure to give the kinder word or the same one, never a harsher, so a day that turns wild at 2 pm reads better: if it goes live, the reasons still have to say so. Wind before 9 can keep lifts shut at opening, which this can't see. Summit gusts and a forecast at the app's point are different heights, so only the order of days is asked, not whether 35 is 35. Most ratings are of whole days, by others or by Claude's reading of them. A gain in 1 is nearly built in, since *his* is asked about its own hours; what is not is that an hourly forecast is good enough to show it.
+Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
+**Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
+Code: `research/his_wind.py`.
