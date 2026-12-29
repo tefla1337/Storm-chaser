@@ -806,10 +806,10 @@ function drawn(box, P, drawing, ready) {
 function roomFor(box) {
   const [cap, deck] = [box.querySelector(".cap"), box.querySelector(".deck")];
   let most = 0,
-    wide = 0;
+    room = "";
   const see = new ResizeObserver(() => {
     if (!box.isConnected || small()) return;
-    if (wide !== innerWidth) ((wide = innerWidth), (most = 0));
+    if (room !== `${innerWidth} ${innerHeight}`) ((room = `${innerWidth} ${innerHeight}`), (most = 0));
     const need = cap.offsetTop + cap.offsetHeight + deck.offsetHeight + 30;
     if (need > most) requestAnimationFrame(() => box.style.setProperty("--need", `${most}px`), (most = need)); // a frame later: Safari logs an error when one observer's change wakes another
   });
