@@ -110,13 +110,14 @@ def test_home_headline_long_or_short():
     code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headline") + """
       const say = (h, overall) => ((D = { overview: { headline: h, overall } }), headline());
       console.log(JSON.stringify([say("Dense snow for Utah Wednesday. California gets more."), say("Quiet week, powder next weekend"), say("Snow from Jan. 2 to Jan. 4 in Utah. Then dry."),
-        say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go.")]));"""
+        say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go."), say("The U.S. model is wet. Utah waits."), say("Storm on Fri. and Sat. for Utah.")]));"""
     r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-600:]
-    a, b, c, two, three, none, empty, ask = json.loads(r.stdout)
+    a, b, c, two, three, none, empty, ask, us, fri = json.loads(r.stdout)
     assert a == '<h1>Dense snow for Utah Wednesday</h1><p class="x-more">California gets more.</p>' and b == "<h1>Quiet week, powder next weekend</h1>"
     assert "Jan. 4 in Utah" in c.split("</h1>")[0] and 'class="len2"' in two and 'class="len3"' in three
     assert none == "<h1>The opening</h1>" and empty == "<h1></h1>" and ask.startswith("<h1>Why wait?</h1>")
+    assert us.startswith("<h1>The U.S. model is wet") and fri == "<h1>Storm on Fri. and Sat. for Utah</h1>"
     css = (ROOT / "v2" / "type.css").read_text(encoding="utf-8")
     assert all(f"h1.{k} " in css for k in ("len2", "len3"))
 

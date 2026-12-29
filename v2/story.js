@@ -380,7 +380,7 @@ const bigLine = (s) => `<h1${s.length > 95 ? ' class="len3"' : s.length > 60 ? '
 /* Home's: the headline's first sentence, large and without its full stop, and whatever follows it at reading size below. */
 const headline = () => {
   const all = D.overview.headline || opening(D.overview.overall) || "",
-    [first, rest] = /^\S.*?\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|St|Mt|vs|No)\. /.test(sentence(all)[0] + " ") ? [all, ""] : sentence(all);
+    [first, rest] = /^\S.*?\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thu(?:rs)?|Fri|Sat|Sun|St|Mt|vs|No|U\.S)\. /.test(sentence(all)[0] + " ") ? [all, ""] : sentence(all);
   return `${bigLine(first.replace(/([^.])\.$/, "$1"))}${rest ? `<p class="x-more">${inline(rest)}</p>` : ""}`;
 };
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
