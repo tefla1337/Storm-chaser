@@ -122,10 +122,10 @@ const HOWFLOWS = (() => {
         ]],
         ["Run once", [
           ["run", "Open the winters", "one read", "One run, no tuning. If we want to try something else after seeing it, that's a new test on winters that haven't been used."],
-          ["block", "Shuffle the storms", "10,000 redraws, 10-day blocks", "Forecasts a day apart are mostly the same forecast. So whole ten-day stretches are drawn at random, 10,000 times, and the middle 95% of the answers is the honest range. That stops one long storm from voting ten times."],
+          ["block", "Shuffle the storms", "10,000 redraws, 10-day blocks", "Forecasts a day apart are mostly the same forecast. So whole ten-day stretches are drawn at random, 10,000 times, and the middle 95% of the answers is the range. A few tests used 90 or 99%, and say so. That stops one long storm from voting ten times."],
         ]],
         ["Does it pass", [
-          ["zero", "Clear of no difference?", "95% range", "If the range includes zero, luck could have done it.", "ask"],
+          ["zero", "Clear of no difference?", "usually a 95% range", "If the range includes zero, luck could have done it.", "ask"],
           ["size", "Big enough to matter?", "set in the plan", "A real difference of half an inch at eight days out isn't worth a moving part.", "ask"],
           ["each", "Every winter, or just one?", "one winter can't carry it", "One huge winter can make anything look true. We look at each one separately, and at older winters nobody had touched.", "ask"],
         ]],
@@ -156,7 +156,7 @@ const HOWFLOWS = (() => {
           ["rock", "Rock in 3D", "105 squares, 5 maps", "A height map holds one height per spot, so it can't draw an overhang. On these squares the rock is built from the laser points themselves. Copper's and A-Basin's scans are too thin for it."],
         ]],
         ["Snowed on", [
-          ["snow", "Lay the snowpack", "light12.py, 3 or 4 depths", "Hollows fill by half the depth, up to 1.2 m, and humps lose a bit less. Snow stays off ground over 48 degrees that drops 3 m or more."],
+          ["snow", "Lay the snowpack", "light12.py, one set per depth", "Small hollows and bumps fill in more as it gets deeper, and less stays put the steeper it gets. Fitted to a NASA scan of Snowbird and checked at Cameron Pass."],
           ["sun", "Sun and shade", "8 am to 3 pm, by the hour", "The real sun for the date over half-meter ground, with every tree throwing its shadow. There's an overcast version too, and the forecast picks which one you see."],
           ["names", "Runs, lifts, local names", "1,228 + 101 + 55", "Runs from the resorts' trail maps, slid up to 15 m off a cliff if a line crossed one. The 55 spots are placed by video, photo and laser points."],
         ]],
@@ -184,9 +184,9 @@ const HOWFLOWS = (() => {
         ["Look again", [
           ["gauge", "Gauges since 4 pm", "SNOTEL depth and water", "How much deeper it's got since the lifts closed. Never called new snow, because the gauge isn't the stake and snow settles.", "src"],
           ["hrs", "Snow still to come", "HRRR and NBM by the hour, 09z", "By 9, by noon, and when it tapers. Each model on its own, because an average of two different timings is a storm neither one has.", "src"],
-          ["road", "The drive", "COtrip cameras, pavement sensors", "Denver, Golden, Floyd Hill, Herman Gulch, the tunnel, and the climb on the far side. A dark or iced-over camera is left out. It never guesses.", "src"],
+          ["road", "The drive", "COtrip cameras, pavement sensors", "Floyd Hill, Herman Gulch, the tunnel, and the climb on the far side. A dark or iced-over camera is left out. It never guesses.", "src"],
           ["avy", "Avalanche danger", "CAIC, UAC, Bridger-Teton", "One line, straight from the center's own forecast.", "src"],
-          ["hint", "Did it snow anyway?", "runs at ⅔ of 6\", or gauges high", "No GO, but the overnight runs or the gauges point at a mountain anyway. On four past winters this fired on 68 nights and was right on 40% of them. So it's not allowed to wake anyone. It only decides whether the stake is worth a look.", "ask"],
+          ["hint", "Did it snow anyway?", "runs at ⅔ of 6\", or gauges high", "No GO, but the overnight runs or the gauges point at a mountain anyway. On four past winters this would have fired on 68 nights and been right on 40% of them, which we counted afterward. So it's not allowed to wake anyone. It only decides whether the stake is worth a look.", "ask"],
         ]],
         ["Decide", [
           ["stake", "Read the stake", "camera, by eye, whole inches", "The flat top of the snow, not the drift against the post. Not readable, wiped a minute ago, or no idea when it was cleared all count as no.", "ask"],
@@ -194,7 +194,7 @@ const HOWFLOWS = (() => {
           ["near", "Is another one as good?", "within 1\" on gauges and both models", "If Copper is as good as Winter Park, the message says so, and which report to check before the turnoff at Empire.", "ask"],
         ]],
         ["By 3:55 am", [
-          ["same", "GO, no change", "leave by 5:15", "About 40 words and a link, written to be read half asleep.", "out"],
+          ["same", "GO, no change", "one short message", "About 40 words and a link, written to be read half asleep.", "out"],
           ["turn", "Switch, or stay home", "with the fact that did it", "The new plan goes first and the reason second.", "out"],
           ["ring", "Surprise snow", "the one thing that can wake you", "Within an inch or so of 6\" on the stake with nothing called the evening before.", "out"],
           ["none", "Silence", "most mornings", "No message at all.", "stop"],

@@ -47,7 +47,7 @@ nothing personal, no scores that are set for a later date.
 | Lifts, 240 days | §68. Alarm, 496 mornings: §81. Alta against Colorado, 399 cases: §63 |
 | Rocks and trees found in thinned scans | `storm-maps` branch, `make/` (thinning Alta's scan) and the ground notes in project files |
 | Laser rock method and its table | `storm-maps`, `make/look/cliffs/README.md` |
-| Snowbird and Idaho snow checks | `research/backtest.md`, the NASA flights; `make/look/RULE-gullies.md` |
+| The snow rule, its checks at Snowbird, Cameron Pass and Idaho | `storm-maps`, `make/look/depths/RULE.md`; the first rule: `make/look/RULE-gullies.md` |
 | The Copper story | `howscan/facts.py`, `howscan/pose.py` |
 | Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
 
