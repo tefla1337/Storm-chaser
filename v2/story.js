@@ -277,7 +277,7 @@ function said(x, now) {
   return c;
 }
 /* An update that doesn't mark it: the sentence that says what the storm comes down to, with the ones on the models right after it, becomes a part of its own, before the rest of its paragraph. */
-const FORK = /\b(?:comes? down to|hangs? on|hinges? on|turns? on whether|depends on whether)\b/i;
+const FORK = /\b(?:comes? down to|hangs? on|hinges? on|turns? on whether|depends on whether|(?:open|big|real|main) question|question is)\b/i;
 function forked(C) {
   const i = C.findIndex((c) => FORK.test(c.p));
   if (i < 0) return;
@@ -468,18 +468,27 @@ function cards(C) {
     k.main = c;
     k.hangs = c.hangs;
     k.name = c.name || (n ? "And then" : "Now");
-    if (c.hangs) {
-      const next = C.slice(C.indexOf(c) + 1).find((x) => x.from && !x.still);
-      k.storm = next ? stormIn(next.from, next.to) : stormIn(c.from, c.to);
-      k.forks = forks(k);
-    } else if (!c.fell && c.to > c.from) k.storm = stormIn(c.from, c.to);
+    if (!c.hangs && !c.fell && c.to > c.from) k.storm = stormIn(c.from, c.to);
+  }
+  /* a storm that runs through two cards is told in the one that has more of its days */
+  const days = (k) => (Math.min(k.main.to, +day(plus(k.storm.falls[1], 1))) - Math.max(k.main.from, +day(k.storm.falls[0]))) / 864e5;
+  for (const k of out) if (k.storm && out.some((x) => x !== k && x.storm === k.storm && (days(x) > days(k) || (days(x) === days(k) && out.indexOf(x) < out.indexOf(k))))) k.shared = k.storm;
+  for (const k of out) if (k.shared) k.storm = null;
+  /* what the forecast hangs on is about the storm told next, or the one told before it */
+  for (const [n, k] of out.entries()) {
+    if (!k.hangs) continue;
+    k.storm = (out.slice(n + 1).find((x) => x.storm && !x.hangs) || out.slice(0, n).findLast((x) => x.storm && !x.hangs))?.storm;
+    k.forks = forks(k);
   }
   return out;
 }
 const topCalls = (s) => s.calls.filter((k) => !over1(k.call)).sort((a, b) => (stillToCome(b.call) ?? b.call.ml) - (stillToCome(a.call) ?? a.call.ml));
 /* what a closed card says beside its name */
 function gist(k) {
-  if (k.hangs) return k.forks.low >= 0 ? "Where the low goes" : k.forks.time ? "When the snow comes" : k.forks.much ? "How much each model brings" : "Where the models part";
+  if (k.hangs) {
+    const lead = (namedCharts(k)[0] ? namedCharts(k) : chartsFor(k))[0];
+    return lead === "lows" && k.forks.low >= 0 ? "Where the low goes" : lead === "mornings" ? "When the snow comes" : k.forks.much ? "How much each model brings" : "Where the models part";
+  }
   if (k.storm) return topCalls(k.storm).slice(0, 2).map((x) => `${esc(NAME(x.site))} <b>${g(stillToCome(x.call) ?? x.call.ml)}"</b>`).join(", ");
   const best = SITES.filter((c) => dayRows(k).some((d) => D.sites[c].days?.find((x) => x.d === d)?.tag === "good"));
   return best.length && best.length <= 3 ? `Good at ${listed(best.map((c) => esc(NAME(c))))}` : best.length ? `Good at ${howMany(best.length)} of ${howMany(SITES.length)}` : "";
@@ -608,7 +617,9 @@ function byModel(s, c) {
 /* what the models part on, from the models: the place of the low, the morning the most falls, the amount */
 function forks(k) {
   const c = k.main,
-    out = { low: lowAt(c.from, c.to), time: false, much: false };
+    /* over the days it falls, and the half day before */
+    w = k.storm ? [+day(k.storm.falls[0]) - 12 * HOUR, +day(plus(k.storm.falls[1], 1))] : [c.from, c.to],
+    out = { low: lowAt(...w), time: false, much: false };
   for (const x of k.storm ? Object.keys(PLUME?.PLACE || {}) : []) {
     const B = byModel(k.storm, x);
     if (!B) continue;
@@ -618,7 +629,7 @@ function forks(k) {
     if (hi < 3) continue;
     /* a morning is a model's own heaviest only when it stands clear of the ones the others pick */
     if (B.rows.some(([, v], i) => top.some((j) => j !== top[i] && v[top[i]] - v[j] >= Math.max(1.5, 0.25 * all[i])))) out.time = true;
-    if (hi - Math.min(...all) >= Math.max(3, 0.3 * hi)) out.much = true;
+    if (hi - Math.min(...all) >= Math.max(3, 0.25 * hi)) out.much = true;
   }
   return out;
 }
@@ -641,7 +652,7 @@ function lowsFig(k) {
   return fig(
     `Where each model has the low at ${mt(t, { hour: "numeric" })} ${fullDay(mtDay(t))}`,
     `<table class="x-lows"><thead><tr><th></th>${M.map(([n, m]) => `<th><i class="${n}"></i>${n}<small>${m.n} runs</small></th>`).join("")}</tr></thead><tbody>${z.map(([n, f]) => `<tr><th>${n}</th>${M.map(([x, m]) => `<td><span class="${x}" style="--v:${pct(m, f)}%"></span><b>${pct(m, f)}%</b></td>`).join("")}</tr>`).join("")}${M.every(([, m]) => m.one) ? `<tr class="one"><th>Its main run</th>${M.map(([, m]) => `<td>${cap(whereLow(m.one[i]))}</td>`).join("")}</tr>` : ""}</tbody></table>`,
-    "Share of each model's runs. On the maps, a dot is where one run has the low. A run with no low cut off keeps the trough open, one dip moving through.",
+    "Share of each model's runs. A run with no low cut off keeps the trough open, one dip moving through.",
   );
 }
 /* each model's average a morning at a time, for when they part on the day */
@@ -686,6 +697,7 @@ const CHARTS = {
   size: (k, asked) => k.storm && sizeFig(k.storm, asked),
   forecasters: (k) => talkFig(k.storm ? states(k.storm) : Object.keys(D.regions)) // the state with the most snow,
 };
+const namedCharts = (k) => [...new Set(k.parts.flatMap((i) => TOLD[i].show || []))].filter((x) => CHARTS[x]);
 /* the ones a card gets by itself */
 function chartsFor(k) {
   const f = k.forks;
@@ -697,9 +709,9 @@ function chartsFor(k) {
 }
 /* what sits between a card's paragraphs, in order: the charts, with the analysis behind the number between them */
 function supports(k, words) {
-  const named = k.parts.flatMap((i) => TOLD[i].show || []).filter((x) => CHARTS[x]),
+  const named = namedCharts(k),
     draw = (L, asked) => L.map((x) => CHARTS[x](k, asked)).filter(Boolean),
-    figs = (named.length && draw([...new Set(named)], true)) || [],
+    figs = named.length ? draw(named, true) : [],
     F = figs.length ? figs : draw(chartsFor(k), false);
   let B = [];
   if (words > 1) return F; // the update wrote the detail itself
@@ -718,21 +730,31 @@ function deckHtml(C) {
   DECK.forEach((k) => (k.alone = !k.hangs && !DECK.some((x) => x !== k && x.hangs && x.storm === k.storm))); // the violin goes with what the storm hangs on, or here when there is no such card
   return `<div class="x-parts x-deck"><div class="x-phead"><h2>How it plays out</h2>${C.every((c) => c.mute) ? "" : `<button type="button" class="x-all">${ICON}<span>Play it all</span></button>`}</div>
 ${DECK.map((k, n) => {
+  /* the two models' own maps, one above the other: where they part, or where the update asks for them */
+  k.main.pair = !!D.lows && (k.main.map === "models" || (k.hangs && k.main.map === "pattern" && !k.main.show?.includes("pattern")));
+  if (k.main.pair && k.forks?.low >= 0) {
+    const t = lowsT(k.forks.low); // they stop at the time the table is about
+    k.main.from = Math.max(CLOCK.min, t - 36 * HOUR);
+    k.main.to = Math.min(CLOCK.max, t);
+  }
   /* the first words, then a chart, then the next paragraph, and so on to the end of both */
   const lead = k.parts.findLastIndex((i) => C[i] === k.main) + 1,
     more = k.parts.slice(lead).map((i) => part1(C[i], i)),
     S = supports(k, 1 + more.length),
     say = k.parts.slice(0, lead).map((i) => part1(C[i], i)).join("") + Array.from({ length: Math.max(S.length, more.length) }, (_, i) => (S[i] || "") + (more[i] || "")).join("");
-  if (k.hangs && k.forks.low >= 0 && k.main.map !== "snow") {
-    const t = lowsT(k.forks.low); // the maps stop at the time the table is about
-    k.main.from = Math.max(CLOCK.min, t - 36 * HOUR);
-    k.main.to = Math.min(CLOCK.max, t);
-    k.main.pair = true;
-  } else if (k.main.map === "models" && D.lows) k.main.pair = true;
   return `<section class="x-card${n ? "" : " open"}" data-n="${n}"><h3><button type="button" class="x-tab" aria-expanded="${!n}"><b>${esc(k.name)}</b><span>${gist(k)}</span></button></h3><div class="x-room"><div class="x-in">${say}${DECK[n + 1] ? `<button type="button" class="x-onward" data-to="${n + 1}">Next: <b>${esc(DECK[n + 1].name)}</b></button>` : ""}</div></div></section>`;
 }).join("")}</div>`;
 }
-const part1 = (c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${c.hangs ? (D.lows ? "Play both models" : "Play it") : `Play ${esc(c.name.replace(/^The/, "the").replace(/^Today/, "today"))}`}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`;
+const part1 = (c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${c.pair ? "Play both models" : c.hangs ? "Play it" : `Play ${esc(c.name.replace(/^The/, "the").replace(/^Today/, "today"))}`}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`;
+/* the card just opened, by hand, brought to where it and the map are both in sight; its place is worked out for when the card above it has folded up */
+function toCard(n) {
+  const els = [...document.querySelectorAll(".x-card")],
+    tabs = els.slice(0, n).reduce((t, e) => t + e.querySelector(".x-tab").offsetHeight - 10, 0),
+    deck = els[0].getBoundingClientRect().top + scrollY,
+    map = $(".x-beside"),
+    y = innerWidth > 1000 ? Math.max(map.getBoundingClientRect().top + scrollY - 70, deck + tabs - innerHeight * 0.4) : deck + tabs - map.offsetHeight - 8;
+  scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
 /* open one card, close the others */
 function openCard(n) {
   document.querySelectorAll(".x-card").forEach((e, i) => {
@@ -876,6 +898,7 @@ function storyStart() {
     duo.innerHTML = [["euro1", "European"], ["amer1", "American"]].map(([m, n]) => `<figure><figcaption><i class="${n}"></i><b>${n}</b><span></span></figcaption><div class="x-frame"><canvas data-model="${m}" data-n="${n}" role="img" aria-label="Troughs and ridges in the ${n} model's main run, and where each of its runs has the low"></canvas></div></figure>`).join("");
     duo.querySelectorAll("canvas").forEach((v) => {
       const M = D.lows.models[v.dataset.n],
+        any = M.at.some((x) => x.some(Boolean)),
         tell = v.closest("figure").querySelector("figcaption span");
       v.stageH = () => v.parentElement.clientHeight;
       v.model = v.dataset.model;
@@ -894,7 +917,7 @@ function storyStart() {
           ctx.strokeStyle = "#17132b";
           ctx.stroke();
         }
-        const L = M.one && near.length ? M.one[i] : null; // its main run, the one the lines are
+        const L = M.one && Math.abs(lowsT(i) - t) <= 6 * HOUR ? M.one[i] : null; // its main run, the one the lines are
         if (L) {
           const [x, y] = to(L[0], L[1]);
           ctx.font = "800 26px Overpass, Arial, sans-serif";
@@ -906,7 +929,7 @@ function storyStart() {
           ctx.fillStyle = "#17132b";
           ctx.fillText("L", x, y);
         }
-        tell.textContent = near.length ? `The low is cut off in ${near.length} of its ${M.n} runs` : "No low cut off here yet";
+        tell.textContent = near.length ? `The low is cut off in ${near.length} of its ${M.n} runs` : any ? "No low cut off here yet" : "";
       };
       follow(v, "west", () => "shape");
     });
@@ -918,10 +941,10 @@ function storyStart() {
       (F) => F.every((f) => f.run === D.lows.run),
       () => false,
     ));
-  const show = (c, sure = false) => {
+  const show = (c, was, sure = false) => {
     part = c;
     const two = !!(c.pair && D.lows && sure);
-    if (c.pair && D.lows && !sure) ready().then((ok) => ok && part === c && cv.isConnected && (show(c, true), setClock(CLOCK.t)));
+    if (c.pair && D.lows && !sure) ready().then((ok) => ok && part === c && cv.isConnected && (show(c, was, true), setClock(CLOCK.t)));
     solo.hidden = two;
     duo.hidden = !two;
     if (two) pair();
@@ -944,6 +967,7 @@ function storyStart() {
           first = DECK[n].parts.find((i) => !TOLD[i].mute);
         openCard(n);
         if (first != null) document.querySelector(`.x-part[data-i="${DECK[n].parts.findLast((i) => !TOLD[i].mute)}"] .x-go`).click();
+        toCard(n);
       }),
   );
   document.querySelectorAll(".x-fig .x-seg button").forEach(

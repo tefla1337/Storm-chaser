@@ -587,6 +587,16 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .x-lows td span { display: block; margin: 0 0 4px; width: var(--v); }
   .x-morn th, .x-morn td { padding: 8px 3px; }
   .x-read .x-solo { height: auto; }
-  .x-read .x-duo .x-frame { height: 21vh; min-height: 130px; }
-  .x-duo { gap: 6px; }
+  .x-violin .ranges { grid-template-columns: auto minmax(0, 1fr); }
+  .x-violin .ranges .who { grid-column: 1 / -1; margin-top: 12px; }
+  .x-violin .ranges .mid { text-align: left; margin-top: 4px; }
+}
+.x-read:not(.x-far) .x-nextup { display: none; } /* each card has its own Next */
+@media (max-width: 1000px) {
+  /* both maps have to leave room for the words under them: the names go on the maps */
+  .x-read .x-duo .x-frame { height: clamp(112px, 15.5vh, 160px); }
+  .x-duo { gap: 5px; }
+  .x-duo figure { position: relative; }
+  .x-duo figcaption { position: absolute; z-index: 2; left: 6px; top: 6px; margin: 0; padding: 2px 8px; font-size: 13.5px; background: #1b110dd9; border-radius: 4px; }
+  .x-duo figcaption span { display: none; }
 }
