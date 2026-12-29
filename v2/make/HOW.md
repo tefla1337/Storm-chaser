@@ -1,0 +1,30 @@
+# "How it works": where each number comes from
+
+The section is ten pages: `#how` and nine chapters. `v2/how.js` draws, `v2/howtext.js` holds the words and numbers, `v2/how.css` the look.
+Friends of Aybars read it, so: averages only from the resorts' private daily history, nothing from behind another provider's sign-in,
+nothing personal, no scores that are set for a later date.
+
+**What updates itself:** finished storms, the tally, "Said, and what fell", the report card and the December 22 storm (all from `season.json`).
+**What doesn't:** everything below. Each has its date beside it on the page. Refresh by hand, or leave it dated.
+
+| On the page | Source |
+|---|---|
+| A tests card `tNN` (all 48), and every chart on Forecast, Models and Ski days with a "Read December ..." date | `research/PLAN.md` §NN and the `research/backtest.md` section that names PLAN §NN; `t8` is batch 2 of the blind replay, `t11` is the airflow test (`storm-maps` branch, `make/`) |
+| Ranges by distance | §16 |
+| Snow ratio curve, 798 readings | §24 |
+| East wind at Winter Park | §76, and `m22` in `pipeline/SCAN-NOTES.md` |
+| European against American; newest run; big-day warning; two weeks out; the plain map | §14; §32; §17; §21; §33 and §39 |
+| Alta's 146 big storms; cold and calm | §34 |
+| Lookalikes; the bar through the winter; Snowbird's lifts; the 4 am alarm | §60; §35 and §40; §68; §81 |
+| Miss by mountain, 77 rows, 96% in range, 18 times away from NBM | `obs` branch, `latest/scorecard.md`, Dec 28 2026 |
+| Blind replay, 48 and 60 days | §7 and §8 |
+| Method versions and their days | `pipeline/SCAN-NOTES.md`, the version list |
+| Seven updates a day | `pipeline/SCAN.md` |
+| Trees on each map | size of `maps/*-trees.bin` on `storm-maps`, 6 bytes a tree |
+| Rock against laser points, Jackson's May snow, wind tries, snow by shape | `storm-maps` branch, `make/` notes; `research/backtest.md` for the NASA flights |
+| Merged changes a day, Actions runs, jobs, tests | GitHub, counted Dec 28 2026: merged pull requests by Mountain day; workflow runs; `.github/workflows/`; `pytest --collect-only` |
+| 319 forecasts | rows of `live/forecasts.csv` |
+| Other providers | their public pages, linked on `#how-others`, read Dec 28 and 29 2026 |
+
+**Pictures** (`assets/how-*.webp`): crops of our own maps, before and after, from the map work of Dec 26 to 28 2026. The four phone screens
+(`how-app-*`) come from `howshots.js` in this folder; take them again when the look changes.
