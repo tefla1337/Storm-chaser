@@ -109,6 +109,13 @@ jobs:
         timeout-minutes: 25
         run: python3 main/pipeline/app_maps.py --out site/data
 
+      # Where every European and American run puts the upper low, twice a day, for the new app's "What it hangs on". Any trouble keeps the last ones, whose run the page checks.
+      - name: Where each model has the low
+        id: lows
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        timeout-minutes: 6
+        run: python3 main/pipeline/app_lows.py --out site/data
+
       - name: Forecast data
         timeout-minutes: 5
         run: python3 main/pipeline/app_data.py --out site/data
@@ -227,7 +234,7 @@ jobs:
           path: site
 
       - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.storm.outputs.old == 'true' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure' || steps.v2.outcome == 'failure' || steps.v2open.outcome == 'failure'
+        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.storm.outputs.old == 'true' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure' || steps.lows.outcome == 'failure' || steps.v2.outcome == 'failure' || steps.v2open.outcome == 'failure'
         run: |
           if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
@@ -235,6 +242,7 @@ jobs:
           if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
           if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
           if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::the word past the end of NBM could not be updated everywhere; Colorado's keeps the last run both ensembles have, for two days"; fi
+          if [ "${{ steps.lows.outcome }}" = failure ]; then echo "::error::where each model has the low could not be updated; the new app shows the last ones with their run, for a day and a half, then none"; fi
           if [ "${{ steps.v2.outcome }}" = failure ]; then echo "::error::a part of the new app could not be updated; its step above names it, and the page shows the last good one"; fi
           if [ "${{ steps.v2open.outcome }}" = failure ]; then echo "::error::the new app doesn't open; today's app is up in its place, on the same forecast"; fi
           exit 1

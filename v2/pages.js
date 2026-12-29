@@ -1403,12 +1403,13 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
   }
   try {
     const soft = (u) => getJSON(u).catch(() => null),
-      [d, f, runs, season, alta, plume, ski, known, words] = await Promise.all([getJSON("data/app.json").then(plainly), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json"), soft("data/far-words.json")]);
+      [d, f, runs, season, alta, plume, ski, known, words, lows] = await Promise.all([getJSON("data/app.json").then(plainly), soft("data/flow.json"), soft("data/runs.json"), soft("season.json"), soft("alta.json"), farOut().catch(() => null), soft("skiday.json"), soft("maps/local.json"), soft("data/far-words.json"), soft("data/lows.json")]);
     SKIDAY = ski;
     KNOWN = known;
     D = LIVE = d;
     falling(D.sites);
     D.runList = runs || {};
+    D.lows = lows && Date.parse(D.made) - Date.parse(lows.run) < 36 * 36e5 ? lows : null; // an old run says nothing about today's fork
     D.flow = f || { run: d.made };
     D.snow = d.snow || {};
     SEASON = season;
