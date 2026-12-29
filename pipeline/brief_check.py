@@ -1098,7 +1098,7 @@ class Updates(Check):
     def title(self):
         """The Headline's first sentence is Home's title, set very large ("Our current headline is three lines", Aybars, Dec 28 2026)."""
         first = re.split(r"(?<=[.!?])\s", self.over.get("Headline", "").strip())[0]
-        if self.day >= TITLE_FROM and len(first.rstrip(".")) > TITLE_MAX:
+        if self.day >= TITLE_FROM and first and not 12 <= len(first.rstrip(".")) <= TITLE_MAX:
             self.miss(f'Headline: its first sentence is {len(first.rstrip("."))} characters; at most {TITLE_MAX}, 25 to 45 is right (SCAN.md, "Headline, its shape")')
 
     def who_said(self):
@@ -1475,7 +1475,7 @@ class Short(Updates):
     def run(self):
         steps = [self.look, self.saved, self.too_late, self.method, self.times]
         if self.new and not self.new.get("quiet"):
-            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks, self.story_days, self.title, self.who_said]
+            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks, self.story_days, self.who_said]
         elif self.slot >= "pm+16":                    # Colorado's rating for tomorrow is out: a GO that still says it isn't
             steps.append(self.go_lines)
         for f in steps:

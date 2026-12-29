@@ -616,6 +616,7 @@ def runs(update, now, kit, folder, small=False, began=None):
     else:
         kit.not_due("`plumes` latest/lake-effect.md, `climo` latest/climo.md, `research-data` rarity/resort_windows.md", "no GO or WATCH ahead")
     kit.page("site", "data/compare.json")
+    kit.script("what the story cards' charts show, `site` data/lows.json and radar.json (story_charts.py)", "story_charts.py")
     if chart:
         def radar():
             p = folder / "radar.json"

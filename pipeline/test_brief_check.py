@@ -1658,6 +1658,7 @@ def test_the_headline_opens_with_a_short_title():
     assert nobrief(Q, head(long)) == [], "not before the rule"
     with mock.patch.object(bc, "TITLE_FROM", "2026-12-28"):
         lone("its first sentence is 83 characters", head(long))
+        lone("its first sentence is 3 characters", head("Jan. 2 is the storm to watch at Alta. More after it."))
         assert nobrief(Q, head(f"Dense snow Wednesday, a colder storm Saturday. {long}")) == []
     titles = re.findall(r"(?m)^\| (?:Two storms|A quiet week|A big one|Snowing now)[^|]*\| ([^|]+)\. \|", (bc.HERE / "SCAN.md").read_text(encoding="utf-8"))
     assert len(titles) == 4 and all(25 <= len(x) <= 45 for x in titles), [(len(x), x) for x in titles]

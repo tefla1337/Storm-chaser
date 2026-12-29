@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """What the charts on a card of the app's story show, in words, for whoever writes the card (pipeline/SCAN.md, "Overall, its shape").
 
-  python3 pipeline/story_charts.py FIRST LAST [FIRST LAST ...] [--from FOLDER]     a storm's days, as in its card's days line, one pair a storm
-  --from   a folder with lows.json and radar.json (else branch `site`, data/, as last fetched)
+  python3 pipeline/story_charts.py [--from FOLDER]                 every storm ahead that has a number of ours, with the days the page counts it over (read_kit.py runs this)
+  python3 pipeline/story_charts.py FIRST LAST [FIRST LAST ...]     other days: a storm we have no number for yet, or whose mornings changed in this update
+  --from   a folder with app.json, lows.json and radar.json (else branch `site`, data/, as last fetched)
 
 Needs only Python and git. It prints what v2/story.js draws, by the same rules (its functions are named here), so that words and chart agree:
   lows        lowsFig(): the time the two ensembles are furthest apart on the low, the share of runs in each place, and where each main run has it
   mornings    morningsFig(): each model's average, a report morning at a time, at Alta and Jackson
   runs        the violin's "middle half" of the European and American runs, and each model's average, over the same mornings
-The last two cover the report mornings of our newest number for that storm at each place, as on the page; with no number yet, the reports of the days asked for (and the page draws neither).
+The last two cover the report mornings of our number for that storm at each place, as on the page; with no number yet, the reports of the days asked for (and the page draws neither).
+Our numbers are the published page's: one logged since moves the page's charts only if it covers other mornings.
 Nothing here moves a number of ours: these are the models' own.
 """
 import argparse
@@ -66,8 +68,10 @@ def where(x):
     return ("over Alta" if far < 50 else f"{far} miles {way} of Alta") + f" ({x[1]:.1f} N, {-x[0]:.1f} W)"
 
 
-def lows_say(lows, first, last):
+def lows_say(lows, first, last, now):
     z = f"{when(lows['run']):%Hz} {when(lows['run']).month}/{when(lows['run']).day}"
+    if now - when(lows["run"]) >= 1.5 * DAY:
+        return [f"lows ({z}): nothing to draw, the page drops a run a day and a half old"]
     i = low_at(lows, first, last)
     if i is None:
         return [f"lows ({z}): nothing to draw. The European and American runs agree on the low, or too few have one: don't name it."]
@@ -93,13 +97,63 @@ def pooled(sets, q):
             return x
 
 
-def ours(today):
-    """{place: [(first, last report morning)]} of our standing numbers still to come."""
-    sys.path.insert(0, str(ROOT / "pipeline"))
-    import read_kit
-    out = {}
-    for site, a, b, _ in read_kit.windows(ROOT, today):
-        out.setdefault(site, []).append((dt.date.fromisoformat(a), dt.date.fromisoformat(b)))
+def first_morning(app):
+    """firstMorning(): today's report until noon, then tomorrow's."""
+    made = when(app["made"]).astimezone(MT)
+    return made.date() + DAY * (made.hour >= 12)
+
+
+def falls(storm, calls, fell):
+    """fallsOn() in pages.js: the days its snow falls on, without the ends that hold under 15% of it. calls: [(site, number)]; fell: {site: {morning: inches}}."""
+    by, seen, start = {}, set(), dt.date.fromisoformat(storm["from"])
+
+    def add(d, v):
+        by[d] = by.get(d, 0) + v
+    for site, k in calls:
+        first, m, left = dt.date.fromisoformat(k["first"]), dt.date.fromisoformat(k["last"]), []
+        while m >= start:
+            if m in fell[site]:
+                if (site, m) not in seen:
+                    add(m - DAY, fell[site][m])
+            elif m >= first:
+                left.append(m - DAY)
+            seen.add((site, m))
+            m -= DAY
+        if k.get("split"):
+            for p in k["split"]:
+                d = when(p["at"]).astimezone(MT).date()
+                if d in left:
+                    add(d, p["in"])
+        else:
+            rest = k["ml"] if k.get("before") or not k.get("left") or k["left"].get("gap") else k["left"]["in"]
+            for d in left:
+                add(d, rest / len(left))
+    a, b, spare = start - DAY, dt.date.fromisoformat(storm["to"]) - DAY, .15 * sum(by.values())
+    while spare > 0 and a < b:
+        p, q = by.get(a, 0), by.get(b, 0)
+        if min(p, q) >= spare:
+            break
+        spare -= min(p, q)
+        a, b = (a + DAY, b) if p <= q else (a, b - DAY)
+    return a, b
+
+
+def storms(app):
+    """findStorms(): [(first and last day it falls, {place: (first, last report morning still to come)})] of the storms ahead."""
+    day1, every, out = first_morning(app), app["storms"], []
+    d = dt.date.fromisoformat
+    shared = lambda k, s: max(0, (min(d(k["last"]), d(s["last"])) - max(d(k["first"]), d(s["first"]))).days + 1)  # noqa: E731
+    fell = {c: {d(x["d"]): x["in"] for x in s["fell"]["days"] if x.get("in") is not None} for c, s in app["sites"].items()}
+    for s in every:
+        calls = [(c, k) for c in s["sites"] for k in app["sites"][c]["calls"] if k["first"] <= s["to"] and k["last"] >= s["from"]
+                 and not any(o is not s and c in o["sites"] and shared(k, o) > shared(k, s) for o in every)]
+        calls.sort(key=lambda x: -x[1]["ml"])
+        if d(s["last"]) >= day1 and calls:
+            mine = {}
+            for c, k in calls:
+                if d(k["last"]) >= day1:
+                    mine.setdefault(c, (max(d(k["first"]), day1), d(k["last"])))
+            out.append((falls(s, calls, fell), mine))
     return out
 
 
@@ -111,9 +165,7 @@ def models_say(radar, first, last, mine):
     t, asked = runs[0], (first + DAY, last + DAY)
     out = [f"runs, mornings ({when(t):%Hz} {when(t).month}/{when(t).day}): new snow on the 5 am reports, inches"]
     for c, place in PLACES.items():
-        both = lambda w: (min(w[1], asked[1]) - max(w[0], asked[0])).days  # noqa: E731
-        near = max((w for w in mine.get(c, []) if both(w) >= 0), key=both, default=None)
-        a, b = near or asked
+        a, b = mine.get(c) or asked
         if not steps(t, a, b):
             out.append(f"  {place}: nothing to draw, the newest run doesn't cover those mornings")
             continue
@@ -123,16 +175,16 @@ def models_say(radar, first, last, mine):
             return [(m[k] - m[i]) / 10 for m in radar["runs"][n][t][c]]
         whole = {n: fell(n, a, b) for n in names}
         half = [math.floor(pooled([whole[n] for n in MIX], q) + .5) for q in (.25, .75)]
-        out.append(f"  {place}: the European and American runs' middle half {half[0]} to {half[1]}\"" + ("" if near else ". No number of ours for these mornings yet: without one the page draws neither chart here"))
+        out.append(f"  {place}: the European and American runs' middle half {half[0]} to {half[1]}\"" + ("" if c in mine else ". No number of ours for these mornings yet: without one the page draws neither chart here") + (". One morning: no `mornings` chart" if a == b else ""))
         for n in names:
             each = [(d, fell(n, d, d) if steps(t, d, d) else None) for d in (a + DAY * k for k in range((b - a).days + 1))]
             out.append(f"    {n:12} average {sum(whole[n]) / len(whole[n]):4.1f}\": " + ", ".join(f"{d:%a} {d.month}/{d.day} " + (f"{sum(v) / len(v):.1f}" if v else "over") for d, v in each))
     return out
 
 
-def say(first, last, read, mine):
+def say(first, last, read, mine, made):
     out = [f"SNOW FALLING {first:%a} {first.month}/{first.day} to {last:%a} {last.month}/{last.day}"]
-    for name, f in (("lows", lambda j: lows_say(j, first, last)), ("radar", lambda j: models_say(j, first, last, mine))):
+    for name, f in (("lows", lambda j: lows_say(j, first, last, made)), ("radar", lambda j: models_say(j, first, last, mine))):
         try:
             out += f(json.loads(read(name)))
         except (OSError, subprocess.CalledProcessError, ValueError, KeyError, IndexError) as e:
@@ -140,22 +192,25 @@ def say(first, last, read, mine):
     return out
 
 
-def main(argv=None):
+def main(argv=None, now=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("days", nargs="+", type=dt.date.fromisoformat, metavar="YYYY-MM-DD")
+    ap.add_argument("days", nargs="*", type=dt.date.fromisoformat, metavar="YYYY-MM-DD")
     ap.add_argument("--from", dest="folder", type=pathlib.Path)
     o = ap.parse_args(argv)
     pairs = list(zip(o.days[::2], o.days[1::2]))
     if len(o.days) % 2 or any(b < a for a, b in pairs):
         ap.error("days come in pairs, the first day and the last")
-    read = (lambda n: (o.folder / f"{n}.json").read_text()) if o.folder else (  # noqa: E731
-        lambda n: subprocess.run(["git", "show", f"origin/site:data/{n}.json"], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
+    read = (lambda n: (o.folder / f"{n}.json").read_text(encoding="utf-8")) if o.folder else (  # noqa: E731
+        lambda n: subprocess.run(["git", "show", f"origin/site:data/{n}.json"], cwd=ROOT, check=True, capture_output=True, encoding="utf-8").stdout)
+    now, ahead = now or dt.datetime.now(dt.timezone.utc), []
     try:
-        mine = ours(dt.datetime.now(MT).date())
-    except Exception as e:  # noqa: BLE001  the charts can still be told
-        mine = {}
-        print(f"our own numbers can't be read ({type(e).__name__}: {e})")
-    print("\n\n".join("\n".join(say(a, b, read, mine)) for a, b in pairs))
+        ahead = storms(json.loads(read("app")))
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as e:
+        print(f"our own numbers can't be read off the page ({type(e).__name__}): give the days yourself")
+    if pairs:
+        near = lambda a, b: max((((min(b, y) - max(a, x)).days, mine) for (x, y), mine in ahead), key=lambda x: x[0], default=(-1, {}))  # noqa: E731
+        ahead = [((a, b), m if n >= 0 else {}) for a, b in pairs for n, m in [near(a, b)]]
+    print("\n\n".join("\n".join(say(a, b, read, mine, now)) for (a, b), mine in ahead) or "No storm ahead with a number of ours: `days`, or the map alone.")
 
 
 if __name__ == "__main__":
