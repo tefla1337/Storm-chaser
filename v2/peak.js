@@ -380,7 +380,7 @@ function placeLifts(box, lifts) {
     o = view.getBoundingClientRect(),
     low = small() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
   /* amounts that would print over one another: the ones a phone keeps come first, and each takes the nearest free place, never far from its own. One with none waits for a larger screen; a phone has it in the list below */
-  const kept = small() ? [...box.querySelectorAll(".to3d button")].map((x) => x.getBoundingClientRect()) : [],
+  const kept = small() ? [...box.querySelectorAll(flat() ? ".to3d button, .deck > *" : ".to3d button")].map((x) => x.getBoundingClientRect()).filter((r) => r.width) : [], // on a phone held sideways the player lies over the picture
     hits = (r, dx, dy) => kept.some((q) => r.left + dx < q.right && r.right + dx > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top) || r.left + dx < 3 || r.right + dx > innerWidth - 3;
   for (const e of [...view.querySelectorAll(".spot.few"), ...view.querySelectorAll(".spot:not(.few)")]) {
     e.style.translate = "";
