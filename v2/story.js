@@ -936,7 +936,7 @@ function storyStart() {
     says.firstElementChild.textContent = innerWidth < 700 ? mt(t, { weekday: "short", month: "short", day: "numeric", hour: "numeric" }) : clockSays(t);
     says.lastElementChild.textContent = part?.fell ? "New snow on this morning's reports" : { shape: "Dips and ridges in the jet stream", jet: "The jet stream, near 34,000 feet", wet: "Where a storm is likely that day" }[layer()] || "Rain and snow, last 6 hours";
   });
-  wireParts(TOLD, show);
+  wireParts(TOLD, (c) => show(c)); // not its place in the list, which show() would read as "both maps are here"
   document.querySelectorAll(".x-tab, .x-onward").forEach(
     (b) =>
       (b.onclick = () => {

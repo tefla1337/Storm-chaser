@@ -186,15 +186,35 @@ MAPS = """(async () => {
       const zoom = all.querySelector("#zoom");
       if (zoom) { await tap(zoom, "snow, "); await tap(zoom, "snow, "); }
     }
-    const told = [...d().querySelectorAll("#main .x-frame canvas")]; // the map a page's words move: as it opens, then at the end of its bar
-    for (const cv of told) for (const name of ["first map", "last hour"]) {
-      const bar = cv.closest(".x-stick").querySelector("input[type=range]");
+    const drawn = async (cv, name) => {
       note(`${tab}, ${name}`);
-      if (name === "last hour") { delete cv.dataset.drawn; bar.value = bar.max; bar.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true })); }
       const drew = await until(async () => cv.dataset.drawn, 15), err = f.contentWindow.eval("typeof gpu === 'undefined' || !gpu ? 0 : gpu.gl.getError()");
       const why = !drew ? "never finished" : err ? `graphics error ${err}` : colors(cv) < 12 ? "is blank" : "";
       if (why) bad.push(`${name} ${why}`);
       out.count = (out.count || 0) + 1;
+    };
+    const told = [...d().querySelectorAll("#main .x-frame canvas")].filter(shown), cards = [...d().querySelectorAll("#main .x-card")]; // the map a page's words move: as it opens, then at the end of its bar
+    for (const cv of told) for (const name of ["first map", "last hour"]) {
+      const bar = cv.closest(".x-stick").querySelector("input[type=range]");
+      if (name === "last hour") { delete cv.dataset.drawn; bar.value = bar.max; bar.dispatchEvent(new f.contentWindow.Event("input", { bubbles: true })); }
+      await drawn(cv, name);
+    }
+    // Home's cards: each one opened, and every map it shows, where its stretch ends. A card about where the models part shows one map for each, once both files and lows.json are of one run
+    const run = (x) => fetch(`data/${x}.json`).then((r) => (r.ok ? r.json() : {})).then((x) => x.run).catch(() => 0);
+    const runs = cards.length ? await Promise.all(["lows", "flow-euro1-height", "flow-amer1-height"].map(run)) : [], two = runs[0] && runs.every((r) => r === runs[0]);
+    for (const [n, card] of cards.entries()) {
+      const name = `card ${n + 1}`, both = () => [...d().querySelectorAll("#main .x-duo canvas")].filter(shown);
+      note(`${tab}, ${name}`);
+      card.querySelector(".x-tab").click();
+      if (!(await until(async () => card.matches(".open") && d().querySelectorAll("#main .x-card.open").length === 1, 5))) { bad.push(`${name} doesn't open`); continue; }
+      const pair = two && f.contentWindow.eval(`!!(DECK[${n}].main.pair && D.lows)`);
+      if (pair && !(await until(async () => both().length === 2, 15))) { bad.push(`${name} doesn't show both models' maps`); continue; }
+      f.contentWindow.eval("stopClock()");
+      const seen = [...d().querySelectorAll("#main .x-frame canvas")].filter(shown);
+      if (!seen.length) bad.push(`${name} has no map beside it`);
+      seen.forEach((cv) => delete cv.dataset.drawn);
+      f.contentWindow.eval(`setClock(DECK[${n}].main.to || CLOCK.t, "part")`);
+      for (const cv of seen) await drawn(cv, `${name}${cv.dataset.n ? `, ${cv.dataset.n}` : ""}`);
     }
     out[tab] = bad.length ? bad.join("; ") : maps.length + told.length || NO_MAP.includes(tab) ? null : "no map on it";
     for (const b of d().querySelectorAll("[data-site]")) { b.click(); d().querySelectorAll('a[href^="maps/"]').forEach((a) => links.add(a.getAttribute("href"))); }
