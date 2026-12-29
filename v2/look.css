@@ -400,7 +400,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit { display: flex; flex-direction: column; height: auto; padding: 12px 0 18px; }
   .summit .cap { display: contents; }
   .summit h1, .summit .base, .summit .much, .summit .which, .summit .say, .summit .x-tl, .summit .ramp, .summit .whose { position: static; width: auto; margin-inline: 18px; }
-  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; font-size: min(34px, 8vw); margin-block: 0; } /* clear of the two buttons beside it */
+  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; margin-block: 0; } /* clear of the two buttons beside it */
+  :root .summit h1 { font-size: min(40px, 7.4vw); } /* Steamboat, the longest word, beside the buttons; type.css sets h1 too */
   .summit .base { order: 2; margin-top: 10px; font-size: 15px; }
   .summit .turns { order: 3; z-index: 1; margin: 12px 18px 0; }
   .summit .turns button { flex: 1 1 0; }
@@ -511,7 +512,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit.plain .ramp { visibility: hidden; }
 /* a small phone held sideways: the mountain needs the room of the menu along the bottom; the name at the top leads Home */
 @media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { body:has(.summit) #nav { display: none; } }
-@media (max-width: 365px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
+@media (max-width: 365px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }

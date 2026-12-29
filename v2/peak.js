@@ -14,7 +14,7 @@
    it had before. Styles: look.css. */
 "use strict";
 window.PEAK = (() => {
-/* Which mountains have pictures. live: the storm maps' name for it. stake: said where the number is made for another place's stake. from: the name bands.json has our call under, where that isn't live's (Highlands takes Snowmass's; its own map shows the models until that page names Snowmass too). pics: [its files' name, what its button says when a page has
+/* Which mountains have pictures. live: the storm maps' name for it. stake: said where the number is made for another place's stake. from: the name bands.json has our call under, where that isn't live's (Highlands takes Snowmass's). pics: [its files' name, what its button says when a page has
    several, how far down the picture the ground still counts, where that isn't Jackson's]. All else a picture needs is in its own json, so another mountain takes its seven files and a line here */
 const PEAKS = {
   JHRV: { live: "jackson", pics: [["jackson"]] },
@@ -477,7 +477,7 @@ function fill(box, P, L, info, B) {
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
   <p class="say" aria-live="off"></p><ul class="others">${info.areas.map((a) => spot("li", info.few.includes(a[0]) ? " few" : "", a)).join("")}</ul>`,
   );
-  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live].curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. ${P.from ? "The live 3D map shows the models here, not our number." : "The live 3D map uses the same colors and ranges."} The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
+  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live]?.curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. ${P.from ? "" : "The live 3D map uses the same colors and ranges. "}The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
 }
 /* One thing to know about the day the clock is on: how the snow falling then will ski, and the wind if it's snowing. At the end, the biggest morning. */
 function saysAt(c, L, t, end) {
