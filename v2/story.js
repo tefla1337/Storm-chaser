@@ -119,7 +119,8 @@ function wireTimeline(speed) {
 function counted(ctx, to, say, L) {
   const face = getComputedStyle(document.body).fontFamily,
     put = (s, x, y, size, weight, align, fill) => {
-      ctx.font = `${weight} ${size}px ${face}`;
+      const ours = /^<?\d+"$/.test(s); // our inches, in the stake's figures (type.css); a name or a time is in the page's letters
+      ctx.font = ours ? `${weight} ${size * (size > 21 ? 1.28 : 1.12)}px StakeFigures, ${face}` : `${weight} ${size}px ${face}`;
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
       ctx.lineJoin = "round";
@@ -374,7 +375,14 @@ const caseHome = () =>
     .filter((x) => x.open)
     .map((x, i) => `<section class="band x-case" id="case${i || ""}"><h2>Still being weighed: ${esc(x.where)}</h2><p class="sub">${esc(x.when)}${x.call ? `. Our call is ${x.call}` : ""}.${decideWord(x) ? ` ${esc(decideWord(x).replace(/[.]?$/, "."))}` : ""}</p><div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}</div><p class="row"><a class="btn" href="#choice${i || ""}">The numbers behind it, morning by morning</a></p></section>`)
     .join("");
-const headline = () => inline(D.overview.headline || opening(D.overview.overall));
+/* A page's own line, as large as its length allows (type.css): one statement, up to 60 characters, is set largest; longer ones step down. */
+const bigLine = (s) => `<h1${s.length > 95 ? ' class="len3"' : s.length > 60 ? ' class="len2"' : ""}>${inline(s)}</h1>`;
+/* Home's: the headline's first sentence, large and without its full stop, and whatever follows it at reading size below. */
+const headline = () => {
+  const all = D.overview.headline || opening(D.overview.overall) || "",
+    [first, rest] = /^\S.*?\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thu(?:rs)?|Fri|Sat|Sun|St|Mt|vs|No|U\.S)\. /.test(sentence(all)[0] + " ") ? [all, ""] : sentence(all);
+  return `${bigLine(first.replace(/([^.])\.$/, "$1"))}${rest ? `<p class="x-more">${inline(rest)}</p>` : ""}`;
+};
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
 /* Every number still ahead against the last update's, held ones too, so that "nothing else moved" can be read off it. The same reading of updates.changed as pages.js's
    changedTable(): what moved, a first number, one now only for what is still to fall, one for other mornings, one dropped. */
@@ -894,7 +902,7 @@ function storyHome() {
   CLOCK.max = lastOurs();
   CLOCK.t = CLOCK.min;
   const C = (TOLD = chapters());
-  return `<section class="x-read"><div class="mast">${oldWords()}${looked()}<h1>${headline()}</h1><div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div></div>
+  return `<section class="x-read"><div class="mast">${oldWords()}${headline()}<div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div>${looked()}</div>
   <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame x-solo"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div><div class="x-duo" hidden></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
   <div class="tale">${deckHtml(C)}<p class="small x-whose">${WHOSE()}</p></div></section>
@@ -943,7 +951,7 @@ function storyStart() {
         const L = M.one && lowThen(M.one, t); // its main run, the one the lines are
         if (L) {
           const [x, y] = to(L[0], L[1]);
-          ctx.font = "800 26px Overpass, Arial, sans-serif";
+          ctx.font = "800 26px NationalPark, Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.lineWidth = 5;
@@ -1030,7 +1038,7 @@ function longPage() {
     return { p, html: markdown(p), from, to, mute: !(to > from), layer: doubt ? "spread" : "shape", name: !i ? "All 15 days" : doubt ? "Where the runs disagree" : late ? "The second week" : `${wd(mtDay(from))} to ${wd(mtDay(to - 6 * HOUR))}` };
   });
   const t = PLUME?.runs[0];
-  return `<section class="x-read x-far"><div class="mast"><h1>${inline(sentence(P[0] || "The long range")[0])}</h1><div class="x-under">${stamp()}</div></div>
+  return `<section class="x-read x-far"><div class="mast">${bigLine(sentence(P[0] || "The long range")[0].replace(/\.$/, ""))}<div class="x-under">${stamp()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame"><canvas role="img" aria-label="Troughs and ridges, day by day for 15 days"></canvas></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button><p class="mapkey"></p></div></div>
   <div class="tale">${C15.length ? partsHtml(C15, "The pattern") : "<p>No words on the long range in this update.</p>"}</div></section>
   ${t ? `<section class="band"><h2>How much, all 15 days</h2><p class="sub">Every model run is a dot, over the snow it brings by ${wd(mtDay(Date.parse(t) + 360 * HOUR))}, ${md(mtDay(Date.parse(t) + 360 * HOUR))}. Dots piled up mean the runs agree.</p><div id="x-dots15" class="ens2"></div></section>
@@ -1141,7 +1149,7 @@ function chasePage() {
   const trips = ahead().filter((x) => x.open),
     x = trips.find((k) => k.call !== "SKIP") || trips[0],
     d = x && decideWord(x);
-  return `<section class="band chase"><h1>${x ? `${esc(x.where)}: ${x.call === "SKIP" ? "our call is to skip it" : esc(d ? d.charAt(0).toLowerCase() + d.slice(1) : x.when)}` : "No trip on the table right now"}</h1>${stamp()}${board()}</section>
+  return `<section class="band chase">${bigLine(x ? `${x.where}: ${x.call === "SKIP" ? "our call is to skip it" : d ? d.charAt(0).toLowerCase() + d.slice(1) : x.when}` : "No trip on the table right now")}${stamp()}${board()}</section>
   ${trips.map(trip).join("")}
   ${stormList()}`;
 }
