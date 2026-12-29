@@ -954,11 +954,15 @@ header #asof + .was { margin-left: 0; }
   #x-box15 .boxes > div { padding-inline: 1px; font-size: 12px; letter-spacing: -0.4px; }
 }
 .ranges .facts div { grid-template-columns: 112px 1fr; }
-/* The smallest phones, 320 to 350 wide (pipeline/app_open.py --phone looks at 390 and 320): numbers that touched are thinned or smaller, and a storm's "Likely" and "Possible" inches stand above its chances, not behind them. */
+/* The smallest phones, 320 to 380 wide (pipeline/app_open.py --phone looks at 390, 360 and 320): numbers that touched are thinned or smaller, and a storm's "Likely" and "Possible" inches stand above its chances, not behind them. */
 @media (max-width: 380px) {
   .sr:not(.lite) :is(.facts, .odds) { grid-column: 1 / -1; }
   .sr:not(.lite) .facts { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .sr:not(.lite) .facts div { display: flex; gap: 8px; }
+  .key span { font-size: 12px; letter-spacing: -.04em; }
+  .key.many span:nth-child(n + 9):nth-child(even), .snow .key span:nth-child(n + 9):nth-child(even) { font-size: 12px; } /* 6", 10", 14" ... in place of 5", 8", 12" */
+  .key.many span:nth-child(n + 9):nth-child(odd), .snow .key span:nth-child(n + 9):nth-child(odd) { font-size: 0; }
+  .trip .q b { font-size: 13px; letter-spacing: -.02em; }
 }
 @media (max-width: 350px) {
   .sr h3 { font-size: 20px; }
@@ -966,9 +970,7 @@ header #asof + .was { margin-left: 0; }
   .x-fig .sr.lite h3 { font-size: 17px; }
   .x-fig .sr.lite .num, .x-fig .sr.lite .trend { gap: 4px; }
   .nowline b { flex: none; }
-  .trip { grid-template-columns: 58px repeat(var(--n), minmax(0, 1fr)); }
-  .trip .q b { font-size: 12.5px; letter-spacing: -.02em; }
+  .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
+  .trip .q b { font-size: 12.5px; }
   .kinds span:nth-of-type(odd) { font-size: 0; }
-  .key span { font-size: 12px; letter-spacing: -.04em; }
-  .key.many span:nth-child(n + 6):nth-child(even), .snow .key span:nth-child(n + 6):nth-child(even) { font-size: 0; }
 }

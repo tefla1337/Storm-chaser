@@ -169,13 +169,6 @@ jobs:
           grep -q v2-pages.js "site/$page" || { echo "::error::the new app was never laid into $page"; exit 1; }
           python3 main/pipeline/app_open.py site "$page"
 
-      # Words over words, words cut off at the side, a page that slides. On pull requests it fails the check. When publishing, the job `check-maps` looks beside the deploy:
-      # a word out of place must not hold back a forecast.
-      - name: Every page fits a phone
-        if: github.event_name == 'pull_request'
-        timeout-minutes: 7
-        run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)" --phone
-
       - name: Put today's app back in front if the new one can't be opened
         if: github.event_name != 'pull_request' && steps.v2open.outcome == 'failure'
         run: |
@@ -205,6 +198,12 @@ jobs:
         if: github.event_name == 'pull_request'
         timeout-minutes: 5
         run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)" --maps
+
+      # Words over words, words cut off at the side, a page that slides. On pull requests it fails the check; when publishing, the job `check-phone` looks beside the deploy.
+      - name: Every page fits a phone
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        timeout-minutes: 7
+        run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)" --phone
 
       # Only when neither the branch nor the kept copy could be had.
       - name: Hold a site without its storm maps
@@ -270,12 +269,12 @@ jobs:
       - id: go
         uses: actions/deploy-pages@v4
 
-  # Draws every map of the page that `deploy` is putting online, and looks at every page as a phone shows it, beside the deploy, so the page doesn't wait. What it finds ends the run red; the page stays up.
+  # Draws every map of the page that `deploy` is putting online, beside it, so the page doesn't wait. A map that doesn't draw ends the run red; the page stays up.
   check-maps:
     needs: build
     if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -304,11 +303,31 @@ jobs:
           grep -q v2-pages.js "site/$page" || { echo "the new app isn't on this page"; exit 0; }
           python3 main/pipeline/app_open.py site "$page" --maps || { echo "::error::a map of the new app doesn't draw"; exit 1; }
 
-      # What an update wrote can be longer than what the pull request was looked at with. Red after a push alone (an update, or a change of ours): the hourly builds would send the same mail all day.
+  # Looks at every page as a phone shows it: what an update wrote can be longer than what a pull request was looked at with. Beside the deploy, so the page never waits, and beside
+  # `check-maps`, which takes longer: the next build waits for this whole run, and this adds nothing to that. Red after a push alone (an update, or a change of ours): the hourly
+  # builds would send the same mail all day.
+  check-phone:
+    needs: build
+    if: ${{ !cancelled() && needs.build.outputs.pages == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main (the check itself)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Get the packed site
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+
       - name: Every page fits a phone
-        if: ${{ !cancelled() }}
-        timeout-minutes: 7
+        timeout-minutes: 4
         run: |
+          mkdir site && tar -xf artifact.tar -C site --exclude=./maps
           page=v2.html; [ "$NEW_APP" = front ] && page=index.html
           grep -q v2-pages.js "site/$page" || { echo "the new app isn't on this page"; exit 0; }
           python3 main/pipeline/app_open.py site "$page" --phone && exit 0

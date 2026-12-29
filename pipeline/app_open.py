@@ -10,9 +10,9 @@ pull requests only: a phone copy that stopped working must not hold back a forec
 --maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept, and one that ends at day 6. A map passes when the page says it
 finished drawing, it isn't one flat color, and the graphics card reported no error. A slow computer gets the time it needs as long as maps keep coming; one that stops is named. Then it opens each storm map the state tabs link to (maps/). The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
 doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
---phone opens every page at two phone widths and fails on what a reader would trip over: a page that slides sideways, words that run off the side or are cut there, and words printed
+--phone opens every page at three phone widths and fails on what a reader would trip over: a page that slides sideways, words that run off the side or are cut there, and words printed
 over words. It opens each story card and each picture a page can switch to. Part of a table or a row of buttons that is meant to slide is left alone, and so are the words on maps, which
-no page can measure. On a pull request it fails the check; when publishing, it runs beside the deploy and ends the job red after a push, because a word out of place must not hold back a forecast.
+no page can measure. On a pull request it fails the check; when publishing, it runs beside the deploy (`check-phone`), because a word out of place must not hold back a forecast. It doesn't see words cut short with "…" on purpose, or hidden under a box that has no words.
 PAGE is the file to open, index.html unless named. A page of the new app (v2/, laid in by app_v2.py) is known by its own scripts and gets that app's addresses: every page, each storm
 in the forecast and, with --maps, each mountain's 3D map.
 """
@@ -236,8 +236,8 @@ MAPS = """(async () => {
 })();"""
 
 
-# What a phone shows: how each page fits at two widths. Four pages are open at a time.
-PHONES = [390, 320]
+# What a phone shows: how each page fits at three widths. Four pages are open at a time.
+PHONES = [390, 360, 320]
 PHONE = """const SIZES = %s;
 /* every run of words a reader can see, as boxes on the page: cut to what the boxes around it let through */
 const words = (d, W) => {
