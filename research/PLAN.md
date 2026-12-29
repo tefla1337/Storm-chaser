@@ -5427,3 +5427,34 @@ The six are all that is tried; no threshold is moved afterward.
 **Limits said now:** one model cell and one stand-in evening number a mountain; HRRR at its nearest cell; the gauges are miles from the stakes, and their false readings are taken out with later hours that a live check wouldn't have, and a mountain with one gauge in hand uses that one; in daylight time 5 to 6 am the day before is in neither number; before a mountain opens it may report nothing, so a ring then counts as for nothing; four winters.
 **Review (Dec 28, a different model, before any report was read):** two code faults mended (the under-12 line, rounding at a threshold), the held-out bar and these limits added; it worked out the evening's and the runs' numbers again on its own and they matched.
 Code: `research/surprise_alarm.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 82. Is the hour-by-hour shape of a ski morning real enough to show? (rules fixed Dec 28 2026, before any of these forecasts' changes inside a morning was set beside a reading)
+**Why.** Aybars said yes (Dec 28) to showing how a day skis hour by hour, 9 am to 1 pm, when he usually skis. Today one word covers 5 am to 5 pm. An hourly strip says something new only if the forecast knows which end of the morning is better; if it doesn't, it is one number drawn five times. **Gate:** whether the app may say "the wind drops by noon" or "flat light until 11". It moves no snow amount, GO or WATCH, and no day's word: changing the word to read 9 am to 1 pm needs its own yes.
+
+**Already seen, so not blind.** §50 and §53 read HRRR's wind at these stations in these winters (size, hourly miss, side), and §57 how early or late it turns. The light check (`research/light_check.py`) read HRRR's direct sun by the hour from Nov 15 to Dec 21 2026; no day of that is used. Nobody has asked whether the change *inside* a morning is right.
+
+**The morning:** the stamps 9, 10, 11 am, noon and 1 pm Mountain. *Early* is the mean of 9 and 10, *late* the mean of noon and 1. December to March. Forecast: HRRR's 00z run (5 pm the evening before, 6 in summer time).
+
+**Wind.** Six mountains, Dec 2020 to Mar 2026: §53's files, stations, cleaning and cells, times the page's factor today. A day needs all four stamps on both sides.
+- *A call* is a day the forecast has late and early 5 mph or more apart. *Right* is the measured wind moving the same way by 2.5 mph or more; *wrong* is anything else.
+- *The usual:* what the same way would have scored by habit: over the other winters at that mountain, the share of all days on which the wind moved that way by 2.5 mph or more.
+
+**Light.** NOAA's two sunshine stations of the light check (Boulder 14 W on Niwot Ridge, Moose beside Jackson Hole), Dec 2022 to Mar 2026. Four hours, ending 10 am to 1 pm. An hour is flat when its direct beam is under 120 W/m2; the forecast's is the mean of its two ends, the measured one worked out as in `light_check.py`. An hour of day (UTC) in which a station never saw the sun all winter is shade, and is left out.
+- *A call* is a day the forecast has both flat and sunny hours among them, all four in hand. It is scored by its pairs of one flat and one sunny hour: *right* if the sunny one was measured sunny and the flat one flat, *wrong* the other way about, and *no change* when the two were alike. The day's score is right pairs over all pairs.
+- *The usual:* the same day's pairs scored by the share of other winters' days at that station when those two hours stood that way.
+
+**The bars, wind and light each alone, stations pooled**
+
+| Reading | Needs | What follows |
+|---|---|---|
+| **Holds** | 60 calls or more in 25 weeks or more; right 60% or more; at least 15 points over the usual, more than 0 in 95% of redraws of whole weeks (1,000, seed 82); and over the usual at no fewer than two thirds of the stations with 15 calls or more | A mockup of the strip with that part drawn by the hour, to Aybars |
+| **Leans** | 60 calls in 25 weeks, over the usual in 95% of redraws, but short of another line | The strip may say it in words marked as a lean, never as an hour |
+| **Not shown** | Anything else | That part stays one value for the whole morning |
+| **Too few** | Under 60 calls or 25 weeks | Same as not shown |
+
+A redraw takes every mountain's days of a week together. **Printed beside, deciding nothing:** each station; calls for a rise and a fall apart; calls of 10 mph or more; the change missed when none was called; for light, how the calls that go flat to sunny and sunny to flat did; and, by the stations' own gusts, how often 5 am to 5 pm reached 35 mph while 9 to 1 did not, which is how often today's word warns of wind outside his hours.
+
+**Weak spots, known now.** Summit wind is not lift wind, and nothing says when a lift holds. Two sunshine stations stand in for eight resorts, neither on a ski hill, and light by the hour has a daily habit (low sun early), which is why the usual is taken off. The 5 pm run is one of several: the app's is newer in the morning. Temperature is left out because its climb through a morning is ordinary, and new snow by the hour has no gauge fine enough here; the app already prints both models' snow by part of the day, ungraded.
+
+**After this** the strip's look goes to Aybars as a mockup, whatever holds.
+Code: `research/ski_hours.py`.
