@@ -1264,8 +1264,9 @@ function closing(x) {
       X = (k) => L + gap * (at(k.day) + 0.5),
       long = Math.max(3, ...C.map((k) => g(k.ml).length + 1)), // signs in our longest number: a sign is about 0.41 of its size wide
       each = Math.ceil((long * 6.6) / gap),
-      told = C.filter((k) => (slots - 1 - at(k.day)) % each === 0), // a long run of days: every other date, or every third
       fs = Math.round(Math.min(tiny ? 18 : 28, (gap * each * 2.1) / long)),
+      room = (k) => X(k) >= fs * 0.21 * (g(k.ml).length + 1),
+      told = C.filter((k) => (slots - 1 - at(k.day)) % each === 0 && (each === 1 || room(k))), // a long run of days: every other date, or every third
       line = (f) => C.map((k) => [X(k), Y(f(k))]),
       path = (P) => `M${P[0]}${smooth(P)}`,
       dates = days2(x.first, x.last);
