@@ -2,7 +2,7 @@
 """What the charts on a card of the app's story show, in words, for whoever writes the card (pipeline/SCAN.md, "Overall, its shape").
 
   python3 pipeline/story_charts.py [--from FOLDER]                 every storm ahead that has a number of ours, with the days the page counts it over (read_kit.py runs this)
-  python3 pipeline/story_charts.py FIRST LAST [FIRST LAST ...]     other days: a storm we have no number for yet, or whose mornings changed in this update
+  python3 pipeline/story_charts.py FIRST LAST [FIRST LAST ...]     these days and their reports, whatever our numbers cover: a storm with no number yet, or whose mornings changed in this update
   --from   a folder with app.json, lows.json and radar.json (else branch `site`, data/, as last fetched)
 
 Needs only Python and git. It prints what v2/story.js draws, by the same rules (its functions are named here), so that words and chart agree:
@@ -138,6 +138,11 @@ def falls(storm, calls, fell):
     return a, b
 
 
+def to_come(k):
+    """toCome() in charts.js: a storm already falling goes by its newest number, the one for the mornings left."""
+    return {**k, **k["rest"], "rest": None, "left": None, "before": True} if k.get("rest") else k
+
+
 def storms(app):
     """findStorms(): [(first and last day it falls, {place: (first, last report morning still to come)})] of the storms ahead."""
     day1, every, out = first_morning(app), app["storms"], []
@@ -145,7 +150,7 @@ def storms(app):
     shared = lambda k, s: max(0, (min(d(k["last"]), d(s["last"])) - max(d(k["first"]), d(s["first"]))).days + 1)  # noqa: E731
     fell = {c: {d(x["d"]): x["in"] for x in s["fell"]["days"] if x.get("in") is not None} for c, s in app["sites"].items()}
     for s in every:
-        calls = [(c, k) for c in s["sites"] for k in app["sites"][c]["calls"] if k["first"] <= s["to"] and k["last"] >= s["from"]
+        calls = [(c, k) for c in s["sites"] for k in map(to_come, app["sites"][c]["calls"]) if k["first"] <= s["to"] and k["last"] >= s["from"]
                  and not any(o is not s and c in o["sites"] and shared(k, o) > shared(k, s) for o in every)]
         calls.sort(key=lambda x: -x[1]["ml"])
         if d(s["last"]) >= day1 and calls:
@@ -208,8 +213,8 @@ def main(argv=None, now=None):
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as e:
         print(f"our own numbers can't be read off the page ({type(e).__name__}): give the days yourself")
     if pairs:
-        near = lambda a, b: max((((min(b, y) - max(a, x)).days, mine) for (x, y), mine in ahead), key=lambda x: x[0], default=(-1, {}))  # noqa: E731
-        ahead = [((a, b), m if n >= 0 else {}) for a, b in pairs for n, m in [near(a, b)]]
+        numbered = lambda a, b: {c for (x, y), mine in ahead if x <= b and y >= a for c in mine}  # noqa: E731
+        ahead = [((a, b), {c: (a + DAY, b + DAY) for c in numbered(a, b)}) for a, b in pairs]
     print("\n\n".join("\n".join(say(a, b, read, mine, now)) for (a, b), mine in ahead) or "No storm ahead with a number of ours: `days`, or the map alone.")
 
 

@@ -69,6 +69,10 @@ def test_the_storms_and_their_days_are_the_pages():
     assert sc.storms(page("2027-01-12T21:00Z", even))[0][0] == (D(2027, 1, 13), D(2027, 1, 15))
     morning, afternoon = (sc.storms(page(f"2027-01-15T{h}:00Z", even, fell=[("JHRV", "2027-01-14", 3)]))[0][1]["JHRV"] for h in (16, 21))
     assert morning[0] == D(2027, 1, 15) and afternoon[0] == D(2027, 1, 16), "today's report counts until noon"
+    j = page("2027-01-14T21:00Z", even, fell=[("JHRV", "2027-01-14", 3)])
+    j["sites"]["JHRV"]["calls"][0] |= {"rest": {"first": "2027-01-15", "last": "2027-01-17", "ml": 8, "split": None}}
+    j["storms"][0] |= {"to": "2027-01-17", "last": "2027-01-17"}
+    assert sc.storms(j)[0][1]["JHRV"] == (D(2027, 1, 15), D(2027, 1, 17)), "already falling: the mornings left, by the newer number"
     assert sc.storms(page("2027-01-16T21:00Z", even)) == [] == sc.storms(page("2027-01-12T21:00Z"))
 
 
@@ -86,6 +90,12 @@ def test_the_command():
             with contextlib.redirect_stdout(got):
                 sc.main(["--from", t], NOW)
             assert says in got.getvalue(), got.getvalue()
+        (pathlib.Path(t) / "app.json").write_text(json.dumps(page("2027-01-12T21:00Z", ("CLN", "2027-01-14", "2027-01-14", 9, []))))
+        (pathlib.Path(t) / "radar.json").write_text(json.dumps(radar(**{"European": 6, "European AI": 9, "American": 2})))
+        got = io.StringIO()
+        with contextlib.redirect_stdout(got):
+            sc.main(["2027-01-13", "2027-01-14", "--from", t], NOW)
+        assert "Thu 1/14 6.0, Fri 1/15 6.0" in got.getvalue().split("Jackson")[0] and got.getvalue().count("No number of ours") == 1, "days given by hand win over the page's mornings"
         for bad in (["2027-01-12"], ["2027-01-13", "2027-01-12"]):
             try:
                 with contextlib.redirect_stderr(io.StringIO()):
