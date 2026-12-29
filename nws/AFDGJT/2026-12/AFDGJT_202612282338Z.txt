@@ -1,0 +1,85 @@
+FXUS65 KGJT 282338
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+438 PM MST Mon Dec 28 2026
+
+.KEY MESSAGES...
+
+- Daytime highs will run 5-10 degrees above normal, climbing to
+  10-15 degrees above normal by late week.
+
+- Dry weather is expected through mid-week.
+
+- Wetter weather returns late-week into the weekend as moisture
+  from an atmospheric river and a deep Pacific trough enter the
+  region.
+
+&&
+
+.DISCUSSION...
+Issued at 1019 AM MST Mon Dec 28 2026
+
+WARM AND DRY END TO THE YEAR:
+
+We'll start the week under an amplified ridge of high pressure, 
+which will bring sunny skies and warming temperatures. Highs today 
+through Wednesday will run 5-10 degrees above normal. A passing wave 
+Tuesday night into Wednesday will bring increased cloud cover and 
+maybe a chance for a stray mountain shower or two, but overall dry 
+conditions persist. 
+
+LATE WEEK PATTERN SHIFT:
+
+A deep Pacific trough and associated Atmospheric River (AR) is 
+expected to slam into the West Coast during the later half of the 
+week. Meanwhile, flow aloft over the Desert Southwest will become 
+more southwesterly, tapping into this AR moisture. This warm and 
+moist southwesterly flow will result in temperatures climbing even 
+higher above normal to finish off 2026 and start 2027, with highs 
+expected 10-15 degrees above normal. A general lack of forcing will 
+limit shower activity across eastern Utah and western Colorado 
+through the end of the work week, although orographic showers on 
+slopes favored by southwesterly flow are possible. 
+
+Models appear to be clustering around a solution that tracks the 
+West Coast low inland through the Desert Southwest Saturday into 
+Sunday. Widespread valley rain and mountians snow is expected with 
+the passage of the low. The southerly trajectory will most favor the 
+San Juans for accumulating snow. The San Juans currently have a high 
+(70-90%) chance of seeing greater than 6 inches of accumulating 
+snowfall, with other ranges seeing moderate (40-60%) chances. 
+However, the warm nature of this system does introduce quite a bit 
+of uncertainty regarding snow levels, and model guidance continues 
+to show significant differences between solutions for this system. 
+Both these details keep forecast confidence on the lower side (<40%) 
+regarding details of timing, strength, and accumulations with this 
+system. So stay tuned, as details become clearer over the coming 
+days.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z WEDNESDAY/...
+Issued at 433 PM MST Mon Dec 28 2026
+
+High level cloudiness will be drifting through with CIGS AOA
+25kft agl at times over the next 24 hours. Southerly winds will
+be increasing aloft and lead to areas of LLWS during the
+overnight hours. Winds at the surface will be fairly light
+through the forecast with stronger downvalley winds possible in
+some of the high valleys. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...None.
+
+&&
+
+$$
+
+DISCUSSION...BGB/TGJT
+AVIATION...TGJT
