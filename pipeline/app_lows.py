@@ -18,7 +18,7 @@ import heapq
 import json
 import pathlib
 
-from app_maps import EC1, FLOW, UTC, crop, get, grib, iso, old_run, pack_delta, when
+from app_maps import EC1, FLOW, UTC, crop, get, grib, index_of, iso, old_run, pack_delta, when
 
 HOURS = list(range(36, 193, 12))
 ONE_HOURS = list(range(0, 241, 12))
@@ -32,7 +32,7 @@ GFS = "https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{d:%Y%m%d}/{d:%H}/atmos/gfs
 
 def ec_spans(base):
     """[(url, (first, last byte))] of the 500 hPa heights in one of ECMWF's files; [] when it isn't posted."""
-    rows = [json.loads(x) for x in (get(base + ".index", wait=20) or b"").decode().splitlines() if '"gh"' in x]
+    rows = [json.loads(x) for x in (index_of(base, wait=20) or b"").decode().splitlines() if '"gh"' in x]
     return [(base + ".grib2", (r["_offset"], r["_offset"] + r["_length"] - 1)) for r in rows if r["param"] == "gh" and r.get("levelist") == "500" and r["type"] in ("cf", "pf", "fc")]
 
 
