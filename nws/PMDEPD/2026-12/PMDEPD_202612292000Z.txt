@@ -1,0 +1,152 @@
+FXUS02 KWBC 292000
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+300 PM EST Tue Dec 29 2026
+
+Valid 12Z Fri Jan 01 2027 - 12Z Tue Jan 05 2027
+
+
+...Major multi-day excessive rainfall/flooding and heavy mountain 
+snow/wind event to gradually shift inland from California to the 
+Great Basin/Southwest before emerging over the Plains this 
+weekend...
+
+
+...Overview...
+
+A deep East Pacific trough moves onshore and intensifies into a 
+cutoff low this weekend, while it spreads heavy rain, heavy 
+mountain snow and strong winds from California to the Great Basin 
+and Four Corners. The cutoff low generates surface cyclogenesis and
+the resulting dynamic system goes on to produce heavy rainfall, 
+wind, and possibly heavy snow concerns from the Intermountain West 
+to the northern/central High Plains early next week. A downstream 
+ridge begins to degrade and shift east under the influence of the 
+aforementioned upstream wave, supporting well above average to 
+record temperatures across the central U.S. Meanwhile, negatively- 
+tilted shortwave energy over southeastern Canada pivots across the 
+Northeast, producing lake effect snow across the Great Lakes. After
+that, the system then redevelops into a closed low over the 
+Atlantic. Another East Pacific disturbance enters the Pacific 
+Northwest late this weekend into early next week, bringing renewed 
+chances for impactful heavy rain and heavy mountain snow to 
+portions of the western U.S.
+
+
+...Guidance/Predictability Assessment...
+
+The latest guidance maintains fairly good overall agreement with 
+respect to the large scale pattern evolution through most of the 
+medium range period, featuring amplifying troughs and surface lows 
+across the western and eastern U.S. with a ridge in between. A 
+composite blend consisting of deterministic, AI/ML, and ensemble 
+guidance was used to capture some of the smaller scale details of 
+the fronts and pressures forecast while mitigating spread in 
+solutions.
+
+
+...Weather/Hazards Highlights...
+
+The medium range period begins this Friday (New Years Day) with an
+ongoing soaker across much of California, the Great Basin and into
+the Southwest. Heavy rainfall is expected to continue for much of 
+the area, save for the higher elevations of the Sierra Nevada where
+heavy snowfall is likely. A moderate risk (at least 40% chance) of
+excessive rainfall leading to flash flooding is in effect from 
+Monterey County down through San Diego County. Saturated soils will
+make for dangerous conditions favoring mudslides and landslides. 
+Urban areas and burn scars will be especially vulnerable to runoff.
+Scattered flash flooding is also possible across the broader Great
+Basin and Southwest on Friday.
+
+The surface wave redevelops into a dynamic and sprawling mid- 
+latitude cyclone in the lee of the Rockies, spreading heavy 
+rain/snow and high winds into portions of the Intermountain 
+West/Rockies/High Plains into the weekend. There's an increasing 
+signal for heavy rainfall with some severe weather potential over 
+the central/southern U.S., through early next week as well.
+ 
+Another round of heavy precipitation arrives across the Pacific 
+Northwest to north-central California on Sunday, but with a much 
+less persistent stream of moisture than the lead system. Given the 
+recent heavy rainfall, flash flooding will likely be a concern once
+again. Temperatures will be well above average across portions of 
+the central U.S. Sunday through Tuesday. Minimum temperatures may 
+be tied or broken for portions of the northern Plains, Upper 
+Midwest and Upper Great Lakes during this time.
+
+
+Kebede/Miller
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
