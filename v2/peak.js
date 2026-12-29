@@ -19,6 +19,7 @@ window.PEAK = (() => {
 const PEAKS = {
   JHRV: { live: "jackson", pics: [["jackson"]] },
   CLN: { live: "altabird", stake: "Alta's stake", pics: [["alta", "Alta"], ["snowbird", "Snowbird", 0.95], ["mineral", "Mineral Basin"]] },
+  SCEC2: { live: "abasin", pics: [["abasin", "Arapahoe Basin", 0.95]] },
 };
 const VIEW = {}; // which of its pictures a page shows
 const seen = (c) => {
@@ -378,7 +379,7 @@ function placeLifts(box, lifts) {
     W = view.clientWidth,
     H = view.clientHeight,
     o = view.getBoundingClientRect(),
-    low = small() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
+    low = tall() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
   /* amounts that would print over one another: the ones a phone keeps come first, and each takes the nearest free place, never far from its own. One with none waits for a larger screen; a phone has it in the list below */
   const kept = small() ? [...box.querySelectorAll(flat() ? ".to3d button, .deck > *" : ".to3d button")].map((x) => x.getBoundingClientRect()).filter((r) => r.width) : [], // on a phone held sideways the player lies over the picture
     hits = (r, dx, dy) => kept.some((q) => r.left + dx < q.right && r.right + dx > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top) || r.left + dx < 3 || r.right + dx > innerWidth - 3;
@@ -441,7 +442,7 @@ function top(c, was, ground) {
   GROUND = ground;
   return `<section class="summit" data-c="${c}" style="--foot:${P.foot}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(P.name || full(c))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div><div class="crests" aria-hidden="true"></div></div>
   <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(P.name || full(c))}</b><span></span><i class="ramp"></i></p>
-  <div class="cap"><h1>${esc(full(c))}</h1><p class="base">${ground}</p>${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
+  <div class="cap"><h1>${esc(full(c)).replace(/\S+-\S+/g, `<span class="whole">$&</span>`)}</h1><p class="base">${ground}</p>${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
 }
 const full = (c) => (c === "SMASS" ? "Aspen Highlands" : both(D.sites[c]));
 /* Another side of the same mountain: a new picture in the same frame, with the storm that was picked */
