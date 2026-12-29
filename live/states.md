@@ -38,7 +38,7 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 
 ## Utah (2026-12-29, afternoon)
 ### Ahead
-- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~17" at Alta over the Dec 31 and Jan 1 reports, then ~14" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. Decide Tuesday 12/29 by 1:30 pm.
+- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~17" at Alta over the Dec 31 and Jan 1 reports, then ~14" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. Decide Wednesday 12/30, in the morning.
 
   I'd still save the New Year's trip, but the midday runs made it closer than it was this morning. You wanted the January 2 storm back at about 16" at Alta. I'm at 14", up an inch, because the European ensemble grew that storm by about a seventh and its main run no longer pinches the low off to the south. Salt Lake's forecasters say the same about the midday guidance as a whole: the trough now crosses Utah as an open wave on Saturday, which spreads snow everywhere, and they call significant mountain snow increasingly likely.
 
