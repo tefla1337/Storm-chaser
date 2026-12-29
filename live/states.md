@@ -55,9 +55,9 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 ### Why
 - **I'm still calling the New Year's trip a SKIP.** It has one morning I'd drive for, the January 2 storm is at 13" and not the 16" you'd want, and though Colorado came down too, it came down by about as much as Alta.
 - **I'm down an inch to about 13" for the January 2 and 3 reports.** The American members on Utah's overnight charts fell by about a quarter, which takes Utah's own starting point from 15" to 13". NBM rose a little and Salt Lake's grid from last night sits a touch higher, while Evan is lower, so I stay at the start.
-- **The storm still hangs on how whole the trough is when it crosses.** The European main run and its AI version keep it together and snow hard at Alta Saturday night. The American's new midday run held its few inches instead of going dry again, but it is still about a third of the European.
+- **The storm still hangs on how whole the trough is when it crosses.** The European main run and its AI version keep it together and snow hard at Alta Saturday night. The American's new morning run held its few inches instead of going dry again, but it is still about a third of the European.
 - **I'm holding about 14" for the December 31 and January 1 reports.** NBM has twice that and the American members got much wetter again, while the European members are a little under me. This is the mild, dense, windy part with snow levels near 6,000 to 7,000 feet, the setup where model snow runs high, and Salt Lake's grid at about 15" is near me. Evan has 8 to 16" above 8,000 feet by Friday morning.
-- **The midday HRRR starts the snow earlier,** with several inches at Alta before first chair Wednesday, where NBM has about an inch. That's on Wednesday's report, before this trip's mornings.
+- **The morning HRRR starts the snow earlier,** with several inches at Alta before first chair Wednesday, where NBM has about an inch. That's on Wednesday's report, before this trip's mornings.
 - **I have about 6" for a third wave on Monday, January 4,** on Tuesday's report. Both families now have about 7" there and NBM about 6"; Salt Lake's grid still has half of that, and it's a week out.
 - **Confidence:** medium on the skip. This is a good stretch if you were there, with three waves in six days. It's the drive and the timing I can't make work.
 - **What would change it:** the midday European ensemble, in before you decide at 1:30 pm, putting Alta at 16" or more from the January 2 storm, with the American members coming back up.
@@ -81,7 +81,7 @@ Tuesday, December 29 is the last quiet day, sunny by midday near 29 °F at Alta,
 ### Why
 - **I'm holding about 16" at the bowl for the Dec 31 and Jan 1 reports.** NBM came down a little to about 21", Riverton's grid held at 19" and both families on Utah's charts sit near 15 to 16".
 - **Alan Smith, OpenSnow's Jackson forecaster, sees it trending colder,** all snow top to bottom through Thursday night, with the heaviest snow Wednesday night and Thursday the best day. It's still upside down, getting denser as it goes, so I stay under NBM.
-- **The midday HRRR is wetter on Wednesday,** with several inches at the bowl from first chair to noon, where NBM has a couple. That would put a fair part of the storm on Thursday's report from the daytime.
+- **The morning HRRR is wetter on Wednesday,** with several inches at the bowl from first chair to noon, where NBM has a couple. That would put a fair part of the storm on Thursday's report from the daytime.
 - **Riverton's forecasters have a Winter Storm Watch up** for the Tetons and Jackson Hole, with one to two feet up high from Wednesday morning into Friday. That fits my number.
 - **I'm down to about 4" for the January 2–3 wave.** The American members dropped it and Alan has it weaker and farther south.
 - **Jackson is a SKIP for New Year's too** (the bullet is under Utah). Its best morning is Thursday, before you'd really be skiing, and the colder storm mostly misses it.
