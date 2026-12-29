@@ -533,7 +533,10 @@ function peakLive(box, P, { ask, stop }) {
     return angled;
   };
   const elsewhere = () => (location.hash = `#map-${P.live}`);
-  const say = (m) => frame?.contentWindow?.postMessage(m, "*"),
+  /* in braces, giving nothing back: called last from a timer, Safari would otherwise forget that this page sent it, and the map only listens to its page */
+  const say = (m) => {
+      frame?.contentWindow?.postMessage(m, "*");
+    },
     /* the map redraws its colors only when the storm is another one, and does it behind the picture as soon as one is picked */
     snow = () => {
       const { storm } = ask();
