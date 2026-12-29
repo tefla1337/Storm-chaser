@@ -38,21 +38,7 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 
 ## Utah (2026-12-29, afternoon)
 ### Ahead
-- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~17" at Alta over the Dec 31 and Jan 1 reports, then ~14" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. Decide Wednesday 12/30, in the morning.
-
-  I'd still save the New Year's trip, but the midday runs made it closer than it was this morning. You wanted the January 2 storm back at about 16" at Alta. I'm at 14", up an inch, because the European ensemble grew that storm by about a seventh and its main run no longer pinches the low off to the south. Salt Lake's forecasters say the same about the midday guidance as a whole: the trough now crosses Utah as an open wave on Saturday, which spreads snow everywhere, and they call significant mountain snow increasingly likely.
-
-  What I like is still Sunday, January 3. Nearly all of that 14" lands Saturday into Saturday night, with snow levels falling below 5,000 feet that afternoon, so it is colder and lighter than what's under it, and the wind is down by morning. Underneath it, about 17" of mild, dense, wind-blown snow lands Wednesday night through New Year's morning. If you ski Snowbird on Friday, Mineral Basin may open late.
-
-  What holds me back is that it's still one morning I'd really want, and the American members haven't come along. They sit near 10" for that storm, NBM held at about 13" and Salt Lake's grid at 14", so I can't put it at 16 yet. Home didn't get worse either: Colorado holds at about 10" at Steamboat and 8" at Winter Park for Sunday and Monday. In past winters, when the forecast had Alta this far ahead of Colorado, Alta did end up with at least 6" more about seven times in ten, and Colorado got more about one time in seven. So Alta probably wins on inches, just not by what you asked for, and home is no worse than it was.
-
-  If you'd rather take the chance, the trend is your side of it: the low has moved north in both ensembles over the last day, and Utah's own midday charts after 4 pm are the next look. If they bring the American members up toward the European, it would be at 16. If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100.
-
-  **Second opinion: yes, it's good.** It turned, and yes, it's good. I said I'd switch if the midday European backed Salt Lake's 15 inches, and the early read went that way, up about a seventh. That's a direction, not an amount yet. I trust the reason more: Salt Lake now sees Saturday's low crossing as an open wave instead of digging south, which is better for snow. We're still at 14, not your 16.
-
-  Sunday is the day, with cold, light snow on top, little wind, some sun. Saturday should get better as it goes. Thursday is warm and windy and Friday is deep but dense, so don't count on four good ones. It needs that track to hold and the canyon to open Sunday. Home is about 10 at Steamboat through Monday, with little before Sunday.
-
-  Alta gets this much several times most winters, so it's a good trip, not a rare one. If Utah's charts after 4 today have the European under 11 for the weekend reports, I'm back to no. I'm only fairly sure, and two good days is a little under even.
+- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): ruled out.** You settled it Tuesday: no trip for this one. ~17" at Alta over the Dec 31 and Jan 1 reports, then ~14" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100.
 
 ### Avalanche and roads
 - Avalanche (UAC, Salt Lake at Alta/Snowbird): moderate (2 of 5), valid Tue 12/29 6:11 am to Wed 12/30 6:11 am MT. Backcountry zone rating, not the ski area's. Problems: https://utahavalanchecenter.org/forecast/salt-lake. Wednesday's rating isn't out yet; it comes in the morning.
