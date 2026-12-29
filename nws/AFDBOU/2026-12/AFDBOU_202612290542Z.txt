@@ -1,0 +1,88 @@
+FXUS65 KBOU 290542
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1042 PM MST Mon Dec 28 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year, with well above normal
+  temperatures expected from Wednesday through Saturday.
+
+- Storm system still on track to arrive by the weekend, though 
+  impacts remain highly uncertain. 
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1155 AM MST Mon Dec 28 2026
+
+A broad ridge is centered over the Rockies today, with generally 
+dry northwesterly flow aloft across the region. Unsurprisingly, 
+this has led to a mild and sunny day across the forecast area. 
+Forecast high temperatures are still in the mid to upper 40s for 
+the plains this afternoon.
+
+The ridge is expected to drift eastward over the next couple 
+days, eventually settling over the Great Plains by Tuesday 
+evening. A very weak shortwave moves through on Tuesday behind the
+ridge, but the only real change is that the airmass aloft goes 
+from dry to slightly less dry. Temperatures will again be above 
+normal with highs in the mid to upper 40s.
+
+Broad westerly/southwesterly flow aloft will dominate the pattern
+through the rest of the week, with temperatures continuing to run
+above normal. Moisture will eventually start to creep into the 
+state, though this will only lead to a modest increase in cloud 
+cover across the mountains as the deeper moisture remains well off
+to the west.
+
+We then shift our focus to the upcoming weekend, which is likely 
+the reason many readers decided to click on this discussion in the
+first place. The synoptic setup largely remains in good 
+agreement, as a strong upper trough moves from SoCal through the 
+desert southwest, becoming negatively tilted before eventually 
+transitioning into a cutoff low somewhere over the central Great 
+Plains by Sunday evening. Today's 12z guidance does not offer any 
+additional insight with this storm, as solutions range from a 
+strong cutoff over southeastern Colorado to a weaker system that
+quickly lifts as an open wave into Nebraska. That significant 
+spread is also evident across much of the available ensemble 
+guidance today. Ensemble clusters/sensitivity analysis suggests 
+that significant differences emerge at 500mb as early as 
+Friday/Day 4 with regards to the strength and timing of the 
+trough. Until we get closer to the time period where this storm 
+system develops (roughly New Years Day), considerable run-to-run 
+and model-to-model changes are likely to continue. Readers are 
+encouraged not to focus on any single deterministic solution for 
+the next couple days, but should continue to check for forecast 
+updates through the week.
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Wednesday/...
+Issued at 1012 PM MST Mon Dec 28 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Southerly drainage flow overnight will remain relatively
+light, generally below 10 kts at both KDEN and KAPA. For those
+terminals, expect typical diurnal wind patterns Tue, with a 
+clockwise rotation towards W then NW late morning into early 
+afternoon, and a return to drainage flow in the evening. Daytime
+speeds will also remain light and under 10 kts. Although periods
+of more VRB directions may occur intermittently, these are likely
+to be more regular at KBJC, where a prevailing VRB group was 
+favored.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...BRQ
