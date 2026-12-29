@@ -1630,6 +1630,12 @@ def test_the_days_each_paragraph_covers():
     lone("follows one that ends 2026-12-29", told(fine[1], "2026-12-31 to 2027-01-01"))
     lone("follows one that ends 2027-01-01", told(fine[2], fine[1]))
     lone("more than 15 days", told("2026-12-28 to 2027-01-13"))
+    shows = "2026-12-28 to 2026-12-29; show: snow, days, amounts, timing"
+    assert nobrief(Q, told(shows)) == []
+    lone("one map and at most three charts", told(shows + ", size"))
+    lone("one map and at most three charts", told("2026-12-28 to 2026-12-29; show: snow, models, runs"))
+    lone("which is no map or chart the app has", told("2026-12-28 to 2026-12-29; show: snow, violin"))
+    lone('more than one card "hangs on"', told(fine[2], fine[4], fine[4]))
     lone("more than 15 days", told("2025-12-28 to 2026-12-28"))
     assert nobrief(Q, told("2026-12-28 to 2027-01-12")) == []
     # none at all, and forecasters with no name: asked about once the rule is on, at a main update
@@ -1645,13 +1651,26 @@ def test_the_days_each_paragraph_covers():
     assert any("can't be read" in x for x in short(edits=[(V, "## Overall (2026-12-28, afternoon)\n", "## Overall (2026-12-28, afternoon)\n<!-- days: x -->\nNew. ")]))
 
 
+def test_the_headline_opens_with_a_short_title():
+    old = re.search(r"(?m)^## Headline \(2026-12-28\)\n.+", Q[V])[0]
+    head = lambda x: (V, old, "## Headline (2026-12-28)\n" + x)  # noqa: E731
+    long = "California takes the brunt again from midweek while the Rockies get a quiet Tuesday."
+    assert nobrief(Q, head(long)) == [], "not before the rule"
+    with mock.patch.object(bc, "TITLE_FROM", "2026-12-28"):
+        lone("its first sentence is 83 characters", head(long))
+        lone("its first sentence is 3 characters", head("Jan. 2 is the storm to watch at Alta. More after it."))
+        assert nobrief(Q, head(f"Dense snow Wednesday, a colder storm Saturday. {long}")) == []
+    titles = re.findall(r"(?m)^\| (?:Two storms|A quiet week|A big one|Snowing now)[^|]*\| ([^|]+)\. \|", (bc.HERE / "SCAN.md").read_text(encoding="utf-8"))
+    assert len(titles) == 4 and all(25 <= len(x) <= 45 for x in titles), [(len(x), x) for x in titles]
+
+
 def test_the_model_overall_follows_its_own_days_rule():
     """SCAN.md's sample Overall: each paragraph its days, as the rule under "Overall, its shape" has them."""
     scan = (bc.HERE / "SCAN.md").read_text(encoding="utf-8")
-    model = re.sub(r"(?m)^> ?", "", scan[scan.index("\n**Overall:**\n") + 14:scan.index("\n**What changed**")])
+    model = re.sub(r"(?m)^> ?", "", scan[scan.index("> <!-- days: ", scan.index("\n**Overall** (")):scan.index("\n**What changed**")])
     model = re.sub(r"(?m)^(?!<!--).+", "Words.", model)         # its own amounts are December 26's
     out = nobrief(Q, (V, "## Overall (2026-12-28)\nWords.", "## Overall (2026-12-28)\n" + model))
-    assert model.count("<!-- days: ") == 5 and out == [], out
+    assert model.count("<!-- days: ") == 4 == model.count("; show: ") and out == [], out
 
 
 def test_a_lows_track_names_no_mountain():
