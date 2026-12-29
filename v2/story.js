@@ -547,7 +547,7 @@ const violinFig = (s) => {
   if (!has.length) return "";
   return fig(
     "What every model run brings",
-    `<div class="x-whead"><p class="small">Every dot is one run of the model. Dots piled up mean the runs agree. The line through all three is our number.</p>${has.length > 1 ? `<div class="x-seg" role="group" aria-label="Place">${has.map((c, i) => `<button type="button" data-c="${c}" aria-pressed="${!i}">${esc(NAME(c))}</button>`).join("")}</div>` : ""}</div><div class="x-violin far" data-storm="${s.id}" data-c="${has[0]}"></div>`,
+    `<div class="x-whead"><p class="small">Every dot is one run of the model. Dots piled up mean the runs agree.</p>${has.length > 1 ? `<div class="x-seg" role="group" aria-label="Place">${has.map((c, i) => `<button type="button" data-c="${c}" aria-pressed="${!i}">${esc(NAME(c))}</button>`).join("")}</div>` : ""}</div><div class="x-violin far" data-storm="${s.id}" data-c="${has[0]}"></div>`,
     "",
     "wide",
   );
@@ -560,8 +560,9 @@ function drawViolins() {
       k = s && callAt(s, c);
     if (!k || !el.clientWidth || !PLUME.over(t, ...ownDays(k))) continue;
     PLUME.inside(el);
-    const ours = stillToCome(k) ?? k.ml;
-    el.innerHTML = `<p class="x-ours"><b>Our number: ${g(ours)}"</b> on the ${days2(...ownDays(k))} reports. The models' middle half: ${PLUME.end(t, c, 0.25)} to ${PLUME.end(t, c, 0.75)}".${utahStart(c, k) ? " Ours can sit lower, because it starts from Utah's charts, which count less snow." : ""}</p>${PLUME.bars(t, c, ...PLUME.reach(t), ours)}`;
+    /* with a report missing we can't say how much of our number is still to come, so it isn't set beside the mornings left */
+    const ours = k.left?.gap ? null : stillToCome(k) ?? k.ml;
+    el.innerHTML = `<p class="x-ours">${ours == null ? `On the ${days2(...ownDays(k))} reports, without our number: a morning's report is missing, so what is left of it isn't known.` : `<b>Our number: ${g(ours)}"</b>, the line through all three, on the ${days2(...ownDays(k))} reports.`} The models' middle half: ${PLUME.end(t, c, 0.25)} to ${PLUME.end(t, c, 0.75)}".${ours != null && utahStart(c, k) ? " Ours can sit lower, because it starts from Utah's charts, which count less snow." : ""}</p>${PLUME.bars(t, c, ...PLUME.reach(t), ours)}`;
   }
 }
 /* the analysis behind the numbers: the bullets of the states' Why, each with its bold opening */
@@ -577,11 +578,10 @@ function whyStorm(s) {
   };
   return states(s).flatMap((r) => whyOf(r).filter(about).slice(0, 2)).slice(0, 4);
 }
-/* a bullet out of a state's Why has left its heading behind: when its opening names no place there, the place goes in front */
-const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?|Salt Lake)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous|Riverton)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Boulder|Grand Junction|Park Range|Divide)\b/ };
-const bullet = (b) => {
-  const near = `${b.lead} ${sentence(b.rest)[0]}`,
-    place = PLACES_IN[b.r] && !PLACES_IN[b.r].test(near) && !/^(?:Confidence|What would change it)/.test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
+/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's */
+const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Park Range|Divide)\b/ };
+const bullet = (b, named = true) => {
+  const place = named && PLACES_IN[b.r] && !PLACES_IN[b.r].test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
   return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
 };
 /* ---- which map and which charts a card gets. An update can name them (overview.story: "show"); if it doesn't, or what it names has nothing to draw, they are picked from the forecast itself,
@@ -740,7 +740,7 @@ function supports(k, words) {
       W = r ? whyOf(r) : [];
     B = [/single runs|families|the models|split/i, /^Confidence/, /^What would change it/].map((x) => W.find((b) => x.test(b.lead))).filter(Boolean);
   } else if (k.storm) B = whyStorm(k.storm);
-  B = B.map(bullet);
+  B = B.map((b) => bullet(b, !k.hangs));
   return Array.from({ length: Math.max(F.length, B.length) }, (_, i) => [F[i], B[i]]).flat().filter(Boolean);
 }
 let DECK = [];

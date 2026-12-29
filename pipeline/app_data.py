@@ -260,8 +260,11 @@ def ahead(text):
 
 # the maps and charts the new app can put on a card, by the name an update writes (v2/story.js, MAPS and CHARTS)
 SHOW = ("snow", "pattern", "models", "jet", "moisture", "days", "amounts", "timing", "runs", "mornings", "lows", "size", "forecasters")
-# a list of any words that ends its line or its comment, else the names the app has, up to the paragraph's own words
-SHOWN = rf"\s*;\s*show\b\s*:?\s*(?:(?:[a-z]+(?:(?:\s*,\s*|\s+(?:and\s+)?)[a-z]+)*)?(?=\s*(?:$|[-–—]+\s*>))|(?:{'|'.join(SHOW)})\b(?:\s*,\s*(?:{'|'.join(SHOW)})\b)*)"
+# "; show:" with, in order: a list of any small words that ends its line or its comment; two or more names the app has; one of them with nothing after it, or a new sentence.
+# Else the mark alone goes and the words stay: "size matters here." is the paragraph's own
+NAMES = rf"(?:{'|'.join(SHOW)})\b"
+SHOWN = (r"\s*;\s*show\b\s*:?\s*(?:(?-i:[a-z0-9]+(?:-[a-z0-9]+)*(?:(?:\s*,\s*|\s+and\s+)[a-z0-9]+(?:-[a-z0-9]+)*)*)(?=\s*(?:$|[-–—]+\s*>))"
+         rf"|{NAMES}(?:\s*,\s*{NAMES})+|{NAMES}(?=\s*(?:,|$|[-–—]+\s*>|(?-i:[A-Z]))))?")
 DATES = rf"\d{{4}}-\d\d-\d\d(?:\s+to\s+\d{{4}}-\d\d-\d\d)?(?:\s*;\s*hangs on\b)?(?:{SHOWN})?"
 # a comment, whole or broken, and never the words beside it. In order: a whole one; a days line that lost a bracket or both; one with no dates to read; its end, left on the next line; a bare bracket
 END = r"(?:--+|[–—]-*)\s*>"
