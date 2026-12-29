@@ -6076,7 +6076,7 @@ Code: `research/surprise_alarm.py`; what it fetched: `research-data` `surprise-a
 Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wind/`; the sunshine is pulled again in two minutes.
 
 ## Should a ski day's word take its gusts from 9 am to 1 pm? (PLAN §83; Dec 28 2026)
-**Answer: by the rules it goes to Aybars as better; Claude's advice is to say it beside the word and leave the word alone.** NBM's hourly gusts do know his hours a little better than the whole day's strongest one. But the days whose word would have gone up didn't ski better: 8 of 95 with an account, rated 2.8 on average, half of them a 2.
+**Answer: by the rules it goes to Aybars as better; Claude's advice is to change nothing.** NBM's hourly gusts do know his hours a little better than the whole day's strongest one. But the days whose word would have gone up didn't ski better: 8 of 95 with an account, rated 2.8 on average, half of them a 2, and the fresh days' words ordered slightly worse.
 
 | | Whole day, 5 am to 5 pm | His hours, 9 am to 1 pm | Difference (90%) |
 |---|---|---|---|
@@ -6085,7 +6085,8 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 | Fresh days at Alta and Jackson, words on the snow alone (231; printed beside) | 65.1% | 63.8% | -1.3 (-2.6 to -0.2) |
 
 - **Words that change:** 8 up, none down. Aybars's own two are Jackson on Feb 1 2025 and Snowmass on Feb 18 2026, both his 3s, both from rough to OK. On his 11 days the order is 52% right against 55%.
-- **Why the word needn't follow:** a day with strong wind after 1 is often a rougher day before 1 too, or its snow was worked by the same wind. That is a reading of eight days, not a test.
-- **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, because one day's word is worth about a point there; the fresh days, which can hardly judge wind, stopped deciding. Under the first bar this would have been "Dropped". Both came from a different model's check (commit order: 88468da, then the fixes, then this).
+- **They sat below their new word's company:** the five that went from rough to OK averaged 2.8 against 3.0 for the days already OK, the three from OK to good 2.7 against 3.2. Why isn't known: on four of the eight the strongest gust came before 8 am, not after 1.
+- **The lines themselves aren't trustworthy by the hour (the reviewer's count).** Where NBM had 35 mph or more for the whole day and under 35 from 9 to 1, the summit still gusted 35 or more from 9 to 1 on 25 of 35 mountain-days. At the 35 mph line the two arms agree with the station equally often (70% for his hours, 72% for the whole day). So "under 35 from 9 to 1" would often be false on top.
+- **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, on a wrong estimate that one day's word is worth about a point (it is 0.4 on average, 0.8 at most). Under the first bar the loss of 1.07 would have been "Dropped", which is one more reason for the advice. The fresh days, which can hardly judge wind, stopped deciding in the same change.
 
-**What Claude proposes:** keep the word on the whole day, and where his hours are calmer say so beside it: "windy, but under 35 until 1 pm". **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
+**What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
