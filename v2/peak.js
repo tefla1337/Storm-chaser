@@ -23,7 +23,7 @@ const PEAKS = {
   CO070: { live: "copper", pics: [["copper", "Copper", 0.95], ["copperbowl", "Copper Bowl", 0.95]] },
   SMASS: { live: "highlands", from: "snowmass", stake: "Snowmass's stake", pics: [["highlands", "Aspen Highlands", 0.95]] },
   STORM: { live: "steamboat", pics: [["steamboat", "Steamboat", 0.95]] },
-  SCEC2: { live: "abasin", pics: [["abasin", "A-Basin", 0.95], ["montezuma", "Montezuma Bowl", 0.95]] },
+  SCEC2: { live: "abasin", pics: [["abasin", "A-Basin", 0.95], ["montezuma", "Montezuma", 0.95], ["beavers", "The Beavers", 0.95]] },
 };
 const VIEW = {}; // which of its pictures a page shows
 const seen = (c) => {
