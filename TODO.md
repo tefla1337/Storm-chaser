@@ -24,8 +24,8 @@ item when it's done (CLAUDE.md, "One home per fact").
 
 ## From the look at other apps (Aybars's yes, Dec 28 2026)
 - [ ] **Overnight surprise alarm:** Aybars picked "Let it wake me now" (Dec 28), over the silent trial Claude recommended. Built in `pipeline/surprise_check.py`; on from the check of Dec 29 (off switch: `pipeline/SCAN-NOTES.md`, "Early check"). **Look back** after 10 rows in `live/surprises.csv` or on Mar 10 2027, whichever is first: rings against the reports, stakes that couldn't be read, and surprises it never looked at. Two rings for nothing before that: tell him then, and offer the silent version. **Next source to try:** OpenSnow's Live Snow (hourly, from stations and stake cams; [their note](https://opensnow.com/news/post/new-live-snow-experimental)), where a stake can't be read. Their own alerts (seen signed in, Dec 28) fire on a resort's report or a forecast, never on snow falling now.
-- [ ] **The call first (after v2's launch):** on a phone, the first screen of Home and of each mountain page says go or not, the best day, what would change it and when to decide; everything else stays, below it.
-- [ ] **A phone layout check before every publish (after v2's launch):** `pipeline/app_open.py` checks that pages draw, not how they look, and missed the squeezed Home of Dec 28 (PR 387, mended in PR 389). It should open every page at phone width and fail on text that overlaps or runs off the side.
+- [ ] **The call first:** on a phone, the first screen of Home and of each mountain page says go or not, the best day, what would change it and when to decide; everything else stays, below it.
+- [ ] **A phone layout check before every publish:** `pipeline/app_open.py` checks that pages draw, not how they look, and missed the squeezed Home of Dec 28 (PR 387, mended in PR 389). It should open every page at phone width and fail on text that overlaps or runs off the side.
 - [ ] **How a day skis, 9 am to 1 pm:** tested Dec 28 (`research/backtest.md`, "hour-by-hour shape"): the wind's change through the morning may be said as a lean, the light's passes by a hair and Claude would leave it out, nothing by the hour. Gusts from 9 to 1 in the day's word: tested too, passes its rules but the words order past days no better, so Claude advises leaving it (same file, last section). Left to do: one line on whether the wind on top leans up or down through the morning, as a mockup for Aybars.
 
 ## Dated
@@ -164,6 +164,8 @@ item when it's done (CLAUDE.md, "One home per fact").
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
 
 ## When it comes up
+- [ ] **When Aybars says the old app can go (v2 is in front since Dec 28 2026):** take out `old.html`, the "Old app" and "New app" links and what only
+      the old app uses in `app/`, and shorten "On the live site" in `v2/make/README.md`.
 - [ ] **Once Copper, Winter Park or A-Basin has had ten mornings of 6" or more since Dec 23 2026 (look Feb 15 and Apr 1):** which lifts opened late, from our hourly log (branch `summit-wind`, `lifts/`), set beside the GO-day page's "could be on hold" and "may open late", by `research/PLAN.md` §68's words. Jackson the same.
 - [ ] **Snowbird's late lifts (look Feb 15 and Apr 1):** on every morning since Dec 24 2026 with 6" or more on Alta's report, when Mineral Basin, Baldy, Peruvian, the Tram, Gadzoom and Gad 2 opened (the same log), against the updates' sentence. Mineral Basin on time on half or more of at least six windy ones: take the sentence out and tell Aybars.
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often
