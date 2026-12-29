@@ -70,9 +70,10 @@ def test_beside_and_in_front():
     new = (d / "v2.html").read_text()
     d = site()
     assert run(d, front=True)[0] == []
-    old = (d / "old.html").read_text()
+    old, moved = (d / "old.html").read_text(), (d / "v2.html").read_text()
+    assert 'location.replace("./" + location.hash)' in moved and "v2-" not in moved                                                # a tab left open on the trial's address
     assert (d / "index.html").read_text() == new and (d / "sw.js").read_text() == (ROOT / "v2" / "sw.js").read_text()
-    assert old.replace(app_v2.NO_WORKER + "\n", "") == mine and old.index("serviceWorker") < old.index("app.js")
+    assert old.replace(app_v2.NO_WORKER + "\n", "").replace(app_v2.BACK, "") == mine and app_v2.BACK in old and old.index("serviceWorker") < old.index("app.js")
     # each app saves the page for no signal only while that page is its own, and both workers pass over a set with a script missing (tried in Chrome, Dec 27 2026: before, a
     # phone that opened its saved copy just after a switch kept one app's page with the other's scripts, and it never opened)
     mark = lambda f: re.search(r'if \(page && !/ src="([\w.\\-]+)"/\.test\(await page', (d / f).read_text())[1].replace("\\", "")  # noqa: E731
@@ -96,20 +97,49 @@ def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
     faces = re.findall(r"url\(([^)]+)\)", (d / "v2-fonts.css").read_text())
     names = re.search(r'\["(400[^\]]+)\]\.map', live)[1].replace('"', "").split(", ")
     assert {f"assets/barlow-{n}.woff2" for n in names} == {f.strip("\"'") for f in faces} and all((d / f.strip("\"'")).exists() for f in faces)
+    ours = re.findall(r'url\("([^"]+)"\)', (d / "v2-type.css").read_text())                    # the page's own two, and what no signal needs of them
+    assert len(ours) == 2 and all((d / f).exists() and f'"{f}"' in live for f in ours) and page.index("v2-look.css") < page.index("v2-type.css")
     for n in ("assets/outline.json", "assets/normal500.json", "season.json", "alta.json", "skiday.json"):
         assert n in live and (d / n).exists(), n
     for k in ("wide", "near", "colorado", "utah", "wyoming"):
         assert all((d / f"assets/terrain-{k}-{t}.webp").exists() for t in ("night", "shade"))
 
 
+def test_home_headline_long_or_short():
+    """One statement is set largest and the rest goes under it; a long one steps down; a date's full stop is no end of a sentence."""
+    pick = lambda f, a: re.search(rf"^const {a} = (?:.*;$|[\s\S]*?^}};)", (ROOT / "v2" / f).read_text(encoding="utf-8"), re.M)[0]  # noqa: E731
+    code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headline") + """
+      const say = (h, overall) => ((D = { overview: { headline: h, overall } }), headline());
+      console.log(JSON.stringify([say("Dense snow for Utah Wednesday. California gets more."), say("Quiet week, powder next weekend"), say("Snow from Jan. 2 to Jan. 4 in Utah. Then dry."),
+        say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go."), say("The U.S. model is wet. Utah waits."), say("Storm on Fri. and Sat. for Utah.")]));"""
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-600:]
+    a, b, c, two, three, none, empty, ask, us, fri = json.loads(r.stdout)
+    assert a == '<h1>Dense snow for Utah Wednesday</h1><p class="x-more">California gets more.</p>' and b == "<h1>Quiet week, powder next weekend</h1>"
+    assert "Jan. 4 in Utah" in c.split("</h1>")[0] and 'class="len2"' in two and 'class="len3"' in three
+    assert none == "<h1>The opening</h1>" and empty == "<h1></h1>" and ask.startswith("<h1>Why wait?</h1>")
+    assert us.startswith("<h1>The U.S. model is wet") and fri == "<h1>Storm on Fri. and Sat. for Utah</h1>"
+    css = (ROOT / "v2" / "type.css").read_text(encoding="utf-8")
+    assert all(f"h1.{k} " in css for k in ("len2", "len3"))
+
+
 def test_a_mountain_with_a_picture_has_all_of_it():
+    """Its files, and amounts by height that are still the ones the live maps and our numbers use (pipeline/app_bands.json)."""
     js, home = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8"), ROOT / "v2" / "assets" / "peak"
-    for name in re.findall(r'pic: "(\w+)"', js):
-        assert all((home / f"{name}-{k}{s}.webp").exists() for k in ("mountain", "cloudy", "share") for s in ("", "-s"))
-        fixed = json.loads((home / f"{name}.json").read_text(encoding="utf-8"))
-        assert all(0 < v <= 1 for v in fixed["share"].values()) and all(len(x["line"]) > 1 and len(x["label"]) == 2 for x in fixed["lifts"].values())
-        areas = re.findall(r'^      \["([^"]+)", [\d.]+, [\d.]+(?:, "([^"]+)")?\],$', js, re.M)
-        assert len(areas) > 5 and all((key or n) in fixed["share"] for n, key in areas), areas
+    maps = json.loads((ROOT / "pipeline" / "app_bands.json").read_text(encoding="utf-8"))["maps"]
+    rows = re.findall(r'^  [A-Z0-9]+: \{ live: "(\w+)",.* pics: \[(\[.*\])\] \},$', js, re.M)
+    assert rows and rows[0][0] in maps, rows
+    for live, pics in rows:
+        names = re.findall(r'\["(\w+)"', pics)
+        for name in names:
+            assert all((home / f"{name}-{k}{s}.webp").exists() for k in ("mountain", "cloudy", "share") for s in ("", "-s")), name
+            assert len(names) == 1 or (home / f"{name}-t.webp").exists(), name
+            fixed = json.loads((home / f"{name}.json").read_text(encoding="utf-8"))
+            assert all(len(x["line"]) > 1 and len(x.get("label", [0, 0])) == 2 for x in fixed["lifts"].values()), name
+            areas = {n: share for n, _, _, share in fixed["areas"]}
+            assert len(areas) > 2 and all(0.2 < v < 2 for v in areas.values()) and set(fixed["few"]) <= set(areas) and fixed["most"] >= max(areas.values()) - 0.02, (name, areas)
+            now = {k: maps[live][k] for k in ("g", "ref", "stake", "curve") if k in maps[live]}
+            assert live == "jackson" or fixed["rise"] == now, (name, "drawn with an older rise of snow with height: run the picture's page files again")
 
 
 def test_ski_day_plans():
@@ -220,7 +250,7 @@ def test_each_part_of_the_story_plays_its_own_days():
       const D = { today: "2026-12-28", made: "2026-12-28T22:03Z", sites: {}, overview: JSON.parse(process.argv[1]) }, markdown = String, OLD = null, SITES = [];
       const day = (s) => new Date(`${s}T12:00`), wd = (s) => day(s).toLocaleDateString("en-US", { weekday: "short" });
       const mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
-      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
+      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + cut(a, "const sentence = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
       CLOCK.min = Date.parse(D.made); CLOCK.max = at5("2027-01-04");
       const at = (t) => new Date(t).toISOString().slice(0, 13);
       console.log(JSON.stringify(chapters().map((c) => (c.mute ? null : [c.name, at(c.from), at(c.to)]))));"""
@@ -231,11 +261,67 @@ def test_each_part_of_the_story_plays_its_own_days():
         ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Thu", "2026-12-30T12", "2027-01-01T12"], ["Sat to Sun", "2027-01-02T12", "2027-01-04T12"], None]
     # an update without them: read out of the words, where a possessive ("Monday's 5 inches") names no day to play
     assert run({"overall": "Quiet Tuesday, and Monday's 5 inches are still soft.\n\nA ridge slides east.\n\nSnow from Wednesday to New Year's morning.\n\nMore on Saturday, January 2.\n\nThat's all."}) == [
-        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["The setup", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+    # what a storm comes down to is a part of its own, with what each model does, and stops where our own number starts
+    assert run({"overall": "The cold one is Saturday, and it comes down to whether the trough holds together. The European does. The American opens it. I have 13 inches."}) == [
+        ["What it hangs on", "2027-01-01T00", "2027-01-03T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"]]
     # out of order, a weekday beside its own date, yesterday's name, and the turn of the year
     assert run({"overall": "The big one is Saturday.\n\nBefore that, a little Wednesday.\n\nSunday dropped 3 inches.\n\nThen by Monday morning, January 4, it clears."}) == [
         ["Saturday", "2027-01-02T12", "2027-01-03T12"], ["Wednesday", "2026-12-30T12", "2026-12-31T12"], None, None]    # Jan 4 is past the end of our own numbers here
     assert run({"overall": "Snow Saturday night into Sunday."}) == [["Sat to Sun", "2027-01-02T12", "2027-01-04T12"]]                            # yesterday's name, but beside the day before it
+
+
+def test_the_maps_and_charts_of_a_card_come_from_the_forecast():
+    """Where the two models part over a low, on made-up runs: the half day, the way they part, and nothing when they agree (v2/story.js, "which map and which charts a card gets")."""
+    if not shutil.which("node"):
+        return
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    code = """const HOUR = 36e5, D = {}, STORMS = [], firstMorning = () => "2026-12-29", stormIn = () => null;
+      """ + s[s.index("const MAPS = "):s.index("/* each model's own average for a storm")] + s[s.index("const COMPASS = "):s.index("function lowsFig")] + """
+      const t0 = Date.parse("2026-12-28T12:00Z"), n = (k, x) => Array(k).fill(x);
+      const at = (eu, am) => { D.lows = { run: "2026-12-28T12:00Z", hours: [96, 108, 120], models: { European: { n: 10, at: eu }, American: { n: 10, at: am } } };
+        const i = lowAt(t0, t0 + 200 * HOUR); return i < 0 ? null : [i, lowApart(i)[1][0][0], Math.round(100 * lowApart(i)[0])]; };
+      const N = [-111, 44, 50], S = [-111, 34, 50], W = [-120, 40, 50], E = [-104, 40, 50], none = n(10, null);
+      console.log(JSON.stringify([
+        at([none, n(10, N), n(10, N)], [none, n(10, S), n(10, S)]), at([none, none, n(10, W)], [none, none, n(10, E)]), at([none, n(10, N), n(10, N)], [none, n(10, N), n(10, N)]),
+        at([none, [...n(1, N), ...n(9, null)], none], [none, [...n(1, S), ...n(9, null)], none]), at([none, none, n(10, N)], [none, none, [...n(5, N), ...n(5, null)]]),
+        lowAt(t0, t0 + 10 * HOUR), lowThen([null, [-110, 40, 60], [-104, 38, 60]], t0 + 114 * HOUR), lowThen([null, [-110, 40, 60], null], t0 + 111 * HOUR), lowThen([null, [-110, 40, 60], null], t0 + 112 * HOUR),
+        lowThen([null, [-126, 40, 60], [-104, 38, 60]], t0 + 114 * HOUR), whereLow([-111.5, 40.5]), whereLow([-112.5, 36]), whereLow([-104, 40.5]), whereLow(null),
+        mapFor({ p: "A ridge builds." }), mapFor({ p: "Snow." }), mapFor({ p: "x", still: true }), mapFor({ p: "A ridge.", show: ["runs", "jet"] })]));"""
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert got == [[1, "North of Utah", 100], [2, "West of Utah", 100], None, None, [2, "North of Utah", 50], -1, [-107, 39, 60], [-110, 40, 60], None, None, "over Alta", "325 miles south of Alta", "400 miles east of Alta", "no closed low here",
+                   "pattern", "snow", "pattern", "jet"], got
+
+
+def test_an_update_can_ask_for_every_map_and_chart_the_page_has():
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import app_data
+    maps = re.findall(r"(\w+): \"", re.search(r"const MAPS = \{(.*?)\};", s)[1])
+    charts = re.findall(r"^  (\w+): \(k", re.search(r"const CHARTS = \{(.*?)\n\};", s, re.S)[1], re.M)
+    assert maps + charts and set(maps + charts) == set(app_data.SHOW), (maps, charts)
+
+
+def test_has_our_number_held():
+    """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
+    if not shutil.which("node"):
+        return
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    fn = s[s.index("function steady("):s.index("/* The block a trip")]
+    few = [{"day": "2027-01-01", "pm": False, "ml": 10}, {"day": "2027-01-01", "pm": True, "ml": 6}, {"day": "2027-01-02", "pm": False, "at": "1:30 pm", "ml": 8.5}, {"day": "2027-01-02", "pm": False, "at": "6:30 pm", "ml": 8.5}]
+    many = [{"day": f"2027-01-{d:02}", "pm": False, "at": at, "ml": 6 + (d * 5 + i * 3) % 9} for d in range(1, 15) for i, at in enumerate(("4:05 am", "9:35 am", "1:15 pm", "4:05 pm"))]
+    code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
+      plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
+    """ + fn + """
+    const h = steady("A", D.sites.A.calls, 14);
+    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
+    draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    dots, said, dates = draw(few)
+    assert len(dots) == 4 and dates == 2 and [x[2] for x in said] == [8.5, 8.5, 6, 10], (dots, said, dates)      # the last number, then each one where it moved, newest first
+    assert [round((x - 30) / 148 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
+    dots, said, dates = draw(many)
+    assert len(dots) == 56 and dates <= 11 and said[0][2] == many[-1]["ml"]
+    assert all(abs(a[0] - b[0]) > 21 or abs(a[1] - b[1]) > 12 for i, a in enumerate(said) for b in said[:i]), said
 
 
 def test_every_day_shows_its_reasons_on_a_phone():

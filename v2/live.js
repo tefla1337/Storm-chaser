@@ -11,15 +11,15 @@ const SAVED = () => [
   "./",
   ...[...document.querySelectorAll('script[src], link[rel="stylesheet"]')].map((x) => x.getAttribute("src") || x.getAttribute("href")),
   ...["400", "500", "500i", "600", "700", "semi-500", "semi-600", "semi-700"].map((x) => `assets/barlow-${x}.woff2`),
-  ...["assets/outline.json", "assets/normal500.json", "assets/schibsted.woff2"],
+  ...["assets/outline.json", "assets/normal500.json", "assets/national-park.woff2", "assets/stake-figures.woff2"],
   ...["wide", "near", "colorado", "utah", "wyoming"].flatMap((x) => ["night", "shade"].map((t) => `assets/terrain-${x}-${t}.webp`)),
   ...["app", "flow", "runs", "compare", "radar", "total", ...["height", "jet", "spread", "wet"].flatMap((x) => ["flow-" + x, "flow-ai-" + x]), ...["colorado", "utah", "wyoming"].map((x) => "snow-" + x)].map((x) => `data/${x}.json`),
 ];
 /* Files the page draws without when the site has none: a part of the hourly job that failed must not cost the whole saved copy. */
 const PAINTED = () => window.PEAK?.pics || [], // the mountains with a picture that takes our snowfall (peak.js)
-  MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
+  MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", "data/lows.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
 /* Pictures a saved page can do without, but looks bare without: the mountains, small, and each one's plan. sw.js hands them out when the network doesn't. */
-const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
+const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...(window.PEAK?.buttons || []).map((x) => `assets/peak/${x}-t.webp`), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
 
 /* Saves a build whole for sw.js to open with no signal. "done" goes in last, and only if the site was still on that build at the end, so a set is never half one build and half the
    next. One tab saves at a time. made: the build the site is on. True once that set can be opened. */
@@ -98,8 +98,22 @@ function runsShown() {
     run = (n, t) => (t ? `${n} ${zrun(t)}` : null);
   return `<p>Model runs shown: ${[run("European ensemble", R.ens?.European), run("flow maps", D.flow?.run), run("storm track", D.track), run("total snow", D.runList.total?.[0]), run("NBM", R.nbm?.run), run("Utah Snow Ensemble", R.utah?.JHRV || R.utah?.CLN), run("short-range ensemble", R.rrfs?.JHRV || R.rrfs?.CLN)].filter(Boolean).join(", ")}.${D.problems.length ? ` Missing right now: ${D.problems.map((p) => esc(p.what)).join(", ")}.` : ""}${FRONT ? ' <a href="old.html">Open the app before this one</a>.' : ""}</p>`;
 }
+/* The app before this one, a tap away for as long as it is kept (old.html, on the same data): at the page with the same things on it. */
+const WAS = { home: "today", back: "today", mountains: "days", explore: "outlook", chase: "today", long: "outlook", alta: "utah", jackson: "wyoming", go: "go" };
+function wasLink() {
+  if (!FRONT || SET) return; // it isn't in the saved copy
+  const a = document.createElement("a");
+  Object.assign(a, { className: "was", href: "old.html", textContent: "Old app" });
+  a.onclick = () => {
+    const at = location.hash.slice(1).replace(/^map-|-(?:scout|\d{4}-\d\d-\d\d)$/g, "") || "home",
+      p = MOVED[at] || at;
+    a.href = `old.html#${WAS[p] || (p.startsWith("x-") ? "outlook" : SITES.some((c) => MTN[c].slug === p) ? "colorado" : "today")}`;
+  };
+  $("header .bar").append(a);
+}
 /* Once the page is drawn. */
 function goLive() {
+  wasLink();
   goLook(); // on a GO morning every page says so at the top
   ageNote();
   const newer = async () => {

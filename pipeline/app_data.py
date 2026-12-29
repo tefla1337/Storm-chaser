@@ -258,16 +258,24 @@ def ahead(text):
     return [] if not text else radar(text) or [{"plain": re.sub(r"\s+", " ", re.sub(r"^- ", "", x)).strip()} for x in re.split(r"\n(?=- )", text)]
 
 
-DATES = r"\d{4}-\d\d-\d\d(?:\s+to\s+\d{4}-\d\d-\d\d)?(?:\s*;\s*hangs on\b)?"
+# the maps and charts the new app can put on a card, by the name an update writes (v2/story.js, MAPS and CHARTS)
+SHOW = ("snow", "pattern", "models", "jet", "moisture", "days", "amounts", "timing", "runs", "mornings", "lows", "size", "forecasters")
+# "; show:" with, in order: a list of any small words that ends its line or its comment; two or more names the app has; one of them with nothing after it, or a new sentence.
+# Else the mark alone goes and the words stay: "size matters here." is the paragraph's own
+NAMES = rf"(?:{'|'.join(SHOW)})\b"
+SHOWN = (r"\s*;\s*show\b\s*:?\s*(?:(?-i:[a-z0-9]+(?:-[a-z0-9]+)*(?:(?:\s*,\s*|\s+and\s+)[a-z0-9]+(?:-[a-z0-9]+)*)*)(?=\s*(?:$|[-–—]+\s*>))"
+         rf"|{NAMES}(?:\s*,\s*{NAMES})+|{NAMES}(?=\s*(?:,|$|[-–—]+\s*>|(?-i:[A-Z]))))?")
+DATES = rf"\d{{4}}-\d\d-\d\d(?:\s+to\s+\d{{4}}-\d\d-\d\d)?(?:\s*;\s*hangs on\b)?(?:{SHOWN})?"
 # a comment, whole or broken, and never the words beside it. In order: a whole one; a days line that lost a bracket or both; one with no dates to read; its end, left on the next line; a bare bracket
 END = r"(?:--+|[–—]-*)\s*>"
 MARK = re.compile(rf"<(?:!|--)[^<>]*?[-–—]\s*>|(?:<[\s!–—-]*|!?--+\s*)?\bdays\s*:\s*{DATES}(?:\s*[-–—]+\s*>)?|<[\s!–—-]*days\s*:[^.!?<>]*$|^\s*days\s*:[^.!?<>]*{END}|(?:\bto\s+)?{DATES}\s*{END}|<![-–—]*|<--+|{END}", re.I)
-DAYS_LINE = re.compile(r"<!--\s*days:\s*(\d{4}-\d\d-\d\d)\s+to\s+(\d{4}-\d\d-\d\d)\s*(;\s*hangs on)?\s*-->")
+DAYS_LINE = re.compile(r"<!--\s*days:\s*(\d{4}-\d\d-\d\d)\s+to\s+(\d{4}-\d\d-\d\d)\s*(;\s*hangs on)?\s*(?:;\s*show:\s*([a-z]+(?:\s*,\s*[a-z]+)*))?\s*-->")
 
 
 def story(text):
     """The days lines the updates write above Overall's paragraphs (pipeline/SCAN.md, "Overall, its shape"), taken out: (text as a reader sees it, its paragraphs, what is
-    wrong with a line). A paragraph is {"from", "to" (ISO; None with no line that can be read), "hangs", "text"}. A text with no mark comes back as it is."""
+    wrong with a line). A paragraph is {"from", "to" (ISO; None with no line that can be read), "hangs", "text"}, and "show" where its line names the maps and charts it wants
+    (`; show: lows, runs`; a name that isn't in SHOW is told of and left out). A text with no mark comes back as it is."""
     if not any(MARK.search(x) for x in text.split("\n")):
         return text, [], []
     paras, wrong, mark, lines = [], [], None, []
@@ -291,7 +299,9 @@ def story(text):
                 good = False
             if mark or not good:
                 wrong.append(f"{x.strip()[:80]} " + ("has another days line under it, and no paragraph" if good else "can't be read"))
-            mark = {"from": m[1], "to": m[2], "hangs": bool(m[3])} if good else mark
+            names = re.split(r"\s*,\s*", m[4]) if good and m[4] else []
+            wrong += [f"{x.strip()[:80]} asks for {n!r}, which is no map or chart the app has" for n in names if n not in SHOW]
+            mark = {"from": m[1], "to": m[2], "hangs": bool(m[3])} | ({"show": known} if (known := [n for n in names if n in SHOW]) else {}) if good else mark
         if rest.strip():
             lines.append(rest.rstrip())
     if mark:
@@ -950,7 +960,8 @@ def updates(main, now, today, data, calls, m):
     have moved a lot on since, and the earlier ones for the page's picker. A short update that moved nothing is left out: the page says what it saw (look()). None before the first is saved. Words that were never saved have no time ("at" None),
     and every kept update is then an earlier one. Words only mended since they were saved are still that update's."""
     bad = []
-    got = [u for u in su.load(main, EARLIER + 1, bad, quiet=False) if when(u["at"]) <= now]
+    got = [u for u in su.load(main, EARLIER + 4, bad, quiet=False) if when(u["at"]) <= now]
+    got = [u for u, before in zip(got, [*got[1:], None]) if not (u.get("short") and before and su.still(before, u, mended=True))][:EARLIER + 1]     # one saved as if it had moved something, over words mended before it
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
     if not got or not data["brief"]:
         return None

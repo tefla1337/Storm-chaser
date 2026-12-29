@@ -6032,3 +6032,61 @@ Three stretches: **A** the next morning (NBM's 12z, averaged with HRRR's at Stea
 **A slip in the paperwork.** The commit just before the read (737c34d) cut most of `research/PLAN.md` by accident. It was put back from the commit before. Four passages of §76 went in only then, after the read: "Alta's pattern" checked as itself, a line of the weak spots, the "What it can see" table (its numbers were made before the read) and part 5. The code that holds the first was committed before the read; part 5 never claimed to be.
 
 Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`, `colorado_far.py`, `colorado_regrade.py`, `colorado_wind.py`, `colorado_v5.py`, shared tests `colorado_misses.py`.
+
+## Would a 4 am alarm have caught the big Colorado mornings nobody had called? (PLAN §81; Dec 28 2026)
+**Answer: not well enough to wake him on what we can test.** Four winters (2022-23 to 2025-26, Nov 20 to Apr 15) had 496 mornings with nothing at its bar forecast the evening before (6"+, Snowmass 10"+), and 39 of them were surprises, about ten a winter. The best rule caught 13, a third, exactly on the bar set for it. Graded fairly, each winter by the rule picked on the other three, it caught 10 of 39, a quarter, under the bar. By the rules fixed beforehand no alarm is proposed on runs, gauges and radar alone.
+
+| Rule | Wake-ups | Right | For the right mountain | For nothing | Of 39 surprises | The bar |
+|---|---|---|---|---|---|---|
+| 1 runs at the bar | 8 | 5 | 3 | 3 | 13% | no |
+| 2 and gauges agree | 6 | 4 | 2 | 2 | 10% | no |
+| 3 and radar agrees | 3 | 3 | 2 | 0 | 8% | no |
+| **4 runs at two thirds, gauges strong** | **19** | **13** | **10** | **6** | **33%** | **yes** |
+| 5 the same, gauges or radar strong | 19 | 13 | 10 | 6 | 33% | yes |
+| 6 gauges alone | 19 | 11 | 6 | 8 | 28% | no |
+| **Each winter by the rule picked without it** | **17** | **10** | | **7** | **26%** | **no: too few caught** |
+
+- **What it would feel like:** rule 4 rings about five times a winter, three of them right. By winter, for nothing: 1, 3, 1, 1.
+- **What fails is reach, not false alarms.** Of the held-out wake-ups 10 of 17 were right and under two a winter were for nothing.
+- **A looser hint sees far more, but can't wake anyone by itself (counted after the reading, so an idea and not a result).** Runs at two thirds of the bar pointed to 22 of the 39 surprises, gauges at 0.35" to 22, and one or the other to 27; asking for both leaves 13. One or the other rings on 68 nights in four winters, about 17 a winter, and 40% are right.
+- **Radar added nothing.** Letting it stand in for the gauges changed no count (rule 5 against 4), and asking it to agree lost 2 of 5 catches (rule 3 against 1).
+- **Where the surprises were:** Winter Park 20, Steamboat 15, Copper 9, A-Basin 7, Snowmass at 10"+ none (a morning can count at more than one).
+
+**The stake is the untested part.** It measures the thing itself, so it could take out wake-ups for nothing; it can't add a surprise that nothing pointed at, unless it is read every night. That suggests a design to try: the looser hint decides which nights the stake is read, about 17 a winter, and only the stake wakes him. Untested.
+**Limits:** the evening's number stands in for our own call, which also uses the forecasters, so real surprises may be fewer. A morning with no report counts as no surprise, so a few wake-ups for nothing may have been right. Rule 4 sits exactly on its bar: one storm fewer and it fails too. All six of its wake-ups for nothing were at Steamboat. The gauges were cleaned with later hours a live check wouldn't have: on raw gauges rule 4 catches 11, and with past hours only the held-out figure is 12 of 39 (the reviewer's working).
+**Order:** the rules were committed first (cecf293); the held-out bar, which decides the answer, came from the review and was committed just before the reading.
+Code: `research/surprise_alarm.py`; what it fetched: `research-data` `surprise-alarm/`.
+
+## Is the hour-by-hour shape of a ski morning real enough to show? (PLAN §82; Dec 28 2026)
+**Answer: as a lean, not as an hourly strip.** The evening's HRRR knows something about whether the wind on top will rise or drop between 9 am and 1 pm, but short of the bar set beforehand. For flat light it knows next to nothing about which hours. So a day may say "leans windier later"; it may not draw five hours as if each were known. No day's word, amount or call changes.
+
+| Called by the forecast, 9 to 10 am against noon to 1 pm | Days | Right | The other way | No real change | By habit alone | Reading |
+|---|---|---|---|---|---|---|
+| Wind on top changes by 5 mph or more | 791 | **55%** (bar 60) | 15% | 29% | 41% | **Leans**, +14 points (+12 to +16; bar 15) |
+| Light: which hours are flat, which sunny | 214 | **21%** (bar 60) | 10% | 69% | 19% | **Leans**, +3 (0 to +5), barely |
+
+- **Big called changes do better (printed beside, deciding nothing):** at 10 mph or more, right on 74% of 141 days against 50% by habit, the other way on 8%. None of those were Snowmass's and one was Highlands'.
+- **By mountain, at 5 mph or more:** all six beat their own habit; Snowmass had only 14 calls. The days are mountain-days: 108 weeks for the wind, 69 for the light.
+- **It misses changes too:** on 27% of the 2,879 days with no call the wind still changed by 5 mph or more.
+- **Light passes "Leans" by a hair** (over its habit in 95.3% of redraws, bar 95) and is no use to a skier at that size: on seven pairs of hours in ten the two were alike when the forecast had one flat and one sunny.
+- **Today's word looks at too much of the day.** Of 1,827 days when a summit gusted to 35 mph or more between 5 am and 5 pm, 463 (25%; 15% at Winter Park, 33% at Steamboat) stayed under it from 9 to 1, by the stations' own readings.
+
+**What follows by the rules:** both parts may be said in words marked as a lean, never by the hour. Claude's advice: say the wind's, leave the light's out. **Limits:** six Colorado summits, not Alta, Snowbird or Jackson, and not lifts; two sunshine stations for the light, neither on a ski hill; the 5 pm run only, where the app has newer ones by morning; nothing here says at what hour a change comes.
+**Order:** the rules and code were committed and checked by a different model before the reading; it found that the first "usual" let a forecast with no idea of the order pass, and that was mended first.
+Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wind/`; the sunshine is pulled again in two minutes.
+
+## Should a ski day's word take its gusts from 9 am to 1 pm? (PLAN §83; Dec 28 2026)
+**Answer: by the rules it goes to Aybars as better; Claude's advice is to change nothing.** NBM's hourly gusts do know his hours a little better than the whole day's strongest one. But the days whose word would have gone up didn't ski better: 8 of 95 with an account, rated 2.8 on average, half of them a 2, and the fresh days' words ordered slightly worse.
+
+| | Whole day, 5 am to 5 pm | His hours, 9 am to 1 pm | Difference (90%) |
+|---|---|---|---|
+| Of two days, the one with stronger gusts from 9 to 1 is called stronger (six Colorado summits, 167 to 242 days each) | 87.0% | **88.9%** | +1.9 points (+1.2 to +2.5); every mountain up |
+| Of two days with an account, the better has the better word (95) | 61.9% | 60.8% | -1.1 (-2.9 to +0.6); up to 2 allowed |
+| Fresh days at Alta and Jackson, words on the snow alone (231; printed beside) | 65.1% | 63.8% | -1.3 (-2.6 to -0.2) |
+
+- **Words that change:** 8 up, none down. Aybars's own two are Jackson on Feb 1 2025 and Snowmass on Feb 18 2026, both his 3s, both from rough to OK. On his 11 days the order is 52% right against 55%.
+- **They sat below their new word's company:** the five that went from rough to OK averaged 2.8 against 3.0 for the days already OK, the three from OK to good 2.7 against 3.2. Why isn't known: on four of the eight the strongest gust came before 8 am, not after 1.
+- **The lines themselves aren't trustworthy by the hour (the reviewer's count).** Where NBM had 35 mph or more for the whole day and under 35 from 9 to 1, the summit still gusted 35 or more from 9 to 1 on 25 of 35 mountain-days. At the 35 mph line the two arms agree with the station equally often (70% for his hours, 72% for the whole day). So "under 35 from 9 to 1" would often be false on top.
+- **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, on a wrong estimate that one day's word is worth about a point (it is 0.4 on average, 0.8 at most). Under the first bar the loss of 1.07 would have been "Dropped", which is one more reason for the advice. The fresh days, which can hardly judge wind, stopped deciding in the same change.
+
+**What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.

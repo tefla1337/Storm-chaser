@@ -181,6 +181,9 @@ LAYERS.diff = {
 const MODELS = {
   phys: { name: "European ensemble", from: "European ensemble (ECMWF), 51 forecasts", file: "flow-" },
   ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
+  /* alone: in no list of models to pick from. One run each, heights only, beside each other in the story's "What it hangs on" (pipeline/app_lows.py) */
+  euro1: { name: "European main run", from: "European main run (ECMWF)", file: "flow-euro1-", alone: true },
+  amer1: { name: "American main run", from: "American main run (GFS)", file: "flow-amer1-", alone: true },
 };
 
 /* How the total snow map turns water into snow: one ratio (Aybars, Dec 26). from: which color of its pictures holds the total. */
@@ -358,7 +361,7 @@ const fine = (w, h) => {
   return [Math.round(w * s), Math.round(h * s), s];
 };
 function label(ctx, s, x, y, { size = 13, weight = 700, fill = css("--ink"), halo = css("--bg"), align = "center", w = 4 } = {}) {
-  ctx.font = `${weight} ${size}px Overpass, Arial, sans-serif`;
+  ctx.font = `${weight} ${size}px NationalPark, Arial, sans-serif`;
   ctx.textAlign = align;
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
@@ -462,7 +465,7 @@ function places(ctx, to, w, each, L = { ink: "#17132b", halo: "#fffffff0", lead:
   const edge = Math.max(...P.map((p) => p[1])),
     mid = P.reduce((t, p) => t + p[2], 0) / P.length,
     left = edge + 22;
-  ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+  ctx.font = `700 ${size}px NationalPark, Arial, sans-serif`;
   /* On a phone's widest view the names would lie on the dots, so there they are named once, as a group. */
   each &&= left + Math.max(...P.map((p) => ctx.measureText(p[0]).width)) + 4 < w;
   if (each) {
@@ -835,12 +838,15 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
     h = cv.stageH?.() || Math.round(Math.min(w * (w < 560 ? 0.92 : 0.62), 660)),
     ctx = sizeCanvas(cv, h),
     [W, H, fold] = fine(w, h);
-  const S = Math.max(w / 1.32, h / 0.72),
-    X = (x) => (x - w / 2) / S,
-    Y = (y) => (h / 2 - y) / S;
+  /* look: {lon, lat, wide}: a closer look, centered there and as wide as that share of the usual map */
+  const F = cv.look,
+    S = F ? Math.min(Math.max(w, h) / (1.32 * F.wide), h / 0.3) : Math.max(w / 1.32, h / 0.72),
+    [fx, fy] = F ? LCC.to(F.lon, F.lat) : [0, 0],
+    X = (x) => (x - w / 2) / S + fx,
+    Y = (y) => (h / 2 - y) / S + fy;
   const to = (lon, lat) => {
     const [x, y] = LCC.to(lon, lat);
-    return [w / 2 + x * S, h / 2 - y * S];
+    return [w / 2 + (x - fx) * S, h / 2 - (y - fy) * S];
   };
   let z = (g.frames[k].fine ||= finer(decode(g, k), g.nx, g.ny)),
     hour = g.frames[k].h;
@@ -934,6 +940,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
           }
         }
     }
+  cv.over?.(ctx, to, t);
   places(ctx, to, w, false);
   return {
     time: t,
@@ -1074,7 +1081,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close, dir = "data
       y = at0 + (s.down || 0) * (tall + 4),
       c = ours[s.code],
       text = c ? `${s.name}  ${+c.ml.toFixed(1)}"` : s.name;
-    ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+    ctx.font = `700 ${size}px NationalPark, Arial, sans-serif`;
     const wide = ctx.measureText(text).width + 18,
       left = s.side ? s.side < 0 : (!big && s.code === "CO070") || x + 20 + wide > w - 4,
       off = s.side ? (big ? 58 : 34) : 20,
