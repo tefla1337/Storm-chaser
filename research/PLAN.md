@@ -5393,3 +5393,36 @@ So 0.82 is about what a centered number would show **if** storms vary by the 0.6
 **What to expect:** about 17 such storms a winter at Alta and 14 at Jackson, many of them the same storm. If a third get a lean, that is about ten guesses a winter, so this winter most likely says "Too few". With 20 the test sees only a big gift: over-storms bringing twice what under-storms bring. That is what one row a storm can do; it costs nearly nothing, and past winters can't stand in for it, since a writer may know how those storms ended.
 
 **Beside it, no reading:** by `sure`; and from the stored runs (`runs-<season>`, `setup_ecmwf` and `setup_gfs`), for storms 4 to 6 days out where the two were 4 C or more apart while it snowed, which of them was nearer the temperature that came (the average of both models' newest 12-hour forecasts for that time). That decides how a storm skis, and every storm has an answer.
+
+## 81. Would a 4 am alarm have caught the big Colorado mornings nobody had called? (rules fixed Dec 28 2026, before any of these forecasts or readings was set beside a report)
+**Why (Aybars, Dec 28 2026):** the 3:40 am check says nothing unless a GO covers the day (`pipeline/SCAN-EARLY.md`). "The alarm is a good point. We also likely need a system for what determines this. Short range runs, radar, actual snowstake, etc."
+**Gate:** whether an alarm is built, and on what. Building or switching it on needs Aybars's yes. **Next use:** the first uncalled Colorado morning after that.
+**Not blind to:** this winter's Steamboat morning of Dec 16 (5" said, 9" fell), which gave the idea and is not in the test, and §6's and §10's published results on the same winters: HRRR's snowfall runs high on Colorado's bigger days, and the average of the two was nearer than NBM on storm nights.
+
+**Mornings:** Nov 20 to Apr 15, winters 2022-23 to 2025-26 (the ones with NBM's own hourly snowfall). **Mountains:** Winter Park, Copper, A-Basin and Steamboat at 6"+ reported, Snowmass at 10"+ (Aybars's bars). The report is taken as the 24 hours to 5 am everywhere.
+**What was reported:** `research-data` `stakes/resort_days_6in.csv`, every report of 6"+. A morning that isn't in it counts as under 6", also when the report was missing or estimated, so some wake-ups counted as for nothing may have been right. It can't say how many were near misses.
+
+- **The evening's number,** standing in for our own call, which didn't exist then: NBM's 12z run for 5 to 11 am, then the average of HRRR's and NBM's 18z runs to 5 am. An **uncalled morning** has it under the bar at all five. Our real calls also use the forecasters, so this may find more surprises than we would have had.
+- **Surprise:** an uncalled morning on which any of the five reported its bar.
+- **Wake-up for nothing:** the alarm rings on an uncalled morning and none of the five reported its bar. Ringing for one mountain when another got it counts as right, since he can change where he goes; how often it was the same mountain is printed beside it.
+
+**What the alarm could know at 3:40 am** (each `None` where missing, and a missing reading never confirms):
+- **Runs:** NBM for the day (12z, then 18z, to 5 pm), then for the night the average of NBM's 00z run and HRRR (its 00z run to 1 am, then the run that began at 1 am for the four hours left). In daylight time the hours move with the clock.
+- **Gauges:** water since 5 am the day before, to 2 am: the average of the SNOTEL gauges §74 names for the mountain.
+- **Radar:** NOAA's radar-only water for the 12 hours to 2 am, the highest pixel within about 3 km. Mountains block the beam in much of Colorado, so its worth is a question here.
+- **The stake can't be tested:** no old pictures are kept. If a rule passes, the stake is a last look before the message goes out, and its worth is learned live.
+
+| Rule | Rings when, at any one mountain (Snowmass: waters times 10/6) |
+|---|---|
+| 1 | runs at the bar |
+| 2 | runs at the bar, gauges 0.25"+ of water |
+| 3 | runs at the bar, radar 0.10"+ |
+| 4 | runs at two thirds of the bar, gauges 0.35"+ |
+| 5 | runs at two thirds of the bar, gauges or radar 0.35"+ |
+| 6 | gauges alone, 0.45"+ (6" at 13 to 1) |
+
+The six are all that is tried; no threshold is moved afterward.
+**Worth proposing:** at least half its wake-ups right, at least a third of the surprises caught, and no more than four a winter for nothing. If several are, the one that catches most, then the one that rings least. Since that picks the winner on the same mornings, the honest figure is **each winter graded by the rule picked on the other three**, and that is what Aybars is told. Under 12 surprises in all: said as a count, no rule proposed.
+**If none is worth it:** no alarm; the page says which part failed.
+**Limits said now:** one model cell and one stand-in evening number a mountain; HRRR at its nearest cell; the gauges are miles from the stakes, and their false readings are taken out with later hours that a live check wouldn't have; four winters.
+Code: `research/surprise_alarm.py` (`counts` opens no report; `score` refuses without `--reviewed`).
