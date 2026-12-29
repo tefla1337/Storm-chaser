@@ -256,7 +256,7 @@ jobs:
           if [ "${{ steps.storm.outputs.old }}" = true ]; then echo "::error::the storm maps' branch could not be fetched; the site has the copy an earlier build kept"; fi
           if [ "${{ steps.v2.outcome }}" = failure ]; then echo "::error::a part of the new app could not be updated; its step above names it, and the page shows the last good one"; fi
           if [ "${{ steps.v2open.outcome }}" = failure ]; then echo "::error::the new app doesn't open; today's app is up in its place, on the same forecast"; fi
-          if [ "${{ steps.missed.outputs.again }}" = true ]; then echo "::error::a data site was out for the second build in a row; the step Which parts were missed names the part"; fi
+          if [ "${{ steps.missed.outputs.again }}" = true ]; then echo "::error::the same part was missed for the second build in a row; the step Which parts were missed names it"; fi
           if [ "${{ steps.missed.outcome }}" = failure ]; then echo "::error::app_missed.py failed, so what a data site kept from updating isn't known"; fi
           if [ "${{ github.event_name }} ${{ steps.maps.outcome }}" = "pull_request failure" ]; then echo "::error::a map could not be made"; fi
           exit 1
