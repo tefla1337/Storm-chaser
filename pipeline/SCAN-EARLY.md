@@ -1,14 +1,25 @@
 # The early check
 
-One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message is on his phone by 3:55. It is silent, with no commit, unless a GO covers today, in any region. The call was made the evening before: this confirms it and, in Colorado, helps him choose between Winter Park, Copper and A-Basin. The day's written updates: `pipeline/SCAN.md`. Its prompt, and why the times and sources are these: `pipeline/SCAN-NOTES.md`, "Early check" (not part of the run's read).
+One scheduled run a day, in the cloud, starting about 3:40 am MT, so its message is on his phone by 3:55. It is silent unless a GO covers today, in any region, or [a surprise](#the-surprise-alarm) shows on a stake. The call was made the evening before: this confirms it and, in Colorado, helps him choose between Winter Park, Copper and A-Basin. The day's written updates: `pipeline/SCAN.md`. Its prompt, and why the times and sources are these: `pipeline/SCAN-NOTES.md`, "Early check" (not part of the run's read).
 
 ## Gate, before anything else
 On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its first line decides:
-- **`STOP: …`** (no GO today, already done, or past 5:30 am, when he has left): end the run there. No other read but the chat's row below, no commit, **no message of any kind**, and never mark the thread resolved: it holds the connection to his PC.
+- **`STOP: no GO covers today`**: [the surprise alarm](#the-surprise-alarm), and nothing else of this file.
+- **Any other `STOP: …`** (already done, or past 5:30 am, when he has left): end the run there. No other read but the chat's row below, no commit, **no message of any kind**, and never mark the thread resolved: it holds the connection to his PC.
 - **`CHECK: …`**: go on. It has already printed when to leave, the overnight gauges, Aspen's own sensors when Snowmass is named, whether Copper has reported, and the NWS alerts. For Colorado that covers Winter Park, Copper and A-Basin, named or not: they share the drive.
 - **Neither, or an error:** not a STOP. Go by hand ([If something is missing](#if-something-is-missing)).
 
 **A chat's call that couldn't be pushed** may sit in the [project memory](SCAN.md#always). On `CHECK`, and on `STOP: no GO covers today`, open it if this run can. A `Decision log row:` line there whose days hold today, stamped later than the region's latest row for today in `live/decisions.csv` (latest by `issued` and `time`, not the lowest line): append it to that file as [SCAN.md](SCAN.md#write-step-3-open-calls-and-the-decision-log) says (nothing personal in its note), run the command again, and go by the new first line. Can't open it, or nothing newer: go by the line you have.
+
+## The surprise alarm
+Only after `STOP: no GO covers today`, once the chat's row above has been looked for. Aybars asked to be woken (Dec 28 2026, `DECISIONS.md`) when a big night nobody called shows on a stake. Most mornings it is over in a minute, in silence. How it decides, and how it did on past winters: the header of `pipeline/surprise_check.py`.
+1. `pip install -q numpy pygrib && python3 pipeline/surprise_check.py`. First line `STOP: …`, or an error: end the run, no message, no commit.
+2. `LOOK: Steamboat (rings at 5" or more)`: read those stakes, and only those, by [The stake](#the-stake)'s way and its rules for what is readable; Snowmass is read on Aspen Highlands' stake. 4 minutes at most. **Not readable, no browser, an old or wiped picture: `none`. Never a guess: a wrong number here wakes him for nothing.**
+3. `python3 pipeline/surprise_check.py ring "Steamboat=6-7" Copper=none`, one for each mountain on the `LOOK` line, the low end as low as it could honestly be. It writes `live/surprises.csv`.
+4. `STOP: …`: no message. `RING: …`: one message at once, 60 words at most, nothing [personal](SCAN.md#nothing-personal), before anything is pushed:
+   `**Surprise snow at Steamboat: 6 to 7" on the stake at 3:41, and nobody called it.** Last evening's models had 4". Leave by 4:15 if you want it. This isn't a GO: roads and avalanche weren't checked. Steamboat's report comes later.` Link that last sentence to the resort's own snow report page, only if you have its address.
+   The leave time is the [table](#when-to-leave)'s, or `now`. Several mountains: the closest to Denver first. An NWS warning isn't looked for, so none is claimed.
+5. Commit `live/surprises.csv` alone (`Surprise alarm YYYY-MM-DD`) and push, ring or not. No `call` row, no app words: the morning update does those. Refused twice: leave it, no second message.
 
 ## Steps
 **The message leaves by 3:55, with whatever is in hand;** the log and the app's words come after it. Started after 4:10: skip the wait in step 1 and send within 5 minutes.
@@ -36,7 +47,7 @@ On a fresh copy of `main`, from its root: `python3 pipeline/early_check.py`. Its
 
 ## The stake
 While step 1's page builds, 2 minutes at most. **Not read by 3:50: leave it out; the message never waits.**
-1. **One page has them all:** `https://opensnow.com/user/favorites/cams`, in the Claude app's browser on his PC, only if this thread already has that browser's tools (`mcp__Claude_Browser__*` in a run on his PC, `mcp__remote-devices__Claude_Browser__*` in a cloud run connected to it); never ask to connect. `preview_start` (attestation `user_has_access_rights`); `resize_window` 780 x 800; scroll to the bottom once and wait 5 s; `read_page` (name, "cleared" label, picture time); 3 or 4 screenshots; `resize_window` preset `desktop`; `tabs_close`. One page load a run, no click on a cam.
+1. **One page has them all:** `https://opensnow.com/user/favorites/cams`, in the Claude app's browser on his PC, only if this thread already has that browser's tools (`mcp__Claude_Browser__*` in a run on his PC, `mcp__remote-devices__Claude_Browser__*` in a cloud run connected to it); never ask to connect. `preview_start` (attestation `user_has_access_rights`); `resize_window` 780 x 800; one screenshot (without it the scroll is refused, Dec 28); scroll to the bottom once and wait 5 s; `read_page` (name, "cleared" label, picture time); 3 or 4 screenshots; `resize_window` preset `desktop`; `tabs_close`. One page load a run, no click on a cam.
 2. **No such tools, or the page fails:** `timeout 60 python3 pipeline/stake_cams.py <codes>`, for the pick and, in Colorado, `CO070`. Copper, Snowbird and Jackson (Raymer) only. **Any other resort: never fetch its cam or its own page.**
 
 Read the pick and, in Colorado, the I-70 three:
