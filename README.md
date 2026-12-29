@@ -34,6 +34,7 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   `rates`; trees beside runs `lined.py --write` (after `rates.py --write`); then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
   source is `maps/index.html`. The scripts read work files that are not here, so treat them as the record of the method.
 - **Trees, light and photos** (Dec 24 2026, asked for by Aybars): single trees from the laser scans, a light picture per clock hour for Dec 24's sun plus an overcast one, and newer photos, in `make/look/` with its own README and known gaps. It replaced the fixed `-shade.jpg`. Looks only: no plan, area or score changed.
+- **Lift cables** (Dec 29 2026): each lift hangs on its own cable, measured from the laser scans for 60 of 99 lifts, estimated for the rest (`maps/data.json`, a lift's 4th field). How, limits, undo: `make/lifts/README.md`.
 - **Tree shade in the Sun colors** (`make/RULE-12.md`): `make/look/treesun.py`, then `sunpng.py`. The plans and the flat-light advice failed their tests with these trees and still use the ground alone and the old tree map.
 - **Rules fixed before results:** `make/CLAIMS.md`, `RULE-5.md`, `SUN-CLAIMS.md`, `RULE-4.md`, `RULE-6.md`, `RULE-7.md`, `RULE-8.md` (one choice changed after the picks were seen, logged there).
 - **Checks:** `make/plans.js` (needs `site/` served on port 8130) writes every plan; `make/chk.py` looks for unsafe or contradictory ones; `make/st7.js` and
