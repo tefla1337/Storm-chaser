@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [accuracy] **An update can carry the last one's words forward with a number of ours that has since moved (critic note, Claude, Dec 29 2026).** *Evidence:* the Dec 29 morning update kept the overnight 15-day read word for word, "14\" more by Sunday", after moving Alta to 13"; `brief_check.py --morning` passed it, since 14 was still another row's number.
+  *Proposal:* if the rule added to `SCAN.md` (PR 426) misses again, have `brief_check.py` flag an unchanged 15-day or AI section that quotes "our number" after a row it covers moved. (Claude, Dec 29)
 - [build] **On the narrowest phones (320 px) a two-digit amount is wider than its box in the day grid, so half its inch mark falls outside (critic note, Claude, Dec 29 2026).** *Evidence:* Home at 320 px, Alta's 12" in the 15 mornings; `app_open.py --phone` passes it, because it measures words against words and the page's edge, not against their own box. It fits at 390.
   *Proposal:* take it into the phone redesign, and have `--phone` name any amount wider than its colored box. (Claude, Dec 29)
 - [weight] **Look back draws a chart for every finished storm, and the list never ends (critic note, Claude, Dec 29 2026).** *Evidence:* nine storms from one week of Dec 2026 already make nine charts with their lists, each about 500 px tall or more, one under another on a phone. `lookBack()` keeps every storm with three or more numbers, so a full winter would be dozens.
