@@ -840,7 +840,7 @@ async function drawFlow(cv, layer, k, at0, model = "phys", dir = "data/", regula
     [W, H, fold] = fine(w, h);
   /* look: {lon, lat, wide}: a closer look, centered there and as wide as that share of the usual map */
   const F = cv.look,
-    S = F ? Math.max(w, h) / (1.32 * F.wide) : Math.max(w / 1.32, h / 0.72),
+    S = F ? Math.min(Math.max(w, h) / (1.32 * F.wide), h / 0.3) : Math.max(w / 1.32, h / 0.72),
     [fx, fy] = F ? LCC.to(F.lon, F.lat) : [0, 0],
     X = (x) => (x - w / 2) / S + fx,
     Y = (y) => (h / 2 - y) / S + fy;

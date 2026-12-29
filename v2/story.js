@@ -517,18 +517,23 @@ function dayFig(k) {
       .join("")}</tbody></table>`,
   );
 }
+/* the mornings a number of ours is for, from the next report on: a chart beside it covers the same ones */
+const ownDays = (k) => [k.first < firstMorning() ? firstMorning() : k.first, k.last];
 /* our number everywhere the storm snows, on one scale */
 function numbersFig(s) {
   const all = topCalls(s),
     most = all.filter((k) => k.call.ml >= 3),
     big = most.length ? most : all.slice(0, 1),
     rest = all.filter((k) => !big.includes(k)),
-    top = topOf(Math.max(...all.map((k) => k.call.hi)), 4);
+    top = topOf(Math.max(...all.map((k) => k.call.hi)), 4),
+    when = (k) => days2(...ownDays(k.call)),
+    W = [...new Set(all.map(when))],
+    one = W.length === 1;
   if (!all.length) return "";
   return fig(
-    `How much, on the ${days2(s.from < firstMorning() ? firstMorning() : s.from, s.to)} reports`,
+    one ? `How much, on the ${when(all[0])} reports` : "How much, place by place",
     `<div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}</div>`,
-    `${rest.length ? `Less than 3": ${rest.map((k) => `${esc(NAME(k.site))} ${g(k.call.ml)}"`).join(", ")}. ` : ""}The line is most likely, the bright bar likely, the darker one possible. A thin line every ${stepOf(top)}", from 0".`,
+    `${rest.length ? `Less than 3": ${rest.map((k) => `${esc(NAME(k.site))} ${g(k.call.ml)}"`).join(", ")}. ` : ""}${one ? "" : `Each is for its own mornings: ${W.map((w) => `${listed(all.filter((k) => when(k) === w).map((k) => esc(NAME(k.site))))} on the ${w} reports`).join("; ")}. `}The line is most likely, the bright bar likely, the darker one possible. A thin line every ${stepOf(top)}", from 0".`,
   );
 }
 /* when it comes down, half a day at a time, at the two that get the most */
@@ -538,8 +543,8 @@ const whenFig = (s) => {
 };
 /* the members of all three ensembles for this storm, with our number through them */
 const violinFig = (s) => {
-  const has = PLUME ? Object.keys(PLUME.PLACE).filter((c) => callAt(s, c)) : [];
-  if (!has.length || !PLUME.over(PLUME.runs[0], s.from < firstMorning() ? firstMorning() : s.from, s.to)) return "";
+  const has = PLUME ? Object.keys(PLUME.PLACE).filter((c) => callAt(s, c) && PLUME.over(PLUME.runs[0], ...ownDays(callAt(s, c)))) : [];
+  if (!has.length) return "";
   return fig(
     "What every model run brings",
     `<div class="x-whead"><p class="small">Every dot is one run of the model. Dots piled up mean the runs agree. The line through all three is our number.</p>${has.length > 1 ? `<div class="x-seg" role="group" aria-label="Place">${has.map((c, i) => `<button type="button" data-c="${c}" aria-pressed="${!i}">${esc(NAME(c))}</button>`).join("")}</div>` : ""}</div><div class="x-violin far" data-storm="${s.id}" data-c="${has[0]}"></div>`,
@@ -551,12 +556,12 @@ function drawViolins() {
   for (const el of document.querySelectorAll(".x-card.open .x-violin")) {
     const s = STORMS.find((x) => x.id === el.dataset.storm),
       c = el.dataset.c,
-      t = PLUME.runs[0];
-    if (!s || !el.clientWidth || !PLUME.over(t, s.from < firstMorning() ? firstMorning() : s.from, s.to)) continue;
+      t = PLUME.runs[0],
+      k = s && callAt(s, c);
+    if (!k || !el.clientWidth || !PLUME.over(t, ...ownDays(k))) continue;
     PLUME.inside(el);
-    const k = callAt(s, c),
-      ours = stillToCome(k) ?? k.ml;
-    el.innerHTML = `<p class="x-ours"><b>Our number: ${g(ours)}"</b> The models' middle half: ${PLUME.end(t, c, 0.25)} to ${PLUME.end(t, c, 0.75)}".${utahStart(c, k) ? " Ours can sit lower, because it starts from Utah's charts, which count less snow." : ""}</p>${PLUME.bars(t, c, ...PLUME.reach(t), ours)}`;
+    const ours = stillToCome(k) ?? k.ml;
+    el.innerHTML = `<p class="x-ours"><b>Our number: ${g(ours)}"</b> on the ${days2(...ownDays(k))} reports. The models' middle half: ${PLUME.end(t, c, 0.25)} to ${PLUME.end(t, c, 0.75)}".${utahStart(c, k) ? " Ours can sit lower, because it starts from Utah's charts, which count less snow." : ""}</p>${PLUME.bars(t, c, ...PLUME.reach(t), ours)}`;
   }
 }
 /* the analysis behind the numbers: the bullets of the states' Why, each with its bold opening */
@@ -595,7 +600,7 @@ const lowsT = (i) => Date.parse(D.lows.run) + D.lows.hours[i] * HOUR;
 const ZONES = [
   [["North of Utah", (l) => l && l[1] > 42], ["Level with Utah and Colorado", (l) => l && l[1] >= 37 && l[1] <= 42], ["South of Utah and Colorado", (l) => l && l[1] < 37]],
   [["West of Utah", (l) => l && l[0] < -114], ["Over or in line with Utah", (l) => l && l[0] >= -114 && l[0] <= -109], ["East of Utah", (l) => l && l[0] > -109]],
-].map((z) => [...z, ["Not cut off", (l) => !l]]);
+].map((z) => [...z, ["No closed low over the West", (l) => !l]]);
 const lowShare = (m, i, f) => m.at[i].filter(f).length / m.n;
 /* how far apart the two models' runs are at one time: 0 the same, 1 nothing in common */
 function lowApart(i) {
@@ -612,10 +617,11 @@ function lowAt(from, to) {
 }
 /* each model's own average for a storm at one place, a morning at a time */
 function byModel(s, c) {
-  if (!PLUME?.PLACE[c]) return null;
+  const k = PLUME?.PLACE[c] && callAt(s, c);
+  if (!k) return null; // a place this storm has no number for says nothing about it
   const t = PLUME.runs[0],
     days = [];
-  for (let d = s.from < firstMorning() ? firstMorning() : s.from; d <= s.to; d = plus(d, 1)) days.push(d);
+  for (let [d, end] = ownDays(k); d <= end; d = plus(d, 1)) days.push(d);
   const rows = PLUME.names.map((n) => [n, days.map((d) => (PLUME.over(t, d, d) ? PLUME.mid(n, t, c) : null))]).filter(([, v]) => v.every((x) => x != null));
   return rows.length > 1 && days.length ? { days, rows } : null;
 }
@@ -639,9 +645,18 @@ function forks(k) {
   return out;
 }
 const COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+/* one run's low at any moment, from its places every 12 hours: on the way between two of them, or, with only one (or two too far apart to be the same low), within 3 hours of it */
+function lowThen(at, t) {
+  const H = D.lows.hours,
+    h = (t - Date.parse(D.lows.run)) / HOUR,
+    k = H.findLastIndex((x) => x <= h),
+    [a, b] = [at[k], at[k + 1]];
+  if (a && b && Math.hypot((a[0] - b[0]) * 0.77, a[1] - b[1]) < 11) return a.map((x, i) => x + ((b[i] - x) * (h - H[k])) / (H[k + 1] - H[k]));
+  return a && h - H[k] <= 3 ? a : b && H[k + 1] - h <= 3 ? b : null;
+}
 /* a low in words, from Alta */
 function whereLow(l) {
-  if (!l) return "not cut off";
+  if (!l) return "no closed low here";
   const y = (l[1] - 40.59) * 69,
     x = (l[0] + 111.64) * 69 * Math.cos((40.6 * Math.PI) / 180),
     far = Math.round(Math.hypot(x, y) / 25) * 25;
@@ -657,7 +672,7 @@ function lowsFig(k) {
   return fig(
     `Where each model has the low at ${mt(t, { hour: "numeric" })} ${fullDay(mtDay(t))}`,
     `<table class="x-lows"><thead><tr><th></th>${M.map(([n, m]) => `<th><i class="${n}"></i>${n}<small>${m.n} runs</small></th>`).join("")}</tr></thead><tbody>${z.map(([n, f]) => `<tr><th>${n}</th>${M.map(([x, m]) => `<td><span class="${x}" style="--v:${pct(m, f)}%"></span><b>${pct(m, f)}%</b></td>`).join("")}</tr>`).join("")}${M.every(([, m]) => m.one) ? `<tr class="one"><th>Its main run</th>${M.map(([, m]) => `<td>${cap(whereLow(m.one[i]))}</td>`).join("")}</tr>` : ""}</tbody></table>`,
-    "Share of each model's runs. A run with no low cut off keeps the trough open, one dip moving through.",
+    "Share of each model's runs. A closed low is one that has pinched off from the jet stream. Without one here, the trough is still open or the low is somewhere else.",
   );
 }
 /* each model's average a morning at a time, for when they part on the day */
@@ -751,7 +766,7 @@ ${DECK.map((k, n) => {
   return `<section class="x-card${n ? "" : " open"}" data-n="${n}"><h3><button type="button" class="x-tab" aria-expanded="${!n}"><b>${esc(k.name)}</b><span>${gist(k)}</span></button></h3><div class="x-room"><div class="x-in">${say}${DECK[n + 1] ? `<button type="button" class="x-onward" data-to="${n + 1}">Next: <b>${esc(DECK[n + 1].name)}</b></button>` : ""}</div></div></section>`;
 }).join("")}</div>`;
 }
-const part1 = (c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${c.pair ? "Play both models" : c.hangs ? "Play it" : `Play ${esc(c.name.replace(/^The/, "the").replace(/^Today/, "today"))}`}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`;
+const part1 = (c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${c.pair || c.hangs ? "Play it on the map" : `Play ${esc(c.name.replace(/^The/, "the").replace(/^Today/, "today"))}`}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`;
 /* the card just opened, by hand, brought to where it and the map are both in sight; its place is worked out for when the card above it has folded up */
 function toCard(n) {
   const els = [...document.querySelectorAll(".x-card")],
@@ -914,8 +929,7 @@ function storyStart() {
       v.flow = true;
       v.look = { lon: -112.5, lat: 38.8, wide: 0.5 };
       v.over = (ctx, to, t) => {
-        const i = D.lows.hours.reduce((b, h, j) => (Math.abs(Date.parse(D.lows.run) + h * HOUR - t) < Math.abs(Date.parse(D.lows.run) + D.lows.hours[b] * HOUR - t) ? j : b), 0),
-          near = Math.abs(Date.parse(D.lows.run) + D.lows.hours[i] * HOUR - t) <= 6 * HOUR ? M.at[i].filter(Boolean) : [];
+        const near = M.at[0].map((_, m) => lowThen(M.at.map((x) => x[m]), t)).filter(Boolean);
         for (const [lon, lat] of near) {
           const [x, y] = to(lon, lat);
           ctx.beginPath();
@@ -926,7 +940,7 @@ function storyStart() {
           ctx.strokeStyle = "#17132b";
           ctx.stroke();
         }
-        const L = M.one && Math.abs(lowsT(i) - t) <= 6 * HOUR ? M.one[i] : null; // its main run, the one the lines are
+        const L = M.one && lowThen(M.one, t); // its main run, the one the lines are
         if (L) {
           const [x, y] = to(L[0], L[1]);
           ctx.font = "800 26px Overpass, Arial, sans-serif";
@@ -938,7 +952,7 @@ function storyStart() {
           ctx.fillStyle = "#17132b";
           ctx.fillText("L", x, y);
         }
-        tell.textContent = near.length ? `The low is cut off in ${near.length} of its ${M.n} runs` : any ? "No low cut off here yet" : "";
+        tell.textContent = near.length ? `A closed low here in ${near.length} of its ${M.n} runs` : any ? "No closed low here now" : "";
       };
       follow(v, "west", () => "shape");
     });
@@ -957,7 +971,8 @@ function storyStart() {
     solo.hidden = two;
     duo.hidden = !two;
     if (two) pair();
-    if (two) return void (key.innerHTML = `${SHAPEKEY}<span class="whose">Lines and color: each model's main run, ${zrun(D.lows.run)}. A dot is the low in one of its other runs, the L its main run's.</span>`);
+    const any = two && Object.values(D.lows.models).some((m) => m.at.some((x) => x.some(Boolean)));
+    if (two) return void (key.innerHTML = `${SHAPEKEY}${any ? `<span class="x-lkey"><i></i><i class="American"></i>One run's low</span><span class="x-lkey"><b>L</b>Main run's low</span>` : ""}<span class="whose">Lines and color: each model's main run, ${zrun(D.lows.run)}.</span>`);
     const L = LAYERS[layer()];
     key.innerHTML =
       layer() === "track"
