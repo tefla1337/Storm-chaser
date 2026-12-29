@@ -181,9 +181,9 @@ LAYERS.diff = {
 const MODELS = {
   phys: { name: "European ensemble", from: "European ensemble (ECMWF), 51 forecasts", file: "flow-" },
   ai: { name: "European AI ensemble (AIFS)", from: "European AI ensemble (AIFS), 51 forecasts", file: "flow-ai-" },
-  /* one run each, only beside each other in the story's "What it hangs on" (pipeline/app_lows.py) */
-  euro1: { name: "European main run", from: "European main run (ECMWF)", file: "flow-euro1-" },
-  amer1: { name: "American main run", from: "American main run (GFS)", file: "flow-amer1-" },
+  /* alone: in no list of models to pick from. One run each, heights only, beside each other in the story's "What it hangs on" (pipeline/app_lows.py) */
+  euro1: { name: "European main run", from: "European main run (ECMWF)", file: "flow-euro1-", alone: true },
+  amer1: { name: "American main run", from: "American main run (GFS)", file: "flow-amer1-", alone: true },
 };
 
 /* How the total snow map turns water into snow: one ratio (Aybars, Dec 26). from: which color of its pictures holds the total. */
