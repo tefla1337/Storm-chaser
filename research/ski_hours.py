@@ -127,8 +127,12 @@ def light_calls(days):
             if not others:
                 continue
             hit = lambda y, a, b: y[a][1] and not y[b][1]  # noqa: E731
+
+            def habit(a, b):                         # 0 when the two were alike that day; else how often they stood this way when they differed
+                split = [hit(y, a, b) for y in others if y[a][1] != y[b][1]]
+                return st.mean(split) if x[a][1] != x[b][1] and split else 0
             out.append((s, d, 1 if sum(b - a for a, b in pairs) > 0 else -1, st.mean(hit(x, a, b) for a, b in pairs),
-                        st.mean(st.mean(hit(y, a, b) for y in others) for a, b in pairs), None))
+                        st.mean(habit(a, b) for a, b in pairs), None, st.mean(hit(x, b, a) for a, b in pairs)))
     return out
 
 
@@ -159,9 +163,9 @@ def wind_calls(days):
             if abs(f) < CALL:
                 continue
             way = 1 if f > 0 else -1
-            others = [x[1] for e, x in by.items() if winter(e) != winter(d)]
-            if others:
-                out.append((k, d, way, float(m * way >= MOVED), st.mean(x * way >= MOVED for x in others), abs(f)))
+            moved = [x[1] * way > 0 for e, x in by.items() if winter(e) != winter(d) and abs(x[1]) >= MOVED]
+            if moved:
+                out.append((k, d, way, float(m * way >= MOVED), st.mean(moved) if abs(m) >= MOVED else 0, abs(f), float(m * way <= -MOVED)))
     return out
 
 
@@ -185,7 +189,7 @@ def verdict(calls):
     for c in calls:
         own.setdefault(c[0], []).append(c[3] - c[4])
     big = [st.mean(x) > 0 for x in own.values() if len(x) >= STATION]
-    word = "Not shown" if sure < 0.95 else "Holds" if right >= RIGHT and right - usual >= OVER and big and sum(big) * 3 >= 2 * len(big) else "Leans"
+    word = "Not shown" if sure < 0.95 or right <= st.mean(c[6] for c in calls) else "Holds" if right >= RIGHT and right - usual >= OVER and big and sum(big) * 3 >= 2 * len(big) else "Leans"
     return word, (f"{n} calls in {len(weeks)} weeks; right {right:.3f}, the usual {usual:.3f}, over it by {right - usual:+.3f} ({draws[50]:+.3f} to {draws[949]:+.3f}), "
                   f"above 0 in {sure:.1%} of redraws; over the usual at {sum(big)} of {len(big)} stations")
 
@@ -200,7 +204,7 @@ def table(name, calls):
     groups += [(f"winter {y}", [c for c in calls if winter(c[1]) == y]) for y in sorted({winter(c[1]) for c in calls})]
     for g, x in groups:
         if x:
-            print(f"  {g:24}{len(x):4} calls   right {st.mean(c[3] for c in x):.2f}   usual {st.mean(c[4] for c in x):.2f}")
+            print(f"  {g:24}{len(x):4} calls   right {st.mean(c[3] for c in x):.2f}   usual {st.mean(c[4] for c in x):.2f}   the other way {st.mean(c[6] for c in x):.2f}")
 
 
 def made_up(kind):
