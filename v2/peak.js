@@ -933,5 +933,6 @@ function leave() {
   for (const f of UNDO.splice(0)) f();
   WAS = "";
 }
-return { pics: Object.values(PEAKS).flatMap((x) => x.pics.map(([pic]) => pic)), top, arrive, leave };
+const ALL = Object.values(PEAKS).map((x) => x.pics.map(([pic]) => pic));
+return { pics: ALL.flat(), buttons: ALL.filter((x) => x.length > 1).flat(), top, arrive, leave }; // pics and buttons: what live.js saves on a phone
 })();
