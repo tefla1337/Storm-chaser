@@ -638,11 +638,11 @@ function whyStorm(s) {
   };
   return states(s).flatMap((r) => whyOf(r).filter(about).slice(0, 2)).slice(0, 4);
 }
-/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's */
+/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's. The words after it keep their small first letter when the opening runs on into them ("…January 4,** on Tuesday's report") */
 const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Park Range|Divide)\b/ };
 const bullet = (b, named = true) => {
   const place = named && PLACES_IN[b.r] && !PLACES_IN[b.r].test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
-  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
+  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(/[.!?:]["”)]?$/.test(b.lead) ? cap(b.rest) : b.rest)}</p>`;
 };
 /* ---- which map and which charts a card gets. An update can name them (overview.story: "show"); if it doesn't, or what it names has nothing to draw, they are picked from the forecast itself,
    for whatever storm it is (Aybars, Dec 28 2026: "I don't want to be just optimizing this for today's forecast, but for all future forecasts"). ---- */
