@@ -32,7 +32,8 @@ At every update: a weekday that disagrees with its date (weekdays), and "deepest
 an "our N"" in the overview's European and 15-day sections must be a row of ours (ours), and a sentence that has a low's track say which mountain gets
 more or less is asked about (tracks; SCAN.md, "The setup").
 The days lines above Overall's paragraphs can be read, follow each other day by day and stay within 15 days (story_days); from DAYS_FROM an Overall with none, and
-"forecasters" with no link in What changed, are asked about.
+"forecasters" with no link in What changed, are asked about. A card names one map and at most three charts, one card at most "hangs on", and from TITLE_FROM
+the Headline's first sentence is short enough to be Home's title (title).
 A Tier 1-2 window of "Ahead" with a bed or dates to hold or a decide-by day, 6 days away or less, needs a call (near_windows);
 a state left out of a two-state trip needs its own row (left_open).
 --short (class Short): a short update (SCAN-SHORT.md), after `save_update.py --short`. The words keep the last main update's headings, so they are read under those. Where it
@@ -66,6 +67,8 @@ TAKE_FROM = "2026-12-27"        # the first day whose open trips must be told in
 HOME_FROM = "2026-12-27"        # the first day whose paragraphs must name a storm in Colorado on the trip's mornings (the same place)
 SECOND_FROM = "2026-12-29"      # the first day an update may owe an open trip its second opinion (SCAN.md, "The second opinion")
 DAYS_FROM = "2026-12-29"        # the first day whose Overall says which days each paragraph covers, and whose What changed links its forecasters (SCAN.md, "The web app's overview")
+TITLE_FROM, TITLE_MAX = "2026-12-29", 60     # the first day the Headline opens with a short title, and its longest, in characters
+MAPS = ("snow", "pattern", "models", "jet", "moisture")     # of app_data.SHOW, the ones that are maps
 HOME_BAR = {"SMASS": 10}        # inches, most likely; 6 at every other Colorado resort
 PRACTICE_END = dt.date.fromisoformat(NO_BRIEF_FROM) - dt.timedelta(1)     # the last brief's day
 SECTIONS = ("The big picture", "What fell", "Colorado", "Utah", "Jackson", "On the radar")
@@ -1063,16 +1066,23 @@ class Updates(Check):
             if self.notes and not re.search(rf"(?m)^[\s>*_-]*{n}", self.notes) and not (n == NOTES[-1] and self.late()):
                 self.miss(f'Notes: no line starting "{n}"')
         self.story_days()
+        self.title()
         self.who_said()
 
     def story_days(self):
         """The line above each of Overall's paragraphs that says which days it covers, as the app reads it (app_data.story())."""
         paras, wrong = self.told
         for x in wrong:
-            self.miss(f'Overall: "{x}"; write `<!-- days: YYYY-MM-DD to YYYY-MM-DD -->` right above its paragraph')
+            self.miss(f'Overall: "{x}"; write `<!-- days: YYYY-MM-DD to YYYY-MM-DD; show: a map, then its charts -->` right above its card (the names: SCAN.md, "Overall, its shape")')
         for h, x in self.marks:
             self.miss(f'{h}: "{x}"; only Overall has days lines, so take the mark out')
         before, dated = None, [p for p in paras if p["from"]]
+        for p in dated:
+            maps = [x for x in p.get("show", []) if x in MAPS]
+            if len(maps) > 1 or len(p.get("show", [])) - len(maps) > 3:
+                self.miss(f"Overall: the card of {p['from']} shows {', '.join(p['show'])}; one map and at most three charts")
+        if sum(p["hangs"] for p in dated) > 1:
+            self.miss('Overall: more than one card "hangs on"; keep the one the most hangs on')
         for p in dated:
             a, b = (dt.date.fromisoformat(p[k]) for k in ("from", "to"))
             if max(abs(a - self.issued), abs(b - self.issued)) > dt.timedelta(15):
@@ -1084,6 +1094,12 @@ class Updates(Check):
             before = b
         if self.day >= DAYS_FROM and self.over.get("Overall", "").strip() and not dated and not wrong and not isinstance(self, Short):
             self.hand("Overall has no days line above any paragraph, so the app can't play it on the map (SCAN.md, \"Overall, its shape\")")
+
+    def title(self):
+        """The Headline's first sentence is Home's title, set very large ("Our current headline is three lines", Aybars, Dec 28 2026)."""
+        first = re.split(r"(?<=[.!?])\s", self.over.get("Headline", "").strip())[0]
+        if self.day >= TITLE_FROM and first and not 12 <= len(first.rstrip(".")) <= TITLE_MAX:
+            self.miss(f'Headline: its first sentence is {len(first.rstrip("."))} characters; at most {TITLE_MAX}, 25 to 45 is right (SCAN.md, "Headline, its shape")')
 
     def who_said(self):
         """Whose view moved: "both Utah forecasters" told him nothing (Aybars, Dec 28 2026). An office's ("Salt Lake's forecasters") says who."""
