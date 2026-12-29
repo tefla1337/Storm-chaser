@@ -310,6 +310,14 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .ramp i { min-width: 40px; width: auto; padding: 0 7px; height: 22px; border-radius: 0; display: grid; place-items: center; font: 700 13px/1 var(--face); white-space: nowrap; }
 .summit .ramp i:first-child { border-radius: 3px 0 0 3px; }
 .summit .ramp i:last-child { border-radius: 0 3px 3px 0; }
+/* the snow at a base area below the picture */
+.summit .below { list-style: none; margin: 14px 0 0; padding: 0; }
+.summit .below li { display: flex; align-items: center; gap: 10px; }
+.summit .below li + li { margin-top: 6px; }
+.summit .below b { font-size: 24px; line-height: 1; }
+.summit .below span { font-size: 16px; line-height: 1.2; }
+.summit .below small { display: block; font-size: 14px; color: var(--dim); }
+.summit.quiet .below { display: none; }
 .summit .say { margin: 18px 0 0; max-width: 21em; font-size: 16px; line-height: 1.4; color: var(--dim); min-height: 5.6em; }
 .summit .say b { display: block; color: var(--ink); font-size: 18px; }
 @media (max-width: 1250px) {
@@ -341,6 +349,9 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .lifts path.next { stroke: #69737e; stroke-width: 1.2; }
 .summit .lifts path.under.next { stroke: #fff; stroke-width: 2.6; opacity: .5; }
 .summit .names span.next { padding: 2px 5px; background: #4d5864; font-size: 11px; font-weight: 500; }
+.summit .view .spot b { white-space: nowrap; }
+/* a lift that runs under the words at the left fades out with the picture */
+@media (min-width: 1001px), (orientation: landscape) and (min-width: 701px) { .summit .lifts { -webkit-mask-image: linear-gradient(90deg, transparent 9%, #000 24%); mask-image: linear-gradient(90deg, transparent 9%, #000 24%); } }
 .summit .view .spot.crowd { visibility: hidden; }
 .summit .crests span { position: absolute; transform: translate(-50%, -100%); color: #fff; font: 500 12.5px/1 var(--face); white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 2px #000; }
 .summit h1 .whole { white-space: nowrap; } /* A-Basin never breaks at its hyphen */
@@ -389,7 +400,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit { display: flex; flex-direction: column; height: auto; padding: 12px 0 18px; }
   .summit .cap { display: contents; }
   .summit h1, .summit .base, .summit .much, .summit .which, .summit .say, .summit .x-tl, .summit .ramp, .summit .whose { position: static; width: auto; margin-inline: 18px; }
-  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; font-size: 34px; margin-block: 0; } /* clear of the two buttons beside it */
+  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; margin-block: 0; } /* clear of the two buttons beside it */
+  :root .summit h1 { font-size: min(40px, 7.4vw); } /* Steamboat, the longest word, beside the buttons; type.css sets h1 too */
   .summit .base { order: 2; margin-top: 10px; font-size: 15px; }
   .summit .turns { order: 3; z-index: 1; margin: 12px 18px 0; }
   .summit .turns button { flex: 1 1 0; }
@@ -414,7 +426,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .others .spot.few { display: none; }
   .summit .others .spot.few.back { display: flex; }
   .summit .others .spot b { background: none; padding: 0; font-size: 18px; min-width: 52px; text-align: left; white-space: nowrap; }
-  .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; text-shadow: none; }
+  .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; white-space: normal; text-align: left; text-shadow: none; }
   .summit .deck, .summit .deck .mapkey { display: contents; }
   .summit .x-tl { position: relative; order: 6; margin-top: 14px; padding: 0; gap: 12px; grid-template-columns: 60px minmax(0, 1fr); z-index: 1; }
   .summit .x-bars a i { display: none; }
@@ -434,6 +446,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .which svg { width: 9px; height: 9px; padding: 5px; }
   .summit .which span { grid-column: 1 / -1; white-space: nowrap; }
   .summit .which i { display: none; }
+  .summit .below { order: 9; margin: 14px 18px 0; }
+  .summit .below small { display: inline; margin-left: 6px; }
   .summit .say { order: 8; max-width: none; min-height: 3em; margin-top: 16px; }
   .summit .to3d { position: absolute; top: 12px; right: 18px; left: auto; width: auto; margin: 0; z-index: 6; }
   .summit .to3d svg { display: none; }
@@ -442,7 +456,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit.waiting .to3d p, .summit.lost .to3d p { display: block; }
   .summit .live { inset: auto 0; margin: 0; }
   .summit.open .cap { visibility: visible; opacity: 1; }
-  .summit.open .x-tl, .summit.open .ramp, .summit.open .whose, .summit.open .say, .summit.open .others, .summit.open .which { opacity: 0; visibility: hidden; }
+  .summit.open .below, .summit.open .x-tl, .summit.open .ramp, .summit.open .whose, .summit.open .say, .summit.open .others, .summit.open .which { opacity: 0; visibility: hidden; }
   .summit .over { display: none; }
 }
 
@@ -465,6 +479,10 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .much b { font-size: 60px; line-height: .85; }
   .summit .much span { display: block; font-size: 16px; margin: 8px 0 0; }
   .summit .much small { display: block; font-size: 14px; max-width: 130px; margin: 0; }
+  .summit .below { margin-top: 8px; }
+  .summit .below b { font-size: 20px; }
+  .summit .below span { font-size: 14px; }
+  .summit .below small { font-size: 12.5px; }
   .summit .to3d { top: 10px; right: max(16px, env(safe-area-inset-right)); }
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
@@ -494,7 +512,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit.plain .ramp { visibility: hidden; }
 /* a small phone held sideways: the mountain needs the room of the menu along the bottom; the name at the top leads Home */
 @media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { body:has(.summit) #nav { display: none; } }
-@media (max-width: 365px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
+@media (max-width: 365px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }
