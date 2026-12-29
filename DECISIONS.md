@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-29
+- Look back's "How the number moved as each storm got closer" is redrawn as smooth lines, one column of names, and a snow stake with the storm piled around it, picked from four rounds of mockups ("I still like lines the most"; "Lets just roll with that for now, but let me see it with the first version of the actual snowstake graphic which was kinda cute"). → `v2/pages.js`, `closing()`
+
 ## 2026-12-28
 - The Beavers and Steep Gullies get their own picture on A-Basin's page, a third button beside Montezuma Bowl's ("They beavers and sg map is great ship it"). → `PEAKS` in `v2/peak.js` (Aybars, Dec 28 2026)
 - Three back bowls get their own picture, beside the front's as Mineral Basin has: Copper Bowl, Montezuma Bowl (A-Basin) and Vasquez Cirque (Winter Park) ("Yep, these are all yeses"). → `PEAKS` in `v2/peak.js` (Aybars, Dec 28 2026)
