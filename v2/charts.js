@@ -1034,7 +1034,8 @@ async function farOut() {
         : "None of the three splits into two separate forecasts, so the averages are fair to use."
     }`;
   };
-  const bars = (t, c, low, top, step) => {
+  /* ours: our own number for the window, a line through all three (the story's "What it hangs on") */
+  const bars = (t, c, low, top, step, ours = null) => {
     const p = (v) => Math.max(0, Math.min(100, (100 * (v - low)) / (top - low))),
       /* the deterministic run only where it covers the whole window */
       one = ((v) => (win[0] === 0 && win[1] === LAST ? v : v.some(([i]) => i === win[0]) && v.some(([i]) => i === win[1]) ? [[LAST, v.find(([i]) => i === win[1])[1] - v.find(([i]) => i === win[0])[1]]] : []))(lone(t, c)),
@@ -1097,6 +1098,7 @@ async function farOut() {
           gap || r.single.run !== t ? `<small>Deterministic: ${zrun(r.single.run)}${gap}</small>` : "",
         ];
       };
+    const us = ours == null ? "" : `<i class="us" style="left:${p(ours)}%"></i>`;
     return `<div class="ranges">${names
       .map((n) => {
         const [a, b, d, e] = [0.1, 0.25, 0.75, 0.9].map((q) => share([total[n]], q)),
@@ -1106,8 +1108,8 @@ async function farOut() {
         const early = n === "European" && t === r.early ? "<small>Our own early read of ECMWF's files, until the usual copy is in</small>" : "";
         return `<div class="who"><h4><i style="background:${COLOR[n]}"></i>${n}</h4><small>${r.members[n]} members, ${zrun(t).replace(" ", "&nbsp;")}</small>${early}${note}</div><div class="mid"><b>${Math.round(mid)}"</b><small>average</small></div>
 <dl class="facts"><div><dt class="b">Likely</dt><dd>${range([b, d])}</dd></div><div><dt class="w">Possible</dt><dd>${range([a, e])}</dd></div>${line}</dl>
-<div class="plot" style="--rows:${rows}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${violin}${members}</div>
-<div class="plot strip">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>${mark}<i class="m" style="left:${p(mid)}%"></i></div>
+<div class="plot" style="--rows:${rows}">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}${violin}${members}${us}</div>
+<div class="plot strip">${ticks.map((v) => `<i class="tick" style="left:${p(v)}%"></i>`).join("")}<i class="w" style="left:${p(a)}%;width:${p(e) - p(a)}%"></i><i class="b" style="left:${p(b)}%;width:${p(d) - p(b)}%"></i>${mark}<i class="m" style="left:${p(mid)}%"></i>${us}</div>
 <div class="axis">${ticks.map((v) => `<em style="left:${p(v)}%">${v}"</em>`).join("")}</div>`;
       })
       .join("")}</div>`;

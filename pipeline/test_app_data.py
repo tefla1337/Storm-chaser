@@ -466,6 +466,13 @@ def test_the_days_each_paragraph_covers():
         x = read(DAYS.replace(line, bad))
         assert x["overall"] == plain and x["story"][1] == {"from": None, "to": None, "hangs": False, "text": "The Rockies go quiet.\nStill quiet."}, (bad, x)
         assert x["story"][::3] == got["story"][::3] and len(ad.story(DAYS.replace(line, bad))[2]) == 1, bad
+    # the maps and charts a line names; one the app doesn't have is told of, and the rest still count
+    x = read(DAYS.replace(line, line.replace(" -->", "; show: pattern, days -->")).replace("; hangs on", "; hangs on; show: lows,runs"))
+    assert x["story"][1]["show"] == ["pattern", "days"] and x["story"][3]["show"] == ["lows", "runs"] and x["story"][3]["hangs"] and "show" not in x["story"][0] and x["overall"] == plain
+    bad = DAYS.replace(line, line.replace(" -->", "; show: lows, plume -->"))
+    assert read(bad)["story"][1]["show"] == ["lows"] and len(ad.story(bad)[2]) == 1 and "'plume'" in ad.story(bad)[2][0]
+    for bad in ("<!-- days: 2026-12-28 to 2026-12-29; show: lows, runs", "days: 2026-12-28 to 2026-12-29; show lows, runs -->", "<!-- days: 2026-12-28 to 2026-12-29; show: -->"):
+        assert read(DAYS.replace(line, bad))["overall"] == plain, bad
     # one inside a paragraph, left open or short of a bracket: the mark goes, every word stays, and it is named
     d1 = "2026-12-28 to 2026-12-29"
     for bad, words in ((f"A para <!-- days: {d1}\nB.", "A para B."), (f"A. <-- days: {d1} --> B.", "A. B."), (f"A. <!-- days: {d1} B.", "A. B."), (f"<!-- days: {d1} It snowed.", "It snowed."), (f"A. !-- days: {d1} --> B.", "A. B."),
