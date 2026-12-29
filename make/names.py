@@ -1,17 +1,17 @@
 # Where an area's name is drawn. The area's own point (x, y) is the middle of all its runs, so a name such as "High Rustler, Eagle's Nest" could sit in the woods between them.
-# Rule: a name that starts with a run or bowl on the map, and whose point is over 100 m from it, is drawn on that run: halfway down a line, or well inside an outline.
-# Names that mean a whole side or a lift (Wildcat, Supreme, the Hobacks, Mary Jane chutes) stay in the middle of their runs, and so does Devil's Castle, whose point is on its main face (Castle Apron).
+# Rule: a name that starts with a run or bowl on the map, and whose point is over 100 m from every run the name gives, is drawn on the first of them: halfway down a line, or well inside an outline.
+# Names that mean a whole side or a lift (Wildcat, Supreme, the Hobacks, Heavenly Daze side) stay in the middle of their runs, and so does Devil's Castle, whose point is on its main face (Castle Apron).
 # Adds areas[i].lb = [x, y, run] for those. x and y stay as they are: the ski-day words pick the next area by them. Run after blues.py: python3 make/names.py maps/data.json maps/data.json
 import json,re,sys,numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 FIRST={'copper':{'Upper Enchanted Forest':'Upper Enchanted Forest'},
-'winterpark':{'Long Haul, Short Haul':'Long Haul'},
-'abasin':{'North Pole, the Notches':'North Pole','Pallavicini':'Pali Main Street','Lenawee and Norway face':'Lenawee Face','West Wall, Slalom Slope':'West Wall','The Beavers':'Beaver Bowl'},
-'steamboat':{'Christmas Tree Bowl, chutes':'Christmas Tree Bowl','East Face, North St Pats':'East Face','Shadows, Closets trees':'Shadows','Heavenly Daze side':'Heavenly Daze','Cowboy Coffee':'Cowboy Coffee'},
+'winterpark':{'Long Haul, Short Haul':'Long Haul|Short Haul'},
+'abasin':{'North Pole, the Notches':'North Pole|1st Notch|2nd Notch','Pallavicini':'Pali Main Street','Lenawee and Norway face':'Lenawee Face|Norway Face','West Wall, Slalom Slope':'West Wall|Slalom Slope','The Beavers':'Beaver Bowl'},
+'steamboat':{'Christmas Tree Bowl, chutes':'Christmas Tree Bowl','East Face, North St Pats':'East Face|North St Pats','Shadows, Closets trees':'Shadows|Closets','Cowboy Coffee':'Cowboy Coffee'},
 'highlands':{},
-'altabird':{'Alta: Ballroom':'Ballroom','Alta: Baldy Chutes':'Baldy Chutes','Alta: Sunspot, Collins side of the ridge':'Sunspot',"Alta: High Rustler, Eagle's Nest":"Alf's High Rustler",'Alta: Greeley, East Greeley':'Greeley Bowl','Alta: Race Hill':'Race Hill','Snowbird: Cirque':'Middle Cirque','Snowbird: Mineral Basin, Bookends':'Bookends Bowl','Snowbird: Gad Chutes, Barry Barry':'Gad Chutes','Snowbird: Pipeline, Twin Peaks side':'Pipeline Bowl','Snowbird: Bassackwards':'Middle Bassackwards'},
-'jackson':{'Rendezvous Bowl':'Rendezvous Bowl',"Corbet's, Tensleep Bowl":"Corbet's Couloir",'Cirque and lower tram face':'Cirque','Thunder side: Tower Three, Paintbrush':'Tower Three Chute','Alta Chutes':'Alta Chute 2','Cheyenne and Laramie, Sublette':'Cheyenne Bowl','Crags Run':'Crags Run','Amphitheater':'Amphitheater','Hanging Rock, Rendezvous Trail':'Hanging Rock'}}
+'altabird':{'Alta: Ballroom':'Ballroom','Alta: Baldy Chutes':'Baldy Chutes','Alta: Sunspot, Collins side of the ridge':'Sunspot',"Alta: High Rustler, Eagle's Nest":"Alf's High Rustler|Eagle's Nest",'Alta: Greeley, East Greeley':'Greeley Bowl|High Greeley|East Greeley|Greeley Hill','Alta: Race Hill':'Race Hill','Snowbird: Cirque':'Middle Cirque|Upper Cirque|Lower Cirque','Snowbird: Mineral Basin, Bookends':'Bookends Bowl','Snowbird: Gad Chutes, Barry Barry':'Gad Chutes|Barry Barry Steep','Snowbird: Pipeline, Twin Peaks side':'Pipeline Bowl','Snowbird: Bassackwards':'Middle Bassackwards'},
+'jackson':{'Rendezvous Bowl':'Rendezvous Bowl',"Corbet's, Tensleep Bowl":"Corbet's Couloir|Tensleep Bowl",'Cirque and lower tram face':'Cirque|Cirque Bowl','Thunder side: Tower Three, Paintbrush':'Tower Three Chute|Paint Brush','Alta Chutes':'Alta Chute 2','Cheyenne and Laramie, Sublette':'Cheyenne Bowl|Laramie','Crags Run':'Crags Run','Amphitheater':'Amphitheater','Hanging Rock, Rendezvous Trail':'Hanging Rock|Rendezvous Trail'}}
 def rings(p): return [np.array([v.split(' ') for v in s.rstrip('Zz').split('L')],float).reshape(-1,2) for s in p.split('M')[1:]]
 def d(p,l): a,b=l[:-1],l[1:]; v=b-a; t=np.clip(((p-a)*v).sum(1)/np.maximum((v*v).sum(1),1e-9),0,1); return np.hypot(*(a+v*t[:,None]-p).T).min()
 closed=lambda l:len(l)>3 and np.allclose(l[0],l[-1])
@@ -32,8 +32,8 @@ if __name__=='__main__':
         for z in A[k]['areas']:
             z.pop('lb',None); r=F.get(z['n'])
             if not r: continue
-            assert r in z['r'],r
-            p=np.array([z['x'],z['y']],float); far=0 if any(closed(l) and inside(p,l) for l in R[r]) else min(d(p,l) for l in R[r]); s=spot(R[r])
+            r=r.split('|'); assert set(r)<=set(z['r']),r
+            p=np.array([z['x'],z['y']],float); far=min(0 if any(closed(l) and inside(p,l) for l in R[q]) else min(d(p,l) for l in R[q]) for q in r); r=r[0]; s=spot(R[r])
             if far>100: z['lb']=[int(round(v)) for v in s]+[r]
             print(('MOVE ' if far>100 else 'keep '),k,z['n'],'->',r,'was',round(far),'m off; moves',round(float(np.hypot(*(s-p)))),'m')
     if len(sys.argv)>2: open(sys.argv[2],'w',encoding='utf8',newline='').write(json.dumps(A,separators=(',',':'),ensure_ascii='\\u' in T))
