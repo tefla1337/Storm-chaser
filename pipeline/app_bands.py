@@ -10,7 +10,7 @@ OUR CALL (Dec 28 2026) rides along so the maps can open on it: windows() copies 
 the app itself shows, and never works out a number of its own. Its day and night boxes (day_split.py) are cut into 6 h steps by NBM's 6 h snow, evenly where
 NBM doesn't hold them, for playing the storm through; the last step is always our number. Beside the steps ride the wind up top and the snow's density (upper_wind(), density()). A storm under way with a number for the mornings left gives that one.
 It is written last and on every run, also onto a file kept because a model failed, so an old call never stays on the maps with newer ones in the app. If this
-copy itself fails, the job ends red and a new file goes out without "call": the maps then show the models.
+copy itself fails, the job warns, or ends red if the build before failed there too (app_missed.py), and a new file goes out without "call": the maps then show the models.
 
 A MORNING is the 24 h from 12Z to 12Z (5 am MST), the report day the app uses. The list starts with the one under way and holds MORNINGS.
 WHICH RUN. For each morning and model: the newest run posted that holds all of its 24 h, so one that started by the morning's own start. Runs are
