@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import app_lows as al  # noqa: E402
+import app_maps as am  # noqa: E402
 
 B = al.ROOM
 LAT = np.arange(B["n"], B["s"] - 0.1, -B["step"])
@@ -53,6 +54,17 @@ def test_a_file_is_put_in_place_whole():
         assert json.loads(p.read_text()) == {"run": "old"}
         al.put(p, {"run": "new"})
         assert json.loads(p.read_text()) == {"run": "new"} and [x.name for x in pathlib.Path(d).iterdir()] == ["lows.json"]
+
+
+def test_heights_listed_before_their_file_is_up_do_not_count():
+    was = am.get
+    row = json.dumps({"param": "gh", "levelist": "500", "type": "pf", "_offset": 10, "_length": 5}).encode()
+    try:
+        for there, want in ((False, []), (True, [("x.grib2", (10, 14))])):
+            am.get = lambda url, span=None, there=there, **_: row if url == "x.index" else b"G" if there else None
+            assert al.ec_spans("x") == want
+    finally:
+        am.get = was
 
 
 def test_both_models_come_from_one_run_and_a_run_not_whole_waits():

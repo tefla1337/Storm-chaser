@@ -972,9 +972,10 @@ header #asof + .was { margin-left: 0; }
 }
 @media (max-width: 350px) {
   .sr h3 { font-size: 20px; }
-  .x-fig .sr.lite { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .x-fig .sr.lite { grid-template-columns: minmax(min-content, 1fr) auto; column-gap: 8px; } /* "Steamboat" ran into "since yesterday": the words beside the arrow say up or down */
   .x-fig .sr.lite h3 { font-size: 17px; }
   .x-fig .sr.lite .num, .x-fig .sr.lite .trend { gap: 4px; }
+  .x-fig .sr.lite .trend svg { display: none; }
   .nowline b { flex: none; }
   .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
   .trip .q b { font-size: 12.5px; }

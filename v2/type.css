@@ -45,6 +45,7 @@
 :root :is(.mc.theirs, .matrix.models .mc.s0:not(.ours)) u { top: 0; } /* these letters are lower: level as it is */
 :root .card p b { font-size: 31px; line-height: 1; }
 :root .num b { font-size: 46px !important; line-height: 1; }
+@media (max-width: 350px) { :root .x-fig .sr.lite .num b { font-size: 36px !important; min-width: 42px; } } /* the smallest phones: room for "Steamboat" and how far the number moved */
 :root .boxes b { font-size: 1.22em; line-height: 1.05; }
 :root .call p b { font-size: 68px; line-height: .86; }
 :root .pick2 .big b { font-size: 76px; line-height: .86; }
