@@ -81,7 +81,7 @@ This branch shares no history with `main` and is never merged into it; it only h
 
 ## Our own forecast on the mountain (Dec 28 2026, Aybars's yes)
 Forecast snow opens on our own number for a storm (`../data/bands.json`, "call", from `pipeline/app_bands.py` on `main`), spread by height only; the models and a wind guess are choices. Without
-"call", or for a mountain that has none (Highlands), it shows the models as before. Rules and checks: `make/snow/RULE-16.md`, last part. Undo: revert the merge.
+"call" it shows the models as before. Highlands has no call or snow stake of its own: it takes Snowmass's of both, and the text says "Snowmass’s snow stake" (Aybars, Dec 28). Rules and checks: `make/snow/RULE-16.md`, last part. Undo: revert the merge.
 
 **For a page around the map.** `?panel=1` leaves only the map. `show=snow|plan`, `storm=<first report morning, YYYY-MM-DD>`, `at=<UTC time, 2026-12-30T18:00Z>`, `view=picture` (Jackson only: the angle
 of its still picture) and `fit=cover` can be in the address. Messages go through `postMessage`, taken only from the page the map sits in:
