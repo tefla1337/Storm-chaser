@@ -71,5 +71,5 @@ They agree less on the storm that matters. For Saturday the American has half of
 
 What I don't believe is the single European run, which gets Alta to 100". Much of that is three more big days from January 10 on, and its own members don't have them. They spread that snow over the whole week, which means a wet pattern, not a storm to circle.
 
-## Latest look (2026-12-29, 1:49 pm)
-The New Year's trip to Alta is off: you settled it today, over the last-minute holiday drive, not the snow. No number moved.
+## Latest look (2026-12-29, 4:40 pm)
+Utah's midday snow charts weren't posted by 4:40 pm, and neither NBM nor the forecasters' discussions changed our reasons on any storm; nothing moved.
