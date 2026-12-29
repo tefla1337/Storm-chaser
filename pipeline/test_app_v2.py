@@ -123,13 +123,22 @@ def test_home_headline_long_or_short():
 
 
 def test_a_mountain_with_a_picture_has_all_of_it():
+    """Its files, and amounts by height that are still the ones the live maps and our numbers use (pipeline/app_bands.json)."""
     js, home = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8"), ROOT / "v2" / "assets" / "peak"
-    for name in re.findall(r'pic: "(\w+)"', js):
-        assert all((home / f"{name}-{k}{s}.webp").exists() for k in ("mountain", "cloudy", "share") for s in ("", "-s"))
-        fixed = json.loads((home / f"{name}.json").read_text(encoding="utf-8"))
-        assert all(0 < v <= 1 for v in fixed["share"].values()) and all(len(x["line"]) > 1 and len(x["label"]) == 2 for x in fixed["lifts"].values())
-        areas = re.findall(r'^      \["([^"]+)", [\d.]+, [\d.]+(?:, "([^"]+)")?\],$', js, re.M)
-        assert len(areas) > 5 and all((key or n) in fixed["share"] for n, key in areas), areas
+    maps = json.loads((ROOT / "pipeline" / "app_bands.json").read_text(encoding="utf-8"))["maps"]
+    rows = re.findall(r'^  [A-Z0-9]+: \{ live: "(\w+)",.* pics: \[(\[.*\])\] \},$', js, re.M)
+    assert rows and rows[0][0] in maps, rows
+    for live, pics in rows:
+        names = re.findall(r'\["(\w+)"', pics)
+        for name in names:
+            assert all((home / f"{name}-{k}{s}.webp").exists() for k in ("mountain", "cloudy", "share") for s in ("", "-s")), name
+            assert len(names) == 1 or (home / f"{name}-t.webp").exists(), name
+            fixed = json.loads((home / f"{name}.json").read_text(encoding="utf-8"))
+            assert all(len(x["line"]) > 1 and len(x.get("label", [0, 0])) == 2 for x in fixed["lifts"].values()), name
+            areas = {n: share for n, _, _, share in fixed["areas"]}
+            assert len(areas) > 2 and all(0.2 < v < 2 for v in areas.values()) and set(fixed["few"]) <= set(areas) and fixed["most"] >= max(areas.values()) - 0.02, (name, areas)
+            now = {k: maps[live][k] for k in ("g", "ref", "stake", "curve") if k in maps[live]}
+            assert live == "jackson" or fixed["rise"] == now, (name, "drawn with an older rise of snow with height: run the picture's page files again")
 
 
 def test_ski_day_plans():
