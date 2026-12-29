@@ -71,5 +71,5 @@ They agree less on the storm that matters. For Saturday the American has half of
 
 What I don't believe is the single European run, which gets Alta to 100". Much of that is three more big days from January 10 on, and its own members don't have them. They spread that snow over the whole week, which means a wet pattern, not a storm to circle.
 
-## Latest look (2026-12-29, 1:32 pm)
-A fresh second opinion on the New Year's Alta trip now says yes, it's good, after the midday runs. No number or call moved.
+## Latest look (2026-12-29, 1:37 pm)
+The New Year's Alta decision moves to Wednesday morning, with Steamboat on Sunday, January 3 as the other choice. No number or call moved.
