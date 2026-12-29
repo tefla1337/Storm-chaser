@@ -350,12 +350,21 @@ const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MT
 /* Each call with its reason beside it, never behind a press (Aybars): our own sentence for it, and for a trip still being weighed how its case opens.
    A first sentence that opens on inches ("~12\" at Alta over...") is left to the numbers above. No links inside, since the row is one. */
 const flat = (s) => inline(cap(s)).replace(/<\/?a\b[^>]*>/g, "");
+const sentences = (s) => {
+  const out = [];
+  for (let r = tidy(s || ""), one; r; ) {
+    [one, r] = sentence(r);
+    if (/\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thurs?|Fri|Sat|Sun|St|Mt|vs|U\.S)\.$/.test(out.at(-1) || "")) out.push(`${out.pop()} ${one}`); // a date's full stop is no end of a sentence
+    else out.push(one);
+  }
+  return out;
+};
 const callRows = () =>
   ahead()
     .slice(0, 3)
     .map((x) => {
-      const [one, more] = sentence(tidy(x.text || "")),
-        why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && more ? sentence(more)[0] : one,
+      const [one = "", next] = sentences(x.text),
+        why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && next ? next : one,
         turn = turns(x, `${why} ${x.open && x.take[0] ? leads(x.take[0]) : ""}`),
         change = turn ? `<span class="why turn">${flat(turn)}</span>` : "",
         ours = tidy(x.text || "").includes(turn); // it stands with the words it came from, ours or the case's
@@ -376,19 +385,10 @@ const decideLine = (x) => {
 };
 /* What would change a call, in the words it was written in: the sentence that says so, from the end of its case back to the call's own text. A second opinion's third
    paragraph opens on it (SECOND-OPINION.md, "What to write"). said: what stands above it already. Nothing found, nothing shown. */
-const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|\b(?!(?:you|I|we) )\w+ would have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
+const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|(?:^|\s)(?!(?:you|I|we) )\S+ would have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
 function turns(x, said = "") {
-  const all = (s) => {
-      const out = [];
-      for (let r = tidy(s || ""), one; r; ) {
-        [one, r] = sentence(r);
-        if (/\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thurs?|Fri|Sat|Sun|St|Mt|vs|U\.S)\.$/.test(out.at(-1) || "")) out.push(`${out.pop()} ${one}`); // a date's full stop is no end of a sentence
-        else out.push(one);
-      }
-      return out;
-    },
-    T = [...x.take].reverse().concat(x.text || ""),
-    hit = T.flatMap(all).find((s) => TURNS.test(s)) || (x.take.length === 3 && /^\*\*Second opinion/.test(x.take[0]) ? all(x.take[2])[0] : "");
+  const T = [...x.take].reverse().concat(x.text || ""),
+    hit = T.flatMap(sentences).find((s) => TURNS.test(s)) || (x.take.length === 3 && /^\*\*Second opinion/.test(x.take[0]) ? sentences(x.take[2])[0] : "");
   return hit && !tidy(said).includes(hit) ? hit : "";
 }
 /* The call that covers one mountain, for the top of its page on a phone (peak.js, pages.js): go or not, its biggest morning here by our number, what would change it and when we
@@ -407,8 +407,8 @@ function callHere(c) {
 }
 /* a paragraph's bold opening and the sentence after it, or its first sentence */
 const leads = (p) => {
-  const [a, b] = sentence(p);
-  return /^\*\*[^*]+\*\*$/.test(a) || a.length < 45 ? `${a} ${sentence(b)[0]}`.trim() : a;
+  const [a = "", b = ""] = sentences(p);
+  return /^\*\*[^*]+\*\*$/.test(a) || a.length < 45 ? `${a} ${b}`.trim() : a;
 };
 /* A trip still being weighed keeps its whole case on Home, whatever our call, until it is settled (Aybars, Dec 28 2026). Its numbers are on the storm chasing page. */
 const caseHome = () =>

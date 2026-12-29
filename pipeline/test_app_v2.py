@@ -307,7 +307,7 @@ def test_what_would_change_a_call():
     if not shutil.which("node"):
         return
     st, pg, ch = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("story.js", "pages.js", "charts.js"))
-    code = "const " + re.search(r"^const (sentence = [\s\S]*?^};)", ch, re.M)[1] + re.search(r"^const tidy = .*$", pg, re.M)[0] + "const g = String;" + st[st.index("const TURNS"):st.index("/* The call that covers one")] \
+    code = "const " + re.search(r"^const (sentence = [\s\S]*?^};)", ch, re.M)[1] + re.search(r"^const tidy = .*$", pg, re.M)[0] + "const g = String;" + re.search(r"^const sentences = [\s\S]*?^};", st, re.M)[0] + st[st.index("const TURNS"):st.index("/* The call that covers one")] \
         + pg[pg.index("function biggest("):pg.index("/* One number for one model at one place")] + """
       const t = (text, take = [], said) => turns({ text, take }, said), m = (...v) => biggest(v.map((v, i) => ({ d: "d" + i, v }))), say = (...v) => saidBig(m(...v), String);
       console.log(JSON.stringify([
@@ -315,13 +315,13 @@ def test_what_would_change_a_call():
         t("x.", ["**Second opinion: good, not a trip.** It skis well.", "Leaving Friday is better.", "A second cold morning would turn me. Tuesday shows it."]),
         t("x.", ["**Second opinion: go.** It skis well.", "Friday is wind.", "The track is the one thing left. Tuesday shows it."]),
         t("x.", ["I'd go.", "Wind Friday.", "What would change my mind is a warm Friday."]), t("I'd go if it slows down.", [], "I'd go if it slows down."),
-        t("I'd go only if Jan. 2 holds up. Then dry."), t("You would have to drive home through it."),
+        t("I'd go only if Jan. 2 holds up. Then dry."), t("You would have to drive home through it."), t('~6" would have to be 10".'),
         m(5, 7, 2, 11), m(0, 5, 6), m(7, 7, 3), m(4, 4, 4), m(2, 1), m(0, 0), m(), say(0, 5, 6), say(7, 7), say(1, 9)]));"""
     r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-600:]
-    change, no, turn, third, mine, twice, date, you, *big = json.loads(r.stdout)
+    change, no, turn, third, mine, twice, date, you, size, *big = json.loads(r.stdout)
     assert (change, no) == ('It would have to come back to about 16" at Alta.', "") and turn == "A second cold morning would turn me."
-    assert third == "The track is the one thing left." and mine == "What would change my mind is a warm Friday." and twice == you == "" and date == "I'd go only if Jan. 2 holds up."
+    assert third == "The track is the one thing left." and mine == "What would change my mind is a warm Friday." and twice == you == "" and date == "I'd go only if Jan. 2 holds up." and size == 'About 6" would have to be 10".'
     assert [[x["v"] for x in b] for b in big[:7]] == [[11], [5, 6], [7, 7], [], [2], [], []] and big[7:] == ['d1, 5", and d2, 6"', 'd0 and d1, 7" each', 'd1, 9"'], big
 
 
