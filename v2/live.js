@@ -11,7 +11,7 @@ const SAVED = () => [
   "./",
   ...[...document.querySelectorAll('script[src], link[rel="stylesheet"]')].map((x) => x.getAttribute("src") || x.getAttribute("href")),
   ...["400", "500", "500i", "600", "700", "semi-500", "semi-600", "semi-700"].map((x) => `assets/barlow-${x}.woff2`),
-  ...["assets/outline.json", "assets/normal500.json", "assets/schibsted.woff2"],
+  ...["assets/outline.json", "assets/normal500.json", "assets/national-park.woff2", "assets/stake-figures.woff2"],
   ...["wide", "near", "colorado", "utah", "wyoming"].flatMap((x) => ["night", "shade"].map((t) => `assets/terrain-${x}-${t}.webp`)),
   ...["app", "flow", "runs", "compare", "radar", "total", ...["height", "jet", "spread", "wet"].flatMap((x) => ["flow-" + x, "flow-ai-" + x]), ...["colorado", "utah", "wyoming"].map((x) => "snow-" + x)].map((x) => `data/${x}.json`),
 ];
