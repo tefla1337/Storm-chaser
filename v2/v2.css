@@ -240,7 +240,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .btn { text-decoration: none; display: inline-flex; align-items: center; color: var(--ink); }
 @media (max-width: 819px) {
   h1 { font-size: 29px; }
-  .sr.lite { padding: 7px 0 6px; grid-template-columns: minmax(0, 1fr) auto; }
+  .sr.lite { padding: 7px 0 6px; grid-template-columns: minmax(min-content, 1fr) auto; } /* never narrower than the name's longest word: "Steamboat" ran into "since yesterday" */
   .sr.lite h3 { font-size: 21px; }
   .sr.lite .plot { grid-column: 1; margin-left: 2px; }
   .sr.lite .said { grid-column: 2; align-self: center; min-width: 92px; text-align: right; }
@@ -962,6 +962,8 @@ header #asof + .was { margin-left: 0; }
 .ranges .facts div { grid-template-columns: 112px 1fr; }
 /* The smallest phones, 320 to 380 wide (pipeline/app_open.py --phone looks at 390, 360 and 320): numbers that touched are thinned or smaller, and a storm's "Likely" and "Possible" inches stand above its chances, not behind them. */
 @media (max-width: 380px) {
+  .x-fig .sr.lite { column-gap: 8px; }
+  .x-fig .sr.lite .trend svg { display: none; } /* the words beside it say up or down */
   .sr:not(.lite) :is(.facts, .odds) { grid-column: 1 / -1; }
   .sr:not(.lite) .facts { display: flex; flex-wrap: wrap; gap: 0 22px; }
   .sr:not(.lite) .facts div { display: flex; gap: 8px; }
@@ -972,10 +974,8 @@ header #asof + .was { margin-left: 0; }
 }
 @media (max-width: 350px) {
   .sr h3 { font-size: 20px; }
-  .x-fig .sr.lite { grid-template-columns: minmax(min-content, 1fr) auto; column-gap: 8px; } /* "Steamboat" ran into "since yesterday": the words beside the arrow say up or down */
   .x-fig .sr.lite h3 { font-size: 17px; }
   .x-fig .sr.lite .num, .x-fig .sr.lite .trend { gap: 4px; }
-  .x-fig .sr.lite .trend svg { display: none; }
   .nowline b { flex: none; }
   .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
   .trip .q b { font-size: 12.5px; }

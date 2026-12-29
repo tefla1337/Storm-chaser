@@ -139,7 +139,7 @@ def get(url, span=None, tries=4, wait=60):
 
 
 def index_of(base, wait=60):
-    """The index of one of ECMWF's files, or None until the file itself is up too: the index comes as much as three minutes before it (Dec 26 to 29
+    """The index of one of ECMWF's files, or None until the file itself is up too: the index comes as much as three minutes before it (Dec 27 to 29
     2026), and a build that read in between ended red twice."""
     b = get(base + ".index", wait=wait)
     return b if b is not None and get(base + ".grib2", (0, 0), wait=wait) is not None else None
@@ -714,7 +714,7 @@ def model_ground(run):
     """The height of the model's own ground, m. It doesn't change, and its file is among the last a run posts: the newest one there is."""
     for k in range(6):
         r = run.replace(hour=run.hour // 12 * 12) - dt.timedelta(hours=12 * k)
-        if get(EC01.format(d=r, f=0) + ".index"):
+        if index_of(EC01.format(d=r, f=0)):
             return ec_fields(EC01.format(d=r, f=0), {("z", None): "z"}, r, 0, FINE)["z"] / 9.80665
     raise RuntimeError("no file with the model's ground in the last 60 h")
 
