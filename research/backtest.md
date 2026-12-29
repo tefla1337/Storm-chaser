@@ -6056,3 +6056,20 @@ Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`
 **Limits:** the evening's number stands in for our own call, which also uses the forecasters, so real surprises may be fewer. A morning with no report counts as no surprise, so a few wake-ups for nothing may have been right. Rule 4 sits exactly on its bar: one storm fewer and it fails too. All six of its wake-ups for nothing were at Steamboat. The gauges were cleaned with later hours a live check wouldn't have: on raw gauges rule 4 catches 11, and with past hours only the held-out figure is 12 of 39 (the reviewer's working).
 **Order:** the rules were committed first (cecf293); the held-out bar, which decides the answer, came from the review and was committed just before the reading.
 Code: `research/surprise_alarm.py`; what it fetched: `research-data` `surprise-alarm/`.
+
+## Is the hour-by-hour shape of a ski morning real enough to show? (PLAN §82; Dec 28 2026)
+**Answer: as a lean, not as an hourly strip.** The evening's HRRR knows something about whether the wind on top will rise or drop between 9 am and 1 pm, but short of the bar set beforehand. For flat light it knows next to nothing about which hours. So a day may say "wind likely picking up late morning"; it may not draw five hours as if each were known. No day's word, amount or call changes.
+
+| Called by the forecast, 9 to 10 am against noon to 1 pm | Days | Right | The other way | No real change | By habit alone | Reading |
+|---|---|---|---|---|---|---|
+| Wind on top changes by 5 mph or more | 791 | **55%** (bar 60) | 15% | 29% | 41% | **Leans**, +14 points (+12 to +16; bar 15) |
+| Light: which hours are flat, which sunny | 214 | **21%** (bar 60) | 10% | 69% | 19% | **Leans**, +3 (0 to +5), barely |
+
+- **Wind, looked at afterwards, so an idea and not a result:** called changes of 10 mph or more were right on 74% of 141 days and the other way on 8%. All six mountains beat their own habit; Snowmass had only 14 calls.
+- **It misses changes too:** on 27% of the 2,879 days with no call the wind still changed by 5 mph or more.
+- **Light passes "Leans" by a hair** (over its habit in 95.3% of redraws, bar 95) and is no use to a skier at that size: on seven pairs of hours in ten the two were alike when the forecast had one flat and one sunny.
+- **Today's word looks at too much of the day.** Of 1,827 days when a summit gusted to 35 mph or more between 5 am and 5 pm, 463 (25%) stayed under it from 9 to 1, by the stations' own readings.
+
+**What follows by the rules:** both parts may be said in words marked as a lean, never by the hour. Claude's advice: say the wind's, leave the light's out. **Limits:** six Colorado summits, not Alta, Snowbird or Jackson, and not lifts; two sunshine stations for the light, neither on a ski hill; the 5 pm run only, where the app has newer ones by morning; nothing here says at what hour a change comes.
+**Order:** the rules and code were committed and checked by a different model before the reading; it found that the first "usual" let a forecast with no idea of the order pass, and that was mended first.
+Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wind/`; the sunshine is pulled again in two minutes.
