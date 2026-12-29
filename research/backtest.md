@@ -6034,7 +6034,7 @@ Three stretches: **A** the next morning (NBM's 12z, averaged with HRRR's at Stea
 Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`, `colorado_far.py`, `colorado_regrade.py`, `colorado_wind.py`, `colorado_v5.py`, shared tests `colorado_misses.py`.
 
 ## Would a 4 am alarm have caught the big Colorado mornings nobody had called? (PLAN §81; Dec 28 2026)
-**Answer: not well enough to wake him on what we can test.** Four winters (2022-23 to 2025-26, Nov 20 to Apr 15) had 496 mornings with no 6"+ forecast the evening before, and 39 of them were surprises, about ten a winter. The best rule caught 13, a third, exactly on the bar set for it. Graded fairly, each winter by the rule picked on the other three, it caught 10 of 39, a quarter, under the bar. By the rules fixed beforehand no alarm is proposed on runs, gauges and radar alone.
+**Answer: not well enough to wake him on what we can test.** Four winters (2022-23 to 2025-26, Nov 20 to Apr 15) had 496 mornings with nothing at its bar forecast the evening before (6"+, Snowmass 10"+), and 39 of them were surprises, about ten a winter. The best rule caught 13, a third, exactly on the bar set for it. Graded fairly, each winter by the rule picked on the other three, it caught 10 of 39, a quarter, under the bar. By the rules fixed beforehand no alarm is proposed on runs, gauges and radar alone.
 
 | Rule | Wake-ups | Right | For the right mountain | For nothing | Of 39 surprises | The bar |
 |---|---|---|---|---|---|---|
@@ -6047,10 +6047,12 @@ Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`
 | **Each winter by the rule picked without it** | **17** | **10** | | **7** | **26%** | **no: too few caught** |
 
 - **What it would feel like:** rule 4 rings about five times a winter, three of them right. By winter, for nothing: 1, 3, 1, 1.
-- **What fails is reach, not false alarms.** Of the held-out wake-ups 10 of 17 were right and under two a winter were for nothing; the overnight runs and the gauges miss most surprises.
-- **Radar added nothing.** Letting it stand in for the gauges changed no count (rule 5 against 4), and asking it to agree lost most of the catches (rule 3 against 1).
+- **What fails is reach, not false alarms.** Of the held-out wake-ups 10 of 17 were right and under two a winter were for nothing.
+- **A looser hint sees far more, but can't wake anyone by itself (counted after the reading, so an idea and not a result).** Runs at two thirds of the bar pointed to 22 of the 39 surprises, gauges at 0.35" to 22, and one or the other to 27; asking for both leaves 13. One or the other rings on 68 nights in four winters, about 17 a winter, and 40% are right.
+- **Radar added nothing.** Letting it stand in for the gauges changed no count (rule 5 against 4), and asking it to agree lost 2 of 5 catches (rule 3 against 1).
 - **Where the surprises were:** Winter Park 20, Steamboat 15, Copper 9, A-Basin 7, Snowmass at 10"+ none (a morning can count at more than one).
 
-**The stake is the untested part.** It measures the thing itself, so it could take out wake-ups for nothing; it can't add a surprise that the runs and gauges never pointed at, unless it is read every night.
-**Limits:** the evening's number stands in for our own call, which also uses the forecasters, so real surprises may be fewer. A morning with no report counts as no surprise, so a few wake-ups for nothing may have been right. Rule 4 sits exactly on its bar: one storm fewer and it fails too.
+**The stake is the untested part.** It measures the thing itself, so it could take out wake-ups for nothing; it can't add a surprise that nothing pointed at, unless it is read every night. That suggests a design to try: the looser hint decides which nights the stake is read, about 17 a winter, and only the stake wakes him. Untested.
+**Limits:** the evening's number stands in for our own call, which also uses the forecasters, so real surprises may be fewer. A morning with no report counts as no surprise, so a few wake-ups for nothing may have been right. Rule 4 sits exactly on its bar: one storm fewer and it fails too. All six of its wake-ups for nothing were at Steamboat. The gauges were cleaned with later hours a live check wouldn't have: on raw gauges rule 4 catches 11, and with past hours only the held-out figure is 12 of 39 (the reviewer's working).
+**Order:** the rules were committed first (cecf293); the held-out bar, which decides the answer, came from the review and was committed just before the reading.
 Code: `research/surprise_alarm.py`; what it fetched: `research-data` `surprise-alarm/`.
