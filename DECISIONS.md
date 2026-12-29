@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- The live 3D maps hang every lift on its own cable, tower to tower, instead of from hill to hill, and Supreme goes back to its straight 2025 line (card: "Yes, put them live"). → PR 429, `make/lifts/README.md` on `storm-maps` (Aybars, Dec 29 2026)
 - Look back's "How the number moved as each storm got closer" is redrawn as smooth lines, one column of names, and a snow stake with the storm piled around it, picked from four rounds of mockups ("I still like lines the most"; "Lets just roll with that for now, but let me see it with the first version of the actual snowstake graphic which was kinda cute"). → `v2/pages.js`, `closing()`
 
 ## 2026-12-28
