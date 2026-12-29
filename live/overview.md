@@ -56,5 +56,5 @@ What holds my confidence down is Saturday at Alta. The American has a little ove
 
 I don't believe the AI's big Monday, January 4 at Alta, because neither of the others has it. Later on, Saturday, January 9 stands out as the likeliest day for more at Alta, only a lean. Go by our 12" for Wednesday and Thursday's snow and 13" for Friday and Saturday's; the chart runs higher because it leans on the European's Saturday.
 
-## Latest look (2026-12-28, 4:37 pm)
-Utah's 12z charts keep both New Year storms: about 15" at Jackson by Friday morning, and about 14" at Alta for the January 2 and 3 reports, still short of a trip. Nothing moved.
+## Latest look (2026-12-28, 6:25 pm)
+The 18z European run keeps both New Year storms at Alta and Jackson; the 18z American ensemble wasn't in by 6:25 pm. Nothing moved.
