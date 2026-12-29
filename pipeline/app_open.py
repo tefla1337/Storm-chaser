@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opens every tab of the built web app in Chrome, and fails if one doesn't draw.   python3 pipeline/app_open.py SITE_DIR [PAGE] [--no-signal | --maps]
+"""Opens every tab of the built web app in Chrome, and fails if one doesn't draw.   python3 pipeline/app_open.py SITE_DIR [PAGE] [--no-signal | --maps | --phone]
 
 app.yml runs it after the data is made and before anything is published, so a page that can't draw never replaces one that can.
 A tab passes when it is the one marked as open, its heading is there, the "Loading the forecast" line is gone, and no script stopped on an error,
@@ -10,6 +10,9 @@ pull requests only: a phone copy that stopped working must not hold back a forec
 --maps taps through every map: each layer, area and snow ratio, and each model with its newest and oldest run kept, and one that ends at day 6. A map passes when the page says it
 finished drawing, it isn't one flat color, and the graphics card reported no error. A slow computer gets the time it needs as long as maps keep coming; one that stops is named. Then it opens each storm map the state tabs link to (maps/). The first check can't see maps, because Chrome there has no WebGL. On a pull request a map that
 doesn't draw fails the check; when publishing, the page still goes out and the job ends red.
+--phone opens every page at three phone widths and fails on what a reader would trip over: a page that slides sideways, words that run off the side or are cut there, and words printed
+over words. It opens each story card and each picture a page can switch to. Part of a table or a row of buttons that is meant to slide is left alone, and so are the words on maps, which
+no page can measure. On a pull request it fails the check; when publishing, it runs beside the deploy (`check-phone`), because a word out of place must not hold back a forecast. It doesn't see words cut short with "…" on purpose, or hidden under a box that has no words.
 PAGE is the file to open, index.html unless named. A page of the new app (v2/, laid in by app_v2.py) is known by its own scripts and gets that app's addresses: every page, each storm
 in the forecast and, with --maps, each mountain's 3D map.
 """
@@ -233,7 +236,89 @@ MAPS = """(async () => {
 })();"""
 
 
-def drive(site, script, wait, quiet=None, tabs=None):
+# What a phone shows: how each page fits at three widths. Four pages are open at a time.
+PHONES = [390, 360, 320]
+PHONE = """const SIZES = %s;
+/* every run of words a reader can see, as boxes on the page: cut to what the boxes around it let through */
+const words = (d, W) => {
+  const w = d.defaultView, out = [], off = [], look = d.createTreeWalker(d.body, 4);
+  for (let n; (n = look.nextNode()); ) {
+    const e = n.parentElement;
+    if (!/[\\p{L}\\d]/u.test(n.data) || e.closest("script, style, option, noscript, iframe") || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    let clip = [-1e9, -1e9, 1e9, 1e9], slides = false, pinned = null, dots = false;
+    for (let q = e; q && q !== d.body; q = q.parentElement) {
+      const c = w.getComputedStyle(q), b = q.getBoundingClientRect(), free = (x) => /auto|scroll/.test(x);
+      if (!pinned && /fixed|sticky/.test(c.position)) pinned = q;
+      if (c.clip !== "auto" && c.position === "absolute") clip = [0, 0, 0, 0]; // words for a screen reader alone
+      if (c.textOverflow === "ellipsis") dots = true;
+      if (c.overflowX !== "visible" || c.overflowY !== "visible") {
+        if (free(c.overflowX) && q.scrollWidth > q.clientWidth + 1) slides = true;
+        clip = [Math.max(clip[0], b.left), Math.max(clip[1], b.top), Math.min(clip[2], b.right), Math.min(clip[3], b.bottom)];
+      }
+    }
+    const r = d.createRange(), said = n.data.trim().replace(/\\s+/g, " ").slice(0, 28);
+    const mark = /["']$/.test(said) ? parseFloat(w.getComputedStyle(e).fontSize) * .3 : 0; // an inch mark hangs high: words may tuck in under it
+    r.selectNodeContents(n);
+    for (const k of r.getClientRects()) {
+      if (k.width < 2 || k.height < 4) continue;
+      const in_ = k.height * .26, box = [Math.max(k.left, clip[0]), Math.max(k.top + in_, clip[1]), Math.min(k.right - mark, clip[2]), Math.min(k.bottom - in_, clip[3])]; // the letters, without the air above and below them
+      if (box[3] - box[1] < 1) continue; // folded away
+      if (!slides && !dots && (k.right > W + 1.5 || k.left < -1.5 || (box[2] - box[0] > 1 && (k.right > clip[2] + 2.5 || k.left < clip[0] - 2.5)))) off.push(said);
+      if (box[2] - box[0] > 1) out.push({ said, box, n, e, pinned });
+    }
+  }
+  return [out, off];
+};
+const fit = (d, W) => {
+  const [all, off] = words(d, W), bad = [], slide = d.documentElement.scrollWidth - W, over = new Set();
+  if (slide > 1) bad.push(`slides sideways by ${slide}`);
+  if (off.length) bad.push(`cut off at the side: ${[...new Set(off)].slice(0, 4).join(" / ")}`);
+  all.sort((a, b) => a.box[1] - b.box[1]);
+  all.forEach((a, i) => {
+    for (let j = i + 1; j < all.length && all[j].box[1] < a.box[3]; j++) {
+      const b = all[j];
+      if (a.n === b.n || a.pinned !== b.pinned) continue; // a bar that stays put passes over the page
+      if (Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > 2.5 && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 2) over.add(`"${a.said}" on "${b.said}"`);
+    }
+  });
+  if (over.size) bad.push(`words over words: ${[...over].slice(0, 4).join(", ")}${over.size > 4 ? ` and ${over.size - 4} more` : ""}`);
+  return bad.join("; ");
+};
+(async () => {
+  f.remove();
+  const jobs = SIZES.flatMap((W) => TABS.map((tab) => [W, tab]));
+  await Promise.all([1, 2, 3, 4].map(async () => {
+    const f = document.body.appendChild(document.createElement("iframe")), d = () => f.contentDocument;
+    f.style.cssText = "border:0;height:780px";
+    for (let job; (job = jobs.shift()); ) {
+      const [W, tab] = job, bad = [], see = (what) => { const why = fit(d(), W); out.count = (out.count || 0) + 1; if (why) bad.push(`${what}${why}`); };
+      note(`${tab} at ${W}`);
+      f.style.width = `${W}px`;
+      f.src = "about:blank"; await rest(100); f.src = AT + "#" + tab;
+      if (!(await until(async () => d().querySelector("#main :is(h1, [aria-level='1'])") && d().querySelector(`a[href="#${UNDER[tab] || tab}"][aria-current]`), 15))) bad.push("didn't open");
+      else {
+        await d().fonts.ready;
+        await rest(1200);
+        see("");
+        for (const q of [".x-card .x-tab", ".turns button"]) for (const n of [...d().querySelectorAll(`#main ${q}`)].keys()) {
+          const b = d().querySelectorAll(`#main ${q}`)[n];
+          if (!b?.offsetParent) continue;
+          b.click();
+          await rest(1200);
+          see(`${b.textContent.trim().replace(/\\s+/g, " ").slice(0, 24)}: `);
+        }
+      }
+      (out[tab] ||= []).push(...new Set(bad.map((x) => `at ${W}, ${x}`)));
+    }
+    f.remove();
+  }));
+  await report();
+})();""" % json.dumps(PHONES)
+# a phone's finger, not a mouse: some of the page's rules ask
+FINGER = ["--hide-scrollbars", "--blink-settings=primaryPointerType=2,availablePointerTypes=2,primaryHoverType=1,availableHoverTypes=1"]
+
+
+def drive(site, script, wait, quiet=None, tabs=None, flags=()):
     """What the page made of PAGE and script reports, or {}. A GET of /driver-down makes the server stop answering.
     Cut short after `wait` seconds, or `quiet` seconds without a word from the page, it returns the last note, whose `at` says where the page was."""
     got, down, last, end = queue.Queue(), threading.Event(), {}, time.monotonic() + wait
@@ -263,7 +348,7 @@ def drive(site, script, wait, quiet=None, tabs=None):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
         chrome = subprocess.Popen([CHROME, "--headless", "--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-proxy-server",  # the maps need WebGL
-                                   "--remote-debugging-port=0", f"--user-data-dir={d}",
+                                   "--remote-debugging-port=0", f"--user-data-dir={d}", *flags,
                                    "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", f"http://127.0.0.1:{srv.server_port}/driver.html"],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
@@ -301,12 +386,21 @@ def maps(site):
     return {t: first.get(t) or out.get(t, f"no answer, stopped {where(out or first)}") for t in tabs}     # what the first try found wrong still counts
 
 
+def phone(site):
+    """{page: what doesn't fit on a phone, or None}"""
+    start = time.monotonic()
+    out = drive(site, PHONE, 200, 45, flags=FINGER) or drive(site, PHONE, 200, 45, flags=FINGER)      # a Chrome that doesn't start gets one more try
+    print(f"{out.get('count', 0)} looks in {time.monotonic() - start:.0f} s")
+    stopped = f"no answer, stopped at {out['at']}" if "at" in out else "no answer"
+    return {t: "; ".join(out[t]) or None if t in out else stopped for t in TABS}
+
+
 if __name__ == "__main__":
     if not CHROME:
         sys.exit("no Chrome found")
     bad, args = 0, [a for a in sys.argv[1:] if not a.startswith("--")]
     choose(args[0], args[1] if len(args) > 1 else AT)
-    for tab, why in (no_signal if "--no-signal" in sys.argv else maps if "--maps" in sys.argv else check)(args[0]).items():
+    for tab, why in (no_signal if "--no-signal" in sys.argv else maps if "--maps" in sys.argv else phone if "--phone" in sys.argv else check)(args[0]).items():
         print(f"{'::warning::' if why and tab == GO else ''}{tab}: {why or 'draws'}")
         bad += bool(why) and tab != GO
     sys.exit(f"{bad} of these didn't draw" if bad else 0)

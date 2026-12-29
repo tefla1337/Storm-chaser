@@ -81,7 +81,7 @@ function timeline({ storms = true } = {}) {
     const a = Math.max(0, pct(at5(d) - 5 * HOUR)),
       b = Math.min(100, pct(at5(d) + 19 * HOUR));
     const part = (b - a) / (2400 / (span / HOUR)); // how much of the day is on the line
-    if (part > 0.45 || (b >= 100 && part > 0.15 && span < 9 * 24 * HOUR)) days.push(`<button type="button" data-day="${d}" class="${weekend(d) ? "we" : ""}" style="left:${a}%;width:${b - a}%">${part > 0.75 || (part > 0.5 && span < 9 * 24 * HOUR) ? `<i>${wd(d)} </i>` : ""}<b>${num(d)}</b></button>`);
+    if (part > 0.45 || (b >= 100 && part > 0.15 && span < 9 * 24 * HOUR)) days.push(`<button type="button" data-day="${d}" class="${weekend(d) ? "we" : ""}${num(d) > 9 ? " two" : ""}" style="left:${a}%;width:${b - a}%">${part > 0.75 || (part > 0.5 && span < 9 * 24 * HOUR) ? `<i>${wd(d)} </i>` : ""}<b>${num(d)}</b></button>`);
   }
   const bars = STORMS.map((s) => {
     const a = Math.max(0, pct(at5(plus(s.from, -1)))),

@@ -79,6 +79,9 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .tdays button, .x-bars a { container-type: inline-size; }
 .tdays i { font-style: normal; }
 @container (max-width: 47px) { .tdays i { display: none; } }
+/* the last day is often a sliver, up to the 5 am report: no number rather than half of one */
+@container (max-width: 9px) { .tdays b { visibility: hidden; } }
+@container (max-width: 13.5px) { .tdays .two b { visibility: hidden; } }
 
 /* 2. The story moves the map */
 .x-read { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-rows: auto auto 1fr; gap: 0 clamp(36px, 4vw, 84px); padding: 34px max(28px, calc((100vw - var(--w)) / 2)) 30px; }
@@ -347,6 +350,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 /* a neighbor's lift, with whose it is; a peak's name on the skyline; the other pictures of the same mountain */
 .summit .lifts path.next { stroke: #69737e; stroke-width: 1.2; }
 .summit .lifts path.under.next { stroke: #fff; stroke-width: 2.6; opacity: .5; }
+.summit .names span:not([style]) { visibility: hidden; } /* until it has its place beside its lift, or they lie in a pile in the corner while a slow phone draws */
 .summit .names span.next { padding: 2px 5px; background: #4d5864; font-size: 11px; font-weight: 500; }
 .summit .view .spot b { white-space: nowrap; }
 /* a lift that runs under the words at the left fades out with the picture */
@@ -690,11 +694,11 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .mhead + .x-here { display: grid; margin: 16px 18px 0; }
 }
 .x-nocall { margin: 0; font-size: 17px; }
-/* the narrowest phones: the map's day and what it shows on two lines, and a trip's big number above its words */
+/* the narrowest phones: a trip's big number above its words, and room for the longest names in the list under a picture */
 @media (max-width: 365px) {
-  .nowline { flex-wrap: wrap; }
-  .nowline span { text-align: left; }
   .trips .big { flex-wrap: wrap; }
-  .trip .q b { font-size: 12.5px; letter-spacing: -.03em; }
-  .sr .facts, .sr .facts + .odds { grid-column: 1 / -1; }
+  .summit .others { gap: 6px 10px; }
+  .summit .others .spot { gap: 6px; }
+  .summit .others .spot b { min-width: 46px; }
+  .summit .others .spot span { font-size: 14px; letter-spacing: -.01em; }
 }

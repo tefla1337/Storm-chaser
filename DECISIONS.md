@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-28
+- The Beavers and Steep Gullies get their own picture on A-Basin's page, a third button beside Montezuma Bowl's ("They beavers and sg map is great ship it"). → `PEAKS` in `v2/peak.js` (Aybars, Dec 28 2026)
 - Three back bowls get their own picture, beside the front's as Mineral Basin has: Copper Bowl, Montezuma Bowl (A-Basin) and Vasquez Cirque (Winter Park) ("Yep, these are all yeses"). → `PEAKS` in `v2/peak.js` (Aybars, Dec 28 2026)
 - Run names on the mountain pictures are the resorts' own, checked against their trail maps and the run's line on our storm maps, with each area's best-known runs ("For run names, make sure we are verifying against the actual maps and including the most well-known for each area as relevant"). → `areas` in `v2/assets/peak/*.json` (Aybars, Dec 28 2026)
 - Winter Park's picture is the newer one, turned further toward Mary Jane ("Yes I like the winter park more"). → `v2/assets/peak/winterpark*` (Aybars, Dec 28 2026)
