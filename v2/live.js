@@ -105,7 +105,7 @@ function wasLink() {
   const a = document.createElement("a");
   Object.assign(a, { className: "was", href: "old.html", textContent: "Old app" });
   a.onclick = () => {
-    const at = location.hash.slice(1).replace(/^map-/, "") || "home",
+    const at = location.hash.slice(1).replace(/^map-|-(?:scout|\d{4}-\d\d-\d\d)$/g, "") || "home",
       p = MOVED[at] || at;
     a.href = `old.html#${WAS[p] || (p.startsWith("x-") ? "outlook" : SITES.some((c) => MTN[c].slug === p) ? "colorado" : "today")}`;
   };
