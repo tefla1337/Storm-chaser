@@ -22,6 +22,12 @@ item when it's done (CLAUDE.md, "One home per fact").
       scripts stop by themselves after Jun 30, but its job then fails at the clone until next season's branch exists.
 - [ ] First scorecard read (`obs` branch `latest/scorecard.md`): are rows written every storm day, range hit rate.
 
+## From the look at other apps (Aybars's yes, Dec 28 2026)
+- [ ] **Overnight surprise alarm:** tested on four winters and short of its bar (`research/backtest.md`, "Would a 4 am alarm"). Waiting on Aybars: a silent trial that also reads the stakes, or drop it. Nothing wakes him without his yes.
+- [ ] **The call first (after v2's launch):** on a phone, the first screen of Home and of each mountain page says go or not, the best day, what would change it and when to decide; everything else stays, below it.
+- [ ] **A phone layout check before every publish (after v2's launch):** `pipeline/app_open.py` checks that pages draw, not how they look, and missed the squeezed Home of Dec 28 (PR 387, mended in PR 389). It should open every page at phone width and fail on text that overlaps or runs off the side.
+- [ ] **How a day skis, hour by hour, 9 am to 1 pm (after the alarm):** rules in `research/PLAN.md` and a test on past days first, since it can change a day's word; that change needs his yes.
+
 ## Dated
 - [ ] **First two mornings after a day with snow at Winter Park before 4 pm: does its morning number still count daytime snow?** The stake is cleared at 4 pm since Dec 15 2026. Set the report (`live/reported.csv`) beside the 24 and 12 h stake readings to 5 am in OpenSnow's Winter Park daily post, on a morning where the two differ by 2" or more; put it in `research/backtest.md`, "Which 24 hours", and tell Aybars. If the report follows the 12, take Winter Park out of `INFERRED` in `pipeline/side_by_side.py`, before its misses print on Feb 10. No such morning by then: tell Aybars it is still open; the rows stay marked as guessed.
 - [ ] **Wed Feb 10, Wed Mar 10 and Sat May 1 2027: tell Aybars what `latest/side-by-side.md` on `obs` shows** (our call and the models on the same mornings), with rows and storms beside each miss and no winner named. The held lines (HRRR, RRFS, the three-model average) open May 1. Nothing changes because of it. Definitions: `pipeline/side_by_side.py`'s header.
