@@ -1,0 +1,87 @@
+FXUS65 KBOU 291741
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1041 AM MST Tue Dec 29 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year, with well above normal
+  temperatures expected from Wednesday through Saturday.
+
+- Storm system still on track to arrive by the weekend, though 
+  impacts remain highly uncertain. 
+
+&&
+
+.DISCUSSION /Through Monday/...
+Issued at 1042 PM MST Mon Dec 28 2026
+
+A weak disturbance embedded in WSW flow aloft will move across the 
+area Tue aftn into Tue night. However, moisture with this feature is 
+limited to the mid and upper levels so no precip is expected with it.
+Temperatures on Tue will be slightly above seasonal normals.
+
+On Wed, WSW flow aloft will continue as a sfc lee trough becomes 
+better organized east of the mtns.  As a result, should see warmer 
+temps across nern CO with highs in the lower to mid 50s.  
+
+By Thu, the flow aloft will become more SW. Cross-sections show 
+some increase in lower level moisture across the far nrn mtns. 
+Thus will keep in a chc of -shsn mainly over wrn portions of 
+Jackson county. Elsewhere it will remain dry. Highs will remain 
+above normal with readings in the mid 50's to lower 60's across 
+the plains. 
+
+For Fri, the flow aloft will gradually become more SSW as a storm 
+system affects California. Overall, it will be dry with another 
+day of above normal temps. 
+
+Looking ahead to the weekend, the storm system will move into the 
+Great Basin and swrn US on Sat with the flow aloft becoming more 
+southerly.  Cross-sections show an increase in moisture over the 
+higher terrain by aftn which may lead to a chc of snow showers 
+across portions of the mtns.  Across nern CO, it will remain dry 
+with another day of above normal temps.
+
+By Sat night into Sun, the upper level system will move into the 
+area.  Models have been indicating a closed low eventually becoming 
+organized somewhere from wrn NE into ern CO by Sun and then moving 
+into the central US by Sun night.  Naturally, the location of the 
+upper level low will have a big impact on where significant snow may 
+develop. Also, since the system is still five days away there still 
+could be quite a bit of model uncertainty over the next 2-3 days as 
+to where the low may eventually end up.  Latest data this evening, 
+from the Canadian and GFS, already show different solutions as to 
+the location of the low, versus what was shown on the 12z runs Mon 
+morning. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Wednesday/...
+Issued at 1039 AM MST Tue Dec 29 2026
+
+VFR conditions prevail through the TAF period with patches of high 
+clouds drifting over the area at times. Winds will remain light (05-
+08KT) this afternoon, shifting to NW/N for a few hours before 
+becoming light and variable around 00Z. Weak SSW drainage winds are 
+expected later tonight through Wednesday morning at KDEN and KAPA, 
+with a more westerly direction at KBJC. Winds on Wednesday should 
+follow a similar pattern to today across the area, gradually 
+becoming WSW/W by late morning, with periods of light and variable 
+sprinkled throughout the day. KBJC will have the better chance of 
+experiencing sporadic 15-20KT gusts late Wednesday morning/early 
+afternoon.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...AA
