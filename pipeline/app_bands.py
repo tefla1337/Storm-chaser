@@ -361,7 +361,9 @@ def windows(site, radar=None, code=None):
             if not c["ml"] or None in (c["lo"], c["hi"]):
                 continue
             first, last = (dt.date.fromisoformat(c[x]) for x in ("first", "last"))
-            boxes = [(am.when(x["at"]), x["steps"], x["share"]) for x in c.get("split") or []]
+            split = c.get("split") or []
+            by = "in" if sum(x["in"] for x in split) else "share"                      # the inches the app's tables print, so the running count meets them each morning
+            boxes = [(am.when(x["at"]), x["steps"], x[by]) for x in split]
             if not sum(b[2] for b in boxes):
                 boxes = [(t, n, 1) for t, n in day_split.pieces(first, last, first)]        # no model to time it by: evenly
             t, got = so_far(c["ml"], boxes, site.get("nbm6"))

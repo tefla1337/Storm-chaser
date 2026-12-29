@@ -216,6 +216,13 @@ def test_our_call_with_long_boxes_and_shares_that_miss_one():
     assert len(w["t"]) == 9 and w["so_far"][-1] == 14 and w["so_far"][4] == 7.01
 
 
+def test_the_running_count_meets_the_tables_each_morning():
+    """The tables print each half day's rounded inches; by raw shares the picture read 4 at Alta on Dec 31 2026 where its table said 5."""
+    split = [{**box(at, share), "in": x} for at, share, x in (("2026-12-30T12:00Z", .152, 2), ("2026-12-31T00:00Z", .207, 3), ("2026-12-31T12:00Z", .355, 4), ("2027-01-01T00:00Z", .286, 3))]
+    w, = ab.windows({"calls": [card("2026-12-31", "2027-01-01", 12., split)]})
+    assert w["so_far"][::2] == [0, 2, 5, 9, 12]
+
+
 def test_our_call_without_a_split_or_without_a_number():
     w, = ab.windows({"calls": [card("2026-12-31", "2026-12-31", 4., split=()), card("2027-01-02", "2027-01-02", 0.)]})
     assert w["so_far"] == [0, 1, 2, 3, 4] and w["t"][0] == "2026-12-30T12:00Z"
