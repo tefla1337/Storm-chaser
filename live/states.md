@@ -32,11 +32,11 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 
 ## Utah (2026-12-29, morning)
 ### Ahead
-- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~14" at Alta over the Dec 31 and Jan 1 reports, then ~13" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. Decide Tuesday 12/29 by 1:30 pm, after the midday runs.
+- **Thu 12/31 – Sun 1/3 · Alta, or Jackson (Tier 2): SKIP.** ~17" at Alta over the Dec 31 and Jan 1 reports, then ~13" over the Jan 2 and Jan 3 reports; Jackson ~16" and then ~4" at Rendezvous Bowl. Decide Tuesday 12/29 by 1:30 pm, after the midday runs.
 
   I'd still save the New Year's trip, and this morning made it a little easier to say. You wanted the January 2 storm back at about 16" at Alta. I've come down to 13", because the American members on Utah's overnight charts lost a good part of it, and Evan Thayer, OpenSnow's Utah forecaster, has 6 to 12" for Saturday's wave with most of it going to southern Utah.
 
-  What I like is still Sunday, January 3. Nearly all of that 13" lands Saturday into Saturday night, it's colder and lighter than what's under it, and the wind is down by morning. The first half held at about 14", mild, dense and wind-blown, though NBM has twice that. If you ski Snowbird on Friday, Mineral Basin may open late.
+  What I like is still Sunday, January 3. Nearly all of that 13" lands Saturday into Saturday night, it's colder and lighter than what's under it, and the wind is down by morning. The first half came up to about 17" at midday, mild, dense and wind-blown, and NBM has twice that. If you ski Snowbird on Friday, Mineral Basin may open late.
 
   What holds me back is that it's still one morning I'd really want, and home gets the same storm. Colorado did come down too, to about 10" at Steamboat and 8" at Winter Park for Sunday and Monday, which is the half of your ask that moved your way. In past winters, when the forecast had Alta this far ahead of Colorado, Alta did end up with at least 6" more about seven times in ten, and Colorado got more about one time in seven. So Alta probably wins on inches. I'm just not sure one cold morning wins by a day's drive each way.
 
@@ -56,7 +56,7 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 - **I'm still calling the New Year's trip a SKIP.** It has one morning I'd drive for, the January 2 storm is at 13" and not the 16" you'd want, and though Colorado came down too, it came down by about as much as Alta.
 - **I'm down an inch to about 13" for the January 2 and 3 reports.** The American members on Utah's overnight charts fell by about a quarter, which takes Utah's own starting point from 15" to 13". NBM rose a little and Salt Lake's grid from last night sits a touch higher, while Evan is lower, so I stay at the start.
 - **The storm still hangs on how whole the trough is when it crosses.** The European main run and its AI version keep it together and snow hard at Alta Saturday night. The American's new morning run held its few inches instead of going dry again, but it is still about a third of the European.
-- **I'm holding about 14" for the December 31 and January 1 reports.** NBM has twice that and the American members got much wetter again, while the European members are a little under me. This is the mild, dense, windy part with snow levels near 6,000 to 7,000 feet, the setup where model snow runs high, and Salt Lake's grid at about 15" is near me. Evan has 8 to 16" above 8,000 feet by Friday morning.
+- **I'm up to about 17" for the December 31 and January 1 reports, from 14".** The newest NBM run jumped to 37", and the European and American members have both come up since last night. I stay well under NBM because this is the mild, dense, windy part with snow levels near 6,000 to 7,000 feet, the setup where model snow runs high, and Salt Lake's grid from last night is at about 15". Evan has 8 to 16" above 8,000 feet by Friday morning.
 - **The morning HRRR starts the snow earlier,** with several inches at Alta before first chair Wednesday, where NBM has about an inch. That's on Wednesday's report, before this trip's mornings.
 - **I have about 6" for a third wave on Monday, January 4,** on Tuesday's report. Both families now have about 7" there and NBM about 6"; Salt Lake's grid still has half of that, and it's a week out.
 - **Confidence:** medium on the skip. This is a good stretch if you were there, with three waves in six days. It's the drive and the timing I can't make work.
