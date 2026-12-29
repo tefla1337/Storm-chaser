@@ -356,8 +356,10 @@ const callRows = () =>
     .map((x) => {
       const [one, more] = sentence(tidy(x.text || "")),
         why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && more ? sentence(more)[0] : one,
-        turn = turns(x, `${why} ${x.open && x.take[0] ? leads(x.take[0]) : ""}`);
-      return `<a class="x-callrow" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${why ? `<span class="why">${flat(why)}</span>` : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${turn ? `<span class="why turn">${flat(turn)}</span>` : ""}${decideLine(x)}</span></a>`;
+        turn = turns(x, `${why} ${x.open && x.take[0] ? leads(x.take[0]) : ""}`),
+        change = turn ? `<span class="why turn">${flat(turn)}</span>` : "",
+        ours = tidy(x.text || "").includes(turn); // it stands with the words it came from, ours or the case's
+      return `<a class="x-callrow" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${why ? `<span class="why">${flat(why)}</span>` : ""}${ours ? change : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${ours ? "" : change}${decideLine(x)}</span></a>`;
     })
     .join("");
 const signOf = (x) => `<span class="sign ${x.call || "none"}">${x.call || "Later"}</span>`;
@@ -374,16 +376,20 @@ const decideLine = (x) => {
 };
 /* What would change a call, in the words it was written in: the sentence that says so, from the end of its case back to the call's own text. A second opinion's third
    paragraph opens on it (SECOND-OPINION.md, "What to write"). said: what stands above it already. Nothing found, nothing shown. */
-const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|\bwould have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
+const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|\b(?!(?:you|I|we) )\w+ would have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
 function turns(x, said = "") {
   const all = (s) => {
       const out = [];
-      for (let r = tidy(s || ""), one; r; ) ([one, r] = sentence(r)), out.push(one);
+      for (let r = tidy(s || ""), one; r; ) {
+        [one, r] = sentence(r);
+        if (/\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thurs?|Fri|Sat|Sun|St|Mt|vs|U\.S)\.$/.test(out.at(-1) || "")) out.push(`${out.pop()} ${one}`); // a date's full stop is no end of a sentence
+        else out.push(one);
+      }
       return out;
     },
     T = [...x.take].reverse().concat(x.text || ""),
     hit = T.flatMap(all).find((s) => TURNS.test(s)) || (x.take.length === 3 && /^\*\*Second opinion/.test(x.take[0]) ? all(x.take[2])[0] : "");
-  return hit && !said.includes(hit) ? hit : "";
+  return hit && !tidy(said).includes(hit) ? hit : "";
 }
 /* The call that covers one mountain, for the top of its page on a phone (peak.js, pages.js): go or not, its biggest morning here by our number, what would change it and when we
    decide. A GO or a WATCH comes before a call that is off or not made. No call for this mountain, nothing shown. */
