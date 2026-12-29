@@ -363,7 +363,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .turns [aria-pressed="true"] span { color: var(--ink); }
 @media (max-height: 500px) and (orientation: landscape) { .summit .turns { margin-top: 6px; } .summit .turns img { display: none; } .summit .turns button { flex: 0 1 auto; } }
 .summit .turns button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
-@media (max-width: 1250px) { .summit .names { display: none; } .summit .crests { display: none; } .summit .which button { padding-block: 3px; } }
+@media (max-width: 1250px) { .summit .names span { font-size: 9.5px; line-height: 1; padding: 2px 4px; } .summit .names span[hidden] { display: none; } .summit .crests { display: none; } .summit .which button { padding-block: 3px; } }
 
 /* the live 3D map behind the picture: same angle, so switching is a fade */
 .summit .live { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; background: var(--bg); }
@@ -666,3 +666,9 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .steady text { font: 700 14px/1 var(--face); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
 .steady text.d { font-weight: 450; font-size: 13px; fill: var(--dim); }
 .steady text.d[text-anchor="end"] { text-anchor: end; }
+/* On a computer the line under a mountain's name stays on the dark side of the picture, and the words under the buttons get the buttons' own ground: both ran over bright snow. */
+@media (min-width: 1001px) and (min-height: 501px) {
+  .summit .base { max-width: max(17vw, 210px); }
+  .summit .to3d p { width: fit-content; margin: 7px 0 0 auto; padding: 4px 10px; border-radius: 4px; background: color-mix(in srgb, var(--bg) 88%, transparent); text-shadow: none; }
+  .summit .to3d p:empty { display: none; }
+}
