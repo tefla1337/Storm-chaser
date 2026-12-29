@@ -49,7 +49,8 @@ nothing personal, no scores that are set for a later date.
 | Laser rock method and its table | `storm-maps`, `make/look/cliffs/README.md` |
 | The snow rule, its checks at Snowbird, Cameron Pass and Idaho | `storm-maps`, `make/look/depths/RULE.md`; the first rule: `make/look/RULE-gullies.md` |
 | The Diving Board story | `howscan/facts.py` (counts, drops, lift, trees), `howscan/hold.py` (the rock's held-back test); the video match: project files `sharper-terrain/looks/README.md`, "Diving Board" |
-| Dated pictures of our map in it | the live page itself at storm-maps eed6e40d, a4031150, a7545ab9, 9709160f, c97af835, f2172add, shot by `howscan/maps/` |
+| Supreme before and after 2025; how high the lifts hang | Alta's own story (alta.com/stories/supreme-realignment), the Salt Lake Tribune of April 3, 2025 (212 trees); `storm-maps`, `make/lifts/README.md`. The 313 trees within 30 feet are the live tree list against the line 4802,1492 to 6154,2156 |
+| Dated pictures of our map in it | the live page itself at storm-maps eed6e40d, a4031150, a7545ab9, 9709160f, c97af835, 6b944386, shot by `howscan/maps/` |
 | The bush jump at Copper | `howscan/copper/` |
 | Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
 

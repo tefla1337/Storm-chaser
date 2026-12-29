@@ -293,7 +293,7 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
     const top = (x, y) => (Math.abs(x) < HALF - 1 && Math.abs(y) < HALF - 1 ? height(x, y) : wideAt(x, y)),
       Z = (z) => z - D.zb,
       on = (P, up) => P.map(([x, y]) => [...S(x, y), height(...S(x, y), D.gb) + up]),
-      /* Supreme as we had it until December 26: straight from the free map's line, laid on the snow */
+      /* Supreme from the free map's line, laid on the snow, as we had it until December 26. It is where the lift runs since 2025; `ropes` is the lift in the 2018 and 2023 scans */
       was = ribbon(on(Array.from({ length: 41 }, (_, i) => [5800 + i * 5, 1979 + (6 + i * 5) * 0.4917]), 1.2), 3),
       ropes = D.rope.map((R) => ribbon(R.map(([x, y, z]) => [...S(x, y), Z(z)]), 1.3)),
       posts = [7, 9, 11].map((i) => {

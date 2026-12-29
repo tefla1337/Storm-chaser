@@ -14,7 +14,7 @@ The square. Work in an empty folder with a folder `db/` in it (`PYTHONPATH=<here
 
 The pictures of the map. In `maps/`: `srv.js 8160` serves any past version of the page, `all.sh` shoots each one (`shoot.js`), `fly.js` the flight in.
 All from map 5845.53, 1984.92, 3,111.95 m up, looking at 5901, 2048, 3,106 m, 38 degrees; `HOME` in `howmap.js` is the same camera, so they line up.
-The black skies of the first two were cut out. `map-flight.mp4`: frames 12 to 83 of `fly.js`, 20 a second (ffmpeg, x264, crf 29).
+The black skies of the first two were cut out. `map-flight.mp4`: `f012` to `f083` of `fly.js`, 20 a second (ffmpeg, x264, crf 29). Shoot it and `map-now.webp` again when the live map changes there.
 
 `step-N.webp` (shown where a browser has no 3D) are screenshots of the finished scene, one for each card that isn't a picture already.
 `copper/`: the bush jump further down that page (`pose.py`, where the helmet was; `bush.py`, the slice), on `fetch1.py copper 0 1120 1760 3320 3960 sierra.npy`.
