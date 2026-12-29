@@ -188,7 +188,7 @@ function matrix() {
       n = x.v == null ? 0 : x.src === "ours" ? x.v : Math.round(x.v);
     if (x.v == null)
       return `<span class="mc odd" data-tip="${esc(tip)}">${x.wet == null ? "" : `<i style="--h:${Math.round(x.wet)}%"></i>${x.wet >= 15 ? `<small>${Math.round(x.wet)}%</small>` : ""}`}</span>`;
-    return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}">${n || x.src === "fell" ? `${g(n)}<u>"</u>` : ""}</span>`;
+    return `<span class="mc ${look(x)} ${n && x.src !== "fell" ? stepOfSnow(n) : "s0"}" data-tip="${esc(tip)}">${g(n)}<u>"</u></span>`;
   };
   /* The mornings past the end of NBM in a word, and what is behind it opened under the mountain's row by a tap, never a box floating over it (Aybars, Dec 27 2026: no inches in Colorado,
      "just keeping it descriptive"; Alta and Jackson keep each morning's inches under the word). Real buttons, since an iPhone may pass on no tap from a plain box. Returns [the box, what it opens] */
@@ -462,6 +462,7 @@ function trip(x, i) {
   return `<section class="band trips" id="choice${i || ""}"><div class="on">${x.call ? `<span class="sign ${x.call}">${x.call}</span>` : `<span class="sign none">Open</span>`}<div><h2>${x.call === "SKIP" ? "Still being weighed" : "The chase on the table"}: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}</p></div></div>
   <div class="take cols">${(x.call === "SKIP" ? [tidy(x.text), ...x.take] : x.take).map((p) => `<p>${inline(cap(p))}</p>`).join("")}${x.decide ? `<p><b>${inline(cap(x.decide))}</b></p>` : ""}</div>
   <div class="pick2">${x.sites.map(side).join("")}</div><p class="small">The last day is the one after the trip, in case the good one is then. ${GRIDKEY}</p>
+  ${typeof STORY === "undefined" ? "" : STORY.held(away, x)}
   ${away.length ? `<div class="block"><h3 class="big3">Where our number comes from</h3><div class="pick2 why">${away.map((c) => gap(c, parts, from, x.last)).join("")}</div></div>` : ""}
   ${away.length ? colorado(from, x.last) : ""}
   ${seasons(x)}</section>`;
@@ -865,6 +866,7 @@ function runNote(t) {
 function ens(id) {
   let run = 0,
     only = "",
+    own = store.get("own") === "1", // each place on a scale of its own, or both on one
     upto = null; // the step the spread is shown at; null is the end of the run
   const paint = () => {
     const el = $("#ens");
@@ -891,9 +893,9 @@ function ens(id) {
   ${each((c, name) => `<h3 class="place">${name}</h3><p class="lands"><span><b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b> likely by ${wd(last)}, ${md(last)}</span><span><b>${Math.round(P.all(t, c, P.LAST))}"</b> average</span><span><b>${P.r.places[c].usual}"</b> a normal 15 winter days</span></p><div class="seen"><h4>What stands out</h4><p>${P.notice(t, c, span)}</p>${warmStorms(t, c, STORMS)}</div><h4 class="cap">Each model's 15-day total at ${name}</h4>${P.bars(t, c, ...span)}`)}
   <div class="made"><h3>How these inches are made</h3><dl><dt>One number for the models</dt><dd>It's the European and American ensembles averaged, each counting the same. In past storms the European came about a tenth closer 3 to 5 days out, mostly in Colorado. At Alta neither was shown to be closer, so I don't favor one.</dd><dt>The AI ensemble</dt><dd>It's shown but not averaged in. It's too new for the past winters we test on.</dd><dt>Why the Total snow map differs</dt><dd>Here the models' water is raised to what the stakes at Alta and Rendezvous Bowl catch, then turned into snow with the University of Utah's ratio. The Total snow map uses the model's own water and Kuchera's ratio.</dd></dl></div>
   <h2>How much, morning by morning</h2><p class="sub">New snow on each morning's report, European and American averaged, with the possible range under it.</p>${each((c, name) => `<h3 class="place">${name}<small>${Math.round(P.all(t, c, P.LAST))}" in all</small></h3>${P.boxes(t, c)}`)}
-  <h2>How it adds up</h2><p class="sub">The lines are the running total. The curve under them shows how the members are spread on the morning you pick: tall where many agree, wide where they don't.</p><div class="chips only">${["", ...P.names].map((n) => `<button class="chip" data-only="${n}" aria-pressed="${n === only}">${n ? `<i style="background:${P.COLOR[n]}"></i>${n}, every member` : "Average of each"}</button>`).join("")}</div>
+  <h2>How it adds up</h2><p class="sub">The lines are the running total. The curve under them shows how the members are spread on the morning you pick: tall where many agree, wide where they don't.</p><div class="chips only">${["", ...P.names].map((n) => `<button class="chip" data-only="${n}" aria-pressed="${n === only}">${n ? `<i style="background:${P.COLOR[n]}"></i>${n}, every member` : "Average of each"}</button>`).join("")}</div><div class="chips only scale2" role="group" aria-label="Scale"><button class="chip" data-own="0" aria-pressed="${!own}">Same scale for both</button><button class="chip" data-own="1" aria-pressed="${own}">Fit each place</button></div>
   <label class="play upto"><span>Spread by ${wd(till)}, ${md(till)}</span><input type="range" min="0" max="${stops.length - 1}" value="${stops.indexOf(to)}" aria-label="The morning the spread is shown for"></label>
-  ${each((c, name) => `<h3 class="place">${name}</h3><h4 class="cap">Running total${only ? `, the ${only}'s ${P.r.members[only]} members` : ""}</h4><div data-add="${c}">${P.adding(t, c, only, to)}</div><h4 class="cap">Where ${only ? "they" : "the members"} stand by <span class="till">${wd(till)}, ${md(till)}</span></h4><div data-spread="${c}">${P.spread(t, c, only, to)}</div>${P.trends(t, c)}`)}`;
+  ${each((c, name) => `<h3 class="place">${name}</h3><h4 class="cap">Running total${only ? `, the ${only}'s ${P.r.members[only]} members` : ""}</h4><div data-add="${c}">${P.adding(t, c, only, to, own)}</div><h4 class="cap">Where ${only ? "they" : "the members"} stand by <span class="till">${wd(till)}, ${md(till)}</span></h4><div data-spread="${c}">${P.spread(t, c, only, to, own)}</div>${P.trends(t, c)}`)}`;
       const slide = el.querySelector(".upto input");
       slide.oninput = () => {
         const v = stops[slide.value],
@@ -901,12 +903,24 @@ function ens(id) {
         upto = v === P.LAST ? null : v;
         el.querySelector(".upto span").textContent = `Spread by ${wd(d)}, ${md(d)}`;
         el.querySelectorAll(".till").forEach((x) => (x.textContent = `${wd(d)}, ${md(d)}`));
-        el.querySelectorAll("[data-add]").forEach((x) => (x.innerHTML = P.adding(t, x.dataset.add, only, v)));
-        el.querySelectorAll("[data-spread]").forEach((x) => (x.innerHTML = P.spread(t, x.dataset.spread, only, v)));
+        el.querySelectorAll("[data-add]").forEach((x) => (x.innerHTML = P.adding(t, x.dataset.add, only, v, own)));
+        el.querySelectorAll("[data-spread]").forEach((x) => (x.innerHTML = P.spread(t, x.dataset.spread, only, v, own)));
       };
       const rb = el.querySelector(".readbar");
       if (rb) rb.ontoggle = () => store.set("read", rb.open ? "open" : "shut");
       el.querySelector(".how").ontoggle = (e) => store.set("how", e.target.open ? "open" : "shut");
+      el.querySelectorAll("[data-own]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const y = b.getBoundingClientRect().top;
+            own = b.dataset.own === "1";
+            store.set("own", own ? "1" : "");
+            paint();
+            const same = el.querySelector(`[data-own="${b.dataset.own}"]`);
+            scrollBy(0, same.getBoundingClientRect().top - y);
+            same.focus({ preventScroll: true });
+          }),
+      );
       el.querySelectorAll("[data-only]").forEach(
         (b) =>
           (b.onclick = () => {
