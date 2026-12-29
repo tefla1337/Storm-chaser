@@ -96,10 +96,29 @@ def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
     faces = re.findall(r"url\(([^)]+)\)", (d / "v2-fonts.css").read_text())
     names = re.search(r'\["(400[^\]]+)\]\.map', live)[1].replace('"', "").split(", ")
     assert {f"assets/barlow-{n}.woff2" for n in names} == {f.strip("\"'") for f in faces} and all((d / f.strip("\"'")).exists() for f in faces)
+    ours = re.findall(r'url\("([^"]+)"\)', (d / "v2-type.css").read_text())                    # the page's own two, and what no signal needs of them
+    assert len(ours) == 2 and all((d / f).exists() and f'"{f}"' in live for f in ours) and page.index("v2-look.css") < page.index("v2-type.css")
     for n in ("assets/outline.json", "assets/normal500.json", "season.json", "alta.json", "skiday.json"):
         assert n in live and (d / n).exists(), n
     for k in ("wide", "near", "colorado", "utah", "wyoming"):
         assert all((d / f"assets/terrain-{k}-{t}.webp").exists() for t in ("night", "shade"))
+
+
+def test_home_headline_long_or_short():
+    """One statement is set largest and the rest goes under it; a long one steps down; a date's full stop is no end of a sentence."""
+    pick = lambda f, a: re.search(rf"^const {a} = (?:.*;$|[\s\S]*?^}};)", (ROOT / "v2" / f).read_text(encoding="utf-8"), re.M)[0]  # noqa: E731
+    code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headline") + """
+      const say = (h, overall) => ((D = { overview: { headline: h, overall } }), headline());
+      console.log(JSON.stringify([say("Dense snow for Utah Wednesday. California gets more."), say("Quiet week, powder next weekend"), say("Snow from Jan. 2 to Jan. 4 in Utah. Then dry."),
+        say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go.")]));"""
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-600:]
+    a, b, c, two, three, none, empty, ask = json.loads(r.stdout)
+    assert a == '<h1>Dense snow for Utah Wednesday</h1><p class="x-more">California gets more.</p>' and b == "<h1>Quiet week, powder next weekend</h1>"
+    assert "Jan. 4 in Utah" in c.split("</h1>")[0] and 'class="len2"' in two and 'class="len3"' in three
+    assert none == "<h1>The opening</h1>" and empty == "<h1></h1>" and ask.startswith("<h1>Why wait?</h1>")
+    css = (ROOT / "v2" / "type.css").read_text(encoding="utf-8")
+    assert all(f"h1.{k} " in css for k in ("len2", "len3"))
 
 
 def test_a_mountain_with_a_picture_has_all_of_it():
