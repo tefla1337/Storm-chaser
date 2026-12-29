@@ -9,7 +9,7 @@ nothing personal, no scores that are set for a later date.
 
 | On the page | Source |
 |---|---|
-| A tests card `tNN` (all 48), and every chart on Forecast, Models and Ski days with a "Read December ..." date | `research/PLAN.md` §NN and the `research/backtest.md` section that names PLAN §NN; `t8` is batch 2 of the blind replay, `t11` is the airflow test (`storm-maps` branch, `make/`) |
+| A tests card `tNN` (all 49), and every chart on Forecast, Models and Ski days with a "Read December ..." date | `research/PLAN.md` §NN and the `research/backtest.md` section that names PLAN §NN; `t34b` is §34 too; `t8` is batch 2 of the blind replay, `t11` is the airflow test (`storm-maps` branch, `make/`) |
 | Ranges by distance | §16 |
 | Snow ratio curve, 798 readings | §24 |
 | East wind at Winter Park | §76, and `m22` in `pipeline/SCAN-NOTES.md` |
