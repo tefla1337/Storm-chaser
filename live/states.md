@@ -48,11 +48,11 @@ Wednesday, December 30 and Thursday are the pleasant ones on I-70, mostly sunny 
 
   If you'd rather take the chance, the trend is your side of it: the low has moved north in both ensembles over the last day, and Utah's own midday charts after 4 pm are the next look. If they bring the American members up toward the European, it would be at 16. If you booked Alta parking for those days, cancel it before 8 am on each one, since a no-show can cost $100.
 
-  **Second opinion: good, not a trip.** It's still good, not a trip, though it moved your way. Sunday looks better than yesterday: the cold half now comes in lighter, nearer 14 to 1 than 11, the cold is in by Saturday night, and Sunday is calm and partly sunny. Colorado slipped too. The weekend number didn't: we're at 13 for those reports, the European ensemble holds at 14 and the American fell from 14 to 10. You asked for 16 and Colorado worse, and got half. Thursday and Friday are still the mild foot, dense and gusty, with Friday softening by afternoon.
+  **Second opinion: yes, it's good.** It turned, and yes, it's good. I said I'd switch if the midday European backed Salt Lake's 15 inches, and the early read went that way, up about a seventh. That's a direction, not an amount yet. I trust the reason more: Salt Lake now sees Saturday's low crossing as an open wave instead of digging south, which is better for snow. We're still at 14, not your 16.
 
-  It still needs the Saturday low to stay over the Cottonwoods, the canyon to open Sunday after heavy snow on dense snow, and a drive home through that same low. At home, Steamboat has about 10 inches through Monday, cold, three hours away.
+  Sunday is the day, with cold, light snow on top, little wind, some sun. Saturday should get better as it goes. Thursday is warm and windy and Friday is deep but dense, so don't count on four good ones. It needs that track to hold and the canyon to open Sunday. Home is about 10 at Steamboat through Monday, with little before Sunday.
 
-  Salt Lake's forecast grid has about 15 inches for the weekend reports, more than the rest. If the midday European backs it, I'd turn. Otherwise I'm fairly sure; two good days, about one in three.
+  Alta gets this much several times most winters, so it's a good trip, not a rare one. If Utah's charts after 4 today have the European under 11 for the weekend reports, I'm back to no. I'm only fairly sure, and two good days is a little under even.
 
 ### Avalanche and roads
 - Avalanche (UAC, Salt Lake at Alta/Snowbird): moderate (2 of 5), valid Tue 12/29 6:11 am to Wed 12/30 6:11 am MT. Backcountry zone rating, not the ski area's. Problems: https://utahavalanchecenter.org/forecast/salt-lake. Wednesday's rating isn't out yet; it comes in the morning.

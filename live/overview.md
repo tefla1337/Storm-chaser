@@ -71,5 +71,5 @@ They agree less on the storm that matters. For Saturday the American has half of
 
 What I don't believe is the single European run, which gets Alta to 100". Much of that is three more big days from January 10 on, and its own members don't have them. They spread that snow over the whole week, which means a wet pattern, not a storm to circle.
 
-## Latest look (2026-12-29, 12:16 pm)
-Alta's New Year's storm is up to 17" from 14": NBM jumped and the American and European members came up. The January 2 storm holds at 13", and no call changed.
+## Latest look (2026-12-29, 1:32 pm)
+A fresh second opinion on the New Year's Alta trip now says yes, it's good, after the midday runs. No number or call moved.
