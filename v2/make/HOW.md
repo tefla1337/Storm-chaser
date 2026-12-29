@@ -1,6 +1,7 @@
 # "How it works": where each number comes from
 
-The section is ten pages: `#how` and nine chapters. `v2/how.js` draws, `v2/howtext.js` holds the words and numbers, `v2/how.css` the look.
+The section is ten pages: `#how` and nine chapters. `v2/how.js` draws the charts, `v2/howflow.js` holds the eight flow charts, `v2/howmap.js` the Copper story (`v2/how3d.js` draws it, `howscan/` made it),
+`v2/howtext.js` the words and numbers, `v2/how.css` the look. Each page is for anyone; "The workings" under it is for somebody who wants to check, and one switch opens them all.
 Friends of Aybars read it, so: averages only from the resorts' private daily history, nothing from behind another provider's sign-in,
 nothing personal, no scores that are set for a later date.
 
@@ -28,3 +29,26 @@ nothing personal, no scores that are set for a later date.
 
 **Pictures** (`assets/how-*.webp`): crops of our own maps, before and after, from the map work of Dec 26 to 28 2026. The four phone screens
 (`how-app-*`) come from `howshots.js` in this folder; take them again when the look changes.
+
+## The workings and the second round (Dec 29 2026)
+
+| On the page | Source |
+|---|---|
+| "One number, taken apart" (Alta, Dec 21) | `live/forecasts.csv`, the rows issued that day; the Weather Service sum from the stored grid; graded in the `obs` scorecard |
+| Odds, likely band | `pipeline/band_score.py` and its tests |
+| Range tables by lead and size | §16 and its follow-ups in `research/backtest.md` |
+| Snow ratio formula and the bend | §24, `pipeline/app_maps.py` |
+| Water multipliers | `research/PLAN.md` §45 and the 15-day chart's factors |
+| European against American by lead, by split; newest run and jumps; big-day table; three-day skill; map by winter | §14, §32, §17, §21, §33 in `research/backtest.md` |
+| Interval score, all tables on Grading | `obs` branch, `latest/scorecard.md`, Dec 28 2026 |
+| Good day definition, storm sizes, 215 days | §34 and its follow-up test |
+| Lookalikes: the match, the table | §60 |
+| Trip bar, 99% ranges | §35 |
+| Lifts, 240 days | §68. Alarm, 496 mornings: §81. Alta against Colorado, 399 cases: §63 |
+| Rocks and trees found in thinned scans | `storm-maps` branch, `make/` (thinning Alta's scan) and the ground notes in project files |
+| Laser rock method and its table | `storm-maps`, `make/look/cliffs/README.md` |
+| Snowbird and Idaho snow checks | `research/backtest.md`, the NASA flights; `make/look/RULE-gullies.md` |
+| The Copper story | `howscan/facts.py`, `howscan/pose.py` |
+| Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
+
+**Not on these pages:** anyone's name but the public forecasters', trip plans, the helmet video's picture (link only).
