@@ -93,7 +93,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .tdays i { font-style: normal; }
 @container (max-width: 47px) { .tdays i { display: none; } }
 /* the last day is often a sliver, up to the 5 am report: no number rather than half of one */
-@container (max-width: 40px) { .x-bars a > * { visibility: hidden; } } /* a storm on the last night has a sliver: no name rather than "M..." */
+@container (max-width: 40px) { .x-bars a > * { display: none; } } /* a storm on the last night has a sliver: no name rather than "M..." */
 @container (max-width: 9px) { .tdays b { visibility: hidden; } }
 @container (max-width: 13.5px) { .tdays .two b { visibility: hidden; } }
 
