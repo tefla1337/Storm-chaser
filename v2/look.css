@@ -425,7 +425,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .others .spot { position: static; transform: none; display: flex; align-items: baseline; gap: 10px; }
   .summit .others .spot.few { display: none; }
   .summit .others .spot.few.back { display: flex; }
-  .summit .others .spot b { background: none; padding: 0; font-size: 18px; min-width: 52px; text-align: left; white-space: nowrap; }
+  .summit .others .spot b { background: none; padding: 0; font-size: 18px; min-width: 52px; flex: none; text-align: left; white-space: nowrap; }
   .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; white-space: normal; text-align: left; text-shadow: none; }
   .summit .deck, .summit .deck .mapkey { display: contents; }
   .summit .x-tl { position: relative; order: 6; margin-top: 14px; padding: 0; gap: 12px; grid-template-columns: 60px minmax(0, 1fr); z-index: 1; }
@@ -517,7 +517,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }
-.mhead + .band .x-doors { display: none; } /* the photo has them on it */
+.mhead + .band .x-doors, .mhead + .x-here + .band .x-doors { display: none; } /* the photo has them on it */
 @media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) { .summit .spot:nth-of-type(2) { display: none !important; } }
 @media (max-width: 640px) { .same .md b { font-size: 12.5px; letter-spacing: -.02em; } }
 .map .when { font-variant-numeric: normal; } /* even-width figures also widen this font's comma */
@@ -666,3 +666,35 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .steady text { font: 700 14px/1 var(--face); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
 .steady text.d { font-weight: 450; font-size: 13px; fill: var(--dim); }
 .steady text.d[text-anchor="end"] { text-anchor: end; }
+
+/* ---- The call first, on a phone: go or not, the day, what would change it and when we decide, under the headline and under a mountain's name ---- */
+.x-rest, .x-here, .x-callrow .turn { display: none; }
+.x-callrow .whole { white-space: nowrap; }
+@media (max-width: 819px) {
+  .x-read .mast :is(.x-more, .looked, .x-jump) { display: none; }
+  .x-read .x-calls { order: -1; gap: 16px; }
+  .x-read .tops { gap: 14px; }
+  .x-callrow .turn { display: block; }
+  /* the sign beside the place and its days, the words under both at the full width: two lines fewer to a call */
+  .x-callrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px; align-items: center; }
+  .x-callrow > span:last-child { display: contents; }
+  .x-callrow :is(.why, small) { grid-column: 1 / -1; max-width: none; margin-top: 0; }
+  .x-callrow .sign { padding-block: 5px; margin-bottom: 2px; }
+  .x-read .mast { padding-bottom: 12px; margin-bottom: 14px; }
+  .x-rest { display: block; margin-bottom: 14px; }
+  .x-rest .looked { margin: 14px 0 0; }
+  .x-rest .x-jump { margin-block: 0; }
+}
+@media (max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px) {
+  .summit .x-here { order: 2; display: grid; margin: 12px 18px 2px; }
+  .mhead + .x-here { display: grid; margin: 16px 18px 0; }
+}
+.x-nocall { margin: 0; font-size: 17px; }
+/* the narrowest phones: the map's day and what it shows on two lines, and a trip's big number above its words */
+@media (max-width: 365px) {
+  .nowline { flex-wrap: wrap; }
+  .nowline span { text-align: left; }
+  .trips .big { flex-wrap: wrap; }
+  .trip .q b { font-size: 12.5px; letter-spacing: -.03em; }
+  .sr .facts, .sr .facts + .odds { grid-column: 1 / -1; }
+}

@@ -108,7 +108,7 @@ def test_everything_the_page_and_the_saved_copy_ask_for_is_there():
 def test_home_headline_long_or_short():
     """One statement is set largest and the rest goes under it; a long one steps down; a date's full stop is no end of a sentence."""
     pick = lambda f, a: re.search(rf"^const {a} = (?:.*;$|[\s\S]*?^}};)", (ROOT / "v2" / f).read_text(encoding="utf-8"), re.M)[0]  # noqa: E731
-    code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headline") + """
+    code = "const inline = (s) => s, opening = (s) => s; let D;" + pick("charts.js", "sentence") + pick("story.js", "bigLine") + pick("story.js", "headParts") + pick("story.js", "headline") + """
       const say = (h, overall) => ((D = { overview: { headline: h, overall } }), headline());
       console.log(JSON.stringify([say("Dense snow for Utah Wednesday. California gets more."), say("Quiet week, powder next weekend"), say("Snow from Jan. 2 to Jan. 4 in Utah. Then dry."),
         say("A ".repeat(40) + "end. B."), say("A ".repeat(60) + "end."), say("", "The opening."), say(undefined, undefined), say("Why wait? Go."), say("The U.S. model is wet. Utah waits."), say("Storm on Fri. and Sat. for Utah.")]));"""
@@ -300,6 +300,28 @@ def test_an_update_can_ask_for_every_map_and_chart_the_page_has():
     maps = re.findall(r"(\w+): \"", re.search(r"const MAPS = \{(.*?)\};", s)[1])
     charts = re.findall(r"^  (\w+): \(k", re.search(r"const CHARTS = \{(.*?)\n\};", s, re.S)[1], re.M)
     assert maps + charts and set(maps + charts) == set(app_data.SHOW), (maps, charts)
+
+
+def test_what_would_change_a_call():
+    """The call first on a phone: the sentence that says what would change it, wherever the update put it, never twice and never made up; and the biggest mornings."""
+    if not shutil.which("node"):
+        return
+    st, pg, ch = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("story.js", "pages.js", "charts.js"))
+    code = "const " + re.search(r"^const (sentence = [\s\S]*?^};)", ch, re.M)[1] + re.search(r"^const tidy = .*$", pg, re.M)[0] + "const g = String;" + st[st.index("const TURNS"):st.index("/* The call that covers one")] \
+        + pg[pg.index("function biggest("):pg.index("/* One number for one model at one place")] + """
+      const t = (text, take = [], said) => turns({ text, take }, said), m = (...v) => biggest(v.map((v, i) => ({ d: "d" + i, v }))), say = (...v) => saidBig(m(...v), String);
+      console.log(JSON.stringify([
+        t("I'd skip it. It would have to come back to about 16\\" at Alta. Cancel the parking."), t("No call yet; I decide Thursday."),
+        t("x.", ["**Second opinion: good, not a trip.** It skis well.", "Leaving Friday is better.", "A second cold morning would turn me. Tuesday shows it."]),
+        t("x.", ["**Second opinion: go.** It skis well.", "Friday is wind.", "The track is the one thing left. Tuesday shows it."]),
+        t("x.", ["I'd go.", "Wind Friday.", "What would change my mind is a warm Friday."]), t("I'd go if it slows down.", [], "I'd go if it slows down."),
+        m(5, 7, 2, 11), m(0, 5, 6), m(7, 7, 3), m(4, 4, 4), m(2, 1), m(0, 0), m(), say(0, 5, 6), say(7, 7), say(1, 9)]));"""
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-600:]
+    change, no, turn, third, mine, twice, *big = json.loads(r.stdout)
+    assert (change, no) == ('It would have to come back to about 16" at Alta.', "") and turn == "A second cold morning would turn me."
+    assert third == "The track is the one thing left." and mine == "What would change my mind is a warm Friday." and twice == ""
+    assert [[x["v"] for x in b] for b in big[:7]] == [[11], [5, 6], [7, 7], [], [2], [], []] and big[7:] == ['d1, 5", and d2, 6"', 'd0 and d1, 7" each', 'd1, 9"'], big
 
 
 def test_has_our_number_held():

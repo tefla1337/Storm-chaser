@@ -446,7 +446,7 @@ function top(c, was, ground) {
   GROUND = ground;
   return `<section class="summit" data-c="${c}" style="--foot:${P.foot}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(P.name || full(c))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div><div class="crests" aria-hidden="true"></div></div>
   <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(P.name || full(c))}</b><span></span><i class="ramp"></i></p>
-  <div class="cap"><h1>${esc(full(c)).replace(/\S+-\S+/g, `<span class="whole">$&</span>`)}</h1><p class="base">${ground}</p>${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
+  <div class="cap"><h1>${esc(full(c)).replace(/\S+-\S+/g, `<span class="whole">$&</span>`)}</h1><p class="base">${ground}</p>${window.STORY?.here(c) || ""}${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
 }
 const full = (c) => (c === "SMASS" ? "Aspen Highlands" : both(D.sites[c]));
 /* Another side of the same mountain: a new picture in the same frame, with the storm that was picked */
@@ -486,21 +486,25 @@ function saysAt(c, L, t, end) {
       const { slr } = quality(c, d);
       return slr ? ` ${slr <= SAYS.heavy ? "Heavy" : slr >= SAYS.fluffy ? "Fluffy" : "Medium"} snow, ${slr}:1.` : "";
     };
+  /* a morning's inches as the rest of the page has them (line() in pages.js), so that no two places on it disagree by a rounding */
+  const inches = (d) => {
+    const m = coming(c, d);
+    return m?.src === "ours" ? m.v : Math.round(got(d));
+  };
   if (t >= end) {
     const days = [];
-    for (const w of L) for (let d = w.first; d <= w.last; d = plus(d, 1)) days.push(d);
-    const most = Math.max(...days.map((d) => Math.round(got(d)))),
-      best = days.filter((d) => Math.round(got(d)) === most),
-      kinds = [...new Set(best.map(kind))];
-    return !most || best.length > 2 ? "" : `<b>Biggest morning${best.length > 1 ? "s" : ""}: ${best.map(fullDay).join(" and ")}, ${most}"${best.length > 1 ? " each" : ""}</b>${kinds.length > 1 ? "" : kinds[0]}`;
+    for (const w of L) for (let d = w.first; d <= w.last; d = plus(d, 1)) days.push({ d, v: inches(d) });
+    const best = biggest(days),
+      kinds = [...new Set(best.map((x) => kind(x.d)))];
+    return best.length ? `<b>Biggest morning${best.length > 1 ? "s" : ""}: ${saidBig(best, fullDay)}</b>${kinds.length > 1 ? "" : kinds[0]}` : "";
   }
   const today = mtDay(t - 5 * HOUR), // the day that began at 5 am
     next = plus(today, 1);
-  if (got(next) < 0.5) return `<b>${got(next) > 0.05 ? `Less than half an inch` : `No new snow`} for ${fullDay(next)}'s report</b>`;
+  if (inches(next) < 0.5) return `<b>${got(next) > 0.05 ? `Less than ${got(next) < 0.5 ? "half " : ""}an inch` : `No new snow`} for ${fullDay(next)}'s report</b>`;
   const five = (v) => Math.round(v / 5) * 5,
     wind = quality(c, today).wind,
     calmer = L.flatMap((w) => (w.wind || []).map((x, i) => [w.T[i], x?.mph])).find(([at, v]) => v != null && at > at5(today) + 6 * HOUR && at < at5(next) && five(v) <= wind * 0.65);
-  return `<b>${whole(got(next))}" for ${fullDay(next)}'s report</b>${kind(next)}${wind == null ? "" : ` Wind up top near ${wind} mph at 11 AM${calmer ? `, down to about ${five(calmer[1])} by ${mt(new Date(calmer[0]), { hour: "numeric" })}` : ""}.`}`;
+  return `<b>${g(inches(next))}" for ${fullDay(next)}'s report</b>${kind(next)}${wind == null ? "" : ` Wind up top near ${wind} mph at 11 AM${calmer ? `, down to about ${five(calmer[1])} by ${mt(new Date(calmer[0]), { hour: "numeric" })}` : ""}.`}`;
 }
 /* The live map sits behind the picture, at the picture's own angle, and starts loading as soon as the page is still, so switching is only a fade.
    On a phone or with data saving on it waits for the tap (about 22 MB). ask() gives the inches to show; stop() stills the storm. */
