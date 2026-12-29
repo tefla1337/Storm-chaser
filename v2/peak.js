@@ -386,7 +386,7 @@ function placeLifts(box, lifts) {
     low = tall() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
   /* amounts that would print over one another: the ones a phone keeps come first, and each takes the nearest free place, never far from its own. One with none waits for a larger screen; a phone has it in the list below */
   const kept = [...box.querySelectorAll(flat() ? ".to3d button, .deck > *" : small() ? ".to3d button" : ".to3d > *")].map((x) => x.getBoundingClientRect()).filter((r) => r.width), // on a phone held sideways the player lies over the picture
-    hits = (r, dx, dy) => kept.some((q) => r.left + dx < q.right && r.right + dx > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top) || r.left + dx < 3 || r.right + dx > innerWidth - 3;
+    hits = (r, dx, dy) => kept.some((q) => r.left + dx < q.right + 2 && r.right + dx > q.left - 2 && r.top + dy < q.bottom + 1 && r.bottom + dy > q.top - 1) || r.left + dx < 3 || r.right + dx > innerWidth - 3;
   for (const e of [...view.querySelectorAll(".spot.few"), ...view.querySelectorAll(".spot:not(.few)")]) {
     e.style.translate = "";
     const R = [...e.children].map((x) => x.getBoundingClientRect()).filter((r) => r.width),
@@ -811,7 +811,7 @@ function roomFor(box) {
     if (!box.isConnected || small()) return;
     if (wide !== innerWidth) ((wide = innerWidth), (most = 0));
     const need = cap.offsetTop + cap.offsetHeight + deck.offsetHeight + 30;
-    if (need > most) box.style.setProperty("--need", `${(most = need)}px`);
+    if (need > most) requestAnimationFrame(() => box.style.setProperty("--need", `${most}px`), (most = need)); // a frame later: Safari logs an error when one observer's change wakes another
   });
   see.observe(cap);
   see.observe(deck);
