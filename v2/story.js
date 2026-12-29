@@ -376,7 +376,7 @@ const caseHome = () =>
     .map((x, i) => `<section class="band x-case" id="case${i || ""}"><h2>Still being weighed: ${esc(x.where)}</h2><p class="sub">${esc(x.when)}${x.call ? `. Our call is ${x.call}` : ""}.${decideWord(x) ? ` ${esc(decideWord(x).replace(/[.]?$/, "."))}` : ""}</p><div class="take cols">${x.take.map((p) => `<p>${inline(cap(p))}</p>`).join("")}</div><p class="row"><a class="btn" href="#choice${i || ""}">The numbers behind it, morning by morning</a></p></section>`)
     .join("");
 /* A page's own line, as large as its length allows (type.css): one statement, up to 60 characters, is set largest; longer ones step down. */
-const bigLine = (s) => `<h1${s.length > 95 ? ' class="longer"' : s.length > 60 ? ' class="long"' : ""}>${inline(s)}</h1>`;
+const bigLine = (s) => `<h1${s.length > 95 ? ' class="len3"' : s.length > 60 ? ' class="len2"' : ""}>${inline(s)}</h1>`;
 /* Home's: the headline's first sentence, large and without its full stop, and whatever follows it at reading size below. */
 const headline = () => {
   const all = D.overview.headline || opening(D.overview.overall) || "",
@@ -902,7 +902,7 @@ function storyHome() {
   CLOCK.max = lastOurs();
   CLOCK.t = CLOCK.min;
   const C = (TOLD = chapters());
-  return `<section class="x-read"><div class="mast">${oldWords()}${looked()}${headline()}<div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div></div>
+  return `<section class="x-read"><div class="mast">${oldWords()}${headline()}<div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div>${looked()}</div>
   <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame x-solo"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div><div class="x-duo" hidden></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
   <div class="tale">${deckHtml(C)}<p class="small x-whose">${WHOSE()}</p></div></section>
