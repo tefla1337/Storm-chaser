@@ -1211,47 +1211,124 @@ function reportCard(G) {
     .join("")}<tbody class="sum"><tr><td>Average miss</td><td></td><td class="n"><b>${say(off(G, "ml"))}</b></td>${sum.map((s) => `<td class="n"><b>${s.them == null ? "–" : say(s.them)}</b></td>`).join("")}</tr><tr><td>Ours, same storms</td><td></td><td></td>${sum.map((s) => `<td class="n">${s.us == null ? "–" : say(s.us)}</td>`).join("")}</tr><tr><td>Storms compared</td><td></td><td class="n">${G.length}</td>${sum.map((s) => `<td class="n">${s.L.length}</td>`).join("")}</tr></tbody></table></div>
   <p class="small">Everyone's last number from before the storm began, against the stake's report. The closest one in each row is shaded, with any other within half an inch of it. ${G.some((x) => last(x).far && last(x).nbm != null) ? "A star means NBM was still being read a few miles from the resort, so it's shown but not counted. " : ""}European and American are the University of Utah's charts as that morning's update read them; in Colorado those are for the nearest pass, not the resort. A dash means no separate number was written down for it.</p></section>`;
 }
-/* One storm at one mountain, on a real calendar: our number and range each day we wrote it, what the models had the same day, and after the storm began, what the
-   stake reported, building up a morning at a time. Under it, what moved us. */
+/* A smooth line through points that never swings past them (monotone cubic), as the part of a path after its first point. */
+function smooth(P) {
+  const n = P.length,
+    d = P.slice(1).map((p, i) => (p[1] - P[i][1]) / (p[0] - P[i][0])),
+    m = P.map((_, i) => (!i ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
+  return P.slice(1)
+    .map((p, i) => {
+      const a = P[i],
+        h = (p[0] - a[0]) / 3;
+      return `C${a[0] + h} ${a[1] + m[i] * h} ${p[0] - h} ${p[1] - m[i + 1] * h} ${p[0]} ${p[1]}`;
+    })
+    .join("");
+}
+/* One storm at one mountain, read left to right: our number and range each day we wrote it, the models on the same days, one column naming every line, then a snow
+   stake with what it reported piled up a morning at a time. The white line is what fell, back across the forecast. Under it, what moved us.
+   Tall figures are only ours and what fell; every other word is one size. (Aybars, Dec 29 2026) */
 function closing(x) {
-  const id = `cl-${x.site}-${x.first}`;
+  const id = `cl-${x.site}-${x.first}`,
+    has = (k, m) => k[m] != null && !(m === "nbm" && k.far); // NBM read a few miles away is in the tip, not a line
   const draw = () => {
     const el = document.getElementById(id);
     if (!el) return;
     const C = x.calls,
-      W = Math.max(290, el.clientWidth),
-      H = 250,
-      [L, T, B, R] = [34, 26, 40, 12],
-      from = C[0].day,
-      span = Math.round((day(x.last) - day(from)) / 864e5),
-      top = topOf(Math.max(...C.flatMap((k) => [k.hi, ...RIVALS.map(([m]) => k[m] || 0)]), x.got)),
-      X = (d) => L + 10 + ((W - L - R - 34) * Math.round((day(d) - day(from)) / 864e5)) / span,
-      Y = (v) => T + (H - T - B) * (1 - v / top),
-      gap = X(plus(from, 1)) - X(from),
+      n = C.length,
       last = C.at(-1),
-      edge = (X(last.day) + X(x.first)) / 2,
-      poly = [...C.map((k) => `${X(k.day)},${Y(k.hi)}`), ...[...C].reverse().map((k) => `${X(k.day)},${Y(k.lo)}`)].join(" "),
-      sums = Object.keys(x.days).reduce((a, d) => [...a, [d, (a.at(-1)?.[1] || 0) + x.days[d]]], []),
-      wide = Math.max(8, Math.min(26, gap * 0.6)),
-      others = RIVALS.map(([m, n, c]) => [n, c, C.filter((k) => k[m] != null && !(m === "nbm" && k.far)).map((k) => [k.day, k[m]])]).filter(([, , v]) => v.length > 1),
-      all = [...C.map((k) => k.day), ...Object.keys(x.days)],
-      each = Math.ceil(30 / gap),
-      ruled = C.length > 1 && X(last.day) - X(from) > 90, // room for the last range's line as well as the first
-      told = (i) => !i || C[i].ml !== C[i - 1].ml, // the number is written where it changed
-      /* the ends' own numbers stand beside that line: 1 right of it, 2 left of it. The last one goes right when the one before it is written too, and under our line where that comes down to it */
-      end = (i) => (!i ? 1 : !ruled || i < C.length - 1 ? 0 : told(i - 1) ? 1 : 2),
-      span2 = (k, d, where) => `<g><line x1="${X(d)}" x2="${X(d)}" y1="${Y(k.hi)}" y2="${Y(k.lo)}" stroke="var(--ink)" stroke-width="1.5"/>${[k.hi, k.lo].map((v) => `<text x="${X(d) + (where === "start" ? 5 : -5)}" y="${Y(v) + (v === k.hi ? -5 : 15)}" text-anchor="${where}" class="r">${g(v)}"</text>`).join("")}</g>`;
+      W = Math.max(270, el.clientWidth),
+      tiny = W < 520, // a phone
+      wide = W >= 800,
+      most = Math.max(x.got, ...C.flatMap((k) => [k.hi, ...RIVALS.map(([m]) => (has(k, m) ? k[m] : 0))])),
+      st = [1, 2, 3, 4, 5, 6, 10, 20].find((s) => most / s <= 6.2) || 30,
+      top = Math.max(1, Math.ceil(most / st)) * st,
+      tall = tiny ? 250 : wide ? 330 : 290,
+      size = tiny ? 42 : wide ? 62 : 54, // of what fell, which stands on the snow: a storm near the top of the stake needs room above it
+      T = Math.max(26, size * 0.85 + 12 - tall * (1 - x.got / top)),
+      B = T + tall,
+      H = B + 80,
+      Y = (v) => B - (tall * v) / top,
+      yF = Y(x.got),
+      /* the stake, and the snow from foot to foot around it */
+      pole = tiny ? 24 : 30,
+      side = tiny ? 88 : Math.max(120, Math.min(200, W * 0.2)),
+      px = W - side - pole / 2,
+      x0 = W - side * 1.37,
+      q = (t) => x0 + (W - x0) * t,
+      /* the forecast's own part, a slot a day */
+      L = wide ? 66 : 0,
+      E = x0 + 10 - (tiny ? 84 : wide ? 196 : 174),
+      at = (d) => Math.round((day(d) - day(C[0].day)) / 864e5),
+      slots = at(last.day) + 1,
+      gap = (E - L) / slots,
+      X = (k) => L + gap * (at(k.day) + 0.5),
+      long = Math.max(3, ...C.map((k) => g(k.ml).length + 1)), // signs in our longest number: a sign is about 0.41 of its size wide
+      each = Math.ceil((long * 6.6) / gap),
+      told = C.filter((k) => (slots - 1 - at(k.day)) % each === 0), // a long run of days: every other date, or every third
+      fs = Math.round(Math.min(tiny ? 18 : 28, (gap * each * 2.1) / long)),
+      line = (f) => C.map((k) => [X(k), Y(f(k))]),
+      path = (P) => `M${P[0]}${smooth(P)}`,
+      dates = days2(x.first, x.last);
+    const hi = line((k) => k.hi),
+      lo = line((k) => k.lo).reverse(),
+      us = line((k) => k.ml),
+      them = RIVALS.map(([m, name, c]) => ({ m, name, c, K: C.filter((k) => has(k, m)) })).filter((r) => r.K.length);
+    /* the names and last numbers: one column, each clear of the next and of the white line */
+    const col = [
+        ...them.map((r) => ({ c: r.c, t: tiny ? { "Weather Service": "NWS", European: "Euro", American: "Amer." }[r.name] || r.name : r.name, k: r.K.at(-1), v: r.K.at(-1)[r.m], s: "n" })),
+        { c: "var(--hot)", t: tiny ? "Ours" : "We said", k: last, v: last.ml, s: "o" },
+        { c: "var(--soft)", t: tiny ? "High" : "Our high", k: last, v: last.hi, s: "" },
+        { c: "var(--soft)", t: tiny ? "Low" : "Our low", k: last, v: last.lo, s: "" },
+      ]
+        .map((r) => ({ ...r, p: Y(r.v) }))
+        .sort((a, b) => a.p - b.p || (a.s === "o" ? -1 : 1)),
+      settle = (R, from, to) => {
+        R.forEach((r, i) => (r.y = Math.max(r.p, i ? R[i - 1].y + 20 : from)));
+        for (let i = R.length - 1; i >= 0; i--) R[i].y = Math.min(R[i].y, i < R.length - 1 ? R[i + 1].y - 20 : to);
+      };
+    settle(col.filter((r) => r.v >= x.got), T - 6, yF - 13);
+    settle(col.filter((r) => r.v < x.got), yF + 13, B - 3);
+    const a = E + (tiny ? 14 : wide ? 26 : 20),
+      inch = (r) => `${r.s === "n" ? Math.round(r.v) : g(r.v)}"`,
+      names = col
+        .map(
+          (r) => `<path d="M${X(r.k)} ${r.p}H${Math.max(X(r.k), E + 2)}L${a - 7} ${r.y}H${a - 3}" fill="none" stroke="${r.c}" stroke-width="1.5" stroke-linejoin="round"/><text x="${a + 1}" y="${r.y + 5}" class="${r.s}">${r.t}${tiny ? ` ${inch(r)}` : ""}</text>${tiny ? "" : `<text x="${x0 - 4}" y="${r.y + 5}" text-anchor="end" class="${r.s}">${inch(r)}</text>`}`
+        )
+        .join("");
+    /* the stake's marks, numbered only where the snow leaves them in sight */
+    const small = st / (st % 3 === 0 ? 3 : st % 5 === 0 ? 5 : st % 4 === 0 ? 4 : 2),
+      marks = Array.from({ length: Math.round(top / small) }, (_, i) => (i + 1) * small)
+        .map((v) => {
+          const big = Math.abs(v / st - Math.round(v / st)) < 0.01;
+          return `<line x1="${big ? px : px + pole - 8}" x2="${px + pole}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rust)" stroke-width="1.5"/>${big && Y(v) + 17 < yF ? `<text x="${px + pole / 2}" y="${Y(v) + 16}" text-anchor="middle" class="f dk">${g(v)}</text>` : ""}`;
+        })
+        .join("");
+    /* the snow: a layer for each morning that reported some, the newest on top */
+    let sum = 0;
+    const snow = Object.entries(x.days)
+      .filter(([, v]) => v > 0)
+      .map(([d, v]) => ({ d, v, a: sum, b: (sum += v) }));
+    const drift = [...snow]
+        .reverse()
+        .map(({ b }, i) => {
+          const y = Y(b);
+          return `<path d="M${q(0)} ${B}C${q(0.13)} ${B} ${q(0.12)} ${y + 3} ${q(0.27)} ${y}C${q(0.42)} ${y - 3} ${q(0.55)} ${y + 1} ${q(0.68)} ${y + 5}C${q(0.86)} ${y + 11} ${q(0.87)} ${B} ${q(1)} ${B}Z" fill="${i % 2 ? "#dfcbbd" : "var(--ink)"}"/>`;
+        })
+        .join(""),
+      layers = snow.map((z) => (Y(z.a) - Y(z.b) >= 20 ? `<text x="${q(0.5)}" y="${(Y(z.a) + Y(z.b)) / 2 + 7}" text-anchor="middle" class="n dk">${wd(z.d)} ${g(z.v)}"</text>` : "")).join("");
     el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${C.map((k) => `${md(k.day)}: ${g(k.ml)} inches, ${g(k.lo)} to ${g(k.hi)}`).join("; ")}. What fell: ${g(x.got)} inches">
-  <rect x="${edge}" y="${T - 10}" width="${W - R - edge}" height="${H - T - B + 10}" fill="color-mix(in srgb, var(--ink) 5%, transparent)"/><text x="${edge + 6}" y="${T + 5}" class="d">The storm</text>
-  ${[0, top / 2, top].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${g(v)}"</text>`).join("")}
-  <polygon points="${poly}" fill="var(--soft)" opacity=".6"/>
-  ${others.map(([, c, v]) => `<polyline points="${v.map(([d, y]) => `${X(d)},${Y(y)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="1.75" stroke-dasharray="4 3"/>`).join("")}
-  ${span2(C[0], from, "start")}${ruled ? span2(last, last.day, "end") : ""}
-  <polyline points="${C.map((k) => `${X(k.day)},${Y(k.ml)}`).join(" ")}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>
-  ${C.map((k, i) => `<circle cx="${X(k.day)}" cy="${Y(k.ml)}" r="4" fill="var(--hot)" stroke="var(--bg)" stroke-width="1.5"/>${told(i) || (i === C.length - 1 && !told(i - 1)) ? `<text x="${X(k.day) + [0, 7, -7][end(i)]}" y="${Y(k.ml) + ((!i ? C[1]?.ml > k.ml : end(i) === 2 && C[i - 1].ml > k.ml) ? 20 : -10)}" text-anchor="${["middle", "start", "end"][end(i)]}" class="o">${g(k.ml)}"</text>` : ""}`).join("")}
-  ${sums.map(([d, v], i) => `<rect x="${X(d) - wide / 2}" y="${Y(v)}" width="${wide}" height="${Y(0) - Y(v)}" rx="2" fill="var(--ink)" opacity="${i === sums.length - 1 ? 1 : 0.45}"/>${i === sums.length - 1 || gap > 26 ? `<text x="${X(d)}" y="${Y(v) - 6}" text-anchor="middle" class="v">${g(v)}"</text>` : ""}`).join("")}
-  ${all.map((d, i) => (i % each && i !== all.length - 1 ? "" : `<text x="${X(d)}" y="${H - 22}" text-anchor="middle"${weekend(d) ? ' class="v"' : ""}>${wd(d)[0]}</text><text x="${X(d)}" y="${H - 7}" text-anchor="middle"${weekend(d) ? ' class="v"' : ""}>${num(d)}</text>`)).join("")}
-  ${C.map((k) => `<rect x="${X(k.day) - gap / 2}" y="0" width="${gap}" height="${H}" fill="transparent" data-tip="${esc(`<b>${wd(k.day)} ${md(k.day)}'s update</b>Ours: ${g(k.ml)}", range ${g(k.lo)} to ${g(k.hi)}"<br>${RIVALS.filter(([m]) => k[m] != null).map(([m, n]) => `${n}: ${g(Math.round(k[m]))}"${m === "nbm" && k.far ? " (a few miles away)" : ""}`).join("<br>")}`)}"/>`).join("")}</svg>${others.length ? `<p class="mini">${others.map(([n, c]) => `<span><i style="border-color:${c}"></i>${n}</span>`).join("")}</p>` : ""}`;
+  ${Array.from({ length: Math.round(top / st) + 1 }, (_, i) => `<line x1="${L}" x2="${E}" y1="${Y(i * st)}" y2="${Y(i * st)}" stroke="var(--line)" opacity="${i ? 0.6 : 1}"/>`).join("")}
+  <path d="${path(hi)}L${lo[0]}${smooth(lo)}Z" fill="var(--soft)" opacity=".42"/>
+  <line x1="${L}" x2="${px}" y1="${yF}" y2="${yF}" stroke="var(--ink)" stroke-width="2"/>
+  ${them.map((r) => { const P = r.K.map((k) => [X(k), Y(k[r.m])]); return `<path d="${path(P)}" fill="none" stroke="${r.c}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${P.at(-1)[0]}" cy="${P.at(-1)[1]}" r="4.5" fill="${r.c}"/>`; }).join("")}
+  <path d="${path(us)}" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linecap="round"/><circle cx="${us.at(-1)[0]}" cy="${us.at(-1)[1]}" r="7" fill="var(--hot)"/>
+  ${names}
+  <line x1="${x0}" x2="${W}" y1="${B}" y2="${B}" stroke="var(--line)"/><rect x="${px}" y="${T - 12}" width="${pole}" height="${tall + 12}" rx="3" fill="#e9d3c4"/>${marks}${drift}${layers}
+  <text x="${px + pole + (tiny ? 5 : 9)}" y="${yF - 10}" class="f" style="font-size:${size}px">${g(x.got)}"</text>
+  <text x="${q(0.5)}" y="${B + 21}" text-anchor="middle">Fell</text><text x="${q(0.5)}" y="${B + 39}" text-anchor="middle">${dates}</text>
+  ${told.map((k) => `<text x="${X(k)}" y="${B + 21}" text-anchor="middle">${gap > 36 ? wd(k.day) : wd(k.day)[0]}</text><text x="${X(k)}" y="${B + 39}" text-anchor="middle">${num(k.day)}</text><text x="${Math.max(X(k), fs * 0.21 * (g(k.ml).length + 1))}" y="${B + 72}" text-anchor="middle" class="f o" style="font-size:${fs}px">${g(k.ml)}"</text>`).join("")}
+  <text x="${wide ? 0 : a + 1}" y="${B + 69}" class="o">${tiny ? "Ours" : "We said"}</text>
+  ${C.map((k) => `<rect x="${X(k) - gap / 2}" y="${T - 12}" width="${gap}" height="${H - T + 12}" fill="transparent" data-tip="${esc(`<b>${wd(k.day)} ${md(k.day)}'s update</b>Ours: ${g(k.ml)}", range ${g(k.lo)} to ${g(k.hi)}"<br>${RIVALS.filter(([m]) => k[m] != null).map(([m, n]) => `${n}: ${g(Math.round(k[m]))}"${m === "nbm" && k.far ? " (a few miles away)" : ""}`).join("<br>")}`)}"/>`).join("")}</svg>`;
   };
   setTimeout(draw);
   draws.push(draw);
@@ -1296,7 +1373,7 @@ function lookBack() {
       f = D.sites[c].fell;
     return `<a class="mr" href="#${MTN[c].slug}"><b>${esc(graded(c))}</b><small>${Math.round(dates.reduce((t, d) => t + (v[d] || 0), 0))}" since ${md(dates[0])}, ${depth(f)}</small></a>${dates.map((d) => `<span class="mc ours ${v[d] >= 0.5 ? stepOfSnow(v[d]) : "s0"}" data-tip="${esc(`<b>${esc(graded(c))}, ${wd(d)} ${md(d)}</b>${v[d] == null ? "No report read" : `${g(v[d])}" reported`}`)}">${v[d] >= 0.5 ? `${g(Math.round(v[d]))}<u>"</u>` : v[d] == null ? "?" : ""}</span>`).join("")}`;
   }).join("")}</div><p class="small" style="margin-top:12px">Alta is Collins, Jackson is Rendezvous Bowl, Steamboat is the summit. Empty: no new snow. A question mark: no report read.</p></section>
-  ${long.length ? `<section class="band panel"><h2>How the number moved as each storm got closer</h2><p class="sub">The solid line is our number each day we wrote it, and the shaded band is our range, with its low and high at both ends. Dashed lines are what the models said on the same days. Once the storm begins, the solid bars are what the stake had reported by each morning. The list under each one says which models had moved each time our number did.</p><div class="figs">${long.map(closing).join("")}</div></section>` : ""}
+  ${long.length ? `<section class="band panel"><h2>How the number moved as each storm got closer</h2><p class="sub">The thick orange line is our number each day we wrote it, inside our range, and the thin lines are what the models said on the same days. The snow around the stake is what it reported, a layer for each morning, and the white line carries that total back across the forecast. The list under each one says which models had moved each time our number did.</p><div class="figs">${long.map(closing).join("")}</div></section>` : ""}
   <section class="band two"><div><h2>Days on snow</h2>${
     S.skied.length
       ? S.skied.filter((x, i, a) => a.findLastIndex((y) => y.day === x.day && y.where === x.where) === i).map((x) => `<div class="says"><h3>${esc(D.sites[x.where]?.name || x.where)}<span>${wd(x.day)} ${md(x.day)}</span></h3><p>${x.worth ? `<b>${esc(x.worth)} of 5.</b> ` : ""}${esc(cap(x.note.split("; ").filter((s) => !/score|not given|overall|better than|side about/.test(s)).join(", ")))}.</p></div>`).join("")

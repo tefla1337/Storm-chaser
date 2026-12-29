@@ -446,9 +446,11 @@ nav.steps { border: 0; padding: 0; }
 #card .scroll { overflow-x: auto; margin: 14px 0; }
 .figs figure.cl p { margin: 6px 0 0; font-size: 16px; }
 .figs figure.cl svg { display: block; }
-.cl svg .v { font-weight: 700; } .cl svg .o { font-weight: 700; fill: var(--hot); } .cl svg .r { fill: var(--ink); font-weight: 600; } .cl svg .d { fill: var(--dim); }
-.figs figure.cl .mini { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; color: var(--dim); }
-.mini i { display: inline-block; width: 20px; border-top: 2px dashed; margin-right: 6px; vertical-align: middle; }
+.figs .cl svg text { font-size: 14.5px; fill: var(--dim); }
+.figs .cl svg .n { fill: var(--ink); font-weight: 650; }
+.figs .cl svg .f { font-family: var(--figure); font-weight: 800; fill: var(--ink); }
+.figs .cl svg .o { fill: var(--hot); } .figs .cl svg .o:not(.f) { font-weight: 650; }
+.figs .cl svg .dk { fill: var(--rust); } .figs .cl svg .f.dk { font-size: 16px; }
 .moved { margin: 8px 0 0; padding-left: 18px; font-size: 16px; }
 .moved li { margin: 0 0 5px; }
 .moved li b { font-weight: 700; } .moved em { font: 600 13px/1 var(--face); margin-left: 8px; padding: 2px 6px; border-radius: 3px; background: var(--soft); }

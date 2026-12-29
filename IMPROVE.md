@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [weight] **Look back draws a chart for every finished storm, and the list never ends (critic note, Claude, Dec 29 2026).** *Evidence:* nine storms from one week of Dec 2026 already make nine charts with their lists, each about 500 px tall or more, one under another on a phone. `lookBack()` keeps every storm with three or more numbers, so a full winter would be dozens.
+  *Proposal:* show the newest six, and the rest behind a picker by mountain, before February. (Claude, Dec 29)
 - [advocate] **The card's "When it falls" chart can name one mountain in its bars and another in its snow and wind chips (critic note, Claude, Dec 29 2026).** *Evidence:* the first update with story cards: the Jan 2–3 card drew bars for Alta and Steamboat, and under them chips for Alta and Jackson (`whenFig` takes the two places with the most snow, `kinds` always Alta and Jackson). Read on the live page.
   *Proposal:* show a chip only for a place that has bars, or add the missing place's name to the chart's title. It moves no number. (Claude, Dec 29)
 - [accuracy] **Two parts of one page can show the same number from two files, and nothing checks that they agree (critic note, Claude, Dec 29 2026).** *Evidence:* the count under a mountain's picture came from `bands.json` by raw shares, the table below it from the rounded half days in `app.json`. On the Dec 28 late update they were an inch apart on a storm's first big morning at four of seven stakes (Alta Dec 31: 4" in the picture, 5" in the table), and four reviews passed it, since each looked at one part.
