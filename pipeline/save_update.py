@@ -84,11 +84,11 @@ def looked(main, now, said):
     p.write_text(f"{text}\n\n## Latest look ({t:%Y-%m-%d}, {sf.clock(t)})\n{' '.join(said.split())}\n", encoding="utf-8")
 
 
-def still(old, new):
-    """Do two saved updates hold the same words, numbers, timing and calls? Words only mended between them are the same ones."""
+def still(old, new, mended=False):
+    """Do two saved updates hold the same words, numbers, timing and calls? mended: words put right between them pass as the same (for the app; brief_check.py wants every word looked at)."""
     moved = changes(old, new["calls"], new["decisions"], dt.date.fromisoformat(new["written"]))
     return old["written"] == new["written"] and old["timing"] == new["timing"] and not any(moved.values()) and (
-        same_words(old, new["overview"], new["states"], new["brief"]) or same_but_mended(old, new["overview"], new["brief"]))
+        same_words(old, new["overview"], new["states"], new["brief"]) or mended and same_but_mended(old, new["overview"], new["brief"]))
 
 
 def save(main, now, page, short=False):

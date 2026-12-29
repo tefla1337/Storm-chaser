@@ -213,7 +213,8 @@ def test_words_mended_after_the_save_are_still_that_update():
     assert not su.same_but_mended(save(pm=None), page, {"day": "2026-12-28"})                                  # the afternoon's words over the morning's What changed
     assert not su.same_but_mended(save(), page, {"day": "2026-12-29"}) and not su.same_but_mended(save(changed=None), page | {"changed": None}, {"day": "2026-12-28"})
     # a short update that moved nothing is quiet over them too, and after one that did, mended words are still its own
-    assert su.still(save(), save(long="a word put right")) and not su.still(save(), save(long="a word put right") | {"timing": {"CLN": []}})
+    put_right = save(long="a word put right")
+    assert su.still(save(), put_right, mended=True) and not su.still(save(), put_right) and not su.still(save(), put_right | {"timing": {"CLN": []}}, mended=True)
     assert su.same_but_mended(save() | {"short": "16:37"}, page, {"day": "2026-12-28"})
 
 

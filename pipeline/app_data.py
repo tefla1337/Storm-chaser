@@ -951,7 +951,7 @@ def updates(main, now, today, data, calls, m):
     and every kept update is then an earlier one. Words only mended since they were saved are still that update's."""
     bad = []
     got = [u for u in su.load(main, EARLIER + 4, bad, quiet=False) if when(u["at"]) <= now]
-    got = [u for u, before in zip(got, [*got[1:], None]) if not (u.get("short") and before and su.still(before, u))][:EARLIER + 1]     # one saved as if it had moved something, over words mended before it
+    got = [u for u, before in zip(got, [*got[1:], None]) if not (u.get("short") and before and su.still(before, u, mended=True))][:EARLIER + 1]     # one saved as if it had moved something, over words mended before it
     data["problems"] += [{"what": f"the kept update {x}", "why": "can't be read"} for x in bad]
     if not got or not data["brief"]:
         return None
