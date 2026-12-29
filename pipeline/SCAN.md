@@ -558,7 +558,7 @@ It makes no call and moves no logged number: where it differs from our own numbe
 - Gloss a term once ("a trough, the dip in the jet stream that carries storms") or leave it out.
 - Confidence in plain words with its reason: "fairly sure, because every model has it", not "medium confidence". Doubt about how much is not doubt that it snows: a storm every model has is "coming, amount open".
 - Say a thing once; a state gets only what is different there.
-- A 12z run that is out by the morning update (the American, the HRRR) is the "morning" run in words, never "midday": it starts at 5 am here.
+- A 12z run that is out by the morning update (the American, the HRRR) is the "morning" run in words, never "midday": it starts at 5 am here (6 am from Mar 14).
 - A quiet pattern gets the same care: what blocks the storms (ridge or trough), how long, what would break it, how it skis meanwhile.
 - † The words are ours: no expert's phrase, quoted or lightly changed ([copyright](#expert-log)). The view is theirs, so name them, here and in a trip's paragraphs, with who they are the first time ("Evan Thayer, OpenSnow's Utah forecaster"): "both Utah forecasters" tells him nothing. Only What changed needs the link.
 - Except in Long range, in this order: the claim; why, in one plain sentence; the catch (warm, windy, too far north); what to watch, and when. Short sentences, no hype, no hedge without a reason.

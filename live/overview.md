@@ -24,7 +24,7 @@ Jackson does it better. Its snow starts Wednesday morning and is heaviest that n
 It's mild, with snow levels up near 7,000 feet in Utah, so it'll ski dense everywhere and heavy at Alta. Friday mostly takes a breath and warms up, and Colorado stays dry and mild throughout.
 
 <!-- days: 2027-01-02 to 2027-01-03; hangs on; show: models, lows, runs -->
-The storm after that is the one I care about, and it hangs on how much of the trough comes through together. On Friday evening both main runs still have the low off California. The European swings the whole thing across Utah on Saturday and comes out with a strong low over the Nebraska Panhandle. The American lets a weaker piece through, with its low over eastern Colorado.
+The storm after that is the one I care about, and it hangs on how much of the trough comes through together. On Friday evening both main runs still have the low at or just off California. The European swings the whole thing across Utah on Saturday and comes out with a strong low over the Nebraska Panhandle. The American lets a weaker piece through, with its low over eastern Colorado.
 
 At Alta that's the difference between a big Saturday night and a decent one. The European runs average about 20" there for the two mornings, and the American runs about 12". The American's new morning run kept its few inches instead of going dry, but Utah's own charts took the American members down overnight, so I'm at 13", nearer the low end.
 
