@@ -1,12 +1,12 @@
-/* The story of how a map is made, on #how-maps: Copper's Sierra from the raw laser returns to a jump on the live map, in one 3D scene that every card moves on.
-   All of it is real data: the returns in the order the plane measured them, the national 10 m heights, our bare ground and snow, our trees, the summer photo (make/howscan/ builds the file).
-   Nothing is tied to scrolling: a card opened by hand, or "Play it all", moves the scene; a drag turns it. No WebGL 2, or no signal: the card's still picture stays. */
+/* The story of how a map is made, on #how-maps: the Diving Board at Alta from the raw laser returns to the finished map, in one 3D scene that every card moves on.
+   All of it is real data: the returns in the order the plane measured them, our bare ground and snow, the live map's own rock faces, both tree lists, the summer photo (make/howscan/ builds the file).
+   Some cards lay a picture of the live map over the scene, drawn from the same camera (howmap.js). Nothing is tied to scrolling: a card opened by hand, or "Play it all", moves the scene; a drag turns it. No WebGL 2, or no signal: the card's still picture stays. */
 "use strict";
 const HOW3D = (() => {
   const AT = "assets/how3d/";
   /* ---- the file ---- */
   async function read() {
-    const r = await fetch(AT + "sierra.bin");
+    const r = await fetch(AT + "diving.bin");
     if (!r.ok) throw Error("scene " + r.status);
     const b = new Uint8Array(await r.arrayBuffer()),
       raw = b[0] === 0x1f ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) : b; // a server may have unpacked it already
@@ -25,8 +25,18 @@ const HOW3D = (() => {
         p += len;
         return o;
       },
-      G = H.g * H.g;
-    return { ...H, x: wide(H.n), y: wide(H.n), z: wide(H.n), t: wide(H.n), h: thin(H.n), k: thin(H.n), g10: wide(G), gb: wide(G), gs: wide(G), tx: wide(H.trees), ty: wide(H.trees), th: thin(H.trees), w: wide(H.wide[0] * H.wide[1]) };
+      G = H.g * H.g,
+      index = (len) => {
+        const o = new Uint32Array(len);
+        for (let i = 0, hi = 0; i < len; i++) {
+          o[i] = hi - (raw[p + i] | (raw[p + len + i] << 8) | (raw[p + 2 * len + i] << 16));
+          if (o[i] >= hi) hi = o[i] + 1;
+        }
+        p += 3 * len;
+        return o;
+      },
+      T = H.old + H.now + H.far;
+    return { ...H, x: wide(H.n), y: wide(H.n), z: wide(H.n), t: wide(H.n), h: thin(H.n), k: thin(H.n), gb: wide(G), gs: wide(G), mb: thin(G), ms: thin(G), rx: wide(H.rv), ry: wide(H.rv), rz: wide(H.rv), rt: thin(H.rv), ri: index(H.rf * 3), tx: wide(T), ty: wide(T), th: thin(T), tk: thin(T), w: wide(H.wide[0] * H.wide[1]) };
   }
 
   /* ---- a little matrix work: column first, as WebGL wants. The scene's x runs east, y north, z up, in meters from the middle of the box ---- */
@@ -35,7 +45,8 @@ const HOW3D = (() => {
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
     return o;
   };
-  const RAD = Math.PI / 180;
+  const RAD = Math.PI / 180,
+    WIDE = 1680 / 1080; // the shape of the live map's pictures
   function camera(c, aspect) {
     const a = c.yaw * RAD,
       p = c.pitch * RAD,
@@ -45,9 +56,9 @@ const HOW3D = (() => {
       e = [c.x - f[0] * c.d, c.y - f[1] * c.d, c.z - f[2] * c.d],
       dot = (v) => -(v[0] * e[0] + v[1] * e[1] + v[2] * e[2]),
       view = [s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, dot(s), dot(u), -dot(f), 1],
-      fov = aspect < 1 ? 2 * Math.atan(Math.tan((c.fov * RAD) / 2) / Math.max(aspect, 0.6)) : c.fov * RAD, // a narrow frame looks wider up and down, so the sides stay in
+      fov = 2 * Math.atan(Math.tan((c.fov * RAD) / 2) * (aspect > WIDE ? 1 + (WIDE / aspect - 1) * c.same : aspect < 1 ? 1 + (1 / Math.max(aspect, 0.6) - 1) * (1 - c.same) : 1)), // a narrow frame looks wider up and down, so the sides stay in; "same" keeps to what a picture of the live map shows in this frame
       q = 1 / Math.tan(fov / 2),
-      near = 0.6,
+      near = 0.5,
       far = 9000;
     return { m: mul([q / aspect, 0, 0, 0, 0, q, 0, 0, 0, 0, -(far + near) / (far - near), -1, 0, 0, (-2 * far * near) / (far - near), 0], view), eye: e, q };
   }
@@ -56,38 +67,44 @@ const HOW3D = (() => {
     SH = {
       ground: [
         `#version 300 es
-layout(location=0) in vec2 p;layout(location=1) in vec3 h;uniform mat4 m;uniform vec3 mix3,eye;out vec2 uv;out float d;out vec2 w;
-void main(){float z=dot(h,mix3);w=p;uv=vec2(p.x/640.+.5,.5-p.y/640.);vec3 q=vec3(p,z);d=distance(q,eye);gl_Position=m*vec4(q,1.);}`,
+layout(location=0) in vec2 p;layout(location=1) in vec2 h;layout(location=2) in vec2 k;uniform mat4 m;uniform vec3 eye;uniform vec2 mix2;uniform float rock;out vec2 uv;out float d;
+void main(){float z=dot(h,mix2)-1.3*rock*dot(k,mix2);uv=vec2(p.x/200.+.5,.5-p.y/200.);vec3 q=vec3(p,z);d=distance(q,eye);gl_Position=m*vec4(q,1.);}`,
         `#version 300 es
-precision highp float;in vec2 uv,w;in float d;uniform sampler2D bare,photo,snow;uniform vec3 tex;uniform float a,grid,fog;out vec4 o;${FOG}
-void main(){vec3 c=texture(bare,uv).rgb*tex.x+texture(photo,uv).rgb*tex.y+texture(snow,uv).rgb*tex.z;
-if(grid>.0){vec2 g=abs(fract(w/10.-.5)-.5)/fwidth(w/10.);float l=1.-min(min(g.x,g.y),1.);c=mix(c,mix(vec3(.30,.19,.13),vec3(1.,.66,.47),l*.75),grid);}
-o=vec4(haze(c,d,fog),1.)*a;}`,
+precision highp float;in vec2 uv;in float d;uniform sampler2D bare,drop,photo,snow;uniform vec4 tex;uniform float a,fog;out vec4 o;${FOG}
+void main(){vec3 c=texture(bare,uv).rgb*tex.x+texture(drop,uv).rgb*tex.y+texture(photo,uv).rgb*tex.z+texture(snow,uv).rgb*tex.w;o=vec4(haze(c,d,fog),1.)*a;}`,
+      ],
+      rock: [
+        `#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in float t;uniform mat4 m;uniform vec3 eye;out vec3 N;out float T,d;void main(){N=n;T=t;d=distance(p,eye);gl_Position=m*vec4(p,1.);}`,
+        `#version 300 es
+precision highp float;in vec3 N;in float T,d;uniform float a,fog,cold;out vec4 o;${FOG}
+void main(){vec3 n=normalize(N);float l=.26+.80*max(dot(n,normalize(vec3(-.62,.42,.66))),0.)+.12*n.z;vec3 c=mix(vec3(.66,.53,.42),vec3(.50,.48,.47),cold)*l*(.62+.55*T);o=vec4(haze(c,d,fog),1.)*a;}`,
       ],
       wide: [
         `#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in vec2 t;uniform mat4 m;uniform vec3 eye;out vec2 uv;out float d;out vec2 w;void main(){uv=t;w=p.xy;d=distance(p,eye);gl_Position=m*vec4(p,1.);}`,
         `#version 300 es
-precision highp float;in vec2 uv,w;in float d;uniform sampler2D pic;uniform float a;out vec4 o;${FOG}void main(){if(max(abs(w.x),abs(w.y))<316.)discard;o=vec4(haze(texture(pic,uv).rgb,d,1.),1.)*a;}`,
+precision highp float;in vec2 uv,w;in float d;uniform sampler2D pic;uniform float a;out vec4 o;${FOG}void main(){if(max(abs(w.x),abs(w.y))<98.)discard;o=vec4(haze(texture(pic,uv).rgb,d,1.),1.)*a;}`,
       ],
       dots: [
         `#version 300 es
 layout(location=0) in vec3 p;layout(location=1) in float t;layout(location=2) in float h;layout(location=3) in float k;
-uniform mat4 m;uniform vec3 eye;uniform float now,q,size,kind,veg,off,min,only;out vec4 c;out float fresh;
-void main(){int f=int(k+.5);bool gr=(f&1)==1,many=(f&2)==2,bush=(f&16)==16,extra=(f&32)==32;vec3 a=p;float s=fract(t*913.7);
-if(!gr)a.z+=off*(60.+160.*s)*off;gl_Position=m*vec4(a,1.);float d=distance(a,eye);gl_PointSize=clamp(size*q/d,min,26.);
-float e=clamp((p.z-35.)/215.,0.,1.);vec3 up=mix(mix(vec3(.44,.22,.17),vec3(.86,.47,.27),smoothstep(0.,.5,e)),vec3(1.,.90,.72),smoothstep(.5,1.,e));
-vec3 cl=gr?vec3(.78,.62,.50):many?vec3(.36,.76,.50):h>12.?vec3(.55,.86,.46):vec3(.40,.66,.86);
-float li=gr?.42+.75*clamp(h/100.,0.,1.):.62+.45*clamp(h/18.,0.,1.);c=vec4(mix(up*(gr?li:1.12),cl*li,kind),gr?1.:veg*(1.-off));if(bush&&only>.0){c=vec4(1.,.62,.30,1.);gl_PointSize=max(gl_PointSize,mix(3.,11.,only));}else if(only>.0)c.a*=mix(1.,gr?.8:0.,only);
-fresh=1.-smoothstep(0.,.012,now-t);if(t>now||(extra&&only<.5))gl_Position=vec4(9.,9.,9.,1.);if(fresh>0.)gl_PointSize*=1.+fresh;}`,
+uniform mat4 m;uniform vec3 eye;uniform float now,q,size,kind,veg,off,min,only,gnd,both,near;out vec4 c;out float fresh;
+void main(){int f=int(k+.5);bool gr=(f&1)==1,many=(f&2)==2,lift=(f&4)==4,extra=(f&8)==8;vec3 a=p;float s=fract(t*913.7);
+if(!gr)a.z+=off*(30.+90.*s)*off;gl_Position=m*vec4(a,1.);float d=distance(a,eye);gl_PointSize=clamp(size*q/d,min,22.);
+float e=clamp((p.z-15.)/170.,0.,1.);vec3 up=mix(mix(vec3(.44,.22,.17),vec3(.86,.47,.27),smoothstep(0.,.5,e)),vec3(1.,.90,.72),smoothstep(.5,1.,e));
+vec3 cl=gr?vec3(.80,.65,.53):lift?vec3(1.,.50,.26):many?vec3(.34,.72,.48):vec3(.52,.76,.42);
+float li=gr?.40+.75*clamp(h/100.,0.,1.):lift?1.:.55+.5*clamp(h/18.,0.,1.);c=vec4(mix(up*(gr?.55+.6*clamp(h/100.,0.,1.):1.1),cl*li,kind),gr?gnd:lift?max(veg,only)*(1.-off):veg*(1.-off));
+if(lift&&only>.0){c.rgb=mix(c.rgb,vec3(1.,.62,.30),only);gl_PointSize=max(gl_PointSize,mix(1.,4.5,only)*min);}
+fresh=1.-smoothstep(0.,.012,now-t);if(t>now||d<near||(extra&&max(only,both)<.5))gl_Position=vec4(9.,9.,9.,1.);if(fresh>0.)gl_PointSize*=1.+fresh;}`,
         `#version 300 es
 precision mediump float;in vec4 c;in float fresh;uniform float a;out vec4 o;void main(){vec2 v=gl_PointCoord-.5;if(dot(v,v)>.25)discard;float s=c.a*a;if(s<.02)discard;o=vec4(mix(c.rgb,vec3(1.,.97,.88),fresh*.85),1.)*s;}`,
       ],
       tree: [
         `#version 300 es
-layout(location=0) in vec3 v;layout(location=1) in vec4 t;uniform mat4 m;uniform vec3 eye;uniform float grow,snowy;out vec3 c;out float d;
-void main(){float s=fract(t.x*.0137+t.y*.0291),g=clamp(grow*1.6-s*.6,0.,1.);g=g*g*(3.-2.*g);float r=max(.9,t.w*.17);vec3 p=vec3(t.xy+v.xy*r*g,t.z+v.z*t.w*g);d=distance(p,eye);
-float l=.62+.38*dot(normalize(vec3(v.xy+vec2(.001),.35)),normalize(vec3(.5,-.45,.6)));c=mix(vec3(.13,.27,.19),mix(vec3(.10,.17,.16),vec3(.52,.60,.66),clamp(v.z*.35+.05,0.,1.)),snowy)*l*(.75+.5*s);gl_Position=g<.01?vec4(9.,9.,9.,1.):m*vec4(p,1.);}`,
+layout(location=0) in vec3 v;layout(location=1) in vec4 t;layout(location=2) in float k;uniform mat4 m;uniform vec3 eye;uniform float grow,snowy,hot,gone,pins;out vec3 c;out float d;
+void main(){float s=fract(t.x*.137+t.y*.291),g=clamp(grow*1.6-s*.6,0.,1.);g=g*g*(3.-2.*g);if(k>.5)g*=1.-gone;float r=mix(max(.7,t.w*.15),.55,pins);vec3 p=vec3(t.xy+v.xy*r*g,t.z+v.z*t.w*g);d=distance(p,eye);
+float l=.60+.40*dot(normalize(vec3(v.xy+vec2(.001),.35)),normalize(vec3(-.55,.35,.6)));vec3 q=mix(vec3(.13,.27,.18)*(.8+.5*v.z),mix(vec3(.09,.15,.14),vec3(.50,.57,.62),clamp(fract(v.z*3.7+s)*.55+v.z*.12,0.,1.)),snowy);c=mix(q*l*(.75+.5*s),vec3(.62,1.,.42),pins);if(k>.5)c=mix(c,vec3(1.,.44,.20)*(.75+.35*l),hot);gl_Position=g<.01?vec4(9.,9.,9.,1.):m*vec4(p,1.);}`,
         `#version 300 es
 precision highp float;in vec3 c;in float d;uniform float fog;out vec4 o;${FOG}void main(){o=vec4(haze(c,d,fog),1.);}`,
       ],
@@ -149,61 +166,77 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
           }
         return I.subarray(0, n);
       };
-    /* the box: 640 m on a side, its middle at 0, 0 */
+    /* the square: 200 m on a side, its middle at 0, 0, a height every half meter */
     const g = D.g,
-      Zb = (v) => v / 50,
-      hill = new Float32Array(g * g * 5);
-    for (let j = 0, i = 0; j < g; j++) for (let k = 0; k < g; k++, i++) hill.set([k * 2 - 320, 320 - j * 2, Zb(D.g10[i]), Zb(D.gb[i]), Zb(D.gs[i])], i * 5);
+      HALF = 100,
+      Zb = (v) => v / 200,
+      hill = new Float32Array(g * g * 6);
+    for (let j = 0, i = 0; j < g; j++) for (let k = 0; k < g; k++, i++) hill.set([k / 2 - HALF, HALF - j / 2, Zb(D.gb[i]), Zb(D.gs[i]), D.mb[i] / 255, D.ms[i] / 255], i * 6);
     const gi = sheet(g, g),
       ground = vao(() => {
         buf(hill);
-        attr(0, 2, gl.FLOAT, false, 20, 0);
-        attr(1, 3, gl.FLOAT, false, 20, 8);
+        attr(0, 2, gl.FLOAT, false, 24, 0);
+        attr(1, 2, gl.FLOAT, false, 24, 8);
+        attr(2, 2, gl.FLOAT, false, 24, 16);
         buf(gi, gl.ELEMENT_ARRAY_BUFFER);
       });
     const height = (x, y, A = D.gs) => {
-      const a = Math.min(g - 1.001, Math.max(0, (x + 320) / 2)),
-        b = Math.min(g - 1.001, Math.max(0, (320 - y) / 2)),
+      const a = Math.min(g - 1.001, Math.max(0, (x + HALF) * 2)),
+        b = Math.min(g - 1.001, Math.max(0, (HALF - y) * 2)),
         i = a | 0,
         j = b | 0,
-        q = (m, n) => A[(j + n) * g + i + m] / 50;
+        q = (m, n) => Zb(A[(j + n) * g + i + m]);
       return (q(0, 0) * (1 - a + i) + q(1, 0) * (a - i)) * (1 - b + j) + (q(0, 1) * (1 - a + i) + q(1, 1) * (a - i)) * (b - j);
     };
     /* from the map's own meters (x east, y south of its corner) to the scene's */
-    const S = (x, y) => [x - D.box[0] - 320, 320 - (y - D.box[2])];
-    const [ww, wh, ws] = D.wide,
+    const S = (x, y) => [x - D.box[0] - HALF, HALF - (y - D.box[2])];
+    const [ww, wh, ws, wx, wy] = D.wide,
       far = new Float32Array(ww * wh * 5);
     for (let j = 0, i = 0; j < wh; j++)
       for (let k = 0; k < ww; k++, i++) {
-        const [x, y] = S(k * ws, j * ws);
-        far.set([x, y, D.w[i] / 10 - D.zb, (k * ws) / 4660, (j * ws) / 5850], i * 5);
+        const [x, y] = S(wx + k * ws, wy + j * ws);
+        far.set([x, y, D.w[i] / 10 - D.zb, k / (ww - 1), j / (wh - 1)], i * 5);
       }
-    const wi = sheet(ww, wh, (a) => D.w[a] < 1000),
+    const wi = sheet(ww, wh),
       wide = vao(() => {
         buf(far);
         attr(0, 3, gl.FLOAT, false, 20, 0);
         attr(1, 2, gl.FLOAT, false, 20, 12);
         buf(wi, gl.ELEMENT_ARRAY_BUFFER);
       });
-    const wideAt = (x, y) => D.w[Math.min(wh - 1, Math.max(0, Math.round((320 - y + D.box[2]) / ws))) * ww + Math.min(ww - 1, Math.max(0, Math.round((x + 320 + D.box[0]) / ws)))] / 10 - D.zb;
-    /* the returns; the bush's own are marked */
-    /* how the ground faces the light there, so the bare dots show its shape */
+    const wideAt = (x, y) => D.w[Math.min(wh - 1, Math.max(0, Math.round((HALF - y + D.box[2] - wy) / ws))) * ww + Math.min(ww - 1, Math.max(0, Math.round((x + HALF + D.box[0] - wx) / ws)))] / 10 - D.zb;
+    /* the rock's own faces, smooth from corner to corner */
+    const rp = new Float32Array(D.rv * 7);
+    for (let i = 0; i < D.rv; i++) rp.set([D.rx[i] / 200 - HALF, HALF - D.ry[i] / 200, D.rz[i] / 200, 0, 0, 0, D.rt[i] / 255], i * 7);
+    for (let f = 0; f < D.ri.length; f += 3) {
+      const [a, b, c] = [D.ri[f] * 7, D.ri[f + 1] * 7, D.ri[f + 2] * 7],
+        u = [0, 1, 2].map((q) => rp[b + q] - rp[a + q]),
+        v = [0, 1, 2].map((q) => rp[c + q] - rp[a + q]),
+        n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      for (const q of [a, b, c]) for (let r = 0; r < 3; r++) rp[q + 3 + r] += n[r];
+    }
+    let turned = 0;
+    for (let i = 0; i < D.rv; i++) turned += rp[i * 7 + 5];
+    if (turned < 0) for (let i = 0; i < D.rv; i++) for (let r = 3; r < 6; r++) rp[i * 7 + r] *= -1; // the faces are listed the other way round: up is up
+    const rock = vao(() => {
+      buf(rp);
+      attr(0, 3, gl.FLOAT, false, 28, 0);
+      attr(1, 3, gl.FLOAT, false, 28, 12);
+      attr(2, 1, gl.FLOAT, false, 28, 24);
+      buf(D.ri, gl.ELEMENT_ARRAY_BUFFER);
+    });
+    /* the returns, and how the ground faces the light there, so the bare dots show its shape */
     const lit = (x, y) => {
-      const a = (height(x + 2, y, D.gb) - height(x - 2, y, D.gb)) / 4,
-        b = (height(x, y + 2, D.gb) - height(x, y - 2, D.gb)) / 4;
-      return Math.max(0.12, Math.min(1, (a * 0.75 - b * 0.35 + 0.72) / Math.hypot(1, a, b)));
+      const a = height(x + 0.7, y, D.gb) - height(x - 0.7, y, D.gb),
+        b = height(x, y + 0.7, D.gb) - height(x, y - 0.7, D.gb);
+      return Math.max(0.1, Math.min(1, (-a * 0.5 + b * 0.34 + 0.75) / Math.hypot(1, a / 1.4, b / 1.4)));
     };
-    const hits = [],
-      pt = new Float32Array(D.n * 6),
-      [bx, by] = S(1326.6, 3794);
+    const pt = new Float32Array(D.n * 6);
     for (let i = 0; i < D.n; i++) {
-      const x = D.x[i] / 100 - 320,
-        y = 320 - D.y[i] / 100;
-      let k = D.k[i];
-      const far = Math.hypot(x - bx, y - by);
-      if (!(k & 1) && far < 2 && D.h[i] > 4) (k |= 16), hits.push([x, y, D.z[i] / 100]);
-      else if (far < 46 && ((i * 0.618034) % 1) > 0.37) k |= 32; // round the bush the file holds every return; from afar as many are drawn there as elsewhere
-      pt.set([x, y, D.z[i] / 100, D.t[i] / 65535, D.h[i] / 10 + (k & 1 ? 100 * lit(x, y) : 0), k], i * 6);
+      const x = D.x[i] / 200 - HALF,
+        y = HALF - D.y[i] / 200,
+        k = D.k[i];
+      pt.set([x, y, D.z[i] / 200, D.t[i] / 65535, k & 1 ? 100 * lit(x, y) : D.h[i] / 6, k], i * 6);
     }
     const dots = vao(() => {
       buf(pt);
@@ -212,25 +245,36 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
       attr(2, 1, gl.FLOAT, false, 24, 16);
       attr(3, 1, gl.FLOAT, false, 24, 20);
     });
-    /* trees: one low cone, drawn once for each */
+    /* trees: four skirts of branches, drawn once for each. The list we had on December 24, the one on the map now, and now's beyond the square */
     const cone = [],
       N = 7;
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * 2 * Math.PI,
-        b = ((i + 1) / N) * 2 * Math.PI;
-      cone.push(Math.cos(a), Math.sin(a), 0.06, Math.cos(b), Math.sin(b), 0.06, 0, 0, 1);
-    }
-    const tr = new Float32Array(D.trees * 4);
-    for (let i = 0; i < D.trees; i++) {
-      const [x, y] = S(D.tx[i] / 10, D.ty[i] / 10);
-      tr.set([x, y, i < D.near ? height(x, y, D.gb) - 0.2 : wideAt(x, y) - 1, D.th[i] / 5], i * 4);
-    }
-    const wood = vao(() => {
-      buf(new Float32Array(cone));
-      attr(0, 3, gl.FLOAT, false, 12, 0);
-      buf(tr);
-      attr(1, 4, gl.FLOAT, false, 16, 0, 1);
-    });
+    for (const [z0, z1, r] of [[0.04, 0.46, 1], [0.27, 0.66, 0.78], [0.5, 0.84, 0.54], [0.7, 1, 0.33]])
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * 2 * Math.PI + z0 * 5,
+          b = ((i + 1) / N) * 2 * Math.PI + z0 * 5;
+        cone.push(Math.cos(a) * r, Math.sin(a) * r, z0, Math.cos(b) * r, Math.sin(b) * r, z0, 0, 0, z1);
+      }
+    const cones = cone.length / 3,
+      cb = buf(new Float32Array(cone)),
+      wood = (from, n) => {
+        const tr = new Float32Array(n * 5);
+        for (let i = 0; i < n; i++) {
+          const q = from + i,
+            [x, y] = S(D.tx[q] / 10, D.ty[q] / 10);
+          tr.set([x, y, Math.abs(x) < HALF && Math.abs(y) < HALF ? height(x, y, D.gb) - 0.2 : wideAt(x, y) - 1, D.th[q] / 5, D.tk[q]], i * 5);
+        }
+        return {
+          n,
+          v: vao(() => {
+            gl.bindBuffer(gl.ARRAY_BUFFER, cb);
+            attr(0, 3, gl.FLOAT, false, 12, 0);
+            buf(tr);
+            attr(1, 4, gl.FLOAT, false, 20, 0, 1);
+            attr(2, 1, gl.FLOAT, false, 20, 16, 1);
+          }),
+        };
+      },
+      woods = { old: wood(0, D.old), trees: wood(D.old, D.now), wide: wood(D.old + D.now, D.far) };
     /* lines as thin ribbons: every point twice, to either side */
     const ribbon = (P, w) => {
       const o = [],
@@ -246,12 +290,18 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
       const n = I.length;
       return { n, v: vao(() => (buf(new Float32Array(o)), attr(0, 3, gl.FLOAT, false, 28, 0), attr(1, 4, gl.FLOAT, false, 28, 12), buf(new Uint16Array(I), gl.ELEMENT_ARRAY_BUFFER))) };
     };
-    const TW = [[1205, 3931], [1228, 3902], [1259, 3864], [1307, 3806], [1391, 3700], [1476, 3592], [1530, 3524], [1605, 3431], [1665, 3355], [1718, 3289]],
-      inBox = (x, y) => Math.abs(x) < 319 && Math.abs(y) < 319,
-      top = (x, y) => (inBox(x, y) ? height(x, y) : wideAt(x, y)),
-      cable = ribbon([[1193, 3943], ...TW, [1744, 3254]].map(([x, y]) => S(x, y)).map(([x, y]) => [x, y, top(x, y) + 9]), 1.6),
-      stems = hits.map(([x, y, z]) => ribbon([[x, y, height(x, y, D.gb)], [x, y, z]], 0.8)),
-      posts = TW.map(([x, y]) => S(x, y)).map(([x, y]) => ribbon([[x, y, top(x, y) - 1], [x, y, top(x, y) + 9.5]], 2));
+    const top = (x, y) => (Math.abs(x) < HALF - 1 && Math.abs(y) < HALF - 1 ? height(x, y) : wideAt(x, y)),
+      Z = (z) => z - D.zb,
+      on = (P, up) => P.map(([x, y]) => [...S(x, y), height(...S(x, y), D.gb) + up]),
+      /* Supreme as we had it until December 26: straight from the free map's line, laid on the snow */
+      was = ribbon(on(Array.from({ length: 41 }, (_, i) => [5800 + i * 5, 1979 + (6 + i * 5) * 0.4917]), 1.2), 3),
+      ropes = D.rope.map((R) => ribbon(R.map(([x, y, z]) => [...S(x, y), Z(z)]), 1.3)),
+      posts = [7, 9, 11].map((i) => {
+        const [a, b] = D.rope.map((R) => R[i]),
+          [x, y] = S((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+        return ribbon([[x, y, height(x, y, D.gb)], [x, y, Z(a[2])]], 2.4);
+      }),
+      arms = [7, 9, 11].map((i) => ribbon(D.rope.map((R) => [...S(R[i][0], R[i][1]), Z(R[i][2])]), 2));
     const tex = {},
       picture = (name, file) =>
         new Promise((ok) => {
@@ -272,7 +322,7 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
           im.onerror = ok;
           im.src = AT + file;
         });
-    const ready = Promise.all([picture("bare", "sierra-bare.webp"), picture("photo", "sierra-photo.webp"), picture("snow", "sierra-snow.webp"), picture("wide", "sierra-wide.webp")]);
+    const ready = Promise.all(["bare", "drop", "photo", "snow", "wide"].map((n) => picture(n, `diving-${n}.webp`)));
 
     let now = null, // the state drawn
       from = null,
@@ -282,7 +332,7 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
       asked = 0,
       gone = false,
       turn = { yaw: 0, pitch: 0 };
-    const flat = (s) => ({ x: 0, y: 0, z: 130, d: 900, yaw: 30, pitch: -28, fov: 42, reveal: 1, dots: 0, kind: 0, veg: 1, off: 0, size: 1.5, min: 1.2, only: 0, h10: 0, hb: 0, hs: 1, a: 1, grid: 0, bare: 0, photo: 0, snow: 1, trees: 0, snowy: 1, wide: 0, lift: 0, ...s });
+    const flat = (s) => ({ x: 0, y: 0, z: 125, d: 150, yaw: 139, pitch: -10, fov: 38, same: 0, reveal: 1, dots: 0, kind: 0, veg: 1, gnd: 1, off: 0, size: 0.3, min: 1.1, only: 0, both: 0, near: 0, hb: 0, hs: 1, a: 1, rock: 0, cold: 0, bare: 0, drop: 0, photo: 0, snow: 0, old: 0, hot: 0, gone: 0, trees: 0, pins: 0, snowy: 0, wide: 0, was: 0, ropes: 0, ...s });
     const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
     function want() {
       if (!asked && !gone) asked = requestAnimationFrame(frame);
@@ -333,26 +383,39 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
       }
       if (s.a > 0.01) {
         const u = use("ground");
-        ["bare", "photo", "snow"].forEach((n, i) => (gl.activeTexture(gl.TEXTURE0 + i), gl.bindTexture(gl.TEXTURE_2D, tex[n] || null), gl.uniform1i(u[n], i)));
+        ["bare", "drop", "photo", "snow"].forEach((n, i) => (gl.activeTexture(gl.TEXTURE0 + i), gl.bindTexture(gl.TEXTURE_2D, tex[n] || null), gl.uniform1i(u[n], i)));
         gl.activeTexture(gl.TEXTURE0);
-        gl.uniform3f(u.mix3, s.h10, s.hb, s.hs);
-        gl.uniform3f(u.tex, s.bare, s.photo, s.snow);
+        gl.uniform2f(u.mix2, s.hb, s.hs);
+        gl.uniform4f(u.tex, s.bare, s.drop, s.photo, s.snow);
+        gl.uniform1f(u.rock, s.rock);
         gl.uniform1f(u.a, s.a);
-        gl.uniform1f(u.grid, s.grid);
         gl.uniform1f(u.fog, s.wide);
         gl.bindVertexArray(ground);
         gl.enable(gl.POLYGON_OFFSET_FILL);
-        gl.polygonOffset(1.5, 3);
+        gl.polygonOffset(1, 2);
         gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_INT, 0);
         gl.disable(gl.POLYGON_OFFSET_FILL);
       }
-      if (s.trees > 0.01) {
-        const u = use("tree");
-        gl.uniform1f(u.grow, s.trees);
-        gl.uniform1f(u.snowy, s.snowy);
+      if (s.rock > 0.01) {
+        const u = use("rock");
+        gl.uniform1f(u.a, Math.min(1, s.rock * 1.5));
         gl.uniform1f(u.fog, s.wide);
-        gl.bindVertexArray(wood);
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, N * 3, s.wide > 0.01 ? D.trees : D.near);
+        gl.uniform1f(u.cold, s.cold);
+        gl.bindVertexArray(rock);
+        gl.drawElements(gl.TRIANGLES, D.ri.length, gl.UNSIGNED_INT, 0);
+      }
+      for (const n of ["old", "trees", "wide"]) {
+        const grow = n === "wide" ? s.wide * s.trees : s[n];
+        if (grow < 0.01) continue;
+        const u = use("tree");
+        gl.uniform1f(u.grow, grow);
+        gl.uniform1f(u.snowy, s.snowy);
+        gl.uniform1f(u.hot, s.hot);
+        gl.uniform1f(u.gone, s.gone);
+        gl.uniform1f(u.pins, s.pins);
+        gl.uniform1f(u.fog, s.wide);
+        gl.bindVertexArray(woods[n].v);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, cones, woods[n].n);
       }
       if (s.dots > 0.01) {
         const u = use("dots");
@@ -364,21 +427,19 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
         gl.uniform1f(u.veg, s.veg);
         gl.uniform1f(u.off, s.off);
         gl.uniform1f(u.only, s.only);
+        gl.uniform1f(u.both, s.both);
+        gl.uniform1f(u.near, s.near);
+        gl.uniform1f(u.gnd, s.gnd);
         gl.uniform1f(u.a, s.dots);
         gl.bindVertexArray(dots);
         gl.drawArrays(gl.POINTS, 0, D.n);
       }
-      if (s.lift > 0.01) {
+      for (const [a, c, list] of [[s.was, [0.86, 0.13, 0.15], [was]], [s.ropes, [1, 0.72, 0.42], [...ropes, ...posts, ...arms]]]) {
+        if (a < 0.01) continue;
         const u = use("line");
         gl.uniform2f(u.px, (2 * R) / W, (2 * R) / H);
-        gl.uniform4f(u.c, 0.85, 0.16, 0.16, s.lift);
-        for (const L of [cable, ...posts]) gl.bindVertexArray(L.v), gl.drawElements(gl.TRIANGLES, L.n, gl.UNSIGNED_SHORT, 0);
-      }
-      if (s.only > 0.01) {
-        const u = use("line");
-        gl.uniform2f(u.px, (2 * R) / W, (2 * R) / H);
-        gl.uniform4f(u.c, 1, 0.66, 0.47, s.only * 0.75);
-        for (const L of stems) gl.bindVertexArray(L.v), gl.drawElements(gl.TRIANGLES, L.n, gl.UNSIGNED_SHORT, 0);
+        gl.uniform4f(u.c, ...c, a);
+        for (const L of list) gl.bindVertexArray(L.v), gl.drawElements(gl.TRIANGLES, L.n, gl.UNSIGNED_SHORT, 0);
       }
       gl.bindVertexArray(null);
     }
@@ -396,7 +457,6 @@ precision mediump float;uniform vec4 c;out vec4 o;void main(){o=vec4(c.rgb,1.)*c
     new ResizeObserver(want).observe(canvas);
     const api = {
       ready,
-      hits,
       S,
       top,
       height,

@@ -307,7 +307,10 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-mframe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
 .h-mframe canvas:active { cursor: grabbing; }
 .h-mframe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.h-make.still canvas { display: none; }
+.h-mshot { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; } .h-mshot.on { opacity: 1; pointer-events: auto; background: linear-gradient(#4a5a6b, #2c2521 62%, #1a100b); }
+.h-mshot > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; } .h-mshot > .in { opacity: 1; }
+.h-min .h-mgo { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; } .h-make.still [data-film] { display: none; }
+.h-make.still canvas, .h-make.still .h-mshot { display: none; }
 .h-mwait { position: absolute; left: 14px; bottom: 12px; margin: 0; padding: 6px 12px; border-radius: 5px; background: #1d110be0; font-size: 15px; }
 .h-mlabels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .h-mlabels span { position: absolute; left: 0; top: 0; translate: var(--x, 0) var(--y, 0); transition: opacity .2s; }
@@ -315,6 +318,9 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-mlabels span::after { content: ""; position: absolute; left: 0; top: 12px; width: 2px; height: var(--l, 0); margin-left: -1px; background: #fdf0e6; transform-origin: 50% 0; opacity: .85; }
 .h-mlabels .hot b, .h-mlabels .pin b { background: #ffa877; color: #1d110b; } .h-mlabels .hot::after, .h-mlabels .pin::after { background: #ffa877; }
 .h-mlabels .lift b { background: #c62828; }
+.h-mlabels .spot b { background: none; color: #fff; font-size: 17px; font-weight: 700; translate: -50% calc(-100% - 11px); text-shadow: 0 0 3px #14100e, 0 0 5px #14100e, 0 0 9px #14100e; } .h-mlabels .spot::after { left: -7px; top: -7px; margin: 0; width: 14px; height: 14px; box-sizing: border-box; background: #ff8a3d; border: 2px solid #1d110b; rotate: 45deg; opacity: 1; } .h-mlabels .run b { font-size: 14.5px; } .h-mlabels .run::after { background: #14100e; border-color: #fdf0e6; }
+.h-mlabels { transition: opacity .25s; } .h-mlabels.off { opacity: 0; transition: none; }
+.h-mwas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .h-mwas .chip { display: inline-flex; flex-direction: column; height: auto; padding-block: 7px; align-items: flex-start; gap: 0; line-height: 1.15; } .h-mwas small { font-size: 13px; font-weight: 500; opacity: .8; }
 .h-mdots { display: flex; gap: 5px; margin-top: 10px; }
 .h-mdots button { all: unset; box-sizing: border-box; flex: 1 1 0; height: 26px; cursor: pointer; }
 .h-mdots button::before { content: ""; display: block; height: 5px; margin-top: 10px; border-radius: 3px; background: var(--line); }
@@ -329,11 +335,11 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-mroom > div { overflow: hidden; visibility: hidden; transition: visibility .42s; }
 .h-mcard.open .h-mroom { grid-template-rows: 1fr; } .h-mcard.open .h-mroom > div { visibility: visible; }
 .h-min { padding: 2px 24px 34px; }
-.h-min > p { margin: 10px 0 0; font-size: 18px; line-height: 1.52; max-width: 62ch; } .h-min a:not(.btn) { color: var(--link); }
+.h-min > p, .h-cop .h-two p:not(.small, .h-key) { margin: 10px 0 0; font-size: 18px; line-height: 1.52; max-width: 62ch; } :is(.h-min, .h-cop) a:not(.btn) { color: var(--link); }
 .h-min .x-onward { margin-top: 22px; }
-.h-min .h-fig { margin: 20px 0 6px; } .h-min h4 { margin: 0 0 8px; font-size: 17px; }
-.h-min .h-fig > svg { display: block; width: 100%; height: auto; } .h-heat { max-width: 430px; } .h-cut { max-width: 620px; }
-.h-min svg text { font-size: 14.5px; fill: var(--dim); } .h-min svg text.on { fill: #fff; font-weight: 650; paint-order: stroke; stroke: #1d110b; stroke-width: 4px; stroke-linejoin: round; }
+:is(.h-min, .h-cop) .h-fig { margin: 20px 0 6px; } :is(.h-min, .h-cop) h4 { margin: 0 0 8px; font-size: 17px; }
+:is(.h-min, .h-cop) .h-fig > svg { display: block; width: 100%; height: auto; } .h-heat { max-width: 430px; } .h-cut { max-width: 620px; } .h-drop { max-width: 500px; }
+:is(.h-min, .h-cop) svg text { font-size: 14.5px; fill: var(--dim); } :is(.h-min, .h-cop) svg text.on { fill: #fff; font-weight: 650; paint-order: stroke; stroke: #1d110b; stroke-width: 4px; stroke-linejoin: round; }
 .h-heat svg text.on { font-size: 16px; } .h-cut svg { background: #0000; }
 @media (prefers-reduced-motion: reduce) { .h-mroom, .h-mroom > div, .h-mcard { transition: none; } }
 @media (max-width: 1000px) {
@@ -342,7 +348,7 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
   .h-mpane { top: 0; z-index: 6; margin-inline: calc(50% - 50vw); padding: 8px 18px 6px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
   .h-mframe { height: min(74vw, 42vh); border-radius: 0; margin-inline: -18px; } .h-mnow { margin-bottom: 6px; min-height: 0; } .h-mnow b { font-size: 18px; } .h-mnow span { font-size: 14.5px; }
   .h-mdots { margin-top: 2px; } .h-mlabels b { font-size: 13.5px; padding: 2px 6px 3px; }
-  .h-mcards { margin-top: 12px; } .h-min { padding: 0 16px 28px; } .h-min > p { font-size: 17px; }
+  .h-mcards { margin-top: 12px; } .h-min { padding: 0 16px 28px; } :is(.h-min, .h-cop) .h-drop svg text { font-size: 17px; } .h-cop .h-cut svg text { font-size: 18.5px; } .h-min > p { font-size: 17px; }
 }
 
 /* ---- charts and words stay close together on a wide screen ---- */

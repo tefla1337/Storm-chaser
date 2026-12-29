@@ -1,6 +1,6 @@
 # "How it works": where each number comes from
 
-The section is ten pages: `#how` and nine chapters. `v2/how.js` draws the charts, `v2/howflow.js` holds the eight flow charts, `v2/howmap.js` the Copper story (`v2/how3d.js` draws it, `howscan/` made it),
+The section is ten pages: `#how` and nine chapters. `v2/how.js` draws the charts, `v2/howflow.js` holds the eight flow charts, `v2/howmap.js` the Diving Board story (`v2/how3d.js` draws it, `howscan/` made it),
 `v2/howtext.js` the words and numbers, `v2/how.css` the look. Each page is for anyone; "The workings" under it is for somebody who wants to check, and one switch opens them all.
 Friends of Aybars read it, so: averages only from the resorts' private daily history, nothing from behind another provider's sign-in,
 nothing personal, no scores that are set for a later date.
@@ -45,10 +45,12 @@ nothing personal, no scores that are set for a later date.
 | Lookalikes: the match, the table | §60 |
 | Trip bar, 99% ranges | §35 |
 | Lifts, 240 days | §68. Alarm, 496 mornings: §81. Alta against Colorado, 399 cases: §63 |
-| Rocks and trees found in thinned scans | `storm-maps` branch, `make/` (thinning Alta's scan) and the ground notes in project files |
+| Rocks and trees found in thinned scans | `storm-maps` branch, `make/` (thinning Alta's scan) and the ground notes in project files. Thinned before anyone saw that Alta's 2018 file lists every hit twice; the page says so |
 | Laser rock method and its table | `storm-maps`, `make/look/cliffs/README.md` |
 | The snow rule, its checks at Snowbird, Cameron Pass and Idaho | `storm-maps`, `make/look/depths/RULE.md`; the first rule: `make/look/RULE-gullies.md` |
-| The Copper story | `howscan/facts.py`, `howscan/pose.py` |
+| The Diving Board story | `howscan/facts.py` (counts, drops, lift, trees), `howscan/hold.py` (the rock's held-back test); the video match: project files `sharper-terrain/looks/README.md`, "Diving Board" |
+| Dated pictures of our map in it | the live page itself at storm-maps eed6e40d, a4031150, a7545ab9, 9709160f, c97af835, f2172add, shot by `howscan/maps/` |
+| The bush jump at Copper | `howscan/copper/` |
 | Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
 
 **Not on these pages:** anyone's name but the public forecasters', trip plans, the helmet video's picture (link only).
