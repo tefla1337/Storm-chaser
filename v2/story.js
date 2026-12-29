@@ -81,7 +81,7 @@ function timeline({ storms = true } = {}) {
     const a = Math.max(0, pct(at5(d) - 5 * HOUR)),
       b = Math.min(100, pct(at5(d) + 19 * HOUR));
     const part = (b - a) / (2400 / (span / HOUR)); // how much of the day is on the line
-    if (part > 0.45 || (b >= 100 && part > 0.15 && span < 9 * 24 * HOUR)) days.push(`<button type="button" data-day="${d}" class="${weekend(d) ? "we" : ""}" style="left:${a}%;width:${b - a}%">${part > 0.75 || (part > 0.5 && span < 9 * 24 * HOUR) ? `<i>${wd(d)} </i>` : ""}<b>${num(d)}</b></button>`);
+    if (part > 0.45 || (b >= 100 && part > 0.15 && span < 9 * 24 * HOUR)) days.push(`<button type="button" data-day="${d}" class="${weekend(d) ? "we" : ""}${num(d) > 9 ? " two" : ""}" style="left:${a}%;width:${b - a}%">${part > 0.75 || (part > 0.5 && span < 9 * 24 * HOUR) ? `<i>${wd(d)} </i>` : ""}<b>${num(d)}</b></button>`);
   }
   const bars = STORMS.map((s) => {
     const a = Math.max(0, pct(at5(plus(s.from, -1)))),
@@ -350,24 +350,65 @@ const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MT
 /* Each call with its reason beside it, never behind a press (Aybars): our own sentence for it, and for a trip still being weighed how its case opens.
    A first sentence that opens on inches ("~12\" at Alta over...") is left to the numbers above. No links inside, since the row is one. */
 const flat = (s) => inline(cap(s)).replace(/<\/?a\b[^>]*>/g, "");
-const callRows = () => {
-  const all = ahead(),
-    open = all.filter((x) => x.open);
-  return all
+const sentences = (s) => {
+  const out = [];
+  for (let r = tidy(s || ""), one; r; ) {
+    [one, r] = sentence(r);
+    if (/\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thurs?|Fri|Sat|Sun|St|Mt|vs|U\.S)\.$/.test(out.at(-1) || "")) out.push(`${out.pop()} ${one}`); // a date's full stop is no end of a sentence
+    else out.push(one);
+  }
+  return out;
+};
+const callRows = () =>
+  ahead()
     .slice(0, 3)
     .map((x) => {
-      const [one, more] = sentence(tidy(x.text || "")),
-        why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && more ? sentence(more)[0] : one,
-        d = decideWord(x) || (x.text || "").match(/[^.!?]*\bI(?:'ll)? decide\b[^.!?]*[.!?]/)?.[0].trim() || "",
-        n = open.indexOf(x);
-      return `<a class="x-callrow" href="#${n < 0 ? "chase" : `case${n || ""}`}"><span class="sign ${x.call || "none"}">${x.call || "Later"}</span><span><b>${esc(x.where)}, ${esc(x.when)}</b>${why ? `<span class="why">${flat(why)}</span>` : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${d ? `<small>${esc(d.replace(/[.]?$/, "."))}</small>` : ""}</span></a>`;
+      const [one = "", next] = sentences(x.text),
+        why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && next ? next : one,
+        turn = turns(x, `${why} ${x.open && x.take[0] ? leads(x.take[0]) : ""}`),
+        change = turn ? `<span class="why turn">${flat(turn)}</span>` : "",
+        ours = tidy(x.text || "").includes(turn); // it stands with the words it came from, ours or the case's
+      return `<a class="x-callrow" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${why ? `<span class="why">${flat(why)}</span>` : ""}${ours ? change : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${ours ? "" : change}${decideLine(x)}</span></a>`;
     })
     .join("");
+const signOf = (x) => `<span class="sign ${x.call || "none"}">${x.call || "Later"}</span>`;
+/* where a call's row leads: a trip still being weighed to its case on Home, the rest to the storm chasing page */
+const caseAt = (x) => {
+  const n = ahead()
+    .filter((k) => k.open)
+    .findIndex((k) => k.when === x.when && k.where === x.where);
+  return n < 0 ? "chase" : `case${n || ""}`;
 };
+const decideLine = (x) => {
+  const d = decideWord(x) || (x.text || "").match(/[^.!?]*\bI(?:'ll)? decide\b[^.!?]*[.!?]/)?.[0].trim() || "";
+  return d ? `<small>${esc(d.replace(/[.]?$/, "."))}</small>` : "";
+};
+/* What would change a call, in the words it was written in: the sentence that says so, from the end of its case back to the call's own text. A second opinion's third
+   paragraph opens on it (SECOND-OPINION.md, "What to write"). said: what stands above it already. Nothing found, nothing shown. */
+const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|(?:^|\s)(?!(?:you|I|we) )\S+ would have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
+function turns(x, said = "") {
+  const T = [...x.take].reverse().concat(x.text || ""),
+    hit = T.flatMap(sentences).find((s) => TURNS.test(s)) || (x.take.length === 3 && /^\*\*Second opinion/.test(x.take[0]) ? sentences(x.take[2])[0] : "");
+  return hit && !tidy(said).includes(hit) ? hit : "";
+}
+/* The call that covers one mountain, for the top of its page on a phone (peak.js, pages.js): go or not, its biggest morning here by our number, what would change it and when we
+   decide. A GO or a WATCH comes before a call that is off or not made. No call for this mountain, nothing shown. */
+function callHere(c) {
+  if (OLD) return "";
+  const rank = (x) => ({ GO: 0, WATCH: 1 })[x.call] ?? 2,
+    x = ahead()
+      .filter((k) => k.last >= firstMorning() && (k.sites.includes(c) || (/\bcolorado\b/i.test(k.where) && MTN[c].region === "colorado")))
+      .sort((p, q) => rank(p) - rank(q))[0];
+  if (!x) return "";
+  const best = biggest(line(c).filter((m) => m.d >= x.first && m.d <= x.last && m.d >= firstMorning() && m.src === "ours")),
+    turn = turns(x),
+    lead = turn && x.take.some((p) => tidy(p).includes(turn)) && /^\*\*Second opinion[^*]*\*\*/.test(x.take[0]) ? `${x.take[0].match(/^\*\*[^*]+\*\*/)[0]} ` : "";
+  return `<a class="x-callrow x-here" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${best.length ? `<span class="why">Biggest morning${best.length > 1 ? "s" : ""} here: ${saidBig(best, (d) => `${wd(d)} ${md(d)}`)}.</span>` : ""}${turn ? `<span class="why">${flat(lead + turn)}</span>` : ""}${decideLine(x)}</span></a>`;
+}
 /* a paragraph's bold opening and the sentence after it, or its first sentence */
 const leads = (p) => {
-  const [a, b] = sentence(p);
-  return /^\*\*[^*]+\*\*$/.test(a) || a.length < 45 ? `${a} ${sentence(b)[0]}`.trim() : a;
+  const [a = "", b = ""] = sentences(p);
+  return /^\*\*[^*]+\*\*$/.test(a) || a.length < 45 ? `${a} ${b}`.trim() : a;
 };
 /* A trip still being weighed keeps its whole case on Home, whatever our call, until it is settled (Aybars, Dec 28 2026). Its numbers are on the storm chasing page. */
 const caseHome = () =>
@@ -378,11 +419,12 @@ const caseHome = () =>
 /* A page's own line, as large as its length allows (type.css): one statement, up to 60 characters, is set largest; longer ones step down. */
 const bigLine = (s) => `<h1${s.length > 95 ? ' class="len3"' : s.length > 60 ? ' class="len2"' : ""}>${inline(s)}</h1>`;
 /* Home's: the headline's first sentence, large and without its full stop, and whatever follows it at reading size below. */
-const headline = () => {
+const headParts = () => {
   const all = D.overview.headline || opening(D.overview.overall) || "",
     [first, rest] = /^\S.*?\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec|Mon|Tues?|Wed|Thu(?:rs)?|Fri|Sat|Sun|St|Mt|vs|No|U\.S)\. /.test(sentence(all)[0] + " ") ? [all, ""] : sentence(all);
-  return `${bigLine(first.replace(/([^.])\.$/, "$1"))}${rest ? `<p class="x-more">${inline(rest)}</p>` : ""}`;
+  return [bigLine(first.replace(/([^.])\.$/, "$1")), rest ? `<p class="x-more">${inline(rest)}</p>` : ""];
 };
+const headline = () => headParts().join("");
 const stamp = () => `<p class="x-stamp"><b>${cap(written())}.</b> Maps run to ${mt(D.made, { hour: "numeric", minute: "2-digit" })}.</p>`;
 /* Every number still ahead against the last update's, held ones too, so that "nothing else moved" can be read off it. The same reading of updates.changed as pages.js's
    changedTable(): what moved, a first number, one now only for what is still to fall, one for other mornings, one dropped. */
@@ -902,8 +944,12 @@ function storyHome() {
   CLOCK.max = lastOurs();
   CLOCK.t = CLOCK.min;
   const C = (TOLD = chapters());
-  return `<section class="x-read"><div class="mast">${oldWords()}${headline()}<div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div>${looked()}</div>
-  <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
+  /* On a phone the calls come right under the headline, then the three numbers, so both are on the first screen, and the rest of the headline after them (x-rest; look.css) */
+  const [big, more] = headParts(),
+    jump = OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`;
+  return `<section class="x-read"><div class="mast">${oldWords()}${big}${more}<div class="x-under">${stamp()}${jump}</div>${looked()}</div>
+  <div class="tops">${pickRow()}<div class="x-calls">${callRows() || `<p class="x-nocall">No trip or ski day on the table right now.</p>`}</div></div>
+  <div class="x-rest">${more}${looked()}${jump}</div>
   <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame x-solo"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div><div class="x-duo" hidden></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
   <div class="tale">${deckHtml(C)}<p class="small x-whose">${WHOSE()}</p></div></section>
   ${caseHome()}
@@ -1157,6 +1203,7 @@ function chasePage() {
 /* ---- coming and going: pages.js calls these from route() ---- */
 window.STORY = {
   held,
+  here: callHere,
   home: storyHome,
   /* #choice: older links to a trip's case, which Home used to carry */
   pages: { chase: [chasePage, "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [chasePage, "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
