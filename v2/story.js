@@ -1094,6 +1094,48 @@ function board() {
     })
     .join("")}</div>${passed.length ? `<ul class="passed">${passed.join("")}</ul>` : ""}`;
 }
+/* How our number for each storm has moved, update by update: steadiness is one of the things a trip waits on. */
+function steady(c, calls, high) {
+  /* the hour an update was written: its own clock time when it has one ("1:15 pm"), or about when that kind comes (app_data.py, "trend") */
+  const hour = (t) => {
+    const [, h, m, half] = /^(\d+)(?::(\d+))?\s*([ap])m/i.exec(t.at || "") || [];
+    return h ? (h % 12) + (m || 0) / 60 + (half.toLowerCase() === "p" ? 12 : 0) : t.mid ? 10 : t.pm ? 16 : 5;
+  };
+  if (!calls.length) return "";
+  const step = [5, 10, 20].find((v) => (high + 1) / v <= 5) || 50,
+    top = Math.ceil((high + 1) / step) * step;
+  return `<div class="steady">${calls
+    .map((k) => {
+      const T = k.trend.map((t) => ({ ...t, at: Date.parse(`${t.day}T00:00Z`) + hour(t) * HOUR })),
+        w = 330,
+        h = 172,
+        L = 30,
+        d0 = T[0].day,
+        days = Math.round((Date.parse(T.at(-1).day) - Date.parse(d0)) / 864e5) + 1,
+        x = (ms) => L + ((ms - Date.parse(d0)) / 864e5 / days) * (w - L - 4),
+        y = (v) => 16 + (h - 46) * (1 - v / top);
+      /* a number at each dot where it moved and at the last one: under the line at a low before a rise, and left out where it would sit on a newer one */
+      const said = [];
+      for (let i = T.length - 1; i >= 0; i--) {
+        if (i < T.length - 1 && T[i - 1]?.ml === T[i].ml) continue;
+        const at = { i, x: x(T[i].at), y: y(T[i].ml) + (T[i + 1]?.ml > T[i].ml ? 21 : -10) };
+        if (said.every((k) => Math.abs(k.x - at.x) > 21 || Math.abs(k.y - at.y) > 12)) said.push(at);
+      }
+      const every = Math.ceil(days / 11); // dates a phone has room for
+      return `<figure><figcaption><b>${esc(NAME(c))}, ${esc(k.dates.replace(/ morning reports?$/, ""))}</b></figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Our number update by update: ${T.map((t) => `${md(t.day)}, ${t.ml} inches`).join("; ")}">${Array.from({ length: top / step + 1 }, (_, i) => i * step)
+        .map((v) => `<line class="${v ? "" : "zero"}" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text class="d" x="${L - 6}" y="${y(v) + 4.5}" text-anchor="end">${v}"</text>`)
+        .join("")}${Array.from({ length: days }, (_, i) => plus(d0, i))
+        .map((d, i) => `${i ? `<line class="tick" x1="${x(Date.parse(d))}" x2="${x(Date.parse(d))}" y1="${y(0)}" y2="${y(0) + 5}"/>` : ""}${i % every ? "" : `<text class="d" x="${x(Date.parse(d) + 12 * HOUR)}" y="${h - 9}">${i ? num(d) : md(d)}</text>`}`)
+        .join("")}<path d="M${T.map((t) => `${x(t.at)} ${y(t.ml)}`).join("L")}"/>${T.map((t, i) => `<circle cx="${x(t.at)}" cy="${y(t.ml)}" r="${i === T.length - 1 ? 5.5 : 3.5}"><title>${md(t.day)}: ${g(t.ml)}"</title></circle>`).join("")}${said.map((k) => `<text x="${k.x}" y="${k.y}">${g(T[k.i].ml)}"</text>`).join("")}</svg></figure>`;
+    })
+    .join("")}</div>`;
+}
+/* The block a trip's case carries: its own storms at every away place, all on one scale so they compare. An update's number for other mornings than the storm has now isn't in trend. */
+function held(sites, trip) {
+  const mine = (c) => (D.sites[c]?.calls || []).filter((k) => !k.left && k.trend?.length > 1 && k.last >= firstMorning() && k.last >= trip.first && k.first <= trip.last),
+    all = sites.flatMap(mine).flatMap((k) => k.trend.map((t) => t.ml));
+  return all.length ? `<div class="block"><h3 class="big3">Has our number held?</h3><p class="small">Inches we called for, by the day we called it. Each dot is one update, and the last is our number now. A storm starts over here when its mornings change.</p><div class="holds">${sites.map((c) => steady(c, mine(c), Math.max(...all))).join("")}</div></div>` : "";
+}
 /* The case for each trip and the storms below it are the ones pages.js has always made (trip, stormList). */
 function chasePage() {
   const trips = ahead().filter((x) => x.open),
@@ -1106,6 +1148,7 @@ function chasePage() {
 
 /* ---- coming and going: pages.js calls these from route() ---- */
 window.STORY = {
+  held,
   home: storyHome,
   /* #choice: older links to a trip's case, which Home used to carry */
   pages: { chase: [chasePage, "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [chasePage, "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
