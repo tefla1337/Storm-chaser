@@ -404,6 +404,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .base { order: 2; margin-top: 10px; font-size: 15px; }
   .summit .turns { order: 3; z-index: 1; margin: 12px 18px 0; }
   .summit .turns button { flex: 1 1 0; }
+  .summit .turns:has(> :last-child:nth-child(2)) img { aspect-ratio: 5 / 2; } /* two buttons are wide: keep them low, so the picture stays high */
   .summit .much { z-index: 1; order: 3; display: flex; align-items: center; gap: 16px; margin-top: 12px; min-height: 76px; }
   .summit .much b { font-size: 92px; line-height: .8; flex: none; }
   .summit .much span { margin: 0; font-size: 18px; }

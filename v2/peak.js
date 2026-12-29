@@ -20,10 +20,10 @@ const PEAKS = {
   JHRV: { live: "jackson", pics: [["jackson"]] },
   CLN: { live: "altabird", stake: "Alta's stake", pics: [["alta", "Alta"], ["snowbird", "Snowbird", 0.95], ["mineral", "Mineral Basin"]] },
   CABTP: { live: "winterpark", pics: [["winterpark", "Winter Park", 0.95]] },
-  CO070: { live: "copper", pics: [["copper", "Copper", 0.95]] },
+  CO070: { live: "copper", pics: [["copper", "Copper", 0.95], ["copperbowl", "Copper Bowl", 0.95]] },
   SMASS: { live: "highlands", from: "snowmass", stake: "Snowmass's stake", pics: [["highlands", "Aspen Highlands", 0.95]] },
   STORM: { live: "steamboat", pics: [["steamboat", "Steamboat", 0.95]] },
-  SCEC2: { live: "abasin", pics: [["abasin", "Arapahoe Basin", 0.95]] },
+  SCEC2: { live: "abasin", pics: [["abasin", "A-Basin", 0.95]] },
 };
 const VIEW = {}; // which of its pictures a page shows
 const seen = (c) => {
