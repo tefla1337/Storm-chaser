@@ -1,0 +1,100 @@
+map,lift,cable,scan
+copper,Excelerator,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+copper,Alpine,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+copper,Super Bee,"mapped towers, typical heights",
+copper,Pitchfork,"mapped towers, typical heights",
+copper,Resolution,"mapped towers, typical heights",
+copper,Timberline Express,"mapped towers, typical heights",
+copper,American Flyer,"mapped towers, typical heights",
+copper,American Eagle,"mapped towers, typical heights",
+copper,Woodward Express,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+copper,Kokomo Express,"mapped towers, typical heights",
+copper,Lumberjack,"mapped towers, typical heights",
+copper,Storm King,"mapped towers, typical heights",
+copper,Sierra,"mapped towers, typical heights",
+copper,Rendezvous,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+copper,Mountain Chief,"mapped towers, typical heights",
+copper,Blackjack,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+copper,Three Bears,"mapped towers, typical heights",
+winterpark,Explorer Express,"mapped towers, typical heights",
+winterpark,Looking Glass,"mapped towers, typical heights",
+winterpark,Prospector Express,"mapped towers, typical heights",
+winterpark,Olympia Express,"mapped towers, typical heights",
+winterpark,High Lonesome Express,measured,CO_DRCOG_3_2020
+winterpark,The Gondola,measured,CO_DRCOG_3_2020
+winterpark,Wild Spur Express,"mapped towers, typical heights",
+winterpark,Panoramic Express,measured,CO_DRCOG_3_2020
+winterpark,Eagle Wind,"mapped towers, typical heights",
+winterpark,Super Gauge Express,measured,CO_DRCOG_3_2020
+winterpark,Iron Horse,"mapped towers, typical heights",
+winterpark,Challenger,"mapped towers, typical heights",
+winterpark,Arrow,"mapped towers, typical heights",
+winterpark,Village Cabriolet,"mapped towers, typical heights",
+winterpark,Discovery,"mapped towers, typical heights",
+winterpark,Gemini Express,"mapped towers, typical heights",
+winterpark,Endeavor,"mapped towers, typical heights",
+winterpark,Pony Express,"mapped towers, typical heights",
+winterpark,Galloping Goose,"mapped towers, typical heights",
+winterpark,Spirit,typical towers and heights,
+winterpark,Sunnyside Express,measured,CO_DRCOG_3_2020
+abasin,Pallavicini Lift,"mapped towers, typical heights",
+abasin,Zuma Lift,"mapped towers, typical heights",
+abasin,Beavers,"mapped towers, typical heights",
+abasin,Lenawee Express,"mapped towers, typical heights",
+abasin,Molly Hogan Lift,"mapped towers, typical heights",
+abasin,Black Mountain Express,measured,USGS_LPC_CO_Central_Western_2016_LAS_2018
+steamboat,Morningside Lift,measured,CO_NWCO_2_2020
+steamboat,Burgess Creek,"mapped towers, typical heights",
+steamboat,Thunderhead Express,measured,CONMGaps24
+steamboat,Storm Peak Express,measured,CO_NWCO_2_2020
+steamboat,Steamboat Gondola,measured,CONMGaps24
+steamboat,Bashor,measured,CONMGaps24
+steamboat,Sundown Express,measured,CO_NWCO_2_2020
+steamboat,Christie Peak Express,measured,CONMGaps24
+steamboat,South Peak,measured,CO_NWCO_2_2020
+steamboat,Elkhead Express,"mapped towers, typical heights",
+steamboat,Bar UE,measured,CO_NWCO_2_2020
+steamboat,Four Points,"mapped towers, typical heights",
+steamboat,Sunshine Express,measured,CO_NWCO_2_2020
+steamboat,Wild Blue Gondola II,measured,CONMGaps24
+steamboat,Wild Blue Gondola I,measured,CONMGaps24
+steamboat,Pony Express,measured,CO_NWCO_2_2020
+steamboat,Mahogany Ridge Express,typical towers and heights,
+steamboat,Greenhorn Ranch Express,measured,CONMGaps24
+highlands,Cloud Nine,measured,CONMGaps24
+highlands,Loge Peak,measured,CONMGaps24
+highlands,Exhibition,measured,CONMGaps24
+highlands,Deep Temerity,measured,CONMGaps24
+highlands,Thunderbowl,measured,CONMGaps24
+altabird,Sunnyside,measured,NV_USFSR4_2_D23
+altabird,Rustler Lift,measured,NV_USFSR4_2_D23
+altabird,Snowpine Lift,measured,NV_USFSR4_2_D23
+altabird,Collins,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Baldy,measured,NV_USFSR4_2_D23
+altabird,Mineral Basin,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Sugarloaf,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Supreme,"measured, then moved to the new line",NV_USFSR4_2_D23
+altabird,Gadzoom,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Aerial Tram,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019 and NV_USFSR4_2_D23
+altabird,Peruvian,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Little Cloud,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Gad 2,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Mid-Gad Lift,measured,NV_USFSR4_2_D23
+altabird,Baby Thunder,measured,USGS_LPC_UT_Central_QL1_B1_2018_LAS_2019
+altabird,Wildcat,measured,NV_USFSR4_2_D23
+altabird,Chickadee Lift,"mapped towers, typical heights",
+altabird,Wilbere,"mapped towers, typical heights",
+jackson,Sublette Quad Chair,"mapped towers, typical heights",
+jackson,Aerial Tram,measured,WY_NConverse_3_2020 and _5_2020
+jackson,Bridger Gondola,measured,WY_NConverse_5_2020
+jackson,Teewinot High Speed Quad,measured,WY_NConverse_5_2020
+jackson,Eagle's Rest,measured,WY_NConverse_5_2020
+jackson,Sweetwater Gondola Lower,measured,WY_NConverse_5_2020
+jackson,Union Pass Quad,"mapped towers, typical heights",
+jackson,Moose Creek Quad,measured,WY_NConverse_5_2020
+jackson,Apres Vous High Speed Quad,measured,WY_NConverse_5_2020
+jackson,Thunder Quad Chair,"mapped towers, typical heights",
+jackson,Casper Bowl High Speed Quad,measured,WY_NConverse_5_2020
+jackson,Marmot Double,measured,WY_NConverse_5_2020
+jackson,Teton Lift,measured,WY_NConverse_5_2020
+jackson,Sweetwater Gondola Upper,measured,WY_NConverse_5_2020
