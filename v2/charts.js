@@ -1402,6 +1402,7 @@ async function versus() {
     n = c.days.length,
     L = 44,
     w = (W - L) / n,
+    each = (px) => (w < px ? 2 : 1), // on a phone every other day has its words; a tap gives the rest
     all = c.days.flatMap((d) => d.west),
     top = Math.ceil(Math.max(50, ...all) / 50) * 50,
     low = Math.floor(Math.min(-50, ...all) / 50) * 50,
@@ -1417,7 +1418,7 @@ async function versus() {
   ${c.days
     .map(
       (d, i) =>
-        `<text x="${x(i)}" y="232" text-anchor="middle">${w < 46 ? num(dayOf(d)) : md(dayOf(d))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(
+        `<text x="${x(i)}" y="232" text-anchor="middle">${i % each(18) ? "" : w < 46 ? num(dayOf(d)) : md(dayOf(d))}</text><text class="v" x="${x(i)}" y="256" text-anchor="middle">${i % each(27) ? "" : d.match}</text><rect x="${x(i) - w / 2}" y="8" width="${w}" height="252" fill="transparent" data-tip="${esc(
           `<b>${wd(dayOf(d))} ${md(dayOf(d))}, ${mt(utc(d), { hour: "numeric" })}</b>Regular: ${m(d.west[0])}<br>AI: ${m(d.west[1])}<br>${d.clear ? "A real gap between the two averages" : "Too close to call apart"}<br>Pattern match ${d.match}${Object.entries(
             d.wet || {},
           )
@@ -1429,7 +1430,7 @@ async function versus() {
     )
     .join("")}
   <text x="${L - 6}" y="256" text-anchor="end">Match</text>
-  <g transform="translate(${L} 286)"><line x1="0" x2="28" y1="-4" y2="-4" stroke="var(--indigo)" stroke-width="3"/><text x="36" y="0">Regular ensemble</text><line x1="166" x2="194" y1="-4" y2="-4" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"/><text x="202" y="0">AI ensemble</text></g>`;
+  <g transform="translate(${W < 330 ? 0 : L} 286)"><line x1="0" x2="28" y1="-4" y2="-4" stroke="var(--indigo)" stroke-width="3"/><text x="36" y="0">Regular ensemble</text><line x1="166" x2="194" y1="-4" y2="-4" stroke="var(--hot)" stroke-width="3" stroke-dasharray="7 5"/><text x="202" y="0">AI ensemble</text></g>`;
   $("#versusRun").textContent =
     `Averages of 51 members each, ${zrun(c.run)} run. A shaded bar marks a real gap, larger than the spread of the members explains.${D.overview.aiRun && D.overview.aiRun !== c.run ? " The notes were written from an earlier run." : ""}`;
 }
