@@ -141,7 +141,7 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-cols b { display: block; font-size: 15px; font-weight: 600; }
 .h-cols i { display: block; margin-top: 4px; border-radius: 4px 4px 0 0; background: #4aa3dc; }
 .h-cols small { position: absolute; left: 50%; translate: -50% 0; bottom: -24px; font-size: 14px; color: var(--dim); white-space: nowrap; }
-.h-one { margin-top: 16px; max-width: 1100px; }
+.h-one { margin-top: 16px; max-width: 900px; grid-template-columns: minmax(0, 1fr) !important; }
 
 /* the odds */
 .h-odds { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr); gap: 26px 56px; align-items: center; margin-top: 18px; }
