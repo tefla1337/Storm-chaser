@@ -102,7 +102,7 @@ jobs:
         if: steps.storm.outcome == 'success'
         run: mv storm-maps site/maps
 
-      # A failure here keeps the last good maps and still lets the rest update; the job ends red.
+      # A failure here keeps the last good maps and still lets the rest update; the job ends red if the build before missed them too.
       - name: Flow and snowfall maps
         id: maps
         continue-on-error: true
@@ -205,6 +205,15 @@ jobs:
         timeout-minutes: 7
         run: python3 main/pipeline/app_open.py site "$([ "$NEW_APP" = front ] && echo index.html || echo v2.html)" --phone
 
+      # A data site that doesn't answer once is a warning; the same part missed again in the next build is red (the last step of this job). It is written before the publish, so the next build knows.
+      - name: Which parts were missed, and was it the first time
+        id: missed
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: >-
+          python3 main/pipeline/app_missed.py site maps=${{ steps.maps.outcome }} lows=${{ steps.lows.outcome }} runs=${{ steps.runs.outcome }}
+          bands=${{ steps.bands.outcome }} far=${{ steps.far.outcome }}
+
       # Only when neither the branch nor the kept copy could be had.
       - name: Hold a site without its storm maps
         if: github.event_name != 'pull_request'
@@ -239,18 +248,17 @@ jobs:
         with:
           path: site
 
-      - name: Say so if the maps failed
-        if: steps.maps.outcome == 'failure' || steps.storm.outcome == 'failure' || steps.storm.outputs.old == 'true' || steps.runs.outcome == 'failure' || steps.bands.outcome == 'failure' || steps.far.outcome == 'failure' || steps.lows.outcome == 'failure' || steps.v2.outcome == 'failure' || steps.v2open.outcome == 'failure'
+      # Red is a mail to Aybars. Our own parts at once; the parts a data site feeds when they were missed twice in a row, which the step "Which parts were missed" has named.
+      - name: Say so if a part failed
+        if: steps.storm.outcome == 'failure' || steps.storm.outputs.old == 'true' || steps.v2.outcome == 'failure' || steps.v2open.outcome == 'failure' || steps.missed.outputs.again == 'true' || steps.missed.outcome == 'failure' || (github.event_name == 'pull_request' && steps.maps.outcome == 'failure')
         run: |
-          if [ "${{ steps.maps.outcome }}" = failure ]; then echo "::error::a map could not be updated; the page still shows the last good one with its run time"; fi
           if [ "${{ steps.storm.outcome }}" = failure ]; then echo "::error::the storm maps could not be copied in; the page has no links to them this hour"; fi
           if [ "${{ steps.storm.outputs.old }}" = true ]; then echo "::error::the storm maps' branch could not be fetched; the site has the copy an earlier build kept"; fi
-          if [ "${{ steps.runs.outcome }}" = failure ]; then echo "::error::the open and groomed runs could not be updated; the storm maps show older ones with their day"; fi
-          if [ "${{ steps.bands.outcome }}" = failure ]; then echo "::error::the snow bands could not be updated; the storm maps keep the last ones with their age"; fi
-          if [ "${{ steps.far.outcome }}" = failure ]; then echo "::error::the word past the end of NBM could not be updated everywhere; Colorado's keeps the last run both ensembles have, for two days"; fi
-          if [ "${{ steps.lows.outcome }}" = failure ]; then echo "::error::where each model has the low could not be updated; the new app shows the last ones with their run, for a day and a half, then none"; fi
           if [ "${{ steps.v2.outcome }}" = failure ]; then echo "::error::a part of the new app could not be updated; its step above names it, and the page shows the last good one"; fi
           if [ "${{ steps.v2open.outcome }}" = failure ]; then echo "::error::the new app doesn't open; today's app is up in its place, on the same forecast"; fi
+          if [ "${{ steps.missed.outputs.again }}" = true ]; then echo "::error::a data site was out for the second build in a row; the step Which parts were missed names the part"; fi
+          if [ "${{ steps.missed.outcome }}" = failure ]; then echo "::error::app_missed.py failed, so what a data site kept from updating isn't known"; fi
+          if [ "${{ github.event_name }} ${{ steps.maps.outcome }}" = "pull_request failure" ]; then echo "::error::a map could not be made"; fi
           exit 1
 
   deploy:

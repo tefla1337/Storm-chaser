@@ -10,8 +10,6 @@ process, advocate.
 
 ## Open
 
-- [process] **A source that is down for a minute mails Aybars the same red "Run failed" as a real fault (critic note, Claude, Dec 29 2026).** *Evidence:* he sent two of these mails and asked what they were. From Dec 25 to 29, 32 runs ended red: 17 on main, 14 on pull requests, where the check stopped a change that wasn't live, and one on a test branch. Of the 17, one was a 502 that the next build got past while the page kept its last word (Dec 28, 13:10z), and two read a European file seconds before it was up.
-  *Proposal:* the parts of `app.yml` that keep their last good file end the run red only when that file is older than the page allows, or the same part failed in the build before; until then a warning. It must still turn red for a source that stays down. His yes first: it makes an alarm quieter. (Claude, Dec 29)
 - [accuracy] **An update can carry the last one's words forward with a number of ours that has since moved (critic note, Claude, Dec 29 2026).** *Evidence:* the Dec 29 morning update kept the overnight 15-day read word for word, "14\" more by Sunday", after moving Alta to 13"; `brief_check.py --morning` passed it, since 14 was still another row's number.
   *Proposal:* if the rule added to `SCAN.md` (PR 426) misses again, have `brief_check.py` flag an unchanged 15-day or AI section that quotes "our number" after a row it covers moved. (Claude, Dec 29)
 - [build] **On the narrowest phones (320 px) a two-digit amount is wider than its box in the day grid, so half its inch mark falls outside (critic note, Claude, Dec 29 2026).** *Evidence:* Home at 320 px, Alta's 12" in the 15 mornings; `app_open.py --phone` passes it, because it measures words against words and the page's edge, not against their own box. It fits at 390.
@@ -488,6 +486,8 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 29: [process] A data site out for a minute mailed Aybars the same red "Run failed" as a real fault (three of 17 red runs on main since Dec 25) → the first miss is a warning, the same part missed again in the next build is red (`app_missed.py`).
+  Coordinator's call, open to Aybars's no. Not seen: a site that fails every other build would never mail; the page's run times show it.
 - Dec 28: [build] The live storm maps planned runs that were closed until a new list was out → the newest list counts, runs open in the past week may be back, the rest are left out (PR 334; `storm-maps` 2d6d551).
 - Dec 27: [process] Fifteen lessons that asked for a line in the rules had waited up to a week → two lines in the author checklist and two short lists after it in `pipeline/REVIEW.md` (PR 338; the misses behind them are in that commit's diff of this file).
 - Dec 27: [accuracy] The Dec 20 review averaged NBM pairs that can't be compared (ChatGPT, Dec 22) → its line now gives the two sets apart.
