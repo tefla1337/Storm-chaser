@@ -450,6 +450,7 @@ nav.steps { border: 0; padding: 0; }
 .figs .cl svg .n { fill: var(--ink); font-weight: 650; }
 .figs .cl svg .f { font-family: var(--figure); font-weight: 800; fill: var(--ink); }
 .figs .cl svg .o { fill: var(--hot); } .figs .cl svg .o:not(.f) { font-weight: 650; }
+.figs .cl svg .nm { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
 .figs .cl svg .dk { fill: var(--rust); } .figs .cl svg .f.dk { font-size: 16px; }
 .moved { margin: 8px 0 0; padding-left: 18px; font-size: 16px; }
 .moved li { margin: 0 0 5px; }

@@ -1243,18 +1243,20 @@ function closing(x) {
       st = [1, 2, 3, 4, 5, 6, 10, 20].find((s) => most / s <= 6.2) || 30,
       top = Math.max(1, Math.ceil(most / st)) * st,
       tall = tiny ? 250 : wide ? 330 : 290,
-      size = tiny ? 42 : wide ? 62 : 54, // of what fell, which stands on the snow: a storm near the top of the stake needs room above it
-      T = Math.max(26, size * 0.85 + 12 - tall * (1 - x.got / top)),
-      B = T + tall,
-      H = B + 80,
-      Y = (v) => B - (tall * v) / top,
-      yF = Y(x.got),
       /* the stake, and the snow from foot to foot around it */
       pole = tiny ? 24 : 30,
       side = tiny ? 88 : Math.max(120, Math.min(200, W * 0.2)),
       px = W - side - pole / 2,
       x0 = W - side * 1.37,
       q = (t) => x0 + (W - x0) * t,
+      size = Math.min(tiny ? 42 : wide ? 62 : 54, (side - pole / 2 - 9) / (0.42 * (g(x.got).length + 1))), // of what fell, smaller where half an inch makes it long
+      /* what fell stands on the snow, and the names at or over it stack up from the white line: a storm near the top of the stake needs room above it for both */
+      above = [last.hi, last.ml, last.lo, ...RIVALS.map(([m]) => C.findLast((k) => has(k, m))?.[m])].filter((v) => v != null && v >= x.got).length,
+      T = Math.max(26, Math.max(size * 0.85 + 12, above * 20 + 6) - tall * (1 - x.got / top)),
+      B = T + tall,
+      H = B + 80,
+      Y = (v) => B - (tall * v) / top,
+      yF = Y(x.got),
       /* the forecast's own part, a slot a day */
       L = wide ? 66 : 0,
       E = x0 + 10 - (tiny ? 84 : wide ? 196 : 174),
@@ -1287,13 +1289,17 @@ function closing(x) {
         R.forEach((r, i) => (r.y = Math.max(r.p, i ? R[i - 1].y + 20 : from)));
         for (let i = R.length - 1; i >= 0; i--) R[i].y = Math.min(R[i].y, i < R.length - 1 ? R[i + 1].y - 20 : to);
       };
-    settle(col.filter((r) => r.v >= x.got), T - 6, yF - 13);
-    settle(col.filter((r) => r.v < x.got), yF + 13, B - 3);
+    const under = col.filter((r) => r.v < x.got);
+    if (yF - 7 + under.length * 20 > B + 5) settle(col, 12, B - 3); // hardly any snow and most of us under it: no room below the white line, so the names share the column and it passes behind them
+    else {
+      settle(col.filter((r) => r.v >= x.got), 12, yF - 13);
+      settle(under, yF + 13, B - 3);
+    }
     const a = E + (tiny ? 14 : wide ? 26 : 20),
       inch = (r) => `${r.s === "n" ? Math.round(r.v) : g(r.v)}"`,
       names = col
         .map(
-          (r) => `<path d="M${X(r.k)} ${r.p}H${Math.max(X(r.k), E + 2)}L${a - 7} ${r.y}H${a - 3}" fill="none" stroke="${r.c}" stroke-width="1.5" stroke-linejoin="round"/><text x="${a + 1}" y="${r.y + 5}" class="${r.s}">${r.t}${tiny ? ` ${inch(r)}` : ""}</text>${tiny ? "" : `<text x="${x0 - 4}" y="${r.y + 5}" text-anchor="end" class="${r.s}">${inch(r)}</text>`}`
+          (r) => `<path d="M${X(r.k)} ${r.p}H${Math.max(X(r.k), E + 2)}L${a - 7} ${r.y}H${a - 3}" fill="none" stroke="${r.c}" stroke-width="1.5" stroke-linejoin="round"${r.k === last ? "" : ' stroke-dasharray="1 4" stroke-linecap="round"'}/><text x="${a + 1}" y="${r.y + 5}" class="nm ${r.s}">${r.t}${tiny ? ` ${inch(r)}` : ""}</text>${tiny ? "" : `<text x="${x0 - 4}" y="${r.y + 5}" text-anchor="end" class="nm ${r.s}">${inch(r)}</text>`}`
         )
         .join("");
     /* the stake's marks, numbered only where the snow leaves them in sight */
@@ -1374,7 +1380,7 @@ function lookBack() {
       f = D.sites[c].fell;
     return `<a class="mr" href="#${MTN[c].slug}"><b>${esc(graded(c))}</b><small>${Math.round(dates.reduce((t, d) => t + (v[d] || 0), 0))}" since ${md(dates[0])}, ${depth(f)}</small></a>${dates.map((d) => `<span class="mc ours ${v[d] >= 0.5 ? stepOfSnow(v[d]) : "s0"}" data-tip="${esc(`<b>${esc(graded(c))}, ${wd(d)} ${md(d)}</b>${v[d] == null ? "No report read" : `${g(v[d])}" reported`}`)}">${v[d] >= 0.5 ? `${g(Math.round(v[d]))}<u>"</u>` : v[d] == null ? "?" : ""}</span>`).join("")}`;
   }).join("")}</div><p class="small" style="margin-top:12px">Alta is Collins, Jackson is Rendezvous Bowl, Steamboat is the summit. Empty: no new snow. A question mark: no report read.</p></section>
-  ${long.length ? `<section class="band panel"><h2>How the number moved as each storm got closer</h2><p class="sub">The thick orange line is our number each day we wrote it, inside our range, and the thin lines are what the models said on the same days. The snow around the stake is what it reported, a layer for each morning, and the white line carries that total back across the forecast. The list under each one says which models had moved each time our number did.</p><div class="figs">${long.map(closing).join("")}</div></section>` : ""}
+  ${long.length ? `<section class="band panel"><h2>How the number moved as each storm got closer</h2><p class="sub">The thick orange line is our number each day we wrote it, inside our range, and the thin lines are what the models said on the same days. A model's line stops on the last day we saved a number from it, and dots lead from there to its name. The snow around the stake is what it reported, a layer for each morning, and the white line carries that total back across the forecast. The list under each one says which models had moved each time our number did.</p><div class="figs">${long.map(closing).join("")}</div></section>` : ""}
   <section class="band two"><div><h2>Days on snow</h2>${
     S.skied.length
       ? S.skied.filter((x, i, a) => a.findLastIndex((y) => y.day === x.day && y.where === x.where) === i).map((x) => `<div class="says"><h3>${esc(D.sites[x.where]?.name || x.where)}<span>${wd(x.day)} ${md(x.day)}</span></h3><p>${x.worth ? `<b>${esc(x.worth)} of 5.</b> ` : ""}${esc(cap(x.note.split("; ").filter((s) => !/score|not given|overall|better than|side about/.test(s)).join(", ")))}.</p></div>`).join("")
