@@ -3,31 +3,29 @@
    assets/peak/<name>-share.webp     every pixel's share of the stake's new snow, in thousandths, high byte in red, low byte in green, carried a few pixels past the ridge, then 0;
                                      blue is how much color the ground may take: 0 on the valley floor in front, which is made up
    assets/peak/<name>-cloudy.webp    the same view on a gray day, for the storm while it plays; its alpha is how near the ground is
-   assets/peak/<name>.json           what never changes: the named areas' shares, the lifts' lines, which way the picture looks, how much to lift the gray one. "-s" is a phone's size
+   assets/peak/<name>-t.webp         a small one for the button, where a page has several pictures
+   assets/peak/<name>.json           what never changes: the named areas with their spots and shares of the stake's snow, the three a phone keeps on the picture (few), the largest share (most), the
+                                     lifts' lines (of: whose it is, for a neighbor's), which way the picture looks, how much to lift the gray one, and the rise with height it was made with (rise)
+                                     "-s" is a phone's size
    The numbers are data/bands.json's: our call for each storm, every 6 hours, its likely range and the wind up top (pipeline/app_bands.py), made with every update. The live 3D map
    (maps/index.html) reads the same ones and uses the same colors, so the two always agree, and a new call only changes one number here: nothing is drawn again in Blender.
-   The shares follow height alone, from 26 winters of snow measured at four heights, so every storm uses the same ones. Wind drifting isn't in them.
-   How to make another mountain's: /mnt/project-files/app-v2/blender/. pages.js calls PEAK.top() and PEAK.arrive(); with no WebGL 2, no picture or no bands.json the page has the top
+   The shares follow height alone, by the live maps' own rise (pipeline/app_bands.json), so every storm uses the same ones. Wind drifting isn't in them. The color fades out past the live map's edge.
+   Another mountain's files come from Blender's five in a minute: /mnt/project-files/app-v2/blender/page-scripts/page.py. pages.js calls PEAK.top() and PEAK.arrive(); with no WebGL 2, no picture or no bands.json the page has the top
    it had before. Styles: look.css. */
 "use strict";
 window.PEAK = (() => {
+/* Which mountains have pictures. live: the storm maps' name for it. stake: said where the number is made for another place's stake. pics: [its files' name, what its button says when a page has
+   several, how far down the picture the ground still counts, where that isn't Jackson's]. All else a picture needs is in its own json, so another mountain takes its seven files and a line here */
 const PEAKS = {
-  JHRV: {
-    pic: "jackson",
-    live: "jackson", // the storm maps' name for it; they know the camera this picture was drawn from (PIC in maps/index.html)
-    few: ["Rendezvous Bowl", "Gondola blues", "Teton Village"], // the amounts on the picture on a phone; the others are listed under it
-    /* name, percent across, percent down, its name in the shares */
-    areas: [
-      ["Rendezvous Bowl", 36.9, 19.5],
-      ["Tensleep Bowl", 47, 25.8, "Corbet's, Tensleep Bowl"],
-      ["Casper Bowl", 77.5, 31.5],
-      ["Thunder side", 50, 39.6],
-      ["The Hobacks", 21, 48.4],
-      ["Apres Vous", 93.2, 57.5],
-      ["Gondola blues", 45.4, 60.5],
-      ["Teton Village", 30, 77],
-    ],
-  },
+  JHRV: { live: "jackson", pics: [["jackson"]] },
+  CLN: { live: "altabird", stake: "Alta's stake", pics: [["alta", "Alta"], ["snowbird", "Snowbird", 0.95], ["mineral", "Mineral Basin"]] },
+};
+const VIEW = {}; // which of its pictures a page shows
+const seen = (c) => {
+  const P = PEAKS[c];
+  if (!P) return null;
+  const [pic, name, foot = 0.872] = P.pics[VIEW[c] || 0];
+  return { ...P, pic, name, foot };
 };
 /* One scale for every storm and every mountain, so a color always means the same inches ("Radar", Aybars's pick, Dec 28 2026): where each band starts, in inches of new snow; the last has no end.
    The storm maps have the same two lists (EDGE and COLS in maps/index.html). */
@@ -57,7 +55,7 @@ uniform vec3 back;
 uniform vec3 col[16];
 uniform sampler2D cloudy;            /* the same view with no sun on it; all the weather comes from this one. Its alpha is how near the ground is */
 uniform vec3 w;                      /* how partly sunny, cloudy and stormy it is */
-uniform float gain, night, cover, drift, tick, side, tint, fall, blown, gale, lean;
+uniform float foot, gain, night, cover, drift, tick, side, tint, fall, blown, gale, lean;
 out vec4 o;
 float grit(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float puff(vec2 p) {
@@ -129,7 +127,7 @@ void main() {
       c = mix(c, col[i], smoothstep(-.5, .5, (v - edges[i]) / wet));
       rim = max(rim, step(.004, wet) * (1. - smoothstep(.4, 1.2, abs(v - edges[i]) / wet / max(size.y / 900., 1.))));
     }
-    may *= 1. - smoothstep(.8, .86, uv.y);
+    may *= 1. - smoothstep(foot - .072, foot - .012, uv.y);
     /* a light tint: the picture's own light and dark, a little stronger, come through it */
     float l = clamp((dot(shade, vec3(.3, .59, .11)) - .5) * 1.7 + .5, 0., 1.);
     vec3 lit = mix(p, c * (.14 + 1.0 * l), 1. - keep);
@@ -178,7 +176,7 @@ void main() {
     p = mix(p, vec3(1), min(f, 1.) * smoothstep(.05, .24, uv.y));
   }
   /* the edges run out into the page, with a little grain so the dark parts don't band */
-  float edge = mix(1., smoothstep(0., .22, uv.x), side) * (1. - smoothstep(.76, .95, uv.y));
+  float edge = mix(1., smoothstep(0., .22, uv.x), side) * (1. - smoothstep(foot - .112, foot + .078, uv.y));
   p = mix(back, p, edge) + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 200.;
   o = vec4(p, 1.);
 }`;
@@ -232,6 +230,7 @@ function peakGl(cv, P) {
     gl.uniform2f(at("size"), w, h);
     gl.uniform3fv(at("back"), rgb(getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()));
     gl.uniform1f(at("inch"), inches);
+    gl.uniform1f(at("foot"), P.foot);
     gl.uniform1fv(at("edges"), EDGES);
     gl.uniform3fv(at("w"), sky.w);
     gl.uniform1f(at("gain"), lift);
@@ -375,9 +374,18 @@ function placeLifts(box, lifts) {
     W = view.clientWidth,
     H = view.clientHeight,
     o = view.getBoundingClientRect(),
-    full = [...view.querySelectorAll(".spot")].flatMap((e) => [...e.children]).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
-  const tags = [...view.querySelectorAll(".names span")].map((e) => ((e.hidden = false), { e, w: e.offsetWidth, h: e.offsetHeight, line: lifts[e.textContent].line }));
-  tags.sort((a, b) => b.w - a.w);
+    low = small() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
+  /* amounts that would print over one another: the ones a phone keeps come first, and one with no room waits for a larger screen */
+  const kept = [];
+  for (const e of [...view.querySelectorAll(".spot.few"), ...view.querySelectorAll(".spot:not(.few)")]) {
+    e.classList.remove("crowd");
+    const R = [...e.children].map((x) => x.getBoundingClientRect()).filter((r) => r.width);
+    if (R.some((r) => [...kept, ...(small() ? [...box.querySelectorAll(".to3d button")].map((x) => x.getBoundingClientRect()) : [])].some((q) => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top))) e.classList.add("crowd");
+    else kept.push(...R);
+  }
+  const full = [...view.querySelectorAll(".spot"), ...(small() ? [] : box.querySelectorAll(".to3d, .cap"))].flatMap((e) => [...e.children]).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
+  const tags = [...view.querySelectorAll(".names span")].map((e) => ((e.hidden = false), { e, w: e.offsetWidth, h: e.offsetHeight, line: lifts[e.dataset.lift].line }));
+  tags.sort((a, b) => a.e.classList.contains("next") - b.e.classList.contains("next") || !!lifts[b.e.dataset.lift].big - !!lifts[a.e.dataset.lift].big || b.w - a.w); // a neighbor's lift never takes the place of one of its own
   for (const { e, w, h, line } of tags) {
     const [a, z] = [line[0], line.at(-1)].map(([x, y]) => [(x * W) / 100, (y * H) / 100]),
       at = (t) => {
@@ -392,10 +400,11 @@ function placeLifts(box, lifts) {
         const [x, y] = at(t),
           r = [x - w / 2 + s * w, y - h / 2, x + w / 2 + s * w, y + h / 2],
           cost = Math.abs(t - 0.5) + Math.abs(s) * 0.7;
-        if (r[0] < 3 || r[2] > W - 3 || r[1] < 0 || r[3] > H * 0.93) continue;
+        if (r[0] < 3 || r[2] > W - 3 || r[1] < 0 || r[3] > H * low) continue;
         if (full.some((q) => r[0] < q[2] + 2 && r[2] > q[0] - 2 && r[1] < q[3] + 1.5 && r[3] > q[1] - 1.5)) continue;
         if (!best || cost < best.cost) best = { cost, r };
       }
+    if (small() && e.classList.contains("next")) best = null; // a phone has no room for a neighbor's
     e.hidden = !best;
     if (!best) continue;
     full.push(best.r);
@@ -412,30 +421,49 @@ const canDraw = () => {
     return false;
   }
 };
-let WAS = ""; // the top it takes the place of
+let WAS = "", // the top it takes the place of
+  GROUND = ""; // and what it says is on the ground
 /* The frame, at once: the picture, the name and what's on the ground. The numbers go in when data/bands.json has come (fill). was: the top the page has without this */
 function top(c, was, ground) {
-  const P = PEAKS[c],
+  const P = seen(c),
     s = D.sites[c];
   if (!P || OLD || !canDraw()) return was; // an older update's numbers aren't in bands.json
   WAS = was;
-  return `<section class="summit" data-c="${c}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(both(s))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div></div>
-  <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(both(s))}</b><span></span><i class="ramp"></i></p>
-  <div class="cap"><h1>${esc(both(s))}</h1><p class="base">${ground}</p></div><div class="deck"></div></section>`;
+  GROUND = ground;
+  return `<section class="summit" data-c="${c}" style="--foot:${P.foot}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(P.name || full(c))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div><div class="crests" aria-hidden="true"></div></div>
+  <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(P.name || full(c))}</b><span></span><i class="ramp"></i></p>
+  <div class="cap"><h1>${esc(full(c))}</h1><p class="base">${ground}</p>${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
+}
+const full = (c) => (c === "SMASS" ? "Aspen Highlands" : both(D.sites[c]));
+/* Another side of the same mountain: a new picture in the same frame, with the storm that was picked */
+let PICKED = null;
+function turnTo(box, c, i) {
+  if (i === (VIEW[c] || 0)) return;
+  const was = WAS,
+    ground = GROUND,
+    storm = box.querySelector('.which [aria-pressed="true"]')?.dataset.storm;
+  leave();
+  stopClock();
+  CLOCK.subs = [];
+  VIEW[c] = i;
+  PICKED = storm ?? null;
+  box.outerHTML = top(c, was, ground);
+  arrive();
+  document.querySelector(`.turns [data-view="${i}"]`)?.focus({ preventScroll: true });
 }
 const SAYS = { heavy: 11, fluffy: 15 };
 /* What the player adds: the big number, the storms to play, a line about the day, the amounts, the player and the key */
-function fill(box, P, L) {
+function fill(box, P, L, info, B) {
   const all = L.reduce((n, w) => n + w.in, 0),
-    spot = (tag, more, [n, x, y, key]) => `<${tag} class="spot${more}"${tag === "p" ? ` style="left:${x}%;top:${y}%"` : ""} data-key="${esc(key || n)}"><b></b><span>${esc(n)}</span></${tag}>`;
-  box.querySelector(".view").insertAdjacentHTML("beforeend", P.areas.map((a) => spot("p", P.few.includes(a[0]) ? " few" : "", a)).join(""));
+    spot = (tag, more, [n, x, y, share]) => `<${tag} class="spot${more}"${tag === "p" ? ` style="left:${x}%;top:${y}%"` : ""} data-share="${share}"><b></b><span>${esc(n)}</span></${tag}>`;
+  box.querySelector(".view").insertAdjacentHTML("beforeend", info.areas.map((a) => spot("p", info.few.includes(a[0]) ? " few" : "", a)).join(""));
   box.querySelector(".cap").insertAdjacentHTML(
     "beforeend",
-    `<p class="much"><b></b><span>at the stake<small></small></span></p>
+    `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
-  <p class="say" aria-live="off"></p><ul class="others">${P.areas.filter((a) => !P.few.includes(a[0])).map((a) => spot("li", "", a)).join("")}</ul>`,
+  <p class="say" aria-live="off"></p><ul class="others">${info.areas.filter((a) => !info.few.includes(a[0])).map((a) => spot("li", "", a)).join("")}</ul>`,
   );
-  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at the stake, spread over the mountain by height, from 26 winters of snow measured at four heights here. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
+  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live].curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
 }
 /* One thing to know about the day the clock is on: how the snow falling then will ski, and the wind if it's snowing. At the end, the biggest morning. */
 function saysAt(c, L, t, end) {
@@ -510,7 +538,7 @@ function peakLive(box, P, { ask, stop }) {
     if (frame || !box.isConnected) return;
     frame = document.createElement("iframe");
     frame.title = "Live 3D map";
-    frame.src = `maps/index.html?m=${P.live}&panel=1&view=picture&show=snow&storm=${ask().storm}`;
+    frame.src = `maps/index.html?m=${P.live}&panel=1&view=picture&show=snow&storm=${ask().storm}${P.pics.length > 1 ? `&pic=${P.pic}` : ""}`;
     /* storm maps from before they could open at a picture's angle: the button leads to the mountain's own map page instead */
     frame.onload = () => {
       let knows = true;
@@ -663,7 +691,7 @@ async function arrive() {
   };
   try {
     const c = box.dataset.c,
-      P = PEAKS[c],
+      P = seen(c),
       nav = document.querySelector("#nav"),
       /* the room it has on a screen: what's above it, and the menu when that is fixed along the bottom */
       above = () => {
@@ -673,6 +701,7 @@ async function arrive() {
       },
       drawing = peakGl(box.querySelector("canvas[role=img]"), P);
     above();
+    box.querySelectorAll(".turns button").forEach((b) => (b.onclick = () => turnTo(box, c, +b.dataset.view)));
     const heads = new ResizeObserver(above);
     heads.observe(document.querySelector("header"));
     heads.observe(nav);
@@ -688,23 +717,26 @@ async function arrive() {
       due = D.sites[c].calls.flatMap((k) => [k.rest || k, ...(k.added || []).filter((a) => a.first > (k.rest || k).last)]).filter((k) => k.ml && k.lo != null && k.hi != null); // what windows() in pipeline/app_bands.py puts there
     if (L.some((w) => !ours.some((k) => same(w, k))) || due.some((k) => !B.maps[P.live].call.some((w) => same(w, k)))) throw Error("bands.json holds an older call");
     wireLifts(box, info);
-    L.length ? play(box, c, P, L, info, drawing) : quiet(box, P, drawing, info);
+    L.length ? play(box, c, P, L, info, drawing, B) : quiet(box, P, drawing, info);
     await drawing;
   } catch (e) {
     back(e);
   }
 }
 const wireLifts = (box, info) => {
-  box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L }) => ((d) => `<path class="under" d="${d}"/><path d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
-  box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { label: [x, y] }]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
-  const home = () =>
-    box.querySelectorAll(".names span").forEach((e) => {
-      const [x, y] = info.lifts[e.textContent].label;
-      e.hidden = false;
-      e.style.left = `${x}%`;
-      e.style.top = `${y}%`;
-    });
-  const spots = new ResizeObserver(() => box.isConnected && (small() ? placeLifts(box, info.lifts) : home()));
+  box.querySelector(".lifts").innerHTML = Object.values(info.lifts).map(({ line: L, of }) => ((d) => `<path class="under${of ? " next" : ""}" d="${d}"/><path${of ? ' class="next"' : ""} d="${d}"/>${[L[0], L.at(-1)].map(([x, y]) => `<rect x="${x * 16 - 3}" y="${y * 9 - 3}" width="6" height="6"/>`).join("")}`)(`M${L.map(([x, y]) => `${(x * 16).toFixed(1)} ${(y * 9).toFixed(1)}`).join("L")}`)).join("");
+  box.querySelector(".names").innerHTML = Object.entries(info.lifts).map(([n, { of }]) => `<span data-lift="${esc(n)}"${of ? ' class="next"' : ""}>${of ? `${esc(of)}: ` : ""}${esc(n)}</span>`).join("");
+  box.querySelector(".crests").innerHTML = (info.crests || []).map(([n, x, y]) => `<span style="left:${x}%;top:${y}%">${esc(n)}</span>`).join("");
+  /* names set by hand where every lift has a spot for one (Jackson, on a computer); else each finds its own */
+  const byHand = Object.values(info.lifts).every((l) => l.label),
+    home = () =>
+      box.querySelectorAll(".names span").forEach((e) => {
+        const [x, y] = info.lifts[e.dataset.lift].label;
+        e.hidden = false;
+        e.style.left = `${x}%`;
+        e.style.top = `${y}%`;
+      });
+  const spots = new ResizeObserver(() => box.isConnected && (small() || !byHand ? placeLifts(box, info.lifts) : home()));
   spots.observe(box.querySelector(".view"));
   later(() => spots.disconnect());
 };
@@ -763,11 +795,11 @@ const under = (c, w) => {
   const k = D.sites[c].calls.find((x) => x.last >= w.first && x.first <= w.last);
   return !k ? {} : k.before ? { more: true } : k.left && !k.left.gap && k.left.in < w.in ? { got: k.left.got, more: false, rest: k.left.in } : {};
 };
-function play(box, c, P, L, info, drawing) {
+function play(box, c, P, L, info, drawing, B) {
   CLOCK.min = Math.min(Date.parse(D.made), L[0].T[0]);
   CLOCK.max = Math.max(...L.map((w) => w.T.at(-1)));
   CLOCK.t = CLOCK.max;
-  fill(box, P, L);
+  fill(box, P, L, info, B);
   const cv = box.querySelector("canvas[role=img]"),
     much = box.querySelector(".much"),
     say = box.querySelector(".say"),
@@ -786,7 +818,7 @@ function play(box, c, P, L, info, drawing) {
     said = "",
     SAID = {};
   /* A color stands for a band our number is inside: at exactly 14" the top of the mountain is still 10 to 14". The live map draws no band that is reached by less than a quarter inch (calm() on its page). */
-  const most = Math.max(...Object.values(info.share)),
+  const most = info.most,
     banded = (v) => {
       const e = EDGES.findLast((x) => x && v * most >= x);
       return e && v * most < e + 0.25 ? (e - 0.05) / most : v;
@@ -810,14 +842,14 @@ function play(box, c, P, L, info, drawing) {
     much.querySelector("b").innerHTML = `${whole(v)}<u>"</u>`;
     const u = w && done ? under(c, w) : {},
       begun = !w && done && mine().map((x) => under(c, x)).find((x) => x.more || x.rest != null); // several storms, the first already falling
-    much.querySelector("span").firstChild.textContent = u.more ? "more at the stake" : "at the stake";
+    much.querySelector("span").firstChild.textContent = `${u.more ? "more " : ""}at ${P.stake || "the stake"}`;
     much.querySelector("small").textContent = !done ? `by ${clockSays(t)}${goal.says ? `, ${goal.says}` : ""}` : w?.likely ? `Likely ${g(w.likely[0])} to ${g(w.likely[1])}", ${days2(w.first, w.last)} reports${u.rest != null ? `. ${g(u.got)}" is reported, ${g(u.rest)}" isn't yet` : ""}` : `most likely in all, ${days2(mine()[0].first, mine().at(-1).last)} reports${begun ? (begun.more ? ", still to come" : `. ${g(begun.got)}" of it is reported`) : ""}`;
     /* its words change once a day, and working them out is slow, so each day's are kept */
     const day = `${done ? "end" : mtDay(t - 5 * HOUR)} ${only}`;
     if (day !== said) say.innerHTML = SAID[day] ??= saysAt(c, mine(), t, end);
     said = day;
     spots.forEach((e) => {
-      const f = info.share[e.dataset.key] ?? 1;
+      const f = +e.dataset.share;
       /* our call's own range, carried up and down the mountain by the same shares as the amounts; one number while it plays */
       const [lo, hi] = done && w?.likely ? w.likely.map((x) => Math.round(x * f)) : [];
       e.firstElementChild.textContent = hi > lo ? `${lo}–${hi}"` : `${whole(v * f)}"`;
@@ -868,8 +900,11 @@ function play(box, c, P, L, info, drawing) {
   CLOCK.subs.push(put);
   draws.push(() => put(CLOCK.t));
   wireTimeline(5);
+  /* on a page with several pictures the storm picked stays picked */
+  const kept = picks.find((b) => b.dataset.storm === PICKED);
+  PICKED = null;
   const picked = () => picks.find((b) => b.getAttribute("aria-pressed") === "true"),
-    first = picks[0]; // open on the next storm: its range is our own. Both together have none of ours, so they show only the most likely amounts
+    first = kept || picks[0]; // open on the next storm: its range is our own. Both together have none of ours, so they show only the most likely amounts
   box.querySelector(".playit").onclick = () => picked().click(); // the big Play goes on with whatever is picked
   peakLive(box, P, {
     stop: () => {
@@ -882,7 +917,7 @@ function play(box, c, P, L, info, drawing) {
     ask: (id) => {
       const w = id === undefined ? L[only ?? 0] : L.find((x) => x.first === id);
       if (!w) return { storm: "none", words: "A model's snow, not our forecast" };
-      return { storm: w.first, words: `${w.likely ? `${g(w.likely[0])}–${g(w.likely[1])}` : g(w.in)}" at the stake, ${nameOf(w)}` };
+      return { storm: w.first, words: `${w.likely ? `${g(w.likely[0])}–${g(w.likely[1])}` : g(w.in)}" at ${P.stake || "the stake"}, ${nameOf(w)}` };
     },
   });
   choose(first);
@@ -898,5 +933,5 @@ function leave() {
   for (const f of UNDO.splice(0)) f();
   WAS = "";
 }
-return { pics: Object.values(PEAKS).map((x) => x.pic), top, arrive, leave };
+return { pics: Object.values(PEAKS).flatMap((x) => x.pics.map(([pic]) => pic)), top, arrive, leave };
 })();

@@ -258,6 +258,10 @@ def test_a_newer_call_goes_onto_a_file_that_was_kept():
     j = json.loads(f.read_text())
     assert j["made"] == "x" and j["maps"]["jackson"]["g"] == 1 and j["maps"]["jackson"]["call"][0]["in"] == 6
     assert j["maps"]["highlands"]["call"] == [] and j["maps"]["copper"]["call"] == []        # no number of ours: the maps show the models
+    (site / "data" / "app.json").write_text(json.dumps({"sites": {"SMASS": {"calls": [card("2027-01-02", "2027-01-04", 9.)]}}}))
+    ab.put_calls(site / "data")
+    m = json.loads(f.read_text())["maps"]
+    assert m["highlands"]["call"][0]["in"] == 9 and m["highlands"]["stake"] == [None, None, 10610]                          # Aspen Highlands takes Snowmass's, as the app does
 
 
 def test_the_maps_say_which_update_they_show():
