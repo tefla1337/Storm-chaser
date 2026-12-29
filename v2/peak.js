@@ -14,11 +14,15 @@
    it had before. Styles: look.css. */
 "use strict";
 window.PEAK = (() => {
-/* Which mountains have pictures. live: the storm maps' name for it. stake: said where the number is made for another place's stake. pics: [its files' name, what its button says when a page has
+/* Which mountains have pictures. live: the storm maps' name for it. stake: said where the number is made for another place's stake. from: the name bands.json has our call under, where that isn't live's (Highlands takes Snowmass's; its own map shows the models until that page names Snowmass too). pics: [its files' name, what its button says when a page has
    several, how far down the picture the ground still counts, where that isn't Jackson's]. All else a picture needs is in its own json, so another mountain takes its seven files and a line here */
 const PEAKS = {
   JHRV: { live: "jackson", pics: [["jackson"]] },
   CLN: { live: "altabird", stake: "Alta's stake", pics: [["alta", "Alta"], ["snowbird", "Snowbird", 0.95], ["mineral", "Mineral Basin"]] },
+  CABTP: { live: "winterpark", pics: [["winterpark", "Winter Park", 0.95]] },
+  CO070: { live: "copper", pics: [["copper", "Copper", 0.95]] },
+  SMASS: { live: "highlands", from: "snowmass", stake: "Snowmass's stake", pics: [["highlands", "Aspen Highlands", 0.95]] },
+  STORM: { live: "steamboat", pics: [["steamboat", "Steamboat", 0.95]] },
   SCEC2: { live: "abasin", pics: [["abasin", "Arapahoe Basin", 0.95]] },
 };
 const VIEW = {}; // which of its pictures a page shows
@@ -253,7 +257,7 @@ function peakGl(cv, P) {
 
 /* ---- our call, hour by hour ---- */
 /* the storms of ours still to come, or still coming down, as the live map takes them (calls() on its page) */
-const CALLS = (B, P) => (B?.maps?.[P.live]?.call || []).filter((w) => w.t?.length > 1 && w.t.length === w.so_far?.length && Date.parse(w.t.at(-1)) > Date.now()).map((w) => ({ ...w, T: w.t.map(Date.parse) }));
+const CALLS = (B, P) => (B?.maps?.[P.from || P.live]?.call || []).filter((w) => w.t?.length > 1 && w.t.length === w.so_far?.length && Date.parse(w.t.at(-1)) > Date.now()).map((w) => ({ ...w, T: w.t.map(Date.parse) }));
 /* a storm's inches at the stake by a time */
 const soFar = (w, t) => {
   const { T, so_far: S } = w;
@@ -469,11 +473,11 @@ function fill(box, P, L, info, B) {
   box.querySelector(".view").insertAdjacentHTML("beforeend", info.areas.map((a) => spot("p", info.few.includes(a[0]) ? " few" : "", a)).join(""));
   box.querySelector(".cap").insertAdjacentHTML(
     "beforeend",
-    `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>${info.below ? `<ul class="below">${info.below.map(([n, share]) => `<li data-share="${share}"><b></b><span>${esc(n)}<small>out of the picture</small></span></li>`).join("")}</ul>` : ""}
+    `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>${info.below ? `<ul class="below">${info.below.map(([n, share]) => `<li data-share="${share}"><b></b><span>${esc(n)}<small>below the picture</small></span></li>`).join("")}</ul>` : ""}
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
   <p class="say" aria-live="off"></p><ul class="others">${info.areas.map((a) => spot("li", info.few.includes(a[0]) ? " few" : "", a)).join("")}</ul>`,
   );
-  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live].curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
+  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live].curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. ${P.from ? "The live 3D map shows the models here, not our number." : "The live 3D map uses the same colors and ranges."} The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
 }
 /* One thing to know about the day the clock is on: how the snow falling then will ski, and the wind if it's snowing. At the end, the biggest morning. */
 function saysAt(c, L, t, end) {
@@ -732,12 +736,12 @@ async function arrive() {
     const [B, info] = await Promise.all([getJSON("data/bands.json"), getJSON(`assets/peak/${P.pic}.json`)]);
     if (!box.isConnected) return;
     const L = CALLS(B, P);
-    if (!L.length && (!B.maps?.[P.live]?.call || D.sites[c].calls.some((k) => k.last >= firstMorning() && k.ml > 0))) throw Error("our call isn't in bands.json");
+    if (!L.length && (!B.maps?.[P.from || P.live]?.call || D.sites[c].calls.some((k) => k.last >= firstMorning() && k.ml > 0))) throw Error("our call isn't in bands.json");
     /* bands.json can be left from an update before this one: its numbers must be the page's own */
     const same = (w, k) => k.first === w.first && k.last === w.last && k.ml === w.in,
       ours = D.sites[c].calls.flatMap((k) => [k, k.rest, ...(k.added || [])]).filter(Boolean),
       due = D.sites[c].calls.flatMap((k) => [k.rest || k, ...(k.added || []).filter((a) => a.first > (k.rest || k).last)]).filter((k) => k.ml && k.lo != null && k.hi != null); // what windows() in pipeline/app_bands.py puts there
-    if (L.some((w) => !ours.some((k) => same(w, k))) || due.some((k) => !B.maps[P.live].call.some((w) => same(w, k)))) throw Error("bands.json holds an older call");
+    if (L.some((w) => !ours.some((k) => same(w, k))) || due.some((k) => !B.maps[P.from || P.live].call.some((w) => same(w, k)))) throw Error("bands.json holds an older call");
     wireLifts(box, info);
     L.length ? play(box, c, P, L, info, drawing, B) : quiet(box, P, drawing, info);
     await drawing;
@@ -925,7 +929,7 @@ function play(box, c, P, L, info, drawing, B) {
   /* on a page with several pictures the storm picked stays picked */
   const kept = picks.find((b) => b.dataset.storm === PICKED);
   const picked = () => picks.find((b) => b.getAttribute("aria-pressed") === "true"),
-    first = kept || picks[0]; // open on the next storm: its range is our own. Both together have none of ours, so they show only the most likely amounts
+    first = kept || picks[Math.max(0, L.findIndex((w) => w.in >= Math.max(...L.map((x) => x.in)) / 2))]; // open on the next storm, past any that is small beside a later one: its range is our own. Both together have none of ours, so they show only the most likely amounts
   box.querySelector(".playit").onclick = () => picked().click(); // the big Play goes on with whatever is picked
   peakLive(box, P, {
     stop: () => {

@@ -310,7 +310,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .ramp i { min-width: 40px; width: auto; padding: 0 7px; height: 22px; border-radius: 0; display: grid; place-items: center; font: 700 13px/1 var(--face); white-space: nowrap; }
 .summit .ramp i:first-child { border-radius: 3px 0 0 3px; }
 .summit .ramp i:last-child { border-radius: 0 3px 3px 0; }
-/* the snow at a base area that is out of the picture */
+/* the snow at a base area below the picture */
 .summit .below { list-style: none; margin: 14px 0 0; padding: 0; }
 .summit .below li { display: flex; align-items: center; gap: 10px; }
 .summit .below li + li { margin-top: 6px; }
@@ -349,6 +349,9 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .lifts path.next { stroke: #69737e; stroke-width: 1.2; }
 .summit .lifts path.under.next { stroke: #fff; stroke-width: 2.6; opacity: .5; }
 .summit .names span.next { padding: 2px 5px; background: #4d5864; font-size: 11px; font-weight: 500; }
+.summit .view .spot b { white-space: nowrap; }
+/* a lift that runs under the words at the left fades out with the picture */
+@media (min-width: 1001px), (orientation: landscape) and (min-width: 701px) { .summit .lifts { -webkit-mask-image: linear-gradient(90deg, transparent 9%, #000 24%); mask-image: linear-gradient(90deg, transparent 9%, #000 24%); } }
 .summit .view .spot.crowd { visibility: hidden; }
 .summit .crests span { position: absolute; transform: translate(-50%, -100%); color: #fff; font: 500 12.5px/1 var(--face); white-space: nowrap; text-shadow: 0 0 4px #000, 0 0 2px #000; }
 .summit h1 .whole { white-space: nowrap; } /* A-Basin never breaks at its hyphen */
@@ -397,7 +400,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit { display: flex; flex-direction: column; height: auto; padding: 12px 0 18px; }
   .summit .cap { display: contents; }
   .summit h1, .summit .base, .summit .much, .summit .which, .summit .say, .summit .x-tl, .summit .ramp, .summit .whose { position: static; width: auto; margin-inline: 18px; }
-  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; font-size: 34px; margin-block: 0; } /* clear of the two buttons beside it */
+  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; font-size: min(34px, 8vw); margin-block: 0; } /* clear of the two buttons beside it */
   .summit .base { order: 2; margin-top: 10px; font-size: 15px; }
   .summit .turns { order: 3; z-index: 1; margin: 12px 18px 0; }
   .summit .turns button { flex: 1 1 0; }
@@ -422,7 +425,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .others .spot.few { display: none; }
   .summit .others .spot.few.back { display: flex; }
   .summit .others .spot b { background: none; padding: 0; font-size: 18px; min-width: 52px; text-align: left; white-space: nowrap; }
-  .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; text-shadow: none; }
+  .summit .others .spot span { font-size: 15.5px; font-weight: 400; margin: 0; white-space: normal; text-align: left; text-shadow: none; }
   .summit .deck, .summit .deck .mapkey { display: contents; }
   .summit .x-tl { position: relative; order: 6; margin-top: 14px; padding: 0; gap: 12px; grid-template-columns: 60px minmax(0, 1fr); z-index: 1; }
   .summit .x-bars a i { display: none; }
