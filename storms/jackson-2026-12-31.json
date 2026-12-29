@@ -118,7 +118,8 @@
   "flow/similar/2026122800.json",
   "flow/similar/2026122900.json",
   "rrfs/2026122806/JHRV.png",
-  "rrfs/2026122818/JHRV.png"
+  "rrfs/2026122818/JHRV.png",
+  "rrfs/2026122906/JHRV.png"
  ],
  "why": {
   "ens/2026122600/JHRV.png": "issued",
@@ -227,7 +228,8 @@
   "flow/similar/2026122800.json": "cycle",
   "flow/similar/2026122900.json": "cycle",
   "rrfs/2026122806/JHRV.png": "cycle",
-  "rrfs/2026122818/JHRV.png": "cycle"
+  "rrfs/2026122818/JHRV.png": "cycle",
+  "rrfs/2026122906/JHRV.png": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
