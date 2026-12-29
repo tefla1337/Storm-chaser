@@ -1,6 +1,7 @@
 """Tests for app_v2.py, the new app laid into the built site: python3 pipeline/test_app_v2.py   (no network, no Chrome)"""
 import contextlib
 import io
+import hashlib
 import json
 import pathlib
 import re
@@ -72,7 +73,15 @@ def test_beside_and_in_front():
     assert run(d, front=True)[0] == []
     old, moved = (d / "old.html").read_text(), (d / "v2.html").read_text()
     assert 'location.replace("./" + location.hash)' in moved and "v2-" not in moved                                                # a tab left open on the trial's address
-    assert (d / "index.html").read_text() == new and (d / "sw.js").read_text() == (ROOT / "v2" / "sw.js").read_text()
+    front, sw = (d / "index.html").read_text(), (d / "sw.js").read_text()
+    of = re.search(r'<meta name="art" content="(\w{16})">\n', front)
+    assert front.replace(of[0], "") == new
+    # the worker knows what each file of assets/ holds, by the same list the page names, and is v2's own otherwise
+    art = json.loads(re.search(r"^  ART = (.*),$", sw, re.M)[1])
+    assert re.sub(r"^  ART = .*$", "  ART = {},", sw, flags=re.M).replace(f'"{of[1]}"', '""') == (ROOT / "v2" / "sw.js").read_text()
+    held = {f.relative_to(d).as_posix() for f in (d / "assets").rglob("*") if f.is_file()}
+    assert {f for f in held if "/day-" not in f} == set(art) and "assets/peak/alta-mountain-s.webp" in art
+    assert all(hashlib.sha256((d / f).read_bytes()).hexdigest().startswith(h) and len(h) == 16 for f, h in art.items())
     assert old.replace(app_v2.NO_WORKER + "\n", "").replace(app_v2.BACK, "") == mine and app_v2.BACK in old and old.index("serviceWorker") < old.index("app.js")
     # each app saves the page for no signal only while that page is its own, and both workers pass over a set with a script missing (tried in Chrome, Dec 27 2026: before, a
     # phone that opened its saved copy just after a switch kept one app's page with the other's scripts, and it never opened)

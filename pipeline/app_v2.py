@@ -10,11 +10,13 @@ Writes, and app.yml publishes:
   data/hours/       the newest storm track by the hour: head.json is data/track.json without its lines, then one file an hour with that hour's pressure and thickness. The whole
                     file is a megabyte on a phone and the page opens on one hour of it. The run before stays too, for a page that is still open on it
   data/storm-v2.json  storm.json with the light of the days table (v2/make/readings.py), for v2's map only: today's maps keep the file as it is
+  sw.js             with --front: what opens the app with no signal, with the list of what each file of assets/ holds filled in (known())
   maps/stage.html   the 3D map without its menus, made from the maps' own page (v2/make/stage.py). maps/ comes fresh every hour, so the last one that could be made is kept in
                     data/ for the hour in which a change to the maps' page breaks stage.py
   data/plans/       each mountain's plan for the ski day and its picture, as DIR has them: branch `plans`, kept fresh by app_plans.yml (v2/make/plans.sh). Without DIR, the last ones
 Only the pages must work. If another part fails, that part keeps what it had, the page says nothing wrong, and the script ends with 1 so the job goes red."""
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -93,6 +95,20 @@ def plans(site, new):
         shutil.copy(f, to / f.name)
 
 
+def known(site, page):
+    """sw.js with what every file of assets/ holds, so a phone downloads one again only when it has changed; the page that goes with it. The day's plans change every two hours: left out."""
+    art = {f.relative_to(site).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()[:16]
+           for f in sorted((site / "assets").rglob("*")) if f.is_file() and not f.name.startswith("day-")}
+    of = hashlib.sha256(json.dumps(art).encode()).hexdigest()[:16]
+    sw = (V2 / "sw.js").read_text(encoding="utf-8")
+    for was, now in (("ART = {},", f"ART = {json.dumps(art, separators=(',', ':'))},"), ('ART_OF = "",', f'ART_OF = "{of}",')):
+        if sw.count(was) != 1:
+            raise ValueError(f"v2/sw.js has no single {was!r} to fill in")
+        sw = sw.replace(was, now)
+    (site / "sw.js").write_text(sw, encoding="utf-8")
+    return page.replace("<head>", f'<head>\n<meta name="art" content="{of}">', 1)
+
+
 def lay(site, front):
     """The pages. Whatever data/ holds of the season and the plans goes over the copies that came with v2."""
     shutil.copytree(V2 / "assets", site / "assets", dirs_exist_ok=True)
@@ -112,7 +128,7 @@ def lay(site, front):
         if "v2-" in old:
             raise ValueError("this site already opens on v2: copy app/ in again first")
         (site / "old.html").write_text(old.replace("<head>", "<head>\n" + NO_WORKER, 1).replace('<a id="asks"', BACK + '<a id="asks"', 1), encoding="utf-8")
-        shutil.copy(V2 / "sw.js", site / "sw.js")
+        page = known(site, page)
     (site / ("index.html" if front else "v2.html")).write_text(page, encoding="utf-8")
     if front:
         (site / "v2.html").write_text(MOVED, encoding="utf-8")
