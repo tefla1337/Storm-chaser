@@ -253,6 +253,7 @@ function chapters() {
   const now = CLOCK.min,
     told = Array.isArray(D.overview.story) && D.overview.story.length ? D.overview.story.filter((x) => x?.text) : null,
     C = told ? told.map((x) => said(x, now)) : guessed(now);
+  if (!C.some((c) => c.hangs)) forked(C);
   C.forEach((c, i) => c.still && !(c.to > c.from) && leadIn(C, i, now));
   C.forEach((c, i) => {
     c.html = markdown(c.p);
@@ -262,17 +263,31 @@ function chapters() {
     if (c.mute) return;
     const a = mtDay(c.from),
       b = mtDay(c.to - 6 * HOUR);
-    c.name = c.fell ? "This morning" : c.still ? "What it hangs on" : a >= b ? (a === D.today ? "Today" : wdl(a)) : `${a === D.today ? "Today" : wd(a)} to ${wd(b)}`;
+    c.name = c.fell ? "This morning" : c.hangs ? "What it hangs on" : c.still ? "The setup" : a >= b ? (a === D.today ? "Today" : wdl(a)) : `${a === D.today ? "Today" : wd(a)} to ${wd(b)}`;
   });
   return C;
 }
 function said(x, now) {
-  const c = { p: x.text, still: !!x.hangs, from: 0, to: 0 };
+  const c = { p: x.text, still: !!x.hangs, hangs: !!x.hangs, show: x.show || [], told: true, from: 0, to: 0 };
   if (x.from) {
     c.from = Math.max(now, at5(x.from));
     c.to = Math.min(CLOCK.max, at5(plus(x.to || x.from, 1)));
   }
   return c;
+}
+/* An update that doesn't mark it: the sentence that says what the storm comes down to, with the ones on the models right after it, becomes a part of its own, before the rest of its paragraph. */
+const FORK = /\b(?:comes? down to|hangs? on|hinges? on|turns? on whether|depends on whether|(?:open|big|real|main) question|question is)\b/i;
+function forked(C) {
+  const i = C.findIndex((c) => FORK.test(c.p));
+  if (i < 0) return;
+  const S = [];
+  for (let t = C[i].p.trim(), one; t; S.push(one)) [one, t] = sentence(t).length > 1 ? sentence(t).map((x) => x.trim()) : [t, ""];
+  const at = S.findIndex((x) => FORK.test(x));
+  let end = at + 1;
+  while (end < S.length && /\b(?:European|American|Canadian|models?|runs?|members|forecasters)\b/.test(S[end]) && !/\bI have\b/.test(S[end])) end++;
+  const part = { ...C[i], p: S.slice(0, end).join(" "), still: true, hangs: true, from: 0, to: 0 };
+  if (end >= S.length) return void (C[i] = part);
+  C.splice(i, 1, part, { ...C[i], p: S.slice(end).join(" ") });
 }
 /* a part about the pattern, with no days of its own, plays the day and a half before the part it leads to, and that part's first day */
 function leadIn(C, i, now) {
@@ -424,6 +439,354 @@ const after15 = () => {
 const ICON = `<svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3l12 7-12 7z"/><path class="q" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>`;
 const partsHtml = (C, head) => `<div class="x-parts"><div class="x-phead"><h2>${head}</h2>${C.every((c) => c.mute) ? "" : `<button type="button" class="x-all">${ICON}<span>Play it all</span></button>`}</div>${C.every((c) => c.mute) ? "" : `<p class="x-hint">Press any part to play those days on the map.</p>`}
 ${C.map((c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${esc(c.name)}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`).join("")}</div>`;
+/* ---- the story as a stack of cards, one open at a time (Aybars, Dec 28 2026: "one card visible at a time ... layered on top of each other and expand one into the next, and then are clickable").
+   A card fills the pane beside the map. What supports a point (a table, a chart, the analysis behind the number) sits between the paragraphs, not under the map. ---- */
+const live = (s) => s.last >= firstMorning();
+/* the storm a part is about: the one with the most of its falling days in the part's days */
+function stormIn(from, to) {
+  const a = mtDay(from),
+    b = mtDay(to - 6 * HOUR),
+    days = (s) => (Math.min(+day(s.falls[1]), +day(b)) - Math.max(+day(s.falls[0]), +day(a))) / 864e5 + 1;
+  return STORMS.filter((s) => live(s) && s.calls.length && days(s) > 0).sort((p, q) => days(q) - days(p) || q.calls[0].call.ml - p.calls[0].call.ml)[0];
+}
+const callAt = (s, c) => s.calls.find((k) => k.site === c)?.call;
+/* parts into cards: a part with no days of its own opens the card of the part after it; in an update that names its days, it goes on with the card before it */
+function cards(C) {
+  const out = [];
+  let held = [];
+  C.forEach((c, i) => {
+    if (c.told && c.mute && out.length && !held.length) return void out.at(-1).parts.push(i);
+    held.push(i);
+    if ((c.still && !c.hangs && i < C.length - 1) || (c.mute && !c.hangs && i < C.length - 1)) return;
+    out.push({ parts: held });
+    held = [];
+  });
+  if (held.length) out.length ? out.at(-1).parts.push(...held) : out.push({ parts: held });
+  for (const [n, k] of out.entries()) {
+    const c = C[k.parts.findLast((i) => !C[i].mute) ?? k.parts.at(-1)];
+    k.main = c;
+    k.hangs = c.hangs;
+    k.name = c.name || (n ? "And then" : "Now");
+    if (!c.hangs && !c.fell && c.to > c.from) k.storm = stormIn(c.from, c.to);
+  }
+  /* a storm that runs through two cards is told in the one that has more of its days */
+  const days = (k) => (Math.min(k.main.to, +day(plus(k.storm.falls[1], 1))) - Math.max(k.main.from, +day(k.storm.falls[0]))) / 864e5;
+  for (const k of out) if (k.storm && out.some((x) => x !== k && x.storm === k.storm && (days(x) > days(k) || (days(x) === days(k) && out.indexOf(x) < out.indexOf(k))))) k.shared = k.storm;
+  for (const k of out) if (k.shared) k.storm = null;
+  /* what the forecast hangs on is about the storm told next, or the one told before it */
+  for (const [n, k] of out.entries()) {
+    if (!k.hangs) continue;
+    k.storm = (out.slice(n + 1).find((x) => x.storm && !x.hangs) || out.slice(0, n).findLast((x) => x.storm && !x.hangs))?.storm;
+    k.forks = forks(k);
+  }
+  return out;
+}
+const topCalls = (s) => s.calls.filter((k) => !over1(k.call)).sort((a, b) => (stillToCome(b.call) ?? b.call.ml) - (stillToCome(a.call) ?? a.call.ml));
+/* what a closed card says beside its name */
+function gist(k) {
+  if (k.hangs) {
+    const lead = (namedCharts(k)[0] ? namedCharts(k) : chartsFor(k))[0];
+    return lead === "lows" && k.forks.low >= 0 ? "Where the low goes" : lead === "mornings" ? "When the snow comes" : k.forks.much ? "How much each model brings" : "Where the models part";
+  }
+  if (k.storm) return topCalls(k.storm).slice(0, 2).map((x) => `${esc(NAME(x.site))} <b>${g(stillToCome(x.call) ?? x.call.ml)}"</b>`).join(", ");
+  const best = SITES.filter((c) => dayRows(k).some((d) => D.sites[c].days?.find((x) => x.d === d)?.tag === "good"));
+  return best.length && best.length <= 3 ? `Good at ${listed(best.map((c) => esc(NAME(c))))}` : best.length ? `Good at ${howMany(best.length)} of ${howMany(SITES.length)}` : "";
+}
+const dayRows = (k) => {
+  const c = k.main,
+    out = [];
+  if (!(c.to > c.from)) return out;
+  for (let d = mtDay(c.from); d <= mtDay(c.to - 6 * HOUR) && out.length < 3; d = plus(d, 1)) out.push(d);
+  return out;
+};
+const fig = (title, body, note = "", cls = "") => (body ? `<figure class="x-fig ${cls}"><figcaption>${title}</figcaption>${body}${note ? `<p class="small">${note}</p>` : ""}</figure>` : "");
+/* a quiet stretch: how each mountain skis on those days, best first */
+function dayFig(k) {
+  const days = dayRows(k),
+    rank = { great: 0, good: 1, ok: 2, rough: 3 },
+    rows = SITES.map((c) => [c, days.map((d) => D.sites[c].days?.find((x) => x.d === d))]).filter(([, v]) => v.some(Boolean));
+  if (!rows.length) return "";
+  rows.sort((a, b) => (rank[a[1][0]?.tag] ?? 4) - (rank[b[1][0]?.tag] ?? 4));
+  return fig(
+    `Where it's good ${days.length > 1 ? "on these days" : `on ${fullDay(days[0])}`}`,
+    `<table class="x-days"><thead><tr><th></th>${days.map((d) => `<th>${wd(d)}</th>`).join("")}<th></th></tr></thead><tbody>${rows
+      .map(([c, v]) => {
+        const x = v.find(Boolean);
+        return `<tr><th><a href="#${MTN[c].slug}">${esc(NAME(c))}</a></th>${v.map((y) => `<td>${y ? `<b class="x-tag ${y.tag}">${{ ok: "OK" }[y.tag] || cap(y.tag)}</b>` : "–"}</td>`).join("")}<td class="why">${esc(cap((x.why || []).join(", ")))}${x.hi != null ? `<small>${x.lo} to ${x.hi} °F, gusts to ${x.gust} mph</small>` : ""}</td></tr>`;
+      })
+      .join("")}</tbody></table>`,
+  );
+}
+/* the mornings a number of ours is for, from the next report on: a chart beside it covers the same ones */
+const ownDays = (k) => [k.first < firstMorning() ? firstMorning() : k.first, k.last];
+/* our number everywhere the storm snows, on one scale */
+function numbersFig(s) {
+  const all = topCalls(s),
+    most = all.filter((k) => k.call.ml >= 3),
+    big = most.length ? most : all.slice(0, 1),
+    rest = all.filter((k) => !big.includes(k)),
+    top = topOf(Math.max(...all.map((k) => k.call.hi)), 4),
+    when = (k) => days2(...ownDays(k.call)),
+    W = [...new Set(all.map(when))],
+    one = W.length === 1;
+  if (!all.length) return "";
+  return fig(
+    one ? `How much, on the ${when(all[0])} reports` : "How much, place by place",
+    `<div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}</div>`,
+    `${rest.length ? `Less than 3": ${rest.map((k) => `${esc(NAME(k.site))} ${g(k.call.ml)}"`).join(", ")}. ` : ""}${one ? "" : `Each is for its own mornings: ${W.map((w) => `${listed(all.filter((k) => when(k) === w).map((k) => esc(NAME(k.site))))} on the ${w} reports`).join("; ")}. `}The line is most likely, the bright bar likely, the darker one possible. A thin line every ${stepOf(top)}", from 0".`,
+  );
+}
+/* when it comes down, half a day at a time, at the two that get the most */
+const whenFig = (s) => {
+  const two = topCalls(s).slice(0, 2);
+  return fig("When it falls, and how it skis", two.map((k) => [k, whenItFalls(k.call, [k.call])]).filter(([, h]) => h).map(([k, h]) => `<div class="x-when"><h4>${esc(NAME(k.site))}</h4>${h}</div>`).join("") + kinds(s));
+};
+/* the members of all three ensembles for this storm, with our number through them */
+const violinFig = (s) => {
+  const has = PLUME ? Object.keys(PLUME.PLACE).filter((c) => callAt(s, c) && PLUME.over(PLUME.runs[0], ...ownDays(callAt(s, c)))) : [];
+  if (!has.length) return "";
+  return fig(
+    "What every model run brings",
+    `<div class="x-whead"><p class="small">Every dot is one run of the model. Dots piled up mean the runs agree.</p>${has.length > 1 ? `<div class="x-seg" role="group" aria-label="Place">${has.map((c, i) => `<button type="button" data-c="${c}" aria-pressed="${!i}">${esc(NAME(c))}</button>`).join("")}</div>` : ""}</div><div class="x-violin far" data-storm="${s.id}" data-c="${has[0]}"></div>`,
+    "",
+    "wide",
+  );
+};
+function drawViolins() {
+  for (const el of document.querySelectorAll(".x-card.open .x-violin")) {
+    const s = STORMS.find((x) => x.id === el.dataset.storm),
+      c = el.dataset.c,
+      t = PLUME.runs[0],
+      k = s && callAt(s, c);
+    if (!k || !el.clientWidth || !PLUME.over(t, ...ownDays(k))) continue;
+    PLUME.inside(el);
+    /* with a report missing we can't say how much of our number is still to come, so it isn't set beside the mornings left */
+    const ours = k.left?.gap ? null : stillToCome(k) ?? k.ml;
+    el.innerHTML = `<p class="x-ours">${ours == null ? `On the ${days2(...ownDays(k))} reports, without our number: a morning's report is missing, so what is left of it isn't known.` : `<b>Our number: ${g(ours)}"</b>, the line through all three, on the ${days2(...ownDays(k))} reports.`} The models' middle half: ${PLUME.end(t, c, 0.25)} to ${PLUME.end(t, c, 0.75)}".${ours != null && utahStart(c, k) ? " Ours can sit lower, because it starts from Utah's charts, which count less snow." : ""}</p>${PLUME.bars(t, c, ...PLUME.reach(t), ours)}`;
+  }
+}
+/* the analysis behind the numbers: the bullets of the states' Why, each with its bold opening */
+const whyOf = (r) => [...(D.states?.[r]?.why || "").matchAll(/^- \*\*(.+?)\*\*\s*(.*)$/gm)].map((m) => ({ r, lead: m[1], rest: m[2] }));
+const states = (s) => [...new Set(topCalls(s).filter((k) => k.call.ml >= 3).map((k) => MTN[k.site].region))];
+/* the ones about this storm: they name its mornings or its number, and aren't about whether to travel */
+function whyStorm(s) {
+  const about = (b) => {
+    const t = `${b.lead} ${b.rest}`;
+    if (/\b(?:SKIP|WATCH|GO)\b|^(?:Confidence|What would change it)/.test(b.lead) || /single runs|families/i.test(b.lead)) return false;
+    if (daysIn(t).some((d) => d >= s.from && d <= s.to)) return true;
+    return s.calls.some((k) => MTN[k.site].region === b.r && new RegExp(`\\babout ${k.call.ml}"`).test(b.lead));
+  };
+  return states(s).flatMap((r) => whyOf(r).filter(about).slice(0, 2)).slice(0, 4);
+}
+/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's */
+const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Park Range|Divide)\b/ };
+const bullet = (b, named = true) => {
+  const place = named && PLACES_IN[b.r] && !PLACES_IN[b.r].test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
+  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
+};
+/* ---- which map and which charts a card gets. An update can name them (overview.story: "show"); if it doesn't, or what it names has nothing to draw, they are picked from the forecast itself,
+   for whatever storm it is (Aybars, Dec 28 2026: "I don't want to be just optimizing this for today's forecast, but for all future forecasts"). ---- */
+/* the maps beside the cards: the name an update writes, the layer it draws */
+const MAPS = { snow: "track", pattern: "shape", jet: "jet", moisture: "wet", models: "shape" };
+/* the snow map tells most stretches. The pattern map tells one about the setup, and a dry one the words explain by a ridge or a trough. */
+function mapFor(c) {
+  const named = c.show?.find((x) => MAPS[x]);
+  if (named) return named;
+  if (c.still) return "pattern";
+  return !c.fell && !stormIn(c.from, c.to) && /\b(?:ridge|trough|high pressure|split flow)\b/i.test(c.p) ? "pattern" : "snow";
+}
+const lowsT = (i) => Date.parse(D.lows.run) + D.lows.hours[i] * HOUR;
+/* where a low is, by the state lines: the way (north to south, or west to east) the two models are further apart on */
+const ZONES = [
+  [["North of Utah", (l) => l && l[1] > 42], ["Level with Utah and Colorado", (l) => l && l[1] >= 37 && l[1] <= 42], ["South of Utah and Colorado", (l) => l && l[1] < 37]],
+  [["West of Utah", (l) => l && l[0] < -114], ["Over or in line with Utah", (l) => l && l[0] >= -114 && l[0] <= -109], ["East of Utah", (l) => l && l[0] > -109]],
+].map((z) => [...z, ["No closed low over the West", (l) => !l]]);
+const lowShare = (m, i, f) => m.at[i].filter(f).length / m.n;
+/* how far apart the two models' runs are at one time: 0 the same, 1 nothing in common */
+function lowApart(i) {
+  const [a, b] = Object.values(D.lows.models);
+  return ZONES.map((z) => [z.reduce((t, [, f]) => t + Math.abs(lowShare(a, i, f) - lowShare(b, i, f)), 0) / 2, z]).sort((p, q) => q[0] - p[0])[0];
+}
+/* the half day in a stretch when they part the most over a low, the first that comes near it; -1 when they agree or there is no low to speak of */
+function lowAt(from, to) {
+  if (!D.lows) return -1;
+  const M = Object.values(D.lows.models),
+    ok = D.lows.hours.map((_, i) => i).filter((i) => lowsT(i) >= from && lowsT(i) <= to && M.every((m) => lowShare(m, i, Boolean) >= 0.25)),
+    most = Math.max(0, ...ok.map((i) => lowApart(i)[0]));
+  return most < 0.2 ? -1 : ok.find((i) => lowApart(i)[0] >= 0.8 * most);
+}
+/* each model's own average for a storm at one place, a morning at a time */
+function byModel(s, c) {
+  const k = PLUME?.PLACE[c] && callAt(s, c);
+  if (!k) return null; // a place this storm has no number for says nothing about it
+  const t = PLUME.runs[0],
+    days = [];
+  for (let [d, end] = ownDays(k); d <= end; d = plus(d, 1)) days.push(d);
+  const rows = PLUME.names.map((n) => [n, days.map((d) => (PLUME.over(t, d, d) ? PLUME.mid(n, t, c) : null))]).filter(([, v]) => v.every((x) => x != null));
+  return rows.length > 1 && days.length ? { days, rows } : null;
+}
+/* what the models part on, from the models: the place of the low, the morning the most falls, the amount */
+function forks(k) {
+  const c = k.main,
+    /* over the days it falls, and the half day before */
+    w = k.storm ? [+day(k.storm.falls[0]) - 12 * HOUR, +day(plus(k.storm.falls[1], 1))] : [c.from, c.to],
+    out = { low: lowAt(...w), time: false, much: false };
+  for (const x of k.storm ? Object.keys(PLUME?.PLACE || {}) : []) {
+    const B = byModel(k.storm, x);
+    if (!B) continue;
+    const all = B.rows.map(([, v]) => v.reduce((t, y) => t + y, 0)),
+      top = B.rows.map(([, v]) => v.indexOf(Math.max(...v))),
+      hi = Math.max(...all);
+    if (hi < 3) continue;
+    /* a morning is a model's own heaviest only when it stands clear of the ones the others pick */
+    if (B.rows.some(([, v], i) => top.some((j) => j !== top[i] && v[top[i]] - v[j] >= Math.max(1.5, 0.25 * all[i])))) out.time = true;
+    if (hi - Math.min(...all) >= Math.max(3, 0.25 * hi)) out.much = true;
+  }
+  return out;
+}
+const COMPASS = ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"];
+/* one run's low at any moment, from its places every 12 hours: on the way between two of them, or, with only one (or two too far apart to be the same low), within 3 hours of it */
+function lowThen(at, t) {
+  const H = D.lows.hours,
+    h = (t - Date.parse(D.lows.run)) / HOUR,
+    k = H.findLastIndex((x) => x <= h),
+    [a, b] = [at[k], at[k + 1]];
+  if (a && b && Math.hypot((a[0] - b[0]) * 0.77, a[1] - b[1]) < 11) return a.map((x, i) => x + ((b[i] - x) * (h - H[k])) / (H[k + 1] - H[k]));
+  return a && h - H[k] <= 3 ? a : b && H[k + 1] - h <= 3 ? b : null;
+}
+/* a low in words, from Alta */
+function whereLow(l) {
+  if (!l) return "no closed low here";
+  const y = (l[1] - 40.59) * 69,
+    x = (l[0] + 111.64) * 69 * Math.cos((40.6 * Math.PI) / 180),
+    far = Math.round(Math.hypot(x, y) / 25) * 25;
+  return far < 50 ? "over Alta" : `${far} miles ${COMPASS[Math.round(Math.atan2(x, y) / (Math.PI / 4) + 8) % 8]} of Alta`;
+}
+function lowsFig(k) {
+  const i = k.forks ? k.forks.low : lowAt(k.main.from, k.main.to);
+  if (i < 0) return "";
+  const M = Object.entries(D.lows.models),
+    z = lowApart(i)[1],
+    t = lowsT(i),
+    pct = (m, f) => Math.round(100 * lowShare(m, i, f));
+  return fig(
+    `Where each model has the low at ${mt(t, { hour: "numeric" })} ${fullDay(mtDay(t))}`,
+    `<table class="x-lows"><thead><tr><th></th>${M.map(([n, m]) => `<th><i class="${n}"></i>${n}<small>${m.n} runs</small></th>`).join("")}</tr></thead><tbody>${z.map(([n, f]) => `<tr><th>${n}</th>${M.map(([x, m]) => `<td><span class="${x}" style="--v:${pct(m, f)}%"></span><b>${pct(m, f)}%</b></td>`).join("")}</tr>`).join("")}${M.every(([, m]) => m.one) ? `<tr class="one"><th>Its main run</th>${M.map(([, m]) => `<td>${cap(whereLow(m.one[i]))}</td>`).join("")}</tr>` : ""}</tbody></table>`,
+    "Share of each model's runs. A closed low is one that has pinched off from the jet stream. Without one here, the trough is still open or the low is somewhere else.",
+  );
+}
+/* each model's average a morning at a time, for when they part on the day */
+const morningsFig = (s) =>
+  fig(
+    "Which morning each model picks",
+    Object.keys(PLUME?.PLACE || {})
+      .filter((c) => callAt(s, c))
+      .map((c) => [c, byModel(s, c)])
+      .filter(([, B]) => B && B.days.length > 1)
+      .map(([c, B]) => {
+        const mine = Object.fromEntries(line(c).filter((x) => x.src === "ours").map((x) => [x.d, x.v])),
+          most = Math.max(1, ...B.rows.flatMap(([, v]) => v), ...B.days.map((d) => mine[d] || 0)),
+          cells = (v) => v.map((x) => `<td style="--v:${Math.round((70 * (x || 0)) / most)}%">${x == null ? "–" : `${whole(x)}"`}</td>`).join("");
+        return `<table class="x-morn"><thead><tr><th>${esc(NAME(c))}</th>${B.days.map((d) => `<th>${wd(d)}</th>`).join("")}</tr></thead><tbody>${B.rows.map(([n, v]) => `<tr><th>${esc(n)}</th>${cells(v)}</tr>`).join("")}<tr class="us"><th>Our number</th>${cells(B.days.map((d) => mine[d]))}</tr></tbody></table>`;
+      })
+      .join(""),
+    "New snow on each morning's 5 am report: the average of each model's runs.",
+  );
+/* a storm big for the place, against that mountain's own past */
+function sizeFig(s, asked = false) {
+  for (const { site, call } of topCalls(s)) {
+    const n = (day(call.last) - day(call.first)) / 864e5 + 1,
+      span = n <= 3 ? 3 : n <= 5 ? 5 : 7,
+      m = D.sites[site].rarity?.[`${span}-day`];
+    if (m && (asked || call.ml >= m.notable)) return fig(`How big is ${g(call.ml)}" for ${esc(NAME(site))}?`, ladder(call, m, span));
+  }
+  return "";
+}
+const talkFig = (rs) => {
+  const x = (rs.length ? D.experts?.[rs[0]] || [] : []).slice(0, 3);
+  return x.length ? fig("What the forecasters say", says(x)) : "";
+};
+/* the charts an update can name, each the card's own facts drawn */
+const CHARTS = {
+  days: (k) => dayFig(k),
+  amounts: (k) => k.storm && numbersFig(k.storm),
+  timing: (k) => k.storm && whenFig(k.storm),
+  runs: (k) => k.storm && violinFig(k.storm),
+  mornings: (k) => k.storm && morningsFig(k.storm),
+  lows: (k) => lowsFig(k),
+  size: (k, asked) => k.storm && sizeFig(k.storm, asked),
+  forecasters: (k) => talkFig(k.storm ? states(k.storm) : Object.keys(D.regions)) // the state with the most snow,
+};
+const namedCharts = (k) => [...new Set(k.parts.flatMap((i) => TOLD[i].show || []))].filter((x) => CHARTS[x]);
+/* the ones a card gets by itself */
+function chartsFor(k) {
+  const f = k.forks;
+  if (k.hangs) return [f.low >= 0 && "lows", f.time && "mornings", "runs", "forecasters"].filter(Boolean);
+  if (!k.storm) return ["days"];
+  if (!k.alone) return ["amounts", "timing", "size"];
+  const own = forks(k);
+  return ["amounts", "timing", "size", own.time && "mornings", "runs"].filter(Boolean);
+}
+/* what sits between a card's paragraphs, in order: the charts, with the analysis behind the number between them */
+function supports(k, words) {
+  const named = namedCharts(k),
+    draw = (L, asked) => L.map((x) => CHARTS[x](k, asked)).filter(Boolean),
+    figs = named.length ? draw(named, true) : [],
+    F = figs.length ? figs : draw(chartsFor(k), false);
+  let B = [];
+  if (words > 1) return F; // the update wrote the detail itself
+  if (k.hangs) {
+    const r = k.storm ? states(k.storm)[0] : null,
+      W = r ? whyOf(r) : [];
+    B = [/single runs|families|the models|split/i, /^Confidence/, /^What would change it/].map((x) => W.find((b) => x.test(b.lead))).filter(Boolean);
+  } else if (k.storm) B = whyStorm(k.storm);
+  B = B.map((b) => bullet(b, !k.hangs));
+  return Array.from({ length: Math.max(F.length, B.length) }, (_, i) => [F[i], B[i]]).flat().filter(Boolean);
+}
+let DECK = [];
+function deckHtml(C) {
+  TOLD = C;
+  C.forEach((c) => (c.map = mapFor(c)));
+  DECK = cards(C);
+  DECK.forEach((k) => (k.alone = !k.hangs && !DECK.some((x) => x !== k && x.hangs && x.storm === k.storm))); // the violin goes with what the storm hangs on, or here when there is no such card
+  return `<div class="x-parts x-deck"><div class="x-phead"><h2>How it plays out</h2>${C.every((c) => c.mute) ? "" : `<button type="button" class="x-all">${ICON}<span>Play it all</span></button>`}</div>
+${DECK.map((k, n) => {
+  /* the two models' own maps, one above the other: where they part, or where the update asks for them */
+  k.main.pair = !!D.lows && (k.main.map === "models" || (k.hangs && k.main.map === "pattern" && !k.main.show?.includes("pattern")));
+  if (k.main.pair && k.forks?.low >= 0) {
+    const t = lowsT(k.forks.low); // they stop at the time the table is about
+    k.main.from = Math.max(CLOCK.min, t - 36 * HOUR);
+    k.main.to = Math.min(CLOCK.max, t);
+  }
+  /* the first words, then a chart, then the next paragraph, and so on to the end of both */
+  const lead = k.parts.findLastIndex((i) => C[i] === k.main) + 1,
+    more = k.parts.slice(lead).map((i) => part1(C[i], i)),
+    S = supports(k, 1 + more.length),
+    say = k.parts.slice(0, lead).map((i) => part1(C[i], i)).join("") + Array.from({ length: Math.max(S.length, more.length) }, (_, i) => (S[i] || "") + (more[i] || "")).join("");
+  return `<section class="x-card${n ? "" : " open"}" data-n="${n}"><h3><button type="button" class="x-tab" aria-expanded="${!n}"><b>${esc(k.name)}</b><span>${gist(k)}</span></button></h3><div class="x-room"><div class="x-in">${say}${DECK[n + 1] ? `<button type="button" class="x-onward" data-to="${n + 1}">Next: <b>${esc(DECK[n + 1].name)}</b></button>` : ""}</div></div></section>`;
+}).join("")}</div>`;
+}
+const part1 = (c, i) => `<article class="x-part${c.mute ? " mute" : ""}" data-i="${i}">${c.mute ? "" : `<button type="button" class="x-go" aria-label="Play this part: ${esc(c.name)}">${ICON}<span>${c.pair || c.hangs ? "Play it on the map" : `Play ${esc(c.name.replace(/^The/, "the").replace(/^Today/, "today"))}`}</span></button>`}<div class="txt">${c.html}</div><i class="x-prog" aria-hidden="true"></i></article>`;
+/* the card just opened, by hand, brought to where it and the map are both in sight; its place is worked out for when the card above it has folded up */
+function toCard(n) {
+  const els = [...document.querySelectorAll(".x-card")],
+    tabs = els.slice(0, n).reduce((t, e) => t + e.querySelector(".x-tab").offsetHeight - 10, 0),
+    deck = els[0].getBoundingClientRect().top + scrollY,
+    map = $(".x-beside"),
+    y = innerWidth > 1000 ? Math.max(map.getBoundingClientRect().top + scrollY - 70, deck + tabs - innerHeight * 0.4) : deck + tabs - map.offsetHeight - 24;
+  scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+/* open one card, close the others */
+function openCard(n) {
+  document.querySelectorAll(".x-card").forEach((e, i) => {
+    const on = i === n;
+    if (e.classList.contains("open") === on) return;
+    e.classList.toggle("open", on);
+    e.querySelector(".x-tab").setAttribute("aria-expanded", on);
+  });
+  drawViolins();
+}
+
 /* show(c, i): get the map ready for that part. Nothing here listens to scrolling (Aybars, Dec 28 2026). */
 function wireParts(C, show, speed = 9) {
   const els = [...document.querySelectorAll(".x-part")],
@@ -438,6 +801,8 @@ function wireParts(C, show, speed = 9) {
     if (i === cur) return;
     cur = i;
     els.forEach((e, j) => (e.classList.toggle("on", i === j), e.style.setProperty("--done", "0%")));
+    const card = els[i].closest(".x-card");
+    if (card && !card.classList.contains("open")) openCard(+card.dataset.n);
     show(C[i], i);
   };
   const ended = () => {
@@ -461,12 +826,15 @@ function wireParts(C, show, speed = 9) {
   const play = (i, on = false) => {
     clearTimeout(CLOCK.wait);
     if (CLOCK.timer) stopClock();
+    const card = els[i].closest(".x-card"),
+      turned = card && !card.classList.contains("open");
     light(i);
     nextUp.hidden = true;
     els.forEach((e, j) => e.classList.toggle("playing", i === j));
     /* the whole map in sight: near the end of the story it has slid up under the header */
     const up = $(".x-stick").getBoundingClientRect().top - 70;
     if (up < -4 && innerWidth > 1000) scrollBy({ top: up, behavior: calm ? "auto" : "smooth" });
+    else if (chain && turned) toCard(+card.dataset.n);
     else if (chain && innerWidth <= 1000) (els[i].style.scrollMarginTop = `${$(".x-beside").offsetHeight + 6}px`), els[i].scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // the words being played stay under the map
     const c = C[i];
     if (!on || CLOCK.t >= c.to - HOUR || CLOCK.t < c.from) setClock(c.from, "part");
@@ -528,8 +896,8 @@ function storyHome() {
   const C = (TOLD = chapters());
   return `<section class="x-read"><div class="mast">${oldWords()}${looked()}<h1>${headline()}</h1><div class="x-under">${stamp()}${OLD ? "" : `<a class="x-jump" href="#changed">What changed</a>`}</div></div>
   <div class="tops">${pickRow()}<div class="x-calls">${callRows()}</div></div>
-  <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
-  <div class="tale">${partsHtml(C, "How it plays out")}<p class="small x-whose">${WHOSE()}</p></div></section>
+  <div class="x-beside"><div class="x-stick"><div class="nowline"><b></b><span></span></div><div class="x-frame x-solo"><canvas role="img" aria-label="Weather map; our inches beside each mountain add up as it plays"></canvas></div><div class="x-duo" hidden></div>${timeline({ storms: false })}<button type="button" class="x-nextup" hidden>Next: <b></b>${ICON}</button>${mapKey()}</div></div>
+  <div class="tale">${deckHtml(C)}<p class="small x-whose">${WHOSE()}</p></div></section>
   ${caseHome()}
   ${movedLine()}
   <section class="band" id="days15">${mornings15()}</section>${after15()}`;
@@ -544,17 +912,99 @@ function storyStart() {
   cv.stageH = () => cv.parentElement.clientHeight;
   cv.fell = () => part?.fell;
   cv.flow = true;
-  const layer = () => (part?.still ? "shape" : "track");
+  const layer = () => MAPS[part?.map] || "track",
+    solo = $(".x-solo"),
+    duo = $(".x-duo");
   follow(cv, "west", layer);
-  const show = (c) => {
+  /* What it hangs on: the two models one above the other, each one's main run with the low in every one of its runs as a dot */
+  const pair = () => {
+    if (duo.firstChild) return;
+    duo.innerHTML = [["euro1", "European"], ["amer1", "American"]].map(([m, n]) => `<figure><figcaption><i class="${n}"></i><b>${n}</b><span></span></figcaption><div class="x-frame"><canvas data-model="${m}" data-n="${n}" role="img" aria-label="Troughs and ridges in the ${n} model's main run, and where each of its runs has the low"></canvas></div></figure>`).join("");
+    duo.querySelectorAll("canvas").forEach((v) => {
+      const M = D.lows.models[v.dataset.n],
+        any = M.at.some((x) => x.some(Boolean)),
+        tell = v.closest("figure").querySelector("figcaption span");
+      v.stageH = () => v.parentElement.clientHeight;
+      v.model = v.dataset.model;
+      v.flow = true;
+      v.look = { lon: -112.5, lat: 38.8, wide: 0.5 };
+      v.over = (ctx, to, t) => {
+        const near = M.at[0].map((_, m) => lowThen(M.at.map((x) => x[m]), t)).filter(Boolean);
+        for (const [lon, lat] of near) {
+          const [x, y] = to(lon, lat);
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, 7);
+          ctx.fillStyle = v.dataset.n === "European" ? "#c95fc4" : "#17a58b";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "#17132b";
+          ctx.stroke();
+        }
+        const L = M.one && lowThen(M.one, t); // its main run, the one the lines are
+        if (L) {
+          const [x, y] = to(L[0], L[1]);
+          ctx.font = "800 26px Overpass, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#fff";
+          ctx.strokeText("L", x, y);
+          ctx.fillStyle = "#17132b";
+          ctx.fillText("L", x, y);
+        }
+        tell.textContent = near.length ? `A closed low here in ${near.length} of its ${M.n} runs` : any ? "No closed low here now" : "";
+      };
+      follow(v, "west", () => "shape");
+    });
+  };
+  /* both maps have to be here, and from the run the table is about; else it stays one map */
+  let both = null;
+  const ready = () =>
+    (both ??= Promise.all(["euro1", "amer1"].map((m) => getJSON(`data/${MODELS[m].file}height.json`))).then(
+      (F) => F.every((f) => f.run === D.lows.run),
+      () => false,
+    ));
+  const show = (c, sure = false) => {
     part = c;
-    key.innerHTML = layer() === "shape" ? `${SHAPEKEY}<span class="whose">Average of the European model's 51 runs, ${zrun(D.flow.run)}.</span>` : keyWas;
+    const two = !!(c.pair && D.lows && sure);
+    if (c.pair && D.lows && !sure) ready().then((ok) => ok && part === c && cv.isConnected && (show(c, true), setClock(CLOCK.t)));
+    solo.hidden = two;
+    duo.hidden = !two;
+    if (two) pair();
+    const any = two && Object.values(D.lows.models).some((m) => m.at.some((x) => x.some(Boolean)));
+    if (two) return void (key.innerHTML = `${SHAPEKEY}${any ? `<span class="x-lkey"><i></i><i class="American"></i>One run's low</span><span class="x-lkey"><b>L</b>Main run's low</span>` : ""}<span class="whose">Lines and color: each model's main run, ${zrun(D.lows.run)}.</span>`);
+    const L = LAYERS[layer()];
+    key.innerHTML =
+      layer() === "track"
+        ? keyWas
+        : `${layer() === "shape" ? SHAPEKEY : `<span><i style="background:linear-gradient(90deg,${L.stops.slice(1).map((x) => x[1]).join(",")})"></i>${L.name}, ${L.key[0].replace("<", "under ")} to ${L.key.at(-1)}</span>`}<span class="whose">${layer() === "wet" ? "Share of the European model's 51 runs with 0.2\" of water or more in a day" : "Average of the European model's 51 runs"}, ${zrun(D.flow.run)}.</span>`;
   };
   CLOCK.subs.push((t) => {
     says.firstElementChild.textContent = innerWidth < 700 ? mt(t, { weekday: "short", month: "short", day: "numeric", hour: "numeric" }) : clockSays(t);
-    says.lastElementChild.textContent = part?.fell ? "New snow on this morning's reports" : layer() === "shape" ? "Dips and ridges in the jet stream" : "Rain and snow, last 6 hours";
+    says.lastElementChild.textContent = part?.fell ? "New snow on this morning's reports" : { shape: "Dips and ridges in the jet stream", jet: "The jet stream, near 34,000 feet", wet: "Where a storm is likely that day" }[layer()] || "Rain and snow, last 6 hours";
   });
-  wireParts(TOLD, show);
+  wireParts(TOLD, (c) => show(c)); // not its place in the list, which show() would read as "both maps are here"
+  document.querySelectorAll(".x-tab, .x-onward").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const n = +(b.dataset.to ?? b.closest(".x-card").dataset.n),
+          first = DECK[n].parts.find((i) => !TOLD[i].mute);
+        openCard(n);
+        if (first != null) document.querySelector(`.x-part[data-i="${DECK[n].parts.findLast((i) => !TOLD[i].mute)}"] .x-go`).click();
+        toCard(n);
+      }),
+  );
+  document.querySelectorAll(".x-fig .x-seg button").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const f = b.closest(".x-fig");
+        f.querySelectorAll(".x-seg button").forEach((e) => e.setAttribute("aria-pressed", e === b));
+        f.querySelector(".x-violin").dataset.c = b.dataset.c;
+        drawViolins();
+      }),
+  );
+  drawViolins();
+  draws.push(drawViolins);
 }
 
 

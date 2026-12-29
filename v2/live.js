@@ -17,7 +17,7 @@ const SAVED = () => [
 ];
 /* Files the page draws without when the site has none: a part of the hourly job that failed must not cost the whole saved copy. */
 const PAINTED = () => window.PEAK?.pics || [], // the mountains with a picture that takes our snowfall (peak.js)
-  MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
+  MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", "data/lows.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
 /* Pictures a saved page can do without, but looks bare without: the mountains, small, and each one's plan. sw.js hands them out when the network doesn't. */
 const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
 
