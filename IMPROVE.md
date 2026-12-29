@@ -10,6 +10,8 @@ process, advocate.
 
 ## Open
 
+- [build] **On the narrowest phones (320 px) a two-digit amount is wider than its box in the day grid, so half its inch mark falls outside (critic note, Claude, Dec 29 2026).** *Evidence:* Home at 320 px, Alta's 12" in the 15 mornings; `app_open.py --phone` passes it, because it measures words against words and the page's edge, not against their own box. It fits at 390.
+  *Proposal:* take it into the phone redesign, and have `--phone` name any amount wider than its colored box. (Claude, Dec 29)
 - [process] **Our own account of the system was wrong in 25 places, written by a model that had just read it (critic note, Claude, Dec 29 2026).** *Evidence:* the first draft of "How it works" (`v2/howtext.js`) said, among others, that the big-day warning raises the odds (it is only logged), that our snow maps' colors owe nothing to WindNinja (half does), and that 0.24 was the whole record against NASA's snow flights (later ones gave about 0.5). A second model found them by opening each source; the author's reread had not.
   *Proposal:* a change to a rule, a trial or a map that `v2/make/HOW.md` names as a source updates the matching words in the same pull request, and the page is checked line by line by a different model on Feb 10 and Apr 30, with the other dated looks. (Claude, Dec 29)
 - [weight] **Look back draws a chart for every finished storm, and the list never ends (critic note, Claude, Dec 29 2026).** *Evidence:* nine storms from one week of Dec 2026 already make nine charts with their lists, each about 500 px tall or more, one under another on a phone. `lookBack()` keeps every storm with three or more numbers, so a full winter would be dozens.

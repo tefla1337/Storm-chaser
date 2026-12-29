@@ -14,6 +14,10 @@ The pictures are taken from our own 3D storm maps (branch `storm-maps`, folder `
 
 `python3 v2/make/pack.py SITE OUT`, with SITE a checkout of branch `site`. To try it, serve OUT and open `index.html`.
 
+# The fonts
+
+`python3 v2/make/inch_mark.py` gives the inch mark its room in both fonts (`assets/stake-figures.woff2`, `assets/national-park.woff2`). Run it after cutting either file anew, or the mark sits against the number again.
+
 # One number per model (Dec 26 2026)
 
 `oneNumber()` in `pages.js` puts the 15-day ensembles' averages (`radar.json`) in place of the European and American read off Utah's charts at Alta

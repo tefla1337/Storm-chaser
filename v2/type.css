@@ -39,7 +39,10 @@
 :root :is(.x-lead3 b, .summit .much b, .summit .spot b, .summit li b, .summit .which b, .mc, .num b, .boxes b, .card p b, .call p b, .pick2 .big b, .x-tab span b, .x-moved td b, .tbl .us td.n) { font-family: var(--figure); font-weight: 800; letter-spacing: 0; }
 :root .x-read .x-lead3 b { font-size: clamp(66px, 6vw, 120px); line-height: .84; }
 :root :is(.x-lead3 b, .summit .much b) { font-variant-numeric: normal; }
-:root :is(.x-lead3 b, .summit .much b) u { font-size: .6em; font-weight: 700; vertical-align: .5em; line-height: 0; margin-left: -.13em; letter-spacing: 0; } /* the inch mark, at the top of the figure */
+/* the inch mark: its top level with the figure's, no margin of its own: the room before it is in the font (make/inch_mark.py), for every size and for the maps, which are drawn */
+:root :is(.x-lead3 b, .summit .much b) u { font-size: .6em; font-weight: 700; vertical-align: .53em; line-height: 0; margin-left: 0; letter-spacing: 0; }
+:root .mc u { position: relative; top: -.08em; margin-left: 0; } /* in a box of the grid the small mark is centered, so it hangs below the figure's top: each font's own lift, by the mark's size in v2.css */
+:root :is(.mc.theirs, .matrix.models .mc.s0:not(.ours)) u { top: 0; } /* these letters are lower: level as it is */
 :root .card p b { font-size: 31px; line-height: 1; }
 :root .num b { font-size: 46px !important; line-height: 1; }
 :root .boxes b { font-size: 1.22em; line-height: 1.05; }
@@ -72,12 +75,18 @@
   :root .x-read .x-lead3 b { font-size: clamp(54px, 16vw, 90px); }
   :root .nowline b { font-size: 18px; }
 }
+@media (max-width: 819px) { /* the width at which v2.css makes the mark smaller */
+  :root .mc u { top: -.18em; }
+  :root :is(.mc.theirs, .matrix.models .mc.s0:not(.ours)) u { top: -.05em; }
+}
 @media (max-width: 700px) {
   :root .name { font-size: 13px; padding: 7px 10px 6px; }
   :root .x-tab > b { font-size: 21px; }
   :root .x-card.open .x-tab > b { font-size: 25px; }
   :root .mc { font-size: 21px; }
   :root .mc.theirs { font-size: 16px; }
+  :root .mc u { top: -.21em; }
+  :root :is(.mc.theirs, .matrix.models .mc.s0:not(.ours)) u { top: -.24em; }
   :root .call p b { font-size: 58px; }
   :root .pick2 .big b { font-size: 62px; }
   :root .summit .spot b { font-size: 19px; padding: 3px 6px; }
