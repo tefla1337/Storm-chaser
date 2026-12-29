@@ -986,3 +986,9 @@ header #asof + .was { margin-left: 0; }
 }
 @media (min-width: 861px) and (max-width: 1240px) { .trip .q b { font-size: 15.5px; letter-spacing: -.01em; } }
 @media (min-width: 861px) and (max-width: 940px) { .trip .q b { font-size: 13px; } }
+/* 320 px: the dates over 16 mornings ran together ("293031"), and the table's last column was cut */
+@media (max-width: 350px) {
+  .grid15 .days b { font-size: 13px; letter-spacing: -.02em; }
+  .odd1 { font-size: 14px; }
+  .odd1 :is(th, td) { padding-right: 8px; }
+}

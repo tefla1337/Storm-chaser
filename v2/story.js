@@ -86,7 +86,7 @@ function timeline({ storms = true } = {}) {
   const bars = STORMS.map((s) => {
     const a = Math.max(0, pct(at5(plus(s.from, -1)))),
       b = Math.min(100, pct(at5(s.to)));
-    return b > 1 ? `<a href="#${s.id}" style="left:${a}%;width:${b - a}%" title="${esc(s.name)}"><span>${esc(s.name.replace(/ storm$/, ""))}</span>${/ storm$/.test(s.name) ? "<i> storm</i>" : ""}</a>` : "";
+    return b > 1 && b - a > 1 ? `<a href="#${s.id}" style="left:${a}%;width:${b - a}%" title="${esc(s.name)}"><span>${esc(s.name.replace(/ storm$/, ""))}</span>${/ storm$/.test(s.name) ? "<i> storm</i>" : ""}</a>` : "";
   }).join("");
   return `<div class="x-tl"><button type="button" class="playit"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="p" d="M5 3l12 7-12 7z"/><path class="q" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg><span>Play</span></button>
   <div class="x-rail">${storms ? `<div class="x-bars">${bars}</div>` : ""}<input type="range" min="0" max="${Math.round(span / HOUR)}" step="0.5" value="0" aria-label="Forecast time"><div class="tdays">${days.join("")}</div></div></div>`;
@@ -367,9 +367,10 @@ const callRows = () =>
       const [one = "", next] = sentences(x.text),
         why = /^(?:about |~)?\d+(?:[–-]\d+)?"/i.test(one) && next ? next : one,
         turn = turns(x, `${why} ${x.open && x.take[0] ? leads(x.take[0]) : ""}`),
-        change = turn ? `<span class="why turn">${flat(turn)}</span>` : "",
+        named = !!x.open && voices(x)[0].length > 0 && !!verdict(x), // our case stands first here, so the second opinion's name needs its own place
+        change = turn ? `<span class="why turn">${flat(named && theirs(x, turn) ? `${verdict(x)} ${turn}` : turn)}</span>` : "",
         ours = tidy(x.text || "").includes(turn); // it stands with the words it came from, ours or the case's
-      return `<a class="x-callrow" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${why ? `<span class="why">${flat(why)}</span>` : ""}${ours ? change : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${ours ? "" : change}${decideLine(x)}</span></a>`;
+      return `<a class="x-callrow" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${why ? `<span class="why">${flat(why)}</span>` : ""}${ours ? change : ""}${x.open && x.take[0] ? `<span class="why">${flat(leads(x.take[0]))}</span>` : ""}${ours ? "" : change}${named && !theirs(x, turn) ? `<span class="why">${flat(verdict(x))}</span>` : ""}${decideLine(x)}</span></a>`;
     })
     .join("");
 const signOf = (x) => `<span class="sign ${x.call || "none"}">${x.call || "Later"}</span>`;
@@ -385,11 +386,19 @@ const decideLine = (x) => {
   return d ? `<small>${esc(d.replace(/[.]?$/, "."))}</small>` : "";
 };
 /* What would change a call, in the words it was written in: the sentence that says so, from the end of its case back to the call's own text. A second opinion's third
-   paragraph opens on it (SECOND-OPINION.md, "What to write"). said: what stands above it already. Nothing found, nothing shown. */
+   paragraph opens on it (SECOND-OPINION.md, "What to write"). Ours comes before the second opinion's, which never stands without its name. said: what stands above it already. Nothing found, nothing shown. */
 const TURNS = /\b(?:would|could|to) (?:turn|change|flip|sway|move) (?:me|my|it|that|this|the call)\b|\bwhat would (?:turn|change|flip)\b|\bchanges? my mind\b|(?:^|\s)(?!(?:you|I|we) )\S+ would have to\b|\bI'd (?:go|change|switch) (?:only )?if\b/i;
+/* a case's paragraphs in two voices: our own, then the second opinion's, which opens on "**Second opinion: ...**" and runs to the end */
+const voices = (x) => {
+  const i = x.take.findIndex((p) => /^\*\*Second opinion/.test(p));
+  return i < 0 ? [x.take, []] : [x.take.slice(0, i), x.take.slice(i)];
+};
+const verdict = (x) => voices(x)[1][0]?.match(/^\*\*[^*]+\*\*/)?.[0] || "";
+const theirs = (x, turn) => !!turn && voices(x)[1].some((p) => tidy(p).includes(turn)); // the second opinion's words
 function turns(x, said = "") {
-  const T = [...x.take].reverse().concat(x.text || ""),
-    hit = T.flatMap(sentences).find((s) => TURNS.test(s)) || (x.take.length === 3 && /^\*\*Second opinion/.test(x.take[0]) ? sentences(x.take[2])[0] : "");
+  const [own, second] = voices(x),
+    T = own.length ? [...own].reverse().concat(x.text || "", [...second].reverse()) : [...second].reverse().concat(x.text || ""),
+    hit = T.flatMap(sentences).find((s) => TURNS.test(s)) || (second.length === 3 ? sentences(second[2])[0] : "");
   return hit && !tidy(said).includes(hit) ? hit : "";
 }
 /* The call that covers one mountain, for the top of its page on a phone (peak.js, pages.js): go or not, its biggest morning here by our number, what would change it and when we
@@ -403,8 +412,8 @@ function callHere(c) {
   if (!x) return "";
   const best = biggest(line(c).filter((m) => m.d >= x.first && m.d <= x.last && m.d >= firstMorning() && m.src === "ours")),
     turn = turns(x),
-    lead = turn && x.take.some((p) => tidy(p).includes(turn)) && /^\*\*Second opinion[^*]*\*\*/.test(x.take[0]) ? `${x.take[0].match(/^\*\*[^*]+\*\*/)[0]} ` : "";
-  return `<a class="x-callrow x-here" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${best.length ? `<span class="why">Biggest morning${best.length > 1 ? "s" : ""} here: ${saidBig(best, (d) => `${wd(d)} ${md(d)}`)}.</span>` : ""}${turn ? `<span class="why">${flat(lead + turn)}</span>` : ""}${decideLine(x)}</span></a>`;
+    second = verdict(x) && !theirs(x, turn) ? `<span class="why">${flat(verdict(x))}</span>` : "";
+  return `<a class="x-callrow x-here" href="#${caseAt(x)}">${signOf(x)}<span><b>${esc(x.where)}, <span class="whole">${esc(x.when)}</span></b>${best.length ? `<span class="why">Biggest morning${best.length > 1 ? "s" : ""} here: ${saidBig(best, (d) => `${wd(d)} ${md(d)}`)}.</span>` : ""}${turn ? `<span class="why">${flat(theirs(x, turn) ? `${verdict(x)} ${turn}` : turn)}</span>` : ""}${second}${decideLine(x)}</span></a>`;
 }
 /* a paragraph's bold opening and the sentence after it, or its first sentence */
 const leads = (p) => {
@@ -629,11 +638,11 @@ function whyStorm(s) {
   };
   return states(s).flatMap((r) => whyOf(r).filter(about).slice(0, 2)).slice(0, 4);
 }
-/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's */
+/* a bullet out of a state's Why has left its heading behind: when its bold opening names no place there, the place goes in front. Not on a card about what the forecast hangs on, whose bullets are all one state's. The words after it keep their small first letter when the opening runs on into them ("…January 4,** on Tuesday's report") */
 const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Park Range|Divide)\b/ };
 const bullet = (b, named = true) => {
   const place = named && PLACES_IN[b.r] && !PLACES_IN[b.r].test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
-  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
+  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(/[.!?:]["”)]?$/.test(b.lead) ? cap(b.rest) : b.rest)}</p>`;
 };
 /* ---- which map and which charts a card gets. An update can name them (overview.story: "show"); if it doesn't, or what it names has nothing to draw, they are picked from the forecast itself,
    for whatever storm it is (Aybars, Dec 28 2026: "I don't want to be just optimizing this for today's forecast, but for all future forecasts"). ---- */

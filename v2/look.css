@@ -70,9 +70,10 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .playit .q, .playit.on .p { display: none; }
 .playit.on .q { display: inline; }
 .x-rail { position: relative; padding-top: 2px; }
-.x-bars { position: relative; height: 25px; }
+.x-bars { position: relative; height: 25px; overflow: hidden; }
 .x-bars a { position: absolute; bottom: 2px; height: 22px; padding: 0 7px; background: var(--soft); color: var(--ink); border-radius: 3px 3px 0 0; font: 600 14px/22px var(--face); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .x-bars a:hover { text-decoration: underline; }
+.x-bars a:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
 .x-rail input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 20px; margin: 0; background: none; cursor: pointer; }
 .x-rail input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), var(--line) var(--p, 0%)); }
 .x-rail input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--p, 0%), var(--line) var(--p, 0%)); }
@@ -92,6 +93,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .tdays i { font-style: normal; }
 @container (max-width: 47px) { .tdays i { display: none; } }
 /* the last day is often a sliver, up to the 5 am report: no number rather than half of one */
+@container (max-width: 40px) { .x-bars a > * { display: none; } } /* a storm on the last night has a sliver: no name rather than "M..." */
 @container (max-width: 9px) { .tdays b { visibility: hidden; } }
 @container (max-width: 13.5px) { .tdays .two b { visibility: hidden; } }
 
