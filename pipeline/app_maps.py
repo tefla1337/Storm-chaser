@@ -138,6 +138,13 @@ def get(url, span=None, tries=4, wait=60):
     raise RuntimeError(f"{url}: {err}")
 
 
+def index_of(base, wait=60):
+    """The index of one of ECMWF's files, or None until the file itself is up too: the index comes as much as three minutes before it (Dec 27 to 29
+    2026), and a build that read in between ended red twice."""
+    b = get(base + ".index", wait=wait)
+    return b if b is not None and get(base + ".grib2", (0, 0), wait=wait) is not None else None
+
+
 PLACES = {}         # working out a big grid's coordinates takes longer than reading its values
 
 
@@ -203,7 +210,7 @@ def flow_index(run):
     out = {}
     for f in (240, 360):
         base = EC.format(d=run, f=f)
-        b = get(base + ".index")
+        b = index_of(base)
         if b is None:
             return None
         for line in b.decode().splitlines():
@@ -572,7 +579,7 @@ def water(run):
     try:
         return read_water(run, hours)
     except Exception as e:  # noqa: BLE001  whatever went wrong there, ECMWF's own files may be in
-        if not hours or get(EC01.format(d=run, f=reach(run, TRACK_HOURS)[-1]) + ".index") is None:
+        if not hours or index_of(EC01.format(d=run, f=reach(run, TRACK_HOURS)[-1])) is None:
             raise
         print(f"::warning::Open-Meteo's copy of {iso(run)} can't be read, so ECMWF's is: {type(e).__name__}: {e}", file=sys.stderr)
         return read_water(run, None)
@@ -602,7 +609,7 @@ def upper_hour(job):
 
 def has_upper(run):
     """Are ECMWF's 0.25 degree files posted to the run's last hour?"""
-    return get(EC1.format(d=run, f=reach(run, TRACK_HOURS)[-1]) + ".index") is not None
+    return index_of(EC1.format(d=run, f=reach(run, TRACK_HOURS)[-1])) is not None
 
 
 def newest_single(now, run=None, upper=False, short=False):
@@ -611,7 +618,7 @@ def newest_single(now, run=None, upper=False, short=False):
     want = run or at.replace(minute=0, second=0, microsecond=0, hour=at.hour // 12 * 12) + dt.timedelta(hours=6 * short)
     for k in range(1 if run else 5):
         r = want - dt.timedelta(hours=12 * k)
-        if (not upper or has_upper(r)) and (fast_hours(r) or (has_upper(r) and get(EC01.format(d=r, f=reach(r, TRACK_HOURS)[-1]) + ".index"))):
+        if (not upper or has_upper(r)) and (fast_hours(r) or (has_upper(r) and index_of(EC01.format(d=r, f=reach(r, TRACK_HOURS)[-1])))):
             return r
     raise RuntimeError("no complete ECMWF high-resolution run " + (iso(run) if run else "in the last 60 h"))
 
@@ -707,7 +714,7 @@ def model_ground(run):
     """The height of the model's own ground, m. It doesn't change, and its file is among the last a run posts: the newest one there is."""
     for k in range(6):
         r = run.replace(hour=run.hour // 12 * 12) - dt.timedelta(hours=12 * k)
-        if get(EC01.format(d=r, f=0) + ".index"):
+        if index_of(EC01.format(d=r, f=0)):
             return ec_fields(EC01.format(d=r, f=0), {("z", None): "z"}, r, 0, FINE)["z"] / 9.80665
     raise RuntimeError("no file with the model's ground in the last 60 h")
 

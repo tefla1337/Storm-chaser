@@ -3,9 +3,11 @@ import contextlib
 import io
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -149,6 +151,24 @@ def test_a_mountain_with_a_picture_has_all_of_it():
             assert len(areas) > 2 and all(0.2 < v < 2 for v in areas.values()) and set(fixed["few"]) <= set(areas) and fixed["most"] >= max(areas.values()) - 0.02, (name, areas)
             now = {k: maps[live][k] for k in ("g", "ref", "stake", "curve") if k in maps[live]}
             assert live == "jackson" or fixed["rise"] == now, (name, "drawn with an older rise of snow with height: run the picture's page files again")
+
+
+def test_a_mountain_whose_plan_fails_gets_one_more_try():
+    """plans.sh with a stand-in for node: Jackson fails once, Copper every time."""
+    t = pathlib.Path(tempfile.mkdtemp())
+    (t / "bin").mkdir()
+    (t / "bin" / "node").write_text('#!/bin/sh\necho "$3" >> "$SEEN"\ncase "$3" in jackson) [ "$(grep -c jackson "$SEEN")" -ge 2 ];; copper) exit 1;; esac\n')
+    (t / "bin" / "node").chmod(0o755)
+    for time_left, tries, named in (("1500", {"alta": 1, "jackson": 2, "copper": 2}, ["copper"]), ("0", {"alta": 1, "jackson": 1, "copper": 1}, ["copper", "jackson"])):
+        (t / "seen").write_text("")
+        with socket.socket() as s:                              # a port nobody uses
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        said = subprocess.run(["sh", str(ROOT / "v2" / "make" / "plans.sh"), str(t), str(t / "made")], capture_output=True, text=True, check=True,
+                              env={**os.environ, "PATH": f"{t / 'bin'}:{os.environ['PATH']}", "SEEN": str(t / "seen"), "PORT": str(port), "ONLY": "alta jackson copper", "AGAIN": time_left}).stdout
+        seen = (t / "seen").read_text().split()
+        assert {m: seen.count(m) for m in tries} == tries, seen
+        assert sorted(x.split()[-1] for x in said.splitlines() if x.startswith("::error::")) == named, said
 
 
 def test_ski_day_plans():

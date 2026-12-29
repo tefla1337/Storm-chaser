@@ -138,6 +138,20 @@ def test_a_fast_run_counts_only_when_all_of_it_is_there():
         am.get = was
 
 
+def test_an_index_without_its_file_is_not_a_run_yet():
+    """ECMWF's index comes up to three minutes before the file it lists (seen Dec 29 2026, 08:22z): until both are there, the run before it is the newest."""
+    was, late = am.get, "20261229000000-240h-enfo-ep.grib2"
+    row = json.dumps({"param": "gh", "levelist": "500", "type": "em", "step": "0", "_offset": 0, "_length": 9}).encode()
+    try:
+        for there, want in ((False, dt.datetime(2026, 12, 28, 12, tzinfo=am.UTC)), (True, dt.datetime(2026, 12, 29, 0, tzinfo=am.UTC))):
+            am.get = lambda url, span=None, there=there, **_: (None if url.endswith(late) and not there else b"G") if span else row
+            assert am.newest_flow(dt.datetime(2026, 12, 29, 8, 22, tzinfo=am.UTC))[0] == want
+        am.get = lambda url, span=None, **_: None if url.endswith(".index") else b"G"
+        assert am.index_of("x") is None
+    finally:
+        am.get = was
+
+
 def test_06z_and_18z_runs_end_at_hour_144():
     was, asked = (am.get, am.fast_hours), []
     m = {"completed": True, "variables": ["precipitation", "snowfall_water_equivalent", "pressure_msl"]}
@@ -146,7 +160,7 @@ def test_06z_and_18z_runs_end_at_hour_144():
         for run, whole in ((utc(24, 18), True), (utc(24, 6), True), (utc(24, 12), False)):
             am.get = lambda url, **_: json.dumps(m | {"reference_time": f"{run:%Y-%m-%dT%H}:00:00Z", "valid_times": [am.iso(run + dt.timedelta(hours=h)) for h in hours]}).encode()
             assert bool(am.fast_hours(run)) == whole and am.reach(run, am.TRACK_HOURS)[-1] == am.reach(run, am.TOTAL_HOURS)[-1] == (144 if whole else 360)
-        am.fast_hours, am.get = lambda run: True, lambda url: asked.append(url) or b"{}"
+        am.fast_hours, am.get = lambda run: True, lambda url, *_, **__: asked.append(url) or b"{}"
         for now, long, short in ((utc(25, 5), utc(25, 0), utc(24, 18)), (utc(25, 13), utc(25, 12), utc(25, 6)), (utc(25, 18), utc(25, 12), utc(25, 18)), (utc(25, 23), utc(25, 12), utc(25, 18))):
             assert am.newest_single(now) == long and am.newest_single(now, upper=True, short=True) == short
         assert all("-144h-" in x for x in asked)
@@ -235,7 +249,7 @@ def test_ecmwfs_own_files_step_in_when_the_fast_ones_fail():
         for theirs in (b"{}", None):
             am.water.cache_clear()
             asked.clear()
-            am.get = lambda url: theirs
+            am.get = lambda url, *_, **__: theirs
             with contextlib.redirect_stderr(io.StringIO()):
                 assert raises(am.water, run) if theirs is None else am.water(run) == {}
             assert asked == ([[0, 360]] if theirs is None else [[0, 360], None])
