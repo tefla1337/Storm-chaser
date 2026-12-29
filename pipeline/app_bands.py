@@ -351,6 +351,16 @@ def named(updates):
     return updates.get("at") or (since.get("since") if not since.get("calls") and not since.get("numbers") else None)
 
 
+def to_the_table(k):
+    """A number's half days, with each morning's shares scaled to the inches the app's table prints for it, so the running count meets the table every morning.
+    As they are where the table's mornings don't add up to the number (a storm under way without its own row for the rest)."""
+    split, table = k.get("split") or [], day_split.by_morning(k)
+    raw = {d: sum(x["share"] for x in split if day_split.morning(x) == d) for d in table}
+    if sum(table.values()) != k["ml"] or any(v and not raw[d] for d, v in table.items()):
+        return split
+    return [{**x, "share": x["share"] * table[d] / raw[d] if raw.get(d) else 0} for x in split for d in [day_split.morning(x)]]
+
+
 def windows(site, radar=None, code=None):
     """Our numbers at one stake (its entry in app.json), as the maps show them: the storms' cards, and the mornings a storm gained. With what a page that plays
     the storm shows beside it: "wind" at each time and "density" of each step."""
@@ -361,7 +371,7 @@ def windows(site, radar=None, code=None):
             if not c["ml"] or None in (c["lo"], c["hi"]):
                 continue
             first, last = (dt.date.fromisoformat(c[x]) for x in ("first", "last"))
-            boxes = [(am.when(x["at"]), x["steps"], x["share"]) for x in c.get("split") or []]
+            boxes = [(am.when(x["at"]), x["steps"], x["share"]) for x in to_the_table(c)]
             if not sum(b[2] for b in boxes):
                 boxes = [(t, n, 1) for t, n in day_split.pieces(first, last, first)]        # no model to time it by: evenly
             t, got = so_far(c["ml"], boxes, site.get("nbm6"))
