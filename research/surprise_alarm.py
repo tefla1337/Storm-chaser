@@ -12,6 +12,7 @@ import concurrent.futures as cf
 import csv
 import datetime as dt
 import gzip
+import http.client
 import json
 import pathlib
 import sys
@@ -59,9 +60,12 @@ def get(url, rng=None):
             if e.code == 404:
                 return None
             time.sleep(2 ** n)
-        except OSError:
+        except (OSError, http.client.HTTPException):                               # a cut transfer
             time.sleep(2 ** n)
     raise OSError(url)
+
+
+GRID = {}                                                                          # a grid's coordinates take longer to work out than its values
 
 
 def grib(b):
@@ -72,7 +76,11 @@ def grib(b):
         g = pygrib.open(f.name)
         m = g.read(1)[0]
         v = m.values
-        lat, lon = m.latlons()
+        k = (v.shape, m.latitudeOfFirstGridPointInDegrees, m.longitudeOfFirstGridPointInDegrees)
+        if k not in GRID:
+            la, lo = m.latlons()
+            GRID[k] = la.astype("f4"), np.where(lo > 180, lo - 360, lo).astype("f4")
+        lat, lon = GRID[k]
         g.close()
     return v, lat, lon
 
@@ -83,7 +91,6 @@ POINTS = {p["code"]: (p["lat"], p["lon"]) for p in json.loads((pathlib.Path(__fi
 def cells(b):
     """{site: snow inches at the nearest cell} of one HRRR total."""
     v, lat, lon = grib(b)
-    lon = np.where(lon > 180, lon - 360, lon)
     out = {}
     for s, c in SITES.items():
         la, lo = POINTS[c]
@@ -95,7 +102,7 @@ def cells(b):
 def boxes(b):
     """{site: water inches, the highest pixel within 0.03 degrees}; None where the radar has no coverage."""
     v, lat, lon = grib(gzip.decompress(b))
-    v, lon = np.ma.filled(v, -3), np.where(lon > 180, lon - 360, lon)
+    v = np.ma.filled(v, -3)
     out = {}
     for s, c in SITES.items():
         la, lo = POINTS[c]
@@ -134,7 +141,7 @@ def pull(root):
         want += [("hrrr", run, 4), ("radar", end - 3 * H, 0)] + ([("hrrr", run.replace(hour=0), run.hour)] if run.hour != 8 else [])
     want = [x for x in want if (x[0], f"{x[1]:%Y%m%d%H}", x[2]) not in done]
     with cf.ProcessPoolExecutor(6) as ex, p.open("a") as out:
-        for (k, t, f), got in ex.map(job, want, chunksize=4):
+        for (k, t, f), got in ex.map(job, want, chunksize=2):
             out.write(json.dumps([[k, f"{t:%Y%m%d%H}", f], got]) + "\n")
             out.flush()
     (root / "gauges").mkdir(exist_ok=True)
