@@ -30,7 +30,7 @@ mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
   run is left out, and the plan says so. A list read at 11 am or later settles its own day. The site's `status.json` gives `seen` (last open day), `wait` and `at`, from
   `pipeline/app_runs.py` on `main`; without them every closed run is left out. The safety line looks at every steep run, open or not. Undo: revert the one commit.
 - **How it is made** (`make/`, in order): terrain and runs `get`, `run`, `extend`, `hi`, `hi2`; wind `wind2` (the average
-  of a terrain rule and a WindNinja run); areas `areas`; pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
+  of a terrain rule and a WindNinja run); areas `areas`; where an area's name is drawn, `names` (after `blues`); pictures `photo`, `tex`, `draw3`; sun `sun`; `fine`; blue-run areas and per-run scores `blues`; run ratings
   `rates`; trees beside runs `lined.py --write` (after `rates.py --write`); then `appbuild.py <folder>` bundles the font and three.js and adds the "Experimental" line. The page's own
   source is `maps/index.html`. The scripts read work files that are not here, so treat them as the record of the method.
 - **Trees, light and photos** (Dec 24 2026, asked for by Aybars): single trees from the laser scans, a light picture per clock hour for Dec 24's sun plus an overcast one, and newer photos, in `make/look/` with its own README and known gaps. It replaced the fixed `-shade.jpg`. Looks only: no plan, area or score changed.
