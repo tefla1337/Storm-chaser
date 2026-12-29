@@ -164,6 +164,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
 
 ## When it comes up
+- [ ] **After the new app's launch (Dec 28 2026), with the next change to the storm maps' areas:** give Snowbird's high Baldy runs an area of their own
+      with its own snowfall numbers (branch `storm-maps`, `make/areas.py` and `make/blues.py`). Today West Baldy and Fields of Glory are counted under
+      "Peruvian", and Thanks for the Memories is in no area, so the maps name neither. Aybars missed the name on the Snowbird picture, Dec 28.
 - [ ] **When Aybars says the old app can go (v2 is in front since Dec 28 2026):** take out `old.html`, the "Old app" and "New app" links and what only
       the old app uses in `app/`, and shorten "On the live site" in `v2/make/README.md`.
 - [ ] **Once Copper, Winter Park or A-Basin has had ten mornings of 6" or more since Dec 23 2026 (look Feb 15 and Apr 1):** which lifts opened late, from our hourly log (branch `summit-wind`, `lifts/`), set beside the GO-day page's "could be on hold" and "may open late", by `research/PLAN.md` §68's words. Jackson the same.
