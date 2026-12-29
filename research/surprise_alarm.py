@@ -189,7 +189,7 @@ def load(root):
             h, n00 = total(down, left), nbm(mid, 1, n, s)
             runs = total(day, None if h is None or n00 is None else (h + n00) / 2)
             fell = [g[end - 3 * H] - g[start] for g in gauge[s] if end - 3 * H in g and start in g]
-            row[s] = {"evening": evening, "runs": runs, "gauge": float(np.mean(fell)) if fell else None,
+            row[s] = {"evening": evening, "runs": runs, "gauge": round(float(np.mean(fell)), 4) if fell else None,
                       "radar": (got.get(("radar", f"{end - 3 * H:%Y%m%d%H}", 0)) or {}).get(s)}
     return out
 
@@ -251,6 +251,9 @@ def main():
     if what != "score" or "--reviewed" not in sys.argv:
         sys.exit("score needs --reviewed")
     truth = {(r["resort"], dt.date.fromisoformat(r["date"])): float(r["reported_snow_in"]) for r in csv.DictReader((root / "stakes/resort_days_6in.csv").open())}
+    n = tally(data, truth, "1 runs alone")["surprises"]
+    if n < 12:
+        return print("too few:", n, "surprises")
     for rule in RULES:
         t = tally(data, truth, rule)
         print(f"{rule}: {t['wakes']} wake-ups, {t['right']} right ({t['same']} for the right mountain), {t['wakes'] - t['right']} for nothing, "
@@ -267,7 +270,7 @@ def main():
         held["right"] += t["right"] if r else 0
         held["surprises"] += t["surprises"]
         print(f"left out {w}: picked {r}")
-    print("each winter by the rule picked without it:", dict(held))
+    print("each winter by the rule picked without it:", dict(held), "MEETS" if good(held, len(WINTERS)) else "does not meet", "the bar")
     print("surprises by mountain:", dict(collections.Counter(s for (w, d), row in data.items() if uncalled(row) for s in SITES if truth.get((s, d), 0) >= BAR[s])))
 
 
