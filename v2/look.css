@@ -474,7 +474,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit.plain .ramp { visibility: hidden; }
 /* a small phone held sideways: the mountain needs the room of the menu along the bottom; the name at the top leads Home */
 @media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { body:has(.summit) #nav { display: none; } }
-@media (max-width: 350px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
+@media (max-width: 365px) { .summit .which { flex-wrap: wrap; } .summit .which button { flex-basis: 84px !important; } .summit .base { margin-top: 18px !important; } .summit .view .spot:nth-of-type(8) { margin-left: -20px; } .summit h1 { font-size: 27px !important; } .summit .to3d button { padding-inline: 8px !important; font-size: 13.5px !important; } }
 .summit.quiet .spot { display: none; }
 .x-doors { display: flex; flex-wrap: wrap; gap: 10px; }
 .x-doors:empty { display: none; }
@@ -493,7 +493,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-read:not(.x-far) { grid-template-rows: auto auto 1fr; }
 .x-read:not(.x-far) .tops { grid-column: 1 / -1; }
 @media (min-width: 1001px) { .x-read:not(.x-far) .tops { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 20px clamp(36px, 4vw, 84px); margin-bottom: 30px; } }
-@media (max-width: 350px) { .x-read .x-lead3 b { font-size: 40px; } .x-read .x-lead3 span { font-size: 13px; letter-spacing: -.02em; } }
+@media (max-width: 365px) { .x-read .x-lead3 b { font-size: 40px; } .x-read .x-lead3 span { font-size: 13px; letter-spacing: -.02em; } }
 .x-read:not(.x-far) .x-beside { grid-row: 3; }
 .x-read:not(.x-far) .tale { grid-row: 3; }
 @media (min-width: 1001px) { .x-read .x-solo { height: clamp(320px, calc(100vh - 270px), 900px); } }
@@ -612,3 +612,17 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-lkey { white-space: nowrap; }
 .x-fig .rows { border-top: 0; }
 @media (max-width: 700px) { .x-stick .mapkey:has(.x-lkey) { flex-wrap: wrap; row-gap: 2px; } }
+/* Has our number held? */
+.holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: 0 40px; } /* a column a place, as above it */
+.steady { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 6px 26px; margin-top: 12px; }
+.steady figure { margin: 0 0 12px; }
+.steady figcaption { font-size: 16px; margin-bottom: 4px; }
+.steady figcaption b { font-weight: 650; }
+.steady svg { width: 100%; display: block; overflow: visible; }
+.steady path { fill: none; stroke: var(--hot); stroke-width: 2.2; stroke-linejoin: round; }
+.steady line { stroke: var(--line); }
+.steady line.zero, .steady line.tick { stroke: var(--dim); }
+.steady circle { fill: var(--hot); }
+.steady text { font: 700 14px/1 var(--face); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.steady text.d { font-weight: 450; font-size: 13px; fill: var(--dim); }
+.steady text.d[text-anchor="end"] { text-anchor: end; }

@@ -361,7 +361,7 @@ const fine = (w, h) => {
   return [Math.round(w * s), Math.round(h * s), s];
 };
 function label(ctx, s, x, y, { size = 13, weight = 700, fill = css("--ink"), halo = css("--bg"), align = "center", w = 4 } = {}) {
-  ctx.font = `${weight} ${size}px Overpass, Arial, sans-serif`;
+  ctx.font = `${weight} ${size}px NationalPark, Arial, sans-serif`;
   ctx.textAlign = align;
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
@@ -465,7 +465,7 @@ function places(ctx, to, w, each, L = { ink: "#17132b", halo: "#fffffff0", lead:
   const edge = Math.max(...P.map((p) => p[1])),
     mid = P.reduce((t, p) => t + p[2], 0) / P.length,
     left = edge + 22;
-  ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+  ctx.font = `700 ${size}px NationalPark, Arial, sans-serif`;
   /* On a phone's widest view the names would lie on the dots, so there they are named once, as a group. */
   each &&= left + Math.max(...P.map((p) => ctx.measureText(p[0]).width)) + 4 < w;
   if (each) {
@@ -1081,7 +1081,7 @@ async function drawSnow(cv, region, first, last, ours, sites, close, dir = "data
       y = at0 + (s.down || 0) * (tall + 4),
       c = ours[s.code],
       text = c ? `${s.name}  ${+c.ml.toFixed(1)}"` : s.name;
-    ctx.font = `700 ${size}px Overpass, Arial, sans-serif`;
+    ctx.font = `700 ${size}px NationalPark, Arial, sans-serif`;
     const wide = ctx.measureText(text).width + 18,
       left = s.side ? s.side < 0 : (!big && s.code === "CO070") || x + 20 + wide > w - 4,
       off = s.side ? (big ? 58 : 34) : 20,
