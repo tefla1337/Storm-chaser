@@ -94,3 +94,5 @@
   :root .summit .much b { font-size: 72px; line-height: .95; }
   :root .summit .spot b { font-size: 19px; padding: 2px 6px; }
 }
+/* A page with several pictures: room for their buttons, so the player stays in sight */
+@media (min-width: 1001px) { :root .summit:has(.turns) .much b { font-size: clamp(92px, 9.5vw, 220px); } }

@@ -19,7 +19,7 @@ const SAVED = () => [
 const PAINTED = () => window.PEAK?.pics || [], // the mountains with a picture that takes our snowfall (peak.js)
   MAYBE = () => ["season.json", "alta.json", "skiday.json", "data/far-words.json", "data/hours/head.json", "data/bands.json", "data/lows.json", ...PAINTED().map((x) => `assets/peak/${x}.json`)];
 /* Pictures a saved page can do without, but looks bare without: the mountains, small, and each one's plan. sw.js hands them out when the network doesn't. */
-const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
+const PICTURES = () => [...Object.values(MTN).flatMap((m) => [`assets/view-${m.pic}-s.webp`, `assets/card-${m.pic}.webp`]), ...PAINTED().flatMap((x) => ["mountain", "share", "cloudy"].map((k) => `assets/peak/${x}-${k}-s.webp`)), ...(window.PEAK?.buttons || []).map((x) => `assets/peak/${x}-t.webp`), ...Object.keys(SKIDAY || {}).map((k) => `assets/day-${k}.webp`)];
 
 /* Saves a build whole for sw.js to open with no signal. "done" goes in last, and only if the site was still on that build at the end, so a set is never half one build and half the
    next. One tab saves at a time. made: the build the site is on. True once that set can be opened. */
