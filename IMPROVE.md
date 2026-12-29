@@ -487,7 +487,7 @@ where they belong: memory, a site file, ROADMAP).
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
 - Dec 29: [process] A data site out for a minute mailed Aybars the same red "Run failed" as a real fault (three of 17 red runs on main since Dec 25) → the first miss is a warning, the same part missed again in the next build is red (`app_missed.py`).
-  Coordinator's call, open to Aybars's no. Not seen: a site that fails every other build would never mail; the page's run times show it.
+  Not seen: a site that fails every other build would never mail; the page's run times show it.
 - Dec 28: [build] The live storm maps planned runs that were closed until a new list was out → the newest list counts, runs open in the past week may be back, the rest are left out (PR 334; `storm-maps` 2d6d551).
 - Dec 27: [process] Fifteen lessons that asked for a line in the rules had waited up to a week → two lines in the author checklist and two short lists after it in `pipeline/REVIEW.md` (PR 338; the misses behind them are in that commit's diff of this file).
 - Dec 27: [accuracy] The Dec 20 review averaged NBM pairs that can't be compared (ChatGPT, Dec 22) → its line now gives the two sets apart.

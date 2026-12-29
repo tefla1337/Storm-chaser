@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- A data site that drops out for one build no longer mails him; the same part missed in the next build does. Our own parts and the data freshness check mail as before (yes on a card, after asking to have the failure emails sorted out). → `pipeline/app_missed.py`, `app.yml`
 - Look back's "How the number moved as each storm got closer" is redrawn as smooth lines, one column of names, and a snow stake with the storm piled around it, picked from four rounds of mockups ("I still like lines the most"; "Lets just roll with that for now, but let me see it with the first version of the actual snowstake graphic which was kinda cute"). → `v2/pages.js`, `closing()`
 
 ## 2026-12-28
