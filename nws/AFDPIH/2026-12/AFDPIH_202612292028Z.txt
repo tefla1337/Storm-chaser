@@ -1,0 +1,139 @@
+FXUS65 KPIH 292028
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+128 PM MST Tue Dec 29 2026
+
+.KEY MESSAGES...
+
+- Rain and snow arrives overnight and Wednesday, although there
+  is a now a break in precipitation Thursday into Friday
+
+- Winds will increase tonight and continue until the front
+  passes tomorrow evening
+
+- Multiple rounds of precipitation along with continuing warm
+  temperatures begin this weekend
+
+&&
+
+.DISCUSSION...
+Issued at 1251 PM MST Tue Dec 29 2026
+
+There is a lot to unpack this afternoon. Most of this discussion
+will deal with the weather through New Year's Eve, with a brief
+synopsis of weather New Year's Day onward. First, rain and snow
+will arrive tonight and impact central and eastern Idaho 
+throughout the day tomorrow. The big change is that after the 
+embedded wave and cold front race through tomorrow night, 
+precipitation rapidly drops off until sometime Friday. It 
+appears there is not necessarily a strong continued surge of 
+moisture able to make it over the Sierras into Idaho. That is 
+allowing to drastically cut down on the length of headlines 
+across portions of central and eastern Idaho. On the flip side, 
+we have had to add headlines due to the amount of snow we will 
+see in a shorter timeframe and/or heavier snow now across the 
+southeast corner. The cold front itself will likely be packing a
+decent punch, with an enhanced band of rain and/or snow along 
+with a quick peak in wind gusts and maybe even isolated 
+thunderstorms. Where we see snow with the front, snow squall 
+conditions are certainly possible. 
+
+Headline-wise: We have upgraded all watches to WINTER STORM
+WARNINGS beginning this evening or closer to sunrise Wednesday.
+For the central mountains, those will now end at 5am Thursday if
+not sooner. For the higher elevations along the Montana border
+and the Big Holes, those headlines end at 11am Thursday or 
+sooner. We ADDED a WINTER WEATHER ADVISORY for the northern end
+of the Magic Valley through the Arco Desert and INL for tonight
+and tomorrow morning due to a quick, impactful burst of snow in
+conjunction to upslope into the central mountains. We also ADDED
+a WINTER STORM WATCH ABOVE 6500 FEET for tomorrow evening into
+Thursday night. This is due to snow starting with the cold 
+front sweeping through and continued moderate to heavy mountain
+snow into Thursday. We will likely need to add a WIND ADVISORY
+for downslope winds along the 84/86 corridor for tonight until
+the front passes tomorrow evening. We may need to consider
+adding higher elevations of the South Hills/Albion Mountains if
+snow amounts continue to be impactful between 6000-9000ft due to
+stronger winds. 
+
+Looking at snowfall amounts, we will tackle the areas that will
+see the LEAST amount of snow first. Because of downslope and/or
+warmer temperatures, several areas will likely end up with
+little/no accumulation to perhaps 2-3" through Thursday night.
+This includes: lower elevations of the South Hills/Albion
+Mountains and southeast highlands, Teton Valley, Challis and 
+the north end of the Pahsimeroi Valley, most of the Magic
+Valley and Snake Plain. Where we have the advisory in place from
+Shoshone through the INL, we will see up to 4" most areas with
+upslope enhancing amounts from the INL through Arco and Craters
+with 5-12" possible. For the central mountains and within the
+warning area, higher elevations will see anywhere from 10" to 2
+feet with some of the higher peaks approaching 3 feet. For the
+Wood River Valley, and upslope areas in the Lost
+River/Pahsimeroi Valleys: 8-18" with the north of end of the
+Wood River Valley closer to 24 inches. We are looking at 10-20"
+in upslope areas from the Lemhi County border through Island
+Park with potentially over 2 feet in areas leading up to the
+Montana border. In the Big Holes, amounts are down to 6-12" with
+18" along the border. For the higher elevations of the highlands
+south and southeast of the Snake Plain, we are seeing 6-16" with
+the Bear River Range potentially hitting 2ft. There will be some
+wind with this pattern, although warmer temperatures and a
+wetter snow will mitigate blowing/drifting conditions to a
+degree. 
+
+For the rest of the forecast: We will likely see lighter rain
+and/or snow returning Friday. The potential increases heading
+into Saturday as low pressure offshore swings inland. There is
+the potential for another burst of impactful across higher
+elevations. The caveat is with the pattern splitting, we will
+need to carefully watch how far it splits to better determine
+where better moisture will fall. We will not see much of a break
+Sunday before the pattern reloads with multiple waves of
+moisture moving across Idaho. We will need to see how much
+moisture makes it over the Cascades and northern Sierras, as the
+potential is there for more moderate to heavy precipitation
+trying to reach Idaho. Expect temperatures remain NEAR TO ABOVE
+AVERAGE as we ring in 2027. 
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z WEDNESDAY/...
+Issued at 1100 AM MST Tue Dec 29 2026
+
+Precipitation will reach KBYI and KSUN around 30/06z and then spread 
+eastward, expected to reach the other three terminals between 30/09z 
+and 30/11z. Conditions will degrade fairly quickly for KSUN and 
+KDIJ, where IFR to LIFR VIS is eventually forecast in snow. Models 
+are supportive of IFR VIS for periods at KIDA and KPIH, as well. As 
+southerly flow pulls in a warmer air mass, KPIH will transition to a 
+rain/snow mix and eventually rain, with models supportive of that 
+transition by 30/17z. Have handled this timeframe with a TEMPO of 
+mixed precipitation and improvement back to MVFR VIS. KBYI will 
+likely start off with mixed precip and transition to rain showers. 
+Winds will also be on the rise tomorrow, with the strongest gusts at 
+KPIH and KBYI ranging 30 to 35 kts.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 11 PM this evening to 11 AM MST 
+Wednesday for IDZ051-052.
+Winter Storm Watch from Wednesday afternoon through late 
+Thursday night for IDZ058-060-062-063.
+Winter Storm Warning from 5 AM Wednesday to 11 AM MST Thursday 
+for IDZ064.
+Winter Storm Warning from 11 PM this evening to 11 AM MST 
+Thursday for IDZ066-067.
+Winter Storm Warning from 11 PM this evening to 5 AM MST 
+Thursday for IDZ068-069-071>075.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...Cropp
