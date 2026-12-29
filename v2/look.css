@@ -388,7 +388,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit { display: flex; flex-direction: column; height: auto; padding: 12px 0 18px; }
   .summit .cap { display: contents; }
   .summit h1, .summit .base, .summit .much, .summit .which, .summit .say, .summit .x-tl, .summit .ramp, .summit .whose { position: static; width: auto; margin-inline: 18px; }
-  .summit h1 { order: 1; max-width: calc(100% - 226px); font-size: 34px; margin-block: 0; } /* clear of the two buttons beside it */
+  .summit h1 { order: 1; max-width: calc(100% - 226px); min-height: 46px; font-size: 34px; margin-block: 0; } /* clear of the two buttons beside it */
   .summit .base { order: 2; margin-top: 10px; font-size: 15px; }
   .summit .turns { order: 3; z-index: 1; margin: 12px 18px 0; }
   .summit .turns button { flex: 1 1 0; }

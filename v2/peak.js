@@ -19,6 +19,7 @@ window.PEAK = (() => {
 const PEAKS = {
   JHRV: { live: "jackson", pics: [["jackson"]] },
   CLN: { live: "altabird", stake: "Alta's stake", pics: [["alta", "Alta"], ["snowbird", "Snowbird", 0.95], ["mineral", "Mineral Basin"]] },
+  SCEC2: { live: "abasin", pics: [["abasin", "Arapahoe Basin", 0.95]] },
 };
 const VIEW = {}; // which of its pictures a page shows
 const seen = (c) => {
