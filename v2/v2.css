@@ -288,7 +288,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .trip { grid-template-columns: 62px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
   .trip .l { font-size: 13px; }
   .trip .q { font-size: 13px; }
-  .wt { grid-template-columns: 90px minmax(0, 1fr); }
+  .wt { grid-template-columns: 112px minmax(0, 1fr); }
   .wy { padding-right: 8px; }
   .wy b { font-size: 15px; }
   .wy small { font-size: 13px; }
@@ -812,8 +812,9 @@ html.on-map #main { padding: 0; margin: 0; max-width: none; }
   .a-side { flex: none; height: var(--sheet); border: 0; border-radius: 14px 14px 0 0; margin-top: -14px; z-index: 2; background: var(--bg); padding: 0 16px calc(72px + env(safe-area-inset-bottom, 0px)); transition: height .22s; }
   .grab { display: block; position: sticky; top: 0; z-index: 1; width: calc(100% + 32px); margin: 0 -16px; height: 34px; border: 0; background: var(--bg); touch-action: none; }
   .grab::after { content: ""; display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 3px; background: var(--dim); opacity: .55; }
-  .a-key { left: 8px; bottom: 22px; gap: 3px 9px; padding: 6px 9px; font-size: 13px; max-width: calc(100% - 150px); }
+  .a-key { left: 8px; bottom: 22px; gap: 3px 6px; padding: 6px 8px; font-size: 12.5px; max-width: calc(100% - 164px); }
   .a-key i { width: 12px; height: 12px; }
+  .a-key span { gap: 5px; }
   .a-see { right: 8px; bottom: 22px; }
   .a-see .z, .a-see [data-see="above"] { display: none; }
   .atlas[data-sheet="2"] :is(.a-key, .a-see) { display: none; }
@@ -931,11 +932,12 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .odd1 td b, .odd1 td span { white-space: nowrap; }
 .odd1 + .d { margin-top: 18px; }
 .odd1 { margin-bottom: 18px; }
+@media (max-width: 350px) { .tbl.odd1 :is(th, td) { padding-inline: 4px; } .tbl.odd1 :is(th, td):first-child { padding-left: 0; } .odd1 i { margin-right: 4px; } }
 .block > h3 + .chips, .block > h3 + div { margin-top: 12px; }
 /* The link to the app before this one (live.js, wasLink). */
 header .was { flex: none; margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 header #asof + .was { margin-left: 0; }
-@media (max-width: 1180px) { header #asof + .was { margin-left: auto; } }
+@media (max-width: 1240px) { header #asof + .was { margin-left: auto; } }
 @media (max-width: 350px) { header .was { font-size: 13px; } body header .bar { gap: 8px; padding-inline: 12px; } header #asks { padding-inline: 8px; font-size: 13px; } }
 /* Fifteen days by mountain: on a phone all fifteen fit, each mountain's name on a line of its own above its boxes. */
 .wet15 { grid-template-columns: minmax(96px, 1.6fr) repeat(15, minmax(38px, 1fr)); }
@@ -974,5 +976,13 @@ header #asof + .was { margin-left: 0; }
   .nowline b { flex: none; }
   .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
   .trip .q b { font-size: 12.5px; }
-  .kinds span:nth-of-type(odd) { font-size: 0; }
+  .wet15 > :not(.r) { font-size: 11px; letter-spacing: -.5px; }
 }
+@media (max-width: 400px) { .kinds span:nth-of-type(odd) { font-size: 0; } } /* .05, .15, .3 ... under the rain and snow colors */
+@media (max-width: 480px) { .wt { grid-template-columns: 90px minmax(0, 1fr); } }
+/* a tablet: two columns of a page side by side leave a day less room than a phone does */
+@media (min-width: 820px) and (max-width: 1240px) {
+  .grid15 .days s { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1240px) { .trip .q b { font-size: 15.5px; letter-spacing: -.01em; } }
+@media (min-width: 861px) and (max-width: 940px) { .trip .q b { font-size: 13px; } }

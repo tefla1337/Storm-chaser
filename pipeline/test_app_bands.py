@@ -216,6 +216,18 @@ def test_our_call_with_long_boxes_and_shares_that_miss_one():
     assert len(w["t"]) == 9 and w["so_far"][-1] == 14 and w["so_far"][4] == 7.01
 
 
+def test_the_running_count_meets_the_table_each_morning():
+    """By raw shares the picture read 4 at Alta on Dec 31 2026 where its table said 5; by half inches it could read 5 on a second morning where the table's sum is 6."""
+    at = ("2026-12-30T12:00Z", "2026-12-31T00:00Z", "2026-12-31T12:00Z", "2027-01-01T00:00Z")
+    split = [{**box(t, share), "in": x} for t, share, x in zip(at, (.152, .207, .355, .286), (2, 3, 4, 3))]
+    w, = ab.windows({"calls": [card("2026-12-31", "2027-01-01", 12., split)]})
+    assert (w["so_far"][0], w["so_far"][4], w["so_far"][8]) == (0, 5, 12) and 0 < w["so_far"][2] < 5
+    cut = ab.day_split.pieces(ab.dt.date(2027, 1, 2), ab.dt.date(2027, 1, 5), ab.dt.date(2027, 1, 1))
+    k = card("2027-01-02", "2027-01-05", 9., ab.day_split.boxes(9, cut, [x / 9 for x in (2.5, 0, 2.5, 0, 2.5, 0, 1.5, 0)]))
+    w, = ab.windows({"calls": [k]})
+    assert [w["so_far"][w["t"].index(f"{d}T12:00Z")] for d in ab.day_split.by_morning(k)] == [3, 6, 8, 9]
+
+
 def test_our_call_without_a_split_or_without_a_number():
     w, = ab.windows({"calls": [card("2026-12-31", "2026-12-31", 4., split=()), card("2027-01-02", "2027-01-02", 0.)]})
     assert w["so_far"] == [0, 1, 2, 3, 4] and w["t"][0] == "2026-12-30T12:00Z"

@@ -143,6 +143,13 @@ function line(c) {
 const look = (x) => (x.src === "ours" || x.src === "fell" ? x.src : "theirs");
 /* One morning of that line: the number every other place on the page shows for it. */
 const coming = (c, d) => line(c).find((x) => x.d === d && x.v != null);
+/* The biggest of some mornings, [{d, v}]: one, or two when they are within an inch of each other and close in size too. None when there is no such day. */
+function biggest(days) {
+  const top = Math.max(0, ...days.map((x) => x.v)),
+    near = days.filter((x) => x.v >= top - 1 && x.v >= top * 0.75);
+  return top >= 1 && near.length < 3 ? near : [];
+}
+const saidBig = (B, name) => (B.length > 1 && B[0].v !== B[1].v ? B.map((x) => `${name(x.d)}, ${g(x.v)}"`).join(", and ") : `${B.map((x) => name(x.d)).join(" and ")}, ${g(B[0].v)}"${B.length > 1 ? " each" : ""}`);
 /* One number for one model at one place. Alta and Jackson have the 15-day ensembles, member by member, with their water set to what falls there; their
    averages take the place of the ones read off Utah's chart, which counts snow another way, so every table and chart says what the violins say. */
 function oneNumber() {
@@ -731,7 +738,7 @@ function mountain(c) {
   });
   /* the top: a picture with our snowfall on it where there is one (peak.js), else the photo */
   const ground = `${depth(f)}${f.open ? `, ${g(f.open)}% open` : ""}. ${last?.in ? `${g(last.in)}" new on ${wd(last.d)}'s report.` : `Nothing new on ${wd(last.d)}'s report.`}`,
-    photo = `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${ground}</p></div>${ahead1.length ? `<div class="call"><small>Our number, by morning reports</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>`,
+    photo = `<section class="mhead"><div class="ground"><img src="assets/view-${MTN[c].pic}.webp" srcset="assets/view-${MTN[c].pic}-s.webp 1200w, assets/view-${MTN[c].pic}.webp 2400w" sizes="max(100vw, 720px)" alt="" width="2400" height="1000" style="object-position:${MTN[c].x}% 6%"><p class="in2">${ATLAS.doors(c)}</p></div><div class="in"><div><h1>${c === "SMASS" ? "Aspen Highlands" : esc(both(s))}</h1><p>${ground}</p></div>${ahead1.length ? `<div class="call"><small>Our number, by morning reports</small>${ahead1.map((k) => `<p><b>${g(stillToCome(k) ?? k.ml)}"</b><span>${stillToCome(k) == null ? "" : "more, "}${esc(k.dates.replace(/ morning reports?$/, ""))}</span></p>`).join("")}</div>` : ""}</div></section>${window.STORY?.here(c) || ""}`,
     head = window.PEAK?.top(c, photo, ground) || photo;
   return `${head}
   <section class="band tight">${head === photo ? "" : `<p class="x-doors">${ATLAS.doors(c)}</p>`}<nav class="subnav" aria-label="Mountains">${SITES.map((x) => `<a href="#${MTN[x].slug}"${x === c ? ' aria-current="page"' : ""}><b>${x === "CLN" ? "Alta" : esc(D.sites[x].name)}</b></a>`).join("")}</nav>

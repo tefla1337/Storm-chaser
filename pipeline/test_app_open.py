@@ -104,6 +104,7 @@ def test_what_fits_on_a_phone():
         "a bar over the page": ('<div style="position:fixed;top:0;left:0;background:#000"><p>Menu Menu Menu</p></div><p style="margin-top:-60px">Alta Snowbird</p>', None),
         "names collide": ('<div style="display:grid;grid-template-columns:60px 60px;font-size:20px"><b>Alta/Snowbird</b><b>Jackson</b></div>', 'words over words: "Alta/Snowbird" on "Jackson"'),
         "a box over a number": ('<p style="margin:0">9–19"</p><p style="margin:-16px 0 0;position:relative;background:#eee">6 or more</p>', 'words over words: "9–19"" on "6 or more"'),
+        "a scale's numbers": ('<div style="display:flex;font-size:13px">' + "".join(f"<span>{n}</span>" for n in (".05", ".1", ".15")) + "</div>", 'words over words: ".05" on ".1"'),
         "too wide": ('<p style="white-space:nowrap">' + "one two three " * 9 + "</p>", "slides sideways by"),
         "cut": ('<div style="overflow:hidden"><p style="white-space:nowrap">' + "one two three " * 9 + "</p></div>", "cut off at the side: one two three"),
     }

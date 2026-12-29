@@ -279,7 +279,8 @@ const fit = (d, W) => {
     for (let j = i + 1; j < all.length && all[j].box[1] < a.box[3]; j++) {
       const b = all[j];
       if (a.n === b.n || a.pinned !== b.pinned) continue; // a bar that stays put passes over the page
-      if (Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > 2.5 && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 2) over.add(`"${a.said}" on "${b.said}"`);
+      const num = /^[.+\\u2212-]?\\d/, row = a.e !== b.e && a.e.parentElement === b.e.parentElement && num.test(a.said) && num.test(b.said); // numbers side by side under a scale read as one before they overlap
+      if (Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > (row ? -1 : 2.5) && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 2) over.add(`"${a.said}" on "${b.said}"`);
     }
   });
   if (over.size) bad.push(`words over words: ${[...over].slice(0, 4).join(", ")}${over.size > 4 ? ` and ${over.size - 4} more` : ""}`);
@@ -292,7 +293,12 @@ const fit = (d, W) => {
     const f = document.body.appendChild(document.createElement("iframe")), d = () => f.contentDocument;
     f.style.cssText = "border:0;height:780px";
     for (let job; (job = jobs.shift()); ) {
-      const [W, tab] = job, bad = [], see = (what) => { const why = fit(d(), W); out.count = (out.count || 0) + 1; if (why) bad.push(`${what}${why}`); };
+      const [W, tab] = job, bad = [], see = async (what) => {
+        let why = fit(d(), W);
+        if (why) { await rest(3000); why = fit(d(), W); } // a picture still putting its names in place: only what stays counts
+        out.count = (out.count || 0) + 1;
+        if (why) bad.push(`${what}${why}`);
+      };
       note(`${tab} at ${W}`);
       f.style.width = `${W}px`;
       f.src = "about:blank"; await rest(100); f.src = AT + "#" + tab;
@@ -300,13 +306,13 @@ const fit = (d, W) => {
       else {
         await d().fonts.ready;
         await rest(1200);
-        see("");
+        await see("");
         for (const q of [".x-card .x-tab", ".turns button"]) for (const n of [...d().querySelectorAll(`#main ${q}`)].keys()) {
           const b = d().querySelectorAll(`#main ${q}`)[n];
           if (!b?.offsetParent) continue;
           b.click();
           await rest(1200);
-          see(`${b.textContent.trim().replace(/\\s+/g, " ").slice(0, 24)}: `);
+          await see(`${b.textContent.trim().replace(/\\s+/g, " ").slice(0, 24)}: `);
         }
       }
       (out[tab] ||= []).push(...new Set(bad.map((x) => `at ${W}, ${x}`)));

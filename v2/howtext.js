@@ -47,9 +47,9 @@
       ["18 days", `from the first saved file to this page. 398 changes went in by ${ON}`],
     ])}</section>
     ${band("What you're looking at", `<div class="h-screens">${[
-      ["home", "The front page", "The story of the week first, then our number for each mountain. Tall figures are always ours, or what fell. A model never gets them.", [["how-forecast", "Where the number comes from"]]],
-      ["alta", "A mountain", "Our storm total laid on the real mountain by height, with a range at each spot. Press play and it snows hour by hour.", [["how-maps", "How the picture was made"]]],
-      ["map", "Its 3D map", "The same mountain, live. It picks where to start the day and why, or turns into bare ground for scouting.", [["how-ski", "How a ski day is judged"]]],
+      ["home", "The front page", "Our number for each mountain, then the story of the week. Tall figures are always ours, or what fell. A model never gets them.", [["how-forecast", "Where the number comes from"]]],
+      ["mountain", "A mountain", "Our storm total laid on the real mountain by height, with a range at each spot. Press play and it snows hour by hour.", [["how-maps", "How the picture was made"]]],
+      ["map", "A 3D map", "Every mountain has one, live. It picks where to start the day and why, or turns into bare ground for scouting.", [["how-ski", "How a ski day is judged"]]],
       ["back", "The report card", "Every finished storm, ours beside the models, misses included.", [["how-grading", "How the scoring works"]]],
     ].map(([k, t, w, l]) => `<div><img src="assets/how-app-${k}.webp" alt="${t}, on a phone" width="585" height="1200" loading="lazy"><h3>${t}</h3><p>${w}</p>${l.map(([h, x]) => `<a class="h-door" href="#${h}">${x}</a>`).join("")}</div>`).join("")}</div>`, "panel")}
     ${band("From a satellite to a ski day", `${p("Everything on the app comes down one path. Governments and universities run the weather models. We collect them as they are posted, reason about the storm the way a good human forecaster would, publish a number, and then wait for a person at the resort to read the stake. What the stake says goes back in at the start.")}${flow(
