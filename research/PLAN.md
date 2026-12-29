@@ -5464,22 +5464,24 @@ A redraw takes every mountain's days of a week together. **Printed beside, decid
 Code: `research/ski_hours.py`.
 
 ## 83. Should a ski day's word take its gusts from 9 am to 1 pm? (rules fixed Dec 28 2026, before any gust of those hours was set beside a reading or a rating)
-**Why.** Aybars usually skis about 9 to 1 (Dec 25). The app's word for a day takes the strongest gust from 5 am to 5 pm (`pipeline/app_days.py`), and §82 found that on a quarter of the days a Colorado summit gusted to 35 mph, it stayed under that from 9 to 1. **Gate:** which hours the gust in the day's word comes from. The lines (30, 35 and 45 mph), the cold, the light and the snow stay as they are; no snow amount, GO or WATCH moves. Any change needs Aybars's yes.
+**Why.** Aybars usually skis about 9 to 1 (Dec 25). The app's word for a day takes the strongest gust from 5 am to 5 pm (`pipeline/app_days.py`), and §82 found that on a quarter of the days a Colorado summit gusted to 35 mph, it stayed under that from 9 to 1. **Gate:** which hours the gust in the day's word comes from. The lines (30, 35 and 45 mph), the cold, the light and the snow stay as they are; no snow amount, GO or WATCH moves. Any change needs Aybars's yes. The lines on lifts that may be held and on what to ski would keep the whole day's gust, and a windier afternoon would be said beside the word.
 
 **Already seen, so not blind.** Every rating used here was read with the whole-day word in §54, its days named one by one. The stations' gusts were counted in §82. Not seen: any forecast gust for 9 to 1, or a word made from one.
 
 **Two arms, both NBM's hourly gust at the app's own forecast points, from the 06z run of the day** (11 pm the evening before): *whole*, the most of the hours 5 am to 5 pm; *his*, the most of 9, 10, 11 am, noon and 1 pm. The live page takes the NWS grid's, which is not archived but is given by the hour.
 
-1. **Does it know his hours better?** The six Colorado summits of §53, December to March, winters 2020-21 to 2025-26, every third day counted from Dec 1 of each winter. Truth: the station's strongest gust from 9 to 1, by §82's cleaning, all five hours in hand. Of two days at the same mountain whose measured gusts differ by 5 mph or more, how often the arm puts the windier one higher (a tie counts half); the mean of the mountains with 60 days or more. Whole weeks are redrawn, all mountains together (300 draws, seed 83).
+1. **Does it know his hours better?** The six Colorado summits of §53, December to March, winters 2020-21 to 2025-26, every third day counted from Dec 1 of each winter. Truth: the station's strongest gust from 9 to 1, by §82's cleaning, all five hours in hand. Of two days at the same mountain whose measured gusts differ by 5 mph or more, how often the arm puts the windier one higher (a tie counts half); the mean of the mountains with 60 days or more, Snowmass and Highlands first averaged as one, since they share a forecast point. Whole weeks are redrawn, all mountains together (300 draws, seed 83).
 2. **Do the words get worse?** §54's two readings, days, ratings, code and measure, with each arm's gust in the word, everything else the same: how often the better day has the better word. Redrawn as there.
 
 | Outcome | What it needs | What follows |
 |---|---|---|
-| **Goes to Aybars as better** | In 1 *his* beats *whole*, in 95% of redraws. In 2 it loses no more than 1 point in either reading | A card with a before and after |
-| **Goes to him as a matter of taste** | In 1 *his* is no lower, but not in 95%; 2 as above | The same card, saying the record can't tell them apart |
+| **Goes to Aybars as better** | In 1 *his* beats a coin (50%) and beats *whole*, each in 95% of redraws. In 2 it loses no more than 2 points on the days with an account | A card with a before and after |
+| **Goes to him as a matter of taste** | In 1 *his* beats a coin in 95% and is no lower than *whole*, but not in 95%; 2 as above | The same card, saying the record can't tell them apart |
 | **Dropped** | Anything else | The hours stay |
 
-**Printed beside, deciding nothing:** each mountain; how many past days change their word, up and down, each with an account by name; Aybars's own days; days whose word gets better though the afternoon gusts 45 or more.
+**Printed beside, deciding nothing:** each mountain; how many past days change their word, up and down, each with an account by name; Aybars's own days; days whose word gets better though NBM has 45 or more from 2 to 5 pm; the fresh days' reading, which speaks of the snow alone and so can hardly judge wind; the days lost to a missing hour.
 
 **Weak spots, known now.** *His* is sure to give the kinder word or the same one, never a harsher, so a day that turns wild at 2 pm reads better: if it goes live, the reasons still have to say so. Wind before 9 can keep lifts shut at opening, which this can't see. Summit gusts and a forecast at the app's point are different heights, so only the order of days is asked, not whether 35 is 35. Most ratings are of whole days, by others or by Claude's reading of them. A gain in 1 is nearly built in, since *his* is asked about its own hours; what is not is that an hourly forecast is good enough to show it.
+Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
+**Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.

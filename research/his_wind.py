@@ -27,7 +27,7 @@ import top_wind_winters as w  # noqa: E402
 UTC, MT, H, D1, MPH = dt.timezone.utc, al.MT, dt.timedelta(hours=1), dt.timedelta(1), 2.23694
 WHOLE, HIS = range(5, 18), range(9, 14)
 SITE = {"winterpark": "CABTP", "copper": "CO070", "abasin": "SCEC2", "steamboat": "STORM", "snowmass": "SMASS", "highlands": "SMASS"}
-APART, DAYS, DRAWS, SEED, SURE, LOSS = 5, 60, 300, 83, 0.95, 0.01
+APART, DAYS, DRAWS, SEED, SURE, LOSS = 5, 60, 300, 83, 0.95, 0.02
 
 
 def at(d, h):
@@ -77,6 +77,10 @@ def arms(gusts, site, d):
     return max(v.values()), max(v[h] for h in HIS)
 
 
+def later(gusts, site, d):
+    return round(max(gusts[f"{d} {h}"][site] * MPH for h in range(14, 18)))
+
+
 def summits(out, gusts):
     """{mountain: [(day, whole, his, measured 9 to 1)]}"""
     rows, got = w.stations(out / "stations.csv.gz") | w.stations(out / "stations3.csv.gz"), {}
@@ -102,7 +106,11 @@ def order(rows, arm):
 
 
 def mean(got, arm):
-    return st.mean(x for x in (order(v, arm) for v in got.values()) if x is not None)
+    by = collections.defaultdict(list)                        # by forecast point: Snowmass and Highlands share one
+    for k, v in got.items():
+        if (x := order(v, arm)) is not None:
+            by[SITE[k]].append(x)
+    return st.mean(st.mean(x) for x in by.values())
 
 
 def first(got):
@@ -111,16 +119,18 @@ def first(got):
     for k, v in got.items():
         for r in v:
             weeks[r[0] - dt.timedelta(r[0].weekday())].append((k, r))
-    rng, names, diff = random.Random(SEED), sorted(weeks), []
+    rng, names, diff, coin = random.Random(SEED), sorted(weeks), [], []
     for _ in range(DRAWS):
         s = collections.defaultdict(list)
         for n in rng.choices(names, k=len(names)):
             for k, r in weeks[n]:
                 s[k].append(r)
-        diff.append(mean(s, 2) - mean(s, 1))
+        his = mean(s, 2)
+        coin.append(his > .5)
+        diff.append(his - mean(s, 1))
     diff.sort()
     whole, his = mean(got, 1), mean(got, 2)
-    return whole, his, diff[int(.05 * DRAWS)], diff[int(.95 * DRAWS) - 1], sum(x > 0 for x in diff) / DRAWS
+    return whole, his, diff[int(.05 * DRAWS)], diff[int(.95 * DRAWS) - 1], sum(x > 0 for x in diff) / DRAWS, st.mean(coin)
 
 
 def word(site, d, snow, cache, account, gust):
@@ -142,8 +152,9 @@ def second(gusts, work, cache):
             snow = look(r["site"], r["day"], r.get("snow_report_in")), look(r["site"], r["day"] - D1)
             x = a and [word(r["site"], r["day"], snow, cache, name == "account", g) for g in a]
             if x and all(x):
-                got.append(r | {"whole": x[0][0], "his": x[1][0], "gusts": a})
+                got.append(r | {"whole": x[0][0], "his": x[1][0], "gusts": a, "later": later(gusts, r["site"], r["day"])})
         out[name] = got
+        print(f"   {name}: {len(days) - len(got)} of {len(days)} days left out for a missing hour or record")
     return out
 
 
@@ -164,25 +175,26 @@ def main():
         return None
     if what != "read" or "--reviewed" not in sys.argv:
         raise SystemExit("read needs --reviewed")
-    whole, his, lo, hi, sure = first(got)
-    print(f"1. windier day called higher: whole {whole:.3f}, his {his:.3f}, his less whole {his - whole:+.3f} ({lo:+.3f} to {hi:+.3f}), above 0 in {sure:.1%} of redraws")
+    whole, his, lo, hi, sure, coin = first(got)
+    print(f"1. windier day called higher: whole {whole:.3f}, his {his:.3f}, his less whole {his - whole:+.3f} ({lo:+.3f} to {hi:+.3f}), above 0 in {sure:.1%} of redraws; his over a coin in {coin:.1%}")
     for k, v in got.items():
         print(f"   {k:11}{len(v):4} days  whole {order(v, 1):.3f}  his {order(v, 2):.3f}")
     loss = []
     for name, x in second(gusts, work, pathlib.Path(sys.argv[4])).items():
         key = lambda arm: lambda g: dw.RANK[g[arm]]  # noqa: E731
         a, b, d = dw.spread(x, key("his"), key("whole"))
-        loss.append(d[0])
+        if name == "account":
+            loss.append(d[0])
         up, down = ([g for g in x if (dw.RANK[g["his"]] - dw.RANK[g["whole"]]) * s > 0] for s in (1, -1))
         print(f"2. {name}: {len(x)} days  his {a[0]:.3f}  whole {b[0]:.3f}  difference {d[0]:+.3f} ({d[1]:+.3f} to {d[2]:+.3f}); word up on {len(up)}, down on {len(down)}; "
-              f"up though 45+ later {sum(g['gusts'][0] >= 45 for g in up)}")
+              f"up though 45+ later {sum(g['later'] >= 45 for g in up)}")
         print("   average rating by word:", {arm: {k: (len(v), round(st.mean(v), 1)) for k in dw.RANK if (v := [g["rating"] for g in x if g[arm] == k])} for arm in ("whole", "his")})
         if name == "account":
             for g in up + down:
                 print(f"   {g['day']} {g['site']} rated {g['rating']:g}{' (Aybars)' if g['aybars'] == '1' else ''}: {g['whole']} to {g['his']}, gusts {g['gusts'][0]:.0f} and {g['gusts'][1]:.0f}")
             own = [g for g in x if g["aybars"] == "1"]
             print(f"   his own {len(own)} days: his {dw.right(own, key('his')):.2f}, whole {dw.right(own, key('whole')):.2f}")
-    ok = min(loss) >= -LOSS
+    ok = min(loss) >= -LOSS and coin >= SURE
     print("READING:", "Goes to Aybars as better" if ok and his > whole and sure >= SURE else "Goes to him as a matter of taste" if ok and his >= whole else "Dropped")
     return None
 
