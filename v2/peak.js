@@ -4,7 +4,7 @@
                                      blue is how much color the ground may take: 0 on the valley floor in front, which is made up
    assets/peak/<name>-cloudy.webp    the same view on a gray day, for the storm while it plays; its alpha is how near the ground is
    assets/peak/<name>-t.webp         a small one for the button, where a page has several pictures
-   assets/peak/<name>.json           what never changes: the named areas with their spots and shares of the stake's snow, the three a phone keeps on the picture (few), the largest share (most), the
+   assets/peak/<name>.json           what never changes: the named areas with their spots and shares of the stake's snow, the three a phone keeps on the picture (few), the base areas it leaves out (below), the largest share (most), the
                                      lifts' lines (of: whose it is, for a neighbor's), which way the picture looks, how much to lift the gray one, and the rise with height it was made with (rise)
                                      "-s" is a phone's size
    The numbers are data/bands.json's: our call for each storm, every 6 hours, its likely range and the wind up top (pipeline/app_bands.py), made with every update. The live 3D map
@@ -469,7 +469,7 @@ function fill(box, P, L, info, B) {
   box.querySelector(".view").insertAdjacentHTML("beforeend", info.areas.map((a) => spot("p", info.few.includes(a[0]) ? " few" : "", a)).join(""));
   box.querySelector(".cap").insertAdjacentHTML(
     "beforeend",
-    `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>
+    `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>${info.below ? `<ul class="below">${info.below.map(([n, share]) => `<li data-share="${share}"><b></b><span>${esc(n)}<small>out of the picture</small></span></li>`).join("")}</ul>` : ""}
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
   <p class="say" aria-live="off"></p><ul class="others">${info.areas.map((a) => spot("li", info.few.includes(a[0]) ? " few" : "", a)).join("")}</ul>`,
   );
@@ -826,7 +826,7 @@ function play(box, c, P, L, info, drawing, B) {
     much = box.querySelector(".much"),
     say = box.querySelector(".say"),
     ramp = box.querySelector(".mapkey .ramp"),
-    spots = [...box.querySelectorAll(".spot")],
+    spots = [...box.querySelectorAll(".spot, .below li")],
     picks = [...box.querySelectorAll(".which button")],
     still = matchMedia("(prefers-reduced-motion: reduce)").matches,
     fall = flakes(box.querySelector(".flakes"));

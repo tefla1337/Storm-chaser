@@ -310,6 +310,14 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .ramp i { min-width: 40px; width: auto; padding: 0 7px; height: 22px; border-radius: 0; display: grid; place-items: center; font: 700 13px/1 var(--face); white-space: nowrap; }
 .summit .ramp i:first-child { border-radius: 3px 0 0 3px; }
 .summit .ramp i:last-child { border-radius: 0 3px 3px 0; }
+/* the snow at a base area that is out of the picture */
+.summit .below { list-style: none; margin: 14px 0 0; padding: 0; }
+.summit .below li { display: flex; align-items: center; gap: 10px; }
+.summit .below li + li { margin-top: 6px; }
+.summit .below b { font-size: 24px; line-height: 1; }
+.summit .below span { font-size: 16px; line-height: 1.2; }
+.summit .below small { display: block; font-size: 14px; color: var(--dim); }
+.summit.quiet .below { display: none; }
 .summit .say { margin: 18px 0 0; max-width: 21em; font-size: 16px; line-height: 1.4; color: var(--dim); min-height: 5.6em; }
 .summit .say b { display: block; color: var(--ink); font-size: 18px; }
 @media (max-width: 1250px) {
@@ -434,6 +442,8 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .which svg { width: 9px; height: 9px; padding: 5px; }
   .summit .which span { grid-column: 1 / -1; white-space: nowrap; }
   .summit .which i { display: none; }
+  .summit .below { order: 9; margin: 14px 18px 0; }
+  .summit .below small { display: inline; margin-left: 6px; }
   .summit .say { order: 8; max-width: none; min-height: 3em; margin-top: 16px; }
   .summit .to3d { position: absolute; top: 12px; right: 18px; left: auto; width: auto; margin: 0; z-index: 6; }
   .summit .to3d svg { display: none; }
@@ -442,7 +452,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit.waiting .to3d p, .summit.lost .to3d p { display: block; }
   .summit .live { inset: auto 0; margin: 0; }
   .summit.open .cap { visibility: visible; opacity: 1; }
-  .summit.open .x-tl, .summit.open .ramp, .summit.open .whose, .summit.open .say, .summit.open .others, .summit.open .which { opacity: 0; visibility: hidden; }
+  .summit.open .below, .summit.open .x-tl, .summit.open .ramp, .summit.open .whose, .summit.open .say, .summit.open .others, .summit.open .which { opacity: 0; visibility: hidden; }
   .summit .over { display: none; }
 }
 
@@ -465,6 +475,10 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .much b { font-size: 60px; line-height: .85; }
   .summit .much span { display: block; font-size: 16px; margin: 8px 0 0; }
   .summit .much small { display: block; font-size: 14px; max-width: 130px; margin: 0; }
+  .summit .below { margin-top: 8px; }
+  .summit .below b { font-size: 20px; }
+  .summit .below span { font-size: 14px; }
+  .summit .below small { font-size: 12.5px; }
   .summit .to3d { top: 10px; right: max(16px, env(safe-area-inset-right)); }
   .summit .to3d svg { display: none; }
   .summit .to3d button { min-height: 44px; padding: 0 11px; font-size: 14.5px; }
