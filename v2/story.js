@@ -315,8 +315,9 @@ function guessed(now) {
 const decideWord = (x) => {
   const m = (x.decide || "").match(/(\d{1,2})\/(\d{1,2})(.*)$/),
     d = m && nearYear(`${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`),
-    rest = m ? m[3].replace(/[.]$/, "") : "";
-  return !m ? x.decide || "" : d === D.today ? `Decide today${rest}` : d === plus(D.today, 1) ? `Decide tomorrow${rest}` : `Decide by ${wd(d)} ${md(d)}${rest}`;
+    rest = m ? m[3].replace(/[.]$/, "") : "",
+    now = OLD ? asOf() : mtDay(new Date().toISOString()); // by the reader's own day: a page opened after midnight can be from the evening before
+  return !m ? x.decide || "" : d === now ? `Decide today${rest}` : d === plus(now, 1) ? `Decide tomorrow${rest}` : `Decide ${/^ by\b/.test(rest) ? "" : "by "}${wd(d)} ${md(d)}${rest}`;
 };
 const daysFrom = (a, b) => {
   const out = [];
