@@ -1,0 +1,117 @@
+FXUS65 KSLC 290036
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+536 PM MST Mon Dec 28 2026
+
+.KEY MESSAGES, Issued 1104 AM MST Mon Dec 28 2026...
+
+
+- After a quiet period through Tuesday, southwesterly flow will
+  increase Wednesday through Friday as a Pacific system
+  strengthens. This will result in breezy to windy conditions
+  across western valleys, with southerly gusts in the 30 to 45 
+  mph range.
+
+- Valley rain and accumulating mountain snow is increasingly
+  likely Wednesday into the weekend, with snow levels starting to
+  drop by Saturday. Guidance supports potential for fairly
+  substantial mountain snow, though uncertainty is still noted at
+  this time.
+
+&&
+
+.DISCUSSION, Issued 1104 AM MST Mon Dec 28 2026...
+A mid level ridge axis centered across the forecast
+area late this morning is resulting in dry and stable conditions.
+Limited mixing will result in temporary inversions across prone
+northern and eastern valleys this afternoon, while higher
+elevations and well mixed locations will see temperatures trend
+several degrees warmer. These stable conditions will be temporary,
+as this ridge axis shifts east overnight, allowing for an increase
+in southerly flow aloft Tuesday. A weak wave embedded within this
+flow will result in a small chance of showers mainly across 
+southwest Utah Tuesday afternoon with snow levels rising to around
+5 kft. Little to no accumulation is expected should these showers
+materialize. 
+
+A mild, enhanced southwesterly flow will become established 
+during the Wednesday/Thursday timeframe across the forecast area, 
+as a broad longwave trough becomes established just off the 
+Pacific Northwest coast, and a landfalling AR impacts much of 
+northern and central CA. Much of the moisture associated with this
+AR will be blocked from penetrating inland by the Sierra-Nevada 
+range, leaving the majority of the forecast area within a rain 
+shadow. The exception will be portions of northern Utah, which 
+will reside in closer proximity to the upper jet along with 
+embedded shortwaves ejecting from the upstream trough. This will 
+result in periods of precipitation predominantly north of I-80 
+beginning Wednesday, but more likely Thursday. Lingering low 
+level cold air may allow for some valley snow north of I-80 
+earlier Wednesday, however snow levels will quickly rise near or 
+above 6000 feet by afternoon, and remain elevated through at least
+Thursday. 
+
+As this flow becomes established across the forecast area
+Wednesday through Thursday, 700mb flow at or above 40 kts will 
+result in windy conditions across most westerly valleys and help 
+to scour out any remaining cold pools. Gusts may locally exceed 45
+mph in favored locations, however at this point areal coverage of
+gusts meeting the advisory threshold (>= 45 mph for 3+ hours 
+across lower elevations) looks marginal. While western valleys 
+should mix out, eastern valleys may retain their cold pools 
+through Wednesday, and potentially through Thursday, resulting in
+colder temperatures and the potential for p-type issues should 
+precipitation spread this far east.
+
+The upstream trough is forecast to slowly eject inland and through
+the southern Great Basin/Desert Southwest late Friday through 
+Saturday. Some question remains regarding the track and evolution
+of this trough as it moves through the region, with the majority
+of guidance still maintaining a closed circulation crossing
+Arizona or potentially southern Utah. While widespread valley
+rain/mountain snow will impact southern Utah during this
+timeframe, the northern extent of precipitation into central and
+northern Utah is much more uncertain, and will likely be tied to a
+weaker mid level trough passage. Additionally, a more northern 
+track of the upper low would result in more substantial 
+precipitation across southern Utah late Friday night/early 
+Saturday, and could result in rises on area streams/washes. Still
+a few days out, so details should come into better focus as we
+move through the week.
+
+
+
+&&
+
+.AVIATION...
+KSLC...Light northwesterly winds will remain in place over the KSLC 
+terminal through around 02Z before reverting back to a persistent 
+southerly flow. South winds are expected to remain in place through 
+the duration of the TAF period. Otherwise, expect BKN high level 
+cloud cover through the overnight hours, with CIGs lowering to 
+around 10kft AGL around 18Z Tuesday.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will be 
+maintained across Utah and southwest Wyoming through the valid TAF 
+period under high level cloud cover. SCT to BKN high level clouds 
+remain in place through the overnight hours, with CIGs lowering to 
+around 10kft AGL on Tuesday. Light terrain driven flows are expected 
+across the area overnight, with a more predominant southerly flow 
+prevailing through Tuesday.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...None.
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
