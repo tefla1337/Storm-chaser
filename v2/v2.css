@@ -975,11 +975,13 @@ header #asof + .was { margin-left: 0; }
   .nowline b { flex: none; }
   .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
   .trip .q b { font-size: 12.5px; }
-  .kinds span:nth-of-type(odd) { font-size: 0; }
+  .wet15 > :not(.r) { font-size: 11px; letter-spacing: -.5px; }
 }
+@media (max-width: 400px) { .kinds span:nth-of-type(odd) { font-size: 0; } } /* .05, .15, .3 ... under the rain and snow colors */
 @media (max-width: 480px) { .wt { grid-template-columns: 90px minmax(0, 1fr); } }
 /* a tablet: two columns of a page side by side leave a day less room than a phone does */
 @media (min-width: 820px) and (max-width: 1240px) {
   .grid15 .days s { display: none; }
-  .trip .q b { font-size: 15.5px; letter-spacing: -.01em; }
 }
+@media (min-width: 861px) and (max-width: 1240px) { .trip .q b { font-size: 15.5px; letter-spacing: -.01em; } }
+@media (min-width: 861px) and (max-width: 940px) { .trip .q b { font-size: 13px; } }
