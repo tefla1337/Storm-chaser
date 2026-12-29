@@ -122,7 +122,7 @@ const HOWFLOWS = (() => {
         ]],
         ["Run once", [
           ["run", "Open the winters", "one read", "One run, no tuning. If we want to try something else after seeing it, that's a new test on winters that haven't been used."],
-          ["block", "Shuffle the storms", "10,000 redraws, 10-day blocks", "Forecasts a day apart are mostly the same forecast. So whole ten-day stretches are drawn at random, 10,000 times, and the middle 95% of the answers is the range. A few tests used 90 or 99%, and say so. That stops one long storm from voting ten times."],
+          ["block", "Shuffle the storms", "10,000 redraws, 10-day blocks", "Forecasts a day apart are mostly the same forecast. So whole ten-day stretches are drawn at random, 10,000 times, and the middle 95% of the answers is the range. A few tests used a different one, and say so. That stops one long storm from voting ten times."],
         ]],
         ["Does it pass", [
           ["zero", "Clear of no difference?", "usually a 95% range", "If the range includes zero, luck could have done it.", "ask"],
@@ -156,7 +156,7 @@ const HOWFLOWS = (() => {
           ["rock", "Rock in 3D", "105 squares, 5 maps", "A height map holds one height per spot, so it can't draw an overhang. On these squares the rock is built from the laser points themselves. Copper's and A-Basin's scans are too thin for it."],
         ]],
         ["Snowed on", [
-          ["snow", "Lay the snowpack", "light12.py, one set per depth", "Small hollows and bumps fill in more as it gets deeper, and less stays put the steeper it gets. Fitted to a NASA scan of Snowbird and checked at Cameron Pass."],
+          ["snow", "Lay the snowpack", "light11.py, light12.py, by depth", "Small hollows and bumps fill in more as it gets deeper, and less stays put the steeper it gets. Fitted to a NASA scan of Snowbird and checked at Cameron Pass."],
           ["sun", "Sun and shade", "8 am to 3 pm, by the hour", "The real sun for the date over half-meter ground, with every tree throwing its shadow. There's an overcast version too, and the forecast picks which one you see."],
           ["names", "Runs, lifts, local names", "1,228 + 101 + 55", "Runs from the resorts' trail maps, slid up to 15 m off a cliff if a line crossed one. The 55 spots are placed by video, photo and laser points."],
         ]],
