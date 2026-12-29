@@ -158,6 +158,9 @@ item when it's done (CLAUDE.md, "One home per fact").
       then copy `archive700.json` from that branch to `cases/` and rebuild the index.
 
 ## When it comes up
+- [ ] **After the new app's launch (Dec 28 2026), with the next change to the storm maps' areas:** give Snowbird's high Baldy runs an area of their own
+      with its own snowfall numbers (branch `storm-maps`, `make/areas.py` and `make/blues.py`). Today West Baldy and Fields of Glory are counted under
+      "Peruvian", and Thanks for the Memories is in no area, so the maps name neither. Aybars missed the name on the Snowbird picture, Dec 28.
 - [ ] **Once Copper, Winter Park or A-Basin has had ten mornings of 6" or more since Dec 23 2026 (look Feb 15 and Apr 1):** which lifts opened late, from our hourly log (branch `summit-wind`, `lifts/`), set beside the GO-day page's "could be on hold" and "may open late", by `research/PLAN.md` §68's words. Jackson the same.
 - [ ] **Snowbird's late lifts (look Feb 15 and Apr 1):** on every morning since Dec 24 2026 with 6" or more on Alta's report, when Mineral Basin, Baldy, Peruvian, the Tram, Gadzoom and Gad 2 opened (the same log), against the updates' sentence. Mineral Basin on time on half or more of at least six windy ones: take the sentence out and tell Aybars.
 - [ ] Terrain notes: verify the `sites/` notes on real storm days (resort Instagram at EXECUTE). Open: how often
