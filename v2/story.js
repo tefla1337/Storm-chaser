@@ -264,7 +264,6 @@ function chapters() {
     const a = mtDay(c.from),
       b = mtDay(c.to - 6 * HOUR);
     c.name = c.fell ? "This morning" : c.hangs ? "What it hangs on" : c.still ? "The setup" : a >= b ? (a === D.today ? "Today" : wdl(a)) : `${a === D.today ? "Today" : wd(a)} to ${wd(b)}`;
-    c.map = mapFor(c);
   });
   return C;
 }
@@ -573,7 +572,13 @@ function whyStorm(s) {
   };
   return states(s).flatMap((r) => whyOf(r).filter(about).slice(0, 2)).slice(0, 4);
 }
-const bullet = (b) => `<p class="x-why"><b>${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
+/* a bullet out of a state's Why has left its heading behind: when its opening names no place there, the place goes in front */
+const PLACES_IN = { utah: /\b(?:Alta|Snowbird|Utah|Wasatch|Cottonwoods?|Salt Lake)\b/, wyoming: /\b(?:Jackson|Tetons?|Wyoming|Rendezvous|Riverton)\b/, colorado: /\b(?:Colorado|Steamboat|Winter Park|Copper|A-Basin|Arapahoe|Highlands|Snowmass|Aspen|I-70|Boulder|Grand Junction|Park Range|Divide)\b/ };
+const bullet = (b) => {
+  const near = `${b.lead} ${sentence(b.rest)[0]}`,
+    place = PLACES_IN[b.r] && !PLACES_IN[b.r].test(near) && !/^(?:Confidence|What would change it)/.test(b.lead) ? { utah: "Alta/Snowbird", wyoming: "Jackson", colorado: "Colorado" }[b.r] : "";
+  return `<p class="x-why"><b>${place ? `${place}: ` : ""}${inline(b.lead)}</b> ${inline(cap(b.rest))}</p>`;
+};
 /* ---- which map and which charts a card gets. An update can name them (overview.story: "show"); if it doesn't, or what it names has nothing to draw, they are picked from the forecast itself,
    for whatever storm it is (Aybars, Dec 28 2026: "I don't want to be just optimizing this for today's forecast, but for all future forecasts"). ---- */
 /* the maps beside the cards: the name an update writes, the layer it draws */
@@ -726,6 +731,7 @@ function supports(k, words) {
 let DECK = [];
 function deckHtml(C) {
   TOLD = C;
+  C.forEach((c) => (c.map = mapFor(c)));
   DECK = cards(C);
   DECK.forEach((k) => (k.alone = !k.hangs && !DECK.some((x) => x !== k && x.hangs && x.storm === k.storm))); // the violin goes with what the storm hangs on, or here when there is no such card
   return `<div class="x-parts x-deck"><div class="x-phead"><h2>How it plays out</h2>${C.every((c) => c.mute) ? "" : `<button type="button" class="x-all">${ICON}<span>Play it all</span></button>`}</div>
@@ -752,7 +758,7 @@ function toCard(n) {
     tabs = els.slice(0, n).reduce((t, e) => t + e.querySelector(".x-tab").offsetHeight - 10, 0),
     deck = els[0].getBoundingClientRect().top + scrollY,
     map = $(".x-beside"),
-    y = innerWidth > 1000 ? Math.max(map.getBoundingClientRect().top + scrollY - 70, deck + tabs - innerHeight * 0.4) : deck + tabs - map.offsetHeight - 8;
+    y = innerWidth > 1000 ? Math.max(map.getBoundingClientRect().top + scrollY - 70, deck + tabs - innerHeight * 0.4) : deck + tabs - map.offsetHeight - 24;
   scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 /* open one card, close the others */
@@ -805,12 +811,15 @@ function wireParts(C, show, speed = 9) {
   const play = (i, on = false) => {
     clearTimeout(CLOCK.wait);
     if (CLOCK.timer) stopClock();
+    const card = els[i].closest(".x-card"),
+      turned = card && !card.classList.contains("open");
     light(i);
     nextUp.hidden = true;
     els.forEach((e, j) => e.classList.toggle("playing", i === j));
     /* the whole map in sight: near the end of the story it has slid up under the header */
     const up = $(".x-stick").getBoundingClientRect().top - 70;
     if (up < -4 && innerWidth > 1000) scrollBy({ top: up, behavior: calm ? "auto" : "smooth" });
+    else if (chain && turned) toCard(+card.dataset.n);
     else if (chain && innerWidth <= 1000) (els[i].style.scrollMarginTop = `${$(".x-beside").offsetHeight + 6}px`), els[i].scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // the words being played stay under the map
     const c = C[i];
     if (!on || CLOCK.t >= c.to - HOUR || CLOCK.t < c.from) setClock(c.from, "part");
@@ -941,10 +950,10 @@ function storyStart() {
       (F) => F.every((f) => f.run === D.lows.run),
       () => false,
     ));
-  const show = (c, was, sure = false) => {
+  const show = (c, sure = false) => {
     part = c;
     const two = !!(c.pair && D.lows && sure);
-    if (c.pair && D.lows && !sure) ready().then((ok) => ok && part === c && cv.isConnected && (show(c, was, true), setClock(CLOCK.t)));
+    if (c.pair && D.lows && !sure) ready().then((ok) => ok && part === c && cv.isConnected && (show(c, true), setClock(CLOCK.t)));
     solo.hidden = two;
     duo.hidden = !two;
     if (two) pair();

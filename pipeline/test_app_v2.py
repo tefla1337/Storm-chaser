@@ -220,7 +220,7 @@ def test_each_part_of_the_story_plays_its_own_days():
       const D = { today: "2026-12-28", made: "2026-12-28T22:03Z", sites: {}, overview: JSON.parse(process.argv[1]) }, markdown = String, OLD = null, SITES = [];
       const day = (s) => new Date(`${s}T12:00`), wd = (s) => day(s).toLocaleDateString("en-US", { weekday: "short" });
       const mtHour = (t) => +new Date(t).toLocaleString("en-US", { timeZone: "America/Denver", hour: "numeric", hourCycle: "h23" });
-      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
+      """ + re.search(r"const mtDay = .*?(?=,\n)", a)[0] + ";\n" + cut(a, "const plus = ", "\n};") + "\n};\n" + cut(a, "const sentence = ", "\n};") + "\n};\n" + story.replace('"use strict";', "") + """
       CLOCK.min = Date.parse(D.made); CLOCK.max = at5("2027-01-04");
       const at = (t) => new Date(t).toISOString().slice(0, 13);
       console.log(JSON.stringify(chapters().map((c) => (c.mute ? null : [c.name, at(c.from), at(c.to)]))));"""
@@ -231,11 +231,44 @@ def test_each_part_of_the_story_plays_its_own_days():
         ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Thu", "2026-12-30T12", "2027-01-01T12"], ["Sat to Sun", "2027-01-02T12", "2027-01-04T12"], None]
     # an update without them: read out of the words, where a possessive ("Monday's 5 inches") names no day to play
     assert run({"overall": "Quiet Tuesday, and Monday's 5 inches are still soft.\n\nA ridge slides east.\n\nSnow from Wednesday to New Year's morning.\n\nMore on Saturday, January 2.\n\nThat's all."}) == [
-        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["What it hangs on", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+        ["Tuesday", "2026-12-29T12", "2026-12-30T12"], ["The setup", "2026-12-29T00", "2026-12-31T12"], ["Wed to Fri", "2026-12-30T12", "2027-01-02T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"], None]
+    # what a storm comes down to is a part of its own, with what each model does, and stops where our own number starts
+    assert run({"overall": "The cold one is Saturday, and it comes down to whether the trough holds together. The European does. The American opens it. I have 13 inches."}) == [
+        ["What it hangs on", "2027-01-01T00", "2027-01-03T12"], ["Saturday", "2027-01-02T12", "2027-01-03T12"]]
     # out of order, a weekday beside its own date, yesterday's name, and the turn of the year
     assert run({"overall": "The big one is Saturday.\n\nBefore that, a little Wednesday.\n\nSunday dropped 3 inches.\n\nThen by Monday morning, January 4, it clears."}) == [
         ["Saturday", "2027-01-02T12", "2027-01-03T12"], ["Wednesday", "2026-12-30T12", "2026-12-31T12"], None, None]    # Jan 4 is past the end of our own numbers here
     assert run({"overall": "Snow Saturday night into Sunday."}) == [["Sat to Sun", "2027-01-02T12", "2027-01-04T12"]]                            # yesterday's name, but beside the day before it
+
+
+def test_the_maps_and_charts_of_a_card_come_from_the_forecast():
+    """Where the two models part over a low, on made-up runs: the half day, the way they part, and nothing when they agree (v2/story.js, "which map and which charts a card gets")."""
+    if not shutil.which("node"):
+        return
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    code = """const HOUR = 36e5, D = {}, STORMS = [], firstMorning = () => "2026-12-29", stormIn = () => null;
+      """ + s[s.index("const MAPS = "):s.index("/* each model's own average for a storm")] + s[s.index("const COMPASS = "):s.index("function lowsFig")] + """
+      const t0 = Date.parse("2026-12-28T12:00Z"), n = (k, x) => Array(k).fill(x);
+      const at = (eu, am) => { D.lows = { run: "2026-12-28T12:00Z", hours: [96, 108, 120], models: { European: { n: 10, at: eu }, American: { n: 10, at: am } } };
+        const i = lowAt(t0, t0 + 200 * HOUR); return i < 0 ? null : [i, lowApart(i)[1][0][0], Math.round(100 * lowApart(i)[0])]; };
+      const N = [-111, 44, 50], S = [-111, 34, 50], W = [-120, 40, 50], E = [-104, 40, 50], none = n(10, null);
+      console.log(JSON.stringify([
+        at([none, n(10, N), n(10, N)], [none, n(10, S), n(10, S)]), at([none, none, n(10, W)], [none, none, n(10, E)]), at([none, n(10, N), n(10, N)], [none, n(10, N), n(10, N)]),
+        at([none, [...n(1, N), ...n(9, null)], none], [none, [...n(1, S), ...n(9, null)], none]), at([none, none, n(10, N)], [none, none, [...n(5, N), ...n(5, null)]]),
+        lowAt(t0, t0 + 10 * HOUR), whereLow([-111.5, 40.5]), whereLow([-112.5, 36]), whereLow([-104, 40.5]), whereLow(null),
+        mapFor({ p: "A ridge builds." }), mapFor({ p: "Snow." }), mapFor({ p: "x", still: true }), mapFor({ p: "A ridge.", show: ["runs", "jet"] })]));"""
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert got == [[1, "North of Utah", 100], [2, "West of Utah", 100], None, None, [2, "North of Utah", 50], -1, "over Alta", "325 miles south of Alta", "400 miles east of Alta", "not cut off",
+                   "pattern", "snow", "pattern", "jet"], got
+
+
+def test_an_update_can_ask_for_every_map_and_chart_the_page_has():
+    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import app_data
+    maps = re.findall(r"(\w+): \"", re.search(r"const MAPS = \{(.*?)\};", s)[1])
+    charts = re.findall(r"^  (\w+): \(k", re.search(r"const CHARTS = \{(.*?)\n\};", s, re.S)[1], re.M)
+    assert maps + charts and set(maps + charts) == set(app_data.SHOW), (maps, charts)
 
 
 def test_every_day_shows_its_reasons_on_a_phone():
