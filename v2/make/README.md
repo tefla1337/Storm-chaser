@@ -58,6 +58,7 @@ For an artifact: `pack.py WORK/site OUT --newest`, then `pack_maps.py WORK/maps 
 
 - **Launch:** change `beside` to `front` and push to main; the build that starts puts it up. **Going back:** change it to `beside`. A phone follows either way by itself, its copy for no signal included (tried on a phone-sized browser both ways, Dec 27 2026).
 - Before each publish every page of v2 is opened (`app_open.py site PAGE`). If one doesn't draw, today's app goes out in its place on the same forecast and the job ends red. Its maps are drawn beside the deploy, like today's.
+- `app_open.py site PAGE --phone` opens every page, story card and picture at 390, 360 and 320 px and names words over words, words cut off at the side and pages that slide. It fails a pull request's check; when publishing it runs beside the deploy and the map check, and holds nothing back. It can't see the words on maps or how Safari sets a line.
 - `app_plans.yml` makes the ski day plans after a build, every two hours, into branch `plans`; the next build takes them in.
 - On a copy to look at (`snapshot.py` marks it `sample`) everything that belongs to a live app is off: the saved copy, the GO bar, the age banner, the reload. `live.js` holds all of it.
 - Old addresses (`#today`, `#days`, `#utah` and so on) open the page that has their content now (`MOVED` in `live.js`). The storm maps' own page stays at `maps/`, so its links and the GO page's map work as before.

@@ -804,7 +804,7 @@ function exploreHome() {
     all15 = P?.over(t), // single mornings were asked about above; from here on it is all 15 days
     now = [
       [`<a class="look" href="#x-maps"><canvas id="ex-flow" role="img" aria-label="Troughs and ridges five days from now"></canvas><small>${wd(mtDay(Date.now() + 5 * 864e5))} ${md(mtDay(Date.now() + 5 * 864e5))}: blue is a trough, red a ridge</small></a>`, `<p>${esc(sentence((D.overview.long || D.overview.overall || D.headline || "").split(/\n\s*\n/)[0].replace(/\*\*/g, ""))[0] || "")}</p>`],
-      [totOld ? `<a class="look" href="#x-compare"><canvas id="ex-move" role="img" aria-label="Change in total snow between the last two runs"></canvas><small>${zrun(totNew)} minus ${zrun(totOld)}, snow through ${wd(mtDay(Date.parse(totNew) + 192 * 36e5))} ${md(mtDay(Date.parse(totNew) + 192 * 36e5))}: blue is more, brown is less</small></a>` : "", by.length ? `<p>Since the ${zrun(old)} run, the ensembles' snow through ${wd(by[0][1].last)} ${md(by[0][1].last)} ${by.map(([n, x]) => `${way(x)} at ${n}`).join(" and ")}. The biggest single move is ${(([n, x]) => `${n} on ${wd(x.days[0][0])} ${md(x.days[0][0])}, ${Math.round(x.days[0][2])}" then and ${Math.round(x.days[0][1])}" now`)([...by].sort((a, b) => Math.abs(b[1].days[0][1] - b[1].days[0][2]) - Math.abs(a[1].days[0][1] - a[1].days[0][2]))[0])}.</p>` : ""],
+      [totOld ? `<a class="look" href="#x-compare"><canvas id="ex-move" role="img" aria-label="Change in total snow between the last two runs"></canvas><small>${zrun(totNew)} minus ${zrun(totOld)}, snow through ${wd(mtDay(Date.parse(totNew) + 192 * 36e5))} ${md(mtDay(Date.parse(totNew) + 192 * 36e5))}: blue is more, orange is less</small></a>` : "", by.length ? `<p>Since the ${zrun(old)} run, the ensembles' snow through ${wd(by[0][1].last)} ${md(by[0][1].last)} ${by.map(([n, x]) => `${way(x)} at ${n}`).join(" and ")}. The biggest single move is ${(([n, x]) => `${n} on ${wd(x.days[0][0])} ${md(x.days[0][0])}, ${Math.round(x.days[0][2])}" then and ${Math.round(x.days[0][1])}" now`)([...by].sort((a, b) => Math.abs(b[1].days[0][1] - b[1].days[0][2]) - Math.abs(a[1].days[0][1] - a[1].days[0][2]))[0])}.</p>` : ""],
       [all15 ? `<div class="look figs">${Object.entries(P.PLACE).map(([c, n]) => `<p><b>${P.end(t, c, 0.25)} to ${P.end(t, c, 0.75)}"</b><span>${n}, next 15 days</span></p>`).join("")}</div>` : "", P ? `<p>${P.notice(t, "CLN", P.reach(t)).split(/(?<=\.) (?=The|None)/)[0].replace(/^(The)/, (x) => `At Alta, ${x.toLowerCase()}`)}</p>` : ""],
       [`<div class="look figs">${big.map(([c, d, v]) => `<p><b>${g(v)}"</b><span>${esc(D.sites[c].name)}, ${wd(d)} ${md(d)}'s report</span></p>`).join("")}</div>`, `<p>These are the biggest mornings in our own numbers. The map shows how the snow is spread around each resort.</p>`],
       ["", `<p>${notes.length ? `Notes on ${howMany(notes.length) === String(notes.length) ? notes.length : howMany(notes.length)} forecasters and offices, from the national centers to the local ones.` : "No notes yet today."}</p>`],
@@ -822,7 +822,7 @@ function explore(id = "x-maps") {
       "x-days": () =>
         `<h3>All five ensembles together</h3><p class="unit">Percent of members with 0.04" or more of water that day</p>${wetGrid(SITES.map((c) => [D.sites[c].name, siteWet(c)]))}<p class="small">Days run midnight to midnight here, so snow under Friday can land in Friday's or Saturday's report.</p>${SITES.slice(0, 4)
           .map((c) => `<div class="block"><h3>${esc(D.sites[c].name)}, ensemble by ensemble</h3>${wetGrid(Object.entries(D.sites[c].wet || {}).map(([m, v]) => [m, (d) => (v[d] == null ? [null] : [v[d], `${v[d]}% of members`])]))}</div>`)
-          .join("")}<p class="small">When all five are dark, the day is likely to have snow. Past day 7, look for a run of shaded days, not a single one.</p>`,
+          .join("")}<p class="small">When all five are bright, the day is likely to have snow. Past day 7, look for a run of bright days, not a single one.</p>`,
       "x-ai": () => {
         draws.push(versus);
         setTimeout(versus);
@@ -1013,7 +1013,7 @@ function compare() {
         join = (l) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : l[0]),
         than = `the ${zrun(a)} run did`,
         [up, down, same] = [list(([, d, w]) => d >= w), list(([, d, w]) => d <= -w), list(([, d, w]) => Math.abs(d) < w)];
-      return `<p>By then the ${zrun(b)} run has ${up.length || down.length ? `${[up.length ? `<b>more snow</b> at ${join(up)}` : "", down.length ? `<b>less${up.length ? "" : " snow"}</b> at ${join(down)}` : ""].filter(Boolean).join(" and ")} than ${than}${same.length ? `, and about the same at ${join(same)}` : ""}` : `about the same snow as ${than} at every mountain here`}.</p><p class="small">This is one single run against another, as the model has it, so a storm that only shifts 50 miles shows up as a blue patch beside a brown one. For the whole ensemble's trend at Alta and Jackson, see <a href="#x-snow">15 days of snow</a>.</p>`;
+      return `<p>By then the ${zrun(b)} run has ${up.length || down.length ? `${[up.length ? `<b>more snow</b> at ${join(up)}` : "", down.length ? `<b>less${up.length ? "" : " snow"}</b> at ${join(down)}` : ""].filter(Boolean).join(" and ")} than ${than}${same.length ? `, and about the same at ${join(same)}` : ""}` : `about the same snow as ${than} at every mountain here`}.</p><p class="small">This is one single run against another, as the model has it, so a storm that only shifts 50 miles shows up as a blue patch beside an orange one. For the whole ensemble's trend at Alta and Jackson, see <a href="#x-snow">15 days of snow</a>.</p>`;
     };
     const draw = async () => {
       if (busy) return void (again = true);
@@ -1183,10 +1183,12 @@ function reportCard(G) {
     cell = (x, m) => {
       const v = m === "ml" ? last(x).ml : last(x)[m];
       if (v == null) return `<td class="n none">–</td>`;
-      const all = ["ml", ...RIVALS.map(([k]) => k)].filter((k) => k === "ml" || fair(x, k)).map((k) => Math.abs(last(x)[k] - x.got)),
+      const shown = m === "ml" ? Math.round(v * 2) / 2 : Math.round(v), // our own come in half inches; the miss is taken from the number shown, so the row adds up
+        miss = Math.abs(shown - x.got),
+        all = ["ml", ...RIVALS.map(([k]) => k)].filter((k) => k === "ml" || fair(x, k)).map((k) => Math.abs(last(x)[k] - x.got)),
         d = Math.abs(v - x.got),
         best = (m === "ml" || fair(x, m)) && d <= Math.min(...all) + 0.5;
-      return `<td class="n${best ? " best" : ""}">${g(Math.round(v))}"${m === "nbm" && last(x).far ? "*" : ""}<small>${d < 0.5 ? "on it" : `off ${g(Math.round(d))}`}</small></td>`;
+      return `<td class="n${best ? " best" : ""}">${g(shown)}"${m === "nbm" && last(x).far ? "*" : ""}<small>${miss < 0.5 ? "on it" : `off ${g(miss)}`}</small></td>`;
     },
     count = (s) => {
       const [us, them] = [s.by.filter((v) => v > 0.5).length, s.by.filter((v) => v < -0.5).length],
@@ -1227,15 +1229,19 @@ function closing(x) {
       others = RIVALS.map(([m, n, c]) => [n, c, C.filter((k) => k[m] != null && !(m === "nbm" && k.far)).map((k) => [k.day, k[m]])]).filter(([, , v]) => v.length > 1),
       all = [...C.map((k) => k.day), ...Object.keys(x.days)],
       each = Math.ceil(30 / gap),
+      ruled = C.length > 1 && X(last.day) - X(from) > 90, // room for the last range's line as well as the first
+      told = (i) => !i || C[i].ml !== C[i - 1].ml, // the number is written where it changed
+      /* the ends' own numbers stand beside that line: 1 right of it, 2 left of it. The last one goes right when the one before it is written too, and under our line where that comes down to it */
+      end = (i) => (!i ? 1 : !ruled || i < C.length - 1 ? 0 : told(i - 1) ? 1 : 2),
       span2 = (k, d, where) => `<g><line x1="${X(d)}" x2="${X(d)}" y1="${Y(k.hi)}" y2="${Y(k.lo)}" stroke="var(--ink)" stroke-width="1.5"/>${[k.hi, k.lo].map((v) => `<text x="${X(d) + (where === "start" ? 5 : -5)}" y="${Y(v) + (v === k.hi ? -5 : 15)}" text-anchor="${where}" class="r">${g(v)}"</text>`).join("")}</g>`;
     el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${C.map((k) => `${md(k.day)}: ${g(k.ml)} inches, ${g(k.lo)} to ${g(k.hi)}`).join("; ")}. What fell: ${g(x.got)} inches">
   <rect x="${edge}" y="${T - 10}" width="${W - R - edge}" height="${H - T - B + 10}" fill="color-mix(in srgb, var(--ink) 5%, transparent)"/><text x="${edge + 6}" y="${T + 5}" class="d">The storm</text>
   ${[0, top / 2, top].map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${g(v)}"</text>`).join("")}
   <polygon points="${poly}" fill="var(--soft)" opacity=".6"/>
   ${others.map(([, c, v]) => `<polyline points="${v.map(([d, y]) => `${X(d)},${Y(y)}`).join(" ")}" fill="none" stroke="${c}" stroke-width="1.75" stroke-dasharray="4 3"/>`).join("")}
-  ${span2(C[0], from, "start")}${C.length > 1 && X(last.day) - X(from) > 90 ? span2(last, last.day, "end") : ""}
+  ${span2(C[0], from, "start")}${ruled ? span2(last, last.day, "end") : ""}
   <polyline points="${C.map((k) => `${X(k.day)},${Y(k.ml)}`).join(" ")}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>
-  ${C.map((k, i) => `<circle cx="${X(k.day)}" cy="${Y(k.ml)}" r="4" fill="var(--hot)" stroke="var(--bg)" stroke-width="1.5"/>${!i || k.ml !== C[i - 1].ml || i === C.length - 1 ? `<text x="${X(k.day)}" y="${Y(k.ml) - 10}" text-anchor="middle" class="o">${g(k.ml)}"</text>` : ""}`).join("")}
+  ${C.map((k, i) => `<circle cx="${X(k.day)}" cy="${Y(k.ml)}" r="4" fill="var(--hot)" stroke="var(--bg)" stroke-width="1.5"/>${told(i) || (i === C.length - 1 && !told(i - 1)) ? `<text x="${X(k.day) + [0, 7, -7][end(i)]}" y="${Y(k.ml) + ((!i ? C[1]?.ml > k.ml : end(i) === 2 && C[i - 1].ml > k.ml) ? 20 : -10)}" text-anchor="${["middle", "start", "end"][end(i)]}" class="o">${g(k.ml)}"</text>` : ""}`).join("")}
   ${sums.map(([d, v], i) => `<rect x="${X(d) - wide / 2}" y="${Y(v)}" width="${wide}" height="${Y(0) - Y(v)}" rx="2" fill="var(--ink)" opacity="${i === sums.length - 1 ? 1 : 0.45}"/>${i === sums.length - 1 || gap > 26 ? `<text x="${X(d)}" y="${Y(v) - 6}" text-anchor="middle" class="v">${g(v)}"</text>` : ""}`).join("")}
   ${all.map((d, i) => (i % each && i !== all.length - 1 ? "" : `<text x="${X(d)}" y="${H - 22}" text-anchor="middle"${weekend(d) ? ' class="v"' : ""}>${wd(d)[0]}</text><text x="${X(d)}" y="${H - 7}" text-anchor="middle"${weekend(d) ? ' class="v"' : ""}>${num(d)}</text>`)).join("")}
   ${C.map((k) => `<rect x="${X(k.day) - gap / 2}" y="0" width="${gap}" height="${H}" fill="transparent" data-tip="${esc(`<b>${wd(k.day)} ${md(k.day)}'s update</b>Ours: ${g(k.ml)}", range ${g(k.lo)} to ${g(k.hi)}"<br>${RIVALS.filter(([m]) => k[m] != null).map(([m, n]) => `${n}: ${g(Math.round(k[m]))}"${m === "nbm" && k.far ? " (a few miles away)" : ""}`).join("<br>")}`)}"/>`).join("")}</svg>${others.length ? `<p class="mini">${others.map(([n, c]) => `<span><i style="border-color:${c}"></i>${n}</span>`).join("")}</p>` : ""}`;

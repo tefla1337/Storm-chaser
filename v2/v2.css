@@ -54,6 +54,7 @@ footer { background: #17393d; }
   #nav { position: fixed; z-index: 30; inset: auto 0 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0); }
   #nav a { display: grid; justify-items: center; gap: 3px; font-size: 14px; padding: 8px 0 7px; border: 0; border-top: 3px solid transparent; }
   .band.hero2 { padding-top: 6px; }
+  .band.st2 { padding-top: 26px; }
 }
 
 /* links between storms, mountains and tools: all of them in sight */
@@ -270,11 +271,11 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .winters { border-top: 3px solid var(--ink); margin-top: 34px; padding-top: 14px; }
 .winters > h3 { font-size: 25px; font-weight: 700; }
 .winters > p { max-width: 68ch; }
-.wt { display: grid; column-gap: 12px; grid-template-columns: 108px minmax(0, 1fr); margin: 16px 0 12px; }
+.wt { display: grid; column-gap: 12px; grid-template-columns: 132px minmax(0, 1fr); margin: 16px 0 12px; }
 .wm { position: relative; height: 24px; margin-right: 16px; }
 .wm span { position: absolute; font-size: 14px; color: var(--dim); }
 .wy { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-right: 14px; border-top: 1px solid var(--line); }
-.wy b { font: 600 17px/1 var(--face); }
+.wy b { font: 600 17px/1 var(--face); white-space: nowrap; }
 .wy small { font-size: 14px; color: var(--dim); }
 .wl { position: relative; height: 40px; border-top: 1px solid var(--line); margin-right: 16px; }
 .ws { position: absolute; top: 50%; width: var(--s); height: var(--s); transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--snow-dot); background: var(--bg); }
@@ -306,7 +307,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .says h3 { margin-top: 6px; }
 /* the live app's charts, their smallest print a step larger; the 15-day boxes and the member table have no room for it on a phone */
 .kinds b, .kinds span, .trend small, .plot em, .axis em, .ranges small, .ranges .most, .ranges .most b, .ranges ~ table :is(th, td, td b), .tbl .n small, dd small { font-size: 13px; }
-@media (max-width: 420px) { .pickers select { max-width: 190px; } .pair + *, #cmp table { max-width: 100%; } }
+@media (max-width: 420px) { .pickers select { max-width: 215px; } .pair + *, #cmp table { max-width: 100%; } }
 #cmp .chips, #cmp .row, #cmp .seg { flex-wrap: wrap; }
 
 /* One color a model on every page. The NWS is people's forecast, not a model run, so it wears the ink's gray. */
@@ -427,6 +428,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .walk .leg { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 .steps a[aria-current] { border-bottom: 0; }
+@media (max-width: 1000px) { .steps a[aria-current] { border: 1.5px solid var(--head); } }
 nav.steps { border: 0; padding: 0; }
 .runs > span { margin-right: 8px; }
 .how h3 + p, .explore h3 + p { margin-top: 4px; }
@@ -954,3 +956,23 @@ header #asof + .was { margin-left: 0; }
   #x-box15 .boxes > div { padding-inline: 1px; font-size: 12px; letter-spacing: -0.4px; }
 }
 .ranges .facts div { grid-template-columns: 112px 1fr; }
+/* The smallest phones, 320 to 380 wide (pipeline/app_open.py --phone looks at 390, 360 and 320): numbers that touched are thinned or smaller, and a storm's "Likely" and "Possible" inches stand above its chances, not behind them. */
+@media (max-width: 380px) {
+  .sr:not(.lite) :is(.facts, .odds) { grid-column: 1 / -1; }
+  .sr:not(.lite) .facts { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .sr:not(.lite) .facts div { display: flex; gap: 8px; }
+  .key span { font-size: 12px; letter-spacing: -.04em; }
+  .key.many span:nth-child(n + 9):nth-child(even), .snow .key span:nth-child(n + 9):nth-child(even) { font-size: 12px; } /* 6", 10", 14" ... in place of 5", 8", 12" */
+  .key.many span:nth-child(n + 9):nth-child(odd), .snow .key span:nth-child(n + 9):nth-child(odd) { font-size: 0; }
+  .trip .q b { font-size: 13px; letter-spacing: -.02em; }
+}
+@media (max-width: 350px) {
+  .sr h3 { font-size: 20px; }
+  .x-fig .sr.lite { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .x-fig .sr.lite h3 { font-size: 17px; }
+  .x-fig .sr.lite .num, .x-fig .sr.lite .trend { gap: 4px; }
+  .nowline b { flex: none; }
+  .trip { grid-template-columns: 66px repeat(var(--n), minmax(0, 1fr)); }
+  .trip .q b { font-size: 12.5px; }
+  .kinds span:nth-of-type(odd) { font-size: 0; }
+}

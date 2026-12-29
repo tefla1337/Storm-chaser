@@ -612,7 +612,7 @@ const CHANGE = [
   [12, "#e2f4ff"],
 ];
 const changeKey = () =>
-  ["-12", "-8", "-4", "-2", "-1", "same", "+1", "+2", "+4", "+8", "+12"].map((n, i) => `<span><i style="background:${i === 5 ? "#303132" : CHANGE[i][1]}"></i>${n.replace("-", "\u2212")}</span>`).join("");
+  ["-12", "-8", "-4", "-2", "-1", "0", "+1", "+2", "+4", "+8", "+12"].map((n, i) => `<span><i style="background:${i === 5 ? "#303132" : CHANGE[i][1]}"></i>${n.replace("-", "\u2212")}</span>`).join("");
 /* The run's own picture for one hour, and what had fallen by `since`. */
 async function totalAt(g, t, since) {
   const start = g.frames.findIndex((f) => Date.parse(g.run) + f.h * 36e5 === Date.parse(since)),
