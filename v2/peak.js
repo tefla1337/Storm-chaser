@@ -40,6 +40,8 @@ const SLIM = matchMedia("(max-width: 700px), (max-height: 500px)").matches,
   small = () => tall() || flat();
 let UNDO = []; // what to put away when the page is left
 const later = (f) => UNDO.push(f);
+/* drawn again with the page's charts, until this picture is put away */
+const redraws = (f) => (draws.push(f), later(() => draws.includes(f) && draws.splice(draws.indexOf(f), 1)));
 const bandSays = (i) => (i === EDGES.length - 1 ? `${EDGES[i]}"+` : i ? `${EDGES[i]}–${EDGES[i + 1]}"` : SLIM ? `0–${EDGES[1]}"` : `under ${EDGES[1]}"`);
 /* a snowfall color as it looks laid over the mountain, for the key (the shader's own sums, on sunlit snow) */
 const KEEP = 0.38,
@@ -368,6 +370,8 @@ function flakes(cv) {
     x.globalAlpha = 1;
   };
 }
+/* where an amount may move to, nearest first: up to 26 of the screen's pixels */
+const NUDGES = Array.from({ length: 27 * 27 }, (_, i) => [((i % 27) - 13) * 2, (Math.floor(i / 27) - 13) * 2]).filter(([x, y]) => Math.hypot(x, y) <= 26).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 /* On a phone the lifts' names are small, and each goes to the first free spot along its own lift, clear of the amounts and of each other. One that finds none is left off. */
 function placeLifts(box, lifts) {
   const view = box.querySelector(".view"),
@@ -375,13 +379,18 @@ function placeLifts(box, lifts) {
     H = view.clientHeight,
     o = view.getBoundingClientRect(),
     low = small() ? 0.93 : 1 - Math.max(0, o.bottom - box.querySelector(".deck").getBoundingClientRect().top) / H; // clear of the player
-  /* amounts that would print over one another: the ones a phone keeps come first, and one with no room waits for a larger screen */
-  const kept = [];
+  /* amounts that would print over one another: the ones a phone keeps come first, and each takes the nearest free place, never far from its own. One with none waits for a larger screen; a phone has it in the list below */
+  const kept = small() ? [...box.querySelectorAll(".to3d button")].map((x) => x.getBoundingClientRect()) : [],
+    hits = (r, dx, dy) => kept.some((q) => r.left + dx < q.right && r.right + dx > q.left && r.top + dy < q.bottom && r.bottom + dy > q.top) || r.left + dx < 3 || r.right + dx > innerWidth - 3;
   for (const e of [...view.querySelectorAll(".spot.few"), ...view.querySelectorAll(".spot:not(.few)")]) {
-    e.classList.remove("crowd");
-    const R = [...e.children].map((x) => x.getBoundingClientRect()).filter((r) => r.width);
-    if (R.some((r) => [...kept, ...(small() ? [...box.querySelectorAll(".to3d button")].map((x) => x.getBoundingClientRect()) : [])].some((q) => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top))) e.classList.add("crowd");
-    else kept.push(...R);
+    e.style.translate = "";
+    const R = [...e.children].map((x) => x.getBoundingClientRect()).filter((r) => r.width),
+      go = NUDGES.find(([dx, dy]) => !R.some((r) => hits(r, dx, dy)));
+    e.classList.toggle("crowd", !go);
+    box.querySelector(`.others [data-n="${CSS.escape(e.dataset.n)}"]`)?.classList.toggle("back", !go);
+    if (!go) continue;
+    if (go[0] || go[1]) e.style.translate = `${go[0]}px ${go[1]}px`;
+    kept.push(...R.map((r) => new DOMRect(r.left + go[0], r.top + go[1], r.width, r.height)));
   }
   const full = [...view.querySelectorAll(".spot"), ...(small() ? [] : box.querySelectorAll(".to3d, .cap"))].flatMap((e) => [...e.children]).map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]);
   const tags = [...view.querySelectorAll(".names span")].map((e) => ((e.hidden = false), { e, w: e.offsetWidth, h: e.offsetHeight, line: lifts[e.dataset.lift].line }));
@@ -436,17 +445,17 @@ function top(c, was, ground) {
 }
 const full = (c) => (c === "SMASS" ? "Aspen Highlands" : both(D.sites[c]));
 /* Another side of the same mountain: a new picture in the same frame, with the storm that was picked */
-let PICKED = null;
+let PICKED = null; // the storm to open on: kept while its page is turning, dropped by leave()
 function turnTo(box, c, i) {
   if (i === (VIEW[c] || 0)) return;
   const was = WAS,
     ground = GROUND,
-    storm = box.querySelector('.which [aria-pressed="true"]')?.dataset.storm;
+    storm = box.querySelector('.which [aria-pressed="true"]')?.dataset.storm ?? PICKED; // pressed again before the last one was up: what was picked before
   leave();
   stopClock();
   CLOCK.subs = [];
   VIEW[c] = i;
-  PICKED = storm ?? null;
+  PICKED = storm;
   box.outerHTML = top(c, was, ground);
   arrive();
   document.querySelector(`.turns [data-view="${i}"]`)?.focus({ preventScroll: true });
@@ -455,13 +464,13 @@ const SAYS = { heavy: 11, fluffy: 15 };
 /* What the player adds: the big number, the storms to play, a line about the day, the amounts, the player and the key */
 function fill(box, P, L, info, B) {
   const all = L.reduce((n, w) => n + w.in, 0),
-    spot = (tag, more, [n, x, y, share]) => `<${tag} class="spot${more}"${tag === "p" ? ` style="left:${x}%;top:${y}%"` : ""} data-share="${share}"><b></b><span>${esc(n)}</span></${tag}>`;
+    spot = (tag, more, [n, x, y, share]) => `<${tag} class="spot${more}"${tag === "p" ? ` style="left:${x}%;top:${y}%"` : ""} data-share="${share}" data-n="${esc(n)}"><b></b><span>${esc(n)}</span></${tag}>`;
   box.querySelector(".view").insertAdjacentHTML("beforeend", info.areas.map((a) => spot("p", info.few.includes(a[0]) ? " few" : "", a)).join(""));
   box.querySelector(".cap").insertAdjacentHTML(
     "beforeend",
     `<p class="much"><b></b><span>at ${P.stake || "the stake"}<small></small></span></p>
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
-  <p class="say" aria-live="off"></p><ul class="others">${info.areas.filter((a) => !info.few.includes(a[0])).map((a) => spot("li", "", a)).join("")}</ul>`,
+  <p class="say" aria-live="off"></p><ul class="others">${info.areas.map((a) => spot("li", info.few.includes(a[0]) ? " few" : "", a)).join("")}</ul>`,
   );
   box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><span class="whose">Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live].curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. The live 3D map uses the same colors and ranges. The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
 }
@@ -505,7 +514,18 @@ function peakLive(box, P, { ask, stop }) {
     awake = false, // it has drawn itself since it was last hidden
     late = 0,
     fly = 0,
-    old = false; // the storm maps there are can't do this yet
+    old = false, // the storm maps there are can't do this yet
+    angled = null; // they can open at this picture's own angle; if not, the map opens its usual way, the size of its frame, without the flight in
+  const sees = () => {
+    try {
+      const has = [...frame.contentDocument.scripts].map((x) => x.textContent.match(/const PIC=\{.*/)?.[0]).find(Boolean);
+      angled = !!has?.match(new RegExp(`[{,]\\s*["']?${P.pic}["']?\\s*:`));
+    } catch {
+      angled = false;
+    }
+    if (!angled) box.querySelector(".over b").textContent = full(box.dataset.c); // the whole mountain, not this side of it
+    return angled;
+  };
   const elsewhere = () => (location.hash = `#map-${P.live}`);
   const say = (m) => frame?.contentWindow?.postMessage(m, "*"),
     /* the map redraws its colors only when the storm is another one, and does it behind the picture as soon as one is picked */
@@ -518,7 +538,7 @@ function peakLive(box, P, { ask, stop }) {
   const tell = (more) => {
     if (!box.isConnected || !frame) return;
     const a = slot.getBoundingClientRect(),
-      b = view.getBoundingClientRect();
+      b = (angled ?? sees() ? view : slot).getBoundingClientRect();
     /* room: how far in from each side its own buttons stay, clear of ours */
     say({ type: "map-frame", room: tall() ? [10, 10, 10, 10] : flat() ? [66, 14, 12, 14] : [112, 28, 16, 28], box: [b.left - a.left, b.top - a.top, b.width, b.height], bg: getComputedStyle(box).backgroundColor.match(/[\d.]+/g).map(Number), ...more });
   };
@@ -562,7 +582,7 @@ function peakLive(box, P, { ask, stop }) {
     if (document.activeElement === document.body) map.focus({ preventScroll: true }); // so that Escape is heard
     hint.textContent = small() ? "Drag to turn, pinch to zoom" : "Drag to move, right-drag to turn, scroll to zoom";
     /* two answers can open it, but it flies in once: the map is over the picture by then, at the picture's own angle, and carries on into the mountain from there */
-    fly ||= setTimeout(() => say({ type: "map-enter" }), 200);
+    if (angled) fly ||= setTimeout(() => say({ type: "map-enter" }), 200);
   };
   const open = () => {
     if (wanted) return;
@@ -624,7 +644,7 @@ function peakLive(box, P, { ask, stop }) {
     if (!box.isConnected) return void removeEventListener("message", hear);
     if (!frame || e.source !== frame.contentWindow) return;
     const m = e.data?.type;
-    if (m === "map-hello") tell({ awake: wanted ? 1 : 0 });
+    if (m === "map-hello") (sees(), tell({ awake: wanted ? 1 : 0 }));
     if (wanted && !box.classList.contains("open") && (m === "map-hello" || m === "map-ready")) patience(120000); // it is coming, on a slow line
     if (m === "map-ready") {
       ready = true;
@@ -683,6 +703,7 @@ async function arrive() {
     if (!box.isConnected) return;
     const was = WAS;
     leave();
+    delete VIEW[box.dataset.c]; // back on this page, its first picture is tried again
     console.warn("the picture:", why?.message || why);
     stopClock();
     CLOCK.subs = [];
@@ -746,7 +767,7 @@ function quiet(box, P, drawing, info) {
   box.querySelector(".cap").insertAdjacentHTML("beforeend", `<p class="say"><b>No storm in our forecast here yet.</b> The snow we expect goes on this picture when there is one.</p>`);
   let paint = null;
   const again = () => paint?.draw(0, CLEAR, info.lift);
-  draws.push(again);
+  redraws(again);
   drawn(box, P, drawing, (d) => ((paint = d), again()));
   peakLive(box, P, { stop() {}, ask: () => ({ storm: "none", words: "No storm in our forecast here yet" }) });
 }
@@ -898,11 +919,10 @@ function play(box, c, P, L, info, drawing, B) {
       }),
   );
   CLOCK.subs.push(put);
-  draws.push(() => put(CLOCK.t));
+  redraws(() => put(CLOCK.t));
   wireTimeline(5);
   /* on a page with several pictures the storm picked stays picked */
   const kept = picks.find((b) => b.dataset.storm === PICKED);
-  PICKED = null;
   const picked = () => picks.find((b) => b.getAttribute("aria-pressed") === "true"),
     first = kept || picks[0]; // open on the next storm: its range is our own. Both together have none of ours, so they show only the most likely amounts
   box.querySelector(".playit").onclick = () => picked().click(); // the big Play goes on with whatever is picked
@@ -932,6 +952,7 @@ function play(box, c, P, L, info, drawing, B) {
 function leave() {
   for (const f of UNDO.splice(0)) f();
   WAS = "";
+  PICKED = null;
 }
 const ALL = Object.values(PEAKS).map((x) => x.pics.map(([pic]) => pic));
 return { pics: ALL.flat(), buttons: ALL.filter((x) => x.length > 1).flat(), top, arrive, leave }; // pics and buttons: what live.js saves on a phone
