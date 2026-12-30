@@ -6,12 +6,15 @@ Usage:
     left_out.py counts DATA REPORTS                      how many totals, blocks and wide gaps; whether a report exists, never what it says
     left_out.py tries  DATA REPORTS                      how often each mark passes on invented reports; opens no amount
     left_out.py read   DATA REPORTS OUT.md --reviewed    the one read
+    left_out.py after  DATA REPORTS OUT.md --reviewed    written after the result, no reading: part 1 against the start as it runs live (the east-wind cut at Winter Park and the split's rounding in both), other weights, and the single run on top of the new weight
 
-DATA is a research-data checkout: alta-or-home/, single-run-snow/, storm-ski/, our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/, chase-bar/reforecast/. REPORTS is the private Colorado report file, read where it is and never copied; only totals and shares leave.
+DATA is a research-data checkout: alta-or-home/, single-run-snow/, storm-ski/, colorado-misses/ (after only), our-start/, ensembles/daily/, backtest/obs/, rendezvous-bowl/, chase-bar/reforecast/. REPORTS is the private Colorado report file, read where it is and never copied; only totals and shares leave.
 Nothing from July 1 2026 on is opened (colorado_misses.LOCK, regrade.unlocked). Needs numpy. Tests: pipeline/test_left_out.py.
 """
 import collections
+import csv
 import datetime as dt
+import gzip
 import pathlib
 import sys
 
@@ -22,6 +25,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / "pipeline")]
 import big_odds as bo  # noqa: E402
 import colorado_far as far  # noqa: E402
 import colorado_misses as cm  # noqa: E402
+import colorado_wind as cw  # noqa: E402
 import our_start as o  # noqa: E402
 import plume15 as p15  # noqa: E402
 import regrade as rg  # noqa: E402
@@ -331,14 +335,73 @@ def read(data, private):
     return "\n".join(L) + "\n"
 
 
+# ---------- after the result ----------
+def cut(data, number, have):
+    """{(run's date, report morning)} at Winter Park with the American ensemble's average wind on the east side: model-trust.md's card halves the ensembles' number there."""
+    with gzip.open(data / "colorado-misses/gefs-average.csv.gz", "rt") as h:
+        saved = {(dt.date.fromisoformat(r["run"]), int(r["hour"])): (float(r["u_kt"]), float(r["v_kt"])) for r in csv.DictReader(h)}
+    rs = cm.rows({k: v for k, v in number.ours.items() if k[0] == "CABTP" and (k[2] - k[1]).days in far.SINGLES}, have, cm.weather(data))
+    named = cw.is_east(np.nan_to_num(cw.average(saved, cw.held(data), rs), nan=270.))
+    return {k for k, q in zip(cw.dates(rs), named) if q}
+
+
+def halved(number, named):
+    """The families with half on Winter Park's named mornings."""
+    side = lambda t: {k: v / 2 if k[0] == "CABTP" and k[1:] in named else v for k, v in t.items()}  # noqa: E731
+    return number._replace(european=side(number.european), american=side(number.american))
+
+
+def live(t, whole):
+    """Today's start as fam_total.py gives it: the middle, on a split in whole inches on the European's side. whole: the same totals before the cut, which the split check reads."""
+    mid = weigh(t, .5)
+    return np.where(split(whole), np.where(whole.e > whole.g, np.ceil(mid.round(2)), np.floor(mid.round(2))), mid)
+
+
+def after(data, private):
+    have, number, runs = cm.reports(private), far.numbers(data), singles(data)
+    named = cut(data, number, have)
+    whole, t = totals(number, have, runs), totals(halved(number, named), have, runs)
+    m = counting(whole)
+    touched = np.array([w == "CABTP" and any((dt.date.fromordinal(d - k), dt.date.fromordinal(d + i)) in named for i in range(n)) for w, d, k, n in zip(np.array(list(cm.PLACES))[whole.place], whole.day, whole.lead, whole.n)])[m]
+    whole, t = some(whole, m), some(t, m)
+    dr, old, new, sp = redraws(t), live(t, whole), weigh(t), split(whole)
+    miss = lambda f, q: np.abs(f - t.y)[q].mean()  # noqa: E731
+    a = sp & (whole.g > whole.e)
+    groups = {"All five": sp | True, "Winter Park": t.place == 1, "Winter Park, no morning cut": (t.place == 1) & ~touched, "Split": sp, "Split, the American the higher": a, "The same, no morning cut": a & ~touched, "The same, without Winter Park": a & (t.place != 1),
+              "Split, the European the higher": sp & ~a, "No split": ~sp, **{f"{k}, {w}-{(w + 1) % 100:02d}": z & (t.winter == w) for k, z in (("Split", sp), ("The American the higher", a)) for w in np.unique(t.winter)}}
+    said = lambda f, q, b: "{} / {} / {}, {:.0f}%".format(*(x := calls(f[q], t.y[q], b))[:3], 100 * x[3])  # noqa: E731
+    L = ["# After the result: the European at 70% against the start as it runs live", "", "Script: `research/left_out.py after`. No reading. Both starts have Winter Park's east-wind cut; today's has the split's rounding to the European's side.", "",
+         "| Totals | Average miss, today's / 70% | Larger or smaller by (95%) | The European alone (95%) | Said, today's / 70% / came (averages) | Totals / blocks |", "|---|---|---|---|---|---|"]
+    L += [f"| {k} | {miss(old, q):.2f}\" / {miss(new, q):.2f}\" | {span(*change(new, old, t, dr, q))} | {span(*change(t.e, old, t, dr, q))} | {old[q].mean():.1f} / {new[q].mean():.1f} / {t.y[q].mean():.1f}\" | {q.sum()} / {len(np.unique(dr.block[q]))} |" for k, q in groups.items()]
+    L += ["", "By winter: " + ", ".join(f"{w}-{(w + 1) % 100:02d} {pct(x)}" for w, x in by_winter(new, old, t).items()) + ".", "", "| Calls | Today's: said / came / both, share right | 70% European |", "|---|---|---|"]
+    for name, q in (("all five", sp | True), *((cm.PLACES[c], t.place == i) for i, c in enumerate(cm.PLACES) if c in FIVE)):
+        L += [f"| {b}\"+, {name} | " + " | ".join(f"{x[0]} / {x[1]} / {x[2]}, {100 * x[3]:.0f}%" for x in (calls(f[q], t.y[q], b) for f in (old, new))) + " |" for b in (6, 12)]
+    L += ["", "| The European's share | Miss against today's | On splits | 6\"+: said / came / both, share right | 12\"+ | 12\"+ on splits |", "|---|---|---|---|---|---|"]
+    L += [f"| {100 * w:.0f}% | {pct(change(weigh(t, w), old, t, dr)[0])} | {pct(change(weigh(t, w), old, t, dr, sp)[0])} | {said(weigh(t, w), sp | True, 6)} | {said(weigh(t, w), sp | True, 12)} | {said(weigh(t, w), sp, 12)} |" for w in (.5, .6, .7, .8, .9, 1.)]
+    asked = np.where(a, t.e, new)
+    L += ["", "**As proposed:** 70% European, and the European's own number on a split where the American is the higher.", "", "| Totals | Average miss, today's / proposed | Larger or smaller by (95%) | 6\"+, today's: said / came / both, share right | proposed | 12\"+, today's | proposed |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {k} | {miss(old, q):.2f}\" / {miss(asked, q):.2f}\" | {span(*change(asked, old, t, dr, q))} | " + " | ".join(said(f, q, b) for b in (6, 12) for f in (old, asked)) + " |"
+          for k, q in {"All five": sp | True, **{cm.PLACES[c]: t.place == i for i, c in enumerate(cm.PLACES) if c in FIVE}, "Split, the American the higher": a, **{f"The same, {cm.PLACES[c]}": a & (t.place == i) for i, c in enumerate(cm.PLACES) if c in FIVE}, "The same, first due 3 to 5 out": a & (t.lead <= 5), "The same, first due 6 to 8 out": a & (t.lead > 5)}.items()]
+    L += ["", "By winter: " + ", ".join(f"{w}-{(w + 1) % 100:02d} {pct(x)}" for w, x in by_winter(asked, old, t).items()) + ".", "", "| A split, the American the higher, against | " + " | ".join(WORDS) + " |", "|---|" + "---|" * len(WORDS)]
+    L += [f"| {k} | " + " | ".join(words(f, t.y, a)) + " |" for k, f in (("today's", old), ("the European", t.e), ("the American", t.g))]
+    q, wide = beside(t)
+    s, far_ = some(t, q), wide[q]
+    dr, base = redraws(s), weigh(s)
+    mixed, below = .75 * base + .25 * s.s, s.s < base - 1
+    L += ["", "The single run on top of the new weight, two winters, 3 to 6 out. A quarter of it mixed in: " + "; ".join(f"{k} {span(*change(mixed, base, s, dr, z))}, {z.sum()} totals" for k, z in (("all four", far_ | True), ("where it is lower by an inch or more", below), ("elsewhere", ~below), *((f"{w}-{(w + 1) % 100:02d}", s.winter == w) for w in SINGLE_WINTERS))) + ".", ""]
+    z = far_ & (s.place == 0)
+    L += [f"Steamboat, the single run far over today's start ({z.sum()} totals): averages {weigh(s, .5)[z].mean():.1f}\" today's, {base[z].mean():.1f}\" at 70%, {s.s[z].mean():.1f}\" the single run, {s.y[z].mean():.1f}\" came; miss {np.abs(weigh(s, .5) - s.y)[z].mean():.2f}, {np.abs(base - s.y)[z].mean():.2f} and {np.abs(s.s - s.y)[z].mean():.2f}\"; the single run or more came {100 * (s.y >= s.s)[z].mean():.0f}% of the time."]
+    return "\n".join(L) + "\n"
+
+
 def main(a):
-    if len(a) < 3 or a[0] not in ("counts", "tries", "read"):
+    if len(a) < 3 or a[0] not in ("counts", "tries", "read", "after"):
         sys.exit(__doc__)
     data, private = map(pathlib.Path, a[1:3])
-    if a[0] == "read":
+    if a[0] in ("read", "after"):
         if "--reviewed" not in a:
             sys.exit("read only once the rules and code are reviewed: --reviewed")
-        pathlib.Path(a[3]).write_text(read(data, private))
+        pathlib.Path(a[3]).write_text({"read": read, "after": after}[a[0]](data, private))
     else:
         {"counts": counts, "tries": tries}[a[0]](data, private)
 
