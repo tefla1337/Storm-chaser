@@ -328,12 +328,13 @@ def tries(folder):
 
 
 def group(folder):
-    """Question 2 again, on the hours the group forecast was run for."""
+    """Question 2 again, on every third hour of each run (PLAN §100, "Added after the first read")."""
     got = {}
     for p in sorted(folder.glob("group-*.csv")):
         for line in p.read_text().splitlines():
             t, d, h, s, mph, way = line.split(",")
-            got[s, d, int(h)] = float(mph), float(way)
+            if int(h) % 3 == 0:
+                got[s, d, int(h)] = float(mph), float(way)
     for zero in (False, True):
         rows = enough(table(folder, zero))
         n = storm_days(rows)
