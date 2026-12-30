@@ -24,11 +24,14 @@ TITLE = re.compile(r"HRRR|RRFS|AIFS|update|graphics|new |ensemble|model|resoluti
 # people whose new papers bear on our mountains (OpenAlex ids)
 AUTHORS = {"Steenburgh": "A5008048694", "Veals": "A5036297950", "Pletcher": "A5100287106", "Wasserstein": "A5093861850", "Hallar (Storm Peak Lab)": "A5038615253", "Alcott": "A5024997878",
            "Garrett": "A5031923483", "Geerts": "A5010610341", "Bytheway (HRRR in Colorado)": "A5036961371"}
-TOPICS = ("HRRR precipitation mountains Colorado", "RRFS winter precipitation evaluation mountains", "National Blend of Models snowfall mountains", "snow-to-liquid ratio prediction", "ski resort snowfall forecast",
-          "orographic snowfall Wasatch Teton Rocky Mountains", "ensemble snowfall postprocessing new snow", "AI weather model precipitation western United States", "wind downscaling complex terrain HRRR",
-          "snowfall forecast machine learning SNOTEL")
+TOPICS = ("HRRR precipitation", "HRRR snow", "HRRR wind terrain", '"Rapid Refresh Forecast System"', '"National Blend of Models"', "snow-to-liquid ratio", "snowfall forecast mountains", "snowfall forecast machine learning", "orographic snowfall",
+          "new snow density", "Wasatch snow", "Teton snow", "Colorado snowfall", "ski resort snowfall", "AI weather precipitation western United States", "ensemble snowfall postprocessing", "wind downscaling terrain", "SNOTEL forecast")      # every word has to be in the title or summary: keep them short
+MOST = 100                                              # rows a search gives; more than that is said, never cut in silence
 ABOUT = re.compile(r"snow|precip|orograph|mountain|wind|forecast|ski|terrain|HRRR|RRFS|ensemble", re.I)
-ELSEWHERE = re.compile(r"Himalaya|China|Tibet|Korea|Turk|Iran|India|Andes|Africa|Antarc|Greenland|Norw|hurricane|typhoon|tropical|monsoon|solar|wind (?:farm|turbine|power)|urban", re.I)
+ELSEWHERE = re.compile(r"Himalaya|China|Tibet|Korea|Turk|Iran|India|Andes|Africa|Antarc|Greenland|Norw|hurricane|typhoon|tropical|monsoon|Taiwan|Jordan|Morocco|Vietnam|sea ice|glacier|pollen|dust|sand|air quality|solar|wind (?:farm|turbine|power)|urban", re.I)
+
+
+CUT = []
 
 
 def get(url):
@@ -57,7 +60,10 @@ def posts(since):
 
 
 def works(where):
-    return get(f"https://api.openalex.org/works?{where}&select=title,publication_date,doi&per-page=25&sort=publication_date:desc")["results"]
+    got = get(f"https://api.openalex.org/works?{where}&select=title,publication_date,doi&per-page={MOST}&sort=publication_date:desc")
+    if got["meta"]["count"] > MOST:
+        CUT.append(f"{got['meta']['count']} for {urllib.parse.unquote(where.split(',')[0].split(':', 1)[1])}")
+    return got["results"]
 
 
 def papers(since):
@@ -70,7 +76,7 @@ def papers(since):
         for w in works(f"filter=title_and_abstract.search:{urllib.parse.quote(q)},from_publication_date:{since},type:article|preprint"):
             t = w["title"] or ""
             if ABOUT.search(t) and not ELSEWHERE.search(t):
-                out.setdefault(t.lower(), (w["publication_date"], t, w["doi"], f'"{q}"'))
+                out.setdefault(t.lower(), (w["publication_date"], t, w["doi"], f"search: {q}"))
     out.pop("", None)
     return sorted(out.values(), reverse=True)
 
@@ -108,6 +114,8 @@ def main(arg):
         return [f"- new: {x}" for x in sorted(now - was)] + [f"- gone: {x}" for x in sorted(was - now)]
     part("Changes to weather.utah.edu's menu", changed)
     print(f"# New since {arg}" + (f"\n**NOT READ: {', '.join(bad)}.**" if bad else ""))
+    if CUT:
+        print(f"**Only the newest {MOST} read of: {'; '.join(CUT)}.** Take a later date or a narrower search.")
     print("\n".join(out))
     return 1 if bad else 0
 
