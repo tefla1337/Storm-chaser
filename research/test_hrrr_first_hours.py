@@ -69,4 +69,16 @@ one = f.skill(d, t, keep["Colorado"], (2021,))
 d[2025] = d[2025][0], d[2025][1] * 9
 two = f.skill(d, t, keep["Colorado"], (2021,))
 assert np.allclose(one[0]["6 h older"][0], two[0]["6 h older"][0])
+
+# the files as saved can be read back, and give the same days
+import pathlib, tempfile  # noqa: E401,E402
+with tempfile.TemporaryDirectory() as tmp:
+    root = pathlib.Path(tmp)
+    (root / "first").mkdir()
+    for a in pd.date_range("2020-11-01", "2026-05-01", freq="MS"):
+        if a.month in (11, 12, 1, 2, 3, 4, 5):
+            runs = pd.date_range(a, a + pd.offsets.MonthBegin(1), freq="6h", inclusive="left")
+            np.savez(root / "first" / f"{a:%Y-%m}.npz", water=np.ones((len(runs), 2, 3, 24), "float32"), runs=np.array(list(runs.strftime("%Y-%m-%dT%H")), dtype="U13"), codes=np.array(["a", "b", "c"], dtype="U20"))
+    got, codes = f.load(root)
+    assert codes == ["a", "b", "c"] and np.isnan(got[2021][1][0]).all() and np.allclose(f.ways(got[2021][1])[1:], 24)
 print("ok")

@@ -6,6 +6,7 @@ Usage:
     hrrr_first_hours.py score DIR --reviewed     the one reading -> DIR/first-result.md
 
 DIR holds stations.csv and gauges.csv.gz (section 89's, in the project's files, mountain-model/). Needs numpy, pandas; pull also xarray, zarr, icechunk. No key. Nothing here touches a live forecast.
+The 3 by 3 result decides; first-result-nearest.md is printed beside it.
 A month's file: runs [run] as text; water [run, box, gauge, hour], inches in each of hours 1 to 24, for the nearest cell and the mean of 3 by 3; codes [gauge].
 """
 import datetime as dt
@@ -56,7 +57,7 @@ def pull(root):
                 if out.exists() or not len(runs):
                     continue
                 w = np.stack(list(ex.map(one, runs)))
-                np.savez_compressed(out.with_suffix(".part.npz"), water=w, runs=runs.strftime("%Y-%m-%dT%H").values.astype(str), codes=codes.astype(str))
+                np.savez_compressed(out.with_suffix(".part.npz"), water=w, runs=np.array(list(runs.strftime("%Y-%m-%dT%H")), dtype="U13"), codes=np.array(list(codes), dtype="U20"))
                 out.with_suffix(".part.npz").rename(out)
                 print(out.name, w.shape, "blank share", round(float(np.isnan(w).mean()), 4), f"{time.time() - began:.0f} s", flush=True)
 
