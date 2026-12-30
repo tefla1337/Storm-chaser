@@ -45,3 +45,27 @@ H. Storm evenings, ours beside always Winter Park (checks from the review)
   without 2023-24: -0.38 (-0.82 to +0.07)
   without 2024-25: -0.23 (-0.64 to +0.21)
   without 2025-26: -0.48 (-0.91 to -0.05)
+I. Aybars's own bar for Steamboat, given after the read (Dec 29 2026): 10"+ on the day, 6 to 8" more than a near mountain
+  6" more: 58 GOs (14.5 a winter), good 30 (52%, 39% to 65%), wrong mountain 13, nothing anywhere 15, missed at home 46; by mountain sent/good Winter Park 8/4, Copper 14/8, A-Basin 10/5, Steamboat 23/12, Snowmass 3/1
+    sent to Steamboat: average 9.3", 6"+ on 20; 6"+ more than Winter Park on 6, than the best near one on 4
+    Winter Park on as many days: good 31; ours less it a winter -0.2 (-2.5 to +2.0), 2 ahead, 2 behind
+  7" more: 58 GOs (14.5 a winter), good 29 (50%, 38% to 63%), wrong mountain 14, nothing anywhere 15, missed at home 46; by mountain sent/good Winter Park 10/5, Copper 15/8, A-Basin 11/5, Steamboat 19/10, Snowmass 3/1
+    sent to Steamboat: average 9.3", 6"+ on 16; 6"+ more than Winter Park on 4, than the best near one on 4
+    Winter Park on as many days: good 31; ours less it a winter -0.5 (-2.8 to +1.8), 2 ahead, 2 behind
+  8" more: 58 GOs (14.5 a winter), good 29 (50%, 38% to 63%), wrong mountain 14, nothing anywhere 15, missed at home 46; by mountain sent/good Winter Park 11/6, Copper 15/8, A-Basin 12/6, Steamboat 17/8, Snowmass 3/1
+    sent to Steamboat: average 8.9", 6"+ on 14; 6"+ more than Winter Park on 4, than the best near one on 4
+    Winter Park on as many days: good 31; ours less it a winter -0.5 (-2.8 to +1.8), 2 ahead, 2 behind
+  how often Steamboat reported 10"+: 25 mornings; said at 10"+: 35 ; both 15
+  Steamboat 10"+ and 7"+ more than every near mountain: 9 mornings; and 7"+ more than Winter Park 10
+  no Steamboat, GO at 4": 83 days, our pick good 34, Winter Park good 37, nothing near 31, missed near 25
+  no Steamboat, GO at 5": 59 days, our pick good 29, Winter Park good 25, nothing near 20, missed near 38
+  no Steamboat, GO at 6": 42 days, our pick good 23, Winter Park good 21, nothing near 11, missed near 46
+J. Two mountains nearly tied, under 1" apart, with that margin (3"+ said by us or by NBM at one of the four)
+  3": all 124 evenings, first more 47, same 28, second more 49, first more 49% (41% to 58%) | Winter Park against Copper or A-Basin 46: Winter Park more 21, same 12, the other 13, Winter Park more 62% (45% to 78%); winters 5-4 6-3 5-4 5-2
+      which mountain, ours less always Winter Park -0.41" (-0.79 to -0.04); winters -0.08 -0.55 -0.85 -0.13; sent to Steamboat 67
+  6": all 134 evenings, first more 57, same 32, second more 45, first more 56% (48% to 65%) | Winter Park against Copper or A-Basin 56: Winter Park more 25, same 14, the other 17, Winter Park more 60% (45% to 74%); winters 5-4 8-5 6-5 6-3
+      which mountain, ours less always Winter Park -0.62" (-0.94 to -0.29); winters -0.52 -0.98 -0.83 -0.05; sent to Steamboat 25
+  7": all 136 evenings, first more 58, same 34, second more 44, first more 57% (49% to 66%) | Winter Park against Copper or A-Basin 56: Winter Park more 25, same 14, the other 17, Winter Park more 60% (45% to 74%); winters 5-4 8-5 6-5 6-3
+      which mountain, ours less always Winter Park -0.65" (-1.00 to -0.30); winters -0.57 -1.00 -0.78 -0.18; sent to Steamboat 16
+  8": all 135 evenings, first more 54, same 35, second more 46, first more 54% (46% to 63%) | Winter Park against Copper or A-Basin 58: Winter Park more 27, same 14, the other 17, Winter Park more 61% (47% to 76%); winters 6-4 9-5 6-5 6-3
+      which mountain, ours less always Winter Park -0.62" (-0.99 to -0.25); winters -0.59 -0.88 -0.71 -0.26; sent to Steamboat 13
