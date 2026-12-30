@@ -5510,3 +5510,4 @@ Code: `research/his_wind.py`.
 
 **Weak spots, known now.** Few holidays: about four of each kind to learn from. One station stands for 60 miles. 75% is a choice; 65 and 85 are printed beside and decide nothing. Crashes and closures aren't foreseen. A snowy day here is one that was, not one forecast.
 Code: `research/i70_crowds.py`.
+**Result (Dec 29):** "Crowds only" (`research/backtest.md`, "When is I-70 crowded"). Not reviewed by another model before the reading; the rules and code were committed first (634dd43).

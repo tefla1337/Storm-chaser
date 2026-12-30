@@ -244,6 +244,17 @@ def step3(days, marks, root):
                           + (f"  start {st.median(a[0] for a in some)}, end {st.median(a[1] for a in some)}" if some else ""))
 
 
+def busy_share(days, marks):
+    print("\nHow many days in 10 were crowded, by kind and hour (all winters but 2020-21; the mockup's numbers, made after the reading)")
+    for way in "we":
+        by = collections.defaultdict(list)
+        for d, v in days[way].items():
+            if period(d):
+                by[kind(d)].append(v)
+        for k, rows in sorted(by.items()):
+            print(f"  {way} {k:16} {len(rows):3} days  " + " ".join(f"{h}:{10 * sum(r[h] >= marks[way] for r in rows) / len(rows):.1f}" for h in range(5, 21)))
+
+
 def step4(counts):
     print("\n4. The last Sunday of the holidays against ordinary Sundays (cars an hour)")
     for s, name in STATIONS.items():
@@ -274,6 +285,7 @@ def main():
     step1(days, marks, table)
     step2(days, marks)
     step3(days, marks, root)
+    busy_share(days, marks)
     step4(counts)
 
 
