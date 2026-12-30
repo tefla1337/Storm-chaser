@@ -1,0 +1,91 @@
+FXUS65 KGJT 300617
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1117 PM MST Tue Dec 29 2026
+
+.KEY MESSAGES...
+
+- Temperatures will continue to gradually warm through Friday,
+  with high temperatures reaching well above normal. 
+
+- Mountain showers are possible through Friday, with the
+  majority of accumulating snowfall during this time period  
+  expected over the Uinta Mountains, where a Winter Weather 
+  Advisory has been issued.
+
+- This weekend, widespread valley rain and mountain snow 
+  chances increase as moisture from an atmospheric river and a 
+  deep pacific trough move through the area.
+
+&&
+
+.DISCUSSION...
+Issued at 951 PM MST Tue Dec 29 2026
+
+WARM + PERIODS OF MOUNTAIN SNOW THROUGH FRIDAY: 
+
+The gradual warming trend will continue, with high temperatures
+expected to increase over the next few days. Highs are forecast
+to reach around 15 degrees above normal by Friday, then decrease
+over the weekend. Dry weather is forecast for most areas through
+Friday, but moisture associated with an Atmospheric River (AR) 
+will begin to advect into the region on Wednesday, leading to 
+periods of snowfall in high terrain areas. Most of this 
+snowfall will be over the Uinta Mountains, where a Winter 
+Weather Advisory has been issued for 5 PM MST Wednesday through
+5 AM MST Friday above 8000 feet for 4 to 8 inches of snow with 
+locally higher amounts possible. Additionally, strong wind 
+gusts may lead to blowing snow conditions in the Uinta 
+Mountains during this period, so be sure to use caution if 
+traveling. Most other mountain ranges could see some light snow 
+at times, but little is expected to accumulate.
+
+ACTIVE WEATHER THIS WEEKEND:
+
+A deep trough will propagate across the West this weekend while
+moisture remains elevated due to an AR. Substantial synoptic 
+forcing is expected to create widespread precipitation across 
+eastern Utah and western Colorado. Flow will primarily be 
+southwesterly with this system, which will support orographic 
+lift over the southern Colorado mountains. So, the San Juan 
+Mountains are favored for the greatest snow accumulations this 
+weekend, particularly on south or southwest facing slopes. 
+Confidence remains low regarding snow totals as the warm, 
+southwesterly flow introduces uncertainty on snow levels. 
+Additionally, ensemble guidance continues to show significant 
+disagreement between ensembles and respective ensemble members. 
+However, current probabilistic guidance continues to suggest a 
+high chance of at least 6 inches of snowfall across the San 
+Juans, and at the highest elevations of most other mountain 
+ranges. Continue to monitor the forecast if you plan on 
+traveling or recreating outdoors this weekend.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z THURSDAY/...
+Issued at 1049 PM MST Tue Dec 29 2026
+
+Mainly clear skies will give way to increasing high and then mid 
+clouds during the overnight period as a weak system moves through. 
+Some stronger winds aloft area expected with this system and could 
+lead to areas of LLWS in the higher TAF sites. A few TAF sites could 
+also see ILS conditions through the early morning hours with markers 
+AOA 5kft agl. Otherwise VFR is expected to prevail under light 
+surface winds.
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...None.
+UT...Winter Weather Advisory from 5 PM Wednesday to 5 AM MST Friday 
+     for UTZ023.
+
+&&
+
+$$
+
+DISCUSSION...GF/TGJT
+AVIATION...TGJT

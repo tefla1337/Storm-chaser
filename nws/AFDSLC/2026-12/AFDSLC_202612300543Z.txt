@@ -1,0 +1,138 @@
+FXUS65 KSLC 300543
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1043 PM MST Tue Dec 29 2026
+
+.KEY MESSAGES...
+
+- South winds gusting to 50 mph are expected across western Utah 
+  Wednesday afternoon and evening. This will result in strong 
+  cross winds along east-west oriented routes including I-80, 
+  where local gusts may exceed 60 mph in favored locations. 
+
+- Periods of valley rain and accumulating mountain snow are
+  expected through Thursday night across much of northern Utah.
+  Mountain snow accumulation of 6 to 12 inches is likely, with 
+  higher totals in southwest flow favored locations. Snow levels 
+  may fall to the benches at times, but accumulations should 
+  remain above 5000 feet, though valleys with cold pools that fail
+  to mix out could see accumulating snow.
+ 
+- A low pressure system will bring widespread valley rain and
+  mountain snow across the region Saturday. As colder air spreads
+  into the area, snow levels will fall below 5000 feet late 
+  Saturday afternoon through Saturday evening before precipitation
+  winds down Saturday night. Significant snowfall looks 
+  increasingly likely across the mountains, however some 
+  uncertainty remains regarding the evolution of this system. 
+
+&&
+
+.DISCUSSION...Utah will remain under a southwesterly flow into
+Friday as a broad trough slowly deepens off the West Coast. This
+trough is associated with a landfalling atmospheric river (AR) which
+will mostly take aim on the California coast and into the Sierra 
+Nevada during this time. Then, as the trough moves inland, the 
+flow over Utah will turn more southerly Friday into Friday night 
+while the atmospheric river shifts into Arizona with remnant 
+moisture spreading into southern Utah.
+
+For tonight through Thursday, a series of weak disturbances will
+ripple through, and just north of, northern Utah. This will bring
+a period of unsettled wet weather to mainly northern Utah (with 
+a few showers across the southwest Utah mountains as well) as 
+these disturbances tap some remnant AR moisture that manages to 
+make it around the northern tip of the Sierra Nevada. The first 
+round will impact the area mainly during the tonight through 
+Wednesday morning timeframe. Precipitation amounts during this 
+time are expected to be fairly minor. However, precipitation in 
+some northern valleys where cold pools remain, such as areas near 
+the Idaho border and the Salt Flats, may begin as snow tonight. By
+Wednesday afternoon, increased winds may aid better mixing and 
+bring snow levels above valley floors. These winds are expected to
+become fairly strong, with gusts of 40 mph or greater across much
+of western Utah Wednesday late morning through evening.
+
+A bit of a lull in precipitation looks to occur Wednesday 
+afternoon, though a few showers will linger. Precipitation will
+increase again Wednesday night across northern Utah, becoming more
+widespread across northern and western Utah Thursday. Models bring
+a frontal boundary into northern Utah for Thursday which will
+serve as a focus for heavier precipitation. Additionally, snow 
+levels will fall again near this boundary, with periods of 
+rain/snow mix returning to valleys near the Idaho border. 
+Otherwise, the rest of the forecast area is expected to see snow 
+levels near 6.5-7.5 kft. 
+
+Another brief lull in precipitation looks to occur on Friday
+before moisture transport increases with the AR and the
+approaching trough provides dynamic support for widespread
+precipitation to develop for Friday night through Saturday night.
+Heaviest precipitation during this time is expected over the
+southern Utah mountains and adjacent upslope valleys. Snow levels
+will lower again on Saturday, approaching the valley floors 
+Saturday night. Any threat of heavy rain producing excess runoff
+will be greatest during the Friday evening into Saturday morning
+timeframe when heavier precipitation rates and high snow levels
+overlap. 
+
+Significant precipitation is expected for the mountains of Utah,
+but will occur over a 4-day period. Latest NBM 25th-75th
+percentile amounts range from 2.2-3.75 inches, with 15-25 inches 
+of snow except approaching 35-40 inches across the upper 
+Cottonwoods, high Uintas, and near Brian Head. In the valleys, 
+25th-75th percentile precipitation amounts range from less than 1 
+inch away from the mountains to 1.5-2.2 inches near the mountains.
+
+Precipitation will wind down Sunday afternoon as the storm system
+exits the area. However, the pattern remains progressive through
+next week, producing periods of unsettled weather over the area. 
+
+&&
+
+.AVIATION...
+KSLC...An area of light, likely elevated, precipitation is expected 
+to move over the KSLC terminal around 07Z, bringing around a 20-30% 
+chance of producing light rain over the KSLC terminal through around 
+13-14Z. A more likely impact from this area of elevated 
+precipitation will be CIGs around 5-6kft AGL, which will help to 
+obscure local topography. Lower CIGs are also expected to remain in 
+place through around 18Z before lifting to around 7-10kft AGL. South 
+winds are also expected to become gusty (20-25kts) around this time, 
+with gusty south winds remaining in place throughout the morning and 
+afternoon. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected to 
+prevail across the southern two-thirds of the forecast area through 
+the TAF period, with the northern third of the area expected to see 
+an area of light precipitation move into the area which will bring 
+upwards of a 30-60% chance of producing light rain on the northern 
+Wasatch Front, light rain/snow mix in the Cache, and light snow in 
+southwest Wyoming/ Wasatch Back. In rain/snow and snow, expect MVFR 
+to IFR conditions. This area of precipitation will remain in place 
+through much of the day from about KOGD northward. Elsewhere, lower 
+CIGs will bring areas of mountain obscuration. South winds are 
+expected to become gusty through the morning hours, with peak speeds 
+ranging from 20-30kts areawide.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory from 9 AM to 9 PM MST Wednesday for UTZ101-102-115-
+     122.
+
+     Winter Weather Advisory from 8 PM Wednesday to 5 AM MST Friday 
+     for UTZ110>112.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cheng
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
