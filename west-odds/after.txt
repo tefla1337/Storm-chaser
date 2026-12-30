@@ -1,0 +1,13 @@
+Alta all n=191 report/number 1.31, median report-number 1.0, beat 61%; nbm 1.12; hrrr 1.60; by winter 1.43 1.39 1.18 1.11
+Alta 2-5 n=105 report/number 1.63, median report-number 0.7, beat 61%; nbm 1.26; hrrr 2.28; by winter 2.00 1.70 1.49 1.32
+Alta 6+ n=86 report/number 1.19, median report-number 1.2, beat 60%; nbm 1.05; hrrr 1.37; by winter 1.30 1.27 1.00 0.98
+Jackson all n=201 report/number 1.13, median report-number 0.3, beat 53%; by winter 1.32 1.29 1.01 0.93
+Jackson 2-5 n=124 report/number 1.36, median report-number 0.6, beat 57%; by winter 1.64 1.38 1.34 1.04
+Jackson 6+ n=77 report/number 1.00, median report-number -0.7, beat 47%; by winter 1.15 1.21 0.88 0.87
+--- Alta, every morning with a report where either says 2"+
+NBM 226 said 8.7, came 8.4, miss 4.21  by winter [4.88, 3.23, 4.41, 4.2] 6+ said 58% came 60%, right 82%, caught 79%
+HRRR 226 said 5.9, came 8.4, miss 3.81  by winter [4.29, 3.7, 3.86, 3.06] 6+ said 42% came 60%, right 91%, caught 64%
+average 226 said 7.3, came 8.4, miss 3.55  by winter [4.34, 3.07, 3.59, 2.83] 6+ said 50% came 60%, right 87%, caught 72%
+average x1.2 226 said 8.8, came 8.4, miss 3.70  by winter [4.55, 2.7, 3.97, 3.24] 6+ said 57% came 60%, right 84%, caught 79%
+NBM x1.1 226 said 9.5, came 8.4, miss 4.49  by winter [5.0, 3.21, 4.95, 4.81] 6+ said 61% came 60%, right 81%, caught 82%
+average better than NBM by 0.157 [0.085 0.23 ]
