@@ -140,8 +140,9 @@ def test_ecmwf_is_read_at_the_ratio_the_total_snow_map_draws():
     _, stake = ab.ecmwf(data, [(T(25, 0), j)], T(25, 0), FIXED["maps"]["jackson"])
     _, color = ab.ecmwf(data, [(T(25, 0), j)], T(25, 0), FIXED["maps"]["highlands"])
     assert stake == [12] * 4 and all(abs(x - 6) < .2 for x in color)
-    drawn = (pathlib.Path(__file__).resolve().parents[1] / "app" / "maps.js").read_text(encoding="utf-8")
-    assert f"KUCHERA = {ab.KUCHERA};" in drawn
+    root = pathlib.Path(__file__).resolve().parents[1]
+    assert f"KUCHERA = {ab.KUCHERA};" in (root / "app" / "maps.js").read_text(encoding="utf-8")
+    assert f'kuchera: {{ name: "Kuchera ratio", from: {ab.KUCHERA} }}' in (root / "v2" / "maps.js").read_text(encoding="utf-8")
 
 
 def test_ecmwf_leaves_the_06z_and_18z_runs_out():

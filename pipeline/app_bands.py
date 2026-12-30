@@ -17,7 +17,7 @@ WHICH RUN. For each morning and model: the newest run posted that holds all of i
 never mixed inside a morning. Runs looked at: 00, 06, 12 and 18z (HRRR reaches 48 h, RRFS 84 h). A morning no run holds whole is null.
 OUR AVERAGE is made on the page from NBM, HRRR and RRFS of ONE run, the newest that all three have for that morning (three_way.py's rule); where that
 is not each model's own newest, those older values are under "avg". It uses RRFS's own snowfall, not the Utah chart, so it is not the logged start.
-ECMWF: the app's total snow (total.json; 00z and 12z runs), at Kuchera's ratio as the Total snow map draws it (Utah's made this run read lower at all ten resorts tried: research/backtest.md, PLAN §39), at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
+ECMWF: the app's total snow (total.json; 00z and 12z runs), at Kuchera's ratio like the Total snow map (closer than Utah's at all ten resorts tried: research/backtest.md, PLAN §39), at the resort's own point and stake height, so above that map's colors, which use the model's lower ground; Aspen Highlands, which has none, from the total map.
 WIND, for the page's lean: snow-weighted share of the day's wind from each of 8 directions, times how far it may move snow (nothing below 12 mph, all
 of LEAN from 30 mph). From storm.json's hours where they hold the whole morning and have snow; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
 model's ground, HIGH), weighted by its own snow. Null: no snow to time the wind by.
