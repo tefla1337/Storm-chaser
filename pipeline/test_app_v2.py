@@ -479,11 +479,11 @@ def test_the_pictures_sky_is_the_forecasts():
 const steps = [{ t: "2027-01-01T12:00Z", sky: [100, null] }, { t: "2027-01-01T18:00Z", sky: [0, 0] }];
 const D = { sites: { A: { days: [{ d: "2027-01-01", sky: 20 }, { d: "2027-01-02", sky: null }], steps }, B: { days: [], steps: [{ t: "2027-01-01T12:00Z", sky: [null, null] }] }, C: {} } };
 console.log(JSON.stringify([[0, 37, 38, 62, 63, 87, 88, 100].map((x) => cloudWord(x / 100)),
-  [cloudOn("A", "2027-01-01"), cloudOn("A", "2027-01-02"), cloudAt("A", Date.parse("2027-01-01T13:00Z")), cloudOn("B", "2027-01-01"), cloudOn("C", "2027-01-01")],
+  [cloudOn("A", "2027-01-01"), cloudOn("A", "2027-01-02"), cloudAt("A", Date.parse("2027-01-01T13:00Z")), cloudOn("B", "2027-01-01"), cloudOn("C", "2027-01-01"), cloudOn("A", "2027-01-05")],
   [0, 0.2, 0.7, 1, null].map(calm).map((x) => [x.clouds, x.w[1]])]));"""
     words, clouds, skies = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
     assert words == ["sunny" if x <= app_days.SUNNY else "partly sunny" if x <= app_days.PARTLY else "mostly cloudy" if x <= app_days.MOSTLY else "cloudy" for x in (0, 37, 38, 62, 63, 87, 88, 100)]
-    assert clouds == [0.2, 0, 1, None, None], clouds
+    assert clouds == [0.2, None, 1, None, None, None], clouds
     assert skies[0] == skies[1] == [0, 0] and 0 < skies[2][0] < 1 and skies[3] == [1, 0.6] and skies[4][1] == 0, skies
 
 

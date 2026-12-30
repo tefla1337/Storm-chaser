@@ -331,7 +331,8 @@ function skyAt(L, t, looks) {
 /* How cloudy it is there, 0 to 1, or null where the forecast doesn't say (the Weather Service's, as in the days table). On a morning: its 8 am to 5 pm average, or past the table's end the hours around 10 am; at a time: its own hours */
 const cloudAt = (c, t) => {
   const S = D.sites[c].steps || [],
-    v = (S.findLast((x) => Date.parse(x.t) <= t) || S[0])?.sky?.filter((x) => x != null) || [];
+    at = S.findLast((x) => Date.parse(x.t) <= t) || S[0],
+    v = (at && t < Date.parse(at.t) + 6 * HOUR && at.sky?.filter((x) => x != null)) || []; // each step is six hours: past the last one nothing is known
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length / 100 : null;
 };
 const cloudOn = (c, d) => {
@@ -475,7 +476,7 @@ function top(c, was, ground) {
   if (!P || OLD || !canDraw()) return was; // an older update's numbers aren't in bands.json
   WAS = was;
   GROUND = ground;
-  return `<section class="summit" data-c="${c}" style="--foot:${P.foot}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(P.name || full(c))}, colored by the new snow we expect on each part of it"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div><div class="crests" aria-hidden="true"></div></div>
+  return `<section class="summit" data-c="${c}" style="--foot:${P.foot}"><div class="view"><img src="assets/peak/${P.pic}-mountain${SIZED}.webp" alt="" width="2880" height="1620"><canvas role="img" aria-label="${esc(P.name || full(c))}, with the new snow we expect at its best-known runs"></canvas><svg class="lifts" viewBox="0 0 1600 900" aria-hidden="true"></svg><canvas class="flakes" aria-hidden="true"></canvas><div class="names" aria-hidden="true"></div><div class="crests" aria-hidden="true"></div></div>
   <div class="live" inert></div><div class="to3d"><div class="x-seg" role="group" aria-label="Picture or live map"><button type="button" data-to="pic" aria-pressed="true">Picture</button><button type="button" data-to="map" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.5 5.7v8.6L10 18.5 2.5 14.3V5.7zM2.5 5.7 10 10l7.5-4.3M10 10v8.5"/></svg>Live 3D map</button></div><p aria-live="polite">${small() ? "" : "Or click the mountain"}</p></div><p class="over"><b>${esc(P.name || full(c))}</b><span></span><i class="ramp"></i></p>
   <div class="cap"><h1>${esc(full(c)).replace(/\S+-\S+/g, `<span class="whole">$&</span>`)}</h1><p class="base">${ground}</p>${window.STORY?.here(c) || ""}${P.pics.length > 1 ? `<div class="turns" role="group" aria-label="Which side of the mountain">${P.pics.map(([pic, name], i) => `<button type="button" data-view="${i}" aria-pressed="${i === (VIEW[c] || 0)}"><img src="assets/peak/${pic}-t.webp" alt="" width="240" height="135"><span>${esc(name)}</span></button>`).join("")}</div>` : ""}</div><div class="deck"></div></section>`;
 }
@@ -507,7 +508,7 @@ function fill(box, P, L, info, B) {
   <div class="which" role="group" aria-label="Play a storm"${L.length > 1 ? "" : " hidden"}>${L.map((w, i) => `<button type="button" data-storm="${i}" aria-pressed="false">${ICON}<b>${g(w.in)}"</b><span>${esc(nameOf(w)).replace(/ storm$/, "<i> storm</i>")}</span></button>`).join("")}${L.length > 1 ? `<button type="button" data-storm="all" aria-pressed="false">${ICON}<b>${g(all)}"</b><span>${L.length > 2 ? "All of them" : "Both"}</span></button>` : ""}</div>
   <p class="say" aria-live="off"></p><ul class="others">${info.areas.map((a) => spot("li", info.few.includes(a[0]) ? " few" : "", a)).join("")}</ul>`,
   );
-  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><button type="button" class="paint" aria-pressed="${PAINTED}">Color the mountain</button><span class="whose">Big numbers are our most likely, the smaller ones under them our likely range. <em></em>Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live]?.curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. ${P.from ? "" : "The live 3D map uses the same numbers and colors. "}The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
+  box.querySelector(".deck").innerHTML = `${timeline()}<p class="mapkey"><span class="ramp"></span><button type="button" class="paint" aria-pressed="${PAINTED}">Color the mountain</button><span class="whose">Big numbers are our most likely, or what has fallen so far while a storm plays. The smaller ones are our likely range for the whole storm. <em></em>Our number at ${P.stake || "the stake"}, spread over the mountain by height${B.maps[P.live]?.curve ? ", from 26 winters of snow measured at four heights here" : ", the way its winters add up"}. Wind drifting isn't in it. ${P.from ? "" : "The live 3D map uses the same numbers and colors. "}The mountain is a drawing. Base area © OpenStreetMap contributors.</span></p>`;
 }
 /* One thing to know about the day the clock is on: how the snow falling then will ski, and the wind if it's snowing. At the end, the biggest morning. */
 function saysAt(c, L, t, end) {

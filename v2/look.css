@@ -782,4 +782,4 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .whose em { font-style: normal; color: var(--ink); }
 .summit.plain .paint { visibility: hidden; }
 @media (max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px) { .summit .paint { order: 7; align-self: flex-start; min-height: 44px; margin: 10px 18px 0; } .summit.open .paint { opacity: 0; visibility: hidden; } }
-@media (max-height: 500px) and (orientation: landscape) { .summit .mapkey { display: flex; gap: 12px; } .summit .mapkey .ramp { flex: 1; } .summit .paint { padding: 4px 10px; font-size: 13px; } }
+@media (max-height: 500px) and (orientation: landscape) { .summit .below li + li { margin-top: 2px; } :root .summit .below li b { padding-block: 0; } .summit .below { margin-top: 5px; } .summit .below b i { display: inline; } .summit .below b .r { margin: 0 0 0 7px; font-size: 15px; } .summit .mapkey { display: flex; gap: 12px; } .summit .mapkey .ramp { flex: 1; } .summit .paint { padding: 4px 10px; font-size: 13px; } }
