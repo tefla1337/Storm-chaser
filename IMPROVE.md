@@ -10,7 +10,7 @@ process, advocate.
 
 ## Open
 
-- [advocate] **The drive forecast leaves out the part that costs the most time: delay (critic note, Claude, Dec 29 2026).** *Evidence:* two last Sundays of the holidays peaked at 3 h 32 min and 1 h from Silverthorne to C-470; car counts can't tell them apart (`research/backtest.md`, "When is I-70 crowded").
+- [advocate] **The drive forecast leaves out the part that costs the most time: delay (critic note, Claude, Dec 29 2026).** *Evidence:* two last Sundays of the holidays peaked at 3 h 32 min and 1 h from Silverthorne to C-470; car counts don't mark delay, and were lower than usual on the slow one (`research/backtest.md`, "When is I-70 crowded").
   *Proposal:* with the site owner's yes, test measured drive times since 2022 against day, holiday and forecast snow. Without it, drop the idea rather than show crowds as delay. (Claude, Dec 29)
 - [process] **The winter "ran wet" check will very likely be unable to count, and no later read is set (critic note, Claude, Dec 29 2026).** *Evidence:* `research/PLAN.md` §31 needs 5 runs of gauge-wet days from Dec 12 to Jan 1; `counts` (nothing read) shows 3 through Dec 28, and 5 would need dry, wet, dry, wet over the last four days. Snowy spells merge into long runs, and §31 says to read once.
   *Proposal:* at the Jan 3 review, if it is still under 5, Aybars decides whether to fix one later read (say, after Apr 30) with its rules written before anything is read, or let the fall labels stand as a description. (Claude, Dec 29)
