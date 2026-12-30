@@ -6079,3 +6079,36 @@ Code: `research/colorado_odds.py` (`counts` and `tries` see only whether a repor
 Code: `research/west_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_west_odds.py`.
 **Review (Dec 30, a different model, before any amount was read):** no leak; ten numbers worked out again from the raw files matched, as did the ranges of the live curve. Mended on its word: Alta's runs and hours, what "loses" means, the comparison with the curve taught here now on the mountains that count, and when that one can be offered.
 **Done Dec 30:** read once at 261651d. NOT SHOWN, Colorado's and the one taught here: both failed on calls of 6"+. Small numbers ran low (`research/backtest.md`, "Does Colorado's range mend tomorrow's odds").
+
+## 101. Do NBM's first hours hold too little snow, and does that pull the evening's number for tomorrow down? (rules fixed Dec 30 2026, before any of these runs was added up; §100 is two other open pull requests')
+**Why (Aybars, Dec 30: "anywhere else that could yield improvements").** HRRR's hours 1 to 6 are a quarter short of water at our mountains (§95). NBM takes HRRR in, and its own first hours were never looked at. We lean on them harder than on HRRR's: **on our NBM page, every hour of the day already past is the first hour of the run that began as it did.** Checked Dec 30 on saved pages of Dec 24 to 28 against NOAA's files: at Alta all 9 wet past hours looked at fit that run's hour 1, and no later hour of an older run fits more than 5 of them (matches only, no amounts printed; Jackson and Steamboat are read at a neighboring cell and could not be checked). So by evening half of tomorrow's 24 hours is a string of first hours, and by 11:30 pm three quarters. That page is where every resort's number starts, but for the next morning at the five of `pipeline/three_way.py`, whose 12z start holds hours 1 to 24 of one run.
+**Gate:** whether the past hours of tomorrow's number should come from an older run. Nothing here changes a forecast, a call or the app; that takes Aybars's yes.
+
+**Not blind to:** §95 and §96; NBM's snow this fall at about 0.73 of Colorado's reports (Dec 22 check); its six-hour water record running dry since May (not read here). No total of NBM's by hour of the run was ever printed.
+
+**What is read.** NBM's own hourly snow (inches) at the five Colorado points held in every season (Steamboat's summit, Berthoud Pass for Winter Park, the Eisenhower tunnel for A-Basin, Vail Pass for Copper, Snowmass); Alta and Jackson printed. **This fall**, Oct 1 to Dec 29 2026 (version 5.0, from Nov 3 5.1): the version we use, so **it alone has a say.** Four winters of version 4 (Nov to April, 2022-23 to 2025-26) are printed beside it: is it an old habit or a new one?
+
+**Test 1. Is the start dry?** §95's: each day's 24 hours from hours 1 to 6 of the four long runs, over the same hours from hours 7 to 12 of the runs before. Model against model.
+- **Dry start:** 0.85 or less, range wholly under 0.95. **Wet start:** 1.15 or more, wholly over 1.05. **Neither:** the whole range between 0.85 and 1.15. **Unclear:** the rest.
+- Printed: hour by hour to 18 against six hours further out, and hours 13 to 18 over 7 to 12.
+
+**Test 2. Does it move tomorrow's number?** The 24 hours from 5 am to 5 am MST (12z to 12z), this fall, as each of these would have had them, over the **whole morning run** (06z, hours 7 to 30, no first hours in it):
+the 12z run (hours 1 to 24); the 12z run's first six hours and the 18z run; **the evening page** (12 first hours strung together, then the 00z run's hours 1 to 12: about 7 pm); the late page (18 first hours, then the 06z run's 1 to 6); all 24 first hours; and the evening page **mended**, every hour from hours 7 to 12 of a run.
+- The evening page decides. **Pulled down:** 0.90 or less, range wholly under 1. **Pushed up:** 1.10 or more, wholly over 1. **Neither:** the range between 0.90 and 1.10. **Unclear:** the rest.
+- **Is it the first hours?** The evening page over the mended one: they **carry it** at 0.95 or less with the range wholly under 1 (or 1.05 or more, wholly over). Otherwise the number moves with the hour for some other reason, and a mend of the first hours wouldn't help.
+- A forecast also moves because it learns. Over a whole fall that should even out; a steady fall or rise with the hour is a fault of the numbers, on one side or the other. Test 1 says which hours it sits in.
+
+**Beside the reports, a description, no reading.** Each way's total over what the five resorts reported, and its average miss, on mornings with an inch or more in a run or on the report. Our own log of reports starts Dec 12, so about 18 mornings: enough to say which way it leans, not to choose. Read whatever tests 1 and 2 say, after them.
+
+**What follows,** the first line that fits:
+1. *Pulled down or pushed up, and the first hours carry it:* a test of the mend against past winters' reports, under rules of its own, before anything is offered. Until then a caution for whoever reads the evening page.
+2. *Pulled down or pushed up, not shown to come from the first hours:* recorded as a lead of its own (what NBM says a day out against the last hours), no mend tested.
+3. *A dry or wet start, evening Neither or Unclear:* recorded with its size; a caution where a new run's next hours are read alone (the page of hours). No number changes.
+4. *The rest:* recorded, closed.
+
+**Ranges:** 95%, 10-day blocks redrawn within each season, all places in a group together, 2,000 times, seed 101. **This fall is only nine blocks and a handful of storms,** so its ranges are rough and likely too narrow; Colorado's two readings are printed again without the snowiest ten days (by the older run's snow), and one that fails there is told as a lead. In an even world (the reviewer's invented falls) "Dry start" came up falsely in 2 to 6% and "Pulled down" in 5 to 8%. Nothing is read with under 85 of the fall's 90 days whole.
+**Weak spots.** Our evening updates may hold a newer or older run than the 00z. Snow at one cell. Copper's, A-Basin's and Winter Park's points are the passes nearby. October to December only. Drier than the run before isn't drier than the truth.
+**The pull:** about 6 GB read from NOAA's free archive by the fetcher already in the repo, a few MB kept.
+Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--reviewed`); invented runs: `research/test_nbm_first_hours.py`.
+**Review (Dec 30, a different model, before any amount was read):** one error, mended: "Pulled down" could come true with first hours that weren't short, if NBM simply says more a day out, so the evening page is now set against the mended one too. The way each number is put together matched its own list of runs and hours.
+**Done Dec 30:** read once, on the rules of 7dec925. Test 1 **Neither**, test 2 **Unclear**: line 4, recorded and closed (`research/backtest.md`, "NBM's first hours at our mountains"). Two changes to the code on the way, neither to a rule: redraws of October's few blocks that held no snow at all are left out, and the table beside the reports has no ranges, since its mornings span only three blocks.
