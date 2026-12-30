@@ -6493,6 +6493,75 @@ In all: NBM 284", HRRR 158", Utah's HRRR file 176", its GFS file 196". The last 
 The set has no dates, so mornings of one storm count as separate at each observer.
 Code: `research/utah_text_ratio.py`. The files as downloaded: the project's `utah-snow/` folder.
 
+## Which findings never reached the forecast? (PLAN §94; Dec 30 2026)
+
+**For Aybars: one should move a number.** In Colorado, three to eight mornings out, our snow number should start from 70% of the European ensemble and 30% of the American, not half of each. On six past winters that missed by less in every one, at all five resorts, and called more of the 6"+ and 12"+ storms right, the five taken together. It is small: 2% over all storms against the start as it runs today, 6% when the two disagree widely. Two more findings are worth saying in words. The rest were left out for a good reason or are already in use. **Nothing changes without his yes.**
+
+He asked (Dec 29) whether "significant" findings had ended with no change that should have been one. Every reading on this page was set beside the rule cards, `pipeline/SCAN.md` and the code, and beside the rows the updates logged on December 29. Three findings had never had the test that would settle them. Rules and code were reviewed on another model and fixed before the one read (5fcc096c). In brackets: 95%.
+
+**1. The European's weight in Colorado: "Give the European more" (finding).** Totals of 2 and 3 mornings at Steamboat, Winter Park, Copper, A-Basin and Snowmass, 21,715 totals in 94 ten-day blocks, winters 2020-21 to 2025-26, against the resorts' own reports.
+
+| | The plain middle's miss | 70% European | The European alone |
+|---|---|---|---|
+| All five | 3.69" | **-3.0% (-3.9 to -2.1)** | -4.7% (-6.7 to -2.6) |
+| Steamboat | 3.95" | -1.1% (-2.2 to 0.0) | -0.1% (-2.9 to 2.9) |
+| Winter Park | 4.05" | -4.5% (-6.0 to -3.0) | -8.1% (-11.6 to -4.6) |
+| Copper | 3.22" | -4.0% (-5.4 to -2.7) | -7.0% (-10.0 to -4.0) |
+| A-Basin | 3.52" | -4.9% (-6.5 to -3.3) | -9.7% (-13.3 to -6.0) |
+| Snowmass | 3.53" | -1.5% (-2.7 to -0.4) | -1.1% (-3.8 to 1.6) |
+| The two far apart (2,936 totals, 85 blocks) | 4.74" | -10.4% (-13.0 to -7.2) | -17.1% (-23.6 to -9.2) |
+
+- By winter: -4.8, -4.8, -2.6, -3.2, -2.4 and -0.4%. With each start's level evened, -2.5%, so it isn't won by being lower. 6"+ calls right: 7,744 to 7,851 of 10,903; 12"+: 1,076 to 1,143 of 3,558. Snowmass alone calls a few less right (2,022 to 2,009 and 363 to 353).
+- **Against the start as it runs live** (Winter Park's east-wind cut and the split's rounding toward the European in; after the result, a description): -2.2% (-2.8 to -1.6) over all, 3.64" to 3.56"; far apart -6.0% (-7.9 to -3.8), 4.44" to 4.17". At Winter Park it holds outside the mornings the cut touches (-2.9%). **Last winter it gained almost nothing,** 0.4%, and nothing on splits.
+- **Why it was missed:** §14 found the European's miss of the gauges' water 18% smaller than the American's in Colorado, but its proposal was about splits everywhere, where no single choice won. The Colorado part was written down as a description and got only the rounding.
+- **More than 70% did better still** (80%: -3.1% against today's, all European: -3.7%), seen after the result. 70% was the figure fixed beforehand, so it is the one put forward; the European alone gets one read on April 30 (§94).
+
+**When the American is the one with far more (a description, found after the result).** 1,601 totals in 67 blocks: today's start said 8.2" on average and 5.2" came. One report in six beat it, and 43% came in under half of it (a third or more in every winter, 34 to 66%). Against the 70% start it is one in four and 43%; least so at Snowmass (41% and 28%). Starting at the European's own number would have missed by 27% less (21 to 31). **Not put forward as a number:** it loses a third of the 6"+ storms called right there (555 to 372), the trade that turned down Steamboat's cut (§76). In words it is worth saying. §14 had seen the same at the gauges on Dec 22 (the American the nearest on 9 of 40 such storms at 3 to 5 days and 7 of 51 at 6 to 8, all six gauges) and it went nowhere.
+
+**2. One European run far over our number: "Not by itself a reason to go up".** 304 totals in 27 blocks, two winters, where its number at Kuchera's ratio was 1.5 times ours and 4"+ over. Going halfway up to it missed by 15% more (-16 to +66).
+
+| | We said | The run said | Came | Beat our number | Totals / blocks |
+|---|---|---|---|---|---|
+| All four resorts | 6.9" | 14.3" | 8.6" | 58% | 304 / 27 |
+| Steamboat | 8.5" | 16.1" | 8.6" | 44% | 87 / 20 |
+| Steamboat, the ensembles far apart too, as this week | 10.4" | 18.9" | 11.0" | 60% | 43 / 16 |
+| Winter Park, Copper and A-Basin | 6.3" | 13.6" | 8.6" | 63% | 217 / 25 |
+
+- *Winter Park, Copper and A-Basin:* a run like that leaned the right way more often than not, but it said far too much: halfway up missed by no less there either (4.54" against 4.31").
+- **This is the answer to "why wouldn't 17 inches change our call" for January 2 to 4 (12z 12/29 run; ours 10").** The model isn't too snowy on average: over all storms its total at that ratio is about what Steamboat reports (§33). But when it stands far over the ensembles, it is that run which is usually off: at Steamboat as much as it said came 6% of the time. The European family already counts in our number, and part 1 gives it more: on the 00z 12/29 charts Steamboat would start at 12 to 13", not 11".
+- *Beside, no reading:* a quarter of the run mixed into **every** start missed by 3.7% less (0.5 to 7.0), 3.2% (0.2 to 6.3) on top of part 1's weight, nearly all of it where the run was *lower* than our number (7.5%). Two winters, barely clear of 0: a lead, one read on April 30 (`TODO.md`).
+
+**3. Jackson's lean with temperature: "Does not pass", narrowly.** Without the raise it was tied to, the odds score is a little under 1.0% better on 24 winters (-0.1 to 2.0); it had to be 1% or more with the range above 0, and fell just short of both, 0.5% on the older ones and 1.4% on the recent six. The number stays; April 30's grade of §46 stands. **The words are worth it:** §78 called this a miss of its own and `IMPROVE.md` said a brief may say so, but no card ever did, so no update has. Steamboat has had one since December 28. Calls of 6"+, first due 4 to 8 mornings out, 400 m above the stake:
+
+| | Beat our number, older / recent winters | Half again as much or more | Under half | 12"+: we said / came, older | recent |
+|---|---|---|---|---|---|
+| Cold, -11 C or colder | 49% / 63% | 26% / 39% | 22% / 16% | 37% / 39% | 36% / 51% |
+| Mild, -7 C or milder | 28% / 46% | 13% / 8% | 45% / 20% | 34% / 20% | 38% / 29% |
+
+1,429 and 1,466 cold calls, 212 and 183 mild; older: 18 winters by a five-member stand-in, recent: six by our own start.
+
+**4. Winter Park's windiest storms: "The words are offered" (a description).** From 16 knots at 10,000 feet over Steamboat, half again our number came 34% of the time against 22% on calmer days, 6"+ 30% against 21% (633 mornings, 74 blocks). I advise against a card: it moves no number, it is a third of all mornings, and three days ahead there is nothing to do with it.
+
+**What else ended with "no change", and why that is right.**
+
+| Finding | What became of it |
+|---|---|
+| Three models for the next morning; the middle on a split; Alta's start from the 15-day chart, warm storms apart; ranges that widen; the rest of a falling storm from NBM; Winter Park's east-wind half; Steamboat's mild and cold storms; Alta's ratio bend | **In use:** on a card, in the code, and in the December 29 rows where the storm called for it. Alta's chart start begins with the January 4 report |
+| AI forecasts 4% closer at days 3 to 5 (§90) | Real and small, no clear gain on big days. Its spring check has a lower bar (2%), May 3 2027 |
+| Alta big-day watch, a day or two out (§17) | Logged quietly by his choice, scored at 20 warnings or April 30 |
+| Kuchera's ratio at Alta and Jackson | Would count a fix twice: the 15-day chart already raises the European's water there |
+| Late winter at Alta (1.15), big storms at Jackson (0.95) (§78) | Gained nothing in inches; with nothing there, one find or more among the twelve looks comes up one time in four |
+| A-Basin's number too high, 3 to 8 out (§76) | True, but a cut loses half of its few right 12"+ calls. A smaller part of it goes with part 1 |
+| A mild-storm cut at Steamboat; east-wind cuts at Copper, A-Basin and Highlands (§76) | The miss shrinks and most right 6"+ calls go: words, not numbers |
+| Levels for Snowmass, Highlands, Steamboat a day or two out (§76); Winter Park's 3 to 6" evenings (§87) | Measured on the NBM that was replaced in May 2026, though HRRR runs low at Snowmass too; Winter Park's rests on 18 evenings. April 30 |
+| Jackson's 1.55 on an NBM of 6 to 12" | It passed its test, on that same old NBM and the resort's headline number, not Rendezvous Bowl's; it failed at Targhee. Closed unread December 26 on his yes: too few cases by April |
+| Steamboat's northwest wind | Shows for the next morning (1.30), but goes with the cold: with cold held fixed nothing sure, and not in the older winters. The cold sentence covers it |
+| Terrain model (§89); HRRR for the night before (§91); lookalikes for inches; storm centers | Tested, no gain or not shown. Closed |
+
+**What could still be wrong.** All of these winters had been read before for near relatives. Six winters are few, and last winter showed little gain. The rebuilt charts take this fall's level for every winter. The computed start only: a call then moves for NBM, NWS and the forecasters, and that isn't graded here.
+
+Tables: `research-data`, `left-out/` (`results.md`, `after.md`). Scripts: `research/left_out.py`, `pipeline/test_left_out.py`.
+
 ## HRRR's first hours at our mountains (PLAN §95; Dec 30 2026)
 **For Aybars: a brand new HRRR run has too little water in its next few hours, at every mountain we ski, every winter. When it is already snowing, lean above what it says for them.** It is an average: any one storm can still come in under. No number, call or page changes. Rules and code were reviewed on another model and mended, then read once at commit 47637ea.
 
