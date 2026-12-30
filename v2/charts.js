@@ -661,18 +661,20 @@ function miniWeek(list, days) {
     .join("")}</div>${note.length ? `<p class="small mini7note">${note.join(" ")}</p>` : ""}`;
 }
 /* What we call snow by its ratio, a whole number: the word from this many inches to one of water up. The one place in v2; SNOW_KEY says it in words, and
-   pipeline/fam_total.py (WORDS) gives the writers of the updates the same (a test holds them together). */
+   pipeline/app_days.py (DENSITY) is the same for the updates and the day's reasons (a test holds them together). */
 const SNOW_IS = [[20, "blower"], [15, "light"], [12, "medium"], [10, "dense"], [0, "heavy"]],
   SNOW_KEY = "9:1 or less is heavy, 10 or 11 dense, 12 to 14 medium, 15 to 19 light, 20 or more blower.",
   snowIs = (slr) => (slr ? SNOW_IS.find(([from]) => slr >= from)[1] : "");
-/* A powder day's reasons. app_days.py says "heavy snow" or "dry snow", mostly from the air's temperature. At Alta and Jackson the page has a ratio for the same morning (the one before,
-   under less than 3" new), so its word goes there. A day marked down for warmth though the ratio is medium or better had a milder storm. What a report measured stands. */
+/* A powder day's reasons. Before the report is in, app_days.py says "heavy snow" or "dry snow" from the air's temperature. At Alta and Jackson the page has a ratio for the same morning (the
+   one before, under less than 3" new), so its word goes there. A day marked down for warmth though the ratio is medium or better had a milder storm; a thaw by 11 am stays heavy. What a report
+   measured stands. FELT: app_days.py's, the words where "light snow" would read as a forecast of it. */
+const FELT = { heavy: "heavy snow", dense: "dense snow", medium: "medium-density snow", light: "light, dry snow", blower: "blower snow" };
 const whyDay = (c, d, w) => {
   if (!PLUME?.PLACE[c]) return w.why;
   const below = w.new?.in < 3 && w.why.some((x) => x.endsWith("the day before")),
     word = w.new?.from === "report" ? "" : quality(c, below ? plus(d, -1) : d).word;
   return w.why.flatMap((x) =>
-    x === "heavy snow" && word ? (["heavy", "dense"].includes(word) ? `${word} snow` : "milder storm") : x === "dry snow" ? (["light", "blower"].includes(word) ? `${word} snow` : []) : x,
+    x === "dry snow" ? FELT[word] || [] : x !== "heavy snow" || !word || w.new?.thaw ? x : ["heavy", "dense"].includes(word) ? FELT[word] : "milder storm",
   );
 };
 /* Powder days with flat light or wind: what to ski, one line for the days a place says the same thing. */

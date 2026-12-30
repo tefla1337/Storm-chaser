@@ -469,8 +469,9 @@ def test_the_words_change_at_the_pages_lines():
 def test_the_words_are_the_apps():
     page, charts, old = ((HERE.parent / p).read_text(encoding="utf-8") for p in ("v2/pages.js", "v2/charts.js", "app/app.js"))
     got = re.search(r"SNOW_IS = (\[\[.*?\]\]),", charts)
-    assert tuple(map(tuple, json.loads(got[1]))) == ft.WORDS and "word: snowIs(slr)" in page
-    blower, light, medium, dense, _ = (n for n, _ in ft.WORDS)
+    ends, names = zip(*ft.ad.DENSITY)
+    assert json.loads(got[1]) == [[low, w] for low, w in zip([0, *(x + 1 for x in ends[:-1])], names)][::-1] and "word: snowIs(slr)" in page
+    dense, medium, light, blower = (x + 1 for x in ends[:-1])
     key = f"{dense - 1}:1 or less is heavy, {dense} or {medium - 1} dense, {medium} to {light - 1} medium, {light} to {blower - 1} light, {blower} or more blower."
     assert key in charts and key in old and f'slr <= {dense - 1} ? "heavy " : slr <= {medium - 1} ? "dense " : slr >= {blower} ? "blower " : slr >= {light} ? "light " : ""' in old
     assert "fell >= 0.5 && water > 0 ? Math.round(fell / water)" in page and 'MIX = ["European", "American"]' in charts, "the same sum"

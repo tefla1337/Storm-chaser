@@ -42,7 +42,7 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
 - Snow words (Dec 30 2026), Alta and Jackson: inches of snow to one of water on each morning's report, and the app's word for it, worked out as the page does (v2/pages.js, quality(); v2/charts.js, boxes()): the 15-day chart's newest run that all three
-  ensembles have, the European's and the American's average snow over their average water, its word by WORDS, no ratio under half an inch. Words only: no amount or start comes from it. When the family totals are refused it is printed all the same.
+  ensembles have, the European's and the American's average snow over their average water, its word by app_ad.density(), no ratio under half an inch. Words only: no amount or start comes from it. When the family totals are refused it is printed all the same.
 - Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
   both at the 15-day chart's level, so the difference is the model's change. Information only: it is no start and its inches aren't Utah's (research/PLAN.md section 56). No line without both runs.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
@@ -58,6 +58,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import app_days as ad  # noqa: E402
 import nws_rows as nr  # noqa: E402
 import utah_fam_read as uf  # noqa: E402
 
@@ -70,7 +71,6 @@ ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start"; RA
 CHART_FROM = dt.date(2027, 1, 4)            # first report morning that can start from the 15-day chart: the New Year's calls before it stay as they were made
 CHART = {"european": "European", "american": "American"}   # snow15/ folders
 CHART_AI, CHART_SITES = "european-ai", ("CLN", "JHRV")      # the page draws a run once the AI ensemble has it too, and leaves that one out of its ratio
-WORDS = ((20, "blower"), (15, "light"), (12, "medium"), (10, "dense"), (0, "heavy"))        # from this many to one up: the page's own (v2/charts.js, SNOW_IS). The only place on this side; a test holds the two together
 WARM = -7.0                                 # C 400 m above the stake
 COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
@@ -332,7 +332,7 @@ def snow_words(runs, site, ends, now):
 
     def said(got):
         n, each = got
-        return f"{n} to 1, {next(w for least, w in WORDS if n >= least)}" + (f" ({', '.join(f'{CHART[f]} {x}' for f, x in each.items())})" if None not in each.values() and len(set(each.values())) > 1 else "")
+        return f"{n} to 1, {ad.density(n)}" + (f" ({', '.join(f'{CHART[f]} {x}' for f, x in each.items())})" if None not in each.values() and len(set(each.values())) > 1 else "")
 
     for run in sorted((p.stem for p in (runs / "snow15" / CHART_AI).glob("*.json")), reverse=True):
         t0 = run_time(run)
@@ -350,7 +350,7 @@ def snow_words(runs, site, ends, now):
         except (OSError, ValueError, KeyError, TypeError, IndexError, ZeroDivisionError):     # a broken file is no run
             continue
         return (f"SNOW WORDS, as the app has them (15-day chart, {run[8:]}z {t0:%a %-m/%-d} run" + f", STALE, {age:.0f} h old" * (age > STALE_H) + f"): {'; '.join(days)}." + (f" All together {said(whole)}." if whole else "")
-                + f" Inches of snow to one of water. The words: {', '.join(f'{w} from {least}' if least else f'{w} under that' for least, w in WORDS)} (SCAN.md, \"Light or dense\").")
+                + f" Inches of snow to one of water. The words: {', '.join(f'{w} to {top}' if top < math.inf else f'{w} above that' for top, w in ad.DENSITY)} (SCAN.md, \"Light or dense\").")
     return f"SNOW WORDS: none, no run of the 15-day chart from the last {MAX_AGE_H} h is saved whole. Say cold or mild, and none of its words."
 
 

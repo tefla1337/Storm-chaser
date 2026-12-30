@@ -177,7 +177,7 @@ def thaw(steps, ski):
 
 
 def weather(steps, first, light=None, snow=None, code=None):
-    """[{d, tag, why, lo, hi, feel, gust, sky, snow, light, new, ski}] (light: each hour's word, where read; new: {in, from} on the morning report; ski: what to
+    """[{d, tag, why, lo, hi, feel, gust, sky, snow, light, new, ski}] (light: each hour's word, where read; new: {in, from, thaw: the air by 11 am makes it heavy, where so} on the morning report; ski: what to
     ski, or None) for the ski days from `first` that the NWS grid covers whole. snow: {day: tag()'s, with "from"}."""
     at, out = {s["t"]: s for s in steps}, []
     for n in range(AHEAD):
@@ -197,7 +197,7 @@ def weather(steps, first, light=None, snow=None, code=None):
         t, why = tag(cloud, gust, feel, fell, rain, seen, got)
         out.append({"d": d.isoformat(), "tag": t, "why": why, "lo": min(a["lo"], b["lo"]), "hi": max(a["hi"], b["hi"]), "feel": feel,
                     "gust": gust, "sky": round(cloud), "snow": round(fell, 1), "light": seen and seen["hours"],
-                    "new": {"in": got["in"], "from": got["from"]} if got.get("in") is not None else None, "ski": code and where(code, gust, why, got)})
+                    "new": {"in": got["in"], "from": got["from"], **({"thaw": True} if got.get("thaw") else {})} if got.get("in") is not None else None, "ski": code and where(code, gust, why, got)})
     return out
 
 
