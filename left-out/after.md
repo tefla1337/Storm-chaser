@@ -76,6 +76,18 @@ By winter: 2020-21 -5.3%, 2021-22 -5.2%, 2022-23 -3.1%, 2023-24 -3.5%, 2024-25 -
 | A split, the American the higher, against | Reports above the number | Half again as much or more | Under half of it | Fell over said |
 |---|---|---|---|---|
 | today's | 17% | 7% | 43% | 0.63 |
+| 70% | 24% | 9% | 43% | 0.70 |
+| 70%, Steamboat | 25% | 12% | 57% | 0.65 |
+| 70%, Winter Park | 24% | 9% | 44% | 0.72 |
+| 70%, Copper Mountain | 15% | 4% | 31% | 0.66 |
+| 70%, Arapahoe Basin | 13% | 4% | 56% | 0.49 |
+| 70%, Aspen Snowmass | 41% | 17% | 28% | 0.94 |
+| today's, 2020-21 | 19% | 9% | 34% | 0.69 |
+| today's, 2021-22 | 15% | 5% | 37% | 0.66 |
+| today's, 2022-23 | 18% | 6% | 44% | 0.64 |
+| today's, 2023-24 | 21% | 7% | 38% | 0.68 |
+| today's, 2024-25 | 11% | 4% | 56% | 0.51 |
+| today's, 2025-26 | 15% | 11% | 66% | 0.47 |
 | the European | 40% | 19% | 33% | 0.92 |
 | the American | 7% | 2% | 63% | 0.44 |
 
