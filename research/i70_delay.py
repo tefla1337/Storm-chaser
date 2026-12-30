@@ -186,7 +186,7 @@ def main():
     print("Past last Sundays of the holidays")
     for (d, way), v in sorted(t.items(), key=lambda x: (x[0][1], x[0][0])):
         if d == crowds.last_sunday(d.year) or (d.month == 1 and d.day in (1, 2, 3) and d.weekday() == 6):
-            print(f"    {d} {way} snow {inches.get((d, way), float('nan')):.1f}\"  " + " ".join(f"{int(s)}:{'-' if v.get(s) is None else round(v[s])}" for s in SLOTS[way][::2]))
+            print(f"    {d} {way} snow {inches.get((d, way), float('nan')):.1f}\"  " + " ".join(f"{s:g}:{'-' if v.get(s) is None else round(v[s])}" for s in SLOTS[way]))
     print("Sunday, Jan 3 2027: chance of slow, by snow, from all five winters")
     for way in "we":
         f = Forecast([(d, v) for (d, b), v in t.items() if b == way and season(d) in winters], inches, way)
