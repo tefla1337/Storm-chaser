@@ -259,10 +259,11 @@ def test_the_chase_board_adds_up():
       """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
       const F = (first, last, from = first) => ({ x: { first, last }, from, to: plus(last, 1), at: ["A"] });
       console.log(JSON.stringify([CHASE.total([{ v: 6.4 }, { v: 4.4 }, { v: 2.6 }, { v: null }]), [38, 28, 11, 4].map((v) => [CHASE.scaleTo(v).max, CHASE.scaleTo(v).step]),
-        CHASE.cycle("A", F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-04", "2027-01-04")), CHASE.cycle("A", F("2027-01-11", "2027-01-12")), CHASE.cycle("A", F("2027-01-20", "2027-01-21"))]));"""
+        CHASE.cycle("A", F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-04", "2027-01-04")), CHASE.cycle("A", F("2027-01-11", "2027-01-12")), CHASE.cycle("A", F("2027-01-20", "2027-01-21")), CHASE.cycle("A", F("2026-12-31", "2027-01-01"))]));"""
     calls = [["2026-12-31", "2027-01-01", "2026-12-30"], ["2027-01-02", "2027-01-03", None], ["2027-01-04", "2027-01-05", None], ["2027-01-08", "2027-01-09", None], ["2027-01-12", "2027-01-18", None]]
-    added, scales, run, board, late, dry, none = json.loads(subprocess.run(["node", "-e", code, json.dumps(calls)], capture_output=True, text=True, check=True).stdout)
+    added, scales, run, board, late, dry, none, ahead = json.loads(subprocess.run(["node", "-e", code, json.dumps(calls)], capture_output=True, text=True, check=True).stdout)
     assert added == 13 and scales == [[40, 10], [30, 10], [15, 5], [4, 1]], (added, scales)
+    assert ahead == ["2026-12-30", "2027-01-05"], ahead                                                         # and forward over the storms that follow with no dry morning
     assert run == ["2026-12-30", "2027-01-05"] and board == ["2026-12-30", "2027-01-05"], (run, board)        # from the first report of a storm already falling
     assert late == ["2027-01-01", "2027-01-05"], late                                                          # three mornings before the trip at most
     assert dry == ["2027-01-11", "2027-01-18"] and none == ["2027-01-20", "2027-01-22"], (dry, none)            # the storm of Jan 8 and 9 is another one
@@ -293,6 +294,8 @@ def test_the_chase_page_never_makes_up_a_morning():
     board, home, past_storms, _ = draw([10, 10, None, 5, 1], [0, 1, 3, 4, None])
     assert tots(board) == [('5"', "1 of 2 days"), ('26"', "4 of 5 days")] and past_storms == "", (tots(board), past_storms)
     assert 'Alta gets 1" more than Bee on the one ski day with a number for both' in home, home
+    _, home, _, _ = draw([0, 0, 0, 0, 0], [None, None, 2, None, None])
+    assert "Little or nothing falls in Colorado on the ski days with a number" in home, home
     board, home, _, _ = draw([10, 10, None, None, None], [None] * 5)
     assert tots(board)[0] == ("–", "") and home == "", (tots(board), home)                                   # no number is not 0", and not "little or nothing"
 

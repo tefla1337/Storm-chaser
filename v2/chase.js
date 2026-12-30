@@ -105,6 +105,7 @@ function whichDays(F) {
     n = (m) => `${g(m.src === "ours" || m.src === "fell" ? m.v : Math.round(m.v))}"`,
     where = `${F.at.length > 1 ? ` at ${esc(short(c))}` : ""}${L.length < daysFrom(F.from, F.x.last).length ? ", of the days with a number" : ""}`,
     by = B.length && B.every((m) => m.src !== "ours") ? ", by the models" : "";
+  if (F.from > F.x.last) return "The last of your ski days has reported";
   if (!L.length) return "These days are past our 15 mornings";
   if (top < 1) return "None of your ski days has new snow yet";
   if (!B.length) return `No one morning stands out${where}: up to ${n(L.find((m) => m.v === top))} at a time`;
@@ -192,21 +193,19 @@ function rangeBox(F, [a, b]) {
 function home(F, days) {
   const mine = daysFrom(F.x.first, F.x.last),
     at = (c, a, b) => between(c, a, b).filter((m) => m.v != null),
-    has = (c, d) => at(c, d, d).length > 0,
-    all = SITES.filter((c) => !away1(c)),
-    co = all.filter((c) => mine.some((d) => has(c, d))),
-    best = [...F.away].sort((p, q) => total(at(q, F.x.first, F.x.last)) - total(at(p, F.x.first, F.x.last)))[0],
-    same = mine.filter((d) => [best, ...co].every((c) => has(c, d))); // like is held against like: only the ski days every one of them has a number for
-  if (!co.length || !same.length) return "";
-  const trip = (c) => total(at(c, F.x.first, F.x.last).filter((m) => same.includes(m.d))),
-    rank = all.map((c) => [c, trip(c), total(at(c, ...days))]).sort((p, q) => q[1] - p[1] || q[2] - p[2]),
+    has = (c) => (d) => at(c, d, d).length > 0,
+    trip = (c, D = mine) => total(at(c, F.x.first, F.x.last).filter((m) => D.includes(m.d))),
+    best = [...F.away].sort((p, q) => trip(q) - trip(p))[0],
+    rank = SITES.filter((c) => !away1(c)).map((c) => [c, trip(c), total(at(c, ...days))]).sort((p, q) => q[1] - p[1] || q[2] - p[2]),
     [top, most] = rank[0],
-    gain = trip(best) - most,
+    same = mine.filter(has(best)).filter(has(top)); // like is held against like: only the ski days both have a number for
+  if (!same.length) return "";
+  const gain = trip(best, same) - trip(top, same),
     name = esc(D.sites[top].name),
     on = same.length === mine.length ? "on your ski days" : same.length > 1 ? `on the ${howMany(same.length)} ski days with a number for both` : "on the one ski day with a number for both",
     by = [best, top].every((c) => at(c, F.x.first, F.x.last).every((m) => look(m) === "theirs")) ? ", by the models" : "",
     said = ahead().find((x) => /colorado/i.test(x.where) && shared(x, { first: F.from, last: F.to }));
-  const say = most < 3 ? `Little or nothing falls in Colorado ${on}` : gain > 0 ? `${esc(short(best))} gets ${gain}" more than ${name} ${on}, and ${name} is the best at home${by}` : gain < 0 ? `${name} gets ${-gain}" more than ${esc(short(best))} ${on}${by}` : `${name} gets as much as ${esc(short(best))} ${on}`;
+  const say = most < 3 ? `Little or nothing falls in Colorado on ${mine.every(has(top)) ? "your ski days" : "the ski days with a number"}` : gain > 0 ? `${esc(short(best))} gets ${gain}" more than ${name} ${on}, and ${name} is the best at home${by}` : gain < 0 ? `${name} gets ${-gain}" more than ${esc(short(best))} ${on}${by}` : `${name} gets as much as ${esc(short(best))} ${on}`;
   return `<section class="band ch-sec">${asks("What if you stayed home?", say)}${grid(F, null, rank.map(([c]) => c), days)}<p class="ch-home">${said ? inline(tidy(said.text)) : ""} Highlands is our Snowmass number.</p></section>`;
 }
 
