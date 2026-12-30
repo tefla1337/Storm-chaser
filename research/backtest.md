@@ -6519,7 +6519,26 @@ So waiting for an older run isn't the mend. Read on its own, Winter Park is "The
 **3. Filling the dry hours: does not hold, by one point.** Each dry hour divided by its share in the winters before came within 10% of the older run's total in four winters (1.02, 0.95, 0.92, 0.96) and not in 2024-25 (0.89). Unfilled, those five were 0.80, 0.77, 0.74, 0.69, 0.73. So a fixed fill takes most of the shortfall away and tends to leave a little.
 
 **What follows, by the rules:** the third line of §95: a caution, no number changed. The alarm's replay was tied to the fill holding; Claude proposes it all the same, as a test only, and Aybars decides, because the filled hours were 11% short in their worst winter and the unfilled ones 20 to 31% short in all five.
-**What it touches (worked out from the table, not tested).** Of the 12 night hours the 4 am alarm takes from HRRR, eight are hours 1 to 8 of the 00z run and four are hours 1 to 4 of the 1 am run. With Colorado's shares that half would hold about 76% of its water. It is averaged with NBM's, so the night's sum would be about an eighth low if NBM's is right.
+**What it touches (worked out from the table, not tested).** Of the 12 night hours the 4 am alarm takes from HRRR, eight are hours 1 to 8 of the 00z run and four are hours 1 to 4 of the 1 am run. With Colorado's shares that half would hold about 76% of its water. It is averaged with NBM's, so the night's sum would be about an eighth low if NBM's is right. **Replayed the same day (§96, below): filling them in changed nothing that matters.**
 
 **Limits.** Water at sheltered gauges, not snow on a stake; HRRR's own snow was not read. Only the four long runs a day; the 1 am run is a short one and is taken to start the same way. NBM's own first hours were not looked at. The nearest cell in place of the 3 by 3 mean gives the same readings throughout.
 Code: `research/hrrr_first_hours.py`. The runs read: the project's files, `mountain-model/first-hours/`.
+
+## Would the 4 am alarm have pointed at more surprises with HRRR's dry hours filled in? (PLAN §96; Dec 30 2026)
+**For Aybars: no. Leave the alarm as it is.** HRRR's snow does run about a quarter short overnight at your five Colorado mountains, but filling it in found none of the 12 surprises the alarm still passes over. This closes it.
+A lead at most, whichever way it had come out: it ran past §95's own stop (the fill was 11% short in one winter, 10% allowed), on the coordinator's word and not Aybars's. Rules and code were reviewed on another model, then read once at commit aa9a2c7.
+
+| Four winters, 496 mornings nobody had called | Nights | Surprises pointed at, of 39 |
+|---|---|---|
+| The live hint as it is | 68 | 27 |
+| **HRRR's dry hours filled** | **70** | **27** |
+| Nothing filled, the runs' line lowered from 0.67 to 0.65 of the bar | 70 | 27 |
+
+**Reading: No help.** The two nights added were both Steamboat (Mar 29 2024, 3.9 to 4.3"; Nov 26 2024, 4.0 to 4.6") and no mountain reached its bar on either.
+- **Why so little (looked at after the reading):** the hours in question are a small part of the alarm's number. Where its runs said 2" or more for a mountain they said 3.5" on average; HRRR's own night was 1.0", and half of that counts (worked out beside the script, checked by the reviewer). The fill added 0.1" in the middle case and 1.0" at most.
+- **The runs alone at the full bar (§81's rule 1):** 10 rings and 6 right, from 8 and 5. Its rule 4 and its fair figure (10 of 39) did not move.
+- **HRRR's own snow is short like its water** (forecast against forecast, six winters, §96's table): the 00z run to 1 am holds 0.70 to 0.89 of the run before's snow for the same hours, the 1 am run's four hours 0.51 to 0.78. Steamboat is the driest at 0.69 and 0.53.
+
+**What stands:** §95's caution. It matters where a new HRRR run's next few hours are read by themselves, as on the page of hours. What is left of a falling storm starts from NBM (`pipeline/rest_of_storm.py`), except tomorrow's report at five resorts, which starts from the average of NBM, HRRR and Utah's RRFS (`pipeline/three_way.py`). There the dry hours are at most a quarter of the day in one model of three, so likely about 2% of the number; not tested.
+**Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
+Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.

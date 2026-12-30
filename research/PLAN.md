@@ -5943,3 +5943,38 @@ Levels are taken out first because a dry forecast wins on the average miss with 
 **Weak spots.** Water, not snow, at sheltered gauges below the tops. Only the four long runs a day; the alarm's 1 am run is a short one, taken to start the same way. NBM takes in HRRR and may share the fault in its own first hours: not tested. SNOTEL's tenth of an inch is why the reading is by day and not by the hour.
 **The pull:** about 12 GB read from a free public archive, 4 minutes, under 200 MB kept. Code: `research/hrrr_first_hours.py`.
 **Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented runs with a known dry start. (3) One reading in `research/backtest.md`, reviewed.
+
+## 96. Would the 4 am alarm have pointed at more surprises with HRRR's dry first hours filled in? (rules fixed Dec 30 2026, before any filled number was set beside a report)
+**Why.** §95 found HRRR's hours 1 to 6 about a quarter short of water at our Colorado mountains, and the alarm's night leans on them. **This runs past §95's own stop:** its fixed fill had to come within 10% in all five winters and was 11% short in one, so by its rules the alarm was not to be replayed. Claude put it to Aybars as a test only; the coordinator, a Claude session and not Aybars, said go ahead (Dec 30) because nothing live changes. **So whatever this says is a lead,** and the live alarm moves only on Aybars's yes.
+**Gate:** whether to offer Aybars the fill for the live alarm's hint. **Next use:** the first night after a yes.
+
+**Not blind to:** all of §81 on these same four winters. The live hint (runs at two thirds of the bar, or gauges at 0.35") pointed to 27 of 39 surprises on 68 nights, so 12 are left to find; the runs' part alone found 22. Raising the runs can only add nights, never lose a surprise, so more found is no news by itself: what matters is how good the added nights are.
+**Seen before the rules:** the shares below (forecast against forecast). No report was opened.
+
+**HRRR's own snow** at the resorts' nearest cells is short like its water. Added up over five mountains, Dec 3 2020 to Apr 15 2026: the 00z run to 1 am (hours 1 to 8, 7 in daylight time) over the 18z run's snow for the same hours, and the 1 am run's four hours over the 00z run's for the same.
+
+| Winter | 00z run to 1 am | 1 am run's four hours | Used on it, from the winters before |
+|---|---|---|---|
+| 2020-21 | 0.76 | 0.78 | |
+| 2021-22 | 0.77 | 0.74 | |
+| 2022-23 | 0.78 | 0.73 | 0.77, 0.75 |
+| 2023-24 | 0.71 | 0.68 | 0.77, 0.74 |
+| 2024-25 | 0.70 | 0.59 | 0.75, 0.72 |
+| 2025-26 | 0.89 | 0.51 | 0.74, 0.70 |
+
+**The fill.** Each of the two pieces divided by its share, one pair for all five mountains, learned from every winter before and none after. HRRR is half of the night's number, so half of what it adds goes in. NBM, the gauges, the day before and the **evening's number are left alone**: the evening stands for what had been said, and nothing said is filled. (It holds the 18z run's own dry hours, so a few "surprises" may owe something to that.)
+**Mornings, mountains, bars, reports, surprises:** §81's, unchanged.
+
+**The reading: the live hint as it is, and filled.** Among the nights the fill adds:
+- **Points at more:** 3 or more of the 12 surprises left, and at least 1 added night in 3 is one.
+- **A little:** 1 or 2 more, and at least 1 added night in 3.
+- **No help:** the rest.
+
+One in three because the hint as it is is right 4 nights in 10, and a hint costs a stake reading at 3:40 am, not a wake-up. Of the nights it passes over now, 12 of 428 are surprises, so by luck alone one in 36 would be.
+**Control:** the runs' line lowered, with nothing filled, until it points to at least as many nights. If it finds as many surprises, the reading carries "but no better than a lower line", and the fill is not offered; a lower line is then the simpler thing, and it would need a test of its own.
+**Printed, with no say:** every added night with its numbers and the mountains at the bar; by winter; §81's rules 1 and 4 and its fair figure (each winter by the rule picked on the other three, bar: a third caught) with the fill; how many inches the fill adds.
+
+**What follows.** *Points at more*, and better than a lower line: offered to Aybars as a lead, with the control beside it. Anything else: recorded, closed; the alarm stays, and the caution of §95 stands.
+**Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
+**Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
+Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
