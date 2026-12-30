@@ -40,7 +40,6 @@ NIGHT, LATER = tuple(range(12, 34, 3)), tuple(range(36, 49, 3))
 DROP, DROPS = 200, (0, 200, 400)                              # m, snow level under the freezing level
 FT = 3.28084
 BLOCK, DRAWS = 3, 10000
-RAIN, SNOW = 0, 1
 
 
 def runs(stretch=None):
@@ -86,7 +85,7 @@ def slips(h):
 
 
 def crossing(height, temp):
-    """The highest height where a balloon's temperature passes 0 C going up from above to at or below it; nan if none."""
+    """The highest height where a balloon's temperature passes 0 C going up. nan if it never does (frozen from the ground up, or a balloon that stopped short)."""
     ok = np.isfinite(height) & np.isfinite(temp)
     z, t = np.asarray(height, float)[ok], np.asarray(temp, float)[ok]
     o = np.argsort(z, kind="stable")
@@ -213,7 +212,7 @@ def pull(d):
     def job(j):
         got = [one_file(*j, lead, at) for lead in LEADS]
         blank = np.full(len(st), np.nan)
-        np.savez_compressed(d / f"runs/{j[0]}-{j[1]}.npz", id=st.id.values.astype(str), **{k: np.array([g[k] if g else blank for g in got], "float32") for k in WANT})
+        np.savez_compressed(d / f"runs/{j[0]}-{j[1]}.npz", id=np.array(st.id.astype(str).tolist()), **{k: np.array([g[k] if g else blank for g in got], "float32") for k in WANT})
         return j, sum(g is None for g in got)
     with ThreadPoolExecutor(10) as ex:
         for n, (j, gone) in enumerate(ex.map(job, jobs), 1):
@@ -306,7 +305,7 @@ def rights(t, drop=DROP):
 
 
 def near_reports(bal, st, air, km=100):
-    """[bool] did an airport within 100 km report rain, snow or a mix within the hour before or after the balloon's hour?"""
+    """[bool] did an airport within 100 km report anything falling (rain, snow, a mix, freezing, unknown) within the hour before or after the balloon's hour?"""
     ap = st[st.type == "airport"].set_index("id")
     wet = {}
     for s, h in zip(air.station, air.hour):
@@ -327,7 +326,7 @@ def label(main, others):
     if lo <= .5 <= hi:
         return "Can't tell", "", []
     side = 1 if s > .5 else -1
-    off = [k for k, (v, mid) in others.items() if not (v - mid) * side > 0]
+    off = [k + ("" if np.isfinite(v) else " (no data)") for k, (v, mid) in others.items() if not (v - mid) * side > 0]
     return ("Leans" if off else "Better"), ("RRFS" if side > 0 else "HRRR"), off
 
 
@@ -343,6 +342,9 @@ def result(st, got, air, bal):
     t = table(st, got, keep, "airport")
     night, later = t[t.lead.isin(NIGHT)], t[t.lead.isin(LATER)]
     p.append(f"Airport hours with something falling: {len(air):,}; rain alone or snow alone {len(fell):,}, less {len(fell) - len(keep):,} sensor slips. Mixed, freezing, pellets or unknown: {len(air) - len(fell):,}.")
+    for k in STRETCH:
+        whole = [r for r in runs(k) if all((m, r) in got and np.isfinite(got[m, r]["fz"]).any(1)[:len(NIGHT)].all() for m in ("hrrr", "rrfs"))]
+        p.append(f"Runs with every night-before hour from both, {k}: {len(whole)} of {len(runs(k))}.")
 
     def row(name, q, drop=DROP):
         a, b = rights(q, drop)
@@ -373,7 +375,7 @@ def result(st, got, air, bal):
     b = bal[np.isfinite(bal.fz)]
     b = b[near_reports(b, st, air)]
     f = table(st, got, b, "balloon")
-    f = f[(f.fz > f.elev) & (f.hrrr_fz > f.elev) & (f.rrfs_fz > f.elev)]
+    f = f[f.fz > f.elev]                                      # picked by the balloon alone: picking or cutting off by a model's own level favors the colder one
     p += ["", "## 2. Freezing level against balloons, feet, when something was falling nearby", "",
           "| Balloons | How many | HRRR's average miss | RRFS's | RRFS closer by | 95% range | HRRR's lean | RRFS's lean |", "|---|---|---|---|---|---|---|---|"]
 
@@ -403,7 +405,7 @@ def result(st, got, air, bal):
         a, c = (((q[f"{m}_snow"] > .5) == (q.kind == "snow")).values for m in ("hrrr", "rrfs"))
         s = share(q, a, c)
         p.append(f"| {name} | {len(q):,} | {pct(a.mean())} | {pct(c.mean())} | {s[3]:,} in {s[4]} | {pct(s[0])} | {pct(s[1])} to {pct(s[2])} |")
-    p.append("\nHours dropped because either had no single flag: " + ", ".join(f"{k} {v:,}" for k, v in dropped.items()) + ".")
+    p.append("\nHours dropped because one or both had no single flag (not split by model): " + ", ".join(f"{k} {v:,}" for k, v in dropped.items()) + ".")
     name, who, off = label(main, others)
     p.insert(0, f"**{name}{': ' + who if who else ''}**" + (f" (not on its side: {', '.join(off)})" if off else "") + "\n")
     return "\n".join(p) + "\n"

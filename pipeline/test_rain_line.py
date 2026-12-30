@@ -35,7 +35,7 @@ assert list(rl.slips(q)) == [True, False, True, False]
 z = np.array([1300, 1500, 2000, 2500, 3000, 4000.])
 assert rl.crossing(z, np.array([2, -1, 1, -1, -3, -9.])) == 2250          # an inversion: the upper one counts
 assert abs(rl.crossing(z, np.array([4, 3, 2, np.nan, -2, -9.])) - 2500) < 1e-9
-assert np.isnan(rl.crossing(z, np.array([-1, -2, -3, -4, -5, -6.])))
+assert np.isnan(rl.crossing(z, np.array([0, -2, -3, -4, -5, -6.]))) and np.isnan(rl.crossing(z, np.array([9, 8, 7, 6, 5, 4.])))
 
 # ---- clock and blocks
 assert set(rl.NIGHT) & set(rl.LATER) == set() and len({x % 24 for x in rl.NIGHT}) == len(rl.NIGHT)
@@ -103,11 +103,17 @@ same = [says(300, 300, seed=s) for s in range(8)]
 assert sum("Can't tell" in x for x in same) >= 6, same        # two equal models: about 1 in 20 may be named by luck
 assert "RRFS closer by" in page and "sensor slips" in page
 
+# two models equally good, one a little warm and one a little cold, balloons above and below ground: neither may be named closer
+r = np.random.default_rng(3)
+f = pd.DataFrame({"fz": r.normal(1000, 500, 40000), "elev": 1000., "block": r.integers(0, 29, 40000)})
+f["hrrr_fz"], f["rrfs_fz"] = f.fz + 100 + r.normal(0, 200, 40000), f.fz - 100 + r.normal(0, 200, 40000)
+assert abs(rl.feet(f[f.fz > f.elev])[0]) < 8, rl.feet(f[f.fz > f.elev])
+
 # ---- the label's bars
 ok = {"0 m": (.6, .5), "freezing level": (40., 0)}
 assert rl.label((.6, .52, .7, 500, 25), ok) == ("Better", "RRFS", [])
 assert rl.label((.4, .3, .48, 500, 25), ok) == ("Leans", "HRRR", ["0 m", "freezing level"])
-assert rl.label((.6, .52, .7, 500, 25), ok | {"interior": (float("nan"), .5)})[0] == "Leans"
+assert rl.label((.6, .52, .7, 500, 25), ok | {"interior": (float("nan"), .5)}) == ("Leans", "RRFS", ["interior (no data)"])
 assert rl.label((.6, .5, .7, 500, 25), ok)[0] == "Can't tell"
 assert rl.label((.9, .8, .95, 199, 25), ok)[0] == "Too few" and rl.label((.9, .8, .95, 500, 19), ok)[0] == "Too few"
 
