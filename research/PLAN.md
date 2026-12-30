@@ -5485,3 +5485,58 @@ Code: `research/ski_hours.py`.
 Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
 **Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.
+
+## 84. What did the evening miss before Winter Park's and Steamboat's big surprises? (rules fixed Dec 30 2026, before any trait of these evenings was sorted by what fell)
+**Why.** §81 found 39 mornings in four winters when a Colorado mountain reported its bar and the evening's number had it at none of the five; 20 were at Winter Park and 15 at Steamboat. Nobody asked what those evenings had in common (`IMPROVE.md`, Dec 28 2026). **Gate:** whether an update can say, the evening before, "the number is under 6", but evenings like this one beat it more often". **Next use:** the first Colorado storm said as 2 to 6". Anything the updates would say needs Aybars's yes, with a rerun on this winter's newest forecasts.
+
+**Already seen, so not blind.** The counts above. §76 sorted the next morning's number by 700 mb temperature and wind on the same four winters, every size together: at Steamboat cold storms brought 1.39 and northwest ones 1.30 of what the number brings on other days, mild ones 0.78; at Winter Park the mildest third 0.76, the windiest 1.13 (not shown). So temperature and wind here are the same reports asked a narrower question, and a yes for them at Steamboat is **no second proof**. §19 (northwest at Steamboat, NBM alone) read "Not shown". Never sorted by: the other five traits.
+
+**Evenings:** §81's uncalled ones and its number, unchanged, at Winter Park and Steamboat, each mountain by itself, where that morning has a report that isn't an estimate (private file, read where it is). **Surprise:** that mountain reported 6"+. **Ordinary:** it reported less.
+**Eight traits, all known by about 2 pm Mountain the day before,** the hour the 18z runs are in:
+
+| Trait | From |
+|---|---|
+| Temperature; how far north the wind comes from (the cosine of its direction); wind speed | the American control run at 700 mb over the report's 24 hours, as in §76 (wind from Steamboat's point for both) |
+| How far apart HRRR and NBM are; HRRR over NBM | their 18z runs, to 5 am |
+| Snow due in the 6 hours after the report (a storm that may come early) | NBM 18z |
+| The number's rise since the morning run | NBM 18z less 12z, the same hours |
+| The highest number at the other four mountains | §81's number |
+
+**1. How near was the number?** At each size of the number (Winter Park: under 1", 1 to 2, 2 to 3, 3 to 6; Steamboat the same with a cut at 4): how many evenings, how many got 6"+. A count, no test.
+
+**2. What else sets them apart?** A surprise is more likely when the number is 5" than when it is 0, and so is every sign of a storm, so each surprise is set only beside **ordinary evenings of the same mountain and the same size of number**. All of them, not one each as the backlog item asked: one each throws most of the evenings away. One each, the nearest number, is used in part 4.
+- **The measure:** of a surprise and an ordinary evening of that size, how often the surprise has the higher value; 50% is nothing. Surprises on mornings in a row at a mountain are one storm, and only its first morning counts.
+- **Chance:** the surprises dealt again 4,000 times among the evenings of the same mountain and size. The list is eight traits at Winter Park, at Steamboat and at both together: 24.
+
+| Word | When |
+|---|---|
+| **Stands out** | one this far off *anywhere on the list* comes up by chance under 1 time in 40, and at least three of the four winters lean that way (a winter with under two surprises has no vote) |
+| **Lead** | the same, but only by itself under 1 in 20. A page of nothing holds about 1.4 |
+| **Not shown** | the rest |
+
+- **The two winters before** (2020-21, 2021-22; NBM's hours aren't saved): the same with HRRR's 12z run as the number, for temperature, wind and the neighbors. Same side and by itself under 1 in 20 one-sided: "holds"; the other side: "goes the other way"; else "can't tell". §76 has read these winters' temperature and wind too.
+
+**3. Could it be used?** For whatever stands out or leads: of the evenings with a number of 2"+, the third of that mountain's evenings on the surprises' side, and the rest. **Worth proposing:** it stands out, it doesn't go the other way in the older winters, at least 1 in 4 of those evenings got 6"+, and at least twice the share of the rest. Every surprise counts here. It picks the trait and grades it on the same evenings, so it flatters, and the card has to say so.
+
+**4. After the storm (described, decides nothing).** Each surprise beside its one ordinary evening of the nearest number: the traits' averages; how many had a wind from the east side; gauge water to 11 am and after beside HRRR's water after 11 am; inches of snow to one of gauge water. It says whether the miss was water or fluff, and before or after the evening's runs. Also how often the morning before had no report, since one report may then hold two days.
+
+**What follows**
+
+| | |
+|---|---|
+| Worth proposing | a words-only line, on a card for Aybars, with a test copy on this winter's newest forecasts. No number or call moves |
+| Stands out but no use; a Lead | told; the eight traits are read once more on this winter's evenings with the Apr 30 2027 reads, whichever they are, only at the mountain and side named here |
+| Nothing | said plainly, with how big a tie could still hide |
+
+**What it can see** (`tries`: 100 invented sets of 20 and 15 surprises, likelier the higher the number, on the real evenings; no report's amount read). "Times" is how much the odds rise from the evening with the lowest value of a trait to the one with the highest:
+
+| Times | Stands out, both together | Stands out or Lead, both together | The same, Steamboat alone | A page with anything that stands out |
+|---|---|---|---|---|
+| 1 (nothing there) | 0% | 5% | 5% | 4% |
+| 4 | 23% | 71% | 32% | 30% |
+| 8 | 64% | 97% | 60% | 69% |
+| 16 | 94% | 98% | 89% | 96% |
+
+So only a strong tie can stand out; "Not shown" is weak evidence that nothing is there.
+**Weak spots.** Four winters and 35 mornings, some of them one storm at both mountains, which the dealing takes as two. The number still varies inside a size, so the page prints whether surprises sit at the top of theirs; if they do, a trait that follows the number is doubted. The evening's number stands in for our call, and the old NBM made half of it. In daylight time the report's first hour is in no run. Weather is one coarse run, up to a day old. Steamboat's report is mid-mountain and we forecast the summit. Reports are read by hand and settle.
+Code: `research/surprise_traits.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_surprise_traits.py`.
