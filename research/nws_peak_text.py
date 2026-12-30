@@ -7,11 +7,11 @@
 
 WHAT IT IS. Products AVGBOU, AVGRIW and AVGSLC: the forecasters' own grids printed at named peaks, two to four times a day, for the next 48 hours; Riverton goes on to
 day 5 to 7. Archive (public, no key): https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py . From Nov 23 2020 at Denver (two peaks at first, most from 2021), and
-from the fall of 2021 at Riverton (Rendezvous; Teton Village since 2024) and Salt Lake. LOW AND HIGH END snow, always for 12 hours but for a few weeks in the fall of 2023, are printed at Riverton since Nov 2022 and at Denver from Oct 19 2022 to
+from the fall of 2021 at Riverton (Rendezvous; Teton Village since 2024) and Salt Lake. LOW AND HIGH END snow, for 12 hours (for 6 at Denver from Oct 21 2023 to Jan 24 2024, on and off, and at Riverton from Nov 15 to Dec 1 2023), are printed at Riverton since Nov 2022 and at Denver from Oct 19 2022 to
 Oct 9 2025. Salt Lake printed them in a handful of products in Nov and Dec 2025, so for Alta the odds start with pipeline/nws_odds_save.py, Dec 30 2026.
 No product says which shares "low end" and "high end" are.
   THEIR FIRST WEEKS DON'T BELONG TO THE FORECAST BESIDE THEM: leave out ranges issued before Dec 15 2022 at Denver and Dec 1 2022 at Riverton, and those of
-  Oct 1 to Dec 10 2023 at both. Share of 12 hour periods (forecast or high end 1" or more) whose forecast sits over 0.5" outside its own range, as printed:
+  Oct 1 to Dec 10 2023 at both. Share of periods, 6 or 12 hours as printed (forecast or high end 1" or more), whose forecast sits over 0.5" outside its own range, as printed:
   Denver 29% before Dec 15 2022, 7% in that fall of 2023, 3 to 4% otherwise; Riverton 28%, 20%, under 1%. The rest are forecasters' numbers the range didn't follow.
 
 COLUMNS  office, peak (as PEAKS), elev_ft (as printed; Berthoud Pass was 12,477 and later 11,749, Alta 8,900 and since 2024-25 9,800: the points moved), issued_utc, end_local (the end of the period, the
@@ -119,7 +119,7 @@ def table(lines, issued):
                 if len(at) != 1:
                     raise Odd(f"a number under no hour: {line.strip()[:40]}")
                 got.append((at[0], v[0]))
-            # a low or high end every 12 hours is for 12 hours, also where only a 6 hour row stands over it (Denver, Dec 2023 to Jan 2024)
+            # a low or high end every 12 hours is for 12 hours, also where only a 6 hour row stands over it (Denver, winter of 2023-24)
             gaps = {(b[0] - a[0]) // dt.timedelta(hours=1) for a, b in zip(got, got[1:])}
             span = 12 if m[2] and gaps and min(gaps) >= 12 else hours
             for end, v in got:

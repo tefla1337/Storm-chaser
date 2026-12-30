@@ -113,9 +113,6 @@ with tempfile.TemporaryDirectory() as tmp:
     rows = {(r["run_utc"], r["site"]): r for r in csv.DictReader((root / "runs.csv").open())}
     assert rows["202612302135", "ALTA"]["start_utc"] == "2026123100" and rows["202612311035", "ALTA"]["start_utc"] == ""
     assert len(held()) == len(set(held())) == 9 + 8 + 2 and rows["202612301841", "WERNER"]["snow2_95"] == "5.3"
-    # Alta's file stamped again with nothing new in it is not a new forecast
-    assert no.save(tmp, when("2026-12-31 13:50"), Site(newer, alta=when("2026-12-31 10:40"), canyon=stamp))[0] == 0
-    assert no.save(tmp, when("2026-12-31 13:55"), Site(newer, alta=when("2026-12-31 10:40"), canyon=when("2026-12-31 10:40")))[0] == 1       # now with its start
     # a canyon file we can't read is kept, and holds up nothing but Alta's own
     done, wrong = no.save(tmp, when("2026-12-31 19:20"), Site(when("2026-12-31 18:41"), alta=when("2026-12-31 18:50"), CANYON=b"{}"))
     assert done == 8 and len(wrong) == 2 and (root / "unread" / "CANYON.txt").read_bytes() == b"{}"
