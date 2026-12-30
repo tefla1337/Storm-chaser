@@ -1247,6 +1247,9 @@ class Updates(Check):
                 self.miss(f'{self.listed} "{head}": its second opinion is {len(text)} paragraphs, {len(" ".join(text).split())} words; two or three, 180 words {where}')
             if any(LABEL.search(x) or CALL.search(x) for x in text):
                 self.miss(f'{self.listed} "{head}": a label, bold or a GO, WATCH or SKIP in its second opinion {where}')
+            now = f"{self.now:%Y-%m-%d %H:%M}"
+            if lb.tests(rows, now, short=isinstance(self, Short)) and rows[-1]["known"] <= now and "so this stands" not in " ".join(text):
+                self.hand(f'{self.listed} "{head}": its test could be read from {rows[-1]["known"]} ({rows[-1]["turns_if"]}). In, and on that side: a second look. In, and not: its one sentence. Not in: leave it {where}')
         elif not rows and self.day >= SECOND_FROM and days and days[0] > self.issued and not self.said_no(days):
             when = [d for d in (days_of(x, self.issued) for x in re.findall(r"\b[Dd]ecide\b[^.;]*", rest)) if d]
             if min(d[0] for d in when) - self.issued <= dt.timedelta(3) if when else days[0] - self.issued <= dt.timedelta(5):

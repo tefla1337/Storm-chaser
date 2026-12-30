@@ -5511,3 +5511,79 @@ Code: `research/his_wind.py`.
 **Weak spots, known now.** Few holidays: about four of each kind to learn from. One station stands for 60 miles. 75% is a choice; 65 and 85 are printed beside and decide nothing. Crashes and closures aren't foreseen. A snowy day here is one that was, not one forecast.
 Code: `research/i70_crowds.py`.
 **Result (Dec 29):** "Crowds only" (`research/backtest.md`, "When is I-70 crowded"). Not reviewed by another model before the reading; the rules and code were committed first (634dd43).
+
+## 85. Is new snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (rules fixed Dec 29 2026, revised the same day after review, before any measured snow ratio was set beside either temperature this way)
+**Why.** The app calls a powder day's snow heavy when the 700 mb air averaged warmer than -7.5 C over the 24 hours to the report, each 6 h weighted by its wetness (`pipeline/app_days.py`, `heavy()`). On Dec 27 that said "heavy snow" at every Colorado mountain for Sunday Jan 3 on a forecast morning of 7 to 19 F: a storm that starts mild and ends cold counts as heavy though the snow on top fell cold (`IMPROVE.md`). **Gate:** which hours the app's word "heavy snow" looks at in Colorado; it takes one step off a powder day's word. No snow amount, GO or WATCH moves, and any change needs Aybars's yes.
+
+**The two rules.** *Whole:* the live one. *Last:* the same, on the last two 6 h steps before the report; when those are nearly dry (their two weights add up to under 0.5), the whole storm's. The line, -7.5 C, and everything else stay.
+
+**Already seen, so not blind.** The skiers' ratings used in 2 were all read with the *whole* temperature in §34, §47, §54 and §64. Counted before the rules were fixed, no snow ratio beside a temperature: 953 mornings; *whole* calls 56, 61 and 32% of them heavy (Winter Park, Climax, Steamboat Springs), *last* 42, 45 and 26%; 125 are heavy only by *whole*, 5 only by *last*.
+
+**1. The measured ratio decides.** Three NWS observers measure new snow and its water each morning: Winter Park (9,120 ft, 2 km from the resort's point), Climax (11,340 ft, about 13 km from Copper) and Steamboat Springs (6,870 ft, in the valley). Mornings about Nov 11 to Apr 19 (the days the runs cover; 152 mornings that qualify have none), winters 2004-05 to 2025-26 without 2019-20, with 4"+ of new snow and 0.15"+ of water. The air: NOAA's American ensemble control run, on file every other day (`storm-ski/gefs.csv.gz`), at Winter Park, Copper and Steamboat, each 6 h from the newest 00z run within 48 hours, 1 mm counting as fully wet. Each morning's ratio is ranked among its own station's, so no station's level matters.
+- *How much closer:* the rank match (colder with lighter) between ratio and each rule's temperature, the mean of the three stations; the gain of *last* over *whole*. Whole winters redrawn, 2,000 draws, 90%.
+- *The mornings that would change:* where those only *whole* calls heavy lie, by average rank, between the mornings both call heavy (0) and those neither does (1).
+
+| Reading | What it needs |
+|---|---|
+| **The last hours do better** | A gain of 0.02 or more with its range over 0, over 0 also in the winters to 2014-15 and in those since each by itself, and the mornings that would change at 0.5 or more |
+| **The whole storm does better** | The gain's range under 0 |
+| **Can't tell** | Anything else |
+
+**2. A guard: how it rode.** The fresh days with a blind rating at Winter Park, Copper, Steamboat, Alta and Jackson (594): of two days at one mountain rated differently, how often the better one is the one not called heavy (same word counts half). *Last* may not be more than 2 points under *whole*, in Colorado or over all. A weak guard: on invented ratings that follow nothing it trips 17% of the time, on ones that truly follow the whole storm (match 0.3) only 20 to 30% (corrected after the reading: 20% in the author's 150 tries, 29% in the reviewer's).
+
+| Outcome | What follows |
+|---|---|
+| The last hours do better, and the guard holds | A card for Aybars, with this winter's days that would change |
+| The last hours do better, the guard fails | No change; written down |
+| The whole storm does better | Dropped; the live rule stays |
+| Can't tell | The live rule stays. If *last* is ahead in Colorado's ratings in 95% of redraws, that is a lead for the 183 fresh days whose words are still unread (§64), not a change |
+
+**What it can see** (`tries`, invented ratios on the real days): if the ratio truly follows the last hours, *last* wins 46, 76 and 99% of the time for a true match of 0.3, 0.45 and 0.6; if it follows the whole storm, *whole* wins 63, 93 and 99%, and *last* 1% at most. If both matter alike *last* wins 2 to 6%, if neither does 3%.
+
+**Weak spots, known now.** The ratio is of all 24 hours' snow, so it leans toward *whole* by its make: a win for *last* is strong, a loss doesn't say the snow on top skied heavy. That is why 2 is there, but its days are few and were read before. The observer reads at about 7 or 8 am and the air's window ends at 5; snow settles before it is measured; the town at Steamboat is 3,000 ft or more under the snow the skier rides. The live page uses the European ensemble's middle member and its share of wet members, not one American run. One control run's temperature is a forecast up to two days old, not a measurement, and the last 12 hours sometimes come from a newer run than the first 12, never an older one. The observers' ratios drift from winter to winter (middle 11 to 15.5 at Winter Park, 11.5 to 22 at Steamboat); `record_steady.py` doesn't take these stations, so the ranks inside each winter are printed beside.
+**Beside it, no reading:** each station; the gain by how old the run was, and with ratios ranked inside each station's own winter; the word right of two mornings, at -8.5, -7.5 and -6.5 C and with heavy as under 11 to 1; middle ratio in each of the four groups; the ratings in each group.
+Code: `research/heavy_last.py`.
+**Review (Dec 29, a different model, before the reading):** no smallest gain, no look at groups of winters and no word on how weak the guard is; "dry" meant exactly none. All mended above. Seen by the reviewer: each winter's middle ratio, never beside a temperature.
+
+## 86. Would our numbers have picked the right Colorado day trips? (rules fixed Dec 29 2026, before any of these evenings was set beside a report)
+**Why (Aybars, Dec 29 2026):** spare usage before Jan 3, for "bigger ideas/experiments". Most of Aybars's ski days are Colorado day trips decided the evening before, and every test so far asked how close a number was, never whether the pick was right.
+**Gate:** the Tier 3 GO, where it sends him, and the words when two mountains look alike. **Next use:** the next Colorado day trip. Nothing goes live from this: a changed call or wording needs his yes.
+**Not blind to:** §76's level of the same numbers at each mountain (Steamboat and A-Basin run high, Winter Park leans low), its counts of 6"+ mornings said and come, and §81's 39 uncalled ones. No pick between mountains has been scored. Why the 6"+ mornings at Winter Park and Steamboat went uncalled is another thread's question; here they are only counted.
+
+**Evenings:** the mornings of Nov 20 to Apr 15, winters 2022-23 to 2025-26. This winter stays locked. A reading uses those with a report at all four of Winter Park, Copper, A-Basin and Steamboat (506 of 589; A-Basin has none on 60 of the other 83, mostly January to April of the first two winters, and 24 of 225 storm evenings go with them), and at Snowmass when anyone picks it. **Reports:** as §76, the resorts' own, estimated ones out; Steamboat's is mid-mountain, while its number is the summit's.
+**Our number:** §76's stretch A, the start of a live next-morning call: the 12z runs of the day before, in by the afternoon update; NBM and HRRR averaged at Steamboat, Copper and A-Basin, NBM alone at Winter Park and Snowmass. It lacks the Utah RRFS (no past charts), the forecasters and judgment, so this grades the start and not our calls.
+
+**What a day is worth.** Good: 6"+ on the report where he went (Aybars), Snowmass 10"+. **A longer drive must bring more:** Steamboat 3" more than a near mountain, by the same rate as his own two bars (Snowmass is about two hours farther and needs 4" more, Steamboat about an hour and a half). That 3" is Claude's guess. Everything is worked out at 0" and 5" too, as a description. It decides between mountains only: with Steamboat alone at 6" he goes, since his bar there is 6".
+**Our pick:** the mountain with the highest number less that extra. **Our GO:** any mountain said at 6" (whole inches), Snowmass at 10"; then the best of those.
+
+| Beside it | |
+|---|---|
+| Always Winter Park | |
+| The highest NBM number | the drive left out, as someone reading one app would |
+| The same, Steamboat held to the same extra | reading 1 only: shows what the average with HRRR adds |
+| Ours with each mountain's lean taken out | inches fallen over inches said on 2"+ mornings of the *other three* winters, held toward 1 by 20". The one change tried |
+
+**Reading 1, which mountain.** On storm evenings, 3"+ said by us or by NBM alone at any of the four, everyone goes somewhere. Inches reported there, less the longer drive's extra: ours less each of the others.
+**Reading 2, go or stay.** The share of our GOs that were good. Then good days a winter against each habit given *as many days as ours*, its own highest numbers of the four winters.
+**Reading 3, the line.** GO at 3, 4, 5, 6, 7 or 8" said. A wasted trip and a good morning missed at home count one mistake each. Each winter gets the line the other three pick; mistakes at 6" less mistakes at that line.
+
+| Word | When |
+|---|---|
+| **Better / Worse** | the whole 95% range on one side, and three of the four winters that way. Told as worth acting on only from 0.5" a storm evening, or one good day (or mistake) a winter |
+| **No difference shown** | the rest |
+| Our GOs: **Mostly right** | 60%+ good and the range above 50%. **Mostly wrong:** 40% or less and the range below 50%. Else **About even** |
+
+Ranges: ten-day blocks redrawn whole inside each winter, 2,000 times. **The answer he gets:** for the mountain, reading 1 against always Winter Park and against the highest NBM number; for the day, the word on our GOs. The other comparisons explain those. A word in reading 1 that is another one at 0" extra is told as resting on the 3" guess.
+**Printed beside, deciding nothing:** good mornings by mountain; trips to the wrong mountain, trips for nothing and near misses (4 to 5"); by mountain sent to and by winter; and how often our first pick beat our second when their numbers were under 1", 1 to 3" and 3"+ apart.
+
+| What comes out | What follows |
+|---|---|
+| Ours Worse than a habit | Aybars is told, and the pick by number is put up for change |
+| The line, or the lean taken out, Better | put to him as a proposal; for a lean, only after April's check that NBM's new version still has it (§76), since a factor from the old one doesn't carry over |
+| No difference shown | the page says these four winters can't tell them apart, with the range. "Does as well" only if the range stays under 0.5" or one day |
+| Under 1" apart, our first pick (less the longer drive's extra) brings more in under 60% of the evenings they differ, and the range takes in 50% | a proposal that updates say "either" and choose by drive, terrain and wind |
+
+**What it can see** (`tries`, invented reports, 200 a world). If snow fell round our numbers, ours reads Better than always Winter Park every time in both readings, and than the highest NBM number in 90% of tries in reading 1. Reading 2 can hardly tell ours from the highest NBM number or from the lean taken out (1%). If the mountain were pure luck, the longer drives alone make ours read Worse than Winter Park in reading 1 (98%), and Better than the highest NBM number (100%) with no skill at all, because NBM's highest is Steamboat on 174 of 201 storm evenings and ours on 67. So that second word says whether the extra is charged, and only the 0" page and the same-extra line speak of skill.
+**Weak spots, known now.** Inches only: no wind, crowd, closed road or surface. Steamboat is 61 of our 90 GOs before any report is read, so its extra and its summit number carry much of the answer. Reading 3 counts every missed morning, though he wouldn't go out on all of them. NBM changed in May 2026: habits and lines read on it are about the old version. A habit's highest days are picked knowing the whole four winters' forecasts. In daylight time the number lacks one of the 24 hours. Four winters.
+**Review (Dec 29, a different model, before any report was read):** three wordings mended (what "no difference" may be told as, which comparison is the answer, which evenings are lost), a range beside the close picks and a mark on gains too small to act on added; it matched the evenings, the numbers and the GOs with code of its own.
+Code: `research/day_trips.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`). Tests: `pipeline/test_day_trips.py`.
