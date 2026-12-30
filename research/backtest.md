@@ -6090,3 +6090,27 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 - **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, on a wrong estimate that one day's word is worth about a point (it is 0.4 on average, 0.8 at most). Under the first bar the loss of 1.07 would have been "Dropped", which is one more reason for the advice. The fresh days, which can hardly judge wind, stopped deciding in the same change.
 
 **What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
+
+## Is snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (PLAN §84; Dec 29 2026)
+**For Aybars: nothing changes.** The idea was that a storm that starts mild and ends cold shouldn't be called "heavy snow". On 953 past mornings when observers near Winter Park, Copper and Steamboat measured both the snow and its water, the whole storm's temperature said more about how dense the snow was than its last 12 hours did. So the app keeps its rule.
+
+**The reading (a finding): "The whole storm does better", so the idea is dropped** (rules and code reviewed first, commit 761a219; read once). 953 mornings, 21 winters, 4"+ of new snow:
+
+| Rank match, colder air with lighter snow | Whole storm | Last 12 hours | Gain of the last 12 hours, 90% range |
+|---|---|---|---|
+| **The three together (953)** | **0.32** | **0.26** | **-0.06 (-0.09 to -0.04)** |
+| Winter Park (296) | 0.25 | 0.12 | -0.13 (-0.17 to -0.08) |
+| Climax, by Copper (379) | 0.12 | 0.07 | -0.05 (-0.09 to -0.02) |
+| Steamboat Springs (278) | 0.59 | 0.58 | -0.01 (-0.04 to +0.03) |
+
+It lost in the older winters (-0.06) and the newer (-0.07), and with ratios ranked inside each winter (-0.06). The 125 mornings the change would have stopped calling heavy were about as dense as those both rules call heavy: middle 15.6 inches of snow per inch of water, against 15.4 (361 mornings) and 18.0 where neither does (462).
+
+**The guard** (skiers' words, read before, so no test): in Colorado the last 12 hours ordered the days 2.8 points worse (179 days; -8.5 to +2.7). The 24 Colorado days that started mild and ended cold averaged 2.5 of 5, no better than the 71 mild throughout (2.8); the 84 others 3.1.
+
+**Limits.** The measured ratio covers all 24 hours, so it leans toward the whole storm by its make. The skiers' words, which speak of the snow on top, didn't favor the last hours either, but on 24 days that is thin. The rest: `PLAN.md` §84, "Weak spots".
+
+**Looked at afterward, so a description: in Colorado "heavy" is mostly the wrong word.** The app has two ways to call snow heavy: under 11 inches per inch of water when the report gives the water, and the -7.5 C line when it doesn't. On the 486 mornings the line called heavy, the observers measured under 11 on 12%: 17% at Winter Park (166), 3% at Climax (232), 27% at Steamboat Springs (88). It picks out snow somewhat denser than Colorado's usual, which skiers did rate a little lower, not heavy snow. Nothing was changed on this; the proposal is in `IMPROVE.md`.
+
+**This winter's days** (European runs Dec 23 to 12z Dec 29, forecasts to Jan 5): the last-12-hours rule would have changed no Colorado day. Sunday Jan 3 stays heavy at Steamboat, Winter Park, A-Basin and Snowmass either way (Steamboat -6.7 C over the storm, -7.3 over its last 12 hours); it would have flipped that Sunday at Alta and Jackson, which the test wasn't about.
+
+Rebuild: `research/heavy_last.py pull`, then `read`, on a `research-data` checkout; under a minute.
