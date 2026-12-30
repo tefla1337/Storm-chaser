@@ -29,6 +29,9 @@ COOP = {"Winter Park": ("059175", "CABTP"), "Climax, by Copper": ("051660", "SCE
 SNOW, WATER = 4, .15          # inches on the observer's morning, about a 6" report at the resort; enough water for a ratio to mean something
 FULL = 1                      # mm in 6 h that counts whole, as the app's share of wet members does near 1
 LINE = ad.HEAVY_C
+DRY = .5                      # the last two steps' weights together: under this the storm was over, and its own temperature stands
+GAIN = .02                    # in rank match: the smallest gain worth a change
+HALVES = 2015                 # winters before and from this one
 DRAWS, SEED = 2000, 84
 
 
@@ -64,13 +67,13 @@ def mean(x):
 
 
 def air(x):
-    """(the whole storm's temperature, its last 12 hours'); a dry last half leaves the storm's own."""
-    all_, last = mean(x), mean(x[2:])
-    return all_, all_ if np.isnan(last) else last
+    """(the whole storm's temperature, its last 12 hours'); a last half with hardly any snow leaves the storm's own."""
+    all_ = mean(x)
+    return all_, all_ if sum(b for _, b in x[2:]) < DRY else mean(x[2:])
 
 
 def days(data, coop):
-    """[(place, day, winter, whole C, last C, inches per inch of water)]"""
+    """[(place, day, winter, whole C, last C, inches per inch of water, a run from the day before the report?)]"""
     runs, out = ski.load_runs(data / "storm-ski"), []
     for name, (sid, site) in COOP.items():
         for d, s, p in json.loads((coop / f"{sid}.json").read_text())["data"]:
@@ -80,7 +83,7 @@ def days(data, coop):
             except ValueError:                      # M, T, or a sum of several days (A)
                 continue
             if day.month in (11, 12, 1, 2, 3, 4) and s >= SNOW and p >= WATER and (x := steps(runs[site], day)) and not np.isnan(mean(x)):
-                out.append((name, day, ski.winter(day), *air(x), s / p))
+                out.append((name, day, ski.winter(day), *air(x), s / p, day - D1 in runs[site]))
     return out
 
 
@@ -153,9 +156,14 @@ def closer(a, b, rank, place, winters, draws=DRAWS):
     return m[1] - m[0], *np.quantile(d, (.05, .95)), *m
 
 
-def verdict(c, q):
-    """Section 84's words for reading 1: c from closer(), q from parted()."""
-    if c[1] > 0 and q[0] >= .5:
+def both(a, b, rank, place, winters):
+    """closer()'s gain in the older and the newer winters."""
+    return [closer(a[i], b[i], rank[i], place[i], winters[i], 1)[0] for i in (winters < HALVES, winters >= HALVES)]
+
+
+def verdict(c, q, halves):
+    """Section 84's words for reading 1: c from closer(), q from parted(), halves from both()."""
+    if c[0] >= GAIN and c[1] > 0 and min(halves) > 0 and q[0] >= .5:
         return "the last hours do better"
     return "the whole storm does better" if c[2] < 0 else "can't tell"
 
@@ -174,7 +182,7 @@ def tell(label, x):
 
 def columns(data, coop):
     x = days(data, coop)
-    return [np.array([r[k] for r in x]) for k in (0, 1, 2, 3, 4, 5)]
+    return [np.array([r[k] for r in x]) for k in range(7)]
 
 
 def rated(data):
@@ -208,14 +216,20 @@ def rode(heavy, score, place, w):
 
 
 def read(data, coop):
-    place, _, winters, a, b, ratio = columns(data, coop)
+    place, _, winters, a, b, ratio, fresh = columns(data, coop)
     whole, last, dense = a > LINE, b > LINE, third(ratio, place)
     print("1. MEASURED RATIO")
     rank = order(ratio, place)
     for n, i in (("all three", place != ""), *((p, place == p) for p in COOP)):
         c, q = closer(a[i], b[i], rank[i], place[i], winters[i]), parted(whole[i], last[i], rank[i], winters[i])
-        print(f"{n}: rank match with the whole storm's temperature {c[3]:.2f}, the last 12 hours' {c[4]:.2f}, gain {c[0]:+.3f} ({c[1]:+.3f} to {c[2]:+.3f}); the {(whole & ~last & i).sum()} mornings only the whole storm "
-              f"calls heavy lie at {q[0]:.2f} ({q[1]:.2f} to {q[2]:.2f}) between heavy (0) and not (1), ends {q[3]:.2f} apart: {verdict(c, q)}")
+        print(f"{n}: rank match with the whole storm's temperature {c[3]:.3f}, the last 12 hours' {c[4]:.3f}, gain {c[0]:+.3f} ({c[1]:+.3f} to {c[2]:+.3f}); the {(whole & ~last & i).sum()} mornings only the whole storm "
+              f"calls heavy lie at {q[0]:.2f} ({q[1]:.2f} to {q[2]:.2f}) between heavy (0) and not (1), ends {q[3]:.2f} apart")
+        if n == "all three":
+            half = both(a, b, rank, place, winters)
+            print(f"    older winters {half[0]:+.3f}, newer {half[1]:+.3f}. READING: {verdict(c, q, half)}")
+    print("beside, no reading: the gain where the air's run started " + ", ".join(f"{n} before the report ({k.sum()} mornings) {closer(a[k], b[k], rank[k], place[k], winters[k], 1)[0]:+.3f}" for n, k in (("the day", fresh), ("two days", ~fresh))))
+    own = order(ratio, np.array([f"{p}{y}" for p, y in zip(place, winters)]))
+    print(f"beside, no reading: ratios ranked inside each station's own winter: gain {closer(a, b, own, place, winters, 1)[0]:+.3f}")
     print("beside, no reading: the word right, of two mornings")
     tell("all three", against(whole, last, dense, place, winters))
     for p in COOP:
@@ -249,7 +263,7 @@ def read(data, coop):
 
 def tries(data, coop):
     """Invented ratios on the real days and temperatures: the ratio follows one of the two, as closely as a rank match of about 0.3, 0.45 or 0.6, or follows nothing."""
-    place, _, winters, a, b, _ = columns(data, coop)
+    place, _, winters, a, b, *_ = columns(data, coop)
     g = np.random.default_rng(SEED)
     for who, x in (("the last 12 hours", b), ("the whole storm", a), ("both alike", (a + b) / 2), ("neither", None)):
         for r in (.3, .45, .6) if x is not None else (0,):
@@ -260,7 +274,7 @@ def tries(data, coop):
                 q = parted(a > LINE, b > LINE, order(y, place), winters, 1)
                 c = closer(a, b, order(y, place), place, winters, 100)
                 got.append((c[0], q[0]))
-                told[verdict(c, q)] += 1
+                told[verdict(c, q, both(a, b, order(y, place), place, winters))] += 1
             print(f"ratio follows {who}, match {r}: middle gain in match {np.median(got, 0)[0]:+.3f}, middle place {np.median(got, 0)[1]:.2f}; " + ", ".join(f"{k} {v / 100:.0%}" for k, v in told.most_common()))
 
 

@@ -21,17 +21,18 @@ def test_a_mild_start_and_a_cold_finish_part_the_two_rules():
     whole, last = h.air([(-2, 1), (-4, 1), (-9, 1), (-11, 1)])
     assert whole == -6.5 > h.LINE > last == -10
     assert h.air([(-2, 1), (-4, 1), (-9, 0), (-11, 0)]) == (-3, -3)          # a dry finish leaves the storm's own
+    assert h.air([(-2, 1), (-4, 1), (-9, .2), (-11, .2)])[1] == h.air([(-2, 1), (-4, 1), (-9, .2), (-11, .2)])[0]
 
 
 def test_the_reading_finds_the_rule_the_snow_was_made_from():
     g = np.random.default_rng(1)
     n = 900
-    place, winters = np.repeat(["a", "b", "c"], n // 3), np.tile(np.arange(20), n // 20)
+    place, winters = np.repeat(["a", "b", "c"], n // 3), np.tile(np.arange(2005, 2025), n // 20)
     first, last = g.normal(-7, 3, n), g.normal(-8, 3, n)
     whole = (first + last) / 2
     for made, says in ((last, "the last hours do better"), (whole, "the whole storm does better"), (g.normal(size=n), "can't tell")):
         rank = h.order(-made + g.normal(0, 2, n), place)
-        assert h.verdict(h.closer(whole, last, rank, place, winters, 200), h.parted(whole > h.LINE, last > h.LINE, rank, winters, 200)) == says
+        assert h.verdict(h.closer(whole, last, rank, place, winters, 200), h.parted(whole > h.LINE, last > h.LINE, rank, winters, 200), h.both(whole, last, rank, place, winters)) == says
 
 
 def test_order_and_rode():
