@@ -383,7 +383,7 @@ def after(data, private):
     L += [f"| {k} | {miss(old, q):.2f}\" / {miss(asked, q):.2f}\" | {span(*change(asked, old, t, dr, q))} | " + " | ".join(said(f, q, b) for b in (6, 12) for f in (old, asked)) + " |"
           for k, q in {"All five": sp | True, **{cm.PLACES[c]: t.place == i for i, c in enumerate(cm.PLACES) if c in FIVE}, "Split, the American the higher": a, **{f"The same, {cm.PLACES[c]}": a & (t.place == i) for i, c in enumerate(cm.PLACES) if c in FIVE}, "The same, first due 3 to 5 out": a & (t.lead <= 5), "The same, first due 6 to 8 out": a & (t.lead > 5)}.items()]
     L += ["", "By winter: " + ", ".join(f"{w}-{(w + 1) % 100:02d} {pct(x)}" for w, x in by_winter(asked, old, t).items()) + ".", "", "| A split, the American the higher, against | " + " | ".join(WORDS) + " |", "|---|" + "---|" * len(WORDS)]
-    L += [f"| {k} | " + " | ".join(words(f, t.y, a)) + " |" for k, f in (("today's", old), ("the European", t.e), ("the American", t.g))]
+    L += [f"| {k} | " + " | ".join(words(f, t.y, z)) + " |" for k, f, z in (("today's", old, a), ("70%", new, a), *((f"70%, {cm.PLACES[c]}", new, a & (t.place == i)) for i, c in enumerate(cm.PLACES) if c in FIVE), *((f"today's, {w}-{(w + 1) % 100:02d}", old, a & (t.winter == w)) for w in np.unique(t.winter)), ("the European", t.e, a), ("the American", t.g, a))]
     q, wide = beside(t)
     s, far_ = some(t, q), wide[q]
     dr, base = redraws(s), weigh(s)
