@@ -164,8 +164,8 @@ COPIES_STARTS = datetime(2026, 12, 27, tzinfo=timezone.utc)
 # is up to about 16 h old. 36 h leaves room for a slow day at a small office. The page keeps only the newest run: runs missed are lost.
 CAIC_LIMIT_H = 36
 CAIC_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
-# Two runs a day, asked for from 3 h after the start by a job that runs about hourly, so a healthy newest run is up to about 17 h old. 30 h means a run
-# was missed; the source keeps a run about 53 h, so there is about a day left to mend it.
+# Two runs a day, asked for from 3 h after the start by a job that runs about hourly, so a healthy newest run is up to about 17 h old. 30 h means the
+# newest run is missing (an older gap is not seen); the source keeps a run about 53 h, so there is about a day left to mend it.
 UTAH_SNOW_LIMIT_H = 30
 UTAH_SNOW_STARTS = datetime(2027, 1, 1, tzinfo=timezone.utc)
 

@@ -28,3 +28,4 @@ FHR  VALID MOUNTAIN TIME     COLLINS T  MT BALDY T/RH  MT BALDY WIND       WETBU
 10   03 PM Tue Dec 29 2026   28F        19F /  44%       S  19 G  39 MPH   4600 FT       10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
 11   04 PM Tue Dec 29 2026   25F        18F /  49%       S  20 G  42 MPH   4600 FT       10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
 12   05 PM Tue Dec 29 2026   21F        16F /  51%       S  21 G  44 MPH   ≤ KSLC        10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
+180  05 PM Tue Jan 05 2027   21F        17F /  74%     WSW  15 G  27 MPH   5100 FT       12:1 /  8%      0.00"  /   0.0"       2.37"    /  23.4"

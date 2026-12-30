@@ -12,13 +12,15 @@ TWO SOURCES, both by Jim Steenburgh's group, both marked experimental by them
     hour, dry ones too. WHICH RATIO: a close relative of the national forest they published (github.com/mdpletcher/utahrfslr, rf_slr_model.pkl), not an
     exact copy. A description, from 355 hours of three runs (Dec 28 to 30 2026) set beside HRRR's own profiles at the same cells: on the 38 hours with
     0.01" of water or more (Alta, Jackson, two at Steamboat; one storm period) the tool read 0.4 higher with a spread of 0.8; their mountain formula
-    (app_maps.py) read 3.2 lower than the tool. So past winters can be rebuilt closely from public HRRR; Colorado is unchecked.
+    (app_maps.py) read 3.2 lower than the tool. So that forest on public HRRR looks like a usable stand-in for past
+    winters, on one storm; Colorado is unchecked. Scripts and profiles: the build project's shared files, utah-snow/ratio-check/ (not in the repo).
   The Alta text files (home.chpc.utah.edu/~steenburgh/ml/): Little Cottonwood from HRRR (48 h) and from GFS (180 h), with their own ratio, wind and
     temperature. They stay up (back to Jan 1 2026 on Dec 30 2026), so these are only a copy; a late one is asked for until it is TEXT_BACK_H old.
 
 LIGHT USE. The tool draws each page on request on a university server (3 to 41 seconds, 200 KB, nearly all of it a picture). No terms or robots file were
 found for either site on Dec 30 2026. So: the 00z and 12z runs only, one page at a time, PAUSE_S apart, at most MOST pages a check, 14 on a normal day; one
-question for a run that isn't up yet; two failures in a row end the check. The text files are 8 small ones a day, asked for by name.
+question for a run that isn't up yet; two failures in a row end the check. If the page ever changes so that none can be read, that is two pages an hour until it
+is mended. The text files are 8 small ones a day, asked for by name.
 
 FILES
   utah-snow/runs.csv                  one line a page saved: run_utc, site, fetched_utc, lat, lon (the point we asked for)
@@ -35,6 +37,7 @@ import csv
 import datetime as dt
 import gzip
 import html
+import http.client
 import json
 import pathlib
 import re
@@ -54,6 +57,7 @@ RUN_HOURS, READY_H, KEPT_H = (0, 12), 3, 54      # the tool's 05:30Z look above:
 MOST, PAUSE_S, HOURS = 21, 5, 48
 TEXT_HOURS, TEXT_READY_H, TEXT_BACK_H = {"hrrrlcc": (0, 6, 12, 18), "gfslcc": (0, 6, 12, 18)}, {"hrrrlcc": 3, "gfslcc": 6}, 72
 TEXT_HEAD = "BASED ON {:%HZ %d-%b-%Y}"      # both name their run so, in different cases
+TEXT_LAST = {"hrrrlcc": 48, "gfslcc": 180}      # the last hour, in every one of the 2,704 files of 2026
 RUNS = ["run_utc", "site", "fetched_utc", "lat", "lon"]
 ROWS = ["lead_h", "lpe_in", "lpe_sum_in", "wetbulb_ft", "slr", "snow_in", "snow_sum_in"]
 COLUMNS = ["Hourly LPE (in)", "Accumulated LPE (in)", "Wet Bulb 0.5C Height (ft AGL)", "SLR", "Hourly Snow (in)", "Accumulated Snow (in)"]
@@ -112,6 +116,8 @@ def fetch(url):
         if e.code == 404:
             raise NotUp(url)
         raise
+    except http.client.HTTPException as e:              # cut off part way: no OSError
+        raise OSError(f"cut off: {e!r}")
 
 
 def due(now, hours, ready_h, back_h):
@@ -124,16 +130,18 @@ def due(now, hours, ready_h, back_h):
 
 
 def save_points(root, now, get=fetch, pause=time.sleep):
-    """Returns (pages saved, pages asked for, [what went wrong])."""
+    """Mountain by mountain, each one's oldest run first, since the tool drops that one next. The first mountain changes every hour and one that fails is left alone
+    for the rest of the check, so pages that stay unreadable can't keep the others from being saved. Returns (pages saved, pages asked for, [what went wrong])."""
     folder = pathlib.Path(root) / "utah-snow"
     log = folder / "runs.csv"
     saved = {(r["run_utc"], r["site"]) for r in csv.DictReader(log.open(newline=""))} if log.exists() else set()
-    done, asked, failed, wrong = 0, 0, 0, []
-    # oldest first: the tool drops that one next
-    for run in reversed(due(now, RUN_HOURS, READY_H, KEPT_H)):
-        for site, point in SITES.items():
+    runs, codes = due(now, RUN_HOURS, READY_H, KEPT_H)[::-1], list(SITES)
+    done, asked, failed, wrong, gone = 0, 0, 0, [], set()
+    for site in codes[now.hour % len(codes):] + codes[:now.hour % len(codes)]:
+        point = SITES[site]
+        for run in runs:
             stamp = f"{run:%Y%m%d%H}"
-            if (stamp, site) in saved:
+            if (stamp, site) in saved or run in gone:
                 continue
             if asked == MOST or failed == 2:
                 return done, asked, wrong
@@ -145,14 +153,15 @@ def save_points(root, now, get=fetch, pause=time.sleep):
                 text = get(POINT.format(run=stamp, lon=point["lon"], lat=point["lat"])).decode("utf-8", "replace")
                 rows = parse(text, run, point)
             except NotUp:
-                break                                   # not up yet, or already dropped: the same for every mountain
+                gone.add(run)                           # not up yet, or already dropped: the same for every mountain
+                continue
             except (OSError, PageError) as e:
                 wrong.append(f"{stamp} {site}: {e}")
                 failed += 1
                 if text is not None:
                     (folder / "unread").mkdir(parents=True, exist_ok=True)
                     (folder / "unread" / f"{site}.html").write_text(re.sub(r"data:image[^\"']*", "", text))
-                continue
+                break
             failed = 0
             page = folder / stamp / f"{site}.csv"
             page.parent.mkdir(parents=True, exist_ok=True)
@@ -187,8 +196,11 @@ def save_texts(root, now, have=frozenset(), get=fetch, pause=time.sleep):
             asked += 1
             try:
                 body = get(TEXT.format(name=name, run=f"{run:%Y%m%d%H}"))
-                if TEXT_HEAD.format(run).upper() not in body.decode("utf-8", "replace").upper():
+                text = body.decode("utf-8", "replace")
+                if TEXT_HEAD.format(run).upper() not in text.upper():
                     raise PageError("doesn't name its run")
+                if not re.search(rf"^ *{TEXT_LAST[name]} +\d\d [AP]M ", text, re.M):
+                    raise PageError("stops before its last hour")
             except NotUp:
                 continue
             except (OSError, PageError) as e:
