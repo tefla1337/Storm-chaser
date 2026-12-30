@@ -38,6 +38,22 @@ Snowmass is a day-trip pick, or a named alternative, only when we expect 10" or 
 day trip, "not worth the drive unless its going to be *really* good". Below that, the day goes to Winter Park, Copper or A-Basin. For scale: it has reported
 10"+ on about 3 mornings a season.
 
+## Steamboat day trips (Tier 3) `[yours]`
+**A guide, "not a hard and fast rule"** (Aybars, Dec 29 2026). Steamboat "needs 6-8" more than anything near me probably". He won't go "unless it's like 10+ on a single day
+on a soft base, or the end of a larger cycle or something. Alternatively, I'm mega desperate for pow". So:
+- Only make it the pick when we expect about 10" or more on one morning's report there and 6 to 8" more than the best of Winter Park, Copper or A-Basin, on a soft base.
+- The end of a larger cycle can make it the pick with less. So can him saying he's desperate for powder: that is for Aybars to say, never assumed (Claude's reading).
+- Short of that the day goes to a near mountain. Steamboat's number still gets its line, with why it isn't the pick.
+- **All of it is the summit stake** (about 10,580 ft), not the resort's mid-mountain headline: "in terms of the forecast I care about summit" (Dec 29 2026). Solo, Aybars skis only above mid-mountain (Storm Peak Express, Bar-UE). Mid-mountain may stand in for grading where the summit has no record.
+- For scale: over four winters its mid-mountain report had 10"+ on about 6 mornings a winter, and 7"+ more than every near mountain too on about 2; the summit gets more, perhaps 11 and 4 (`research/backtest.md`, "Would our numbers have picked the right Colorado day trips?").
+- The grade is unchanged (Claude's default, not his words): 6"+ reported still counts as worth the drive on the scorecard (`ROADMAP.md`, Tier 3).
+
+## Near ties on I-70 (Tier 3) `[yours]`
+**When:** of Winter Park, Copper and A-Basin, the second-highest number for one morning's report is within 1" of the highest (the numbers that update gives: ours if logged, else NBM's), and we name a mountain for that day's new snow.
+**Do:** say in plain words that it is a tie. Then name one by terrain (what is open, base, what skis well that day), wind and light, and the road, and give the reason. Don't lean to Winter Park or to the slightly higher number. No number moves for it.
+**Not for:** Snowmass and Steamboat, which have their own bars above.
+**Evidence:** `[yours]`, "Just call it a tie" (Aybars, Dec 29 2026). `[backtest: 56 evenings with Winter Park under 1" from Copper or A-Basin, research/backtest.md "With his own bar for Steamboat"; live: none]`: Winter Park got more on 25, the other on 17, the same on 14, so the number didn't settle it.  **Against:** that is a slight lean to Winter Park, not shown to be real.  **Reviewed:** 2026-12-29
+
 ## Avalanche holds on a storm morning (Tier 3)
 **Rule:** a lift hold for avalanche work on a storm morning is not by itself a reason to switch resorts.  **Status:** prior
 **When:** a Tier 3 day with a lift at the pick on hold for avalanche work; not a wind hold or a closure for the day, which can be a reason to go elsewhere.
