@@ -6065,15 +6065,16 @@ Code: `research/colorado_odds.py` (`counts` and `tries` see only whether a repor
 **Seen before these rules.** These winters' reports have been read many times at both places, for the level of NBM and HRRR the next morning among others (§31, §41, §45's one morning's odds of the 15-day chart). Never the odds from our own range on this number.
 
 **The calls.** Report mornings Nov 15 to Apr 15, winters 2022-23 to 2025-26, most likely 2 to 15" (the sizes the live curve covers).
-- *Alta:* the Collins board, 4 am to 4 am MST. The number: the average of NBM's and HRRR's 12z runs of the day before, as `three_way.py` starts it but for Utah's RRFS, which has no such past.
+- *Alta:* the Collins board, 4 am to 4 am MST. The number: the average of NBM's and HRRR's 12z runs of the day before. They hold 23 of the board's 24 hours (from 5 am). `three_way.py` starts Alta from the 06z runs and Utah's RRFS too; neither has a past saved here.
 - *Jackson:* Rendezvous Bowl's archive, 11 am to 11 am MST (§12, inferred). The number: NBM's 18z run of the day before, alone, since HRRR's 18z isn't saved at the hours that day needs.
 - **Today's range is a habit, so two stand for it:** *narrow*, 0.6 to 1.5 times the most likely (§99's, five Colorado rows), and *wide*, 0.33 to 2 times (our two rows for Jackson of Dec 26).
 
 **Marks.** §99's five for the odds score, at 6" and 12", against the narrow habit: the whole 95% range better; 1% or more; 3 of 4 winters; at neither line more than 2 points further off; no worse on calls of 6"+. And three more: the odds score no worse than the wide habit's; the range's score no worse than either's; at most 15% of reports past either end, or no more than the narrow habit's.
 - All of them: **Use it.** Only the first fails: **A lean.** Else **Not shown.**
-- Both mountains are read together if neither loses by itself; if one does, it is left out, and the other has to pass every mark alone.
-- *Taught here instead* (each winter's curve from the other three) takes Colorado's place only if it reads "Use it" for the same mountains and beats Colorado's by 1% or more, range clear of 0.
+- Both mountains are read together if neither loses by itself (its odds score no better than the narrow habit's, whatever the range); if one does, it is left out, and the other has to pass every mark alone.
+- *Taught here instead* (each winter's curve from the other three) takes Colorado's place only if it reads "Use it" for the same mountains and beats Colorado's there by 1% or more, range clear of 0. If Colorado's own isn't shown, the one taught here is a lead at most.
 
 **What it can see** (`tries`, 60 sets of invented reports): when either habit is right, "Use it" never came up. When Colorado's range is right it comes up 35% of the time and a lean 12%: 392 calls in 60 ten-day blocks is thin, so **"Not shown" will not mean the habit is right.** When the snow also runs a fifth over the number, 5%: a wrong level is no job for a range.
-**Weak spots.** A computed start, not our calls. NBM is the one replaced in May 2026. Mornings above 15" are left out, so it says nothing of the biggest days. The two mountains share storms.
+**Weak spots.** A computed start, not our calls. The frozen curve was taught in Colorado on these same four winters, whose storms often crossed both, so it is new to the mountains and not to the weather. NBM is the one replaced in May 2026. Mornings above 15" are left out, so it says nothing of the biggest days. The two mountains share storms.
 Code: `research/west_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_west_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; ten numbers worked out again from the raw files matched, as did the ranges of the live curve. Mended on its word: Alta's runs and hours, what "loses" means, the comparison with the curve taught here now on the mountains that count, and when that one can be offered.

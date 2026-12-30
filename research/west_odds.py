@@ -121,7 +121,7 @@ def verdict(c, new, dr):
     for p, (f, e) in alone.items():
         if not f:
             return "Use it", p, f, e, alone
-    return "Not shown", "both", fails or ["a mountain loses"], d, alone
+    return "Not shown", "both", [*fails, "a mountain loses"], d, alone
 
 
 # ---------- the pages ----------
@@ -169,13 +169,14 @@ def read(data):
     ranges = {"narrow habit": habit(c, *HABITS["narrow"]), "wide habit": habit(c, *HABITS["wide"]), COL: new, "taught here": mine}
     w, where, fails, d, alone = verdict(c, new, dr)
     w2, where2, fails2, d2, _ = verdict(c, mine, dr)
-    more = co.gain(odds(c, mine), odds(c, new), y, dr)
-    swap = w2 == "Use it" and where2 == where and more[0] >= co.GAIN and more[1][0] > 0
+    here = c.place >= 0 if where == "both" else c.place == PLACES.index(where)
+    more = co.gain(odds(c, mine), odds(c, new), y, dr, here)
+    swap = w != "Not shown" and w2 == "Use it" and where2 == where and more[0] >= co.GAIN and more[1][0] > 0
     failed = lambda f: f" (failed: {', '.join(f)})" if f else ""  # noqa: E731
     L = ["# Tomorrow's odds at Alta and Jackson", "", "Rules: `research/PLAN.md` section 100. Script: `research/west_odds.py`. Brackets: 95%.", "",
          f"{len(c.ml)} calls in {dr.times.shape[1]} ten-day blocks, four winters.", "",
-         f"**Colorado's range: {w}, {where}**{failed(fails)}. Odds score better than the narrow habit's by {co.span(d['gain'], d['range'])}, winters {', '.join(f'{k} {100 * v:+.1f}%' for k, v in d['winters'].items())}; than the wide one's by {co.span(*d['wide'])}. Range score: {co.span(*d['score'])} and {co.span(*d['score wide'])}.", "",
-         *(f"{p} alone: {word(f)}{failed(f)}, {co.span(e['gain'], e['range'])}; wide {co.span(*e['wide'])}." for p, (f, e) in alone.items()), "",
+         f"**Colorado's range: {w}, {where}**{failed(fails)}. Odds score better than the narrow habit's by {co.span(d['gain'], d['range'])}, winters {', '.join(f'{k} {100 * v:+.1f}%' for k, v in d['winters'].items())}; than the wide one's by {co.span(*d['wide'])}. The range's own score, better than the narrow one's by {co.span(*d['score'])} and the wide one's by {co.span(*d['score wide'])}.", "",
+         *(f"{p} alone: {word(f)}{failed(f)}, {co.span(e['gain'], e['range'])}; than the wide habit's {co.span(*e['wide'])}." for p, (f, e) in alone.items()), "",
          f"**Taught here instead: {w2}, {where2}**{failed(fails2)}; over Colorado's {co.span(*more)}. {'It takes the place of Colorado’s.' if swap else 'Colorado’s stays the one offered.'} Its weights on all four winters: {', '.join(f'{x:.3f}' for x in co.fit(c, 'B'))}.", ""]
     for name, e in ranges.items():
         p = odds(c, e)
