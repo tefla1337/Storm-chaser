@@ -17,9 +17,14 @@ THE HINT (asked for by Aybars, Dec 28 2026; tested in research/PLAN.md section 8
   gauge    water since 5 am the day before to the newest hour by 2 am, the average of the test's SNOTEL gauges for the mountain.
   A mountain hints when runs reach two thirds of its bar OR its gauges GAUGE inches of water. On four past winters that pointed to 27 of 39 surprises on 68 nights:
   a figure counted after the test was read. By itself it is wrong 6 nights in 10, so it never wakes anyone.
+  rest     still to come, 4 am to noon: the average of HRRR's 1 am run and NBM's 00z. Noon because he skis about 9 to 1. Never part of a hint.
 THE RING: the low end of the stake, as read by eye, at LESS inches under the mountain's bar or more: snow settles, and an hour or more is still to fall. The stake has never
   been tested against a report. Not readable, not read: no ring. One mountain is enough.
-BAR: 6 inches, his for a drive; 10 at Snowmass, whose stake on his page is Highlands'.
+  Since Dec 29 2026 ("Keep it 6" but weigh the potential for what is supposed to continue falling", Aybars) it also rings on less, when the low end and `rest` together make the bar.
+  Never under FLOOR of the bar on the stake (4"; 6.7" at Snowmass), Claude's choice: a night that is mostly forecast doesn't wake anyone. `rest` counts to the nearest half inch, as the message says it. `rest` not read: the old line.
+  On four past winters, the reports standing in for stakes, that is four more wake-ups beside 31, all at Steamboat (backtest.md, "Would a 4 am alarm").
+  More to come only ever lowers the line. Little to come never raises it: the message says so, and he decides.
+BAR: 6 inches, his for a drive, Steamboat too (Dec 29 2026: he kept 6 over 10 there); 10 at Snowmass, whose stake on his page is Highlands'.
 A part that can't be read says so and never counts as a hint; with no evening number at all it can't be told what was called, and the answer is STOP.
 Needs numpy and pygrib. Tests: test_surprise_check.py."""
 import argparse
@@ -27,6 +32,7 @@ import contextlib
 import csv
 import datetime as dt
 import json
+import math
 import pathlib
 import statistics as st
 import sys
@@ -41,11 +47,11 @@ MT, UTC, H = ZoneInfo("America/Denver"), dt.timezone.utc, dt.timedelta(hours=1)
 SITES = {"CABTP": "Winter Park", "CO070": "Copper", "SCEC2": "A-Basin", "STORM": "Steamboat", "SMASS": "Snowmass"}
 BAR = dict.fromkeys(SITES, 6.0) | {"SMASS": 10.0}
 GAUGES = {"CABTP": (335, 1186, 970), "CO070": (415, 485, 531), "SCEC2": (505, 602, 935), "STORM": (825, 709, 457), "SMASS": (669, 737, 1101, 542)}   # research/report_hours.py's
-SHARE, GAUGE, LESS = 2 / 3, 0.35, 1.0
+SHARE, GAUGE, LESS, FLOOR = 2 / 3, 0.35, 1.0, 2 / 3
 SEASON = (11, 12, 1, 2, 3, 4)
 FIRST, LAST = dt.time(3), dt.time(5)         # Mountain: the message is no use after he would have had to leave
 LOG = HERE.parent / "live" / "surprises.csv"
-FIELDS = ("morning", "resort", "evening", "runs", "gauge", "stake_low", "stake_high", "rang", "read_at")
+FIELDS = ("morning", "resort", "evening", "runs", "gauge", "rest", "stake_low", "stake_high", "rang", "read_at")
 
 
 def total(*x):
@@ -53,12 +59,13 @@ def total(*x):
 
 
 def wanted(end):
-    """[(name, model, run, first lead, last lead)] of the forecast pieces for the report that ends at `end` (aware UTC)."""
+    """[(name, model, run, first lead, last lead)] of the forecast pieces for the report that ends at `end` (aware UTC), and for the hours from 4 am to noon."""
     mid = end.replace(hour=0)
     n, one = int((end - mid) / H), end - 4 * H
     k = int((one - mid) / H)
     return [("day1", "nbm", mid - 12 * H, 1, 6), ("day2", "nbm", mid - 6 * H, 1, 6), ("eve_nbm", "nbm", mid - 6 * H, 1, 6 + n), ("eve_hrrr", "hrrr", mid - 6 * H, 0, 6 + n),
-            ("night_nbm", "nbm", mid, 1, n), ("night_hrrr", "hrrr", mid, 0, k), ("last_hrrr", "hrrr", one, 0, 4)]
+            ("night_nbm", "nbm", mid, 1, n), ("night_hrrr", "hrrr", mid, 0, k), ("last_hrrr", "hrrr", one, 0, 4),
+            ("to4_hrrr", "hrrr", one, 0, 3), ("noon_hrrr", "hrrr", one, 0, 11), ("rest_nbm", "nbm", mid, n, n + 7)]
 
 
 def forecasts(end, src=None):
@@ -118,12 +125,29 @@ def numbers(f, water):
         eve = None if x["eve_nbm"] is None or x["eve_hrrr"] is None else (x["eve_nbm"] + x["eve_hrrr"]) / 2
         h = total(x["night_hrrr"], x["last_hrrr"])
         night = None if h is None or x["night_nbm"] is None else (h + x["night_nbm"]) / 2
-        out[c] = {"evening": total(x["day1"], eve), "runs": total(x["day1"], x["day2"], night), "gauge": water[c]}
+        out[c] = {"evening": total(x["day1"], eve), "runs": total(x["day1"], x["day2"], night), "gauge": water[c],
+                  "rest": None if None in (x["to4_hrrr"], x["noon_hrrr"], x["rest_nbm"]) else (max(x["noon_hrrr"] - x["to4_hrrr"], 0) + x["rest_nbm"]) / 2}
     return out
 
 
 def hints(rows):
     return [c for c, x in rows.items() if x["runs"] is not None and x["runs"] >= SHARE * BAR[c] - 1e-9 or x["gauge"] is not None and x["gauge"] >= GAUGE * BAR[c] / 6 - 1e-9]
+
+
+def half(x):
+    return round(x * 2) / 2
+
+
+def line_at(c, rest=None):
+    """Inches the stake's low end must show to ring: LESS under the bar, or less with more to come, never under FLOOR of it."""
+    return BAR[c] - LESS if rest is None else max(FLOOR * BAR[c], min(BAR[c] - LESS, BAR[c] - half(rest)))
+
+
+def coming(rest):
+    """For the message; nothing when it isn't known."""
+    if rest is None:
+        return "still to come: not read"
+    return "little more due by noon" if half(rest) < 1 else f"about {half(rest):g}\" more due by noon"
 
 
 def decide(rows):
@@ -134,7 +158,7 @@ def decide(rows):
     if all(x["evening"] is None for x in rows.values()):
         return "STOP: last evening's models not read, so what was called can't be told", []
     look = hints(rows)
-    return ("LOOK: " + ", ".join(f"{SITES[c]} (rings at {BAR[c] - LESS:g}\" or more)" for c in look), look) if look else ("STOP: no sign of a surprise", [])
+    return ("LOOK: " + ", ".join(f"{SITES[c]} (rings at {math.ceil(line_at(c, rows[c].get('rest')) * 10 - 1e-6) / 10:g}\" or more; {coming(rows[c].get('rest'))})" for c in look), look) if look else ("STOP: no sign of a surprise", [])
 
 
 def heard(words):
@@ -155,8 +179,8 @@ def heard(words):
     return out
 
 
-def rings(stakes):
-    return [c for c, x in stakes.items() if x and x[0] >= BAR[c] - LESS]
+def rings(stakes, rows=None):
+    return [c for c, x in stakes.items() if x and x[0] >= line_at(c, (rows or {}).get(c, {}).get("rest")) - 1e-9]
 
 
 def morning(now):
@@ -179,7 +203,7 @@ def main(argv=None, log=LOG, keep=pathlib.Path(tempfile.gettempdir()) / "surpris
         if set(got) - set(held.get("look", []) if rows else []):
             print("STOP: no hint this morning for " + ", ".join(SITES[c] for c in got))
             return 0
-        woke = rings(got) if t.time() < LAST else []
+        woke = rings(got, rows) if t.time() < LAST else []
         if not a.now:
             new = not log.exists()
             with log.open("a", newline="") as f:
@@ -188,9 +212,9 @@ def main(argv=None, log=LOG, keep=pathlib.Path(tempfile.gettempdir()) / "surpris
                     w.writerow(FIELDS)
                 for c, x in got.items():
                     r = rows[c]
-                    w.writerow([f"{t:%F}", SITES[c], *("" if r[k] is None else round(r[k], 2) for k in ("evening", "runs", "gauge")), *((f"{v:g}" for v in x) if x else ("", "")),
+                    w.writerow([f"{t:%F}", SITES[c], *("" if r[k] is None else round(r[k], 2) for k in ("evening", "runs", "gauge", "rest")), *((f"{v:g}" for v in x) if x else ("", "")),
                                 "yes" if c in woke else "no", f"{t:%H:%M}"])
-        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on {'Aspen Highlands' if c == 'SMASS' else 'the'} stake" for c in woke) if woke else
+        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on {'Aspen Highlands' if c == 'SMASS' else 'the'} stake, {coming(rows[c]['rest'])}" for c in woke) if woke else
               "STOP: " + ("too late" if t.time() >= LAST else "no stake shows it"))
         return 0
     if t.month not in SEASON:
@@ -206,7 +230,7 @@ def main(argv=None, log=LOG, keep=pathlib.Path(tempfile.gettempdir()) / "surpris
     line, look = decide(rows)
     print(line)
     for c, x in rows.items():
-        print(f"- {SITES[c]}: " + ", ".join(f"{k} " + ("not read" if x[k] is None else f"{x[k]:.2f}\" water" if k == "gauge" else f"{x[k]:.1f}\"") for k in ("evening", "runs", "gauge")))
+        print(f"- {SITES[c]}: " + ", ".join(f"{k} " + ("not read" if x[k] is None else f"{x[k]:.2f}\" water" if k == "gauge" else f"{x[k]:.1f}\"") for k in ("evening", "runs", "gauge", "rest")))
     if gaps + dry:
         print("Not read: " + "; ".join(gaps + dry))
     if not a.now:

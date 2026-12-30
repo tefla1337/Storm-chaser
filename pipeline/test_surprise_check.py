@@ -18,7 +18,7 @@ WINTER, SPRING = dt.datetime(2026, 12, 16, 12, tzinfo=UTC), dt.datetime(2027, 3,
 
 
 def rows(**x):
-    return {c: {"evening": 1.0, "runs": 1.0, "gauge": 0.0} | x.get(c, {}) for c in sc.SITES}
+    return {c: {"evening": 1.0, "runs": 1.0, "gauge": 0.0, "rest": 0.0} | x.get(c, {}) for c in sc.SITES}
 
 
 def source(amount, broken=()):
@@ -39,6 +39,28 @@ def test_the_pieces_cover_the_24_hours_once():
         assert p["day2"][1] == p["night_nbm"][0] == p["night_hrrr"][0] and p["night_hrrr"][1] == p["last_hrrr"][0]
         assert {p[n][1] for n in ("eve_nbm", "eve_hrrr", "night_nbm", "last_hrrr")} == {end}
         assert p["day1"][0] == end - (24 if end == WINTER else 23) * H         # the test's own gap in daylight time
+
+
+def test_still_to_come_is_4_am_to_noon():
+    for end in (WINTER, SPRING):
+        p = {n: (run, a, b) for n, _, run, a, b in sc.wanted(end)}
+        assert p["to4_hrrr"][0] + 3 * H == end - H and p["noon_hrrr"][0] + 11 * H == end + 7 * H
+        run, a, b = p["rest_nbm"]
+        assert run + (a - 1) * H == end - H and run + b * H == end + 7 * H
+    f, _ = sc.forecasts(WINTER, source(0.1))
+    assert abs(sc.numbers(f, dict.fromkeys(sc.SITES))["STORM"]["rest"] - 0.8) < 1e-9
+    f, _ = sc.forecasts(WINTER, source(0.1, {("hrrr", 8)}))
+    assert sc.numbers(f, dict.fromkeys(sc.SITES))["STORM"]["rest"] is None
+
+
+def test_more_to_come_lowers_the_line_and_never_raises_it():
+    assert [sc.line_at("STORM", r) for r in (None, 0.0, 1.0, 1.5, 1.96, 9.0)] == [5, 5, 5, 4.5, 4, 4]
+    assert sc.line_at("SMASS") == 9 and sc.line_at("SMASS", 2.0) == 8 and abs(sc.line_at("SMASS", 9.0) - 20 / 3) < 1e-9
+    r = rows(STORM={"rest": 2.0}, CO070={"rest": 1.5}, CABTP={"rest": None})
+    assert sc.rings({"STORM": (4, 5), "CO070": (4, 5), "CABTP": (4, 5)}, r) == ["STORM"] and sc.rings({"STORM": (3, 9)}, rows(STORM={"rest": 9.0})) == []
+    assert sc.decide(rows(STORM={"runs": 5.0, "rest": 2.0}))[0] == 'LOOK: Steamboat (rings at 4" or more; about 2" more due by noon)'
+    assert sc.decide(rows(SMASS={"runs": 7.0, "rest": 5.0}))[0].startswith('LOOK: Snowmass (rings at 6.7" or more')
+    assert [sc.coming(r) for r in (None, 0.7, 1.0, 2.3)] == ["still to come: not read", "little more due by noon", 'about 1" more due by noon', 'about 2.5" more due by noon']
 
 
 def test_numbers_add_up_and_a_missing_piece_is_none():
@@ -100,7 +122,7 @@ def run(argv, now, d, held=None):
 def test_ring_rings_logs_and_stays_quiet():
     held, now = {"day": "2026-12-16", "look": ["STORM", "CO070"], "rows": rows(STORM={"runs": 5.0})}, dt.datetime(2026, 12, 16, 10, 45, tzinfo=UTC)
     d = pathlib.Path(tempfile.mkdtemp())
-    assert run(["ring", "Steamboat=6-7", "Copper=none"], now, d, held).startswith("RING: Steamboat 6 to 7")
+    assert run(["ring", "Steamboat=6-7", "Copper=none"], now, d, held) == 'RING: Steamboat 6 to 7" on the stake, little more due by noon'
     got = list(csv.DictReader((d / "surprises.csv").open()))
     assert [(r["resort"], r["stake_low"], r["rang"]) for r in got] == [("Steamboat", "6", "yes"), ("Copper", "", "no")]
     assert run(["ring", "Steamboat=4-7"], now, d) == "STOP: no stake shows it"
