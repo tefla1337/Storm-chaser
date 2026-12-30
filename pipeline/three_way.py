@@ -6,7 +6,9 @@ Run by every written update (pipeline/SCAN.md, "Tomorrow morning's start"), from
   python3 pipeline/three_way.py --write
 Prints one page: for each resort's next report, the average, NBM alone, the three members and the run they came from. With --write it
 also appends the rows to live/forecasts.csv. It reads no report and scores nothing; score_forecasts.py does that ("Three-model start").
+At Alta the Weather Service is in the start too, for the next two reports (ALTA below).
   --runs DIR  a checkout of runs-<season> instead of origin
+  --flow DIR  a checkout of flow instead of origin (the Weather Service's grids, NBM two mornings out)
   --now TIME  the page as of this UTC time (2026-12-23T17:30Z), from whatever the archive holds now; never with --write
 
 DEFINITIONS (fixed Dec 24 2026, before any of these averages was set beside a report)
@@ -24,10 +26,19 @@ DEFINITIONS (fixed Dec 24 2026, before any of these averages was set beside a re
 - A member missing from both runs: NO AVERAGE, and the start is NBM. A two-model average is never made. N is then the newest run's
   that has it; none either: latest/nbm.md.
 
+ALTA, A TRIAL TO APR 30 2027 (Aybars, Dec 30 2026: DECISIONS.md; the test: research/PLAN.md section 97; the card: playbook/model-trust.md, "Alta: the Weather
+Service in the start"). W is the Weather Service's own grid at Collins, the forecast its avalanche product prints, over the four 6 h steps to 5 am MST, each from the newest
+grid issued before that step began (nws_rows.pieced): never an issue that may hold only what is left of a step.
+- The next report: the start is (U + N + H + W) / 4, W as one more equal voice. No W: the average of three, as before. No average of three: NBM alone, as before.
+- The report after it: the start is (NBM + W) / 2, NBM the newest run the flow lane has (24 h to 6 am, latest/nbm.md's number). Either missing: NBM alone, as before.
+- Issued after TRIAL_LAST: none of this, the average of three again.
+The average of three is still made, printed and logged as the `three-way` row, so its own grade isn't touched. W and the start go in that row's note.
+
 ROWS (--write). Source `three-way` (the average) and `nbm-alone` (N, same run and hours), all four dates = the report's morning.
 Note: run, top (the largest member), each member, and when it was read (MT). Logged where a member says 3"+ (score_forecasts.START_IN,
 the backtest's own cut) or the site already has a row today, so a storm that faded during the day is not left on its first numbers. With no average,
-the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated.
+the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated,
+unless Alta's start has moved by 0.1" since (a newer Weather Service grid, or none any more): then both rows again, the same but for the note.
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
 
 THE LINE (--write). One comment line above the log's column names, RAN, says when this last ran and what it did, on a quiet day and when the
@@ -37,6 +48,7 @@ it starts with NO_DATA: the archive could not be fetched, or it holds no member 
 import argparse
 import csv
 import datetime as dt
+import json
 import pathlib
 import re
 import subprocess
@@ -55,6 +67,7 @@ SITES = sf.START_SITES
 AVERAGE, ALONE = sf.START_SOURCES
 RAN = "# three_way.py --write last ran "
 NO_DATA = "no run data was read"
+ALTA, TRIAL_LAST = "CLN", dt.date(2027, 4, 30)     # header, ALTA
 MEMBERS = {"N": "NBM", "H": "HRRR", "U": "Utah chart"}
 
 
@@ -94,6 +107,70 @@ def build(main_dir, runs_dir, now):
     return out
 
 
+def newest_nbm(flow=None):
+    """The flow lane's newest stored NBM fetch, or {}."""
+    ref = "refs/remotes/origin/flow"
+    if flow:
+        names = sorted((flow / "runs" / "nbm").glob("*.json"))
+        text = names[-1].read_text(encoding="utf-8") if names else "{}"
+    else:
+        names = sorted((js.git("ls-tree", "--name-only", ref, "runs/nbm/") or "").split())      # flow_data() fetched the branch for the grids
+        text = names and js.git("show", f"{ref}:{names[-1]}") or "{}"
+    try:
+        return json.loads(text)
+    except ValueError:
+        return {}
+
+
+def flow_data(now, flow=None):
+    """(the Weather Service's stored grids, the newest NBM), for with_nws()."""
+    day = now.astimezone(dt.timezone.utc).date()
+    return js.snaps_from_dir(flow, day, "nws") if flow else js.snaps_from_origin(day, "nws"), newest_nbm(flow)
+
+
+def with_nws(xs, grids, nbm, now):
+    """Alta's entry of build()'s with the Weather Service in (header, ALTA): "w" inches or None, "why_w", "start", and "after" for the report after next:
+    {"day", "nbm", "run", "w", "why_w", "start"}. "start" is None where the old start stands. Every other resort is left as it is."""
+    if now.astimezone(sf.MT).date() > TRIAL_LAST:
+        return xs
+
+    def grid(day):
+        try:
+            return sum(nr.pieced(grids, ALTA, day, now)[0]), ""
+        except ValueError as e:
+            return None, str(e)
+    for x in xs:
+        if x["site"] != ALTA:
+            continue
+        x["w"], x["why_w"] = grid(x["day"])
+        x["start"] = None if None in (x["average"], x["w"]) else (3 * x["average"] + x["w"]) / 4
+        day = x["day"] + dt.timedelta(1)
+        n = next((d.get("snow_in") for d in ((nbm.get("sites") or {}).get(ALTA) or {}).get("days", []) if d["morning"] == day.isoformat()), None)
+        run = nbm.get("run")
+        if run is None or now - dt.datetime.fromisoformat(run) > dt.timedelta(hours=nr.CFG["stale_hours"]):
+            n = None
+        w, why = grid(day)
+        x["after"] = {"day": day, "nbm": n, "run": run, "w": w, "why_w": why, "start": None if None in (n, w) else (n + w) / 2}
+    return xs
+
+
+def alta_lines(x):
+    """What the page says of Alta's start (header, ALTA)."""
+    if "w" not in x:
+        return []
+    inch, name, a, out = lambda v: f'{v:.1f}"', urs.NAMES[ALTA], x["after"], []  # noqa: E731
+    if x["start"] is not None:
+        out.append(f"\n{name}: the start has the Weather Service in ({inch(x['w'])}) as a fourth equal voice, a trial to {TRIAL_LAST:%B} {TRIAL_LAST.day}. The three models alone: {inch(x['average'])}.")
+    elif x["w"] is None:
+        out.append(f"\n{name}: no Weather Service number for this report ({x['why_w']}), so the start is the old one. Name it in Data gaps.")
+    day = f"{a['day']:%a} {a['day'].month}/{a['day'].day}"
+    if a["start"] is not None:
+        out.append(f"\n**{name}, two mornings out ({day} report): start from {inch(a['start'])}**, the average of NBM ({inch(a['nbm'])}, {a['run'][11:13]}z) and the Weather Service ({inch(a['w'])}).")
+    else:
+        out.append(f"\n{name}, two mornings out ({day} report): start from NBM as before, `latest/nbm.md`. Missing: " + ("a current NBM" if a["nbm"] is None else f"the Weather Service ({a['why_w']})") + ".")
+    return out
+
+
 def when(t):
     x = t.astimezone(sf.MT)
     return f"{x:%a} {x.month}/{x.day} {x.hour % 12 or 12}:{x:%M} {x:%p}".replace("AM", "am").replace("PM", "pm")
@@ -104,15 +181,16 @@ def page(xs, now, rebuilt=False):
     out = ["# Where tomorrow morning's snow number starts (trial)", "",
            *(["**A rebuild from what the archive holds now, not a live page.**", ""] if rebuilt else []),
            f"Read {when(now)} MT. Forecasts only. Start from the average and leave it only for a named reason (`playbook/model-trust.md`, "
-           "\"Tomorrow morning's number\"). Every other resort, and every later morning, starts from NBM as before.", "",
+           "\"Tomorrow morning's number\"). Every other resort, and every later morning, starts from NBM as before (Alta's next one: under the table).", "",
            "| Resort | Report, for the 24 h to | **Start from** | NBM alone | HRRR | Utah chart | Run, all three |", "|---|---|---|---|---|---|---|"]
     for x in xs:
         g, run = x["got"], dt.datetime.strptime(x["run"] + "+0000", "%Y%m%d%H%z")
-        start = f"**{inch(x['average'])}** average" if x["average"] is not None else (
+        start = f"**{inch(x['start'])}** average of four" if x.get("start") is not None else f"**{inch(x['average'])}** average" if x["average"] is not None else (
             f"**{inch(g['N'])}** NBM, NO AVERAGE" if g["N"] is not None else "NO AVERAGE: `latest/nbm.md`")
         out.append(f"| {urs.NAMES[x['site']]} | {when(x['end'])} | {start} | " + " | ".join(inch(g[k]) for k in MEMBERS)
                    + f" | {run:%H}z ({when(run)}) |")
     for x in xs:
+        out += alta_lines(x)
         if x["average"] is None:
             out.append(f"\n{urs.NAMES[x['site']]}: no average, no run has all three. Missing: {'; '.join(x['why'])}. Start from NBM; never average "
                        "the ones that are left.")
@@ -130,9 +208,14 @@ def rows_for(xs, now, logged):
         day = x["day"].isoformat()
         note = (f"run={x['run']} top={top:.2f} " + " ".join(f"{k}={'missing' if v is None else f'{v:.2f}'}" for k, v in x["got"].items())
                 + f" read={now.astimezone(sf.MT):%Y-%m-%dT%H:%M}MT")
+        if "w" in x:
+            note += f" W={'missing' if x['w'] is None else format(x['w'], '.2f')}" + ("" if x["start"] is None else f" start={x['start']:.2f}")
         new = {AVERAGE: x["average"], ALONE: x["got"]["N"]}
-        if any(f"run={x['run']} " in r["note"] and r["source"] == (AVERAGE if x["average"] is not None else ALONE) for r in mine):
-            continue
+        same = [r for r in mine if f"run={x['run']} " in r["note"] and r["source"] == (AVERAGE if x["average"] is not None else ALONE)]
+        if same:
+            was, now_is = sf.start_in_note(same[-1]), x.get("start")     # None: the average of three, the same for the same run
+            if was is now_is is None or abs((x["average"] if was is None else was) - (x["average"] if now_is is None else now_is)) < .1:
+                continue
         out += [{"issued": today.isoformat(), "site": x["site"], "start": day, "end": day, "snow_from": day, "snow_to": day,
                  "snow_ml": f"{v:.2f}", "source": s, "note": note} for s, v in new.items() if v is not None]
     return out
@@ -175,6 +258,7 @@ def fetch(days, into):
 def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs", type=pathlib.Path)
+    ap.add_argument("--flow", type=pathlib.Path)
     ap.add_argument("--now")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
@@ -193,7 +277,7 @@ def main(argv=None, now=None, log=ROOT / "live" / "forecasts.csv"):
                 if a.write:
                     leave_line(log, now, f"{NO_DATA}, the season archive could not be fetched.")
                 return 1
-        xs = build(ROOT, a.runs or pathlib.Path(tmp) / "runs", now)
+        xs = with_nws(build(ROOT, a.runs or pathlib.Path(tmp) / "runs", now), *flow_data(now, a.flow), now)
     print(page(xs, now, bool(a.now)))
     if a.write:
         head, logged = read_log(log)

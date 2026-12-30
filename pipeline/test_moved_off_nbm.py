@@ -128,6 +128,8 @@ def marks(*rows):
 avg, alone, ours = logged("three-way", 6), logged("nbm-alone", 4), logged("system", 6)
 pm = [logged(s, v, run="2026122418") for s, v in (("three-way", 9), ("nbm-alone", 5))]
 check(marks(avg, alone, ours, *pm, ours) == [6.0, 9.0], "several runs in a day: the one logged above our row, not the newest of the day")
+four = {**avg, "note": avg["note"] + " W=2.00 start=5.00"}
+check(marks(four, {**alone, "note": four["note"]}, ours) == [5.0], "Alta's start with the Weather Service in is the number standing, not the three-model row's own")
 check(marks(ours, avg, alone) == ["none"], "an average logged after our row was not its start")
 check(marks(avg, alone, pm[1], ours) == ["none"], "the last run had no average: the earlier run's doesn't stand in")
 check(marks(ours) == marks(logged("three-way", 6, site="CO070"), ours) == marks(logged("three-way", 6, day="24", issued="2026-12-23"), ours) == ["none"],

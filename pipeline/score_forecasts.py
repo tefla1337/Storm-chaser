@@ -244,6 +244,8 @@ likely off the NBM's land closer to the report? Snow only.
       logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
       Known limit: an afternoon run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
       logged that evening. The log can't tell it from an evening whose newest model run was already logged, when the morning's average is still right.
+    - Alta, issued to Apr 30 2027 from method m26 (Aybars, Dec 30 2026): its start has the Weather Service in as a fourth voice, and the three-way row's note says it
+      (`start=`). There that number is the average standing. The row's own amount stays the average of three, which "Three-model start" grades as before.
     - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
     - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
       the table, with how many of them were far enough from the NBM to have counted as moved.
@@ -1117,6 +1119,12 @@ def is_shadow(r):
 
 def is_start(r):
     return source_of(r) in START_SOURCES
+
+
+def start_in_note(r):
+    """Alta's start with the Weather Service in, off a three-way row's note (three_way.py header, ALTA), or None."""
+    m = re.search(r" start=(\d+\.\d+)$", r.get("note") or "")
+    return num(m[1]) if m else None
 
 
 def is_day(r):
@@ -2232,7 +2240,8 @@ def mark_starts(rows):
             if x:
                 k = (r["issued"].strip(), x["site"], x["day"])
                 run, avg = last.get(k, (None, None))
-                last[k] = (x["run"], num(r["snow_ml"]) if source_of(r) == START_SOURCES[0] else avg if run == x["run"] else None)
+                own = start_in_note(r)
+                last[k] = (x["run"], num(r["snow_ml"]) if own is None else own) if source_of(r) == START_SOURCES[0] else (x["run"], avg if run == x["run"] else None)
             continue
         m = (r.get("method") or "").strip()
         if source_of(r) != "system" or r["site"].strip() not in START_SITES or not METHOD_RE.fullmatch(m) or int(m[1:]) < START_METHOD:

@@ -135,7 +135,7 @@ def pick(snaps, site, first, last, now):
 
 def pieced(snaps, site, day, now):
     """(value of each step, issue time of the grid each came from) for report morning `day` at `now` (UTC); ValueError with
-    the reason if a step has none. For the app's table only (app_data.py); no logged or scored row is made from it.
+    the reason if a step has none. For the app's table (app_data.py) and Alta's start (three_way.py header, ALTA); no `nws-grid` row is made from it.
 
     pick() wants one grid with every step, and on an evening none may be left: a new issue has dropped the first steps and
     the last grid that held them is too old. Here each step stands on its own: the newest grid issued BEFORE THE STEP BEGAN
