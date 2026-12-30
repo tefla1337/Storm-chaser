@@ -761,7 +761,8 @@ def test_new_snow_by_day_is_the_report_then_ours_then_nbm():
         "2026-12-28": (7, "ours", 2, True), "2026-12-29": (2, "ours", 7, True), "2026-12-30": (.4, "nbm", 2, True)}
     assert not any("guess" in x for x in got.values())
     there = ad.new_snow([{"d": "2026-12-26", "in": 12.0, "water": 1.4}], [call], nbm, air, True)
-    assert [d for d, x in there.items() if x.get("guess")] == ["2026-12-28", "2026-12-29"] and there["2026-12-26"]["heavy"]      # not the report's own water, nor the thaw on the 30th
+    assert [d for d, x in there.items() if x.get("guess")] == ["2026-12-28", "2026-12-29"] and there["2026-12-26"]["heavy"] and round(there["2026-12-26"]["ratio"], 1) == 8.6      # the report's own water; no word but heavy for the thaw on the 30th
+    assert "ratio" not in there["2026-12-30"]
 
 
 def test_tomorrows_nws_number_survives_the_evening():

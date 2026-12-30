@@ -869,8 +869,8 @@ def new_snow(reports, calls, mornings, air, colorado=False):
         inches, _, water = got[top]
         ratio, ski = inches / water if water and inches else None, dt.date.fromisoformat(d)
         out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, ratio, ski)}
-        if colorado and out[d]["heavy"] and days.guess(air, ratio, ski):
-            out[d]["guess"] = True
+        if not days.thaw(air, ski):
+            out[d] |= {"ratio": ratio} if ratio else {"guess": True} if colorado and out[d]["heavy"] else {}
     return out
 
 
