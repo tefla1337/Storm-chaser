@@ -55,7 +55,7 @@ process, advocate.
   With that margin, after the read: in ties with Copper or A-Basin, Winter Park got more 25 times to 17 (60%, 45 to 74), a lean, not shown. Aybars chose to call a near tie a tie, with no lean (Dec 29).
   *Proposal:* in the spring reads, score this winter's real Colorado picks the same way, with what always Winter Park got beside them. (Claude, Dec 29)
 
-- [accuracy] **An AI model belongs beside ECMWF and GEFS at 3 to 5 days, and the plain way of adding it is enough (critic note, Claude, Dec 29 2026).** *Evidence:* `research/backtest.md`, "Do AI forecasts bring mountain water closer, 3 to 5 days out?": 40% GraphCast made water 3.9% closer (squared 7.2%) in all three winters, though alone it is no better than ours; trees that could learn when to trust it added nothing. In 2025-26 ECMWF's AIFS did better still. We read AIFS every day but no number of ours uses it.
+- [accuracy] **An AI forecast looks worth adding to ECMWF and GEFS at 3 to 5 days, in the plainest way (critic note, Claude, Dec 29 2026).** *Evidence:* `research/backtest.md`, "Do AI forecasts bring mountain water closer, 3 to 5 days out?": 40% GraphCast made water 3.9% closer (squared 7.2%) in all three winters, though alone it is no better than ours; trees that could learn when to trust it did no better. In 2025-26 ECMWF's AIFS did better still. We read its ensemble every day, but only as a check on the others.
   *Proposal:* the spring check (`research/PLAN.md` §90; `TODO.md`, May 2027), then a quiet run beside our number if it holds. No big-storm finder: catches 46% against 44%.
 
 ### What the updates say
