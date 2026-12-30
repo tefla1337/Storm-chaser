@@ -29,11 +29,12 @@ Each message rereads the whole run so far: aim for 20 overnight, 35 in the morni
 |---|---|
 | Start | `python3 pipeline/read_kit.py start <update>` · the project memory · *Morning:* the browser skill, and one tool search for `browser_batch`, `navigate`, `javascript_tool`, `computer` (Chrome's and its tab tools too, if Seth is due) |
 | Our side | Every file it named. Overnight: after the [wait](#wait-for-the-runs) and `runs`, together with theirs. *Morning:* a [look back](#the-setup) due has its first half settled here, before any report page |
-| Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the posts, the station page · WeatherBell · Seth's two. Rows go out beside the next pages |
+| Morning pages | One `browser_batch` each, about five pages: the ten reports (two) · the stakes, Jackson's and Copper's own pages · `snow-summary` · the station page, WeatherBell. Rows go out beside the next pages. **No post yet** |
 | Runs | `python3 pipeline/read_kit.py runs <update>`, time limit 10 minutes. Then every file it named, but the `short-range` ones as below |
 | Short range | At every update, its `short-range` files (HRRR, RRFS and CAIC WRF numbers): with a candidate for the [trial](#short-range-guidance-trial), once the provisional call is written down; with none, together with the rest · listed sites' RRFS plumes |
+| Posts | *Morning:* [the lock](#before-the-posts), alone; then OpenSnow's, Jim's and Seth's two, in one `browser_batch` |
 | Live trip | On the [draft call](#draft-call-and-live-trips) and its paragraphs, [item 8](#run-order): the blind forecast and [the second opinion](#the-second-opinion), whichever is due, side by side; then avalanche and roads. The rows wait for their answers |
-| Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows. Then both word files, the state detail first, in one message |
+| Rows | One: rows, `live/` logs, `TODO.md`, the scripts that follow the rows, *Morning:* [the close](#before-the-posts) last. Then both word files, the state detail first, in one message |
 | Check | One: `day_split.py`, `save_update.py`, `brief_check.py`, `preflight.py`. Then one with every fix, ending in the same four |
 
 **The kit fails:** `git pull`; this file with the Read tool, to its last line; the [Always](#always) list, `ROADMAP.md` §1–3, "Dated" in `TODO.md`, and the header and last 3 rows of each `live/*.csv` you will write, `setup_reads.csv` and `lookbacks.csv` too, with `python3 pipeline/lookbacks.py`. After the wait, fetch `flow`, `plumes`, `obs`, `site`, `experts` and `climo` one after another (`git fetch -q --depth 1 origin +flow:refs/remotes/origin/flow`), then each script as its step says.
@@ -57,7 +58,7 @@ The linked section is the step.
 13. *Morning:* [Thursday season note](#write-step-5-thursdays-the-weekly-season-note). Any run: [system problem](#write-step-6-system-problems).
 14. [Finish](#write-step-7-check-save-then-commit): save, check, pre-push check, commit; [message](#write-step-8-final-message).
 
-**Morning** (posts, reports, then what moved): [its section](#the-morning-update). It uses items 3 and 4 above.
+**Morning** (reports, newer runs, [the lock](#before-the-posts), posts, then what moved): [its section](#the-morning-update). It uses items 3 and 4 above.
 
 **Afternoon** (tomorrow first, then what moved): [its section](#the-afternoon-update).
 
@@ -69,9 +70,9 @@ The kit's `start` pulls and prints the clock (MT) and the dates in `live/states.
 | Run twice: this update's sections are already on `main` | Stop: `Already written.` |
 | Overnight late | Started before 7 am: all of it. Later: stop, `Overnight update missed.` The morning one does its work |
 | Morning late | Started 9 to 11:45 am: the morning update, all of it. Any other hour: stop, `Morning update missed.` The afternoon one does its reports and posts |
-| Overnight missed (in the morning, no section of `live/states.md` or `live/overview.md` has today's date) | The Overnight list in full, its *Morning* items and `issue_record.py` included, started with [Dispatch first](#dispatch-first) in place of the wait, with the morning's own sources. Headings `, morning`, rows `/morning`. `brief_check.py --morning` doesn't ask for the `nws` rows or yesterday's afternoon file: look yourself |
+| Overnight missed (in the morning, no section of `live/states.md` or `live/overview.md` has today's date) | The Overnight list in full, its *Morning* items and `issue_record.py` included, started with [Dispatch first](#dispatch-first) in place of the wait, with the morning's own sources. Headings `, morning`, rows `/morning`. No [lock](#before-the-posts) that day: Data gaps says so. `brief_check.py --morning` doesn't ask for the `nws` rows or yesterday's afternoon file: look yourself |
 | Both missed (in the afternoon, no section has today's date) | The same, with the wait, the afternoon's sources and Next ski day. Headings `, afternoon`, rows `/afternoon` |
-| Only the morning missed | The afternoon as usual, and first the resort reports and today's posts ([the morning's](#the-morning-update) items 1 and 2) |
+| Only the morning missed | The afternoon as usual, and first the resort reports and today's posts ([the morning's](#the-morning-update) items 1 and 3, without the lock) |
 | Afternoon late | Started before 9 pm: all of it, the wait included (past its cutoff it takes one look), unless a section already ends `(<today>, afternoon)`: the 4:35 short update does it when it was missed. To midnight, the others missed or not: words and a `call` row, no other row, no `issue_record.py`; our numbers named by the day logged. After midnight: stop |
 | Push refused | Fetch, rebase (keep both runs' rows), the [pre-push check](#write-step-7-check-save-then-commit) again, push; no second `save_update.py` unless words or rows changed. Never force. Another run has written this update: push nothing. No network: every 5 minutes, 6 times, then the message, `Not saved to GitHub` first |
 
@@ -679,7 +680,7 @@ In the call that appends the **last** of today's `live/reported.csv` rows, run `
 - **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the words give him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"). Steamboat, Winter Park, Copper, A-Basin and Snowmass: add `--at <site code> <report mornings>` for a total of 2 or 3 mornings first due 3 to 8 days out, 3 to 24", and, but for A-Basin, for tomorrow's report by itself ("Colorado's ranges come from past storms"). What is left of a falling storm keeps the range `rest_of_storm.py` prints. Say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. On the scorecard's water error and snow ratios alone, never say which of the two caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m27,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m28,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Owed a number
 3"+ for a storm in NBM, the NWS or either ensemble family: that resort gets our own number and a row, a SKIP or a brush-by too. What counts: `pipeline/owed.py`, header.
@@ -755,13 +756,22 @@ Every day, the Overnight list above, headings `(YYYY-MM-DD)`, rows `/scan`, expe
 ## The morning update
 The overnight update did the numbers; this one adds what people saw and wrote. Steps as above, but:
 1. The kit's `start` (it has our words as the overnight left them), then [dispatch](#dispatch-first). A [look back](#the-setup) due (`start` says so, and brings what `lookbacks.py` prints and the runs we had): its first half now, before any report. Then [resort snow reports](#resort-snow-reports) and what fell ([after a storm](#write-step-3-open-calls-and-the-decision-log)), [Colorado by resort](#colorado-by-resort), the station page [while a storm is falling](#while-a-storm-is-falling), the "Did you ski" line.
-2. **Posts:** OpenSnow, Jim, Seth on his trigger; WeatherBell where the [effort ladder](#effort-ladder) asks; any NWS discussion newer than the overnight read; nothing new: "no new posts" in Data gaps. [Expert log](#expert-log) `scan` = morning, and the [expert rows](#expert-rows) of what it read: `opensnow`, `steenburgh`, `linden`, and `opensnow-model` for each resort page.
+2. **Newer numbers** (the kit's `runs`): `nbm.md`, `nws.md`, `hours.md` for the next 60 hours; the [trial check](#short-range-guidance-trial). `trend.md`, the plumes and the 15-day chart only if their run is newer than the one in the `Inputs as issued:` line; `setup.md` and `setup_lows.md` for a storm [the setup](#the-setup) covers. WeatherBell where the [effort ladder](#effort-ladder) asks; any NWS discussion newer than the overnight read.
+3. **[Before the posts](#before-the-posts): the lock.** Then the **posts:** OpenSnow, Jim, Seth on his trigger; nothing new: "no new posts" in Data gaps. [Expert log](#expert-log) `scan` = morning, and the [expert rows](#expert-rows) of what it read: `opensnow`, `steenburgh`, `linden`, and `opensnow-model` for each resort page.
    Then avalanche and road lines for every Tier 3 GO and live trip, whether or not anything else moved.
-3. **Newer numbers** (the kit's `runs`): `nbm.md`, `nws.md`, `hours.md` for the next 60 hours; the [trial check](#short-range-guidance-trial). `trend.md`, the plumes and the 15-day chart only if their run is newer than the one in the `Inputs as issued:` line; `setup.md` and `setup_lows.md` for a storm [the setup](#the-setup) covers.
 4. **Think:** does a post, a report or a newer run move a number, a call, a best day or its reason? Our number moves on evidence, not because a forecaster differs. Each open trip's paragraphs are weighed again before the rows; words that still hold stay. [The setup](#the-setup) is told anew where its pages moved, or where a storm it covers has no such lines yet. A trip that is a live trip only now gets its blind second forecast here, and one whose [second opinion](#the-second-opinion) is due gets that.
-5. **Rows,** `writer` ending `/morning`, only what moved, by the same rules as the [afternoon's](#the-afternoon-update) item 4 (but the expert rows of item 2); `three_way.py --write`, `owed.py` and, for a storm under way, `rest_of_storm.py` every day; no `nws_rows.py --write`, no `issue_record.py`.
+5. **Rows,** `writer` ending `/morning`, only what moved, by the same rules as the [afternoon's](#the-afternoon-update) item 4 (but the expert rows of item 3); `three_way.py --write`, `owed.py` and, for a storm under way, `rest_of_storm.py` every day; no `nws_rows.py --write`, no `issue_record.py`. Last, [the close](#before-the-posts).
 6. **Words:** as the afternoon's item 6, headings `, morning`. Always written: `## What changed` (since the overnight update), `## Overall`, `## Notes` (its `Inputs as issued:` line stays) and each state's Sources. No Next ski day part; an `### Early check` part stays.
 7. The Thursday season note, then [Finish](#write-step-7-check-save-then-commit). The [message](#write-step-8-final-message)'s change sentence is written fresh, not copied from What changed: he got none overnight, so it, and any GO or new WATCH, covers all **since the last one that sent a message** (yesterday's short update of about 6:20 pm, else the afternoon's; files in `live/updates/`). A change made at 4:35 is new to him.
+
+### Before the posts
+So that we learn what the forecasters add to our numbers (Aybars, Dec 30 2026; how it is graded: `research/PLAN.md` section 103). The morning update only, a late one too; not one that does the overnight's work.
+1. **Lock,** once the reports and the newer runs are read and before any post is opened (OpenSnow's four, Jim, Seth, Chris). Settle first what the reports and runs do to each storm number still ahead, as if no post were coming; then
+   `python3 pipeline/before_posts.py lock --writer <model>/morning --why Utah "…" --why Wyoming "…" --why Colorado "…"`, and `--number CLN 2027-01-02 2027-01-03 16` for each number they move or make, what is left of a falling storm (`rest_of_storm.py`) among them. A `--why` is our own reason for that state's numbers, under 200 characters, from the runs, the reports and how the storm is built. It names no forecaster; one that rests on yesterday's post alone isn't ours yet: say what the runs say.
+2. **Read the posts,** then [think](#2-think) again. A number moves on a post only for what it brings, as always.
+3. **Close,** after the expert and forecast rows: `python3 pipeline/before_posts.py close --writer <model>/morning`. It names each number that no longer matches, one that now covers other mornings too: give `--moved <site> <from> <to> "<author>" <what it brought> "<why>"`, `--not-posts` for a change something else made. What it brought, one word: `amount` only their number · `setup` how the storm is built · `place` how that mountain does in such a storm · `model` a run we hadn't read · `ground` something seen · `other`.
+
+`read_utc` in the [expert log](#expert-log) is when the post was opened. A post opened first by mistake: no lock, one line in Data gaps, go on. The words don't mention any of this.
 
 ## The afternoon update
 Every day. Steps as above, but:
@@ -818,7 +828,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m27`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m28`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.

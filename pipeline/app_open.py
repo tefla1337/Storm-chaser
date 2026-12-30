@@ -84,6 +84,11 @@ def errors(log):
     return re.findall(r'"(Uncaught .*?)", source:', log, re.S)
 
 
+def stood_in(log):
+    """Why the new app fell back to its plain Home (home() in v2/pages.js), or None"""
+    return next(iter(re.findall(r'"story\.js:\s*(.*?)", source:', log, re.S)), None)
+
+
 def draw(url):
     """(the page as drawn, Chrome's log)"""
     for left in (1, 0):
@@ -109,7 +114,12 @@ def check(site):
     try:
         with cf.ThreadPoolExecutor(min(4, os.cpu_count() or 2)) as pool:
             pages = pool.map(lambda t: draw(f"http://127.0.0.1:{srv.server_port}/{AT}#{t}"), [*TABS, GO])
-            return {t: wrong(html, log, t) for t, (html, log) in zip([*TABS, GO], pages)}
+            out = {}
+            for t, (html, log) in zip([*TABS, GO], pages):
+                out[t] = wrong(html, log, t)
+                if said := stood_in(log):      # the forecast is up either way, so this only warns
+                    print(f"::warning::{t}: the plain Home stands in for the new one: {said}")
+            return out
     finally:
         srv.shutdown()
 

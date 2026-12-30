@@ -36,7 +36,7 @@
 :root .nowline b { font-size: 25px; }
 
 /* ---- figures ---- */
-:root :is(.x-lead3 b, .summit .much b, .summit .spot b, .summit li b, .summit .which b, .mc, .num b, .boxes b, .card p b, .call p b, .pick2 .big b, .x-tab span b, .x-moved td b, .tbl .us td.n) { font-family: var(--figure); font-weight: 800; letter-spacing: 0; }
+:root :is(.x-lead3 b, .summit .much b, .summit .spot b, .summit li b, .summit .which b, .mc, .num b, .boxes b, .card p b, .call p b, .x-tab span b, .x-moved td b, .tbl .us td.n) { font-family: var(--figure); font-weight: 800; letter-spacing: 0; }
 :root .x-read .x-lead3 b { font-size: clamp(66px, 6vw, 120px); line-height: .84; }
 :root :is(.x-lead3 b, .summit .much b) { font-variant-numeric: normal; }
 /* the inch mark: its top level with the figure's, no margin of its own: the room before it is in the font (make/inch_mark.py), for every size and for the maps, which are drawn */
@@ -48,7 +48,6 @@
 @media (max-width: 350px) { :root .x-fig .sr.lite .num b { font-size: 36px !important; min-width: 42px; } } /* the smallest phones: room for "Steamboat" and how far the number moved */
 :root .boxes b { font-size: 1.22em; line-height: 1.05; }
 :root .call p b { font-size: 68px; line-height: .86; }
-:root .pick2 .big b { font-size: 76px; line-height: .86; }
 :root .x-tab span b { font-size: 1.32em; line-height: 1; vertical-align: -.07em; }
 :root .x-moved td b { font-size: 23px; line-height: 1; min-width: 1.75em; vertical-align: -.07em; }
 :root .tbl .us td.n { font-size: 20px; line-height: 1; }
@@ -89,7 +88,6 @@
   :root .mc u { top: -.21em; }
   :root :is(.mc.theirs, .matrix.models .mc.s0:not(.ours)) u { top: -.24em; }
   :root .call p b { font-size: 58px; }
-  :root .pick2 .big b { font-size: 62px; }
   :root .summit .spot b { font-size: 19px; padding: 3px 6px; }
   :root :is(.summit li b, .summit .which b) { font-size: 24px; }
   :root .x-fig15 b { font-size: 28px; }

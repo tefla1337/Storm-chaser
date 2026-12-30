@@ -142,7 +142,7 @@ def part(head):
 # What SCAN.md names that is no reading of the kit's. A new name in SCAN.md goes in the kit or here.
 NOT_IN_THE_KIT = {
     # written, or checked after writing
-    "brief_check.py", "brief_pointer.py", "issue_record.py", "day_split.py", "save_update.py", "preflight.py", "opensnow_row.py", "score_forecasts.py", "live/owed.json", ".inputs.json", ".md", "live/_template.md",
+    "brief_check.py", "brief_pointer.py", "issue_record.py", "day_split.py", "save_update.py", "preflight.py", "before_posts.py", "opensnow_row.py", "score_forecasts.py", "live/owed.json", ".inputs.json", ".md", "live/_template.md",
     "live/<region>-<date>.md", "live/briefs/<date>.inputs.json", "live/briefs/YYYY-MM-DD.md", "live/radar.md", "live/*.csv", "IMPROVE.md",
     # run or read by hand, at the step that says so: the wait, the live trip's lines, the brief of the agent that writes the second opinion, one picture, a case, a page only sometimes needed
     "SECOND-OPINION.md", "wait_runs.py", "avalanche.py", "plume_montage.py", "cases/INDEX.md", "latest/<CODE>.md", "rrfs/<YYYYMMDD>.csv", "data/drive.json", "nws/index.csv",
