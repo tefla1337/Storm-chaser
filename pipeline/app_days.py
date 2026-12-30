@@ -24,7 +24,7 @@ once it is in, else our own number's part for that morning (day_split.by_morning
           -3 C or warmer at 11 am. With under 3" on the report it is the snow of the report before that is judged. Not known, not counted. In Colorado
           700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast. When that line
           called Colorado snow heavy on past mornings, observers measured under 11 to 1 on 12% (research/backtest.md, PLAN section 85), so there it reads
-          "not the lightest snow". The step it takes off is the same.
+          "not the lightest snow". The step it takes off is the same. A thaw (-3 C by 11 am) or the report's own water still reads "heavy snow".
 
 A QUIET DAY, under 6 inches (fixed Dec 22 2026; the word GOOD was "nice" until Dec 26, nothing else changed):
   ROUGH   gusts of 45 mph or more (about where the NWS issues a wind advisory, and where exposed lifts start to go on hold); or feels
