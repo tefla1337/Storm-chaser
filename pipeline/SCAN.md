@@ -374,7 +374,7 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 > <!-- days: 2026-12-30 to 2027-01-01; show: snow, amounts, timing -->
 > On Wednesday the pattern opens up. A deep trough, the dip in the jet stream that carries storms, sits off the West Coast and aims river after river of moisture at California. What gets past the Sierra reaches Utah and the Tetons, and it grew this afternoon. I have about 14" at Rendezvous Bowl and 12" at Alta by New Year's morning.
 >
-> I'm not in love with how it skis. It's mild and windy out of the southwest, with snow levels near 6,000 to 7,000 feet, so all of it is dense. At Jackson the most falls Wednesday night, which makes Thursday the deep morning there, in flat light. Alta gets more of its share on Thursday, so its deep morning is New Year's Day, and that's when the wind starts to ease.
+> I'm not in love with how it skis. It's mild and windy out of the southwest, with snow levels near 6,000 to 7,000 feet, and it comes in dense at Jackson and heavy at Alta. At Jackson the most falls Wednesday night, which makes Thursday the deep morning there, in flat light. Alta gets more of its share on Thursday, so its deep morning is New Year's Day, and that's when the wind starts to ease.
 >
 > Colorado mostly watches this one go by to the north.
 >

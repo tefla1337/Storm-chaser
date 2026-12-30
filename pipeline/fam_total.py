@@ -345,7 +345,7 @@ def snow_words(runs, site, ends, now):
             last, days = len(j["european"]["water"][site]) - 1, []
             for t, a, b in zip(ends[1:], step, step[1:]):
                 got = None if b > last or b <= 0 else ratio(j, max(a, 0), b)
-                days.append(f"{t.astimezone(MST):%a %-m/%-d} " + (said(got) if got else "past the chart's end" if b > last else "too little snow for a ratio"))
+                days.append(f"{t.astimezone(MST):%a %-m/%-d} " + (said(got) if got else "past the chart's end" if b > last else "over before the run began" if b <= 0 else "too little snow for a ratio"))
             whole = ratio(j, max(step[0], 0), step[-1]) if len(days) > 1 and 0 < step[-1] <= last else None
         except (OSError, ValueError, KeyError, TypeError, IndexError, ZeroDivisionError):     # a broken file is no run
             continue

@@ -665,14 +665,14 @@ function miniWeek(list, days) {
 const SNOW_IS = [[20, "blower"], [15, "light"], [12, "medium"], [10, "dense"], [0, "heavy"]],
   SNOW_KEY = "9:1 or less is heavy, 10 or 11 dense, 12 to 14 medium, 15 to 19 light, 20 or more blower.",
   snowIs = (slr) => (slr ? SNOW_IS.find(([from]) => slr >= from)[1] : "");
-/* A powder day's reasons. Before the report is in, app_days.py says "heavy snow" or "dry snow" from the air's temperature. At Alta and Jackson the page has a ratio for the same morning (the
+/* A powder day's reasons. Until a report has measured the water, app_days.py says "heavy snow" or "dry snow" from the air's temperature. At Alta and Jackson the page has a ratio for the same morning (the
    one before, under less than 3" new), so its word goes there. A day marked down for warmth though the ratio is medium or better had a milder storm; a thaw by 11 am stays heavy. What a report
    measured stands. FELT: app_days.py's, the words where "light snow" would read as a forecast of it. */
 const FELT = { heavy: "heavy snow", dense: "dense snow", medium: "medium-density snow", light: "light, dry snow", blower: "blower snow" };
 const whyDay = (c, d, w) => {
   if (!PLUME?.PLACE[c]) return w.why;
   const below = w.new?.in < 3 && w.why.some((x) => x.endsWith("the day before")),
-    word = w.new?.from === "report" ? "" : quality(c, below ? plus(d, -1) : d).word;
+    word = w.new?.measured ? "" : quality(c, below ? plus(d, -1) : d).word;
   return w.why.flatMap((x) =>
     x === "dry snow" ? FELT[word] || [] : x !== "heavy snow" || !word || w.new?.thaw ? x : ["heavy", "dense"].includes(word) ? FELT[word] : "milder storm",
   );
@@ -697,7 +697,7 @@ const beyond = () => {
 };
 const weekNote = () =>
   `<p class="small">How good the skiing should be if you're there. Deep new snow counts first; with less than 6" the weather decides. Past the third day it's a first look.${beyond()}</p>
-  <details class="why"><summary>How a day gets its word</summary><p>With 6" or more of new snow by 11 am, or 10" on two reports together, a day starts at Great. It drops a step for each of these: flat light, gusts of 35 mph or more, a feel of 0° or colder, and heavy or dense snow (under 11 inches to one of water, or a thaw by 11 am). In Colorado, when all we have to go on is how mild the storm is, that one reads "milder storm". Gusts of 45 or a feel of −18° cost two steps, and then OK is the best it can do. Ten inches or more that isn't heavy or dense earns one step back and keeps the day at OK or better, but only a day with no trouble is Great.</p><p>With less snow, Good means some sun, gusts under 30 and a feel of 5° or warmer. Rough means gusts of 45, a feel of −18°, or flat light together with wind or cold. Rain is Rough whatever fell.</p><p>On 95 past days with a write-up, Great was the only word that clearly held up, so don't read much into Good against OK. It can't see a thin base, a closed lift or snow the wind has moved.</p><p>The weather is the National Weather Service's for each mountain.${D.runs.light ? " For the first day or two the light comes from HRRR's direct sun; after that it's our reading of the clouds." : " The light is our reading of the clouds."} The inches are the morning report's once it's in, then our number, then NBM's.</p></details>`;
+  <details class="why"><summary>How a day gets its word</summary><p>With 6" or more of new snow by 11 am, or 10" on two reports together, a day starts at Great. It drops a step for each of these: flat light, gusts of 35 mph or more, a feel of 0° or colder, and heavy or dense snow (under 11 inches to one of water, a mild storm where nobody has measured the water, or a thaw by 11 am). When the only thing against the snow is how mild the storm is, that one reads "milder storm". Gusts of 45 or a feel of −18° cost two steps, and then OK is the best it can do. Ten inches or more that isn't heavy or dense earns one step back and keeps the day at OK or better, but only a day with no trouble is Great.</p><p>With less snow, Good means some sun, gusts under 30 and a feel of 5° or warmer. Rough means gusts of 45, a feel of −18°, or flat light together with wind or cold. Rain is Rough whatever fell.</p><p>On 95 past days with a write-up, Great was the only word that clearly held up, so don't read much into Good against OK. It can't see a thin base, a closed lift or snow the wind has moved.</p><p>The weather is the National Weather Service's for each mountain.${D.runs.light ? " For the first day or two the light comes from HRRR's direct sun; after that it's our reading of the clouds." : " The light is our reading of the clouds."} The inches are the morning report's once it's in, then our number, then NBM's.</p></details>`;
 const written = () => {
   const at = OLD?.at || D.updates?.at, // an early check is saved too, but it leaves the words as they were
     from = D.written || D.brief.day;

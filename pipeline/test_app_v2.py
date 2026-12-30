@@ -222,12 +222,12 @@ def test_a_days_reasons_use_the_pages_own_snow_word():
         return
     js = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     code = """const plus = (d, n) => (n < 0 ? "before" : d), PLUME = {PLACE: {CLN: 1}}, quality = (c, d) => ({word: snowIs({d8: 8, d11: 11, d13: 13, d15: 15, d20: 20, before: 9}[d] || 0)});
-      const day = (d, x, from = "ours", c = "CLN", first = "12\\" new", inches = 12, thaw) => whyDay(c, d, {why: [first, x, "windy"], new: {in: inches, from, thaw}}).slice(1, -1).join();
+      const day = (d, x, from = "ours", c = "CLN", first = "12\\" new", inches = 12, more = {}) => whyDay(c, d, {why: [first, x, "windy"], new: {in: inches, from, ...more}}).slice(1, -1).join();
       const H = "heavy snow", D = "dry snow";
-      console.log(JSON.stringify([["d8", "d11", "d13", "d15"].map((d) => day(d, H)), ["d8", "d13", "d15", "d20"].map((d) => day(d, D)), [day("none", H), day("none", D)], [day("d13", H, "report"), day("d15", H, "ours", "STORM"), day("d15", D, "ours", "STORM")],
-        [day("d13", H, "ours", "CLN", '2" new on 11" the day before', 2), day("d13", H, "ours", "CLN", '4" new on 12" the day before', 4)], [day("d13", H, "ours", "CLN", "", 12, true)], [FELT]]));"""
+      console.log(JSON.stringify([["d8", "d11", "d13", "d15"].map((d) => day(d, H)), ["d8", "d13", "d15", "d20"].map((d) => day(d, D)), [day("none", H), day("none", D)], [day("d13", H, "report"), day("d11", H, "report"), day("d13", H, "report", "CLN", "", 12, {measured: true}), day("d15", H, "ours", "STORM"), day("d15", D, "ours", "STORM")],
+        [day("d13", H, "ours", "CLN", '2" new on 11" the day before', 2), day("d13", H, "ours", "CLN", '4" new on 12" the day before', 4)], [day("d13", H, "ours", "CLN", "", 12, {thaw: true})], [FELT]]));"""
     got = subprocess.run(["node", "-e", js[js.index("const SNOW_IS"):js.index("/* A powder day")] + js[js.index("const FELT"):js.index("\n};", js.index("const whyDay")) + 3] + code], capture_output=True, text=True, check=True).stdout
-    assert json.loads(got) == [["heavy snow", "dense snow", "milder storm", "milder storm"], ["heavy snow", "medium-density snow", "light, dry snow", "blower snow"], ["heavy snow", ""], ["heavy snow", "heavy snow", "dry snow"], ["heavy snow", "milder storm"], ["heavy snow"], [app_days.FELT]], got
+    assert json.loads(got) == [["heavy snow", "dense snow", "milder storm", "milder storm"], ["heavy snow", "medium-density snow", "light, dry snow", "blower snow"], ["heavy snow", ""], ["milder storm", "dense snow", "heavy snow", "heavy snow", "dry snow"], ["heavy snow", "milder storm"], ["heavy snow"], [app_days.FELT]], got
 
 
 def test_a_skip_still_being_weighed_shows_its_second_opinion():

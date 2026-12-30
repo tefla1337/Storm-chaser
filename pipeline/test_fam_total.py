@@ -494,6 +494,12 @@ def test_a_morning_the_run_holds_only_in_part_counts_what_it_holds():
     assert "Sat 1/2 10 to 1, dense; Sun 1/3 too little snow for a ratio. All together 10 to 1, dense." in words(out), out
 
 
+def test_a_morning_the_run_never_held_says_so():
+    snow, now = [1.0] * 60, JAN + dt.timedelta(hours=24)                   # the 12z run on Jan 2: that morning's report was at its start
+    out = run(saved("2027010100"), first="2027-01-02", last="2027-01-03", now=now, charts=three((snow, [.1] * 60), (snow, [.1] * 60), run="2027010212"))[1]
+    assert "Sat 1/2 over before the run began; Sun 1/3 10 to 1, dense." in words(out), out
+
+
 def test_the_words_are_there_when_utahs_chart_is_not():
     code, out, err = run(first="2027-01-14", last="2027-01-16", now=JAN, charts=three((1.3, .1), (1.3, .1)))
     assert code == 1 and "no saved run" in err and out.count("\n") == 1, (out, err)
