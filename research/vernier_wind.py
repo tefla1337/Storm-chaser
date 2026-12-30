@@ -4,6 +4,7 @@
   python3 research/vernier_wind.py counts DIR            hours in hand, nothing scored
   python3 research/vernier_wind.py tries DIR             the scorer on invented readings
   python3 research/vernier_wind.py read DIR --reviewed   the one read
+  python3 research/vernier_wind.py group DIR             question 2 by the makers' group forecast (group-0.csv, group-1.csv of vernier_run.py)
 
 DIR (project files, vernier/):
   points.csv.gz    one row an hour and station: Vernier (single forecast) at the station's 100 m square, HRRR at the page's cells. Made by research/vernier_run.py, whose header says how to run the model.
@@ -326,12 +327,38 @@ def tries(folder):
         print(score(table(folder, invent=invent)))
 
 
+def group(folder):
+    """Question 2 again, on the hours the group forecast was run for."""
+    got = {}
+    for p in sorted(folder.glob("group-*.csv")):
+        for line in p.read_text().splitlines():
+            t, d, h, s, mph, way = line.split(",")
+            got[s, d, int(h)] = float(mph), float(way)
+    for zero in (False, True):
+        rows = enough(table(folder, zero))
+        n = storm_days(rows)
+        top = []
+        for r in rows:
+            g = got.get((r["s"], r["day"].isoformat(), round((r["t"] - dt.datetime.combine(r["day"], dt.time(0), UTC)) / H)))
+            if g and not r["spot"] and n[r["s"]] >= DAYS:
+                top.append(r | {"g": g[0], "gway": g[1]})
+        k = {a: learn(top, a) for a in ("g", "v", "ours")}
+        miss = lambda a: lambda r: abs(round(r[a] * k[a][r["s"], r["month"]]) - r["mph"])  # noqa: E731, B023
+        print(f"\n######## {len(top)} hours{', every zero dropped' if zero else ''}")
+        show("2 by the group: decides", judge(cells(top, miss("g"), miss("ours"))))
+        show("the single one on the same hours", judge(cells(top, miss("v"), miss("ours"))))
+        show("the group, tops it never learned from", judge(cells([r for r in top if r["k"] in NEW], miss("g"), miss("ours")), need=2))
+        print("strong hours, both over either, group v ours:", ", ".join(f"{s} {a:.2f} v {b:.2f}" for s, (a, b) in csi([r | {"v": r["g"]} for r in top], k["g"], k["ours"]).items()))
+
+
 def main(argv):
     what, folder = argv[0], pathlib.Path(argv[1])
     if what == "counts":
         counts(table(folder))
     elif what == "tries":
         tries(folder)
+    elif what == "group":
+        group(folder)
     elif what == "read":
         if "--reviewed" not in argv:
             sys.exit("The rules and this code are reviewed first (PLAN §100); then add --reviewed.")

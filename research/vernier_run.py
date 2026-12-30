@@ -12,6 +12,8 @@ STEPS   python research/vernier_run.py STEP WORK ...
   run ME OF            the model, 24 squares at a time, share ME of OF (two at once on 4 cores: 1.2 squares a second); goes on where it stopped. WORK/fields/TILE_RUN_HOUR.npz: temperature and dew point (C), wind east and north (m/s),
                        100 m, row 0 the south edge; "prior" its physics-only first step, "bg" HRRR's 10 m wind
   points               WORK/points.csv.gz for the scorer
+  group ME OF          the makers' group forecast, 4 and 4 members of two models (1.1 GB each, WORK/models/), for the squares in WORK/need.json, [[square, run, hour]]: the mean of the members' speeds, and the mean of their winds'
+                       direction, at each station: WORK/group-ME.csv, goes on where it stopped. About eight times the work of `run` a square.
 CHECKED Dec 30 2026: Utah's copy against NOAA's GRIB read by Vernier's own code, all eight fields, two hours in three areas: no difference. The wind here equals the model's own output (1e-6 m/s).
   The summit squares' heights are within 100 ft of the stations' but at Snowmass (11,921 for 11,970) and Alta (10,955 for 11,066).
 LICENSE. OlmoEarth Artifact License: free use, not for military or mining; name Ai2 wherever its output is shown.
@@ -214,11 +216,11 @@ def jobs(work):
 
 # ---- the model
 class Model:
-    def __init__(self, work, store):
+    def __init__(self, work, store, name=MODEL):
         from vernier.inference.data import TileReader
         from vernier.inference.model import Predictor
         s = str(work / "store/static") + "/"
-        self.p = Predictor(work / "models" / MODEL / "final.pt", device="cpu", paths={"hrrr": store, "terrain": s + "terrain.zarr", "aef": s + "oe64.zarr"})
+        self.p = Predictor(work / "models" / name / "final.pt", device="cpu", paths={"hrrr": store, "terrain": s + "terrain.zarr", "aef": s + "oe64.zarr"})
         self.r, self.tr = TileReader(self.p), to_xy()[0]
         self.x, self.y = (np.sort(self.r.terrain._dataset[d].values) for d in (self.r.terrain.x_dim, self.r.terrain.y_dim))
         self.names = list(next(iter(self.p.cfg.dataset.datasets.hrrr.data_vars.values())))
@@ -227,6 +229,17 @@ class Model:
         la, lo = middle(tile)
         x, y = self.tr.transform(lo, la)
         return float(self.x[np.argmin(abs(self.x - x))]) + 50, float(self.y[np.argmin(abs(self.y - y))]) + 50
+
+    def members(self, cases, first, n):
+        """n members, numbered from first, one draw of the makers' noise and mask a run: members x squares x (east, north) x rows x columns, m/s"""
+        import pandas as pd
+        import torch
+        from vernier.eval_metrics import _indexed_fgn_latents
+        from vernier.inference.searchlight_forecast import member_context
+        ids = [int.from_bytes(hashlib.blake2b(f"{t}|{d}".encode(), digest_size=4).digest(), "little") & 0x7FFFFFFF for t, d, _ in cases]
+        z = _indexed_fgn_latents(torch.tensor(ids), 1234, self.p.rank, first + n, self.p.device)[first:]
+        res, _ = self.p.batch([self.r(self.centre(t), pd.Timestamp(d), h) for t, d, h in cases], z, member_context(self.p.model, ids, 1234, n, self.p.device, member_offset=first))
+        return torch.stack([u.float() for u in res["u_final"]], 2).numpy().reshape(n, len(cases), 2, SQUARE, SQUARE)
 
     def __call__(self, cases):
         """[(tile, run, hour)] -> (squares x 4 x rows x columns in K and m/s, the physics step's wind, HRRR's 10 m wind)"""
@@ -264,6 +277,41 @@ def run(work, me, of):
         print(cases[0], len(cases), flush=True)
 
 
+def spot(s, tr, middle_xy):
+    """The station's row and column in a square."""
+    x, y = tr.transform(place(s)[1], place(s)[0])
+    return tuple(int(math.floor((a - c) / 100)) + SQUARE // 2 for a, c in ((y, middle_xy[1]), (x, middle_xy[0])))
+
+
+def group(work, me, of):
+    import torch
+    torch.set_num_threads(max(1, (os.cpu_count() or 4) // of))
+    path, done = work / f"group-{me}.csv", set()
+    if path.exists():
+        done = {tuple(line.split(",")[:3]) for line in path.read_text().splitlines()}
+    store = {(j[0], j[2]): j[1] for j in json.loads((work / "jobs.json").read_text())}
+    need, todo = sorted(json.loads((work / "need.json").read_text()), key=lambda c: (store[c[0], c[1]], c)), []
+    for f in sorted({store[t, d] for t, d, _ in need}):
+        cases = [c for c in need if store[c[0], c[1]] == f]
+        todo += [(f, cases[i:i + 12]) for i in range(0, len(cases), 12)]
+    open_, models = None, ()
+    for f, cases in todo[me::of]:
+        cases = [c for c in cases if (c[0], c[1], str(c[2])) not in done]
+        if not cases:
+            continue
+        if f != open_:
+            models, open_ = [Model(work, f, n) for n in ("vernier-prob-hrrr-ops", "vernier-prob-global-ops")], f
+        uv = np.concatenate([m.members(cases, 4 * i, 4) for i, m in enumerate(models)])
+        with open(path, "a") as g:
+            for i, (t, d, h) in enumerate(cases):
+                for s in TILES[t][2]:
+                    if s in OF:
+                        w = uv[(slice(None), i, slice(None), *spot(s, models[0].tr, models[0].centre(t)))]
+                        e, n = w.mean(0)
+                        g.write(f"{t},{d},{h},{s},{np.hypot(*w.T).mean() * aw.MPH:.2f},{math.degrees(math.atan2(-e, -n)) % 360:.1f}\n")
+        print(cases[0], len(cases), flush=True)
+
+
 def points(work):
     import xarray as xr
     tr, rows, books = to_xy()[0], [], {}
@@ -282,8 +330,7 @@ def points(work):
             for s in TILES[tile][2]:
                 if s not in OF:
                     continue
-                k, (x, y), (cx, cy) = OF[s], tr.transform(place(s)[1], place(s)[0]), z["xy"]
-                i, j = (int(math.floor((a - c) / 100)) + SQUARE // 2 for a, c in ((x, cx), (y, cy)))
+                k, (j, i) = OF[s], spot(s, tr, z["xy"])
                 e, nth = (float(z["f"][q, j, i]) for q in (2, 3))
                 blow = np.hypot(z["f"][2].astype(float), z["f"][3].astype(float))
                 if k not in snow:
@@ -303,4 +350,4 @@ def points(work):
 
 if __name__ == "__main__":
     step, folder, *rest = sys.argv[1:]
-    {"ground": ground, "hrrr": hrrr, "jobs": jobs, "run": lambda w, a, b: run(w, int(a), int(b)), "points": points}[step](pathlib.Path(folder), *rest)
+    {"ground": ground, "hrrr": hrrr, "jobs": jobs, "run": lambda w, a, b: run(w, int(a), int(b)), "points": points, "group": lambda w, a, b: group(w, int(a), int(b))}[step](pathlib.Path(folder), *rest)
