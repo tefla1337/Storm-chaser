@@ -1,5 +1,5 @@
 hrrr share of days with a run, by winter: {2020: 0.823, 2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0, 2025: 1.0, 2026: 1.0}
-nbm share of days with a run, by winter: {2020: 0.989, 2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0, 2025: 1.0, 2026: 0.763}
+nbm share of days with a run, by winter: {2020: 0.989, 2021: 1.0, 2022: 1.0, 2023: 1.0, 2024: 1.0, 2025: 1.0, 2026: 1.0}
 graphcast share of days with a run, by winter: {2020: 0.0, 2021: 0.657, 2022: 1.0, 2023: 1.0, 2024: 1.0, 2025: 1.0, 2026: 1.0}
 hrrr cells a side: [(9, 1.9541), (3, 1.9624), (1, 1.997)]
 nbm cells a side: [(3, 1.7753), (9, 1.7905), (1, 1.792)]
