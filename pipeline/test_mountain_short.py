@@ -89,7 +89,7 @@ def test_no_leak():
 
 def test_cells():
     """The shares make 24 hours; the box is centered; NBM's backward rows are turned."""
-    assert abs(ms.SHARE.sum() * 6 - 24) < 1e-9 and np.allclose(ms.SHARE * 6, [max(0, min(e, 44) - max(e - 6, 20)) for e in ms.BLOCKS])
+    assert abs(ms.SHARE.sum() * 6 - 24) < 1e-9 and np.allclose(ms.SHARE * 6, [max(0, min(e, 44) - max(e - 6, 20)) for e in ms.RUNS["12z"][1]]) and np.allclose(ms.SHARE * 6, [max(0, min(e, 32) - max(e - 6, 8)) for e in ms.RUNS["00z"][1]])
     v = np.arange(400.).reshape(1, 20, 20)
     r, c = np.array([10, 7]), np.array([10, 12])
     for k in ms.BOXES:
@@ -121,6 +121,18 @@ def test_dates():
     ds = xr.DataArray(rate[None], dims=("init_time", "lead_time", "y", "x"), coords={"init_time": [np.datetime64("2024-01-01T12", "ns")]}).to_dataset(name="precipitation_surface")
     v = ms.hrrr(dt.date(2024, 1, 1), (ds, np.array([6]), np.array([6])))
     assert np.allclose(v[0, 0], [1, 110, 1000, 0, 0], rtol=1e-4)
+    ms.RUN = "00z"                                             # the evening's run: its own date's gauge day, blocks twelve hours earlier in the run
+    try:
+        ds = ds.assign_coords(init_time=[np.datetime64("2024-01-01T00", "ns")])
+        assert np.allclose(ms.hrrr(dt.date(2024, 1, 1), (ds, np.array([6]), np.array([6])))[0, 0], [0, 0, 1, 110, 1000], rtol=1e-4)
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            for k in ("short00z", "ai"):
+                (root / k).mkdir()
+            np.savez(root / f"short00z/nbm-{dt.date.fromordinal(int(t.day[0]))}.npz", water=np.tile([6., 0, 0, 0, 0], (5, 3, 1)))
+            assert np.allclose(ms.waters(root, t)["nbm"][0, 0], 4)
+    finally:
+        ms.RUN = "12z"
 
 
 for name, f in list(globals().items()):
