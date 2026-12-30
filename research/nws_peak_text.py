@@ -7,12 +7,17 @@
 
 WHAT IT IS. Products AVGBOU, AVGRIW and AVGSLC: the forecasters' own grids printed at named peaks, two to four times a day, for the next 48 hours; Riverton goes on to
 day 5 to 7. Archive (public, no key): https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py . From Nov 23 2020 at Denver (two peaks at first, most from 2021), and
-from the fall of 2021 at Riverton and Salt Lake. LOW AND HIGH END snow are printed at Riverton since Oct 2022 and at Denver from Oct 2022 to the fall of 2025; Salt Lake never
-printed them, so for Alta the only odds are the ones pipeline/nws_odds_save.py saves from Dec 30 2026 on. No product says which shares "low end" and "high end" are.
+from the fall of 2021 at Riverton (Rendezvous; Teton Village since 2024) and Salt Lake. LOW AND HIGH END snow, always for 12 hours but for a few weeks in the fall of 2023, are printed at Riverton since Nov 2022 and at Denver from Oct 19 2022 to
+Oct 9 2025. Salt Lake printed them in a handful of products in Nov and Dec 2025, so for Alta the odds start with pipeline/nws_odds_save.py, Dec 30 2026.
+No product says which shares "low end" and "high end" are.
+  THEIR FIRST WEEKS DON'T BELONG TO THE FORECAST BESIDE THEM: leave out ranges issued before Dec 15 2022 at Denver and Dec 1 2022 at Riverton, and those of
+  Oct 1 to Dec 10 2023 at both. Share of 12 hour periods (forecast or high end 1" or more) whose forecast sits over 0.5" outside its own range, as printed:
+  Denver 29% before Dec 15 2022, 7% in that fall of 2023, 3 to 4% otherwise; Riverton 28%, 20%, under 1%. The rest are forecasters' numbers the range didn't follow.
 
-COLUMNS  office, peak (as PEAKS), elev_ft (as printed; Berthoud Pass was 12,477 and later 11,749, so the point moved), issued_utc, end_local (the end of the period, the
+COLUMNS  office, peak (as PEAKS), elev_ft (as printed; Berthoud Pass was 12,477 and later 11,749, Alta 8,900 and since 2024-25 9,800: the points moved), issued_utc, end_local (the end of the period, the
 hour as printed), end_utc, hours (6 or 12), then inches: snow, snow_low, snow_high, water, water_low, water_high. Empty = not printed. A period of 0.0 is kept; June to September is left out.
-The 6 and 12 hour rows cover the same snow twice: use one or the other. HOURS: in winter the columns were printed 06 and 18 until mid-December 2022 (Salt Lake: late January 2023), and
+The 6 and 12 hour rows cover the same snow, so never add them together. For 12 hours take the 12 hour row and, where it has no
+snow or water of its own, add the two 6 hour ones: Denver prints 6 hour rows only since the fall of 2025, and from Dec 2023 to Jan 2024 had ranges with no 12 hour snow. HOURS: in winter the columns were printed 06 and 18 until mid-December 2022 (Salt Lake: late January 2023), and
 05 and 17 since, which is the grids' own 12z and 00z. Which hour the older ones really end on isn't settled: treat them as an hour uncertain.
 """
 import csv
@@ -108,12 +113,18 @@ def table(lines, issued):
             if cols is None or hours is None:
                 raise Odd(f"no hours over: {line.strip()[:40]}")
             field = {"qpf": "water", "snow": "snow"}[m[3].lower()] + (f"_{m[2].lower()}" if m[2] else "")
+            got = []
             for v in VALUE.finditer(line, m.start(4)):
                 at = [t for e, t in cols if abs(e - v.end()) <= 1]
                 if len(at) != 1:
                     raise Odd(f"a number under no hour: {line.strip()[:40]}")
-                if v[0] != "MM":
-                    out.setdefault((at[0], hours), {})[field] = "0.0" if v[0] == "T" else v[0]
+                got.append((at[0], v[0]))
+            # a low or high end every 12 hours is for 12 hours, also where only a 6 hour row stands over it (Denver, Dec 2023 to Jan 2024)
+            gaps = {(b[0] - a[0]) // dt.timedelta(hours=1) for a, b in zip(got, got[1:])}
+            span = 12 if m[2] and gaps and min(gaps) >= 12 else hours
+            for end, v in got:
+                if v != "MM":
+                    out.setdefault((end, span), {})[field] = "0.0" if v == "T" else v
             if re.sub(r"[\s\d.MT]", "", line[m.start(4):]):
                 raise Odd(f"odd marks: {line.strip()[:60]}")
     return out

@@ -9,12 +9,13 @@ place, https://www.weather.gov/source/<office>/snow/js/<place>.json: water and s
 snow level, snow ratio, water and wind. The page shows 5% as low, 25 to 75% as most likely, 95% as high. By playbook/sources.md the spread is WPC's 61-member ensemble
 moved to fit the office's own number; the files carry NBM's hourly water beside it. They cover 24 hours from the 5 am or 5 pm (MST) before they were made, so
 part of the first period can be over by then: one made at 1:41 pm on Dec 29 2026 began at 5 am that day. Compare made and start before using period 1.
-A file holds the newest forecast only, and no archive has the old ones (the Wayback Machine had none on Dec 30 2026): a forecast not saved is lost.
+A file holds the newest forecast only, and no archive of the old ones was found (the Wayback Machine's lookup had none of Alta's on Dec 30 2026; its full list
+didn't answer): count a forecast not saved as lost.
 The offices' WRITTEN peak forecasts, from the same forecasters, are archived back to 2020: research/nws_peak_text.py.
 
 ALTA has two. LCC is made like the rest. ALTA is the Cottonwood Canyons page, "a mix of the winter probabilistic forecast with influence from a human forecaster". Its
 file is an older kind that names no time: made is then the file's Last-Modified, and the start comes from the canyon forecast published with it (FirstPeriod, AM or
-PM). While the two are over an hour apart it is not saved; WAIT_H after it was made it is, with the start left empty. That canyon forecast (MtnWx.json, a person's: amounts more and less likely than not, wind, storm total) is kept too.
+PM); one with the start and numbers of the last is taken as the same forecast stamped again. While the two are over an hour apart it is not saved; WAIT_H after it was made it is, with the start left empty. That canyon forecast (MtnWx.json, a person's: amounts more and less likely than not, wind, storm total) is kept too.
 
 FILES
   nws-odds/runs.csv                         one line a forecast: run_utc (when it was MADE, YYYYMMDDHHMM), site (a key of SITES), fetched_utc, lat, lon (as the file
@@ -156,7 +157,8 @@ def save(root, now, get=fetch):
         return 0, []
     folder = pathlib.Path(root) / "nws-odds"
     log = folder / "runs.csv"
-    saved = {(r["run_utc"], r["site"]) for r in csv.DictReader(log.open(newline=""))} if log.exists() else set()
+    rows = list(csv.DictReader(log.open(newline=""))) if log.exists() else []
+    saved, last = {(r["run_utc"], r["site"]) for r in rows}, max((r for r in rows if r["site"] == "ALTA"), key=lambda r: r["run_utc"], default={})
     done, wrong, canyon = 0, [], None
     try:
         canyon = save_canyon(folder, now, get)
@@ -178,6 +180,8 @@ def save(root, now, get=fetch):
         if not row[2] and now - made < dt.timedelta(hours=WAIT_H):
             wrong.append(f"{site}: made {name}, waiting for the canyon forecast that goes with it")
             continue
+        if site == "ALTA" and [last.get(c) for c in RUNS[5:]] == row[2:]:
+            continue                                        # the same forecast stamped again
         page = folder / name[:6] / f"{name}_{site}.json.gz"
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_bytes(gzip.compress(body, mtime=0))

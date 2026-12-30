@@ -104,6 +104,10 @@ assert [(r["end_local"], r["snow"], r["water"]) for r in den if r["hours"] == 6]
 jac = rows(JACKSON, "RIW")
 assert len(jac) == 13 and jac[0]["water_high"] == "0.04" and jac[0]["snow_high"] == "" and jac[4]["end_local"] == "2025-01-15 17" and jac[4]["snow_low"] == "0.0"
 assert (jac[8]["end_local"], jac[8]["snow"], jac[8]["snow_low"]) == ("2025-01-17 17", "2.0", "") and jac[12]["end_utc"] == "2025-01-20 00"
+# Denver, Dec 2023 to Jan 2024: the range for 12 hours under a 6 hour row
+odd = rows("\n".join(x for x in DENVER.splitlines() if not x.startswith("12 HOUR")), "BOU")
+assert [(r["end_local"], r["snow_low"], r["snow_high"], r["snow"]) for r in odd if r["hours"] == 12][2:] == [("2025-03-03 17", "1.8", "4.6", ""), ("2025-03-04 05", "1.4", "5.8", "")]
+assert not any(r["snow_low"] for r in odd if r["hours"] == 6)
 # a clock called GMT that is the office's own; December read in January; summer left out
 assert rows(DENVER.replace("300 AM MST", "300 AM GMT"), "BOU") == den
 turn = OLD.replace("SUN JAN 10 2021", "THU DEC 31 2020").replace("MONDAY 01/11 ", "FRIDAY 01/01 ").replace("TUESDAY 01/12", "SATURDAY 01/02")

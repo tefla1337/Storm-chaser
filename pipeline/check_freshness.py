@@ -71,7 +71,7 @@ GitHub's failed-run email):
 12. Utah's snow forecasts (Dec 30 2026; utah_snow_save.py): the same for utah-snow/runs.csv, with UTAH_SNOW_LIMIT_H and UTAH_SNOW_STARTS. Its Alta text files are not
    checked: they stay up at the source.
 13. The Weather Service's peak odds (Dec 30 2026; nws_odds_save.py): each place's newest forecast in nws-odds/runs.csv on runs-<season> must have been made at most
-   NWS_ODDS_LIMIT_H ago, through the save's last day. A missing file is "not started" until NWS_ODDS_STARTS.
+   NWS_ODDS_LIMIT_H ago, through the save's last day. A missing file is "not started" until NWS_ODDS_STARTS. The canyon forecast saved with them isn't checked.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
