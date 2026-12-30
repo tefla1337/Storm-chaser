@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Would our numbers have picked the right Colorado day trips, one evening at a time? Rules, words and limits: research/PLAN.md section 84.
+"""Would our numbers have picked the right Colorado day trips, one evening at a time? Rules, words and limits: research/PLAN.md section 86.
 
     day_trips.py counts DATA REPORTS                      evenings, gaps and trips by winter: whether a report exists, never an amount
     day_trips.py tries  DATA REPORTS                      what the readings can see, on invented reports: whether a report exists, never an amount
@@ -190,7 +190,7 @@ def signed(c, unit):
 
 
 def page(E):
-    out = ["# Colorado day trips, one evening at a time", "", "`research/day_trips.py read`; rules: `research/PLAN.md` section 84. Totals and shares only, no date and no single report.", ""]
+    out = ["# Colorado day trips, one evening at a time", "", "`research/day_trips.py read`; rules: `research/PLAN.md` section 86. Totals and shares only, no date and no single report.", ""]
     W, B, o, n, r = E
     w = redraws(B)
     full = ~np.isnan(r[:, :SNOWMASS]).any(1)

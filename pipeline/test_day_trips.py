@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for research/day_trips.py (research/PLAN.md section 84). Invented numbers only; no network, no pytest.
+"""Checks for research/day_trips.py (research/PLAN.md section 86). Invented numbers only; no network, no pytest.
 Run: python3 pipeline/test_day_trips.py        (exits 1 on the first failure)"""
 import pathlib
 import sys
