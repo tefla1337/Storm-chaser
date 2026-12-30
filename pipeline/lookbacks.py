@@ -19,7 +19,7 @@ import considering as cs
 
 FILE, TIMES = pathlib.Path(__file__).resolve().parent.parent / "live/lookbacks.csv", 3
 COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer,decide_by,good_days,turns_if,known"
-MAINS, LOOKS = ("05:20", "10:00", "13:45"), 3       # when the main updates are in, MT, a little late; the most opinions a trip the updates write themselves
+MAINS, LOOKS = ("10:00", "13:45"), 3       # when the main updates that send him a message are in, MT, a little late (the overnight one is silent); the most opinions a trip the updates write themselves
 
 ANSWERS = ("Yes, it's good", "Yes, but not those days", "Big, not good", "Good, not a trip", "Can't say yet")      # a trip row's `way` (SECOND-OPINION.md)
 
@@ -68,13 +68,15 @@ def tests(rows, now, said=(), short=False):
     """[TEST lines]: what the last opinion on each trip said would turn it, until he has to decide (SCAN.md, "The test it named"). now: "YYYY-MM-DD HH:MM", MT; said: the rows of live/considering.csv, where a no ends it."""
     out, day = [], dt.date.fromisoformat(now[:10])
     ahead = min(m for d in (day, day + dt.timedelta(1)) for m in (f"{d} {h}" for h in MAINS) if m > now)
+    trips = [r for r in rows if (r["row"], r["kind"]) == ("before", "trip")]
     for before, after in storms(rows):
         b = before[-1]
-        if b["kind"] != "trip" or after or not b.get("turns_if") or now > b["decide_by"] or cs.answer(said, (b["snow_from"], b["snow_to"]))[0] == "no":
+        same = [r for r in trips if meet(r, b, 0)]          # the other place's too: a pick that moved is one trip to him, and its last opinion counts
+        if b["kind"] != "trip" or after or same[-1] is not b or not b.get("turns_if") or now > b["decide_by"] or cs.answer(said, (b["snow_from"], b["snow_to"]))[0] == "no":
             continue
         if short and (b["known"] > now or b["decide_by"] > ahead):
             continue
-        n = sum(not r["writer"].endswith("/chat") and "/chat@" not in r["writer"] for r in before)
+        n = sum(not r["writer"].endswith("/chat") and "/chat@" not in r["writer"] for r in same)
         out.append(f"TEST, {b['where']}, ski days {b['snow_from']} to {b['snow_to']}: the opinion of {b['when']} (\"{b['way']}\") turns on: {b['turns_if']}. Can be read from {b['known']}; he decides by {b['decide_by']}. "
                    + (f"{n} of {LOOKS} opinions written by the updates." if n < LOOKS else f"All {LOOKS} opinions are written: the sentence alone, no second look."))
     return out
