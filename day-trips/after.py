@@ -120,3 +120,16 @@ for more in (3., 6., 7., 8.):
     print(f"  {more:.0f}\": all {lab(c)}, first more {t.share_of(d, c, w)} | Winter Park against Copper or A-Basin {a.sum()}: Winter Park more {(dw[a] > 0).sum()}, same {(dw[a] == 0).sum()}, the other {(dw[a] < 0).sum()}, Winter Park more {t.share_of(dw, a, w)}; winters " + " ".join(f"{(dw[a & (W == y)] > 0).sum()}-{(dw[a & (W == y)] < 0).sum()}" for y in t.WINTERS))
     b = storm & ~np.isnan(t.at(r, p := t.choose(o, more)))
     print(f"      which mountain, ours less always Winter Park {diff(r[i, p] - t.cost(more)[p], r[:, 0], b)}; sent to Steamboat {(b & (p == 3)).sum()}")
+print("K. Steamboat's reports are mid-mountain, its number the summit's. The same with its reports raised, a guess at the summit (16 mornings of Dec 2026 with both: 35.5\" and 28\", 1.27)")
+for f in (1, 1.15, 1.3, 1.5):
+    q = r.copy()
+    q[:, 3] *= f
+    txt = []
+    for more in (3., 7.):
+        p = t.choose(o, more)
+        v = q[i, p] - t.cost(more)[p]
+        txt.append(f'{more:.0f}" more: ours less always Winter Park ' + diff(v, q[:, 0], storm & ~np.isnan(v)))
+    ok = t.whole(o) >= np.array([6, 6, 6, 10, 10])
+    p = np.where(ok.any(1), np.where(ok, o - t.cost(7.), -np.inf).argmax(1), -1)
+    h = (p >= 0) & (t.at(q, p) >= np.array([6, 6, 6, 10, 10.])[p])
+    print(f"  x{f}: " + " | ".join(txt) + f" | his bar: {(p >= 0).sum()} GOs, good {h.sum()} | Steamboat 10\"+ on {(q[:, 3] >= 10).sum()}, and 7\"+ more than every near one on {((q[:, 3] >= 10) & (q[:, 3] - q[:, :3].max(1) >= 7)).sum()}")
