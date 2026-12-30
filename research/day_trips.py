@@ -186,7 +186,15 @@ def lines(kept, extra=EXTRA):
 # ---------- pages ----------
 def signed(c, unit):
     m, lo, hi, up, down, word = c
+    word += " (too small to act on)" if word != "No difference shown" and abs(m) < (WORTH_IN if unit else WORTH_DAYS) else ""
     return f"{m:+.2f}{unit} ({lo:+.2f} to {hi:+.2f}) | {up} ahead, {down} behind | **{word}**"
+
+
+def share_of(d, q, w):
+    """Of the evenings in q where the two differ, how often the first brought more, with its range."""
+    a, b = q & (d > 0), q & (d != 0)
+    lo, hi = span((w @ a) / np.maximum(w @ b, 1))
+    return f"{a.sum() / max(b.sum(), 1):.0%} ({lo:.0%} to {hi:.0%})"
 
 
 def page(E):
@@ -213,10 +221,10 @@ def page(E):
         second[np.arange(m.sum()), a] = -np.inf
         b = second.argmax(1)
         d = (at(r[m], a) - cost(x)[a]) - (at(r[m], b) - cost(x)[b])
-        out += ["Our first pick beside our second, Snowmass left out:", "", "| Apart in our number | Evenings | First brought more | Same | Second brought more | First less second |", "|---|---|---|---|---|---|"]
+        out += ["Our first pick beside our second, Snowmass left out:", "", "| Apart in our number | Evenings | First brought more | Same | Second brought more | First less second | Of those that differ, the first (95%) |", "|---|---|---|---|---|---|---|"]
         for name, lo, hi in (('under 1"', 0, 1), ('1 to 3"', 1, 3), ('3"+', 3, np.inf)):
             q = (gap >= lo) & (gap < hi)
-            out.append(f"| {name} | {q.sum()} | {(d[q] > 0).sum()} | {(d[q] == 0).sum()} | {(d[q] < 0).sum()} | " + (f"{d[q].mean():+.1f}\" |" if q.any() else "– |"))
+            out.append(f"| {name} | {q.sum()} | {(d[q] > 0).sum()} | {(d[q] == 0).sum()} | {(d[q] < 0).sum()} | " + (f"{d[q].mean():+.1f}\" | {share_of(d, q, w[:, m])} |" if q.any() else "– | – |"))
         kept, picks, hit, share, res = when(E, x, 6, w)
         KW, Kr, Ko, seen = kept
         out += ["", f"**2. Go or stay, at 6\" said.** {len(KW)} evenings. Our GOs that were good: {share[0]:.0%} ({share[1]:.0%} to {share[2]:.0%}): **{go_word(*share)}**.", "",
