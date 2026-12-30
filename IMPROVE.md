@@ -15,6 +15,7 @@ process, advocate.
 
 ## Open
 
+### The number and the call
 - [accuracy] **Correcting the ensembles better is unlikely to mend the big-day under-call by itself (critic note, Claude, Dec 29 2026).** *Evidence:* `research/backtest.md`, "Can a model trained on every mountain gauge in the West…": asked to name as many big windows as there were, the raw ensembles, four simple corrections and a model trained on 818 gauges all got 43 to 45% at days 3 to 5. Terrain added 0.2%. At our 48 nearby gauges the model named more (43% against 38%), not clearly.
   *Proposal:* put the next work on this into better forecasts going in. In May 2027 ECMWF's AI ensemble has two winters: write rules, then try it alone and as an input to this model. (Claude, Dec 29)
 - [accuracy] **The three biggest days so far were all called at about half of what fell.** *Evidence:* Steamboat summit 5" called, 9" fell (Dec 16) and 8" to 19" (Dec 15–17); Alta 4" to 8" (Dec 15–17); NBM low on all three. Christmas at Jackson was a fourth miss the same way: 10" called the day before, 18" fell on three reports and 23" on four, over the bar our SKIP was measured against (`live/jackson-2026-12-25.md`, "Verification").
