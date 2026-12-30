@@ -1,0 +1,90 @@
+FXUS65 KBOU 301119
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+419 AM MST Wed Dec 30 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year, with well above normal
+  temperatures expected from Wednesday through Saturday.
+
+- Storm system arrives this weekend, but beginning to trend away
+  from impacts across most of the forecast area.
+
+&&
+
+.DISCUSSION /Through Tuesday/...
+Issued at 1039 PM MST Tue Dec 29 2026
+
+For Wed and Thu, WSW flow aloft will be over the area as a sfc lee 
+trough remains east of the mtns.  Cross-sections show mainly mid and 
+high level moisture embedded in the flow.  However, some lower level 
+moisture may affect the far nrn mtns, across wrn Jackson county, 
+which may allow for a few snow showers on Thu.  Otherwise, expect 
+dry conditions both days across the rest of the area.  Temps will 
+remain above normal with readings rising into the mid 50's to lower 
+60s by Thu across the plains.
+
+By Fri, the flow aloft will gradually become more SW as a storm 
+system affects California.  Overall, it will remain dry with another 
+day of above normal temps. 
+
+Looking ahead to the weekend, the storm system will move into the 
+Great Basin and swrn US on Sat with the flow aloft becoming more 
+southerly.  Cross-sections show an increase in moisture over the 
+higher terrain by aftn which may lead to a chc of snow showers, 
+across portions of the mtns, by late aftn.  Across nern CO, it will 
+remain dry with another day of above normal temps.
+
+By Sat night into Sun, the upper level system will move into the 
+area.  Models continue to show a closed low eventually becoming 
+organized somewhere from wrn NE into ern CO by early Sun morning and 
+then moving into the central US by Sun night. Latest data from the 
+ECMWF/GFS is in slightly better agreement, with having a closed low 
+intensify over nern CO by late Sat night/early Sun morning, and 
+then moving it northeast into central NE by Sun evening. 
+Naturally, there will be a chc of heavier snow occurring to the NW
+and W of the main upper level low. However, it's still way too 
+early to pinpoint exact details as the system is still 4 days away
+and there will likely be some deviations in future model runs. 
+
+For the mtns, will see periods of snow Sat night into Sun, although 
+amounts will likely stay in the advisory criteria, based on current 
+data.
+
+By Sun night, the system will continue to move east northeast with 
+any lingering snow over the far nern plains ending by early evening. 
+
+For the early part of next week, the flow aloft will be WNW with 
+some moisture embedded in the flow. As a result, will see a chc 
+of orographic snow in the mtns. Across the plains it looks dry at 
+this time. 
+
+&&
+
+.AVIATION /12Z TAFS through 12Z Thursday/...
+Issued at 415 AM MST Wed Dec 30 2026
+
+VFR conditions will prevail for all terminals through the TAF
+period. Light (7-10kt) S/SSW drainage flow will persist at KDEN
+and KAPA through the morning and even into the afternoon,
+especially at the former. Uncertainty in prevailing wind direction
+at KDEN increases starting 20-21Z given mixed signals for weak
+cyclone development in the vicinity. Would slightly favor a brief
+window of E/SE flow before a return to evening drainage, but both
+confidence and speeds are low enough to maintain a VRB group for
+that period.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...BRQ
