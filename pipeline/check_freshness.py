@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Twelve checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Thirteen checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -70,6 +70,8 @@ GitHub's failed-run email):
    CAIC_LIMIT_H ago, through the save's last day. A missing file is "not started" until CAIC_STARTS.
 12. Utah's snow forecasts (Dec 30 2026; utah_snow_save.py): the same for utah-snow/runs.csv, with UTAH_SNOW_LIMIT_H and UTAH_SNOW_STARTS. Its Alta text files are not
    checked: they stay up at the source.
+13. The Weather Service's peak odds (Dec 30 2026; nws_odds_save.py): each place's newest forecast in nws-odds/runs.csv on runs-<season> must have been made at most
+   NWS_ODDS_LIMIT_H ago, through the save's last day. A missing file is "not started" until NWS_ODDS_STARTS. The canyon forecast saved with them isn't checked.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -79,6 +81,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import caic_save
+import nws_odds_save
 import score_forecasts as sf
 from rules_check import NO_BRIEF_FROM
 import shortrange_save as srs
@@ -168,6 +171,10 @@ CAIC_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
 # newest run is missing (an older gap is not seen); the source keeps a run about 53 h, so there is about a day left to mend it.
 UTAH_SNOW_LIMIT_H = 30
 UTAH_SNOW_STARTS = datetime(2027, 1, 1, tzinfo=timezone.utc)
+# How often the offices make new ones isn't known yet: on the first evening (Dec 30 2026, 07:30Z) Jackson's was 1 h old, Colorado's and Utah's 11 h. 48 h is
+# a guess that should hold for anything made daily (TODO.md, Jan 2). The files keep the newest forecast only: what is made while the save is down is lost.
+NWS_ODDS_LIMIT_H = 48
+NWS_ODDS_STARTS = datetime(2027, 1, 1, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -353,6 +360,10 @@ def check_caic(text, now):
 
 def check_utah_snow(text, now):
     return check_pages(text, now, "Utah snow forecasts", utah_snow_save, "utah-snow", UTAH_SNOW_LIMIT_H, UTAH_SNOW_STARTS)
+
+
+def check_nws_odds(text, now):
+    return check_pages(text, now, "Weather Service peak odds", nws_odds_save, "nws-odds", NWS_ODDS_LIMIT_H, NWS_ODDS_STARTS)
 
 
 def check_charts(log, now):
@@ -745,8 +756,9 @@ def main(now=None):
     k_lines, k_bad = check_copies(copies_stamp(now), now)
     a_lines, a_bad = check_caic(page_runs(now, "caic"), now)
     n_lines, n_bad = check_utah_snow(page_runs(now, "utah-snow"), now)
+    o_lines, o_bad = check_nws_odds(page_runs(now, "nws-odds"), now)
     e_lines, e_bad = check_updates(overview_text() if sf.update_due(now)[0] >= NO_BRIEF_FROM else None, now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + a_lines + n_lines + e_lines))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + a_lines + n_lines + o_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -787,10 +799,13 @@ def main(now=None):
     if n_bad:
         print(f"\nUtah's snow forecasts are not being saved ({', '.join(n_bad)}): open the utah_snow_save workflow's recent runs; a warning names the page and what was wrong. "
               "The source keeps a run about two days, so mend it today and the next check catches up. If their site is down, wait; don't ask it faster. No forecast uses these.")
+    if o_bad:
+        print(f"\nThe Weather Service's peak odds are not being saved ({', '.join(o_bad)}): open the nws_odds_save workflow's recent runs; a warning names the file and what was "
+              "wrong. Then look at weather.gov/<slc|bou|riw>/AvalancheWeather: if an office has stopped making its own, take its places out of SITES. No forecast uses these.")
     if e_bad:
         print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
               "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or a_bad or n_bad or e_bad) else 0
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or a_bad or n_bad or o_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
