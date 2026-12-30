@@ -187,7 +187,7 @@ AI = (2021, 2022, 2023, 2024, 2025, 2026)                      # winters with Gr
 PICKING = (2021, 2022)
 mf.TAILS = (.5, 99.5)                                          # section 90's ranges are 99%
 WEIGHTS = tuple(i / 10 for i in range(11))
-PICK = {}                                                      # {window: (weight, trimmed)}, from `choose`
+PICK = {"3-5": (.4, False), "1-2": (.4, False)}                # {window: (weight, trimmed)}, from `choose` on Jan-Apr 2022 and 2022-23, Dec 29 2026
 BARS = mf.BARS["A"]
 
 
