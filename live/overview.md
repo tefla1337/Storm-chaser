@@ -70,3 +70,6 @@ The American did most of the moving. It has gone from 62" to 83" for the same da
 For those mornings go by our numbers. For Alta that's 22" by New Year's and 15" more by Sunday. The chart runs higher than we do on the weekend storm, and it's lower on the first one, where the finer models see more water.
 
 What I don't believe is the single European run, which gets Alta to 112". A big piece of that is one huge day on Tuesday, January 12, about 26", and its own members average a third of it. Past January 7 no day stands out. That's a wet pattern, not a storm to circle yet.
+
+## Latest look (2026-12-30, 12:16 pm)
+Nothing moved: the 12z European and American runs keep the New Year storms in Utah and Wyoming. The European trimmed Alta on Sunday and dropped the huge January 12 day we already doubted.
