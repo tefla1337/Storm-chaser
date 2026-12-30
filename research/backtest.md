@@ -6091,7 +6091,30 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 
 **What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
 
-<<<<<<< HEAD
+## When is I-70 crowded, and does that say how slow it is? (PLAN §84; Dec 29 2026)
+**Answer: car counts say which hours are busy on ordinary days, not how long the drive takes, and they guess badly around the holidays.** By the rules it is "Crowds only": anything shown may say "busy", never "slow" or minutes. Claude's advice: don't put it in the app as it is. A record of measured drive times answers Aybars's question better, and one exists.
+
+**The data:** hourly counts by direction at Colorado's permanent stations, 2017 to 2023 and 2025, public domain, no speeds (2024 couldn't be fetched). Main station: Idaho Springs, mid-December to March; times below are for passing it, about 35 minutes from downtown Denver on a dry road.
+
+| Test | Result | Needed |
+|---|---|---|
+| 1. Hours that are slow in the measured table are crowded in the counts | 14 of 16 (88%) | 70% |
+| 1. Crowded hours that are slow | 14 of 25 (56%): **fails** | 70% |
+| 2. Start of the crowd within an hour, holidays and long weekends (84 day-directions set aside) | by kind of day **52%**, by weekday alone 42%, "6 and 1" 49% | +5 points on the weekday |
+| 2. The same, all days (412) | 74%, 72%, 33% | +5 points on "6 and 1" |
+| 2. Ordinary days (328) | 79%, 80%, 29% | lose 2 at most |
+
+- **Ordinary weekends are regular.** Going up, Saturday fills from 6 am (9 in 10) and stays busy until about noon; Sunday from 6 or 7 and is mostly done by 8. Coming home, Saturday fills from 2 pm to 6; Sunday from 10 or 11 am until about 6 or 7 pm. Monday to Thursday is rarely busy.
+- **"Leave before 6" holds up on Saturday and Sunday,** if it means past Idaho Springs, so out of Denver by about 5:25. **"Home before 1" beats the crowd on Saturday, not on Sunday,** when it has been busy for two hours by then.
+- **Holidays are close to a coin toss.** At Christmas and New Year's the kind of day is right 52% of the time, against 35% by weekday and 47% by one fixed clock. On long weekends it adds nothing: 55%, 59%, 55%.
+- **Snow can't be read from this.** Only 4 snowy Saturdays and 2 snowy Sundays with 0.4" of water. Saturday's crowd kept its hours; Sunday's was shorter, 11 am to 5 pm coming home against 10 to 7. Two Sundays prove nothing.
+- **Same kind of day, opposite drives.** On the last Sunday of the holidays the measured drive from Silverthorne to C-470 peaked at 3 h 32 min on Jan 5 2025 (0.2" of water had fallen the day before, up to 0.1" that day; the cause isn't known), and at 1 h on Jan 4 2026. That second day had the more snow, 0.3" of water and 5" at both stations, so snow alone doesn't sort them either. Both had a gap in the morning, a closure or no data. On that 2025 day Idaho Springs counted *fewer* cars coming home than on a usual Sunday: a jam lets fewer through. (Two days read on that site after the tests, not part of the rules.)
+
+**For Sunday, Jan 3 2027, to and from Steamboat** (description, four past last Sundays, 2019, 2020, 2022, 2025): going up, Idaho Springs was busy from 6 or 7 am, past 3,200 cars an hour at the top in three of four; coming home, from 10 or 11 am until some time between 4 and 7 pm. CO 9 and US 40 carry about a tenth of I-70's cars; CO 9 peaks on the way home around 11 am to noon. Leaving Steamboat at 1 pm reaches Silverthorne near 2:45 and Idaho Springs near 3:30, busy in all four years.
+
+**Limits:** one station for 60 miles; about four holidays of each kind to learn from; the yardstick covers other winters (the last three) than the training counts; it is one site's reading of a commercial feed, seen as a visitor, not copied. The mark for "crowded" was a choice, **and the verdict turns on it.** Test 2 fails at 65% (ordinary days lose 9 points) and at 85% (the holiday gain shrinks to 1), which would have meant "Dropped". Test 1's averages leave out the holiday weeks, which §84 didn't say; it matters little at 75%, but at 85% test 1 passes without them and fails with them (62%, the reviewer's count). "6 and 1" can never say "not crowded", which flatters us: on days with a crowded hour it is 67% against 61%.
+**What would answer it:** measured drive times day by day since February 2022 (denverdavis.com/i70), with the owner's permission, tested against the snow forecast. Code: `research/i70_crowds.py`.
+
 ## Would our numbers have picked the right Colorado day trips? (PLAN §86; Dec 29 2026)
 **For Aybars: on whether to go, mostly yes. On which mountain, not really.** Played one evening at a time over four winters (506 evenings), the number our calls start from said go about 22 times a winter, and two of three of those days were good (6"+ where it sent you). That beats going to Winter Park on its own best-looking days by about four good days a winter. But most of its GOs were Steamboat, and that is where its edge comes from. On storm evenings its pick found 76 good mornings and always driving to Winter Park 56. Ask Steamboat for 9" before the longer drive counts as worth it, and it is even, 55 to 56. In inches, with 3" charged for that drive (my guess, not yours), its choice of mountain did no better than always Winter Park.
 
@@ -6140,28 +6163,3 @@ With the 3" charged a wider gap was no better a guide: the first won 47% (30 to 
 **What it changes.** Nothing yet. Proposed to Aybars: when two mountains come within 1" of each other, the update says "either" and picks by drive, terrain and wind. That was 124 of 201 storm evenings; on days with two mountains at 6" already, 15 of 38, about four a winter. The rules also put the pick by number up for change when it is Worse than a habit. It was, by 0.41", under the 0.5" set as worth acting on, so always picking Winter Park isn't proposed. Not proposed now either: the lean, since NBM changed in May 2026 and a factor from the old version doesn't carry over (§76). It waits for the April check (`TODO.md`).
 
 **Limits.** This grades the number a call starts from, not our calls: no Utah RRFS, forecasters or judgment. Inches only, so nothing on wind, crowds, roads or how it skied. The 3" for Steamboat is Claude's guess. The 24 hours Winter Park's report covers are inferred from gauges (§74), not stated by the resort. Steamboat's number is its summit and its report mid-mountain, so its days were probably better up top than counted. The 83 evenings left out lacked a report, mostly A-Basin's. The lean taken out is made from the other winters, later ones too. Tables: `research-data`, `day-trips/`. Code: `research/day_trips.py`; it needs the private reports.
-=======
-## When is I-70 crowded, and does that say how slow it is? (PLAN §84; Dec 29 2026)
-**Answer: car counts say which hours are busy on ordinary days, not how long the drive takes, and they guess badly around the holidays.** By the rules it is "Crowds only": anything shown may say "busy", never "slow" or minutes. Claude's advice: don't put it in the app as it is. A record of measured drive times answers Aybars's question better, and one exists.
-
-**The data:** hourly counts by direction at Colorado's permanent stations, 2017 to 2023 and 2025, public domain, no speeds (2024 couldn't be fetched). Main station: Idaho Springs, mid-December to March; times below are for passing it, about 35 minutes from downtown Denver on a dry road.
-
-| Test | Result | Needed |
-|---|---|---|
-| 1. Hours that are slow in the measured table are crowded in the counts | 14 of 16 (88%) | 70% |
-| 1. Crowded hours that are slow | 14 of 25 (56%): **fails** | 70% |
-| 2. Start of the crowd within an hour, holidays and long weekends (84 day-directions set aside) | by kind of day **52%**, by weekday alone 42%, "6 and 1" 49% | +5 points on the weekday |
-| 2. The same, all days (412) | 74%, 72%, 33% | +5 points on "6 and 1" |
-| 2. Ordinary days (328) | 79%, 80%, 29% | lose 2 at most |
-
-- **Ordinary weekends are regular.** Going up, Saturday fills from 6 am (9 in 10) and stays busy until about noon; Sunday from 6 or 7 and is mostly done by 8. Coming home, Saturday fills from 2 pm to 6; Sunday from 10 or 11 am until about 6 or 7 pm. Monday to Thursday is rarely busy.
-- **"Leave before 6" holds up on Saturday and Sunday,** if it means past Idaho Springs, so out of Denver by about 5:25. **"Home before 1" beats the crowd on Saturday, not on Sunday,** when it has been busy for two hours by then.
-- **Holidays are close to a coin toss.** At Christmas and New Year's the kind of day is right 52% of the time, against 35% by weekday and 47% by one fixed clock. On long weekends it adds nothing: 55%, 59%, 55%.
-- **Snow can't be read from this.** Only 4 snowy Saturdays and 2 snowy Sundays with 0.4" of water. Saturday's crowd kept its hours; Sunday's was shorter, 11 am to 5 pm coming home against 10 to 7. Two Sundays prove nothing.
-- **Same kind of day, opposite drives.** On the last Sunday of the holidays the measured drive from Silverthorne to C-470 peaked at 3 h 32 min on Jan 5 2025 (0.2" of water had fallen the day before, up to 0.1" that day; the cause isn't known), and at 1 h on Jan 4 2026. That second day had the more snow, 0.3" of water and 5" at both stations, so snow alone doesn't sort them either. Both had a gap in the morning, a closure or no data. On that 2025 day Idaho Springs counted *fewer* cars coming home than on a usual Sunday: a jam lets fewer through. (Two days read on that site after the tests, not part of the rules.)
-
-**For Sunday, Jan 3 2027, to and from Steamboat** (description, four past last Sundays, 2019, 2020, 2022, 2025): going up, Idaho Springs was busy from 6 or 7 am, past 3,200 cars an hour at the top in three of four; coming home, from 10 or 11 am until some time between 4 and 7 pm. CO 9 and US 40 carry about a tenth of I-70's cars; CO 9 peaks on the way home around 11 am to noon. Leaving Steamboat at 1 pm reaches Silverthorne near 2:45 and Idaho Springs near 3:30, busy in all four years.
-
-**Limits:** one station for 60 miles; about four holidays of each kind to learn from; the yardstick covers other winters (the last three) than the training counts; it is one site's reading of a commercial feed, seen as a visitor, not copied. The mark for "crowded" was a choice, **and the verdict turns on it.** Test 2 fails at 65% (ordinary days lose 9 points) and at 85% (the holiday gain shrinks to 1), which would have meant "Dropped". Test 1's averages leave out the holiday weeks, which §84 didn't say; it matters little at 75%, but at 85% test 1 passes without them and fails with them (62%, the reviewer's count). "6 and 1" can never say "not crowded", which flatters us: on days with a crowded hour it is 67% against 61%.
-**What would answer it:** measured drive times day by day since February 2022 (denverdavis.com/i70), with the owner's permission, tested against the snow forecast. Code: `research/i70_crowds.py`.
->>>>>>> origin/main
