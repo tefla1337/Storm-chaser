@@ -6307,6 +6307,38 @@ So a surprise is both more water than HRRR had and fluffier snow, and most of th
 
 **Limits:** `PLAN.md` §88, "Weak spots". Eight or nine of each holiday Saturday and Sunday and each long-weekend day, 33 holiday weekdays. "Clear" coming home missed by 12 half hours of 1,508, and "likely slow" going up could be anywhere from 56 to 73%, so neither verdict is a wide one. Two days in February 2023 are missing from the record. The minutes are the road at one moment, not one car's trip. **Order:** rules and code committed and reviewed by a different model before the reading (0b771b8 and the next commit). Code: `research/i70_delay.py`; the times and forecasts are in project files, `i70-crowds/`.
 
+## Does HRRR bring the next day's mountain water closer than NBM, at every western gauge? (PLAN §91; Dec 29 2026)
+**What it changes for Aybars: nothing live. The evening before, HRRR is not better than NBM: on its own it was 5% further off on the average miss and 14% on the squared miss, where big misses count most. Averaging the two only just beat an NBM corrected for each gauge (1.9 and 2.7%: "Dud").
+What did help was adding forecasts that are a day older but built differently: NBM 40%, HRRR 20%, GraphCast 30% and ECMWF with GEFS 10% was 2.9% closer, and 10.3% on the squared miss, in all three winters: "Small but real".** Water at 824 gauges, not inches of snow. Ranges are 99%. Rules reviewed and mended before any result; scored once a half (82708c7f, 44ad3383). Tables: `research-data` `mountain-model/short00z-result.md`, `short-result.md`.
+
+**The verdicts (finding, under §91's reading rules).** Winters 2023-24 to 2025-26, against the best of NBM as it is, corrected for each gauge, and corrected and trimmed.
+
+| Run and day | Method | Reading | Average miss smaller by | Squared miss smaller by | Winters ahead | Big days caught, method against the bar |
+|---|---|---|---|---|---|---|
+| **00z, in hand by about 7 pm, for the day starting 1 am (the one that counts)** | **NBM and HRRR, half each** | **Dud** | 1.9% (1.0 to 2.9) | 2.7% (-0.2 to 5.1) | 3 of 3 | 58% against 59% (-1 to +1 points) |
+| 00z | **The four** | **Small but real** | 2.9% (1.9 to 4.0) | 10.3% (8.5 to 11.9) | 3 of 3 | 60% against 59% (0 to +3) |
+| 12z, the day after that | NBM and HRRR | Dud | 1.4% (0.2 to 2.9) | -1.6% (-5.1 to 1.6) | 0 of 3 | 55% against 56% (-2 to 0) |
+| 12z | The four | Tie | 5.0% (3.6 to 6.4) | 11.7% (9.6 to 13.8) | 3 of 3 | 58% against 56% (0 to +4) |
+
+The 12z "Tie" is the guard on total water: the four ran 6% over the gauges where 5% was allowed (NBM corrected and trimmed ran 10% over). By the rules it stays a Tie.
+**The 12z half was scored first by a mistake in the rules:** its gauge day starts 20 hours after the run, a day later than an evening decision needs. The 00z half was added under the same rules before any of its runs was set beside a gauge (§91, "Second half").
+
+**The one to use is the four:** it beat the pair on both misses (1.1%, 0.1 to 2.0; squared 7.8%, 5.6 to 9.9).
+
+**What it says about the average we already use (description).** At five resorts the next morning's number starts from a plain, uncorrected average of NBM, HRRR and Utah's RRFS chart. Uncorrected, NBM and HRRR averaged were 2.4% closer than NBM alone the evening before (1.4 to 3.5; squared 5.7%, 3.5 to 8.1), and a day further out they were behind it (-1.9%; squared -4.5%).
+So the live average has some wider support, for the next day only, which is the only morning it is used for. Its own reading (`TODO.md`) still decides. The best share of HRRR was 0.2 to 0.4 of the pair on these winters, not half.
+
+**Why older forecasts add more than HRRR (Claude's reading).** NBM takes HRRR in as a member already. GraphCast alone, a day older, is worse than NBM (squared 3.22 against 2.90) and about level with HRRR, yet earns more weight, as in §90: it misses in its own way.
+
+**Our mountains (description; 49 gauges).** The pair showed nothing (0.9%; squared -0.2%, -10.7 to 6.5). The four: 3.5% (1.7 to 5.4), squared 9.6% (5.0 to 12.5), big days 58% against 57%. Berthoud Summit goes against it: there NBM as it is beat every mix.
+
+**This fall (description; NBM version 5, factors from version 4).** NBM's six-hour water read only 0.65 of the gauges' on all days, 0.66 at our mountains, where it was 1.16 and 1.09 in the three winters before. So the four's lead this fall (12.0%; squared 25.8%) is mostly NBM being dry, not a better mix. It still put the big days in the right order as often as anyone.
+No water number should be read from NBM's six-hour record; the app and updates already show none past 36 hours.
+
+**Limits.** §91, "Weak spots". Water, not snow; the gauge day ends at 1 am, a morning report at about 5. A fourth look at these winters. HRRR and NBM here are the runs of one hour; a later HRRR might do better. RRFS has no past winters to test.
+
+**What Claude proposes.** Don't lean on HRRR over NBM the night before, anywhere. The next thing worth testing is snow, not water: whether adding an AI forecast and ECMWF to the three-model start brings the next morning's **reported snow** closer at the five resorts. That needs its own rules (`IMPROVE.md`). Code: `research/mountain_short.py`.
+
 ## Do AI forecasts bring mountain water closer, 3 to 5 days out? (PLAN §90; Dec 29 2026)
 **What it changes for Aybars: nothing live yet, but better forecasts going in helped more than §89's terrain model did. Adding one AI forecast (Google's GraphCast) to ECMWF and GEFS made water 3 to 5 days out 3.9% closer on the average miss and 7.2% on the squared miss, where big misses count most. The reading is "Small but real": the bar for a proposal was 5% on both.
 It is no big-storm finder: big windows caught went from 44% to 46%, which could be chance.** Water at gauges, not inches of snow; NBM was not in it. Rules reviewed and mended before any result; the weight picked on Jan to Apr 2022 and 2022-23; scored once (1d7e12d9). A second look at these winters, so ranges are 99%. Tables: `research-data` `mountain-model/ai-result.md`.
