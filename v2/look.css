@@ -713,6 +713,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .summit .x-here { order: 2; display: grid; margin: 12px 18px 2px; }
   .mhead + .x-here { display: grid; margin: 16px 18px 0; }
 }
+@media (max-height: 500px) and (max-width: 700px) and (orientation: landscape) { .summit .x-here { display: none; } } /* a small phone held sideways: no room, and it was printed over the picture */
 @media (min-width: 820px) and (max-width: 1000px) and (orientation: portrait) { .summit .x-here, .mhead + .x-here { display: flex; } } /* the sign beside the words, as on Home; as a grid it was drawn the page's full width */
 .x-nocall { margin: 0; font-size: 17px; }
 /* the narrowest phones: a trip's big number above its words, and room for the longest names in the list under a picture */
@@ -741,3 +742,44 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .ranges .who { grid-column: 1 / -1; margin-top: 12px; }
   .ranges .mid { text-align: left; margin-top: 4px; }
 }
+
+/* ---- the number cards on a mountain's picture (Aybars, Dec 30 2026): our most likely over its range, the most likely's color down the side; one card spells the two out ---- */
+.summit .spot b, .summit .below b { position: relative; }
+.summit :is(.spot, .below) b i { display: block; font-style: normal; }
+.summit :is(.spot, .below) b small { display: none; }
+.summit :is(.spot, .below) b::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: var(--one); }
+:root .summit .view p.spot b { overflow: hidden; vertical-align: bottom; padding: 7px 9px 6px 17px; }
+:root .summit .view p.spot b .n { font-size: 29px; line-height: .86; }
+:root .summit .view p.spot b .r { margin-top: 5px; font-size: 20px; line-height: .9; }
+:root .summit :is(.others, .below) li b { flex: none; min-width: 78px; padding: 2px 0 2px 17px; line-height: 1; text-align: left; white-space: nowrap; }
+.summit :is(.others, .below) b .r { margin-top: 4px; font-size: 18px; line-height: 1; }
+.summit .below li + li { margin-top: 14px; }
+@media (max-width: 1250px) { :root .summit .view p.spot b { padding: 5px 7px 5px 14px; } :root .summit .view p.spot b .n { font-size: 24px; } :root .summit .view p.spot b .r { margin-top: 4px; font-size: 16px; } .summit .spot b::before { width: 7px; } }
+@media (min-width: 1001px) and (min-height: 501px) {
+  :root .summit .view p.told b { display: inline-grid; grid-template-columns: auto auto; align-items: center; column-gap: 7px; text-align: left; }
+  :root .summit .view p.told b small { display: block; font: 600 13px/1 var(--face); letter-spacing: 0; color: var(--ink); }
+  :root .summit .view p.told b .r { grid-column: 1 / -1; }
+  :root .summit .view p.told b .r::after { content: " range"; font: 500 13px/1 var(--face); color: var(--dim); }
+}
+/* on a phone the big number says it instead */
+@media (max-width: 1000px) and (orientation: portrait), (max-width: 700px), (max-height: 500px) {
+  :root .summit .view p.spot b { min-width: 0; padding: 4px 6px 4px 12px; }
+  :root .summit .view p.spot b .n { font-size: 20px; }
+  :root .summit .view p.spot b .r { margin-top: 3px; font-size: 14px; }
+  .summit .view .spot b::before { width: 6px; }
+  :root .summit .others li b { min-width: 68px; padding-left: 14px; }
+  .summit .others li b .n { font-size: 20px; }
+  .summit .others li b .r { margin-top: 3px; font-size: 15px; }
+  .summit .others li b::before { width: 6px; }
+  :root .summit .others .spot { align-items: flex-start; }
+}
+/* the snowfall colors, laid on the mountain when asked for */
+.summit .paint { all: unset; box-sizing: border-box; flex: none; cursor: pointer; padding: 7px 12px; border: 1px solid var(--dim); border-radius: 5px; font: 600 15px/1.1 var(--face); color: var(--ink); }
+.summit .paint:hover { background: var(--panel); }
+.summit .paint[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.summit .paint:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+@media (min-height: 501px) { .summit .mapkey .whose { display: block; } }
+.summit .whose em { font-style: normal; color: var(--ink); }
+.summit.plain .paint { visibility: hidden; }
+@media (max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px) { .summit .paint { order: 7; align-self: flex-start; min-height: 44px; margin: 10px 18px 0; } .summit.open .paint { opacity: 0; visibility: hidden; } }
+@media (max-height: 500px) and (orientation: landscape) { .summit .mapkey { display: flex; gap: 12px; } .summit .mapkey .ramp { flex: 1; } .summit .paint { padding: 4px 10px; font-size: 13px; } }

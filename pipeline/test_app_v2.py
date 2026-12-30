@@ -468,6 +468,25 @@ def test_snow_by_height_is_the_storm_maps_own():
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
 
 
+def test_the_pictures_sky_is_the_forecasts():
+    """The sky behind a mountain's picture: blue only on a clear day, in the days table's own words, and nothing said where the forecast has no cloud."""
+    if not shutil.which("node"):
+        return
+    import app_days
+    js = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8")
+    code = js[js.index("const CLEAR = "):js.index("function skyAt(")] + js[js.index("const cloudAt = "):js.index("/* how the wind leans the snow")]
+    code = "const HOUR = 36e5, at5 = (d) => Date.parse(d + 'T12:00Z');" + code + """
+const steps = [{ t: "2027-01-01T12:00Z", sky: [100, null] }, { t: "2027-01-01T18:00Z", sky: [0, 0] }];
+const D = { sites: { A: { days: [{ d: "2027-01-01", sky: 20 }, { d: "2027-01-02", sky: null }], steps }, B: { days: [], steps: [{ t: "2027-01-01T12:00Z", sky: [null, null] }] }, C: {} } };
+console.log(JSON.stringify([[0, 37, 38, 62, 63, 87, 88, 100].map((x) => cloudWord(x / 100)),
+  [cloudOn("A", "2027-01-01"), cloudOn("A", "2027-01-02"), cloudAt("A", Date.parse("2027-01-01T13:00Z")), cloudOn("B", "2027-01-01"), cloudOn("C", "2027-01-01")],
+  [0, 0.2, 0.7, 1, null].map(calm).map((x) => [x.clouds, x.w[1]])]));"""
+    words, clouds, skies = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert words == ["sunny" if x <= app_days.SUNNY else "partly sunny" if x <= app_days.PARTLY else "mostly cloudy" if x <= app_days.MOSTLY else "cloudy" for x in (0, 37, 38, 62, 63, 87, 88, 100)]
+    assert clouds == [0.2, 0, 1, None, None], clouds
+    assert skies[0] == skies[1] == [0, 0] and 0 < skies[2][0] < 1 and skies[3] == [1, 0.6] and skies[4][1] == 0, skies
+
+
 def test_the_page_signs_its_messages_to_the_live_map():
     peak = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8")
     assert "const say = (m) => {" in peak and "=> frame?.contentWindow?.postMessage(" not in peak  # as an arrow's own value the message has no sender in Safari, and the map never flies in
