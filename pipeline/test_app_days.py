@@ -127,6 +127,9 @@ def test_a_day_needs_both_steps_and_every_number():
     d, = ad.weather([a, b, step("2026-12-24T12:00Z")], dt.date(2026, 12, 23))
     assert (d["d"], d["lo"], d["hi"], d["gust"], d["sky"], d["snow"]) == ("2026-12-23", 4, 20, 33, 20, 0.2)     # the 5 to 8 am block is left out
     assert (d["tag"], d["why"], d["new"], d["ski"]) == ("ok", ["breezy", "sunny"], None, None)
+    new = lambda **x: ad.weather([a, b], dt.date(2026, 12, 23), snow={"2026-12-23": {"in": 8, "before": None, "heavy": True, **x}})[0]["new"]
+    assert new(**{"from": "report"}) == {"in": 8, "from": "report"} and new(**{"from": "report", "ratio": 9.0}) == {"in": 8, "from": "report", "measured": True}
+    assert new(**{"from": "ours", "thaw": True}) == {"in": 8, "from": "ours", "thaw": True}
     for k in ("gust", "wind", "snow", "hi"):
         assert ad.weather([a, b | {k: None}], dt.date(2026, 12, 23)) == []
     assert ad.weather([a, b | {"sky": [10, None]}], dt.date(2026, 12, 23)) == []

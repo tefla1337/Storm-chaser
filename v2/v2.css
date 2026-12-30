@@ -260,10 +260,10 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .q { font-style: normal; }
 .trip .q { display: grid; align-content: center; justify-items: center; min-height: 48px; border-radius: 3px; font-size: 14px; line-height: 1.15; color: var(--dim); background: color-mix(in srgb, var(--ink) 4%, transparent); }
 .trip .q b { font: 600 19px/1.1 var(--face); color: var(--ink); }
-.q.dense, .q.strong { background: light-dark(#f6e3cf, #4a3420) !important; color: light-dark(#6b3d0c, #f4d3ae) !important; }
-.trip .q.dense b, .trip .q.strong b { color: inherit; }
-.q.light { background: light-dark(#d9ecfb, #17405c) !important; color: light-dark(#0d4a73, #cbe6fa) !important; }
-.trip .q.light b { color: inherit; }
+:is(.q.heavy, .q.dense, .q.strong) { background: light-dark(#f6e3cf, #4a3420) !important; color: light-dark(#6b3d0c, #f4d3ae) !important; }
+.trip :is(.q.heavy, .q.dense, .q.strong) b { color: inherit; }
+:is(.q.light, .q.blower) { background: light-dark(#d9ecfb, #17405c) !important; color: light-dark(#0d4a73, #cbe6fa) !important; }
+.trip :is(.q.light, .q.blower) b { color: inherit; }
 .sorts { display: grid; gap: 6px; }
 .sorts span { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .sorts b { min-width: 72px; }

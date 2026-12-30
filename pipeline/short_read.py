@@ -256,7 +256,7 @@ def utah(tmp, site, first, last, base, now):
             both = {f: tuple(sum(x[f]["total"]) / 2 for x in (a, b)) for f in FLOW if "total" in a[f] and "total" in b[f]}
         if newest <= was:
             return [], {}
-        keep = ("run ", "European", "American", "SPLIT", "ALTA'S START", "INFORMATION", "NOT THE NEWEST")
+        keep = ("run ", "European", "American", "SPLIT", "ALTA'S START", "SNOW WORDS", "INFORMATION", "NOT THE NEWEST")
         return [page[0], *(x for x in page[1:] if x.startswith("  ") and x.strip().startswith(keep))], both
     except (ValueError, OSError) as e:
         return [f"  {site} {first}..{last}: no chart figure ({e})"], {}
