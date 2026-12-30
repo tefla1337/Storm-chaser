@@ -250,6 +250,21 @@ def test_a_skip_still_being_weighed_shows_its_second_opinion():
     assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
 
 
+def test_the_go_page_says_when_traffic_builds_only_where_it_was_tested():
+    if not shutil.which("node"):
+        return
+    a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    code = a[a.index("const GO_CROWD = "):a.index("function goDrive(e)")] + """
+      console.log(JSON.stringify(Array.from({ length: 7 }, (_, i) => goCrowd({ day: `2027-01-${String(4 + i).padStart(2, 0)}` }))));"""      # Jan 4 2027 is a Monday
+    for zone in ("America/Denver", "Pacific/Auckland"):          # the morning's own weekday, wherever the phone thinks it is
+        week = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True, env={**os.environ, "TZ": zone}).stdout)
+        assert week[:4] == [""] * 4, week[:4]                    # Monday to Thursday: not asked for, and holiday Mondays aren't as easy as the rest
+        for html, name, by in zip(week[4:], ("Friday", "Saturday", "Sunday"), ("6:30", "5:15", "5:45")):
+            assert name in html and f"out of Denver by {by}" in html[:html.index("</b>")] and 'href="https://denverdavis.com/i70"' in html, html
+            assert not re.search(r"\bhome\b", html), html        # coming home failed its test
+    assert a.count("${goCrowd(e)}") == 1
+
+
 def test_a_mountain_page_says_why():
     if not shutil.which("node"):
         return
