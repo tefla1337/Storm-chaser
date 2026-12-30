@@ -1,0 +1,96 @@
+FXUS65 KBOU 302043
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+143 PM MST Wed Dec 30 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year, with well above normal
+  temperatures expected from Wednesday through Saturday.
+
+- A storm system could bring snow to the mountains and portions of
+  the northeast plains Saturday night through Sunday.
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 105 PM MST Wed Dec 30 2026
+
+It's rather quiet across the forecast area today, with mild
+temperatures and generally light winds. Temperatures have already
+reached the mid 50s across most of the Denver metro and eastern
+plains. The inversion has been a bit slower to mix out for Fort
+Collins and Greeley where temps still sit in the 40s to near 50F. 
+
+A weak ridge is expected to persist across the central CONUS over
+the next few days, with continued mild and dry conditions across
+our forecast area through the start of the New Year. Highs on both
+Thursday and Friday will be in the mid to upper 50s across the
+plains. Outside a chance of some light snow showers over the Park
+Range Thursday night, no precipitation is in the forecast. 
+
+Our main focus continues to be the potential for a storm system
+from late Saturday through early Monday. A strong trough is
+expected to reach the California coast by Friday night, with the
+primary shortwave lifting through the region on Saturday,
+eventually forming a closed low by Saturday night. Where and how
+strong that low is continues to give models headaches, though the
+general consensus is that this ends up somewhere to the north or
+northeast of us.
+
+Forecast guidance continues to trend away from the more impactful
+solutions shown a few days ago, but there is still a large spread
+in solutions at this point. While most models produce some light 
+to moderate snow across most of our mountains, there is
+considerably less certainty for the lower elevations. Several
+deterministic and ensemble members produce a narrow swath of
+0.5-1"+ QPF amounts over our northeastern plains, generally
+favoring an area from Sterling-Akron to the north-northeast. Those
+wetter (snowier?) solutions feature a more organized/stronger
+storm system that also produce quite a bit of wind across the
+plains... and that stronger storm system would also likely produce
+some heavier mountain snow totals as well with increased
+orographic lift. Looking at ensemble clusters, some differences in
+both the speed of the Pacific trough and the strength of the 
+ridge across the central CONUS emerge as early as tomorrow 
+afternoon, so it's possible we start to see better agreement in
+the next 24-36 hours. Until then, our forecast will continue to 
+be close to a multi-model blend.
+
+Following this storm, forecast certainty continues to decrease, as
+the pattern will be (at least partially) dictated by the departing
+upper trough. Some guidance tries to swing a secondary shortwave
+back across northern Colorado leading to another period of light
+mountain snow on Monday, while others bring a quick return to
+drier conditions to start next week. 
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Thursday/...
+Issued at 1027 AM MST Wed Dec 30 2026
+
+VFR conditions expected through the TAF period. Drainage flow will
+continue at DEN and APA for the next few hours, with speeds
+ranging from 8-14 kts. In the early afternoon, a very weak cyclone
+may form, making winds at all terminals light (6 kts or less) and
+variable as it moves through the area. Winds will likely vary 
+from the northwest, turning clockwise to an easterly direction 
+from 21Z to 02Z. Confidence is low on any established wind 
+direction at any given time in that period, so have kept VRB group
+as is. Winds will transition to drainage by 02Z-04Z. Similar 
+conditions expected tomorrow, with light and variable winds as 
+early as 19Z/20Z. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...MAI
