@@ -348,10 +348,11 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
 ## The morning update
 ### Before the posts
 - **Why (Aybars, Dec 30 2026):** they'd like, in the long run, to go by our own reasons and learn from the forecasters apart, "in the same way that we kind of blind ourselves when we're doing testing". Until then the morning update read a newer NBM and the posts in one go, so nothing could say what a post had added
-  (`research/backtest.md`, "Where the forecasters moved our numbers": in 13 of 15 changes the models had moved the same way or already held the new number).
+  (`research/backtest.md`, "Where the forecasters moved our numbers": in all 12 number changes that named one, the models had moved the same way or already held the new number).
 - **Why the newer runs now come first:** a run read after the posts would be credited to them, or they to it. The cost is one message (`lock`) and one at the end (`close`), and the posts a few minutes later.
 - **Tried on Dec 30's morning** (its files as they stood before that update, its real rows after): the lock wrote 13 numbers; the close named the two the update had moved, Steamboat 9 to 10" and Snowmass 6 to 7". NBM's newer run had moved both as well, so in the new order the lock would have taken part of that first. The browser half can't be rehearsed in the cloud.
-- **Off switch:** take item 3's first sentence and the section out of `SCAN.md`, the call out of `Updates.morning_reads` (`brief_check.py`); the rows stay.
+- **Not on a morning that does the overnight's work:** that one follows the Overnight list, which opens the posts with everything else. Rare, so its order stays.
+- **Off switch:** revert the change to `SCAN.md`, `brief_check.py` and `test_preflight.py` of the PR that added `pipeline/before_posts.py`, and bump the method; `preflight.py`'s check and the rows stay.
 
 ## The short updates
 - Aybars, Dec 26 2026: an update "every time a major new thing comes out, which matches how I typically operate", tried through Jan 3 with the usage watched (`DECISIONS.md`). The steps are all in `pipeline/SCAN-SHORT.md`, so that a run reads that and not `SCAN.md`:

@@ -345,11 +345,11 @@ def before_posts(main):
     if not (main / "live/before_posts.csv").exists():
         return []
     rows, out = table(main, "before_posts")
-    lock = {(r["day"], r["writer"], *before_posts_py.key(r)) for _, r in rows if r["step"] == "lock"}
+    lock = {(r["day"], before_posts_py.run_of(r["writer"]), *before_posts_py.key(r)) for _, r in rows if r["step"] == "lock"}
     for n, r in rows:
-        if r["step"] not in ("lock", "reason", "moved", "new", "closed") or not is_day(r["day"]) or not_number(r, ("inches",)):
+        if r["step"] not in ("lock", "reason", *before_posts_py.CHANGED, "closed") or not is_day(r["day"]) or not_number(r, ("inches",)):
             out.append(f"live/before_posts.csv line {n}: step {r['step']!r}, day {r['day']!r}, inches {r['inches']!r}: only before_posts.py writes this file")
-        elif r["step"] == "moved" and (r["day"], r["writer"], *before_posts_py.key(r)) not in lock:
+        elif r["step"] == "moved" and (r["day"], before_posts_py.run_of(r["writer"]), *before_posts_py.key(r)) not in lock:
             out.append(f"live/before_posts.csv line {n}: a moved number with no lock of the same morning")
     return out
 

@@ -6212,6 +6212,7 @@ Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--rev
 **B. From the first morning after this merges.** `pipeline/before_posts.py`, `live/before_posts.csv` (its header has the columns), `pipeline/SCAN.md`, "Before the posts".
 - *Locked:* before a post is opened, each storm number of ours whose report mornings are all still ahead, as the reports and the newest runs leave it, with one reason a state that names no forecaster. The clock on the row is the computer's.
 - *Moved:* the same storm's number after the posts, when its most likely differs; whose post, what it brought, and why. A change the posts didn't cause is marked so and left out.
+- *Moved to other mornings:* a post can shift which mornings a number covers. The number before and the one after then aren't about the same snow, so it is counted apart and never graded (added Dec 30 after review, before any number was locked).
 - *What a post brings,* one word: `amount` (only their number), `setup` (how the storm is built: track, wind, moisture, cold), `place` (how that mountain does in such a storm), `model` (a run or model we hadn't read), `ground` (something seen: snow, depth, density), `other`.
 
 **How it is read.** Of each moved number: the miss before less the miss after, against the resort's own report over the same mornings (as `score_forecasts.py` reads them; every morning reported, else out). Above 0, the posts brought us closer. One vote a storm: moves in one region whose mornings touch or overlap are averaged first. Range: storms redrawn 10,000 times, 95%, seed 103.
@@ -6230,6 +6231,7 @@ A range that is both on one side of 0 and inside 0.5" gets both sentences.
 
 **What it can't say**
 - *It counts what a morning's posts add on top.* The number locked today already holds what yesterday's posts did. Leaving them out altogether takes a second forecast every day that never sees a post, about the cost of another main update; worth asking about only if this reads "help".
+- *One cause a change.* Where a run and a post both moved a number after the lock, it goes to the one the writer names. Moves made on a post read at a later update aren't measured.
 - *Little, probably.* From Dec 27 to 30 the posts moved numbers by an inch at a time. An inch before or after can bring a number at most an inch closer, so ten or fifteen storms may well end in "can't tell".
 - *Numbers only:* not calls, ranges, timing or how it skis, where a forecaster may well add more.
 - *Locking may itself change us:* a writer who has just written a number down may hold on to it. The counts show it if the moves dry up.

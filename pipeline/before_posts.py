@@ -8,7 +8,7 @@
         after the day's rows are in live/experts.csv and live/forecasts.csv: finds each number that differs from the locked one and asks whose post did it. Two people: "Joel Gratz+Sam Collentine".
   python3 pipeline/before_posts.py count          how many were locked and moved, by whom, by what they brought. No report is opened
   python3 pipeline/before_posts.py read           the grade, by section 103's rules; refuses before Mar 10 2027
-lock and close write live/before_posts.csv (its header has the columns) or refuse and write nothing. A lock is never rewritten; close may be run again, and then replaces its own rows.
+lock and close belong to the morning update (--writer <model>/morning), whichever model does each. They write live/before_posts.csv (its header has the columns) or refuse and write nothing. A lock is never rewritten; close may be run again, and then replaces its own rows.
 """
 import argparse
 import csv
@@ -27,12 +27,14 @@ import score_forecasts as sf  # noqa: E402
 COLUMNS = "day,time,step,site,snow_from,snow_to,inches,post,brought,why,writer"
 BROUGHT = ("amount", "setup", "place", "model", "ground", "other")
 NOT_POSTS = "not posts"
+CHANGED = ("moved", "new", "days")                                            # the steps of a number that isn't as it was locked
 POSTS = ("opensnow", "steenburgh", "linden", "horner")                        # sources in live/experts.csv that are a person's post
 NAMED = re.compile(r"\b(?:Evan|Thayer|Alan|Smith|Joel|Gratz|Sam|Collentine|Jim|Steenburgh|Seth|Linden|Chris|Horner|OpenSnow)\b", re.I)
 STATE = {"Utah": "Utah", "Jackson": "Wyoming", "Colorado": "Colorado"}
 FROM = "2026-12-31"                                                           # the first morning the check asks for it
 FIRST_LOOK, READING, STORMS, SAME = dt.date(2027, 3, 10), dt.date(2027, 4, 30), 10, 0.5
 WHY = 200
+RUN = "morning"
 
 
 def lines(path):
@@ -67,9 +69,13 @@ def mt(utc):
         return ""
 
 
+def run_of(writer):
+    return writer.rpartition("/")[2]
+
+
 def today(rows, day, writer):
-    run = writer.rpartition("/")[2]
-    return [r for r in rows if r["day"] == day and r["writer"].rpartition("/")[2] == run]
+    run = run_of(writer)
+    return [r for r in rows if r["day"] == day and run_of(r["writer"]) == run]
 
 
 def key(r):
@@ -82,8 +88,10 @@ def shown(k, v=None):
 
 def lock(main, now, writer, whys, numbers):
     """(rows to write, [what is wrong])."""
-    day, run = f"{now.astimezone(sf.MT):%Y-%m-%d}", writer.rpartition("/")[2]
+    day, run = f"{now.astimezone(sf.MT):%Y-%m-%d}", run_of(writer)
     have, bad = ahead(main, day), []
+    if run != RUN:
+        return [], [f"--writer {writer}: <model>/{RUN}, the update that opens the posts"]
     if today(read(main), day, writer):
         return [], ["this update has locked its numbers already; a lock is never written twice"]
     if posts(main, day, run):
@@ -116,19 +124,21 @@ def is_day(s):
 
 
 def changes(main, day, mine):
-    """({window now: (inches before or None, inches now)} that differ from the lock, how many held). Other report mornings than the locked ones are a new number: the two can't be graded on the same snow."""
+    """({window now: (step, inches before or None, inches now, [the locked windows it took over])} that differ from the lock, how many held). A number for other report mornings than the locked one it
+    shares some with is `days`: a post may well have moved the timing, but the two can't be graded on the same snow. `new` shares a morning with none."""
     was, moved, held = {key(r): float(r["inches"]) for r in mine if r["step"] == "lock" and r["site"]}, {}, 0
     for k, v in ahead(main, day).items():
         old = was.get(k)
         if old == v:
             held += 1
         else:
-            moved[k] = (old, v)
+            over = [w for w in was if old is None and w[0] == k[0] and sf.share_morning((sf.d(k[1]), sf.d(k[2])), (sf.d(w[1]), sf.d(w[2])))]
+            moved[k] = ("days" if over else "new" if old is None else "moved", old, v, over)
     return moved, held
 
 
 def close(main, now, writer, moves, others):
-    day, run = f"{now.astimezone(sf.MT):%Y-%m-%d}", writer.rpartition("/")[2]
+    day, run = f"{now.astimezone(sf.MT):%Y-%m-%d}", run_of(writer)
     mine, bad, out = today(read(main), day, writer), [], []
     if not any(r["step"] == "lock" for r in mine):
         return [], ["no lock by this update today: nothing to set the posts against. Say so in Data gaps"]
@@ -136,9 +146,11 @@ def close(main, now, writer, moves, others):
     seen = posts(main, day, run)
     moved, held = changes(main, day, mine)
     base = {"day": day, "time": f"{now:%Y-%m-%dT%H:%MZ}", "writer": writer}
-    for k, (old, new) in moved.items():
+    was = {key(r): float(r["inches"]) for r in mine if r["step"] == "lock" and r["site"]}
+    for k, (step, old, new, over) in moved.items():
         if k not in said:
-            bad.append(f'{shown(k)}: {"new" if old is None else f"{old:g}"} to {new:g}" since the lock. Whose post? --moved {k[0]} {k[1]} {k[2]} "Name" {"|".join(BROUGHT)} "why"; or --not-posts {k[0]} {k[1]} {k[2]} "why"')
+            before = "locked as " + " and ".join(shown(w, was[w]) for w in over) + ", now" if over else "new," if old is None else f"{old:g} to"
+            bad.append(f'{shown(k)}: {before} {new:g}" since the lock. Whose post? --moved {k[0]} {k[1]} {k[2]} "Name" {"|".join(BROUGHT)} "why"; or --not-posts {k[0]} {k[1]} {k[2]} "why"')
             continue
         who, what, why = said.pop(k)
         if what != NOT_POSTS and (what not in BROUGHT or not who):
@@ -146,7 +158,7 @@ def close(main, now, writer, moves, others):
         bad += [f"{shown(k)}: no post of {x!r} read by this update in live/experts.csv (its `author`)" for x in who.split("+") if what != NOT_POSTS and x not in {r["author"] for r in seen}]
         if not why.strip() or len(why) > WHY or "\n" in why:
             bad.append(f"{shown(k)}: why, on one line, 1 to {WHY} characters")
-        out.append(base | {"step": "new" if old is None else "moved", "site": k[0], "snow_from": k[1], "snow_to": k[2], "inches": f"{new:g}", "post": who, "brought": what, "why": why})
+        out.append(base | {"step": step, "site": k[0], "snow_from": k[1], "snow_to": k[2], "inches": f"{new:g}", "post": who, "brought": what, "why": why})
     bad += [f"{shown(k)}: that number is as it was locked, or not in live/forecasts.csv" for k in said]
     at = min(r["time"] for r in mine if r["step"] == "lock")
     late = "" if all(r["read_utc"] >= at for r in seen) else "late: a post was read before the lock"
@@ -160,25 +172,25 @@ def write(main, rows):
     if rows[-1]["step"] == "closed":
         def old(line):
             r = dict(zip(COLUMNS.split(","), next(csv.reader([line]), [])))
-            return r.get("step") in ("moved", "new", "closed") and r["day"] == rows[-1]["day"] and r["writer"] == rows[-1]["writer"]
+            return r.get("step") in (*CHANGED, "closed") and r["day"] == rows[-1]["day"] and run_of(r["writer"]) == run_of(rows[-1]["writer"])
         text = [x for x in text if x.startswith("#") or not old(x)]
     with p.open("w", encoding="utf-8", newline="") as fh:
         fh.writelines(text)
         csv.DictWriter(fh, COLUMNS.split(","), restval="", lineterminator="\n").writerows(rows)
 
 
-def problems(main, day, run="morning"):
+def problems(main, day, run=RUN):
     """What brief_check.py names in the update that opens the posts."""
     main = pathlib.Path(main)
     if day < FROM or not posts(main, day, run):
         return []
-    mine = [r for r in read(main) if r["day"] == day and r["writer"].rpartition("/")[2] == run]
+    mine = today(read(main), day, f"/{run}")
     if not any(r["step"] == "lock" for r in mine):
         return ['this update opened the posts with no lock (before_posts.py): it can\'t be made up now; write "numbers not locked before the posts" in Data gaps']
     if not any(r["step"] == "closed" for r in mine):
         return ["the numbers were locked before the posts and never closed: python3 pipeline/before_posts.py close"]
-    done = {key(r): float(r["inches"]) for r in mine if r["step"] in ("moved", "new")}
-    moved = {k: v[1] for k, v in changes(main, day, mine)[0].items()}
+    done = {key(r): float(r["inches"]) for r in mine if r["step"] in CHANGED}
+    moved = {k: v[2] for k, v in changes(main, day, mine)[0].items()}
     return [f"{shown(k)}: moved after before_posts.py close was run: run close again, with every --moved"
             for k in sorted(set(done) | set(moved)) if done.get(k) != moved.get(k)]
 
@@ -216,6 +228,8 @@ def count(rows):
     size = [abs(r["after"] - r["before"]) for r in got]
     out = [f"Mornings locked: {len({r['day'] for r in rows if r['step'] == 'lock'})}, left out because a post was read first: {late}",
            f"Numbers locked: {len(locked)}. Moved by posts: {len(got)}, in {len(storms(got))} storms" + (f', {st.fmean(size):.1f}" at a time' if size else "")]
+    days = sum(r["step"] == "days" and r["brought"] != NOT_POSTS for r in rows)
+    out += [f"Moved to other mornings by posts, not graded: {days}"] if days else []
     out += [f"  {title}: " + ", ".join(f"{k} {n}" for k, n in c.most_common()) for title, c in (("whose posts", who), ("what they brought", Counter(r["brought"] for r in got))) if c]
     return out
 
