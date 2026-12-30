@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-30
+- In Colorado, 2 to 3 morning totals first due 3 to 8 mornings out start from 70% of the European ensemble and 30% of the American, not half of each; two sentences come with it, on a far snowier American ensemble (not at Snowmass) and on a cold or mild storm at Jackson. A trial read on Apr 30 2027 (decision card, "Yes, with the two sentences"). → `m25`; `playbook/model-trust.md`, "Colorado's start: 70% European, 30% American" and "Jackson: a mild storm tends to fall short of the number"; `research/PLAN.md` §94; PR 455
+
 ## 2026-12-29
 - The storm maps' ECMWF snow is shown at Kuchera's ratio, like the Total snow map, no longer Utah's; our calls don't read it (decision card, "Yes, switch it"). → `pipeline/app_bands.py`, `research/PLAN.md` §33 and §39, PR 452
 - Save the University of Utah's HRRR snow forecasts at our mountains, and past ones where they can be had ("Oh yes, we should probably be using these and collecting data"; "if possible to get historic data too we should look into that"). Whether any forecast uses them is open (Claude told Aybars: after the snow density test). → `pipeline/utah_snow_save.py` (Aybars, Dec 29 2026)
