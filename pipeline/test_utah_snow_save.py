@@ -147,6 +147,15 @@ for n in (0, 1, 2, 3, 7):
                 assert pages <= 12 * 7 + 96 * min(n, 3) + 96, (out, pages)
                 if n == 7:
                     assert pages <= 96 * 3, pages
+# on the two fallback crons alone, with two mountains out, the others still lose nothing
+with tempfile.TemporaryDirectory() as tmp:
+    out, answer = ("SCEC2", "CO070"), OSError("refused")
+    for h in range(0, 24 * 7, 12):
+        now = when("2027-01-10 06:47") + dt.timedelta(hours=h)
+        us.save_points(tmp, now, get=get, pause=lambda s: None)
+    got = {(r["run_utc"], r["site"]) for r in csv.DictReader((pathlib.Path(tmp) / "utah-snow" / "runs.csv").open())}
+    want = {f"{when('2027-01-10 00:00') + dt.timedelta(hours=12 * k):%Y%m%d%H}" for k in range(9)}
+    assert all((r, s) in got for r in want for s in us.SITES if s not in out), sorted(got)
 us.parse = real
 
 

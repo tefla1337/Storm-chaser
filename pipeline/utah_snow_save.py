@@ -19,8 +19,8 @@ TWO SOURCES, both by Jim Steenburgh's group, both marked experimental by them
 
 LIGHT USE. The tool draws each page on request on a university server (3 to 41 seconds, 200 KB, nearly all of it a picture). No terms or robots file were
 found for either site on Dec 30 2026. So: the 00z and 12z runs only, one page at a time, PAUSE_S apart, at most MOST pages a check, 14 on a normal day; one
-question for a run that isn't up yet; two failures in a row end the check. If the page ever changes so that none can be read, that is two pages an hour until it
-is mended. The text files are 8 small ones a day, asked for by name.
+question for a run that isn't up yet; two failures in a row end the check. A mountain that can't be read costs a page a check, and there are
+about 35 checks a day, so with two or three of them down it can reach about 80 pages a day until that is mended. The text files are 8 small ones a day, asked for by name.
 
 FILES
   utah-snow/runs.csv                  one line a page saved: run_utc, site, fetched_utc, lat, lon (the point we asked for)
@@ -54,6 +54,7 @@ UA = "snow-forecast-save/1.0 (personal, a few pages a model run)"
 SITES = {s["code"]: s.get("fcst_point") or s for s in json.loads((HERE / "flow.json").read_text(encoding="utf-8"))["sites"] if s["code"] != "GTFM"}
 LAST = dt.date(2027, 4, 30)      # the last day a run is looked for, as for the avalanche center's model
 RUN_HOURS, READY_H, KEPT_H = (0, 12), 3, 54      # the tool's 05:30Z look above: the oldest run kept was 53.5 h old
+FIRST = dt.datetime(2026, 12, 30)      # the first day saved: hours are counted from it to pick the mountain a check starts with
 MOST, PAUSE_S, HOURS = 21, 5, 48
 TEXT_HOURS, TEXT_READY_H, TEXT_BACK_H = {"hrrrlcc": (0, 6, 12, 18), "gfslcc": (0, 6, 12, 18)}, {"hrrrlcc": 3, "gfslcc": 6}, 72
 TEXT_HEAD = "BASED ON {:%HZ %d-%b-%Y}"      # both name their run so, in different cases
@@ -137,7 +138,8 @@ def save_points(root, now, get=fetch, pause=time.sleep):
     saved = {(r["run_utc"], r["site"]) for r in csv.DictReader(log.open(newline=""))} if log.exists() else set()
     runs, codes = due(now, RUN_HOURS, READY_H, KEPT_H)[::-1], list(SITES)
     done, asked, failed, wrong, gone = 0, 0, 0, [], set()
-    for site in codes[now.hour % len(codes):] + codes[:now.hour % len(codes)]:
+    start = (now - FIRST) // dt.timedelta(hours=1) % len(codes)      # not the hour of day: two checks a day would then start with the same two
+    for site in codes[start:] + codes[:start]:
         point = SITES[site]
         for run in runs:
             stamp = f"{run:%Y%m%d%H}"
