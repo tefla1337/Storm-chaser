@@ -9,3 +9,8 @@ run_utc,site,part,status,detail
 2026123000,SCEC2,B,verified,"17 hours, worst 0.0043 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026123000,SMASS,B,verified,"17 hours, worst 0.0025 in, tolerance 0.0151 in (2.5 px); dry chart (apcp mean on the zero line every hour)"
 2026123000,STORM,B,verified,"17 hours, worst 0.0056 in, tolerance 0.0151 in (2.5 px); dry chart (apcp mean on the zero line every hour)"
+2026123006,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2026123006,*,A,fetch,requests=326 MB=95.9
+2026123006,*,A,done,"requests=326 MB=95.9 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026123006,*,H,fetch,requests=24 MB=8.9
+2026123006,*,H,done,"requests=24 MB=8.9 fetches=1 leads=1,2,5,24,25,26,29,30"
