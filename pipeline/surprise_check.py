@@ -93,7 +93,7 @@ def forecasts(end, src=None):
         if miss and not any(g.startswith(f"{model} {run:%HZ}") for g in gaps):
             gaps.append(f"{model} {run:%HZ} hours {miss}")
         out[name] = {c: total(*(x.get(h, {}).get(c) for h in range(a, b + 1))) if model == "nbm" else x.get(b, {}).get(c) for c in SITES}
-    return out, gaps
+    return out, list(dict.fromkeys(gaps))
 
 
 def gauge_water(end, now, get=None):
