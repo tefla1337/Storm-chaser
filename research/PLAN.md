@@ -5790,3 +5790,39 @@ AIFS changed to version 2 in May 2026, so its factor comes from the older ones: 
 **The pull:** about 45 GB of GraphCast (Aybars's yes, Dec 29, card "Read it") and 5 GB of AIFS; under 100 MB kept. Code: `research/mountain_ai.py`.
 **The pick (Dec 29, choosing winters only, before the scored run): w = 0.4, untrimmed, in both windows.** Days 3 to 5, squared miss: 0.939 at w = 0, 0.896 at 0.2, 0.885 at 0.3, **0.881 at 0.4**, 0.884 at 0.5, 0.894 at 0.6, 1.002 at 1 (GraphCast alone); trimmed 0.885 at best. Days 1 and 2: 1.963 at 0, **1.878 at 0.4**, 2.028 at 1; trimmed 1.922 at best.
 **Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented data: a forecast with misses of its own is found to help, a noise forecast is not, a scored winter's gauges can't reach its numbers. (3) The choice of w. (4) One scoring run, one reading in `research/backtest.md`, reviewed.
+
+## 91. Does HRRR bring the next day's mountain water closer than NBM, at every western gauge? (rules fixed Dec 29 2026, before any of these runs was set beside a gauge here)
+**Why (Aybars, Dec 29: "Start").** Colorado day trips are decided the evening before. At five resorts our number for the next morning starts from the plain average of NBM, HRRR and Utah's RRFS chart, on evidence from 36 storms at a few places (§20). There are some 820 gauges and six winters to ask the wider question of. **Gate:** whether HRRR earns its place beside NBM the evening before, away from those five too. Nothing here touches a forecast, a call or the app.
+
+**Not the first look.** §10 and §20 set HRRR's snow beside NBM's at up to six resorts (Colorado "not shown", storm nights leaned to the average), §6 HRRR beside its own older runs, and the three scored winters were read for §89 and §90. So **99% ranges**, as in §90. NBM takes HRRR in as one of its members, so part of what HRRR knows is already there.
+**Known from these files before the rules were fixed:** shapes, blanks, and for four runs the West's mean water and how the models line up with each other; never beside a gauge.
+
+**Forecasts, all water in inches.** One window: the gauge's day 1, 08z to 08z (1 am to 1 am MST), the day after the run's date.
+- **HRRR** and **NBM**, both their 12z run, in hand by about 10 am the day before. The same hour for both is the point. Hours 20 to 44, both put together from 6-hour blocks and the two end blocks shared out by the hour, HRRR's too though it has hourly water, so neither gets sharper edges. HRRR version 4 all along (from Dec 2 2020; dynamical.org, CC BY 4.0). NBM: its own 6-hour water record (NOAA, public), versions 4.0 to 4.3 in every winter here.
+  HRRR at the gauge is the mean of 1, 3 by 3 or 9 by 9 of its 3 km cells, picked on the choosing winters; NBM its nearest 2.5 km cell.
+- **ECMWF with GEFS** (half and half, §89) and **GraphCast** (§90), 00z of the same date: twelve hours older, so nothing here says which model is better; they are in to see if older but different forecasts still add.
+Truth, counted winters, factors, trimming and scores are §89's. Known gauges only. A day missing any of the four isn't scored for anyone.
+
+**Winters.** Chosen on 2020-21 to 2022-23 (HRRR and NBM) and Jan 2022 to Apr 2023 (the four together); scored once on 2023-24, 2024-25 and 2025-26. Forward only; each model's factor at a gauge is gauge total over forecast total, all earlier winters it has, on days when both HRRR and NBM have a run (so their factors come from the same days).
+
+**The bar: NBM, the best of three,** score by score and inside each redraw: as it is, times its factor, and that trimmed (§89's curve on earlier winters).
+
+**Candidates.**
+1. **The pair (the main one):** half NBM times its factor, half HRRR times its factor. No weight is fitted: it is the plain average we already use, corrected.
+2. **The four:** weights in tenths that add to 1 on NBM, HRRR, ECMWF with GEFS, and GraphCast, each times its factor. The set with the smallest squared miss over the two choosing winters that have GraphCast, each forecast with factors from the other winters before 2023-24.
+No trees: §90 found they did not beat a fixed mix.
+
+**Readings:** §90's labels, bars and guards (Dud, Tie, Small but real, Closer by calling low, Win on ordinary days only, Win), without the twin. The four is the one to use only if its label is above Tie and it beats the pair on both misses, both ranges clear of 0.
+
+**What follows.** This is water at gauges, not snow on a stake, and NBM's water changed in version 5 (May 2026, six-hour records about 40% drier against HRRR in Colorado), so no factor or weight from here goes live.
+- *Win or Win on ordinary days only (pair):* a proposal to test the NBM and HRRR average on **snow** at the resorts that still start from NBM alone, under its own rules.
+- *Small but real:* the average at the five resorts has wider support; no proposal, the live trial's own reading (`TODO.md`) decides.
+- *Tie or Dud:* gauges give HRRR no more than it has. If the pair is also behind NBM on either miss with the range clear of 0, the live trial's card gets a line saying so.
+- *Closer by calling low:* as Tie.
+
+**Printed, no verdict.** Each model alone, as it is and corrected; the pair uncorrected; every weight of HRRR against NBM; each winter; the four's weights; our mountains and our six gauges; states; this fall (Nov 1 to Dec 28, NBM version 5, factors from version 4: expected to misfit).
+
+**Weak spots.** §89's on gauges. A day here ends at 1 am, a resort's morning report about 5 am. By evening an 18z run of both is in hand, fresher than this 12z. NBM has had four versions in these winters, HRRR one, which favors HRRR's factor.
+
+**The pull:** about 16 GB of HRRR and 9 GB of NBM, both free. Code: `research/mountain_short.py`.
+**Order of work.** As §90's: pull, counts only; rules and scorer reviewed on invented data; the choices; one scoring run, one reading, reviewed.
