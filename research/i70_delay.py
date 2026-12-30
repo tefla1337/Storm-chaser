@@ -174,6 +174,15 @@ def main():
                 x = sorted(v[s] for v in vs if v.get(s) is not None)
                 cells.append(f"{int(s)}:{st.median(x):.0f}/{x[min(len(x) - 1, int(.9 * len(x)))]:.0f}")
             print(f"    {way} {k:16} {len(vs):3}  " + "  ".join(cells))
+    print("By weekday, all winters, holidays in: typical minutes, 9-in-10 minutes, share slow (the mockup's numbers)")
+    for way in "we":
+        for k in ("Mon-Thu", "Fri", "Sat", "Sun"):
+            vs = [v for (d, b), v in t.items() if b == way and season(d) in winters and crowds.plain_kind(d) == k]
+            cells = []
+            for s in SLOTS[way]:
+                x = sorted(v[s] for v in vs if v.get(s) is not None)
+                cells.append(f"{s:g}:{st.median(x):.0f}/{x[min(len(x) - 1, int(.9 * len(x)))]:.0f}/{st.mean(a >= SLOW for a in x):.0%}")
+            print(f"    {way} {k:8} {len(vs):3}  " + " ".join(cells))
     print("Past last Sundays of the holidays")
     for (d, way), v in sorted(t.items(), key=lambda x: (x[0][1], x[0][0])):
         if d == crowds.last_sunday(d.year) or (d.month == 1 and d.day in (1, 2, 3) and d.weekday() == 6):

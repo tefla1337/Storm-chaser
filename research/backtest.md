@@ -6270,3 +6270,37 @@ So a surprise is both more water than HRRR had and fluffier snow, and most of th
 **It flatters.** The trait was picked and graded on the same evenings, and the sentence's odds are the version looked at after the reading, not the ruled 12 of 36 and 3 of 70. They were sorted by one American run; an update reads the two European ones and asks both to be cold, which was not tested and may show it less often.
 **On this December's forecasts** (no report read; NBM's evening number alone, the European ensemble's temperature from the runs saved on `runs-2026-27`): with 2 to 6" said the sentence would have shown for four mornings, December 14, 16, 22 and 26. Every wet Steamboat night so far was that cold, so this month it would not have told any two apart. For January 2 to 4 it would stay quiet as it stands (-6 to -10 °C).
 **Order:** rules and code committed and reviewed first (5b1ae30, mended in 0f43614); the review's finer sizes under 1" and stricter bar went in before the one reading. `later` was written after the reading, and after the review of this page asked for one cut throughout. Code: `research/surprise_traits.py`.
+
+## How long will I-70 take, by kind of day and forecast snow? (PLAN §88; Dec 29 2026)
+**Answer: the weekday and the hour tell most of it, and going up they can be trusted; coming home they just miss the bar. Holidays and forecast snow each add a little, less than the rules asked.** Measured minutes between C-470 and Silverthorne, five winters, from denverdavis.com/i70, used with the owner's yes. An open road is about 50; "slow" is 75 or more.
+
+| Question | Result | Needed | |
+|---|---|---|---|
+| A. Kind of day against the weekday alone | 3.5% smaller miss; in 97% of redraws; 4 of 5 winters (last winter 6% worse) | 5% | fails |
+| B. Forecast snow added to the kind of day | 3.5%; 100%; 4 of 5 | 5% | fails |
+| B. The same against the weekday | 6.9%; 100%; 5 of 5 | 5% | passes, but B needs both |
+| C. The weekday's words, going up | "likely slow" slow 64% (68 dates), "clear" slow 6% | 60%, 10% | **passes** |
+| C. The weekday's words, coming home | 62% (138 dates), 11% | 60%, 10% | fails on "clear" |
+
+**So by the rules:** a mockup for going up, by weekday, no snow in it. Kind of day and snow *together* beat the weekday in every winter, but that pair wasn't a question of its own, so it waits for a winter that hasn't been read (`TODO.md`).
+
+| Typical minutes / 1 day in 10 is slower than | 5:30 | 6:00 | 7:00 | 8:00 | 9:00 |
+|---|---|---|---|---|---|
+| Up, Friday | 54 / 64 | 53 / 64 | 54 / 80 | 63 / 112 | 66 / 102 |
+| Up, Saturday | **54 / 79** | 68 / 102 | **106 / 162** | 92 / 146 | 72 / 118 |
+| Up, Sunday | 52 / 65 | 53 / 70 | 61 / 102 | 58 / 100 | 51 / 72 |
+
+| | 1:30 | 2:30 | 4:00 | 6:00 | 7:00 |
+|---|---|---|---|---|---|
+| Home, Saturday | **51 / 68** | 57 / 79 | 78 / 135 | 65 / 114 | 54 / 87 |
+| Home, Sunday | **84 / 137** | 92 / 156 | 102 / 159 | 68 / 128 | 53 / 94 |
+
+(Hours are at C-470 going up, about 15 minutes from downtown, and at Silverthorne coming home, about 30 from Copper.)
+
+- **"Leave before 6, home before 1" checked:** right for Fridays and Sundays going up. On Saturday half an hour matters: C-470 at 5:30 averages 13 minutes less than at 6. Leaving the hill at 1 is nearly free on Saturday; on Sunday it costs about half an hour, and waiting for a clear road takes until about 7, so it's still the shorter day.
+- **Snow is real, just not big in the total.** With 2" or more forecast on the road the half hours were slow 72% of the time, against 23% with little (11 dates), and 13% had no reading at all, against 1%, many of them likely closures, which are left out here.
+- **Christmas Sundays have been easier than usual ones coming home:** 56 minutes at 4 pm against 106, on 8 days. One in ten was still 165.
+
+**Sunday, Jan 3 2027.** Going up, C-470 by 5:30 or 6 has been slow on 3 to 9% of Sundays, and stayed under 10% even with snow forecast. Coming home, past Silverthorne at 2:30 pm: slow on 67% of all Sundays; the last Sundays of the holidays took 104 to 165 minutes from 2 to 5 pm in 2025 and 49 to 58 in 2026. With the kind of day and snow in it, the chance is 31% with little snow and 45% with 2" or more, a description, since those didn't pass. After 7 pm it is 20% or less either way.
+
+**Limits:** `PLAN.md` §88, "Weak spots". Eight or nine of each holiday day. The minutes are the road at one moment, not one car's trip. **Order:** rules and code committed and reviewed by a different model before the reading (0b771b8 and the next commit). Code: `research/i70_delay.py`; the times and forecasts are in project files, `i70-crowds/`.
