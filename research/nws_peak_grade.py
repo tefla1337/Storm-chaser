@@ -269,6 +269,11 @@ def line(name, R, w):
     return f"| {name} | {len(R.r)} | {R.r.mean():.1f} | {R.S.mean():.1f} | {R.W.mean():.1f} | {c['b']:.2f} | {c['a']:.2f} | {pct(c['change'])} ({pct(c['range'][0])} to {pct(c['range'][1])}) | {c['ahead']} of {c['winters']} | {pct(c['even'])} | {c['right'][1]:.0%} | {c['right'][0]:.0%} |", c
 
 
+def alone(words, good, told):
+    """Of six answers, one pass by itself is told as less (section 97, "One alone isn't enough")."""
+    return [told if w == good else w for w in words] if words.count(good) == 1 else list(words)
+
+
 def section(which, R):
     out = [f"## {'1' if which == 'A' else '2'}. {TITLE[which]}: does taking the Weather Service in bring our start closer?", "",
            "| | Mornings | Fell | We said | They said | Our miss | With them | Change (95%) | Winters better | Levels evened | 6\"+ right, ours | with them |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -280,7 +285,7 @@ def section(which, R):
             continue
         text, c = line(f"**{g}**", pick(R, m), w[:, m])
         out.append(text)
-        words.append(f"- **{g}: {word(c)}**")
+        words.append(f"- **{g}: @{word(c)}@**")
         for p in cs if len(cs) > 1 else ():
             q = R.place == p
             if q.any():
@@ -306,7 +311,7 @@ def flags(Rs):
             q = np.isin(R.place, cs)
             if q.any():
                 f = flag(pick(R, q), w[:, q])
-                out.append(f"| {g}, {TITLE[which].lower()} | {f['yes'][0]} of {f['yes'][1]} | {f['no'][0]} of {f['no'][1]} | {f['beside']:.0%} | {100 * f['diff']:+.0f} points ({100 * f['range'][0]:+.0f} to {100 * f['range'][1]:+.0f}) | **{f['word']}** |")
+                out.append(f"| {g}, {TITLE[which].lower()} | {f['yes'][0]} of {f['yes'][1]} | {f['no'][0]} of {f['no'][1]} | {f['beside']:.0%} | {100 * f['diff']:+.0f} points ({100 * f['range'][0]:+.0f} to {100 * f['range'][1]:+.0f}) | **@{f['word']}@** |")
     return out + [""]
 
 
@@ -330,11 +335,18 @@ def cm_name(y):
     return f"{y}-{(y + 1) % 100:02d}"
 
 
+def settle(text, good, told):
+    """The words between @ marks, once all of them are known."""
+    parts = text.split("@")
+    parts[1::2] = alone(parts[1::2], good, told)
+    return "".join(parts)
+
+
 def page(Rs):
     out = ["# The Weather Service's written peak forecasts beside ours", "", "`research/nws_peak_grade.py read`; rules: `research/PLAN.md` section 97. Totals and shares only, no date and no single report. Misses in inches, on mornings we or they said 2\" or more.", ""]
     for which, R in Rs.items():
         out += section(which, R)
-    return "\n".join([*out, *flags(Rs), *ends(Rs)]) + "\n"
+    return settle("\n".join(out), "TAKE THEM IN", "A LEAN (it passes, but alone of the six)") + "\n" + settle("\n".join(flags(Rs)), "A REASON TO GO UP", "A LEAD (it passes, but alone of the six)") + "\n" + "\n".join(ends(Rs)) + "\n"
 
 
 def counts(Rs, lost):

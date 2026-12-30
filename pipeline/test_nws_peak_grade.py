@@ -99,6 +99,7 @@ check(g.flag(made(S, np.where(np.arange(n) < 40, W, 4.), r), w)["word"] == "TOO 
 Rs = {"A": good, "B": good}
 p = g.page(Rs)
 check("TAKE THEM IN" in p and "nan" not in p.split("## 4.")[0], "the page prints whole")
+check(g.settle("a @X@ b @N@", "X", "less") == "a less b N" and g.settle("@X@ @X@", "X", "less") == "X X" and "@" not in p, "one pass alone of the six is told as less")
 have = {"CLN": {M: 7.}}
 check(g.there(have) == {"CLN": {M: 0.}} and have["CLN"][M] == 7., "before the read an amount is taken out")
 x = subprocess.run([sys.executable, str(ROOT / "research/nws_peak_grade.py"), "read", "a", "b", "c"], capture_output=True, text=True)
