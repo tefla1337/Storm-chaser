@@ -6658,7 +6658,7 @@ Rules and code were reviewed on another model, mended and committed before the o
 Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it needs the private reports.
 
 ## Does Colorado's range mend tomorrow's odds at Alta and Jackson too? (PLAN §100; Dec 30 2026)
-**For Aybars: not shown by the rules, so nothing changes. What it did find: tomorrow's small numbers there, 2 to 5", ran low in these four winters, so 6"+ came more often than we'd have said, and a better range mends only part of that.** 6"+ came 53% of the time where a range like ours says 38%. The gap shrank each winter, to 41% against 36% in 2025-26, and the NBM was replaced in May, so this winter's own reports have to say whether any of it holds.
+**For Aybars: not shown by the rules, so nothing changes. What it did find: tomorrow's small numbers there, 2 to 5", ran low in these four winters, so 6"+ came more often than we'd have said, and a better range mends only part of that.** 6"+ came 53% of the time where a range like ours says 38%. The gap was smaller in the last two winters (41% against 36% in 2025-26), and the NBM was replaced in May, so this winter's own reports have to say whether any of it holds.
 
 392 calls of 2 to 15" in 60 ten-day blocks (Alta from the average of NBM and HRRR, holding 23 of the board's 24 hours; Jackson from NBM alone), winters 2022-23 to 2025-26, rules and code reviewed on another model and mended before the one read (261651d). In brackets: 95%.
 
