@@ -28,7 +28,7 @@ TOPICS = ("HRRR precipitation", "HRRR snow", "HRRR wind terrain", '"Rapid Refres
           "new snow density", "Wasatch snow", "Teton snow", "Colorado snowfall", "ski resort snowfall", "AI weather precipitation western United States", "ensemble snowfall postprocessing", "wind downscaling terrain", "SNOTEL forecast")      # every word has to be in the title or summary: keep them short
 MOST = 100                                              # rows a search gives; more than that is said, never cut in silence
 ABOUT = re.compile(r"snow|precip|orograph|mountain|wind|forecast|ski|terrain|HRRR|RRFS|ensemble", re.I)
-ELSEWHERE = re.compile(r"Himalaya|China|Tibet|Korea|Turk|Iran|India|Andes|Africa|Antarc|Greenland|Norw|hurricane|typhoon|tropical|monsoon|Taiwan|Jordan|Morocco|Vietnam|sea ice|glacier|pollen|dust|sand|air quality|solar|wind (?:farm|turbine|power)|urban", re.I)
+ELSEWHERE = re.compile(r"Himalaya|China|Tibet|Korea|Turk|Iran|India|Andes|Africa|Antarc|Greenland|Norw|hurricane|typhoon|tropical|monsoon|Taiwan|Jordan|Morocco|Vietnam|sea ice|glacier|pollen|desert|air quality|solar|wind (?:farm|turbine|power)|urban", re.I)
 
 
 CUT = []
