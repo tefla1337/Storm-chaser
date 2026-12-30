@@ -199,6 +199,12 @@ Tetons stay cold and lighter. At D-1 to D-3 compare destinations on the track, n
 **Evidence:** `[backtest: 1,558 windows, 3 winters, research/backtest.md "How wide should a range be"]`: the starting ranges held 79 and 80%, and 80 and 82% on three older winters not used to set them; a flat 0.5 to 1.7 times held 54 to 68%.
 **Against:** water at gauges, not inches; the size step was found after the result; tested on 3-morning totals first due 4 or 7 mornings out only, the rest is filled in.  **Reviewed:** 2026-12-22
 
+### Colorado's ranges come from past storms
+**Rule:** in Colorado the range around our number starts from what past storms with a number like it brought.  **Status:** prior (trial; graded after April 30 2027)
+**When:** (a) Steamboat, Winter Park, Copper, A-Basin or Snowmass, a total of 2 or 3 mornings first due 3 to 8 days after today, most likely 3 to 24"; (b) the same but A-Basin, tomorrow's report by itself, most likely 2 to 15".  **Do:** set the most likely first, then start the range at `python3 pipeline/band_score.py --range <most likely> <days to the first report morning> --at <site code> <mornings>` (tomorrow's report: `--range 4 1 --at CABTP 1`), in place of "Ranges widen with distance". Move an end only for a reason the brief names; the European and American being split is not one (tested, it added nothing). The band and odds follow from the range as always. Any other call, Highlands too: as before.
+**Evidence:** `[backtest: 23,880 totals in 94 ten-day blocks, six winters, and 857 next mornings in 71, four winters, research/backtest.md "Are Colorado's odds of 6" and 12" honest"]`: the odds that follow score 1.3% better (0.8 to 1.8) in all six winters and 5.3% (3.3 to 7.0) in all four. A 3" call for tomorrow made 6" 23% of the time where we said 5%; totals' 12"+ was said 19% and came 15%.
+**Against:** the storm gain is small; the next morning rests partly on the NBM replaced in May 2026, and today's range there on five rows of ours; graded on computed starts, not our calls; Steamboat's report is mid-mountain; using the range alone was tried after the result.  **Reviewed:** 2026-12-30
+
 ### Trends
 **Rule:** a steady upward trend over the last three days before a storm has verified; a run of waves
 that keep getting cut and still miss warns the next one will too.
