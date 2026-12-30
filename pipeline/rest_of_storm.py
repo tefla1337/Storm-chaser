@@ -11,6 +11,7 @@ the app shows that row as what is still to come. The overnight update has no rep
   - the mornings left: tomorrow's report to the storm's last. A storm that grew keeps the end its newest row gave it. A new extra morning is yours to add;
   - NBM for each of those mornings: the live page's 6 h snowfall, the same steps day_split.py shares our totals by, so the numbers agree;
   - for tomorrow's report at the five resorts of three_way.py, its average, which is where that morning starts (SCAN.md, "Tomorrow morning's start");
+  - at Alta, to Apr 30 2027, that average has the Weather Service in, and so does the morning after it, averaged with NBM (three_way.py header, ALTA);
   - the most likely (start()) and range (spread()) to start the row from, in whole inches, and the row's snow_from and snow_to.
 The rule: playbook/model-trust.md, "The rest of a falling storm"; the test behind it: research/backtest.md, "What is left of a falling storm".
 REFUSED, with the reason and no start: the live page can't be read or is over save_update.PAGE_HOURS old, its NBM run is over owed.NBM_MAX_H old, or it does not
@@ -43,10 +44,10 @@ def whole(x):
     return math.floor(round(x, 6) + 0.5)
 
 
-def start(nbm, average):
+def start(nbm, average, second=None):
     """The starting most likely for the mornings left, in inches: the newest NBM run's own amount, neither our call less the reports nor leaned by how the storm
-    has run (the rule and its test: top of this file). nbm: [inches] per morning left; average: three_way.py's for the first of them, or None."""
-    return (nbm[0] if average is None else average) + sum(nbm[1:])
+    has run (the rule and its test: top of this file). nbm: [inches] per morning left; average: three_way.py's for the first of them, or None. second: Alta's start for the one after (three_way.py header, ALTA), or None."""
+    return (nbm[0] if average is None else average) + sum(nbm[1:] if second is None or len(nbm) < 2 else [second, *nbm[2:]])
 
 
 def spread(ml):
@@ -138,7 +139,10 @@ def report(storms, page, why, averages, no_average):
         avg = averages.get((c, a))
         if c in tw.SITES:
             out.append(f"  Tomorrow's report starts from three_way.py's average, {inch(avg)}, not from NBM" if avg is not None else f"  NO AVERAGE for tomorrow's report ({no_average}): NBM stands in for it")
-        ml = start(nbm, avg)
+        second = averages.get((c, a + dt.timedelta(1))) if a < b else None
+        if second is not None:
+            out.append(f"  The {owed.label(a + dt.timedelta(1))} report starts from {inch(second)}, NBM averaged with the Weather Service, not from NBM")
+        ml = start(nbm, avg, second)
         out += [f"  START, most likely for the mornings left: {whole(ml)}\" ({inch(ml)} before rounding)", "  Range to start from: {}-{}\"".format(*spread(ml))
                 + (". The top may come in: past storms seldom reached it at A-Basin and Copper" if c in COLORADO else ""), row, ""]
     return "\n".join(out).rstrip() if storms else "No storm of ours is falling with mornings left. No such row is owed."
@@ -148,6 +152,7 @@ def main(argv=None, now=None, root=su.ROOT):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--page", type=pathlib.Path)
     ap.add_argument("--runs", type=pathlib.Path)
+    ap.add_argument("--flow", type=pathlib.Path)
     ap.add_argument("--now")
     a = ap.parse_args(argv)
     now = ad.when(a.now) if a.now else now or dt.datetime.now(dt.timezone.utc)
@@ -165,7 +170,11 @@ def main(argv=None, now=None, root=su.ROOT):
             try:
                 if not a.runs:
                     tw.fetch([now.date() - dt.timedelta(1), now.date()], pathlib.Path(tmp) / "runs")
-                averages = {(x["site"], x["day"]): x["average"] for x in tw.build(tw.ROOT, a.runs or pathlib.Path(tmp) / "runs", now) if x["average"] is not None}
+                xs = tw.build(tw.ROOT, a.runs or pathlib.Path(tmp) / "runs", now)
+                if any(s["site"] == tw.ALTA for s in storms):
+                    tw.with_nws(xs, *tw.flow_data(now, a.flow), now)
+                averages = {(x["site"], x["day"]): x["average"] if x.get("start") is None else x["start"] for x in xs if x["average"] is not None}
+                averages |= {(x["site"], x["after"]["day"]): x["after"]["start"] for x in xs if x.get("after") and x["after"]["start"] is not None}
             except (OSError, ValueError) as e:
                 no_average = str(e)
     text = report(storms, page, why, averages, no_average)
