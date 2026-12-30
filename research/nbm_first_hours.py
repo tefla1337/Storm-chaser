@@ -54,7 +54,7 @@ def old_winter(old, w, codes):
 
 
 def fall_files(new, chain):
-    return sorted(p for p in new.glob("*/blend/asnow1h/*z/*.csv") if p.stem.count("-") == 1 and (p.parts[-5] == "chain") == chain)
+    return sorted(p for p in new.glob("*/blend/asnow1h/*z/*.csv") if p.stem.count("-") == 1 and p.parts[-5].startswith("chain") == chain)
 
 
 # ---------- test 1 ----------
