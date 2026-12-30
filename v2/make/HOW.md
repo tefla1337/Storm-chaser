@@ -27,8 +27,19 @@ nothing personal, no scores that are set for a later date.
 | 319 forecasts | rows of `live/forecasts.csv` |
 | Other providers | their public pages, linked on `#how-others`, read Dec 28 and 29 2026 |
 
-**Pictures** (`assets/how-*.webp`): crops of our own maps, before and after, from the map work of Dec 26 to 28 2026. The four phone screens
-(`how-app-*`) come from `howshots.js` in this folder; take them again when the look changes.
+**Pictures** (`assets/how-*.webp`): crops of our own maps, before and after, from the map work of Dec 26 to 28 2026. The four screens of the app
+(`how-app-*`, on a computer since Dec 30: Aybars finds the phone look not ready to show) come from `howshots.js` in this folder, and the nine chapter pictures
+(`how-ch-*`, each one on its chapter's own subject) from `howchapters.js`; take them again when the look changes. Home is shot from its story down, because the calls above it are one person's plans.
+
+## The fourth round (Dec 30 2026)
+
+| On the page | Source |
+|---|---|
+| European 70%, American 30% in Colorado; 3% and 10% | `playbook/model-trust.md`, "Colorado's start"; `research/PLAN.md` §94 (`m25`) |
+| Colorado's ranges from past storms: 5 to 19", 2 to 7" | `python3 pipeline/band_score.py --range 12 4 --at STORM 2` and `--range 3 1 --at CABTP 1` (`m26`) |
+| The Weather Service in Alta's start, 3.67" to 3.44" | `model-trust.md`, "Alta: the Weather Service in the start"; §97 (`m27`) |
+| The seven chutes in Snowbird's Cirque, 20 feet | `local.json` on `storm-maps`; the video it names |
+| The rings on the bush jump pictures | `howscan/copper/pose.py`, the seven landmarks and where they sit in the video at 0:14 |
 
 ## The workings and the second round (Dec 29 2026)
 
@@ -54,4 +65,4 @@ nothing personal, no scores that are set for a later date.
 | The bush jump at Copper | `howscan/copper/` |
 | Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
 
-**Not on these pages:** anyone's name but the public forecasters', trip plans, the helmet video's picture (link only).
+**Not on these pages:** anyone's name but the public forecasters', trip plans, any video's picture (a link, or YouTube's own player).

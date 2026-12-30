@@ -248,7 +248,7 @@ const HOWDRAW = (() => {
   });
 
   /* ---- before and after: a slider that works by touch, mouse and arrow keys ---- */
-  const wipe = (a, b, la, lb, alt, w = 1200, h = 800) => `<div class="h-wipe" style="--at:50%;aspect-ratio:${w}/${h}"><img src="assets/how-${a}.webp" alt="${u(alt)}: ${u(la)}" loading="lazy" draggable="false"><img class="b" src="assets/how-${b}.webp" alt="${u(alt)}: ${u(lb)}" loading="lazy"><i></i><b>${la}</b><b class="r">${lb}</b><input type="range" min="0" max="100" value="50" aria-label="Slide between ${u(la)} and ${u(lb)}"></div>`;
+  const wipe = (a, b, la, lb, alt, w = 1200, h = 800, spots) => `<div class="h-wipe" style="--at:50%;aspect-ratio:${w}/${h}"><img src="assets/how-${a}.webp" alt="${u(alt)}: ${u(la)}" loading="lazy" draggable="false"><img class="b" src="assets/how-${b}.webp" alt="${u(alt)}: ${u(lb)}" loading="lazy">${spots ? `<ol aria-hidden="true">${spots.map(([x, y], i) => `<li style="left:${x}%;top:${y}%">${i + 1}</li>`).join("")}</ol>` : ""}<i></i><b>${la}</b><b class="r">${lb}</b><input type="range" min="0" max="100" value="50" aria-label="Slide between ${u(la)} and ${u(lb)}"></div>${spots ? `<p class="h-names">${spots.map(([, , t], i) => `<span><i>${i + 1}</i>${t}</span>`).join("")}</p>` : ""}`;
   document.addEventListener("input", (e) => {
     if (e.target.closest(".h-wipe")) e.target.parentElement.style.setProperty("--at", `${e.target.value}%`);
     if (e.target.closest(".h-odds")) odds(e.target.closest(".h-odds"), e.target);
@@ -278,8 +278,8 @@ const HOWDRAW = (() => {
   /* several pictures of one place, one at a time */
   const pick = (list, alt) => `<div class="h-pick"><div class="chips">${list.map(([, t], i) => `<button class="chip" data-hpick="${i}" aria-pressed="${!i}">${t}</button>`).join("")}</div>${list.map(([f, t], i) => `<img src="assets/how-${f}.webp" alt="${u(alt)}, ${u(t)}" data-hshow="${i}" loading="lazy" ${i ? "hidden" : ""}>`).join("")}</div>`;
 
-  /* ---- rows on one axis. rows: [name, small words, marks]; marks: {v} a bar from 0, {lo, hi} a span, {dot}; c a color, t the words at its end ---- */
-  function rows(list, max, step, unit, { from = 0, line = null } = {}) {
+  /* ---- rows on one axis. rows: [name, small words, marks]; marks: {v} a bar from 0, {lo, hi} a span, {dot}; c a color, t the words at its end; x says what the axis counts, centered under its numbers ---- */
+  function rows(list, max, step, unit, { from = 0, line = null, x = "" } = {}) {
     const p = (v) => `${(100 * (v - from)) / (max - from)}%`,
       ticks = Array.from({ length: Math.round((max - from) / step) + 1 }, (_, i) => from + i * step),
       f = (v) => `${+v.toFixed(2)}${unit}`;
@@ -292,7 +292,7 @@ const HOWDRAW = (() => {
           return `<i class="span" style="left:${p(m.lo)};width:${(100 * (m.hi - m.lo)) / (max - from)}%;--k:${m.c}" ${tip}></i>${m.t ? `<span class="end" style="left:${p(m.hi)}">${m.t}</span>` : ""}`;
         })
         .join("")}</div></div>`)
-      .join("")}<div class="h-row h-ax"><div class="h-name"></div><div class="h-plot">${ticks.map((t) => `<em style="left:${p(t)}">${f(t)}</em>`).join("")}${line ? `<em class="lab" style="left:${p(line[0])}">${line[1]}</em>` : ""}</div></div></div>`;
+      .join("")}<div class="h-row h-ax"><div class="h-name"></div><div class="h-plot">${ticks.map((t) => `<em style="left:${p(t)}">${f(t)}</em>`).join("")}${line ? `<em class="lab" style="left:${p(line[0])}">${line[1]}</em>` : ""}${x ? `<p class="x">${x}</p>` : ""}</div></div></div>`;
   }
 
   /* ---- squares to count ---- */
@@ -316,7 +316,7 @@ const HOWDRAW = (() => {
       ends.forEach((e, i) => (e.ty = Math.max(e.y, i ? ends[i - 1].ty + 19 : 0)));
       el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${u(series.map(([n, , v]) => `${n}: ${v.join(", ")}`).join(". "))}">${Array.from({ length: Math.round((hi - lo) / by) + 1 }, (_, i) => lo + i * by)
         .map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${L - 8}" y="${Y(v) + 5}" text-anchor="end">${v}${unit}</text>`)
-        .join("")}${steps.map((s, i) => (tight && i % 2 ? "" : `<text x="${X(i)}" y="${h - B + 21}" text-anchor="middle">${s}</text>`)).join("")}<text x="${L}" y="${h - 7}" class="axt">${x}</text>${series
+        .join("")}${steps.map((s, i) => (tight && i % 2 ? "" : `<text x="${X(i)}" y="${h - B + 21}" text-anchor="middle">${s}</text>`)).join("")}<text x="${(L + W - R) / 2}" y="${h - 7}" text-anchor="middle" class="axt">${x}</text>${series
         .map(([, c, v, solid]) => `<path d="M${v.map((y, i) => `${X(i)} ${Y(y)}`).join("L")}" fill="none" stroke="${c}" stroke-width="${solid ? 4 : 2.5}" ${solid ? "" : 'stroke-dasharray="7 5"'} stroke-linejoin="round" stroke-linecap="round"/>${solid ? v.map((y, i) => `<circle cx="${X(i)}" cy="${Y(y)}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="2"/>`).join("") : ""}`)
         .join("")}${tight ? "" : ends.map((e) => `<text x="${W - R + 12}" y="${e.ty + 5}" class="nm"><tspan fill="${e.c}">●</tspan> ${e.n}</text>`).join("")}${steps
         .map((s, i) => `<rect x="${X(i) - (W - L - R) / steps.length / 2}" y="0" width="${(W - L - R) / steps.length}" height="${h}" fill="transparent" data-tip="${esc(`<b>${s} ${x.replace(/^.*?,\s*/, "")}</b>${series.map(([n, , v]) => `${n}: ${v[i]}${unit}`).join("<br>")}`)}"/>`)
@@ -394,7 +394,7 @@ const HOWDRAW = (() => {
           show = d !== last && !(W < 520 && last && i && X(i) - (draw.at || 0) < 48);
         if (show) (last = d), (draw.at = X(i));
         return `<rect x="${X(i) - bw / 2}" width="${bw}" y="${Y(k.hi)}" height="${Math.max(3, Y(k.lo) - Y(k.hi))}" rx="4" fill="var(--soft)"/><rect x="${X(i) - bw / 2}" width="${bw}" y="${Y(k.ml) - 1.5}" height="3" fill="var(--ink)"/><circle cx="${X(i)}" cy="${Y(x.got)}" r="${Math.min(7, bw / 2.4)}" fill="#6fb6ea" stroke="var(--bg)" stroke-width="2"/>${show ? `<text x="${X(i) - bw / 2}" y="${H - B + 22}">${d}</text>` : ""}<rect x="${X(i) - s / 2}" width="${s}" y="0" height="${H - B}" fill="transparent" data-tip="${esc(`<b>${esc(graded(x.site))}, ${days2(x.first, x.last)}</b>Said ${g(k.ml)}", range ${g(k.lo)} to ${g(k.hi)}"<br>Fell ${g(x.got)}"${k.nbm != null ? `<br>NBM said ${g(Math.round(k.nbm))}"${k.far ? ", read a few miles off" : ""}` : ""}`)}"/>`;
-      }).join("")}<text x="${L}" y="${H - 14}" class="axt">First morning the snow was reported</text></svg>`;
+      }).join("")}<text x="${(L + W) / 2}" y="${H - 27}" text-anchor="middle" class="axt">First morning the snow was reported</text></svg>`;
     };
     paint(at, draw);
     return `<div class="h-lines" id="${at}"></div>${key([["var(--soft)", "Our range"], ["var(--ink)", "Our number", "bar"], ["#6fb6ea", "What fell", "round"]])}`;

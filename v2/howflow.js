@@ -33,7 +33,7 @@ const HOWFLOWS = (() => {
         ["What we do with it", [
           ["idea", "Something looks off", "a miss, or a hunch", "Usually it's the same miss for the third time at the same mountain. Sometimes it's something skiers have always said."],
           ["test", "Test it on past winters", "rules written first", "The test, the winters and the passing mark are written down and reviewed before anybody opens the results."],
-          ["rule", "Change the method", "m23 today", "If it holds up it goes in, and the version number goes up, so old forecasts aren't graded as if they'd known.", "out"],
+          ["rule", "Change the method", "m27 today", "If it holds up it goes in, and the version number goes up, so old forecasts aren't graded as if they'd known.", "out"],
         ]],
       ],
       ["global>watch", "short>watch", "nbm>watch", "people>setup", "ground>lanes", "watch>lanes", "lanes>setup", "lanes>num", "setup>num", "num>ski", "ski>call", "num>map", "num>log", "ground>score", "log>score", "score>idea", "archive>test", "idea>test", "test>rule:holds up", "rule>num"],
@@ -54,8 +54,8 @@ const HOWFLOWS = (() => {
         ]],
         ["Where the number starts", [
           ["left", "Newest NBM, mornings left", "rest_of_storm.py", "119 storms: off by 3.5\" this way, and by 5.5\" when we took our call less what fell. Even when a storm had already reached its number, another 6.1\" came on average."],
-          ["three", "Average of three", "NBM + HRRR + Utah's RRFS chart, same run", "A plain average, no weights, for the next report at Alta, Jackson, Steamboat, A-Basin and Copper. Closer than NBM alone in 24 storms and farther in 5. The other mountains start from NBM."],
-          ["mid", "Middle of two ensembles", "ECMWF 51 members, GEFS 31", "Read off the Utah Snow Ensemble's chart, which draws both at the stake's height. We take the middle whether they agree or not. GEFS alone did worse than the middle in 88 storms where they split, and ECMWF alone was about even with it."],
+          ["three", "Average of three, four at Alta", "NBM + HRRR + Utah's RRFS chart, same run", "A plain average, no weights, for the next report at Alta, Jackson, Steamboat, A-Basin and Copper. Closer than NBM alone in 24 storms and farther in 5. Alta's has had the Weather Service grid in it too since December 30: on 246 past storm mornings, without the RRFS, adding it took the average miss from 3.67\" to 3.44\". The morning after that starts from NBM and that grid. The other mountains start from NBM."],
+          ["mid", "Middle of two ensembles", "ECMWF 51 members, GEFS 31, 70/30 in Colorado", "Read off the Utah Snow Ensemble's chart, which draws both at the stake's height. We take the middle whether they agree or not, except in Colorado, where the European counts for 70% since December 30. GEFS alone did worse than the middle in 88 storms where they split, and ECMWF alone was about even with it."],
           ["chart", "The 15-day chart's middle", "Alta, Nov 18 to Apr 10", "Our own read of the same two ensembles, with the water raised to Alta's gauge and the snow ratio bent to match Alta's stake. Used when its middle is 5\" or more. For totals that begin January 4 or later."],
           ["tenth", "Utah's middle plus a tenth", "Jan 1 to Apr 10", "In a warm storm Alta goes back to Utah's chart. From January on, 65% of reports beat its middle, so it gets a tenth on top. The two months were picked after looking, and we wrote that down."],
           ["half", "Count half that morning", "Winter Park, 3 to 8 days out", "The ensembles' number for that one morning gets cut in half and the rest of the storm is left alone. NBM and what forecasters say are never cut."],
@@ -63,11 +63,11 @@ const HOWFLOWS = (() => {
         ]],
         ["Argue with it", [
           ["move", "A named reason to move it", "rule card, gauge, newer run, forecaster", "For example: 700 mb wind from 280 to 340 degrees and −10 C or colder at Alta, where NBM has run low. \"The Euro is higher\" isn't a reason, since the Euro is already in there."],
-          ["range", "Set the range", "band_score.py --range", "From 4 to 9 days out the width comes from past winters. A 12\" call starts at 4 to 24\" four days ahead and 3 to 28\" a week ahead. Closer in, it's a judgment call."],
+          ["range", "Set the range", "band_score.py --range", "From 4 to 9 days out the width comes from past winters. A 12\" call starts at 4 to 24\" four days ahead and 3 to 28\" a week ahead. In Colorado it comes from what storms with a number like it actually brought, so the same 12\" at Steamboat starts at 5 to 19\". Closer in it's a judgment call, except tomorrow's number in Colorado: 3\" at Copper starts at 2 to 7\"."],
         ]],
         ["Out it goes", [
           ["odds", "Likely band and odds", "lognormal, 5% steps", "Worked out from the three numbers by formula. Nobody gets to nudge them.", "out"],
-          ["log", "Logged", "ml, lo, hi, m23, time", "Before the storm, next to the models' numbers for the same mornings. It can't be edited afterward, only added to.", "store"],
+          ["log", "Logged", "ml, lo, hi, m27, time", "Before the storm, next to the models' numbers for the same mornings. It can't be edited afterward, only added to.", "store"],
         ]],
       ],
       ["storm>when", "east>half:yes", "when>fall:started", "when>three:tomorrow", "when>mid:2 to 9 days", "when>warm:Alta", "when>word:10+ days", "fall>left:yes", "warm>chart:no", "warm>tenth:yes", "left>move", "three>move", "mid>move", "chart>move", "tenth>move", "half>move", "move>range", "range>odds", "range>log"],

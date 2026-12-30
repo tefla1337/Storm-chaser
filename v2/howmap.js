@@ -203,10 +203,19 @@ const HOWMAP = (() => {
   <div class="h-mcards">${STEPS.map((s, i) => `<section class="h-mcard${i ? "" : " open"}" data-n="${i}"><h3><button type="button" class="x-tab" data-step="${i}" aria-expanded="${!i}"><b>${s.name}</b><span>${s.gist}</span></button></h3><div class="h-mroom"><div><div class="h-min">${s.html}${STEPS[i + 1] ? `<button type="button" class="x-onward" data-step="${i + 1}">Next: <b>${STEPS[i + 1].name}</b></button>` : ""}</div></div></div></section>`).join("")}</div></section>`;
 
   /* the harder one, further down the page: thin scan, no rock, only a video to go by */
+  /* what we marked in the video at 0:14, in its 1193 x 672 picture: x, y, name, and where the name goes */
+  const SAME = [[385, 98, "Station roof", "l"], [580, 95], [574, 146, "Sierra lift", "r"], [567, 175], [551, 154], [485, 172, "Edge of the woods", "l"], [945, 300, "Big trees", "t"]],
+    marks = (bush) => `<div class="h-marks" aria-hidden="true">${[...SAME, [...bush, "The bush", "r"]].map(([x, y, t, k]) => `<i style="left:${((x / 1193) * 100).toFixed(2)}%;top:${((y / 672) * 100).toFixed(2)}%">${t ? `<b class="${k}">${t}</b>` : ""}</i>`).join("")}</div>`,
+    CLIP = "https://www.youtube.com/watch?v=qv0Pi2u4OUI&t=14s",
+    sketch = `<svg viewBox="0 0 1193 672" preserveAspectRatio="none" aria-hidden="true"><path fill="#41536a" d="M0 0H1193V672H0z"/><path fill="#33465a" d="M330 92L470 60L640 20L780 0H1193V200H330z"/><path fill="#8fa1b5" d="M0 118L170 108L420 160L600 178L760 230L1193 330V672H0z"/><path fill="#1d2f2c" d="M0 66L150 84L330 98L480 150L485 176L330 160L150 148L0 142zM596 122L760 70L1193 30V330L1000 318L905 290L920 240L820 240L690 200L600 168z"/><path fill="#6d4a35" d="M362 88h46v16h-46z"/><path fill="none" stroke="#1d110b" stroke-width="3" d="M300 0L567 158L574 134L580 92M567 158V182M574 134V152"/></svg>`,
+    look = () => `<div class="h-look"><figure class="h-fig"><figcaption><h4>The helmet video, at 0:14</h4></figcaption><div class="h-pic" data-clip>${sketch}${marks([800, 490])}<button type="button" class="x-onward" data-hclip>${ICON}<span>Play it from here</span></button></div><p class="small">A sketch of what we marked, until you press play. The video is ${out(CLIP, "gusbatcho's on YouTube")}.</p></figure>
+    <figure class="h-fig"><figcaption><h4>Our map, from the same spot</h4></figcaption><div class="h-pic"><img src="assets/how-bush-eye.webp" alt="Our map of Sierra at Copper from the helmet camera's spot: the station roof, the lift, and the woods all fall in the rings marked in the video" width="1600" height="901" loading="lazy">${marks([630, 357])}</div><p class="small">The live map, bent to the camera's wide lens. The rings are where the video has them. Only the bush's is moved: we stood 9 feet further back up the hill to get it in, because with this much snow only its top sticks out.</p></figure></div>`;
   const copper = () => `<section class="band panel h-cop" id="h-copper"><h2>A harder one: the bush jump at Copper</h2><p class="sub">Copper's scan is ten years old and has 2 to 3 pulses per square meter, against 9 to 22 at Alta and 32 to 44 at Jackson. This one started with the video, not the laser.</p>
+  ${look()}
   <div class="h-two h-even"><div><p>There's a jump on Sierra people call the bush jump, because from the chair it looks like a bush covered in snow. It's on no trail map. We had one ${out("https://www.youtube.com/watch?v=qv0Pi2u4OUI&t=14s", "29-second helmet video")} and a tip that it's "slightly off to the side" of Sierra.</p><p>So we worked out where the helmet was. Stop the video at 0:14 and mark what can't move: two lift towers, the bottom station, a roof, the edge of the woods on the left, a clump of trees and the big ones on the right. Then stand a pretend skier at every spot on the slope, aim the camera as well as it can be aimed, and measure how far off those seven things land.</p>${heat()}<p>Our first guess was the bushes a bit lower down, and they don't work. From there the big trees would already be behind you.</p></div>
   <div><p>Then we looked at what the laser had there. Thirteen hits. No rock, no lip, one bush just under 7 feet tall on an even slope of about 36 degrees.</p>${cut()}<p>It also explains why it takes a while to fill in. On a usual February 1 our snow is 32 inches deep there, less than half the bush.</p><p>We don't draw a cliff where there isn't one, so it's on the map as a jump with a note that it's snow on a bush.</p></div></div>
-  ${more("The workings", `<p>Seven unknowns per spot (eye height, heading, tilt, roll, lens length, and how much of a fisheye it is), solved by least squares with a soft loss, each landmark weighted by how sharply it can be read: 4 pixels for a tower, 22 for the edge of the big trees. Prior: eyes 2.2 m over the snow, give or take 0.7. Best: 1322, 3790 in map meters, cost 9.5. Standing at the lower bushes it's 38. Two solves done separately landed 23 feet apart. Call the jump itself good to 12 feet or so.</p><p>Hits within 2 m of 1326.6, 3794 and more than half a meter off a plane fitted to the ground around it: 13, all from one pass, 0.9 to 2.1 m up, 11 of them single returns. In a scan this thin, three bushes in four that size leave no trace, so finding this one took some luck.</p><p>And one we can't place: there's a motorcycle jump somewhere in Upper Enchanted Forest that we've watched five videos for. It stays off.</p>`)}</section>`;
+  <figure class="h-fig h-where"><figcaption><h4>Where that is on the map</h4></figcaption><div class="h-pic"><div><img src="assets/how-bush-map.webp" alt="Our map of the slope under Sierra at Copper, with the bush jump marked just left of the lift line as you look up" width="1600" height="633" loading="lazy"><div class="h-mlabels" aria-hidden="true"><span class="spot" style="left:49.8%;top:38.5%"><b>Bush jump</b></span><span class="lift" style="left:74%;top:41.1%"><b>Sierra</b></span></div></div></div><p class="small">Looking back up the hill from about 110 yards below. There are bigger trees all around it, and it's the little one that matters.</p></figure>
+  ${more("The workings", `<p>Seven unknowns per spot (eye height, heading, tilt, roll, lens length, and how much of a fisheye it is), solved by least squares with a soft loss, each landmark weighted by how sharply it can be read: 4 pixels for a tower, 22 for the edge of the big trees. Prior: eyes 2.2 m over the snow, give or take 0.7. Best: 1322, 3790 in map meters, cost 9.5. Standing at the lower bushes it's 38. Two solves done separately landed 23 feet apart. Call the jump itself good to 12 feet or so. Our picture beside the video is from 1324.5, 3796.5, the solve that has the bush in front of the camera, at a cost of 12.9.</p><p>Hits within 2 m of 1326.6, 3794 and more than half a meter off a plane fitted to the ground around it: 13, all from one pass, 0.9 to 2.1 m up, 11 of them single returns. In a scan this thin, three bushes in four that size leave no trace, so finding this one took some luck.</p><p>And one we can't place: there's a motorcycle jump somewhere in Upper Enchanted Forest that we've watched five videos for. It stays off.</p>`)}</section>`;
 
   /* names on: an orange diamond for a jump, a black one for a black run, as the live map has them */
   const PINS = { "map-now": [[0.489, 0.504, "Diving Board", "spot"], [0.283, 0.148, "Piney Glade", "spot run"]] };
@@ -470,5 +479,26 @@ const HOWMAP = (() => {
     lay(STEPS[0].shot);
     new IntersectionObserver((x, o) => x.some((q) => q.isIntersecting) && (o.disconnect(), wake()), { rootMargin: "200px" }).observe(b);
   }
+  /* the helmet video plays in YouTube's own player, and only once it's asked for; where a page isn't let load one (or there's no signal) it opens on YouTube */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hclip]");
+    if (!b) return;
+    const box = b.closest("[data-clip]"),
+      was = box.innerHTML,
+      f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/qv0Pi2u4OUI?start=14&autoplay=1&playsinline=1&rel=0";
+    f.title = "Helmet video of the bush jump at Copper, from 0:14";
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    const back = () => {
+      box.innerHTML = was;
+      box.querySelector("[data-hclip]").outerHTML = `<a class="x-onward" href="${CLIP}" target="_blank" rel="noopener">${ICON}<span>Open it on YouTube</span></a>`;
+    };
+    if (!navigator.onLine) return back();
+    document.addEventListener("securitypolicyviolation", (v) => /youtube/.test(v.blockedURI) && f.isConnected && back(), { once: true });
+    box.replaceChildren(f);
+  });
+
   return { html: () => (queueMicrotask(arrive), html()), copper, more, step, STEPS };
 })();
