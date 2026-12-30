@@ -1,0 +1,156 @@
+FXUS65 KSLC 301918
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1218 PM MST Wed Dec 30 2026
+
+.KEY MESSAGES...
+
+- Southerly wind gusts to around 50 mph are expected across
+  western Utah valleys into Wednesday evening, resulting in strong
+  cross wind potential along east-west oriented routes such as
+  I-80. Localized gusts in excess of 60 mph will be possible in
+  favored areas.
+
+- Valley rain and mountain snow coverage increases across the
+  region, especially northern Utah, into Friday morning. Snow
+  levels generally will be around 5500 to 7000 feet. Around 6 to
+  16 inches of mountain snow is expected at northern mountains as
+  well as the Brian Head area terrain.
+
+- Broad system migrates inland later Friday into the. Another
+  round of fairly substantial mountain snow is expected during
+  this time. weekend, bringing another period of widespread
+  precipitation. Snow levels drop below 5000 feet by late
+  Saturday.
+
+&&
+
+.DISCUSSION...A strong atmospheric river (AR) penetrating inland off 
+the Pacific Coast will impact the region over the next several 
+days. Initially, moisture and a wave embedded within associated 
+flow will push through into around Friday morning or so bringing 
+increasing valley rain and mountain snow. A relative lull briefly 
+follows through midday before the broader trough associated with 
+the AR begins to shift inland. This will bring another period of 
+widespread valley rain and mountain snow, with snow levels finally
+dropping below 5000 feet or so by late Saturday. These two waves 
+will bring substantial mountain snow accumulation. A trailing wave
+then may bring another period of lighter snow to northern Utah 
+Sunday evening into Monday.
+
+Winds are already increasing today as the deep layer 
+southwesterly flow strengthens over the region. Widespread gusts 
+of 30 to 45 mph are expected for most western to central Utah 
+valleys. Periods of gusts in excess of 50 mph will be possible 
+especially for areas of Utah's West Desert region northward 
+through the Tooele Valley. Additionally, favored locations such as
+the areas just north of the Oquirrh and Stansbury mountains, will
+see better odds at localized gusts in excess of 60 mph. These 
+winds will result in a strong crosswind component on east-west 
+oriented routes such as I-80. A Wind Advisory is in effect for 
+these areas into Wednesday evening. While still a bit gusty 
+Thursday, winds will trend downward, and not planning on extending
+the Wind Advisory at this time.
+
+Precipitation is also already starting to increase in coverage 
+across northern Utah as the AR's moisture increases. An embedded 
+wave within the strong jet flow will gradually shift through the 
+Intermountain West into early Friday. Given the more mild nature 
+of the AR, snow levels will tend to fluctuate around the 5500 to 
+7000 feet range, supporting valley rain and accumulating mountain 
+snow. One area of noted uncertainty is if any cold air pools 
+remain in some higher elevation mountain valleys, such as the 
+Ogden Valley, as that could pull snow levels down locally. In 
+general, forecast maintains around 6 to 16 inches of mountain snow
+for the northern Utah mountains and Brian Head area mountains. 
+That said, models continue to differ in placement of an associated
+frontal boundary, with potential stall locations ranging from 
+near the UT/NV/ID border, to as far south as Salt Lake County. 
+Where exactly this feature does end up stalling out will likely 
+see locally higher totals as well, and will be something to watch.
+For now, maintaining the Winter Weather Advisories, but if 
+confidence in frontal placement increases, may need to consider 
+upgrading.
+
+After a brief lull for part of Friday, the broad trough 
+associated with the AR will start shifting inland, bringing 
+another round of widespread precipitation late Friday into early 
+Sunday. While precipitation coverage overall will be widespread, 
+the best moisture looks to favor south to southwest Utah, and 
+especially the southern Utah mountains. Initially, snow levels 
+will remain around 5500 to 7000 feet. Late Saturday into the 
+overnight hours, enough cold air with the trough moves in to allow
+snow levels drop to valley floors (excluding lower Washington 
+County). Total water amounts sit around 0.75" to 1.50" for 
+northern mountains, 0.30" to 0.70" for central mountains, and 
+1.50" to 2.50" for southern mountains. Corresponding snow amounts 
+are around 6" to 16" for northern mountains, 4" to 9" for central 
+mountains, and 10" to 20" for southern mountains with locally up 
+to around 28" in the Brian Head area terrain. While these numbers 
+will likely fluctuate a bit in coming forecasts, currently would 
+anticipate the need for widespread Winter Weather Advisories for 
+the central and northern Mountains, and more likely a Winter Storm
+Watch/Warning for the southern Mountains.
+
+Another brief lull looks to occur during the day Sunday, with 
+another quick moving trailing wave then rippling through near the 
+UT/ID border late Sunday evening into early Monday. Moisture with 
+this system looks far less robust, with corresponding water/snow 
+amounts also much more modest. Snow levels do appear to remain low
+enough to bring some light snow accumulation to some northern 
+Utah valleys. Depending on timing (or if it trends wetter), this 
+could bring some minor impacts to the Monday morning commute. 
+Something to watch. Otherwise, central to northern mountain snow 
+of around 2" to 5" appears a reasonable range for now.
+
+Thereafter into the upcoming week, general model consensus is 
+drier zonal flow to maybe slight ridging by midweek. This would 
+support seasonal temperatures, maybe rising to a bit above 
+depending on if the ridge does develop and how strong it is, but 
+confidence is low at this time.
+
+&&
+
+.AVIATION...
+
+KSLC...VFR conditions are expected to prevail through most of the 
+TAF period, with gusty southerly winds and lower CIGs around 4-6kft 
+AGL. Precipitation associated with the upcoming storm system is 
+expected to move into the area between 12Z and 14Z tomorrow, 
+bringing lower ceilings around 2-5kft AGL, local mountain 
+obscurations, and potential MVFR conditions. Southerly are expected 
+to persist but may vary at times due to the passage of precipitation.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions are expected to 
+prevail across the southern two-thirds of the forecast area through 
+the TAF period, with the northern third of the area expected to see 
+an area of light precipitation move into the area, with a 30-60% 
+chance of producing light rain on the northern Wasatch Front, light 
+rain/snow mix in the Cache, and light snow in southwest Wyoming/ 
+Wasatch Back. Precipitation is expected to spread across the 
+northern terminals between 09Z and 12Z tomorrow, primarily as rain 
+at lower elevations and snow at higher elevation. Periods of MVFR to 
+IFR conditions are possible, along with lower CIGS and mountain 
+obscurations. South winds are expected to remain gusty through the 
+TAF period, with peak speeds ranging from 20-30kts areawide.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory until 9 PM MST this evening for UTZ101-102-115-122.
+
+     Winter Weather Advisory from 8 PM this evening to 5 AM MST 
+     Friday for UTZ110>112.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Warthen
+AVIATION...Tekoe
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
