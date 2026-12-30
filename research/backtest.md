@@ -6658,7 +6658,7 @@ Rules and code were reviewed on another model, mended and committed before the o
 Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it needs the private reports.
 
 ## NBM's first hours at our mountains (PLAN §101; Dec 30 2026)
-**For Aybars: NBM doesn't have HRRR's fault. Its first six hours hold 94% of the snow its earlier run had for the same hours, where HRRR's hold about 75% of the water.** Tomorrow's number on our NBM page did sink a little through the day this fall, 6" in the morning becoming about 5.5" by evening, but on a handful of storms that could be the storms themselves. Nothing changes.
+**For Aybars: NBM doesn't have HRRR's fault. Its first six hours hold 94% of the snow its earlier run had for the same hours, where HRRR's hold about 75% of the water.** Tomorrow's number on our NBM page did sink a little through the day this fall, by about 9% from morning to evening, but on so few storms that the truth could be 21% less or 6% more. Nothing changes.
 Rules and code were reviewed on another model and mended, then read once on the rules of commit 7dec925. In brackets: 95%.
 
 **How our page is put together (checked, not known here before).** Every hour of the day already past is the first hour of the NBM run that began as it did. By 7 pm that is 12 of tomorrow's 24 hours, by 11:30 pm 18.
@@ -6686,13 +6686,13 @@ The old NBM was level in Colorado in all four winters (1.01 to 1.02). The new on
 | Alta | 0.95 (0.86 to 1.01) | 0.96 (0.86 to 1.06) | 0.94 (0.85 to 1.08): Unclear | 0.90 (0.82 to 1.04) | 0.92 (0.87 to 1.01) |
 | Jackson | 0.95 (0.91 to 0.99) | 0.95 (0.91 to 1.00) | 0.90 (0.82 to 0.98): Pulled down | 0.85 (0.74 to 0.99) | 0.98 (0.91 to 1.04) |
 
-- The evening page over the same page with no first hours in it: 0.94 (0.88 to 0.99) in Colorado, so about two thirds of the sag would be the first hours. Without the snowiest ten days that no longer shows (0.95, 0.86 to 1.01).
+- **Is it the first hours?** By the marks they carry it: the evening page over the same page with no first hours in it is 0.94 (0.88 to 0.99) in Colorado, about two thirds of the sag, and the late page 0.89 (0.81 to 0.95, the reviewer's sum). A lead only: without the snowiest ten days the evening page still reads 0.91 (0.75 to 1.10), but the tie to the first hours no longer shows (0.95, 0.86 to 1.01).
 - Jackson's "Pulled down" is one of seven places printed beside the one that decides, so it is not a finding.
-- **It is a handful of storms.** Eighteen of the 89 days had an inch a mountain or more. The sag sits in November (Oct 31 to Nov 19: 16.3" a mountain in the morning runs, 11.5" by evening); from Nov 30 to Dec 19 the evening said more, not less.
+- **It is a handful of storms.** Eighteen of the 89 days had an inch a mountain or more. The evening was lower on 14 of those 18 and in six of the eight ten-day spans with snow. The most went in Oct 31 to Nov 19 (16.2" a mountain in the morning runs, 11.5" by evening), then Dec 20 to 29 (9.6" to 7.6"); from Nov 30 to Dec 19 the evening said more.
 
-**3. Beside the reports (a description).** Dec 12 to 29, 46 resort mornings in Colorado with an inch or more: the evening page missed by 1.61" on average, the same page with no first hours by 1.70", the morning run by 1.71". So a mend would not have helped here.
-**A lead, found on the way: NBM the morning before said a little over half of what fell.** 0.57 of the five Colorado reports together (80" of 140" over every morning held), and low at Alta (31" of 58") and Jackson (40" of 59") too. It is 18 mornings and a few storms, at any hour of the day alike, so it is not a first-hours fault. A month at 0.73 was seen on Dec 22. Not a factor to use; read again on a date (`TODO.md`).
+**3. Beside the reports (a description; NBM read at the resorts here, not the passes).** Dec 12 to 29, 46 resort mornings in Colorado with an inch or more: the evening page missed by 1.61" on average, the same page with no first hours by 1.70", the morning run by 1.71". So a mend would not have helped here.
+**A lead, found on the way: NBM the morning before said well under what fell.** 0.57 of the five Colorado reports together (80" of 140" over every morning held). One morning weighs a lot: 0.66 without Dec 15, 0.65 without Steamboat's summit (0.43 on its own; Snowmass 0.83). Low at Alta (31" of 58") and at Jackson (40" of the 50" at Rendezvous Bowl, of 59" on the resort's headline) too. It is 18 mornings and a few storms. The number was as low in the morning as in the evening, so it is not a first-hours fault. The Dec 22 check had 0.73 since November 1. Not a factor to use; read again on a date (`TODO.md`).
 
-**What follows, by the rules:** the fourth line of §101: recorded, closed. No mend is tested. "Unclear" leaves room for a sag of a fifth, so the same script is run once more on the whole winter (`TODO.md`, Apr 30).
+**What follows, by the rules:** the fourth line of §101: recorded, closed. No mend is tested. "Unclear" leaves room for a sag of a fifth, so the same script is run once more on the whole winter (`TODO.md`, Apr 30; added after the read, not one of §101's lines).
 **Limits.** Nine ten-day blocks of one fall, so the ranges are rough. The passes stand in for Copper, A-Basin and Winter Park. What Open-Meteo puts in past hours was checked at Alta alone, on nine wet hours of three days.
 Code: `research/nbm_first_hours.py`. The runs read: the project's files, `mountain-model/nbm-first-hours/`.
