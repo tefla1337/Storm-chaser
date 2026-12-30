@@ -209,7 +209,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .lane i.SKIP { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .passed { list-style: none; margin: 14px 0 0; padding: 0; color: var(--dim); }
 .passed b { color: var(--ink); }
-.chase + .band, .band.trips { border-top: 0; }
+.chase + .band { border-top: 0; }
 
 
 /* ---- on a phone: the map stays in sight under the top edge while the words go by, and each part you press plays on it ---- */
@@ -670,20 +670,6 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 @media (max-width: 700px) { .x-stick .mapkey:has(.x-lkey) { flex-wrap: wrap; row-gap: 2px; } }
 @media (max-width: 350px), (min-width: 1001px) and (max-width: 1250px), (min-width: 701px) and (max-width: 1000px) and (min-height: 501px) and (orientation: landscape) { .summit .turns { gap: 5px; } .summit .turns span { padding-inline: 3px; font-size: 12px; letter-spacing: -.01em; } }
 @media (min-width: 701px) and (max-width: 1000px) and (min-height: 501px) and (orientation: landscape) { .summit .turns span { white-space: normal; line-height: 1.15; } }
-/* Has our number held? */
-.holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: 0 40px; } /* a column a place, as above it */
-.steady { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 6px 26px; margin-top: 12px; }
-.steady figure { margin: 0 0 12px; }
-.steady figcaption { font-size: 16px; margin-bottom: 4px; }
-.steady figcaption b { font-weight: 650; }
-.steady svg { width: 100%; display: block; overflow: visible; }
-.steady path { fill: none; stroke: var(--hot); stroke-width: 2.2; stroke-linejoin: round; }
-.steady line { stroke: var(--line); }
-.steady line.zero, .steady line.tick { stroke: var(--dim); }
-.steady circle { fill: var(--hot); }
-.steady text { font: 700 14px/1 var(--face); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
-.steady text.d { font-weight: 450; font-size: 13px; fill: var(--dim); }
-.steady text.d[text-anchor="end"] { text-anchor: end; }
 /* On a computer the line under a mountain's name stays on the dark side of the picture, and the words under the buttons get the buttons' own ground: both ran over bright snow. */
 @media (min-width: 1001px) and (min-height: 501px) {
   .summit .base { max-width: max(17vw, 210px); }
@@ -717,7 +703,6 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-nocall { margin: 0; font-size: 17px; }
 /* the narrowest phones: a trip's big number above its words, and room for the longest names in the list under a picture */
 @media (max-width: 365px) {
-  .trips .big { flex-wrap: wrap; }
   .summit .others { gap: 6px 10px; }
   .summit .others .spot { gap: 6px; }
   .summit .others .spot b { min-width: 46px; }
