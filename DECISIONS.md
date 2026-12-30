@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- The storm maps' ECMWF snow is shown at Kuchera's ratio, like the Total snow map, no longer Utah's; our calls don't read it (decision card, "Yes, switch it"). → `pipeline/app_bands.py`, `research/PLAN.md` §33 and §39, PR 452
 - Save the University of Utah's HRRR snow forecasts at our mountains, and past ones where they can be had ("Oh yes, we should probably be using these and collecting data"; "if possible to get historic data too we should look into that"). Whether any forecast uses them is open (Claude told Aybars: after the snow density test). → `pipeline/utah_snow_save.py` (Aybars, Dec 29 2026)
 - Test HRRR against RRFS on the rain/snow line now, not after the January 3 review ("Why wouldn't we do it now?"). → `research/PLAN.md` §92
 - Test HRRR beside NBM at every western gauge for the night before ("Start"). → `research/PLAN.md` §91
