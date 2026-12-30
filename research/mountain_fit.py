@@ -5,6 +5,7 @@ Usage:
     mountain_fit.py ground DIR              terrain tiles and PRISM normals at the gauges -> DIR/ground.npz
     mountain_fit.py table  DIR              gauges, forecasts and ground joined -> DIR/table-<window>.npz; prints counts, never an amount beside a forecast
     mountain_fit.py choose DIR              tries settings on the choosing winters 2020-21 to 2022-23 only -> DIR/tries-<window>.csv
+    mountain_fit.py report DIR              the tables again from the saved numbers; fits nothing
     mountain_fit.py score  DIR --reviewed   the one scoring run -> DIR/numbers-<window>.npz and DIR/result.md
 
 Needs numpy, pandas, lightgbm; ground also rasterio and scipy.
@@ -413,7 +414,7 @@ class Score:
         ids = [(int(s), int(b)) for s, b in zip(season, (day - start) // BLOCK)]
         self.blocks = sorted(set(ids))
         self.of = np.array([self.blocks.index(i) for i in ids])
-        keep = keep & (whole.sum(0) > 0)
+        keep = keep & (whole.sum(0) > 0) & (usual > 0)
         y, whole, usual, big = y[:, keep], whole[:, keep], usual[keep], big[keep]
         for v in numbers.values():
             whole = whole & np.isfinite(v[:, keep])            # the same windows for every method
@@ -622,10 +623,16 @@ def report(root, windows=(MAIN, "1-2"), pack=False):
         out += ["Biggest inputs of the model in A (share of what the splits bought): " + ", ".join(f"{z['inputs'][i]} {pct(g[i], 0)}" for i in np.argsort(-g)[:12]) + ".", ""]
         now = t.season == NOW
         if t.whole[now].any():
-            sc = Score(t.y[now], t.whole[now], t.day[now], t.season[now], usual, big, {k[6:]: z[k] for k in z.files if k.startswith("now|A|")}, np.ones(len(fold), bool))
-            r = judge(sc, BARS["A"])
-            out += [f"This fall (new ECMWF version, learned on six winters; {int(sc.whole.sum()):,} windows; a description): average miss {pct(r['abs'])}, squared {pct(r['sq'])}, big days caught {pct(r['catch'], 0)} against {pct(r['catch_bar'], 0)}, total {r['total']:.2f}.", ""]
+            for name, keep in (("all gauges", np.ones(len(fold), bool)), ("our mountains", fold == 0)):
+                sc = Score(t.y[now], t.whole[now], t.day[now], t.season[now], usual, big, {k[6:]: z[k] for k in z.files if k.startswith("now|A|")}, keep)
+                r = judge(sc, BARS["A"])
+                out += [f"This fall, {name} (new ECMWF version, learned on six winters; {int(sc.whole.sum()):,} windows, {int(sc.bigs.sum())} big; a description): average miss {pct(r['abs'])}, squared {pct(r['sq'])}, big days caught {pct(r['catch'], 0)} against {pct(r['catch_bar'], 0)}, total {r['total']:.2f}.", ""]
     return "\n".join(out) + "\n"
+
+
+def write(root):
+    (root / "result.md").write_text(report(root))
+    (root / "result-snowpack.md").write_text(report(root, (MAIN,), pack=True))
 
 
 if __name__ == "__main__":
@@ -645,8 +652,8 @@ if __name__ == "__main__":
             sys.exit("set SETTING from `choose` first, then CHOSEN = True")
         for w in WINDOWS:
             run(where, w, SETTING)
-        (where / "result.md").write_text(report(where))
-        (where / "result-snowpack.md").write_text(report(where, (MAIN,), pack=True))
-        print((where / "result.md").read_text())
+        write(where)
+    elif job == "report":
+        write(where)
     else:
         sys.exit(__doc__)

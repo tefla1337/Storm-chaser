@@ -6090,3 +6090,40 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 - **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, on a wrong estimate that one day's word is worth about a point (it is 0.4 on average, 0.8 at most). Under the first bar the loss of 1.07 would have been "Dropped", which is one more reason for the advice. The fresh days, which can hardly judge wind, stopped deciding in the same change.
 
 **What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
+
+## Can a model trained on every mountain gauge in the West bring forecast water closer? (PLAN §84; Dec 29 2026)
+**What it changes for Aybars: nothing live, and no bigger model yet. Learning from 828 gauges with the ground around each did not beat what one correction number a gauge already does: 2 to 3% closer at days 3 to 5, where 5% was the bar, and no more big storms caught. At places it never saw it did worse than an existing rain map (PRISM).
+Knowing the terrain added almost nothing once a gauge has its own number.** Water at gauges, not inches of snow. Rules reviewed twice and the settings picked on the first three winters before the scored ones were read; scored once (32da7184). Tables: `research-data` `mountain-model/`.
+
+**The verdicts (finding, under §84's reading rules).** Winters 2023-24 to 2025-26, each forecast by what was learned from the winters before it. The bar is the best of four simple corrections. Ranges are 95%.
+
+| Test | Days ahead | Reading | Average miss smaller by | Squared miss smaller by | Big windows caught, model against the bar | Against its twin without terrain |
+|---|---|---|---|---|---|---|
+| **A: known gauges, new winter** | **3 to 5 (main)** | **Tie** | 2.4% (0.6 to 4.4) | 3.4% (0.5 to 6.2) | 45% against 44% (-2 to +4 points) | 0.2% (0.0 to 0.5) |
+| A | 1 to 2 | Dud | -0.7% (-2.7 to 1.3) | 4.6% (3.2 to 6.2) | 52% against 52% (-2 to +3) | 0.4% (0.2 to 0.5) |
+| **B: new places, new winter** | **3 to 5 (main)** | **Dud** | -2.0% (-4.3 to 0.5) | -8.7% (-13.7 to -3.8) | 45% against 44% (-2 to +4) | 0.4% (0.2 to 0.7) |
+| B | 1 to 2 | Dud | -3.6% (-5.8 to -1.3) | -0.6% (-3.8 to 2.7) | 52% against 52% (-2 to +3) | 0.7% (0.5 to 0.8) |
+
+**What §84 says follows:** no proposal to run it beside our number (that needed a Win in A at days 3 to 5), and no graphics card (that needed a win "from terrain" in B).
+
+**Big days (finding).** No method, not even the raw forecast, tells the big windows from the rest any better than another: at days 3 to 5 the raw forecast, every correction and the model each name 43 to 45% of them, at days 1 to 2 51 to 52%. On the days a big one fell, the model and the factors both had about 0.6 of it, the raw forecast 0.5.
+Part of that is how such days are picked: when a number itself said big at days 3 to 5, a big one came 57% of the time, and the forecast was 9% over the gauges. So a correction can fix how much the forecast says on average. It can't tell which storm is the big one; that has to come from the forecasts put in.
+
+**What the simple factor already does (description).** At days 3 to 5 it takes 13% off the raw forecast's squared miss, but only 2% off its average miss, and brings total water from 0.85 of the gauges' to 1.06.
+
+**Our mountains (description; 49 gauges within 40 km of the six).** The model was 5.8% closer in A at days 3 to 5 (2.8 to 8.7), 4.8% on the squared miss (-2.5 to 11.8), big windows 43% against 38% (-2 to +11 points): a Tie by the same rules, because the last two ranges include 0.
+Berthoud Summit carries much of it (10 and 16%), then Tower and Grizzly Peak; Phillips Bench shows nothing. The twin without terrain did as well or a little better there, so whatever helped is in the weather inputs (spread, the days around, temperature, wind, season), not the ground. We already halve Winter Park's number on east wind (§76), which may be part of the same thing: not tested.
+This fall, on ECMWF's newest version, the same gauges showed no gain in average miss (-0.4%, 20 big windows; days 3 to 5).
+
+**Why it fell short, as far as this can tell (description).**
+- *Not for lack of winters, on this evidence.* Its edge at days 3 to 5 was 4.7, 1.5 and 1.0% in the three winters, while the winters it learned from went from three to five. The first is the winter after ECMWF's upgrade, when every factor was made on the old version.
+- *At a new place, how short the forecast runs matters most,* and PRISM, made from thousands of gauges, knows that better than a guess from gauges 50 km or more away. PRISM read most of these gauges too, so this bar is unfairly hard. **Against the fair one alone** (the guess from neighbors, looked at after the result) the model is 3.0% closer (1.0 to 5.2), 4.6% on the squared miss: still a Tie.
+- *With the snowpack's gain counted where larger* the readings don't improve: A at days 3 to 5 falls to Dud (2.1 and 1.4%), B stays one.
+
+**Settings.** Nine tries on 2020-21 to 2022-23 lay within 2% of each other; the pick was 31 leaves, 150 trees, speed 0.05, power 1.5. Those winters already hinted at this: 1.2% on the squared miss in A at days 3 to 5.
+
+**Limits.** §84, "Weak spots". One kind of model on one set of inputs: two coarse ensembles, no moisture, wind worked out from pressure heights. The trimmed bars inflate near-zero forecasts at days 1 to 2 and so score badly on average miss there; the best of the four is always used, so this can only have made the bar easier. It says nothing about PEAKS, whose own scores are
+against raw models and NBM, not against a correction made for each place. NBM was not compared (§84).
+
+**What Claude proposes.** Stop here on terrain corrections. **One cheap follow-up:** on May 1 2027 read the frozen model once at the 49 gauges on this winter, which it has not seen; about 10 GB and an hour, nothing live. If it isn't 5% closer on both misses there, close it. The bigger lever is better forecasts going in: ECMWF's AI ensemble has two winters in the archive
+in May 2027 (§25), and that is the next thing to test in this line. Code: `research/mountain_model.py` (pull), `research/mountain_fit.py`; the pulled runs are kept in the project's files, `mountain-model/`.
