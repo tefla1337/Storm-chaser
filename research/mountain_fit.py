@@ -35,8 +35,8 @@ SIZES = (0, .2, .4, .6, .7, .8, .9, .95, .975, .99, 1)         # the ten forecas
 DRAWS, BLOCK = 2000, 10
 G0, OMEGA = 9.81, 7.292e-5
 TERRAIN = ("elev", "over10", "over30", "over60", "slope5", "slope20", "slope60", "up50", "up150")
-SETTING = dict(num_leaves=31, trees=300, learning_rate=.05, power=1.5)      # changed by `choose` only; the final one is written in PLAN section 84's reading
-CHOSEN = False                                                 # True once `choose` has set it
+SETTING = dict(num_leaves=31, trees=150, learning_rate=.05, power=1.5)      # picked by `choose` on the first three winters, Dec 29 2026
+CHOSEN = True
 
 
 # ---------- ground ----------
