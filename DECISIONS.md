@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- Steamboat day trips, a guide and "not a hard and fast rule": it needs 6 to 8" more than anything near him, about 10"+ on a single day on a soft base, or the end of a larger cycle, or him being "mega desperate for pow". → `playbook/chase-rules.md`, "Steamboat day trips" (Aybars, Dec 29 2026)
 - A data site that drops out for one build no longer mails him; the same part missed in the next build does. Our own parts and the data freshness check mail as before (yes on a card, after asking to have the failure emails sorted out). → `pipeline/app_missed.py`, `app.yml`
 - No Alta trip for the New Year's storm: last minute, a holiday weekend and the drive make it not worth it, though he reads the storm by itself as leaning go. It is played through as a test, with one final call by Wednesday morning, Dec 30, and no extension. Sunday, January 3 at Steamboat is weighed next. → `live/utah-2026-12-31.md`, `live/season-2026-27.md`
 - ~~The final call on New Year's at Alta moves to Wednesday morning, Dec 30; until then his default is a Steamboat day trip on Sunday, January 3, with company.~~
