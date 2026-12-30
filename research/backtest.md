@@ -6612,6 +6612,30 @@ A lead at most, whichever way it had come out: it ran past §95's own stop (the 
 **Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
 Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.
 
+## Do the Weather Service's written peak forecasts bring our snow number closer? Alta and Jackson (PLAN §97; Dec 30 2026)
+**For Aybars: at Alta yes, every winter, tomorrow and two mornings out. At Jackson it makes no difference.** Colorado isn't read yet: its reports are in the private file on his PC.
+Rules and code were reviewed on another model, then Alta and Jackson were read once at commit ea806339. Both of Alta's answers pass, so neither is one alone of six, whatever Colorado says.
+
+| Mornings we or they said 2"+ | | Mornings | Fell | We said | They said | Our miss | With them in | Change (95%) | Winters better | 6"+ right, ours and with them | |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Alta** | next morning | 246 | 8.0" | 7.0 | 8.2 | 3.67" | 3.44" | -6.3% (-9.7 to -2.5) | 4 of 4 | 66%, 70% | **TAKE THEM IN** |
+| | two mornings out | 264 | 8.0" | 7.1 | 7.3 | 4.16" | 3.75" | -10.0% (-14.6 to -5.1) | 5 of 5 | 58%, 62% | **TAKE THEM IN** |
+| **Jackson** | next morning | 254 | 5.5" | 4.7 | 6.7 | 2.52" | 2.50" | -0.5% (-6.1 to +5.3) | 2 of 4 | 56%, 57% | NO CHANGE |
+| | two mornings out | 273 | 5.8" | 4.4 | 6.1 | 2.99" | 2.93" | -1.9% (-6.8 to +3.0) | 3 of 5 | 43%, 47% | NO CHANGE |
+
+- **It isn't only the level:** with both numbers' levels evened, Alta's gain is 7.6 and 12.0%.
+- **By itself** the Salt Lake office missed by 17% less than NBM's newer 12z run the next morning and 12% less than its 06z run two mornings out, closer in every winter. Riverton at Rendezvous missed by 18 and 9% *more* than NBM, in every winter: it says 6"+ far more often (121 mornings against NBM's 74, 81 of them right against 59).
+- **We say 3 to 5" and they say 6"+.** Alta, next morning: 6"+ came on 16 of 21, against 37% of mornings at the same inches from us: passes, but it is one of six and stands as a lead until Colorado is read. Alta, two out: 15 of 18, TOO FEW. Jackson: 12 of 33 and 21 of 40, NOT A REASON BY ITSELF.
+- **Riverton's low to high end,** both halves added (3 to 9" on average): the report landed inside 69% of the time the next morning and 64% two out; over the high end 16 and 23%.
+
+**Looked at after the reading, so no rule (Alta):** where they stood 5" or more *above* us, the snow came in much nearer ours: we said 10.7", they 19.9, 12.9 fell (19 mornings; two out 11.9, 19.6, 14.4 on 16), theirs the closer on 13 of 35. Where they stood 5"+ *below* us, they were closer on 15 of 19. On the biggest calls, 18"+ with them in, both run high: about 21" said, 17.5 fell the next morning (19) and 14.7 two out (18). So they are a voice in the average, never a reason to go all the way up to theirs.
+
+**This December, forecasts only (no report read):** with them in as a fourth voice beside NBM, HRRR and Utah's RRFS, Alta's next-morning start would have moved by 0 to 0.9" on its storm mornings, always down or level: Dec 16 2.1 to 1.7, Dec 22 7.8 the same, Dec 23 7.3 to 7.0, Dec 26 4.5 to 3.7, Dec 31 6.4 to 5.5.
+
+**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is.
+**Limits.** The old NBM (version 4); today's is version 5. Utah's RRFS wasn't in the past start, so live they'd be the fourth voice of four. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Four and five winters.
+Code: `research/nws_peak_grade.py`.
+
 ## Are Colorado's odds of 6" and 12" honest, and do odds learned from past storms beat them? (PLAN §99; Dec 30 2026)
 **For Aybars: no, and yes. The odds that need mending most are for the next morning.** When the number for tomorrow is 3 to 5", our formula gives 6" a 5 to 30% chance; it came 23 to 45% of the time. Odds learned from past storms say 20 to 40%, and score better in all four winters. For storm totals 3 to 8 mornings out the gain is small but there in all six winters: 12"+ was said too often, and the ranges can be about 3" narrower at the top. **Nothing changes without Aybars's yes.**
 
