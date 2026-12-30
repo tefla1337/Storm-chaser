@@ -244,8 +244,10 @@ likely off the NBM's land closer to the report? Snow only.
       logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
       Known limit: an afternoon run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
       logged that evening. The log can't tell it from an evening whose newest model run was already logged, when the morning's average is still right.
-    - Alta, issued to Apr 30 2027 from method m26 (Aybars, Dec 30 2026): its start has the Weather Service in as a fourth voice, and the three-way row's note says it
+    - Alta, issued to Apr 30 2027 from method m27 (Aybars, Dec 30 2026): its start has the Weather Service in as a fourth voice, and the three-way row's note says it
       (`start=`). There that number is the average standing. The row's own amount stays the average of three, which "Three-model start" grades as before.
+      The report after it has a start of its own there (`after=`, NBM averaged with the Weather Service): a row for that morning alone is held against it the same way,
+      and a row of several mornings beginning there is numbered with the others below. No `after=` standing: that morning is counted against the NBM, as anywhere.
     - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
     - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
       the table, with how many of them were far enough from the NBM to have counted as moved.
@@ -1121,9 +1123,9 @@ def is_start(r):
     return source_of(r) in START_SOURCES
 
 
-def start_in_note(r):
-    """Alta's start with the Weather Service in, off a three-way row's note (three_way.py header, ALTA), or None."""
-    m = re.search(r" start=(\d+\.\d+)$", r.get("note") or "")
+def start_in_note(r, what="start"):
+    """Alta's start with the Weather Service in, off the note of a row three_way.py logged (its header, ALTA), or None. what: "after" for the report after next."""
+    m = re.search(rf" {what}=(\d+\.\d+)(?= |$)", r.get("note") or "")
     return num(m[1]) if m else None
 
 
@@ -2242,6 +2244,7 @@ def mark_starts(rows):
                 run, avg = last.get(k, (None, None))
                 own = start_in_note(r)
                 last[k] = (x["run"], num(r["snow_ml"]) if own is None else own) if source_of(r) == START_SOURCES[0] else (x["run"], avg if run == x["run"] else None)
+                last[(*k[:2], x["day"] + dt.timedelta(1))] = (x["run"], start_in_note(r, "after"))
             continue
         m = (r.get("method") or "").strip()
         if source_of(r) != "system" or r["site"].strip() not in START_SITES or not METHOD_RE.fullmatch(m) or int(m[1:]) < START_METHOD:
@@ -2250,8 +2253,8 @@ def mark_starts(rows):
             (a, b, how), day = snow_window(r), d(r["issued"]) + dt.timedelta(1)
         except (KeyError, ValueError):   # a row no score reads
             continue
-        if how == "explicit" and a == day:
-            avg = last.get((r["issued"].strip(), r["site"].strip(), day), (None, None))[1]
+        avg = last.get((r["issued"].strip(), r["site"].strip(), a), (None, None))[1]
+        if how == "explicit" and (a == day or a == day + dt.timedelta(1) and avg is not None):
             r["start_mark"] = "long" if b > a else "none" if avg is None else avg
 
 

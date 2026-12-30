@@ -122,6 +122,7 @@ text = tw.page([x], utc("2027-01-12 00:15"))
 check(round(x["start"], 6) == 5.0 and x["average"] == 6.0, "Alta tomorrow: (9 + 5 + 4 + 2) / 4, and the average of three is left as it was")
 check(x["after"]["start"] == 15.0 and x["after"]["day"] == D(2027, 1, 13), "the report after it: NBM and the Weather Service averaged")
 check('| **5.0"** average of four | 9.0" |' in text and 'The three models alone: 6.0"' in text and '(Wed 1/13 report): start from 15.0"**' in text, "the page says both starts")
+check("may hold the run before's" in tw.page([alta(grids(2.0, 20.0), {**nbm(10.0), "run_doubt": "x"})], utc("2027-01-12 00:15")) and "may hold" not in text, "a doubted NBM fetch is said")
 x = alta([], nbm(10.0))
 text = tw.page([x], utc("2027-01-12 00:15"))
 check(x["start"] is None and x["after"]["start"] is None and '**6.0"** average |' in text and "no Weather Service number for this report (no stored grid" in text
@@ -129,7 +130,7 @@ check(x["start"] is None and x["after"]["start"] is None and '**6.0"** average |
 x = alta(grids(2.0, 20.0), nbm(10.0), average=None)
 check(x["start"] is None and x["after"]["start"] == 15.0 and "NO AVERAGE" in tw.page([x], utc("2027-01-12 00:15")), "no average of three: NBM as before, never NBM and the grid")
 check(alta(grids(2.0, 20.0), nbm(10.0, run="2027-01-11T06:00Z"))["after"]["start"] is None and alta(grids(2.0, 20.0), {})["after"]["start"] is None
-      and alta(grids(2.0, 20.0), nbm(None))["after"]["start"] is None, "an old NBM run, no NBM, no number in it: no average for the later report")
+      and alta(grids(2.0, 20.0), nbm(10.0, run="2027-01-11T12:00Z"))["after"]["start"] is None and alta(grids(2.0, 20.0), nbm(None))["after"]["start"] is None, "an old NBM run, no NBM, no number in it: no average for the later report")
 check(alta(grids(2.0), nbm(10.0))["after"]["start"] is None, "a grid that ends early is missing, not short")
 check("w" not in alta(grids(2.0, 20.0), nbm(10.0), site="JHRV"), "Jackson is left alone")
 last, over = (tw.with_nws([{"site": "CLN", "day": D(2027, 5, n), "average": 6.0}], [], {}, utc(f"2027-05-01 {h}"))[0] for n, h in ((1, "05:59"), (2, "06:01")))
@@ -158,10 +159,12 @@ check(tw.rows_for([got(4.0, 3.0, 3.0)], utc("2027-01-12 08:00"), []) == [], "aft
 check(tw.rows_for([got(None, 5.0, 5.0)], EVE, []) == [], "no NBM: nothing to compare, no row")
 x = alta(grids(2.0, 20.0), nbm(10.0))
 two = tw.rows_for([x], EVE, [])
-check([(r["source"], r["snow_ml"]) for r in two] == [("three-way", "6.00"), ("nbm-alone", "9.00")] and two[0]["note"].endswith("MT W=2.00 start=5.00"),
+check([(r["source"], r["snow_ml"]) for r in two] == [("three-way", "6.00"), ("nbm-alone", "9.00")] and two[0]["note"].endswith("MT W=2.00 start=5.00 after=15.00"),
       "Alta: the rows are the old ones, the note adds the Weather Service and the start")
-check(sf.start_row(two[0])["run"] == "2027011112" and sf.start_in_note(two[0]) == 5.0 and sf.start_in_note(one[0]) is None, "the scorer reads both kinds of note")
-check(tw.rows_for([alta(grids(2.2), {})], EVE, two) == [] and len(tw.rows_for([alta(grids(4.0), {})], EVE, two)) == 2, "the same run again only when Alta's start has moved")
+check(sf.start_row(two[0])["run"] == "2027011112" and sf.start_in_note(two[0]) == 5.0 and sf.start_in_note(two[0], "after") == 15.0 and sf.start_in_note(one[0]) is None, "the scorer reads both kinds of note")
+check([len(tw.rows_for([alta(grids(*g), nbm(n))], EVE, two)) for g, n in (((2.2, 20.0), 10.1), ((4.0, 20.0), 10.0), ((2.0, 20.0), 11.0))] == [0, 2, 2], "the same run again only when one of Alta's starts has moved")
+small = lambda *g: tw.rows_for([{**alta(grids(*g), nbm(0.0), average=2.0), "got": {"N": 2.0, "H": 2.0, "U": 2.0}}], EVE, [])  # noqa: E731
+check([len(small(*g)) for g in ((10.0, 0.0), (0.0, 8.0), (2.0, 2.0))] == [2, 2, 0], "models under 3\": rows when one of Alta's starts is 3\" or more")
 gone = tw.rows_for([alta([], {})], EVE, two)
 check(len(gone) == 2 and gone[0]["note"].endswith("W=missing") and tw.rows_for([alta([], {})], EVE, two + gone) == [], "or when the grid is gone, once")
 

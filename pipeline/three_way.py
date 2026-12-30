@@ -32,13 +32,14 @@ grid issued before that step began (nws_rows.pieced): never an issue that may ho
 - The next report: the start is (U + N + H + W) / 4, W as one more equal voice. No W: the average of three, as before. No average of three: NBM alone, as before.
 - The report after it: the start is (NBM + W) / 2, NBM the newest run the flow lane has (24 h to 6 am, latest/nbm.md's number). Either missing: NBM alone, as before.
 - Issued after TRIAL_LAST: none of this, the average of three again.
-The average of three is still made, printed and logged as the `three-way` row, so its own grade isn't touched. W and the start go in that row's note.
+The average of three is still made, printed and logged as the `three-way` row, so its own grade isn't touched. W, the start and the later report's
+start (`after=`) go in the rows' note, and Alta's rows are also written when only one of the two starts is START_IN or more.
 
 ROWS (--write). Source `three-way` (the average) and `nbm-alone` (N, same run and hours), all four dates = the report's morning.
 Note: run, top (the largest member), each member, and when it was read (MT). Logged where a member says 3"+ (score_forecasts.START_IN,
 the backtest's own cut) or the site already has a row today, so a storm that faded during the day is not left on its first numbers. With no average,
 the nbm-alone row is logged by itself, so the storm stays whole and the gap is counted. A run already logged today is not repeated,
-unless Alta's start has moved by 0.1" since (a newer Weather Service grid, or none any more): then both rows again, the same but for the note.
+unless one of Alta's starts has moved by 0.1" since (a newer Weather Service grid or NBM, or none any more): then both rows again, the same but for the note.
 Refused with --now, and for a morning that is the day it runs (after midnight that report's rows are the evening's).
 
 THE LINE (--write). One comment line above the log's column names, RAN, says when this last ran and what it did, on a quiet day and when the
@@ -68,6 +69,7 @@ AVERAGE, ALONE = sf.START_SOURCES
 RAN = "# three_way.py --write last ran "
 NO_DATA = "no run data was read"
 ALTA, TRIAL_LAST = "CLN", dt.date(2027, 4, 30)     # header, ALTA
+NBM_MAX_H = 12      # as in owed.py: an older NBM run is a gap, not a start
 MEMBERS = {"N": "NBM", "H": "HRRR", "U": "Utah chart"}
 
 
@@ -107,14 +109,15 @@ def build(main_dir, runs_dir, now):
     return out
 
 
-def newest_nbm(flow=None):
-    """The flow lane's newest stored NBM fetch, or {}."""
+def newest_nbm(now, flow=None):
+    """The flow lane's newest NBM fetch stored by `now`, or {}."""
     ref = "refs/remotes/origin/flow"
     if flow:
-        names = sorted((flow / "runs" / "nbm").glob("*.json"))
+        names = [p for p in sorted((flow / "runs" / "nbm").glob("*.json")) if nr.fetched_by(p.stem, now)]
         text = names[-1].read_text(encoding="utf-8") if names else "{}"
     else:
         names = sorted((js.git("ls-tree", "--name-only", ref, "runs/nbm/") or "").split())      # flow_data() fetched the branch for the grids
+        names = [p for p in names if nr.fetched_by(pathlib.PurePosixPath(p).stem, now)]
         text = names and js.git("show", f"{ref}:{names[-1]}") or "{}"
     try:
         return json.loads(text)
@@ -125,7 +128,7 @@ def newest_nbm(flow=None):
 def flow_data(now, flow=None):
     """(the Weather Service's stored grids, the newest NBM), for with_nws()."""
     day = now.astimezone(dt.timezone.utc).date()
-    return js.snaps_from_dir(flow, day, "nws") if flow else js.snaps_from_origin(day, "nws"), newest_nbm(flow)
+    return js.snaps_from_dir(flow, day, "nws") if flow else js.snaps_from_origin(day, "nws"), newest_nbm(now, flow)
 
 
 def with_nws(xs, grids, nbm, now):
@@ -147,10 +150,10 @@ def with_nws(xs, grids, nbm, now):
         day = x["day"] + dt.timedelta(1)
         n = next((d.get("snow_in") for d in ((nbm.get("sites") or {}).get(ALTA) or {}).get("days", []) if d["morning"] == day.isoformat()), None)
         run = nbm.get("run")
-        if run is None or now - dt.datetime.fromisoformat(run) > dt.timedelta(hours=nr.CFG["stale_hours"]):
+        if run is None or now - dt.datetime.fromisoformat(run) > dt.timedelta(hours=NBM_MAX_H):
             n = None
         w, why = grid(day)
-        x["after"] = {"day": day, "nbm": n, "run": run, "w": w, "why_w": why, "start": None if None in (n, w) else (n + w) / 2}
+        x["after"] = {"day": day, "nbm": n, "run": run, "doubt": bool(nbm.get("run_doubt")), "w": w, "why_w": why, "start": None if None in (n, w) else (n + w) / 2}
     return xs
 
 
@@ -165,7 +168,8 @@ def alta_lines(x):
         out.append(f"\n{name}: no Weather Service number for this report ({x['why_w']}), so the start is the old one. Name it in Data gaps.")
     day = f"{a['day']:%a} {a['day'].month}/{a['day'].day}"
     if a["start"] is not None:
-        out.append(f"\n**{name}, two mornings out ({day} report): start from {inch(a['start'])}**, the average of NBM ({inch(a['nbm'])}, {a['run'][11:13]}z) and the Weather Service ({inch(a['w'])}).")
+        out.append(f"\n**{name}, two mornings out ({day} report): start from {inch(a['start'])}**, the average of NBM ({inch(a['nbm'])}, {a['run'][11:13]}z) and the Weather Service ({inch(a['w'])})."
+                   + (" That NBM fetch may hold the run before's numbers (`latest/nbm.md`)." if a["doubt"] else ""))
     else:
         out.append(f"\n{name}, two mornings out ({day} report): start from NBM as before, `latest/nbm.md`. Missing: " + ("a current NBM" if a["nbm"] is None else f"the Weather Service ({a['why_w']})") + ".")
     return out
@@ -181,7 +185,7 @@ def page(xs, now, rebuilt=False):
     out = ["# Where tomorrow morning's snow number starts (trial)", "",
            *(["**A rebuild from what the archive holds now, not a live page.**", ""] if rebuilt else []),
            f"Read {when(now)} MT. Forecasts only. Start from the average and leave it only for a named reason (`playbook/model-trust.md`, "
-           "\"Tomorrow morning's number\"). Every other resort, and every later morning, starts from NBM as before (Alta's next one: under the table).", "",
+           "\"Tomorrow morning's number\"). Every other resort, and every later morning, starts from NBM as before" + (" (Alta's next one: under the table)" if any("w" in x for x in xs) else "") + ".", "",
            "| Resort | Report, for the 24 h to | **Start from** | NBM alone | HRRR | Utah chart | Run, all three |", "|---|---|---|---|---|---|---|"]
     for x in xs:
         g, run = x["got"], dt.datetime.strptime(x["run"] + "+0000", "%Y%m%d%H%z")
@@ -203,19 +207,18 @@ def rows_for(xs, now, logged):
     for x in xs:
         top = max((v for v in x["got"].values() if v is not None), default=None)
         mine = [r for r in logged if sf.is_start(r) and r["site"] == x["site"] and r["issued"] == today.isoformat()]
-        if x["day"] <= today or x["got"]["N"] is None or not (mine or round(top, 2) >= sf.START_IN):
+        if x["day"] <= today or x["got"]["N"] is None or not (mine or max(round(v, 2) for v in (top, x.get("start"), (x.get("after") or {}).get("start")) if v is not None) >= sf.START_IN):
             continue
         day = x["day"].isoformat()
         note = (f"run={x['run']} top={top:.2f} " + " ".join(f"{k}={'missing' if v is None else f'{v:.2f}'}" for k, v in x["got"].items())
                 + f" read={now.astimezone(sf.MT):%Y-%m-%dT%H:%M}MT")
         if "w" in x:
-            note += f" W={'missing' if x['w'] is None else format(x['w'], '.2f')}" + ("" if x["start"] is None else f" start={x['start']:.2f}")
+            note += f" W={'missing' if x['w'] is None else format(x['w'], '.2f')}" + "".join(f" {k}={v:.2f}" for k, v in (("start", x["start"]), ("after", x["after"]["start"])) if v is not None)
         new = {AVERAGE: x["average"], ALONE: x["got"]["N"]}
         same = [r for r in mine if f"run={x['run']} " in r["note"] and r["source"] == (AVERAGE if x["average"] is not None else ALONE)]
-        if same:
-            was, now_is = sf.start_in_note(same[-1]), x.get("start")     # None: the average of three, the same for the same run
-            if was is now_is is None or abs((x["average"] if was is None else was) - (x["average"] if now_is is None else now_is)) < .1:
-                continue
+        if same and all(was is None and v is None or None not in (was, v) and abs(was - v) < .1
+                        for was, v in ((sf.start_in_note(same[-1]), x.get("start")), (sf.start_in_note(same[-1], "after"), (x.get("after") or {}).get("start")))):
+            continue
         out += [{"issued": today.isoformat(), "site": x["site"], "start": day, "end": day, "snow_from": day, "snow_to": day,
                  "snow_ml": f"{v:.2f}", "source": s, "note": note} for s, v in new.items() if v is not None]
     return out

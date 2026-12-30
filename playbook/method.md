@@ -45,9 +45,10 @@ name the triggers; the rule cards set the middle unless several close lookalikes
 **Snow amounts in the brief: range, likely band, odds (Aybars, Dec 20 2026).** Every site amount the brief
 gives has three parts, all from the same call:
 - **Range** (low–high, about the 10th–90th percentile: 1 in 10 below, 1 in 10 above) and **most likely**, the
-  middle guess (the report should land above it about half the time). Set by judgment, except that a 6"+
-  total first due 4 to 9 report mornings out starts its range by the card "Ranges widen with distance"
-  (`model-trust.md`).
+  middle guess (the report should land above it about half the time). Set by judgment, but for the ranges
+  that start from a card in `model-trust.md`: in Colorado, most totals first due 3 to 8 mornings out and
+  tomorrow's report ("Colorado's ranges come from past storms", which goes first); a 6"+ total first due 4 to 9
+  mornings out ("Ranges widen with distance"); what is left of a falling storm (its card).
 - **Likely band**: an even chance the report lands inside it (about the 25th–75th). Derive it, don't judge it:
   low = most likely × (low ÷ most likely)^0.53, high = most likely × (high ÷ most likely)^0.53, rounded to
   whole inches (a lognormal shape through the three numbers; 11–30", most likely 18" → likely 14–24").
@@ -129,7 +130,7 @@ Answer from the repo's NWS point forecast, not from weather sites (Aybars, Dec 1
    mornings: `python3 pipeline/fam_total.py CLN 2026-12-22 2026-12-23`, not a reading off the plume picture.
 6. For **when** it snows on a Colorado day trip, today or tomorrow, read `sc-flow/latest/hours.md`: HRRR and NBM by the hour, to the 5 am
    report, to first chair, to noon and after. Written over 2 h ago, or now past its "newer run due up" or "stale after" time: step 2's dispatch, once, refreshes it too.
-7. For **our number for tomorrow morning's report** at Alta, Jackson, Steamboat, A-Basin or Copper, start from `python3 pipeline/three_way.py` in a clone of `main` (card: `model-trust.md`, "Tomorrow morning's number"); at Alta it also gives the start for the report after that one. No `--write` in a chat.
+7. For **our number for tomorrow morning's report** at Alta, Jackson, Steamboat, A-Basin or Copper, start from `python3 pipeline/three_way.py` in a clone of `main` (card: `model-trust.md`, "Tomorrow morning's number"); at Alta, to April 30, it also gives the start for the report after that one. No `--write` in a chat.
 
 ## Answer format
 The two daily updates follow `pipeline/SCAN.md`, not this block. A chat
