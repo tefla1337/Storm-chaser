@@ -38,8 +38,8 @@ def test_a_storm_counts_once():
 
 
 def test_sizes():
-    assert [st.size(row(0, n)) for n in (0, .99, 1, 2.9, 3, 5.9)] == [0, 0, 1, 2, 3, 3]
-    assert st.size(row(0, 4, "Steamboat")) == 4 and len(set(st.cells([row(0), row(0, place="Steamboat")]))) == 2
+    assert [st.size(row(0, n)) for n in (0, .1, .99, 1, 2.9, 3, 5.9)] == [0, 1, 2, 3, 4, 5, 5]
+    assert st.size(row(0, 4, "Steamboat")) == 6 and len(set(st.cells([row(0), row(0, place="Steamboat")]))) == 2
 
 
 def test_a_true_trait_is_found_and_the_size_of_the_number_is_not_one():
@@ -49,7 +49,7 @@ def test_a_true_trait_is_found_and_the_size_of_the_number_is_not_one():
     big[np.argsort(-x + np.random.default_rng(2).normal(size=len(x)) * .5)[:35]] = True
     got = st.test(rows, big, n=400)
     assert st.word(got["both", "wind"]) == "Stands out" and got["both", "wind"][0] > .8
-    # surprises picked by the number alone, with a trait that follows the number: the sizes take most of it out
+    # surprises picked by the number alone, with a trait that follows it: the sizes take most of that out
     rng = np.random.default_rng(3)
     rows = [r._replace(traits=r.traits | {"near": r.number + rng.normal() * 3}) for r in rows]
     n = np.array([r.number for r in rows])
@@ -69,11 +69,33 @@ def test_words():
     assert [st.backs((.7,), x) for x in ((.7, .04), (.3, .04), (.7, .3))] == ["holds", "goes the other way", "can't tell"]
 
 
+def test_a_winter_is_compared_with_itself():
+    # the trait differs between winters only; inside each, surprises and the rest are alike
+    rows = [row(4 * i + k, winter=w, wind=float(k)) for k, w in enumerate(st.sa.WINTERS) for i in range(40)]
+    big = np.array([r.traits["wind"] == 3 and i % 40 < 6 or i % 40 < 2 for i, r in enumerate(rows)])
+    got = st.test(rows, big, names=("wind",), n=200)["both", "wind"]
+    assert set(got[3].values()) == {.5} and st.word(got) == "Not shown" and got[0] > .5
+
+
+def test_both_needs_each_mountain():
+    g = lambda s: (s, .001, .01, dict.fromkeys(st.sa.WINTERS, s))  # noqa: E731
+    assert st.words({("Winter Park", "wind"): g(.8), ("Steamboat", "wind"): g(.4), ("both", "wind"): g(.7)})["both", "wind"] == "Not shown"
+    assert st.words({("Winter Park", "wind"): g(.8), ("Steamboat", "wind"): g(.6), ("both", "wind"): g(.7)})["both", "wind"] == "Stands out"
+
+
 def test_use():
-    rows = [row(2 * i, 3., wind=float(i)) for i in range(30)] + [row(100, 1., wind=99.)]
-    big = np.array([i in (25, 28, 29, 1) for i in range(31)])
-    assert st.usable(rows, big, "wind", .9).tolist() == [10, 3, 20, 1] and st.worth(st.usable(rows, big, "wind", .9))
-    assert st.usable(rows, big, "wind", .1).tolist() == [10, 1, 20, 3] and not st.worth([10, 1, 20, 3]) and not st.worth([10, 3, 20, 4])
+    rows = [row(2 * i, 2.5, wind=float(i)) for i in range(30)] + [row(100, 1., wind=99.)]
+    big = np.array([i in (25, 26, 27, 28, 29, 1, 2) for i in range(31)])
+    u = st.usable(rows, big, "wind", .9)
+    assert u.round(6).tolist() == [10, 5, 1, 20, 2]
+    assert st.worth("Stands out", u, None) and st.worth("Stands out", u, "can't tell")
+    assert not st.worth("Lead", u, None) and not st.worth("Stands out", u, "goes the other way")
+    assert not st.worth("Stands out", [10, 4, 1, 20, 2], None) and not st.worth("Stands out", [30, 6, 1, 20, 2], None) and not st.worth("Stands out", [10, 5, 3, 20, 2], None)
+    # bigger numbers alone: every flagged evening is of the big size, where the rest do as well
+    rows = [row(2 * i, 5. if i >= 10 else 2.5, wind=float(i)) for i in range(30)]
+    big = np.array([i >= 10 and i % 2 == 0 for i in range(30)])
+    u = st.usable(rows, big, "wind", .9)
+    assert u.round(6).tolist() == [10, 5, 5, 20, 5] and not st.worth("Stands out", u, None)
 
 
 def test_pairs_use_an_evening_once():

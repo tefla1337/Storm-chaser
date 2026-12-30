@@ -21,7 +21,7 @@ import surprise_alarm as sa  # noqa: E402
 
 PLACES = {"Winter Park": "CABTP", "Steamboat": "STORM"}
 OLDER = ("2020-21", "2021-22")
-EDGES = {"Winter Park": (1., 2., 3.), "Steamboat": (1., 2., 3., 4.)}                # sizes of the number, inches; the last runs to 6. Winter Park has too few evenings over 4 to split
+EDGES = {"Winter Park": (.05, .3, 1., 2., 3.), "Steamboat": (.05, .3, 1., 2., 3., 4.)}    # sizes of the number, inches; the last runs to 6. Winter Park has too few evenings over 4 to split
 TRAITS = {"mild": "temperature at 700 mb, C", "north": "how far north the wind comes from (1 due north, -1 due south)", "wind": "wind at 700 mb, m/s",
           "apart": "HRRR and NBM apart, inches", "hrrr": "HRRR over NBM, inches", "next": "NBM's snow in the 6 hours after the report, inches",
           "rose": "NBM's rise from its 12z to its 18z run, inches", "near": "the highest number at the other four, inches"}
@@ -29,7 +29,7 @@ OLD_TRAITS = ("mild", "north", "wind", "near")                                  
 SEEN = ("mild", "north", "wind")                                                   # sorted by in section 76, on these winters
 SHUFFLES, SEED, STRENGTHS = 4000, 84, (1, 4, 8, 16)
 ANY, ALONE = 1 / 40, 1 / 20
-USE_FROM, USE_ODDS, USE_TIMES = 2., .25, 2.
+USE_FROM, USE_ODDS, USE_TIMES, USE_FEWEST = 2., .25, 2., 5
 Row = collections.namedtuple("Row", "place winter day number traits")
 
 
@@ -164,11 +164,19 @@ def test(rows, big, names=tuple(TRAITS), n=SHUFFLES):
             keys.append((q, t))
             z.append((s - s[1:].mean()) / (s[1:].std() or 1))
             share[q, t] = order(X[t][ok], big[ok], cell[ok])
-            wins[q, t] = {w: order(X[t][ok & (win == w) | ok & ~big], big[ok & (win == w) | ok & ~big], cell[ok & (win == w) | ok & ~big])
-                          for w in sorted(set(win)) if (big & ok & (win == w)).sum() >= 2}
+            wins[q, t] = {w: order(X[t][y & ok], big[y & ok], cell[y & ok]) for w in sorted(set(win)) if (big & ok & (y := win == w)).sum() >= 2}
     z = np.abs(np.array(z))
     top = z[:, 1:].max(0)
     return {k: (share[k], float((1 + (z[i, 1:] >= z[i, 0]).sum()) / (n + 1)), float((1 + (top >= z[i, 0]).sum()) / (n + 1)), wins[k]) for i, k in enumerate(keys)}
+
+
+def words(got):
+    """{(where, trait): word}. What both mountains show together has to lean the same way at each."""
+    out = {}
+    for (q, t), g in got.items():
+        sides = {got[p, t][0] > .5 for p in PLACES if (p, t) in got}
+        out[q, t] = "Not shown" if q == "both" and len(sides) > 1 else word(g)
+    return out
 
 
 def word(got):
@@ -187,19 +195,21 @@ def backs(new, old):
 
 
 def usable(rows, big, trait, share):
-    """(flagged evenings, surprises among them, the other evenings, surprises among those) at a number of 2"+: flagged is the third of each mountain's evenings on the surprises' side. Every surprise counts here."""
-    out = np.zeros(4, int)
+    """(flagged evenings, surprises among them, how many there would be at the rate of the other evenings of the same size, the other evenings, surprises among those), at a number of 2"+.
+    Flagged is the third of each mountain's evenings on the surprises' side. Every surprise counts here."""
+    out = np.zeros(5)
     for p in {r.place for r in rows}:
-        got = [(r.traits[trait], b) for r, b in zip(rows, big) if r.place == p and r.number >= USE_FROM and r.traits[trait] is not None]
-        x, b = np.array([g[0] for g in got]), np.array([g[1] for g in got], bool)
+        m = np.array([r.place == p and r.number >= USE_FROM and r.traits[trait] is not None for r in rows])
+        x, b, cell = np.array([r.traits[trait] for r, k in zip(rows, m) if k]), np.asarray(big, bool)[m], cells(rows)[m]
         f = x >= np.quantile(x, 2 / 3) if share > .5 else x <= np.quantile(x, 1 / 3)
-        out += [f.sum(), (f & b).sum(), (~f).sum(), (~f & b).sum()]
+        due = sum(b[~f & (cell == c)].mean() if (~f & (cell == c)).any() else b[~f].mean() for c in cell[f])
+        out += [f.sum(), (f & b).sum(), due, (~f).sum(), (~f & b).sum()]
     return out
 
 
-def worth(u):
-    a, b = u[1] / max(u[0], 1), u[3] / max(u[2], 1)
-    return a >= USE_ODDS and a >= USE_TIMES * b
+def worth(say, u, back):
+    """`back`: what the older winters say, or None where they can't be asked."""
+    return bool(say == "Stands out" and back != "goes the other way" and u[1] >= USE_FEWEST and u[1] >= USE_ODDS * u[0] and u[1] >= USE_TIMES * u[2])
 
 
 def pairs(rows, big):
@@ -222,10 +232,9 @@ def fmt(v):
     return "  -" if v is None else f"{100 * v:3.0f}%"
 
 
-def show(got, say=word):
-    """`say`: the word for one line."""
+def show(got, say):
     for (q, t), g in got.items():
-        print(f"{q:12} {t:6} surprises higher {fmt(g[0])} | chance alone {g[1]:.3f}, anywhere {g[2]:.3f} | " + ", ".join(f"{w} {fmt(v).strip()}" for w, v in g[3].items()) + f" | {say(g)}")
+        print(f"{q:12} {t:6} surprises higher {fmt(g[0])} | chance alone {g[1]:.3f}, anywhere {g[2]:.3f} | " + ", ".join(f"{w} {fmt(v).strip()}" for w, v in g[3].items()) + f" | {say[q, t]}")
 
 
 def table(rows, big):
@@ -233,7 +242,7 @@ def table(rows, big):
         ends = (0., *EDGES[p], 6.)
         for k in range(len(ends) - 1):
             m = [b for r, b in zip(rows, big) if r.place == p and size(r) == k]
-            print(f"{p:12} number {ends[k]:.0f} to {ends[k + 1]:.0f}: {len(m)} evenings" + (f", {int(sum(m))} with 6\"+" if any(big) else ""))
+            print(f"{p:12} number {ends[k]:g} to {ends[k + 1]:g}: {len(m)} evenings" + (f", {int(sum(m))} with 6\"+" if any(big) else ""))
 
 
 def after(root, rows, big, have):
@@ -260,12 +269,12 @@ def after(root, rows, big, have):
                     if r.traits[t] is not None:
                         got["trait " + t].append(r.traits[t])
                 if None not in (day, night, w):
-                    got["gauge water to 11 am"].append(day)
-                    got["gauge water after 11 am"].append(night)
-                    got["HRRR water after 11 am"].append(w)
+                    got["gauge water before the 18z runs"].append(day)
+                    got["gauge water after"].append(night)
+                    got["HRRR water after"].append(w)
                     got["snow with a gauge"].append(snow)
             print(f"{p}, {name} ({len(rs)}): " + "; ".join(f"{k} {np.mean(v):.2f} (n {len(v)})" for k, v in got.items()))
-            d, n, s = (sum(got[k]) for k in ("gauge water to 11 am", "gauge water after 11 am", "snow with a gauge"))
+            d, n, s = (sum(got[k]) for k in ("gauge water before the 18z runs", "gauge water after", "snow with a gauge"))
             print(f"   inches of snow to one of gauge water, summed: {s / (d + n) if d + n else float('nan'):.1f}")
 
 
@@ -285,7 +294,7 @@ def tried(rows, strength, k=100):
     """How often k invented sets of surprises are found, the trait being NBM's rise between runs."""
     rng, c = np.random.default_rng(SEED), collections.Counter()
     for _ in range(k):
-        w = {q: word(g) for q, g in test(*firsts(rows, invented(rows, "rose", strength, rng)), n=400).items()}
+        w = words(test(*firsts(rows, invented(rows, "rose", strength, rng)), n=400))
         c["both: stands out"] += w["both", "rose"] == "Stands out"
         c["both: stands out or lead"] += w["both", "rose"] != "Not shown"
         c["Steamboat: stands out or lead"] += w["Steamboat", "rose"] != "Not shown"
@@ -318,20 +327,20 @@ def main():
     one, b1 = firsts(rows, big)
     print(f"== traits, one surprise a storm: {collections.Counter(r.place for r, b in zip(one, b1) if b)}, on {len({r.day for r, b in zip(one, b1) if b})} dates")
     got = test(one, b1)
-    show(got)
-    print("   the number itself inside its size, a check on the sizes and not a trait:")
-    show(test([r._replace(traits={"number": r.number}) for r in one], b1, names=("number",)))
+    say = words(got)
+    show(got, say)
     print("== the two older winters, HRRR's 12z run alone")
     old, ob = flags(older(root), have)
     table(old, ob)
     back = test(*firsts(old, ob), names=OLD_TRAITS)
-    show(back, lambda g: next(backs(got[k], v) for k, v in back.items() if v is g))
-    print("== could it be used: evenings at 2\"+ in the third on the surprises' side, and the rest")
+    older_say = {k: backs(got[k], v) for k, v in back.items()}
+    show(back, older_say)
+    print("== could it be used: evenings at 2\"+ in the third on the surprises' side, surprises, surprises due by size, the rest, surprises there")
     for (q, t), g in got.items():
-        if word(g) != "Not shown":
+        if say[q, t] != "Not shown":
             m = [i for i, r in enumerate(rows) if q in ("both", r.place)]
             u = usable([rows[i] for i in m], big[m], t, g[0])
-            print(q, t, u.tolist(), "WORTH PROPOSING" if worth(u) else "no use")
+            print(q, t, u.round(1).tolist(), "WORTH PROPOSING" if worth(say[q, t], u, older_say.get((q, t))) else "not worth proposing")
     print("== after the storm")
     after(root, rows, big, have)
     return None
