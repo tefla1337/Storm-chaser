@@ -5643,3 +5643,27 @@ It was made with the number's rise, which hardly follows the number's size, and 
 **Weak spots.** Four winters and 35 mornings, some of them one storm at both mountains, which the dealing takes as two: with 10 of 15 shared, a page of nothing holds something that stands out 5 to 7% of the time and not 2 (the page prints how many are). The number still varies a little inside a size, which the traits that follow it (HRRR and NBM apart, the neighbors) can borrow from. The evening's number stands in for our call, and the old NBM made half of it. In daylight time the report's first hour is in no run. Weather is one coarse run, up to a day old. Steamboat's report is mid-mountain and we forecast the summit. Reports are read by hand and settle.
 Code: `research/surprise_traits.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_surprise_traits.py`. (Section 84 in commits up to 0f43614.)
 **Review (Dec 30, a different model, before any amount was read):** it worked out the number and all eight traits again for 13 evenings with its own code and they matched. Mended on its word: the size under 1" was so wide that surprises drawn from the number alone made something stand out on up to 12% of pages, hence the finer cuts; a winter's surprises were set beside every winter's evenings; the code offered a Lead as worth proposing; "worth proposing" compared big numbers with smaller ones; §76's windy storms at Winter Park were left out.
+
+## 88. How long will I-70 take, by kind of day and forecast snow? (rules fixed Dec 29 2026, before any drive time was set beside a day kind or a forecast)
+**Why.** §84's car counts couldn't say how slow a busy hour is. The owner of denverdavis.com/i70 let Aybars use the record (Dec 29: fine, "don't crash the website"): measured minutes between C-470 and Silverthorne, both ways, since February 2022. **Gate:** whether the app may say when I-70 will be slow, the evening before. Nothing goes in without Aybars's yes.
+
+**Data.** Half-hour averages as the page serves them, one small request every few seconds, kept in project files and never in this repo. An open road is about 50 minutes. **Slow** = 75 minutes or more. A half hour with no reading (closed, or no data) isn't scored; it is counted. Snow: NBM's hourly snowfall from the 00z run of the evening before (5 pm), the mean of Idaho Springs and the Eisenhower Tunnel, 1 to 9 am for going up, 8 am to 5 pm for coming home: under 0.5", 0.5 to 2", 2" or more.
+**Days.** Dec 15 to Mar 31, winters 2021-22 (from February) to 2025-26. Half hours: 5 to 11 am going up at C-470, 11 am to 8 pm coming home at Silverthorne. **Seen already:** the page's table by weekday and hour (all three last ski seasons pooled) and two whole days, Jan 5 2025 and Jan 4 2026.
+
+**Three forecasts of the chance of slow, for each half hour.** No number in them is tuned.
+- *Weekday:* the share of slow days on that weekday, Monday to Thursday as one.
+- *Kind:* the same for §84's kinds of day, drawn toward the weekday as if it held 5 more days.
+- *Kind and snow:* the kind's chance, its odds moved by how much snow of that class moved them on all Fridays to Sundays and holidays (or on plain Mondays to Thursdays) at that half hour and the ones beside it, the move shrunk by days / (days + 10).
+
+**Each winter is forecast from the other four, once.** Scored on Fridays, weekends, long weekends and holiday days by the mean squared miss of the chance (Brier). Redrawn by whole weeks, 2,000 times.
+
+| Question | Passes if |
+|---|---|
+| A. Does the kind of day beat the weekday? | 5% smaller miss, smaller in 90% of redraws and in 3 of the 5 winters |
+| B. Does forecast snow add to it? | The same, against *kind* |
+| C. Can the words be trusted? (the best that passed, else *weekday*) | "Likely slow" (50% or more) is slow at least 60% of the time, "clear" (under 10%) at most 10%, each on 30 days or more |
+
+**D, printed beside.** A plan against a fixed clock, minutes and slow drives. Up: the latest half hour from 5:30 to 8 at C-470 under a 20% chance (else 5:30), against 6:00. Home: the first from 1:30 pm at Silverthorne under 20% (else 7:30), against 1:30, which is about leaving Copper at 1.
+**What follows.** C passes: Aybars gets a mockup, with snow in it only if B passes. C fails: he gets what was learned and nothing is offered for the app. Jan 3 2027 is described either way, from the final forecast fitted on all five winters and the past last Sundays.
+**Weak spots, known now.** Four or five of each holiday. Crashes and closures aren't foreseen, and closures are left out, so the worst days are understated. Minutes are the sum of the road at one moment, not one car's trip, and start at C-470, not Denver. A commercial feed (HERE) sits behind the page. NBM is a forecast and the road's surface isn't in here. The window for snow ignores the change to daylight time in March.
+Code: `research/i70_delay.py`.
