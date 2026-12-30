@@ -44,7 +44,8 @@ on a soft base, or the end of a larger cycle or something. Alternatively, I'm me
 - Make it the pick when we expect about 10" or more on one morning's report there and 6 to 8" more than Winter Park, Copper or A-Basin, on a soft base.
 - The end of a larger cycle can make it the pick with less. So can him saying he's desperate for powder: his to say, never assumed.
 - Short of that the day goes to a near mountain. Steamboat's number still gets its line, with why it isn't the pick.
-- For scale: over four winters it reported 10"+ on about 6 mornings a winter, and 7"+ more than every near mountain on about 2 (`research/backtest.md`, "Would our numbers have picked the right Colorado day trips?").
+- Read as the summit stake until he says which he means (asked Dec 29 2026).
+- For scale: over four winters its mid-mountain report had 10"+ on about 6 mornings a winter, and 7"+ more than every near mountain too on about 2; the summit gets more, perhaps 11 and 4 (`research/backtest.md`, "Would our numbers have picked the right Colorado day trips?").
 - The grade is unchanged (Claude's default, not his words): 6"+ reported still counts as worth the drive on the scorecard (`ROADMAP.md`, Tier 3).
 
 ## Avalanche holds on a storm morning (Tier 3)
