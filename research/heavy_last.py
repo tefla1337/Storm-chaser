@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is new snow heavy when the storm's LAST 12 hours were mild, rather than its whole 24 (pipeline/app_days.py, heavy())? Rules: research/PLAN.md section 84.
+"""Is new snow heavy when the storm's LAST 12 hours were mild, rather than its whole 24 (pipeline/app_days.py, heavy())? Rules: research/PLAN.md section 85.
 
 Usage (DATA: a checkout of the research-data branch; COOP: a folder for the observers' records):
     heavy_last.py pull COOP                     the observers' daily snow and water (NWS co-op stations, ACIS, public, seconds)
@@ -162,7 +162,7 @@ def both(a, b, rank, place, winters):
 
 
 def verdict(c, q, halves):
-    """Section 84's words for reading 1: c from closer(), q from parted(), halves from both()."""
+    """Section 85's words for reading 1: c from closer(), q from parted(), halves from both()."""
     if c[0] >= GAIN and c[1] > 0 and min(halves) > 0 and q[0] >= .5:
         return "the last hours do better"
     return "the whole storm does better" if c[2] < 0 else "can't tell"
