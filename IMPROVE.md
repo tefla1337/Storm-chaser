@@ -54,8 +54,6 @@ process, advocate.
   *Proposal:* (1) when two Colorado mountains are within 1", the update says "either" and chooses by drive, terrain and wind: Aybars's yes first, it changes what updates write. (2) In the spring reads, score this winter's real Colorado picks the same way, with what always Winter Park got beside them. (Claude, Dec 29)
 
 ### What the updates say
-- [process] **A second opinion can name a test that nobody rechecks, or that can't be settled in time (critic note, Claude, Dec 29 2026).** *Evidence:* the 9:52 am one on New Year's at Alta said it would turn "if the midday European backs" Salt Lake's 15", with a 1:30 pm deadline. No update was due to redo it (nothing had moved by a third), Utah's 12z charts come after 4 pm, and it was redone only because he asked. It then flipped to "Yes, it's good" on a direction (up 14%), with no amount.
-  *Proposal:* in `SECOND-OPINION.md`, what would change its mind needs a number, a source and an hour before he decides; in `SCAN.md`, a named test whose run has landed makes a second look due. His yes first: it changes what the updates write. (Claude, Dec 29)
 - [accuracy] **Expert posts still go unlogged, so the experts' grades miss them.** *Evidence:* two of Jim Steenburgh's five posts from Dec 18 to 28 (Dec 22 and 23) are in the `experts` branch's index and have no row in `live/experts.csv`. *Proposal:* `brief_check.py` names a post in `jim/` or `seth/index.csv` newer than the last logged one with no row (match Seth by date: his rows link Facebook). A post with no forecast in it gets a one-line answer, not a row. (Claude, Dec 17, 26 and 29)
 - [accuracy] **The updates and the second opinion call snow "light" from the temperature, and the app prints a ratio beside it.** *Evidence:* on Dec 28 Sunday Jan 3 at Alta was "light" in the words while the chart's members made it 11 to 12 to 1 and the storm page said "dense"; corrected by hand. No page a writer reads gives a ratio for a morning.
   *Proposal:* `fam_total.py` prints each ensemble's inches over water for the mornings asked, and the writing takes "light" (15 to 1 or more) and "dense" (11 or less) from there at Alta and Jackson. It moves no amount. (Claude, Dec 28)
@@ -141,6 +139,7 @@ Titles as they were, so a pointer from another page still finds them; full text:
 
 ## Done
 History is in the git log; entries of Dec 24 and before were pruned on Dec 29 (`git show 940e356:IMPROVE.md`).
+- Dec 29: [process] A second opinion could name a test nobody rechecked, or one that couldn't be settled in time (New Year's at Alta) → it names a number, a source and an hour before he decides, and the update that reads that run holds it against the number; a second look only if it comes in, three opinions a trip at most.
 - Dec 29: [weight] This backlog has outgrown its readers → triaged: what could change a ski decision or a grade stays, the rest is in "Closed" above, `TODO.md` or `OPEN.md` on `storm-maps`.
 - Dec 29: [process] A data site out for a minute mailed Aybars the same red "Run failed" as a real fault (three of 17 red runs on main since Dec 25) → the first miss is a warning, the same part missed again in the next build is red (`app_missed.py`).
   Not seen: a site that fails every other build would never mail; the page's run times show it.

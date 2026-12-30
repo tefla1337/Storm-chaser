@@ -297,7 +297,7 @@ def setup_reads(main):
 
 LOOK = {"row": ("before", "after"), "kind": ("setup", "trip"), "where": ("Alta", "Jackson", "Colorado")}
 AFTER = {"went": ("that way", "other way", "neither"), "shown": ("yes", "no", "can't tell"), "held": ("yes", "partly", "no"), "miss": ("none", "cold", "track", "timing", "wind", "amount", "split", "other")}
-TRIP_ONLY = ("decide_by", "good_days")
+TRIP_ONLY = {"decide_by": "before", "good_days": "after", "turns_if": "before", "known": "before"}
 
 
 def trip_row(r, before):
@@ -312,6 +312,15 @@ def trip_row(r, before):
             why.append("written after decide_by: an opinion he could not have used isn't graded")
         if r["when"][:10] >= r["snow_from"]:
             why.append("a trip's before row is written before its first ski day")
+        if bool(r["turns_if"]) != bool(r["known"]):
+            why.append("turns_if and known go together: a test and when it can be read, or neither")
+        elif r["turns_if"]:
+            if not re.search(r"\d", r["turns_if"]):
+                why.append(f"turns_if {r['turns_if']!r} has no number (SECOND-OPINION.md)")
+            if not is_day(r["known"][:10]) or not re.fullmatch(r"\d\d:\d\d", r["known"][11:]):
+                why.append(f"known {r['known']!r} is not YYYY-MM-DD HH:MM, and nothing else")
+            elif not r["when"] < r["known"] < r["decide_by"]:
+                why.append("known is not after the opinion and before decide_by: a test that can't be read in time isn't one")
         return why
     if r["when"][:10] <= r["snow_to"]:
         why.append("a trip's after row waits for the morning after the last ski day")
@@ -339,7 +348,7 @@ def lookbacks(main):
         why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if not is_day(r[k])]
         why += [f"{k} is empty" for k in (("hangs_on", "way") if before else ("lesson",)) if not r[k]]
         why += [f"{k} belongs to the other kind of row" for k in (AFTER.keys() | {"lesson"} if before else ("hangs_on", "way", "chance")) if r[k]]
-        why += [f"{k} belongs to a trip's {'before' if k == 'decide_by' else 'after'} row" for k in TRIP_ONLY if r[k] and not (trip and before == (k == "decide_by"))]
+        why += [f"{k} belongs to a trip's {w} row" for k, w in TRIP_ONLY.items() if r[k] and not (trip and r["row"] == w)]
         lo, hi = (5, 95) if trip else (10, 90)
         if before and trip and r["where"] == "Colorado":
             why += ["chance is left empty in Colorado, where no good ski day is counted"] * bool(r["chance"])
