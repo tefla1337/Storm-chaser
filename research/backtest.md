@@ -6115,6 +6115,32 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 **Limits:** one station for 60 miles; about four holidays of each kind to learn from; the yardstick covers other winters (the last three) than the training counts; it is one site's reading of a commercial feed, seen as a visitor, not copied. The mark for "crowded" was a choice, **and the verdict turns on it.** Test 2 fails at 65% (ordinary days lose 9 points) and at 85% (the holiday gain shrinks to 1), which would have meant "Dropped". Test 1's averages leave out the holiday weeks, which §84 didn't say; it matters little at 75%, but at 85% test 1 passes without them and fails with them (62%, the reviewer's count). "6 and 1" can never say "not crowded", which flatters us: on days with a crowded hour it is 67% against 61%.
 **What would answer it:** measured drive times day by day since February 2022 (denverdavis.com/i70), with the owner's permission, tested against the snow forecast. Code: `research/i70_crowds.py`.
 
+## Is snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (PLAN §85; Dec 29 2026)
+**For Aybars: nothing changes.** The idea was that a storm that starts mild and ends cold shouldn't be called "heavy snow". On 953 past mornings when observers near Winter Park, Copper and Steamboat measured both the snow and its water, the whole storm's temperature said more about how dense the snow was than its last 12 hours did. So the app keeps its rule.
+
+**The reading (a finding): "The whole storm does better", so the idea is dropped** (rules and code reviewed first, commit 761a219; read once). 953 mornings, 21 winters, 4"+ of new snow:
+
+| Rank match, colder air with lighter snow | Whole storm | Last 12 hours | Gain of the last 12 hours, 90% range |
+|---|---|---|---|
+| **The three together (953)** | **0.32** | **0.26** | **-0.06 (-0.09 to -0.04)** |
+| Winter Park (296) | 0.25 | 0.12 | -0.13 (-0.17 to -0.08) |
+| Climax, by Copper (379) | 0.12 | 0.07 | -0.05 (-0.09 to -0.02) |
+| Steamboat Springs (278) | 0.59 | 0.58 | -0.01 (-0.04 to +0.03) |
+
+It lost in the older winters (-0.06) and the newer (-0.07), and with ratios ranked inside each winter (-0.06). The 125 mornings the change would have stopped calling heavy were about as dense as those both rules call heavy: middle 15.6 inches of snow per inch of water, against 15.4 (361 mornings) and 18.0 where neither does (462).
+
+**The guard tripped too** (skiers' words, read before, so no test): in Colorado the last 12 hours ordered the days 2.8 points worse, 2 allowed (179 days; -8.5 to +2.7). The 24 Colorado days that started mild and ended cold averaged 2.5 of 5, no better than the 71 mild throughout (2.8); the 84 others 3.1.
+
+**Where the finish was much colder, neither rule wins** (the reviewer's cut, chosen after the reading, so a description): on the 303 mornings whose last 12 hours were 2 C or more colder than the whole storm, the two tie, 0.20 against 0.19 (gain -0.01, -0.05 to +0.03).
+
+**Limits.** The measured ratio covers all 24 hours, so it leans toward the whole storm by its make. The skiers' words, which speak of the snow on top, didn't favor the last hours either, but on 24 days that is thin. The rest: `PLAN.md` §85, "Weak spots".
+
+**Looked at afterward, so a description: in Colorado "heavy" is mostly the wrong word.** The app has two ways to call snow heavy: under 11 inches per inch of water when the report gives the water, and the -7.5 C line when it doesn't. On the 486 mornings the line called heavy, the observers measured under 11 on 12%: 17% at Winter Park (166), 3% at Climax (232), 27% at Steamboat Springs (88). It picks out the station's densest third 65% of the time at Steamboat Springs, 40% at Winter Park and 34% at Climax, where chance is 33%. Skiers rated its days a little lower over the three mountains (2.7 of 5 on 95 days, 3.1 on 84), but not at Winter Park (2.9 both). Nothing was changed on this; the proposal is in `IMPROVE.md`.
+
+**This winter's days** (on file: European runs from Dec 23). On the 12z Dec 29 run the last-12-hours rule changes no Colorado day: Sunday Jan 3 is over the line at all five mountains either way (Steamboat -6.7 C over the storm, -7.3 over its last 12 hours). On some runs of Dec 27 and 28 it would have flipped that Sunday at Steamboat, Snowmass and Copper, so it sits near the line. On Dec 29 it would flip it at Alta and Jackson, which this test wasn't about.
+
+Rebuild: `research/heavy_last.py pull`, then `read`, on a `research-data` checkout; under a minute.
+
 ## Would our numbers have picked the right Colorado day trips? (PLAN §86; Dec 29 2026)
 **For Aybars: on whether to go, mostly yes. On which mountain, not really.** Played one evening at a time over four winters (506 evenings), the number our calls start from said go about 22 times a winter, and two of three of those days were good (6"+ where it sent you). That beats going to Winter Park on its own best-looking days by about four good days a winter. But most of its GOs were Steamboat, and that is where its edge comes from. On storm evenings its pick found 76 good mornings and always driving to Winter Park 56. Ask Steamboat for 9" before the longer drive counts as worth it, and it is even, 55 to 56. In inches, with 3" charged for that drive (my guess, not yours), its choice of mountain did no better than always Winter Park.
 
