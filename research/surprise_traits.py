@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What did the evening miss before Winter Park's and Steamboat's big surprises? Rules: research/PLAN.md section 84.
+"""What did the evening miss before Winter Park's and Steamboat's big surprises? Rules: research/PLAN.md section 87.
 
   surprise_traits.py DIR REPORTS counts               evenings by size of the number, and gaps: whether a report exists, never an amount
   surprise_traits.py DIR REPORTS tries                what the test can see, on invented surprises: the same

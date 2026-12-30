@@ -3,7 +3,8 @@
 
 Usage:
     lookbacks.py [YYYY-MM-DD]      as of that morning (default today, MT): each storm still ahead with its last `before` row, each storm due its `after` row (its last report
-                                   morning has come and it has none), and any miss that has now come in three storms
+                                   morning has come and it has none), any miss that has now come in three storms, and each TEST a second opinion named that he still has to decide on
+    lookbacks.py --tests           for a short update: only a TEST that can be read by now and is needed before the next main update that writes to him, or "No test to read."
 
 A trip (kind trip) is due the morning after its last ski day. A storm is one kind and place, and mornings that share a day or touch. One system over two or three places counts once toward the three, and so does one
 told both as a storm and as a trip.
@@ -14,8 +15,11 @@ import pathlib
 import sys
 import zoneinfo
 
+import considering as cs
+
 FILE, TIMES = pathlib.Path(__file__).resolve().parent.parent / "live/lookbacks.csv", 3
-COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer,decide_by,good_days"
+COLUMNS = "row,kind,when,where,snow_from,snow_to,hangs_on,way,chance,went,shown,held,miss,lesson,writer,decide_by,good_days,turns_if,known"
+MAINS, LOOKS = ("10:00", "13:45"), 3       # when the main updates that send him a message are in, MT, a little late (the overnight one is silent); the most opinions a trip the updates write themselves
 
 ANSWERS = ("Yes, it's good", "Yes, but not those days", "Big, not good", "Good, not a trip", "Can't say yet")      # a trip row's `way` (SECOND-OPINION.md)
 
@@ -60,15 +64,39 @@ def often(rows):
     return {k: v for k, v in n.items() if len(v) >= TIMES}
 
 
-def text(rows, today):
+def tests(rows, now, said=(), short=False):
+    """[TEST lines]: what the last opinion on each trip said would turn it, until he has to decide (SCAN.md, "The test it named"). now: "YYYY-MM-DD HH:MM", MT; said: the rows of live/considering.csv, where a no ends it."""
+    out, day = [], dt.date.fromisoformat(now[:10])
+    ahead = min(m for d in (day, day + dt.timedelta(1)) for m in (f"{d} {h}" for h in MAINS) if m > now)
+    trips = [r for r in rows if (r["row"], r["kind"]) == ("before", "trip")]
+    for before, after in storms(rows):
+        b = before[-1]
+        same = [r for r in trips if meet(r, b, 0)]          # the other place's too: a pick that moved is one trip to him, and its last opinion counts
+        if b["kind"] != "trip" or after or same[-1] is not b or not b.get("turns_if") or now > b["decide_by"] or cs.answer(said, (b["snow_from"], b["snow_to"]))[0] == "no":
+            continue
+        if short and (b["known"] > now or b["decide_by"] > ahead):
+            continue
+        n = sum(not r["writer"].endswith("/chat") and "/chat@" not in r["writer"] for r in same)
+        out.append(f"TEST, {b['where']}, ski days {b['snow_from']} to {b['snow_to']}: the opinion of {b['when']} (\"{b['way']}\") turns on: {b['turns_if']}. Can be read from {b['known']}; he decides by {b['decide_by']}. "
+                   + (f"{n} of {LOOKS} opinions written by the updates." if n < LOOKS else f"All {LOOKS} opinions are written: the sentence alone, no second look."))
+    return out
+
+
+def text(rows, today, now=None, said=()):
     def say(word, b):
         return f"{word} {b['kind']}, {b['where']}, {'ski days' if b['kind'] == 'trip' else 'reports'} {b['snow_from']} to {b['snow_to']}. Written {b['when']}: hangs on: {b['hangs_on']} | way: {b['way']} | chance {b['chance'] or 'none'}"
     late = due(rows, today)
     L = [say("OPEN", before[-1]) for before, after in storms(rows) if not after and before[-1] not in late]
     L += [say("DUE", b) for b in late] or ["No look back is due."]
     L += [f"SAME MISS {len(v)} TIMES, {k}: {'; '.join(r['where'] + ' ' + r['snow_from'] for r in v)}. If no test of it is in IMPROVE.md or research/PLAN.md yet, propose one on past winters." for k, v in often(rows).items()]
+    L += tests(rows, now or f"{today} 00:00", said)
     return "\n".join(L + [f"Columns: {COLUMNS}"])
 
 
 if __name__ == "__main__":
-    print(text(read(), sys.argv[1] if len(sys.argv) > 1 else f"{dt.datetime.now(zoneinfo.ZoneInfo('America/Denver')):%F}"))
+    clock, asked = f"{dt.datetime.now(zoneinfo.ZoneInfo('America/Denver')):%F %H:%M}", cs.table(FILE.parent / "considering.csv")
+    if sys.argv[1:] == ["--tests"]:
+        print("\n".join(tests(read(), clock, asked, short=True)) or "No test to read.")
+    else:
+        when = sys.argv[1] if len(sys.argv) > 1 else clock[:10]
+        print(text(read(), when, clock if when == clock[:10] else None, asked))

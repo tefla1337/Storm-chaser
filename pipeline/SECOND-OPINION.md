@@ -45,7 +45,13 @@ Go down the list and stop at the first that fits.
 Two or three plain paragraphs, 180 words at most, to him, in the voice of `SCAN.md`, "The voice" (`sed -n '/^### The voice/,/^\*\*Overall/p' pipeline/SCAN.md` prints its rules; leave its two examples unread, they lean on a real trip of his): straight talk between friends, no labels, bold or lists, no GO, WATCH or SKIP. Argue when the evidence is against what he hopes for, and equally when it is for a trip he is about to drop. Never against for the sake of it, never a yes man.
 1. The answer and the one or two reasons that carry it. A point that doesn't move the answer stays out.
 2. What still has to go right, and what he would have at home.
-3. The one thing that would change your mind and when it will be known; how sure you are, and the chance, in plain words.
+3. The one thing that would change your mind, by the rule below; how sure you are, and the chance, in plain words.
+
+**What would change your mind is a test somebody else can read.** The next update holds the new run against it, so it needs:
+- **A number, and which side of it turns you:** "15 inches or more", never "if it backs it" or "if it looks better".
+- **One source, in what it will show then:** the run that matters most, even when it lands close to his deadline. From about these times, MT: Utah's 00z snow charts 4:35 am, inches for the European and the American members; the American ensemble's water 12:05 pm; the European ensemble's 1:20 pm, as a change from its last run, so say what
+  change you need and from what ("up a tenth or more, from 13.9 inches"); Salt Lake's forecast grid by 1 pm; NBM's inches or our own number at any update. Utah's 12z charts, 4:35 pm, have lately stayed away about every other day: never the only source. An average of many runs, not one single run.
+- **An hour it can be read, before he has to decide.** Less than an hour before: say in the text that he should hold the decision until it has been read. Nothing that matters comes in time: name no test, say so, and answer by the forced case.
 
 **Hand back, nothing else:**
 ```
@@ -53,9 +59,9 @@ ANSWER: one of the five, word for word
 CHANCE: a number, or none
 RIGHT DAYS / SKIING / OPEN / WINTER / GIVE UP / SIZE: against, for or neither, with the evidence in under 20 words each
 HAS TO GO RIGHT: each thing, under 15 words
-CHANGES MY MIND: under 25 words, and when it is known
+CHANGES MY MIND: the number and which side of it, the source, the mornings, under 25 words | YYYY-MM-DD HH:MM it can be read. Or: nothing in time
 SAW OUR CALL: no, or where
 RUNS: the times of what you read
 TEXT: the paragraphs
 ```
-**A second look** (the day he decides) starts from that block and the newest runs: what has gone right, what hasn't, and the answer again, changed or not.
+**A second look** (the day he decides, or once the test you named has come in your way) starts from the first one's row and words and the newest runs: what has gone right, what hasn't, and the answer again, changed or not. A test that came in is a reason to look again, not the answer.

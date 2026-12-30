@@ -6090,3 +6090,157 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 - **The bar was moved before the reading, not after:** from 1 point to 2 on the days with an account, on a wrong estimate that one day's word is worth about a point (it is 0.4 on average, 0.8 at most). Under the first bar the loss of 1.07 would have been "Dropped", which is one more reason for the advice. The fresh days, which can hardly judge wind, stopped deciding in the same change.
 
 **What Claude proposes:** leave the word on the whole day and add no line about his hours. **Limits:** `PLAN.md` §83, "Weak spots". Code: `research/his_wind.py`; the gusts are pulled again in about three minutes.
+
+## When is I-70 crowded, and does that say how slow it is? (PLAN §84; Dec 29 2026)
+**Answer: car counts say which hours are busy on ordinary days, not how long the drive takes, and they guess badly around the holidays.** By the rules it is "Crowds only": anything shown may say "busy", never "slow" or minutes. Claude's advice: don't put it in the app as it is. A record of measured drive times answers Aybars's question better, and one exists.
+
+**The data:** hourly counts by direction at Colorado's permanent stations, 2017 to 2023 and 2025, public domain, no speeds (2024 couldn't be fetched). Main station: Idaho Springs, mid-December to March; times below are for passing it, about 35 minutes from downtown Denver on a dry road.
+
+| Test | Result | Needed |
+|---|---|---|
+| 1. Hours that are slow in the measured table are crowded in the counts | 14 of 16 (88%) | 70% |
+| 1. Crowded hours that are slow | 14 of 25 (56%): **fails** | 70% |
+| 2. Start of the crowd within an hour, holidays and long weekends (84 day-directions set aside) | by kind of day **52%**, by weekday alone 42%, "6 and 1" 49% | +5 points on the weekday |
+| 2. The same, all days (412) | 74%, 72%, 33% | +5 points on "6 and 1" |
+| 2. Ordinary days (328) | 79%, 80%, 29% | lose 2 at most |
+
+- **Ordinary weekends are regular.** Going up, Saturday fills from 6 am (9 in 10) and stays busy until about noon; Sunday from 6 or 7 and is mostly done by 8. Coming home, Saturday fills from 2 pm to 6; Sunday from 10 or 11 am until about 6 or 7 pm. Monday to Thursday is rarely busy.
+- **"Leave before 6" holds up on Saturday and Sunday,** if it means past Idaho Springs, so out of Denver by about 5:25. **"Home before 1" beats the crowd on Saturday, not on Sunday,** when it has been busy for two hours by then.
+- **Holidays are close to a coin toss.** At Christmas and New Year's the kind of day is right 52% of the time, against 35% by weekday and 47% by one fixed clock. On long weekends it adds nothing: 55%, 59%, 55%.
+- **Snow can't be read from this.** Only 4 snowy Saturdays and 2 snowy Sundays with 0.4" of water. Saturday's crowd kept its hours; Sunday's was shorter, 11 am to 5 pm coming home against 10 to 7. Two Sundays prove nothing.
+- **Same kind of day, opposite drives.** On the last Sunday of the holidays the measured drive from Silverthorne to C-470 peaked at 3 h 32 min on Jan 5 2025 (0.2" of water had fallen the day before, up to 0.1" that day; the cause isn't known), and at 1 h on Jan 4 2026. That second day had the more snow, 0.3" of water and 5" at both stations, so snow alone doesn't sort them either. Both had a gap in the morning, a closure or no data. On that 2025 day Idaho Springs counted *fewer* cars coming home than on a usual Sunday: a jam lets fewer through. (Two days read on that site after the tests, not part of the rules.)
+
+**For Sunday, Jan 3 2027, to and from Steamboat** (description, four past last Sundays, 2019, 2020, 2022, 2025): going up, Idaho Springs was busy from 6 or 7 am, past 3,200 cars an hour at the top in three of four; coming home, from 10 or 11 am until some time between 4 and 7 pm. CO 9 and US 40 carry about a tenth of I-70's cars; CO 9 peaks on the way home around 11 am to noon. Leaving Steamboat at 1 pm reaches Silverthorne near 2:45 and Idaho Springs near 3:30, busy in all four years.
+
+**Limits:** one station for 60 miles; about four holidays of each kind to learn from; the yardstick covers other winters (the last three) than the training counts; it is one site's reading of a commercial feed, seen as a visitor, not copied. The mark for "crowded" was a choice, **and the verdict turns on it.** Test 2 fails at 65% (ordinary days lose 9 points) and at 85% (the holiday gain shrinks to 1), which would have meant "Dropped". Test 1's averages leave out the holiday weeks, which §84 didn't say; it matters little at 75%, but at 85% test 1 passes without them and fails with them (62%, the reviewer's count). "6 and 1" can never say "not crowded", which flatters us: on days with a crowded hour it is 67% against 61%.
+**What would answer it:** measured drive times day by day since February 2022 (denverdavis.com/i70), with the owner's permission, tested against the snow forecast. Code: `research/i70_crowds.py`.
+
+## Is snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (PLAN §85; Dec 29 2026)
+**For Aybars: nothing changes.** The idea was that a storm that starts mild and ends cold shouldn't be called "heavy snow". On 953 past mornings when observers near Winter Park, Copper and Steamboat measured both the snow and its water, the whole storm's temperature said more about how dense the snow was than its last 12 hours did. So the app keeps its rule.
+
+**The reading (a finding): "The whole storm does better", so the idea is dropped** (rules and code reviewed first, commit 761a219; read once). 953 mornings, 21 winters, 4"+ of new snow:
+
+| Rank match, colder air with lighter snow | Whole storm | Last 12 hours | Gain of the last 12 hours, 90% range |
+|---|---|---|---|
+| **The three together (953)** | **0.32** | **0.26** | **-0.06 (-0.09 to -0.04)** |
+| Winter Park (296) | 0.25 | 0.12 | -0.13 (-0.17 to -0.08) |
+| Climax, by Copper (379) | 0.12 | 0.07 | -0.05 (-0.09 to -0.02) |
+| Steamboat Springs (278) | 0.59 | 0.58 | -0.01 (-0.04 to +0.03) |
+
+It lost in the older winters (-0.06) and the newer (-0.07), and with ratios ranked inside each winter (-0.06). The 125 mornings the change would have stopped calling heavy were about as dense as those both rules call heavy: middle 15.6 inches of snow per inch of water, against 15.4 (361 mornings) and 18.0 where neither does (462).
+
+**The guard tripped too** (skiers' words, read before, so no test): in Colorado the last 12 hours ordered the days 2.8 points worse, 2 allowed (179 days; -8.5 to +2.7). The 24 Colorado days that started mild and ended cold averaged 2.5 of 5, no better than the 71 mild throughout (2.8); the 84 others 3.1.
+
+**Where the finish was much colder, neither rule wins** (the reviewer's cut, chosen after the reading, so a description): on the 303 mornings whose last 12 hours were 2 C or more colder than the whole storm, the two tie, 0.20 against 0.19 (gain -0.01, -0.05 to +0.03).
+
+**Limits.** The measured ratio covers all 24 hours, so it leans toward the whole storm by its make. The skiers' words, which speak of the snow on top, didn't favor the last hours either, but on 24 days that is thin. The rest: `PLAN.md` §85, "Weak spots".
+
+**Looked at afterward, so a description: in Colorado "heavy" is mostly the wrong word.** The app has two ways to call snow heavy: under 11 inches per inch of water when the report gives the water, and the -7.5 C line when it doesn't. On the 486 mornings the line called heavy, the observers measured under 11 on 12%: 17% at Winter Park (166), 3% at Climax (232), 27% at Steamboat Springs (88). It picks out the station's densest third 65% of the time at Steamboat Springs, 40% at Winter Park and 34% at Climax, where chance is 33%. Skiers rated its days a little lower over the three mountains (2.7 of 5 on 95 days, 3.1 on 84), but not at Winter Park (2.9 both). Nothing was changed on this; the proposal is in `IMPROVE.md`.
+
+**This winter's days** (on file: European runs from Dec 23). On the 12z Dec 29 run the last-12-hours rule changes no Colorado day: Sunday Jan 3 is over the line at all five mountains either way (Steamboat -6.7 C over the storm, -7.3 over its last 12 hours). On some runs of Dec 27 and 28 it would have flipped that Sunday at Steamboat, Snowmass and Copper, so it sits near the line. On Dec 29 it would flip it at Alta and Jackson, which this test wasn't about.
+
+Rebuild: `research/heavy_last.py pull`, then `read`, on a `research-data` checkout; under a minute.
+
+## Would our numbers have picked the right Colorado day trips? (PLAN §86; Dec 29 2026)
+**For Aybars: on whether to go, mostly yes. On which mountain, not really.** Played one evening at a time over four winters (506 evenings), the number our calls start from said go about 22 times a winter, and two of three of those days were good (6"+ where it sent you). That beats going to Winter Park on its own best-looking days by about four good days a winter. But most of its GOs were Steamboat, and that is where its edge comes from. On storm evenings its pick found 76 good mornings and always driving to Winter Park 56. Ask Steamboat for 9" before the longer drive counts as worth it, and it is even, 55 to 56. In inches, with 3" charged for that drive (my guess, not yours), its choice of mountain did no better than always Winter Park.
+
+**The readings (findings), as the rules set out** (rules and code reviewed and committed first, b7f2a41b; read once). In brackets, the 95% range.
+
+| | What came out | Word |
+|---|---|---|
+| 1. Which mountain, 201 storm evenings: ours less always Winter Park | -0.41" an evening (-0.80 to -0.03), behind in 4 of 4 winters | **Worse, too small to act on** |
+| 1. Ours less the highest NBM number | +1.29" (+0.93 to +1.64), 4 of 4 | **Better**, mostly for charging the drive: with no charge +0.04" (-0.09 to +0.17), no difference shown; with both charged +0.29" (+0.02 to +0.55), too small to act on |
+| 1. Ours less ours with each mountain's lean taken out | -0.50" (-0.71 to -0.30), behind in 4 of 4 | **Worse:** taking the lean out helped, by just the 0.5" asked. At 0" no difference shown (-0.21", -0.45 to +0.02) |
+| 2. Our GOs that were good | 68% of 90 (58 to 77) | **Mostly right** |
+| 2. Good days a winter, ours less Winter Park on as many days | +4.5 (+1.0 to +8.3), 4 of 4 | **Better** |
+| 2. The same, less the highest NBM number | 0.0 (-1.8 to +1.8) | No difference shown: four winters can't tell them apart |
+| 3. Mistakes a winter, GO at 6" less at the line the other winters pick | -1.5 (-3.5 to +0.3) | No difference shown: 6" stays |
+
+**What it is worth to choose a mountain rests on the 3".** With nothing extra asked of Steamboat ours beats always Winter Park by 0.94" (0.42 to 1.47); at 5" it loses by 0.56" (0.23 to 0.90). Go or stay hardly moves (66 to 68% good at all three). The "Worse" itself is thin: without 2023-24 or 2024-25 its range takes in no difference, and Winter Park's reports a tenth lower would erase it. "No better" stands either way.
+
+**Where it would have cost him, in four winters**
+
+| Our 90 GOs | Days | Good | Another mountain was good | Nothing anywhere |
+|---|---|---|---|---|
+| Steamboat | 61 | 45 | 6 | 10 |
+| Winter Park, Copper, A-Basin | 26 | 15 | 6 | 5 |
+| Snowmass | 3 | 1 | 0 | 2 |
+| All | 90 | 61 | 12 | 17 |
+
+- **Out for nothing: 17 days,** about four a winter, 10 of them still with 4 or 5" (Snowmass 7 to 9") where it sent him. Of all 29 days that weren't good, 17 did.
+- **Good mornings missed at home: 34,** eight or nine a winter, of 107 with a good one somewhere. 22 were at Winter Park, Copper or A-Basin. On 23 of the 34 our highest number was already 4 or 5". Why they were missed is another job.
+- **A 5" line is a fair trade, not a better one.** Five more days out a winter, two of them good. Mistakes stay level (64 and 63).
+
+| Go at | Days a winter | Good, four winters | Not good | Missed |
+|---|---|---|---|---|
+| 4" | 35 | 74 | 67 | 11 |
+| 5" | 28 | 69 | 42 | 22 |
+| **6"** | 22.5 | 61 | 29 | 34 |
+| 7" | 20 | 57 | 22 | 40 |
+
+**When two mountains look alike, the number can't choose.** Under 1" apart, the drive's extra counted, our first pick brought more on 47 evenings and the second on 49 (28 the same): 49%, 41 to 58. It is 49 and 54% with 0" and 5" asked of Steamboat. That meets the rule for a proposal that updates say "either".
+With the 3" charged a wider gap was no better a guide: the first won 47% (30 to 64) at 1 to 3" apart and 48% (26 to 68) at 3"+. With nothing charged it was, 70% and 83%. So the number does say where the most snow falls, which is often Steamboat; it doesn't say when that pays for the drive.
+
+**A look after the reading** (descriptions, `after.txt`; ideas, not results)
+- **Steamboat was good, but often not needed.** On the 61 days it sent him there, Steamboat averaged 7.5" and Winter Park 5.8". Steamboat beat Winter Park by 3"+ on 22 of them, and Winter Park had 6"+ of its own on 29.
+- **Among the three near mountains Winter Park was the one to beat.** On 115 evenings with 3"+ said at one of them, our pick averaged 5.3", always Winter Park 5.7" (ours less that -0.37", -0.86 to +0.09), the best one known afterward 6.7". Winter Park got more even when Copper or A-Basin was said up to 1" higher (17 evenings to 4). From 1 to 3" higher it was even (17 to 20, 8 the same). At 3"+ the other won 8 to 3.
+- **Beside it:** on mornings said as 2"+, Winter Park brought 1.37 times its number, Copper 1.11, A-Basin 0.91 and Steamboat 0.82 (§76's leans again). Winter Park's shrank over the four winters: 1.79, 1.29, 1.39, 1.06.
+
+**What it changes.** Nothing yet. Proposed to Aybars: when two mountains come within 1" of each other, the update says "either" and picks by drive, terrain and wind. That was 124 of 201 storm evenings; on days with two mountains at 6" already, 15 of 38, about four a winter. The rules also put the pick by number up for change when it is Worse than a habit. It was, by 0.41", under the 0.5" set as worth acting on, so always picking Winter Park isn't proposed. Not proposed now either: the lean, since NBM changed in May 2026 and a factor from the old version doesn't carry over (§76). It waits for the April check (`TODO.md`).
+
+**Limits.** This grades the number a call starts from, not our calls: no Utah RRFS, forecasters or judgment. Inches only, so nothing on wind, crowds, roads or how it skied. The 3" for Steamboat is Claude's guess. The 24 hours Winter Park's report covers are inferred from gauges (§74), not stated by the resort. Steamboat's number is its summit and its report mid-mountain, so its days were probably better up top than counted. The 83 evenings left out lacked a report, mostly A-Basin's. The lean taken out is made from the other winters, later ones too. Tables: `research-data`, `day-trips/`. Code: `research/day_trips.py`; it needs the private reports.
+
+## What did the evening miss before Winter Park's and Steamboat's big surprises? (PLAN §87; Dec 30 2026)
+**Answer: at Steamboat, cold air. At Winter Park, nothing these forecasts show.** With 2 to 6" said for the next morning at Steamboat and none of the five mountains at its bar, the coldest third of evenings (about -10 °C or colder at 10,000 feet) got 6"+ on 12 of 36, the others on 3 of 70. Neither the wind's side nor any of the other traits set the surprises apart, and at Winter Park temperature didn't either (49%, a coin flip).
+
+**1. How near was the number?** Uncalled evenings with a report, winters 2022-23 to 2025-26.
+
+| Number the evening before | Winter Park: evenings, 6"+ | Steamboat: evenings, 6"+ |
+|---|---|---|
+| under 1" | 406, 4 | 317, 0 |
+| 1 to 2" | 53, 3 | 59, 0 |
+| 2 to 3" | 17, 4 | 33, 1 |
+| 3 to 6" | **18, 9** | 73, 14 (28, 4 at 3 to 4"; 45, 10 at 4 to 6") |
+
+- **Steamboat's surprises were nearly called** (4.3" said on average, 8.8" came). None came on a number under 2".
+- **Winter Park's came from anywhere** (2.6" said, 7.8" came): 7 of 20 on a number under 2". A 3 to 5" number there is worth more than at Steamboat: half such evenings got 6"+. That is §76's "Winter Park's 3 to 5" the next morning" runs low, seen from the other side, on the old NBM. No test.
+
+**2. What else sets them apart?** How often a surprise had the higher value than an ordinary evening of the same mountain and size of number (50%: nothing). 20 and 15 surprises, no two in a row at one mountain, on 31 dates.
+
+| Trait | Winter Park | Steamboat | Both |
+|---|---|---|---|
+| Temperature at 700 mb (higher: milder) | 49% | **16%, Stands out** (chance alone under 1 in 1,000, anywhere on the list 1 in 1,000) | 35%, only two winters lean that way: Not shown |
+| How far north the wind comes from | 63% | 64% | *64%, Lead* (alone 0.03, anywhere 0.45) |
+| Wind speed | 63% | 37% | 52% |
+| HRRR and NBM apart | 52% | 49% | 51% |
+| HRRR over NBM | 39% | 55% | 46% |
+| Snow due just after the report | 47% | 50% | 48% |
+| The number's rise since morning | 51% | 59% | 55% |
+| Highest number at the other four | 40% | 46% | 42% |
+
+All others: Not shown. A page of nothing holds about one Lead. On the two winters before (HRRR alone): Steamboat's cold leans the same way but can't tell (39%, alone 0.29); its north wind holds (77%).
+
+**3. Could it be used?** Steamboat's cold: 12 of 36 against 3 of 70, 1.4 due by size. By the rules, **worth proposing**. The north wind isn't: 15 of 48, 7.1 due, under the twice asked.
+
+**Looked at after the reading, so ideas and not results:**
+- **As an update would read it** (temperature at the wettest 6 hours, -9 °C and colder, the line the live Steamboat card already uses; every evening with 2 to 6" said, whatever the other mountains said): 13 of 48 got 6"+, against 4 of 63 on milder ones.
+- **Nearly all of it is from two winters.** By winter, cold then milder: 2022-23 8 of 22, 2 of 19; 2023-24 4 of 7, 1 of 16; 2024-25 1 of 13, 1 of 16; 2025-26 0 of 6, 0 of 12. Two snow-poor winters for big mornings, or luck: this can't say. In inches the cold does better in all four (§76: 1.30, 1.35, 1.50, 2.07).
+- **It isn't only midwinter:** cold 7 of 21 against 2 of 23 in January and February, 5 of 15 against 1 of 47 in the other months.
+- **Both models show it by themselves,** 12z runs, 2 to 6" said: HRRR, which hasn't changed, 12 of 29 at -10 or colder, 4 of 29 above -7; NBM 11 of 35, 2 of 49.
+- **When 6"+ is already said,** cold makes little difference (17 of 21 at -10 or colder, 29 of 36 above -7).
+
+**4. After the storm.** Each surprise beside its ordinary evening of the nearest number, by the gauges:
+
+| | Winter Park: surprises, ordinary | Steamboat: surprises, ordinary |
+|---|---|---|
+| Gauge water after the 18z runs; HRRR's for the same hours | 0.20 on 0.10"; 0.12 on 0.14" | 0.28 on 0.17"; 0.14 on 0.15" |
+| Inches of snow to one of gauge water | 28; 14 | 25; 11 |
+| East-side wind | 0 of 20; 3 of 20 | 0 of 15; 1 of 15 |
+
+So a surprise is both more water than HRRR had and fluffier snow. Picking mornings by a high report makes both look bigger than they are. None followed a morning without a report, so none is two days in one.
+
+**What it says and doesn't.** The cold at Steamboat is §76's finding (cold storms bring 1.39 for each inch the others bring, the same winters) shown in the mornings that matter; it is **no second proof**. "Not shown" is weak: a tie that multiplies the odds by four is found only about half the time, so Winter Park may hide one. The evening's number is a stand-in for ours, half of it the old NBM. The report is mid-mountain; we forecast the summit.
+
+**Proposal, Aybars decides (words only; no number, range or call moves).** The live card on Steamboat's temperature leaves the next morning out. Add it: the evening before, with 2 to 6" said for the morning and -9 °C or colder in both models, one sentence that past cold ones this size reached 6"+ at mid-mountain about one time in four, against one in sixteen on milder ones.
+**On this December's forecasts** (no report read): with NBM's evening number at 2 to 6" the sentence would have shown for four mornings, December 14, 16, 22 and 26. Every wet Steamboat night so far was that cold, so this month it would not have told any two apart. For January 2 to 4 it would stay quiet as it stands (-6 to -10 °C).
+**Order:** rules and code committed and reviewed first (5b1ae30, mended in 0f43614); the review's finer sizes under 1" and stricter bar went in before the one reading. Code: `research/surprise_traits.py`.
