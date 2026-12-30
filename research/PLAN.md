@@ -6007,3 +6007,39 @@ One in three because the hint as it is is right 4 nights in 10, and a hint costs
 **Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
 **Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
 Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 97. Do the Weather Service's written peak forecasts bring our snow number closer? (rules fixed Dec 30 2026, before any of these forecasts was set beside a report)
+**Why.** Aybars (Dec 30): "And if possible to get historic data too we should look into that", then "Do the comparisons". The Denver, Riverton and Salt Lake offices print their own grids at named peaks, and Iowa State keeps every issue (`research/nws_peak_text.py`). Our calls weigh the Weather Service by judgment; it was never graded on past winters here, because no archive was known.
+**Gate:** where tomorrow's number and the one for two mornings out start, and whether "they say 6 inches and we don't" is a reason to go up. **Next use:** any storm from here on. Nothing goes live from this without his yes.
+**Seen before these rules:** none of it beside a report. The forecasts alone: on storm mornings the Weather Service says more than we do (Jackson 6.7" against 4.7", Steamboat 6.4 against 5.3, Alta 8.2 against 7.0, the others 0.3 to 1.0" more). §§10, 76 and 86 have read NBM and HRRR on these same winters: Steamboat and A-Basin run high the next morning, Winter Park leans low.
+
+**The numbers,** inches over the 24 hours to a report, Nov 20 to Apr 15. **This winter stays locked.**
+
+| | The next morning, winters 2022-23 to 2025-26 | Two mornings out, 2021-22 to 2025-26 |
+|---|---|---|
+| **Weather Service** | the newest issue between 8 pm and 5 am before those 24 hours begin, its day and night halves added | the same, a day earlier |
+| **We start from** | NBM's and HRRR's 12z runs averaged at Alta, Jackson, Steamboat, A-Basin and Copper, NBM alone at Winter Park and Snowmass (the past stand-in for `three_way.py`, which has Utah's RRFS too) | NBM's 06z run, at the points it was saved at |
+| **With them** | one more equal voice in that average | the average of the two |
+| Which is newer | ours, by 1 to 8 hours: what an update has in hand by midmorning | about the same |
+
+- **Peaks:** Mt. Werner for Steamboat, Berthoud Pass for Winter Park (5 miles off), Loveland Pass for A-Basin, the average of Vail and Fremont Passes for Copper, which lies between, Snowmass, Alta, Rendezvous Mountain for Jackson.
+- **Reports:** Alta's Collins plot and Rendezvous Bowl (public); the resorts' own morning numbers in Colorado, estimated ones out (private file; Steamboat's is mid-mountain). A hole on any side takes the morning out; nothing is filled in.
+- **A morning counts when we or they say 2" or more** in whole inches. Picked by forecast, never by what fell.
+
+**Readings 1 and 2, one for each lead: is our start closer with them in?** Three answers each: Colorado's five together, Alta, Jackson. Marks: (1) the average miss at least 3% smaller; (2) smaller in every winter but one; (3) smaller too with both levels evened, place by place, on the other winters, so it can't win only by being the higher or lower number; (4) of the mornings where 6"+ was said or came, the share right falls by 2 points at most; (5) the whole 95% range on that side (ten-day blocks redrawn, all places together, 2,000 times).
+
+| Word | When | What follows |
+|---|---|---|
+| **TAKE THEM IN** | all five | put to Aybars as the start there, with a test copy on this winter's newest forecasts |
+| **A LEAN** | only the range fails | told as a lean, his choice |
+| **LEAVE THEM OUT** | a larger miss, whole range | said in the notes: no equal voice. They stay something to read |
+| **NO CHANGE** | the rest | weighed by judgment, as now |
+
+**Reading 3, a flag.** We say 3 to 5" and they say 6"+: does 6"+ come more often than on other mornings when we said the *same* inches? **A REASON TO GO UP:** 15 points more, whole range over zero, 20 such mornings or more. Under 20, **TOO FEW**. Else **NOT A REASON BY ITSELF**. The first is offered as a rule card's words, never a factor.
+
+**Beside, no reading:** each place alone; theirs against NBM's, each by itself; by winter; and **their low to high end**, both halves added: how often the report lands under, inside and over. No product says what share the ends stand for, and adding two halves' ends makes too wide a range, so this only says how wide a printed range was in practice. Only issues whose ends belong to their forecast (Denver from Dec 15 2022 to Oct 9 2025, Riverton from Dec 1 2022, neither from Oct 1 to Dec 10 2023); none exist for Alta, and none is given for Copper, which averages two peaks.
+
+**What it can see** (`tries`, invented reports, 200 a world; Colorado taken as reporting every morning). If the truth sits round our own start: never TAKE THEM IN; LEAVE THEM OUT in Colorado 90 to 94% of the time; the flag comes up falsely 2 to 6%. If it sits round the average with them: TAKE THEM IN in Colorado 72% the next morning and 85% two out, at Jackson half the time, at Alta 22 to 31%. If it sits round theirs: always. So a "no change" at Alta or Jackson isn't proof of nothing.
+**Weak spots.** The offices build their grids from NBM among others, so the two aren't independent. NBM went to a new version in May 2026: a gain over the old one may shrink. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Before mid-December 2022 the halves were printed as ending at 6 and 6, not 5 and 5, and may be an hour off. The page doesn't say which 24 hours a Bowl value covers. Six answers in readings 1 and 2: with nothing there, one of them passes by luck well under one time in ten. Winters already read for near relatives.
+**April 30 2027:** this winter's issues and the odds saved since Dec 29 (`nws-odds/` on `runs-2026-27`), by the same rules, beside today's NBM.
+**Built in** `research/nws_peak_grade.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`); tests `pipeline/test_nws_peak_grade.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
