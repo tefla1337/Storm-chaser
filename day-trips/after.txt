@@ -1,0 +1,40 @@
+A. Only Winter Park, Copper and A-Basin
+  3"+ said at one of the three: 115 evenings; our pick [34, 44, 37]
+    our pick: average 5.30", 6"+ on 44
+    lean taken out: average 5.75", 6"+ on 53; our pick less this -0.45" (-0.74 to -0.17); winters -0.21 -1.04 -0.21 -0.52
+    Winter Park: average 5.67", 6"+ on 50; our pick less this -0.37" (-0.86 to +0.09); winters -0.24 -1.12 -0.29 +0.19
+    Copper: average 4.76", 6"+ on 40; our pick less this +0.54" (+0.01 to +1.12); winters +0.97 +0.42 +0.21 +0.52
+    A-Basin: average 4.05", 6"+ on 27; our pick less this +1.24" (+0.73 to +1.78); winters +1.76 +0.77 +1.18 +1.10
+    best, known afterward: average 6.71", 6"+ on 67; our pick less this -1.42" (-1.77 to -1.08); winters -1.24 -1.85 -1.53 -1.00
+  6"+ said at one of the three: 42 evenings; our pick [11, 16, 15]
+    our pick: average 6.98", 6"+ on 23
+    lean taken out: average 7.79", 6"+ on 26; our pick less this -0.81" (-1.49 to -0.22); winters +0.00 -1.67 -0.33 -0.90
+    Winter Park: average 6.95", 6"+ on 21; our pick less this +0.02" (-1.00 to +0.94); winters +1.80 -1.25 +0.13 +0.50
+    Copper: average 6.64", 6"+ on 23; our pick less this +0.33" (-0.53 to +1.30); winters +0.00 +0.83 +0.33 -0.10
+    A-Basin: average 5.95", 6"+ on 19; our pick less this +1.02" (+0.38 to +1.63); winters +1.40 +1.00 +1.07 +0.80
+    best, known afterward: average 8.38", 6"+ on 31; our pick less this -1.40" (-2.10 to -0.80); winters -0.60 -1.92 -1.40 -1.20
+B. The better of Copper and A-Basin in our number, less Winter Park (evenings with 3"+ said at one of the three)
+  -99 to 0: 34 evenings; that one more 6, same 5, Winter Park more 23; average -1.9"
+  0 to 1: 23 evenings; that one more 4, same 2, Winter Park more 17; average -2.0"
+  1 to 2: 23 evenings; that one more 10, same 4, Winter Park more 9; average -0.3"
+  2 to 3: 22 evenings; that one more 7, same 4, Winter Park more 11; average -0.4"
+  3 to 99: 13 evenings; that one more 8, same 2, Winter Park more 3; average +1.5"
+C. How the number sits, mornings said 2"+: inches fallen over said, winter by winter
+  Winter Park: 123 mornings, 1.37; 1.79 1.29 1.39 1.06
+  Copper: 123 mornings, 1.11; 1.15 1.06 1.21 0.95
+  A-Basin: 134 mornings, 0.91; 0.96 0.86 1.00 0.78
+  Steamboat: 194 mornings, 0.82; 0.87 0.98 0.71 0.73
+D. Our GO days (Steamboat 3")
+  sent to Steamboat 61: average 7.5"; Winter Park those mornings 5.8", 6"+ on 29; best of the three near 6.7", 6"+ on 34
+    Steamboat 3"+ more than Winter Park on 22, than the best near one on 17
+    a near mountain said 6"+ too: 15, good 15, a near mountain 6"+ on 10
+    only Steamboat said 6"+: 46, good 30, a near mountain 6"+ on 24
+  sent to a near mountain 26: good 15; Winter Park every time instead: 13
+E. Going at 5" instead of 6": the extra days
+  21 days: good 10, another mountain good 2, 4 to 5" 8
+F. Days with no Steamboat: GO when one of the three near mountains says the line
+  4": 83 days; our pick good 34, Winter Park good 37, any near good 52, missed at home 25
+  5": 59 days; our pick good 29, Winter Park good 25, any near good 39, missed at home 38
+  6": 42 days; our pick good 23, Winter Park good 21, any near good 31, missed at home 46
+G. How often "either" (under 1" apart, Steamboat 3") would be said
+  storm evenings 124 of 201; GO evenings 35 of 90; GO evenings with two or more mountains at 6" 38, of those under 1" 15
