@@ -5827,4 +5827,5 @@ No trees: §90 found they did not beat a fixed mix.
 **Weak spots.** §89's on gauges. A day here ends at 1 am, a resort's morning report about 5 am. By evening an 18z run of both is in hand, fresher than this 12z. NBM has had four versions in these winters, HRRR one, which favors HRRR's factor.
 
 **The pull:** about 16 GB of HRRR and 9 GB of NBM, both free. Code: `research/mountain_short.py`.
+**The picks (Dec 29, choosing winters only, before the scored run).** Boxes: HRRR 9 by 9 cells (squared miss 2.205; 2.217 at 3, 2.252 at its nearest cell), NBM 3 by 3 (2.042; 2.057 at its nearest, 2.070 at 9). The four: **NBM 0.3, HRRR 0.2, ECMWF with GEFS 0.2, GraphCast 0.3** (1.677; the next dozen sets within 0.6%). On the same days NBM alone 1.973, the pair 1.885, HRRR alone 2.223, ECMWF with GEFS alone 1.847.
 **Order of work.** As §90's: pull, counts only; rules and scorer reviewed on invented data; the choices; one scoring run, one reading, reviewed.

@@ -161,8 +161,8 @@ def pull(root, model):
 
 
 # ---------- the numbers ----------
-BOX = None                                                     # {model: cells a side}, from `choose`
-WEIGHTS = None                                                 # the four's weights in SOURCES' order, from `choose`
+BOX = {"hrrr": 9, "nbm": 3}                                     # {model: cells a side}, from `choose`, Dec 29 2026
+WEIGHTS = (.3, .2, .2, .3)                                      # the four's weights in SOURCES' order, from `choose`, Dec 29 2026
 SOURCES = ("nbm", "hrrr", "ensembles", "graphcast")
 BARS = ("nbm, as it is", "nbm", "nbm, trimmed")
 FOUR = (2021, 2022)                                            # choosing winters with GraphCast
