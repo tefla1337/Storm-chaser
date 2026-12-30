@@ -5485,3 +5485,66 @@ Code: `research/ski_hours.py`.
 Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
 **Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.
+
+## 84. Can a model trained on every mountain gauge in the West bring forecast water closer? (rules fixed Dec 29 2026, before any of these forecasts was set beside a gauge here)
+**Why (Aybars, Dec 29).** "I think my end goal, albeit crazy, is to have something like the AIFS, or opensnow PEAKS". This is the first step toward a small PEAKS: keep the global models as inputs, and learn from many gauges how
+mountains change what they say. **Gate:** whether such a model is worth running quietly beside our number. Nothing here touches a forecast, a call or the app, and even a clear win only leads to a proposal.
+
+**Why it could work where 13 tweaks to the chart did not (§25).** Those had two places. This has some 800 gauges with the ground around each, so it can learn what no single place can teach: how a wind direction, a cold or warm storm or
+a steep slope upwind changes the water. **Why it may not.** §39 found that how much a mountain is under-forecast hardly changes from winter to winter, so one number a place already takes most of the gain. What is left is the part
+that changes from storm to storm, and much of that is the forecast itself being wrong, which no terrain can mend. Published work: a neural network beat older statistics at every lead for daily water in the West (Hu and others 2023, Monthly
+Weather Review), but on a 34-year archive of its own regional model. At places without a gauge, methods that borrow from many stations carry over better than ones built for a single station (arXiv 2609.07512, on temperature and pressure). Tree
+methods can't go past the biggest storm they were shown, and neural ones have done better on heavy rain (Pic and others 2025). OpenSnow says PEAKS 2.0 does the same job in the same order (coarse forecast, finer copy, station correction); its scores are its own.
+
+**Seen before the rules were fixed.** §14 and §21 (these ensembles at six gauges, five of them in this test, on these same winters), §39 (the shortfall by gauge, winters 2021-22 on). From these files: shapes, blanks and gauge counts only.
+
+**What is compared.** Water at the gauge, inches; not snow. The ratio is a later step with its own test.
+- **Truth:** every SNOTEL gauge in the eleven western states, the day's rise in accumulated precipitation (AWDB `PREC`), 08z to 08z, Nov 1 to Apr 30. A fall of 0.1" or less is a zero; a bigger fall, a day over 10" or a missing end blanks the day.
+  A gauge winter counts if 80% of its days are whole and its snowpack did not gain over 1.5 times what the gauge caught (a plugged gauge). A gauge is scored if it has a counted winter to train on and one to test on.
+- **Forecasts:** ECMWF and GEFS ensembles, 00z, every member, 0.25 degrees (dynamical.org, CC BY 4.0), read as in §14. A run missing either is left out for everyone.
+- **Two windows, never pooled: each of days 1 and 2 alone (24 hours), and days 3 to 5 added up (72 hours). Days 3 to 5 is the main one**, as in §14: it is when a trip is decided.
+- **Terrain:** AWS Terrain Tiles (public), about 450 m a pixel. **PRISM** 1991-2020 normals, 4 km (free to use with credit).
+
+**Winters.** Forward only: no method sees a winter at or after the one it is scored on. Every choice is made on 2020-21 to 2022-23, each left out in turn. **Scored once: 2023-24, 2024-25 and 2025-26**, each with all winters before it to learn from.
+- *Model versions.* GEFS stayed at version 12. ECMWF's ensemble went from 18 to 9 km in June 2023, so 2023-24 is learned from the old version only: the hard case a live model meets at every upgrade. The older and newer winters are told apart by an input.
+  The simple factor gets the same chance: it is made once from all earlier winters and once from those since June 2023 where there are any, **and the model must beat whichever did better in that window.** ECMWF changed again in May 2026: this fall (Nov 1 to Dec 28) is printed as a description.
+
+**Two tests.**
+- **A, known gauges, a winter never seen.** What we would run: our mountains have gauges near.
+- **B, places never seen either.** Six groups, each left out in turn: every gauge within 40 km of Alta, Jackson, Winter Park, Copper, A-Basin or Steamboat (**"our mountains"**), and the rest in 2 by 2 degree squares dealt at random (seed 84) into five. Gauges within 50 km of any left-out gauge
+  are kept out of training too, so no neighbor leaks. Nothing measured at a left-out gauge reaches a method; its record is used only to score.
+
+**The methods.** Each gives one number, its expected water.
+- **Raw:** half ECMWF's average, half GEFS's.
+- **Factor (the bar in A):** each ensemble times its own factor for that gauge and window (gauge total over forecast total), then half and half. §14's recipe.
+- **Terrain guess (the bar in B),** the better of two, picked on the three choosing winters: (i) the factors of the gauges around, by distance, moved to the place's height above the model's ground (reach and height slope fitted on the training gauges); (ii) PRISM's Nov to Apr water over the forecast's own average there, times one number
+  for the West. PRISM read most of these gauges when it was made, held-out ones too, so (ii) has an unfair edge. It is kept as a hard bar, and the model gets no PRISM.
+- **Same trees, no terrain (the second bar in both):** the model below, shown only the bar's number, the two ensembles' averages and spread, the lead and the date. What it gains comes from trimming forecasts toward the middle, not from knowing mountains.
+- **The model:** boosted trees (LightGBM, ordinary processors) that start from the bar's number and learn a multiplier (Tweedie loss, which aims at the average, not the middle, so it isn't paid for calling low). Inputs: all of the above; the days on either side; the forecast at the grid points around; wind direction and speed from ECMWF's 500 and 850 mb heights;
+  the layer's temperature (their thickness) and curvature; the gauge's height, and its height above the ground averaged over 10, 30 and 60 km; the slope into the wind at 5, 20 and 60 km; the highest ground upwind within 50 and 150 km. No latitude, longitude, name or state, so it can't just memorize a place.
+  Choices allowed on the choosing winters: tree size, number of trees, learning speed, Tweedie power, and dropping an input group. Every try is logged with its number.
+
+**Scores.**
+1. **Average miss,** every day, dry ones too; each gauge's divided by its own average water a window, then all gauges alike. **Gain** = 1 minus the model's miss over the bar's. The squared miss is read beside it.
+2. **Big days, on their own.** A gauge's big day (or 72 hours) is the top 2.5% of its Nov to Apr windows over the six winters, and at least 0.5".
+   - **Catches:** each method names as many big windows at a gauge as there really were (its own highest forecasts in the scored winters). The share it gets right. Every method names the same number, so calling everything high or low can't help.
+   - **Size:** on the days a big one fell, forecast over gauge. Every method falls short here, because the days are picked by what fell; it is a guard, not a prize: the model may not be more than 0.03 below the bar.
+   - **Said big:** where a method's number itself reaches the gauge's big mark, how often one came and the forecast over gauge there. Printed.
+Ranges: 95%, whole 10-day blocks redrawn within each winter, all gauges together, 2,000 times, seed 84. The gain over the better of two bars is taken inside each redraw.
+
+**What it is called.** Read for each test and window; days 3 to 5 decide. The first that fits:
+- **Win:** gain over the first bar 5% or more, over the second above 0, both ranges clear of 0; the squared miss agrees; ahead in at least two of three winters; total water within 10% of the gauges'; **and** big catches ahead of the first bar with the range clear of 0, with the size guard met.
+- **Win on ordinary days only:** all of the first part; the catches' range includes 0; size guard met. Not enough for a proposal by itself.
+- **Closer by calling low, not a win:** the first part met, but catches clearly behind or the size guard failed.
+- **Dud:** the gain over either bar is under 2%.
+- **Tie:** anything else.
+
+**A proposal to run it quietly beside our number needs** Win in A at days 3 to 5, and at "our mountains" a gain above 0 with catches no worse than the bar's (too few gauges there for a verdict of their own). A win in B alone says the model knows terrain and is worth more work, not that it helps where we ski.
+A dud in A at both windows closes trees on these inputs. A bigger model is then worth a graphics card only if B shows terrain was learned.
+
+**Printed, no verdict:** each winter; Raw; the six groups; our six gauges one by one; the three days of 3 to 5 alone; the biggest inputs; results with the day's water taken as the larger of the gauge's and the snowpack's gain (gauges miss windblown snow); NBM's water at our six gauges on the same days where `research-data` `blend/core/` has them (version 4, before it ran dry, May 2026).
+
+**Weak spots.** Three scored winters, some 54 blocks. SNOTEL reads to 0.1" and sits in sheltered clearings, below the tops we ski; no gauge here is a resort stake. Two ensembles' averages smooth a storm whose timing is unsure. Tests of §14 and §21 used these winters, so they are fresh for this model but not for us.
+
+**The pull:** about 95 GB read from a free public archive, about 70 minutes, under 1 GB kept. It runs only on Aybars's yes. Code: `research/mountain_model.py`.
+**Order of work.** (1) These rules, reviewed. (2) Pull, counts only. (3) Scorer tried on invented data: a planted terrain effect is found, none is found where none was planted, a held-out gauge's record can't reach its forecast. (4) Choices on the first three winters. (5) One scoring run, one reading in `research/backtest.md`, reviewed.
