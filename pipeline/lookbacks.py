@@ -4,7 +4,7 @@
 Usage:
     lookbacks.py [YYYY-MM-DD]      as of that morning (default today, MT): each storm still ahead with its last `before` row, each storm due its `after` row (its last report
                                    morning has come and it has none), any miss that has now come in three storms, and each TEST a second opinion named that he still has to decide on
-    lookbacks.py --tests           for a short update: only a TEST that can be read by now and is needed before the next main update, or "No test to read."
+    lookbacks.py --tests           for a short update: only a TEST that can be read by now and is needed before the next main update that writes to him, or "No test to read."
 
 A trip (kind trip) is due the morning after its last ski day. A storm is one kind and place, and mornings that share a day or touch. One system over two or three places counts once toward the three, and so does one
 told both as a storm and as a trip.
