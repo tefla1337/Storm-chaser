@@ -75,7 +75,11 @@ def starts(eras, sites):
 
     def read(t):
         return {"start": t[..., :6].sum(-1) / t[..., 6:12].sum(-1), "later": t[..., 12:18].sum(-1) / t[..., 6:12].sum(-1), "curve": hf.curve(t)}
-    whole, many = read(sum(v.sum(0) for v in sums)), read(hf.redraw(sums, rng))
+    drawn = hf.redraw(sums, rng)
+    some = (drawn > 0).all(-1)                                 # three weeks of October alone can be drawn as one dry block over and over: no ratio there
+    if some.mean() < .98:
+        raise ValueError(f"{(~some).sum()} of {REDRAWS} redraws hold no snow")
+    whole, many = read(sum(v.sum(0) for v in sums)), read(drawn[some])
     return {k: (whole[k], *hf.ends(many[k])) for k in whole}
 
 
@@ -129,15 +133,6 @@ def label_evening(v, low, high):
 def from_first_hours(v, low, high):
     """The evening page over the mended one: do the first hours themselves carry the move?"""
     return "the first hours carry it" if (v <= .95 and high < 1) or (v >= 1.05 and low > 1) else "not shown to come from the first hours"
-
-
-# ---------- beside the reports ----------
-def closer(miss_a, miss_b, blocks):
-    """Percent smaller b's average miss is than a's, with its range. Blanks are left out of both."""
-    ok = np.isfinite(miss_a) & np.isfinite(miss_b)
-    b = hf.in_blocks(np.stack([np.where(ok, m, 0).sum(1) for m in (miss_a, miss_b)], 1), blocks)
-    t, many = b.sum(0), hf.redraw([b], np.random.default_rng(SEED))
-    return (1 - t[1] / t[0]) * 100, *hf.ends((1 - many[:, 1] / many[:, 0]) * 100), int(ok.sum())
 
 
 # ---------- pages ----------
@@ -240,12 +235,11 @@ def reports(new):
     k = {n: WAYS.index(n) for n in ("whole morning run", "12z run", "evening page", "evening page, mended")}
     wet = (np.nanmax(np.nan_to_num(w[:, list(k.values())]), 1) >= 1) | (np.nan_to_num(truth) >= 1)
     truth = np.where(wet & np.isfinite(w[:, 0]), truth, np.nan)
-    out = ["# Beside the resorts' reports, this fall (a description)", "", f"{int(np.isfinite(truth).sum())} resort mornings with an inch or more in a run or on the report.", "", "| Way | Its total over the reports' | Average miss | Closer than the evening page |", "|---|---|---|---|"]
+    out = ["# Beside the resorts' reports, this fall (a description)", "", f"{int(np.isfinite(truth).sum())} resort mornings with an inch or more in a run or on the report.", "", "| Way | Its total over the reports' | Average miss |", "|---|---|---|"]
     miss = {n: np.abs(w[:, i] - truth) for n, i in k.items()}
     for n, i in k.items():
-        g = closer(miss["evening page"], miss[n], hf.blocks(days))
         ok = np.isfinite(truth)
-        out.append(f"| {n} | {w[:, i][ok].sum() / truth[ok].sum():.2f} | {np.nanmean(miss[n]):.2f}\" | {g[0]:.1f}% ({g[1]:.1f} to {g[2]:.1f}) |")
+        out.append(f"| {n} | {w[:, i][ok].sum() / truth[ok].sum():.2f} | {np.nanmean(miss[n]):.2f}\" |")
     (new / "reports-result.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 
