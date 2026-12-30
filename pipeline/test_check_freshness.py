@@ -428,6 +428,12 @@ def caic(late, newest="2026122918"):
     return "run_utc,site\n" + "".join(f"{r},{s}\n" for r, s in got if r) + "2026122700,FWAB\n"
 
 
+def pages(folder, caic="2026122918", utah="2026122912"):
+    """runs.csv of either save, every mountain on one run."""
+    job, newest = {"caic": (cf.caic_save, caic), "utah-snow": (cf.utah_snow_save, utah)}[folder]
+    return "run_utc,site\n" + "".join(f"{newest},{s}\n" for s in job.SITES)
+
+
 at = parse("2026-12-31T06:00:00Z")                                               # 36 h after the 18z run of Dec 29
 assert cf.check_caic(caic({}), at)[1] == [] and cf.check_caic(caic({}), at + timedelta(hours=1))[1] == cf.caic_save.SITES
 assert cf.check_caic(caic({"COPPERMTN": "2026122912"}), at)[1] == ["COPPERMTN"] and cf.check_caic(caic({"FWAB": None}), at)[1] == ["FWAB"]
@@ -435,17 +441,23 @@ for text, bad in ((NOT_STARTED, []), (None, ["all"]), ("", cf.caic_save.SITES)):
     assert cf.check_caic(text, parse("2026-12-29T23:59:00Z"))[1] == bad, text
 assert cf.check_caic(NOT_STARTED, parse("2026-12-30T00:00:00Z"))[1] == ["all"]
 assert cf.check_caic(caic({}), parse("2027-04-30T23:59:00Z"))[1] and not cf.check_caic(None, parse("2027-05-01T00:00:00Z"))[1]
+# Utah's snow forecasts, by the same rule with their own limit
+late = parse("2027-01-02T06:00:00Z")                                              # 30 h after the 00z run of Jan 1
+assert cf.check_utah_snow(pages("utah-snow", utah="2027010100"), late)[1] == []
+assert cf.check_utah_snow(pages("utah-snow", utah="2027010100"), late + timedelta(hours=1))[1] == list(cf.utah_snow_save.SITES)
+assert cf.check_utah_snow(pages("utah-snow", utah="2027010100").replace("2027010100,CLN", "2026123112,CLN"), late)[1] == ["CLN"]
+assert not cf.check_utah_snow(NOT_STARTED, parse("2026-12-31T23:59:00Z"))[1] and cf.check_utah_snow(NOT_STARTED, parse("2027-01-01T00:00:00Z"))[1] == ["all"]
 cf.gh = lambda path, jq, tries=3: {"runs-2026-27": "obs\ncaic", "runs-2026-27:caic": "abc", "abc": base64.b64encode(b"run_utc").decode()}[path.split("/")[-1]]
-assert cf.caic_runs(at) == "run_utc"
+assert cf.page_runs(at, "caic") == "run_utc" and cf.page_runs(at, "utah-snow") == NOT_STARTED
 cf.gh = lambda path, jq, tries=3: "obs"
-assert cf.caic_runs(at) == NOT_STARTED
+assert cf.page_runs(at, "caic") == NOT_STARTED
 cf.gh = lambda path, jq, tries=3: None
-assert cf.caic_runs(at) is None
+assert cf.page_runs(at, "caic") is None
 cf.gh = real_gh
 
 # SNOTEL: the obs job commits even when the fetch got no data, so main() also reads the newest snapshot's `fetched`.
 # Run whole, with every other check green and `gh` faked for the two reads of the obs branch.
-for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved", "copies_stamp", "caic_runs"):
+for name in ("own_commit_date", "dispatches", "saved_runs", "pr_titles", "rules_candidates", "chart_log", "shortrange_rows", "hours_names", "summit_saved", "copies_stamp", "page_runs"):
     assert hasattr(cf, name)
 cf.own_commit_date = lambda branch: now - timedelta(hours=1)
 cf.dispatches = lambda wf, when: 12
@@ -457,7 +469,7 @@ cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121712")
 cf.summit_saved = summit
 cf.copies_stamp = lambda when: f"{when - timedelta(hours=20):%Y-%m-%dT%H:%MZ}\n"
-cf.caic_runs = lambda when: caic({})
+cf.page_runs = lambda when, folder: pages(folder)
 
 
 def snap(fetched, readings=None):
@@ -518,9 +530,11 @@ cf.shortrange_rows = lambda when: sr(["2026121706"])
 cf.hours_names = lambda: hrs("2026121618")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped snow-by-the-hour page
 cf.hours_names = lambda: hrs("2026121706")
-cf.caic_runs = lambda when: caic({}, "2026120100")
+cf.page_runs = lambda when, folder: pages(folder, caic="2026120100")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped save of the avalanche center's model
-cf.caic_runs = lambda when: caic({})
+cf.page_runs = lambda when, folder: pages(folder, utah="2026120100")
+assert run(snap(ago(hours=1)))[0] == 1                                           # or of Utah's snow forecasts
+cf.page_runs = lambda when, folder: pages(folder)
 cf.summit_saved = lambda: summit(15)
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped lift save
 cf.summit_saved = summit
