@@ -852,7 +852,7 @@ def air(git, sites):
     return out
 
 
-def new_snow(reports, calls, mornings, air):
+def new_snow(reports, calls, mornings, air, colorado=False):
     """{day: app_days.tag()'s snow} at one resort: the report's inches once it is in, else our number's part for that morning, else NBM's.
     reports: fell()'s days, with the report's own water where it has any."""
     got = {m["d"]: (m["nbm"], "nbm", None) for m in mornings if m.get("nbm") is not None}
@@ -867,7 +867,10 @@ def new_snow(reports, calls, mornings, air):
         prior = got.get(y, (None, None, None))[0]
         top = d if v >= 3 or not prior else y                  # the snow being skied: this report's, or the one before under a dusting
         inches, _, water = got[top]
-        out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, inches / water if water and inches else None, dt.date.fromisoformat(d))}
+        ratio, ski = inches / water if water and inches else None, dt.date.fromisoformat(d)
+        out[d] = {"in": v, "from": src, "before": prior, "heavy": days.heavy(dt.date.fromisoformat(top), air, ratio, ski)}
+        if colorado and out[d]["heavy"] and days.guess(air, ratio, ski):
+            out[d]["guess"] = True
     return out
 
 
@@ -1061,7 +1064,7 @@ def build(main, git, now, maps, online=True):
         problems.append({"what": "some NWS weather alerts", "why": "no answer for " + ", ".join(n for r, v in data["alertsMissed"].items() for n in ([r] if v is True else v))})
     part("the air the snow falls through", lambda: air(git, m), {})
     skies = data.pop("the air the snow falls through")
-    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), [{"d": today.isoformat(), "nbm": x.pop("this_morning", None)}] + x["mornings"], skies.get(c, {})) for c, x in m.items()}, {})
+    part("new snow by day", lambda: {c: new_snow((data["fell"].get(c) or {}).get("days", []), calls.get(c, []), [{"d": today.isoformat(), "nbm": x.pop("this_morning", None)}] + x["mornings"], skies.get(c, {}), c in REGIONS["colorado"]["sites"]) for c, x in m.items()}, {})
     fresh_snow = data.pop("new snow by day")
     for c, x in m.items():
         x["days"] = days.weather(x.get("steps") or [], nxt, light and light["days"].get(c), fresh_snow.get(c), c)

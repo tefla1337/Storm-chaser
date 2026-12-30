@@ -22,7 +22,9 @@ once it is in, else our own number's part for that morning (day_split.by_morning
   heavy   on a powder day only: under 11 inches of snow per inch of water where the report gives the water; else the snow of the 24 h to that morning falls
           with the air at 700 mb (about 10,000 ft) warmer than -7.5 C (European ensemble, each 6 h counted by its share of wet members); or that air is
           -3 C or warmer at 11 am. With under 3" on the report it is the snow of the report before that is judged. Not known, not counted. In Colorado
-          700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast.
+          700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast. When that line
+          called Colorado snow heavy on past mornings, observers measured under 11 to 1 on 12% (research/backtest.md, PLAN section 85), so there it reads
+          "not the lightest snow". The step it takes off is the same.
 
 A QUIET DAY, under 6 inches (fixed Dec 22 2026; the word GOOD was "nice" until Dec 26, nothing else changed):
   ROUGH   gusts of 45 mph or more (about where the NWS issues a wind advisory, and where exposed lifts start to go on hold); or feels
@@ -102,7 +104,8 @@ def powder(snow):
 
 def tag(sky, gust, feel, falling, rain, light=None, snow=None):
     """(word, reasons) by the header's rule. falling: the NWS's inches while it is light. light: app_light.py's reading for the day, or None.
-    snow: {"in": the morning report, "more": 5 to 11 am, "before": the report before, "heavy": True, False or None}, or None."""
+    snow: {"in": the morning report, "more": 5 to 11 am, "before": the report before, "heavy": True, False or None, "guess": heavy() said so
+    from the storm's temperature alone, in Colorado}, or None."""
     snow = snow or {}
     new, pow_day, deep = powder(snow)
     word = "sunny" if sky <= SUNNY else "partly sunny" if sky <= PARTLY else "mostly cloudy" if sky <= MOSTLY else "cloudy"
@@ -116,7 +119,7 @@ def tag(sky, gust, feel, falling, rain, light=None, snow=None):
         had = had if snow.get("from") != "nbm" else math.floor(had + 0.5)      # NBM's tenths say more than it knows
         why.append((f'{had:g}" new' + (f', {more}" more by 11 am' if more > 0 else "") if had else f'{new}" new by 11 am') if new >= POWDER else f'{had:g}" new on {snow["before"]:g}" the day before')
         if snow.get("heavy") is not None:
-            why.append("heavy snow" if snow["heavy"] else "dry snow")
+            why.append(("not the lightest snow" if snow.get("guess") else "heavy snow") if snow["heavy"] else "dry snow")
     if rain:
         why.append("rain")
     if gust >= NICE_GUST:
@@ -156,6 +159,12 @@ def heavy(day, steps, ratio=None, ski=None):
     got = [steps[k] for k in (f"{t:%Y-%m-%dT%H:%MZ}" for t in ends) if k in steps]
     wet = sum(w for _, w in got)
     return sum(c * w for c, w in got) / wet > HEAVY_C if wet else None
+
+
+def guess(steps, ratio, ski):
+    """Would heavy()'s answer rest on the storm's temperature alone: no water in the report, and no thaw by 11 am of the ski day?"""
+    noon = steps.get(f"{ski}T18:00Z")
+    return not ratio and not (noon and noon[0] >= WARM_C)
 
 
 def weather(steps, first, light=None, snow=None, code=None):

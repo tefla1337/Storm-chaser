@@ -99,6 +99,17 @@ def test_heavy_snow_comes_from_the_water_or_the_air():
     assert ad.heavy(d, {}) is None and ad.heavy(d - dt.timedelta(1), at(0, 0, -9, -8, -2), 14, d) is True              # yesterday's snow, warmed today
 
 
+def test_colorado_snow_judged_by_temperature_alone_gets_a_milder_word_and_the_same_rating():
+    at = lambda noon: {"2026-12-26T18:00Z": (noon, 1)}
+    d = dt.date(2026, 12, 26)
+    assert ad.guess(at(-6), None, d) and ad.guess({}, None, d) and not ad.guess(at(-6), 9, d) and not ad.guess(at(-3), None, d)      # the report's water, or a thaw, is still heavy
+    for new in (3, 6, 8, 12, 20):
+        for gust in (10, 36, 46):
+            a, b = (ad.tag(95, gust, 10, 2, False, None, {"in": new, "before": 8, "heavy": True} | g) for g in ({}, {"guess": True}))
+            assert a[0] == b[0] and [x.replace("not the lightest snow", "heavy snow") for x in b[1]] == a[1]
+            assert "not the lightest snow" in b[1] or "heavy snow" not in a[1]
+
+
 def step(t, **kv):
     return {"t": t, "lo": 10, "hi": 20, "wind": 5, "gust": 12, "snow": 0.0, "sky": [90, 10], "wx": ""} | kv
 
