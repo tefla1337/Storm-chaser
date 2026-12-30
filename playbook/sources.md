@@ -62,7 +62,8 @@ Paraphrased, never copied. "Ours" says whether we tested it. New ones: `research
 | Vernier: an open AI model that sharpens HRRR's wind and temperature to 100 m; by its makers, strong winds still read low | arXiv 2611.39922; huggingface.co/allenai/vernier | Not tested (`TODO.md`) |
 
 **Weather Service mountain odds** (experimental): two 12 h periods at named peaks, water and snow at 5, 25, 75 and 95%, hourly ratio and wind. `https://www.weather.gov/source/<office>/snow/js/<place>.json`, offices `slc` (`alta`), `riw` (`Rendezvous_Mountain`), `bou` (`Mt_Werner`, `Berthoud_Pass`, `Loveland_Pass`, `Vail_Pass`, `Snowmass`);
-readable from the cloud with a browser's name, Dec 30. The spread is WPC's 61-member ensemble moved to fit the office's own number. Not saved or graded yet.
+readable from the cloud with a browser's name, Dec 30. The spread is WPC's 61-member ensemble moved to fit the office's own number. Saved since Dec 30 2026 (`pipeline/nws_odds_save.py`), not graded.
+The same offices' written forecasts at those peaks (products AVGBOU, AVGRIW, AVGSLC) are archived back to 2020 and 2021: `research/nws_peak_text.py`, tables on `research-data` `nws-peaks/`. Not graded.
 
 ## Verification data
 | Source | What |

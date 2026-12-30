@@ -428,9 +428,9 @@ def caic(late, newest="2026122918"):
     return "run_utc,site\n" + "".join(f"{r},{s}\n" for r, s in got if r) + "2026122700,FWAB\n"
 
 
-def pages(folder, caic="2026122918", utah="2026122912"):
-    """runs.csv of either save, every mountain on one run."""
-    job, newest = {"caic": (cf.caic_save, caic), "utah-snow": (cf.utah_snow_save, utah)}[folder]
+def pages(folder, caic="2026122918", utah="2026122912", odds="202612170041"):
+    """runs.csv of one of the saves, every mountain on one run."""
+    job, newest = {"caic": (cf.caic_save, caic), "utah-snow": (cf.utah_snow_save, utah), "nws-odds": (cf.nws_odds_save, odds)}[folder]
     return "run_utc,site\n" + "".join(f"{newest},{s}\n" for s in job.SITES)
 
 
@@ -447,6 +447,13 @@ assert cf.check_utah_snow(pages("utah-snow", utah="2027010100"), late)[1] == []
 assert cf.check_utah_snow(pages("utah-snow", utah="2027010100"), late + timedelta(hours=1))[1] == list(cf.utah_snow_save.SITES)
 assert cf.check_utah_snow(pages("utah-snow", utah="2027010100").replace("2027010100,CLN", "2026123112,CLN"), late)[1] == ["CLN"]
 assert not cf.check_utah_snow(NOT_STARTED, parse("2026-12-31T23:59:00Z"))[1] and cf.check_utah_snow(NOT_STARTED, parse("2027-01-01T00:00:00Z"))[1] == ["all"]
+# The Weather Service's peak odds, named by the minute they were made
+made = "202701010641"
+late = parse("2027-01-01T06:41:00Z") + timedelta(hours=cf.NWS_ODDS_LIMIT_H)
+assert cf.check_nws_odds(pages("nws-odds", odds=made), late)[1] == []
+assert cf.check_nws_odds(pages("nws-odds", odds=made), late + timedelta(hours=1))[1] == list(cf.nws_odds_save.SITES)
+assert cf.check_nws_odds(pages("nws-odds", odds=made).replace(f"{made},ALTA", "202612292135,ALTA"), late)[1] == ["ALTA"]
+assert not cf.check_nws_odds(NOT_STARTED, parse("2026-12-31T23:59:00Z"))[1] and cf.check_nws_odds(NOT_STARTED, parse("2027-01-01T00:00:00Z"))[1] == ["all"]
 cf.gh = lambda path, jq, tries=3: {"runs-2026-27": "obs\ncaic", "runs-2026-27:caic": "abc", "abc": base64.b64encode(b"run_utc").decode()}[path.split("/")[-1]]
 assert cf.page_runs(at, "caic") == "run_utc" and cf.page_runs(at, "utah-snow") == NOT_STARTED
 cf.gh = lambda path, jq, tries=3: "obs"
@@ -534,6 +541,8 @@ cf.page_runs = lambda when, folder: pages(folder, caic="2026120100")
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped save of the avalanche center's model
 cf.page_runs = lambda when, folder: pages(folder, utah="2026120100")
 assert run(snap(ago(hours=1)))[0] == 1                                           # or of Utah's snow forecasts
+cf.page_runs = lambda when, folder: pages(folder, odds="202612010641")
+assert run(snap(ago(hours=1)))[0] == 1                                           # or of the Weather Service's peak odds
 cf.page_runs = lambda when, folder: pages(folder)
 cf.summit_saved = lambda: summit(15)
 assert run(snap(ago(hours=1)))[0] == 1                                           # and a stopped lift save
