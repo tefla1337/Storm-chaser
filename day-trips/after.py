@@ -69,3 +69,13 @@ gap = v[:, 3] - v[:, 2]
 storm = (t.whole(o[:, :4]) >= 3).any(1) | (t.whole(n[:, :4]) >= 3).any(1)
 bar = t.whole(o[:, :4]) >= 6
 print(f"  storm evenings {(storm & (gap < 1)).sum()} of {storm.sum()}; GO evenings {(g & (gap < 1)).sum()} of {g.sum()}; GO evenings with two or more mountains at 6\" {(g & (bar.sum(1) > 1)).sum()}, of those under 1\" {(g & (bar.sum(1) > 1) & (gap < 1)).sum()}")
+print("H. Storm evenings, ours beside always Winter Park (checks from the review)")
+p = t.choose(o)
+a, b = r[i, p] - t.cost()[p], r[:, 0]
+m = storm & ~np.isnan(a)
+print(f"  good {t.good(r, p)[m].sum()} and {(b[m] >= 6).sum()}; Steamboat good only from 9\": {(t.good(r, p) & ~((p == 3) & (r[:, 3] < 9)))[m].sum()}")
+print("  ours less Winter Park", diff(a, b, m), "| its reports a tenth lower", diff(a, .9 * b, m))
+for y in t.WINTERS:
+    q = m & (W != y)
+    x = (a - b)[q]
+    print(f"  without {t.cm_name(y)}: {x.mean():+.2f} ({'%+.2f to %+.2f' % t.span(w[:, q] @ x / w[:, q].sum(1))})")
