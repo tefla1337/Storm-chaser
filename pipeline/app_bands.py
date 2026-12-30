@@ -26,7 +26,8 @@ A MODEL WITH NO RUN AT ALL in the last LOOK_BACK_H hours ends the job red. The l
 app_bands.json (fixed, made once): "grids" {model: [rows, columns, first cell's lat, lon, last cell's]}, checked on every read, so a changed grid stops the
 job instead of reading the wrong places; "maps" {map: site, g (rise of winter water per 1,000 ft, PRISM), ref ft, center, size m, points {model: [[cell, x, y, ground
 ft]]} (x, y in m from the map's north-west corner), curve [[ft, share of the stake's snow]] in place of g where new snow is measured at several heights (Jackson only: the
-Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
+Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y on ground at the stake's height (the resort's forecast point, but A-Basin's
+and Steamboat's own spots, where that point stood too high), height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
 bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "curve" where set, "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
 "s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...],
 "call": [{"first", "last": report mornings, "days": in words, "issued", "in": most likely inches at the stake, "likely": [low, high] or null, "t": [ISO], "so_far": [inches by each t],

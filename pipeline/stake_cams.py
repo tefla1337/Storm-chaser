@@ -41,7 +41,7 @@ CAMS = {"CO070": ("Copper", "copper", HOST.format("fb469125-f1f3-459f-aeb4-98cb6
                  "Raymer, 9,360 ft, not Rendezvous Bowl. When it is wiped is NOT KNOWN, so say \"on the board\", never \"overnight\" or \"new\". Read the post on the "
                  "right: 2 is its lowest number, a mark every 2 inches")}
 OTHERS = {"CABTP": ("Winter Park", "wiped 4 pm, by the resort's page"), "SCEC2": ("A-Basin", "wiped 5 am"), "SMASS": ("Snowmass and Highlands", "wiped 4 pm"),
-          "STORM": ("Steamboat", "wipe not settled, 4 pm or 5 am"), "GTFM": ("Targhee", "wipe not known")}
+          "STORM": ("Steamboat", "summit wiped 4 pm, mid-mountain 5 am, by the resort's page"), "GTFM": ("Targhee", "wipe not known")}
 
 
 def fetch(url):

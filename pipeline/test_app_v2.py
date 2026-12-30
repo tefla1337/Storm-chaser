@@ -381,7 +381,7 @@ def test_every_day_shows_its_reasons_on_a_phone():
         return
     a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     said = ["sunny", "partly sunny", "mostly cloudy", "cloudy", "good light", "patchy light", "flat light likely", "flat light all day", "flat light most of the day", "flat light until about noon",
-            "flat light after about noon", "heavy snow", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
+            "flat light after about noon", "heavy snow", "dense snow", "medium-density snow", "light, dry snow", "blower snow", "milder storm", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
     code = """const TAG = { good: "Good", ok: "OK" }, esc = String, wd = String, num = String, md = String, minus = String, amount = String, g = String;
       const coming = () => null, whyDay = (c, d, w) => w.why;
       const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
@@ -398,9 +398,9 @@ def test_snow_by_height_is_the_storm_maps_own():
     if not shutil.which("node"):
         return
     a, m = (ROOT / "v2" / "atlas.js").read_text(encoding="utf-8"), json.loads((ROOT / "pipeline" / "app_bands.json").read_text(encoding="utf-8"))["maps"]
-    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10580].map(rise(S))]));"
+    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10384].map(rise(S))]));"
     j, s = json.loads(subprocess.run(["node", "-e", code, json.dumps([m["jackson"], m["steamboat"]])], capture_output=True, text=True, check=True).stdout)
-    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.532], (j, s)
+    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.477], (j, s)
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
 
 
