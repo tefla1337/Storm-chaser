@@ -50,7 +50,7 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 Paraphrased, never copied. "Ours" says whether we tested it. New ones: `research/new_finds.py`, monthly (`TODO.md`).
 | Finding | Source | Ours |
 |---|---|---|
-| HRRR's first hours hold far too little water in Colorado's mountains (0 to 1 h strung together about 60% low); hours 5 to 12 are 25 to 30% low | Bytheway and others 2024, doi 10.1175/jhm-d-23-0158.1 | True at our gauges, smaller: `research/backtest.md`, "HRRR's first hours at our mountains" |
+| HRRR's first hours hold far too little water in Colorado's mountains (0 to 1 h strung together about 60% low); hours 5 to 12 are 25 to 30% low | Bytheway and others 2024, doi 10.1175/jhm-d-23-0158.1 | True at our gauges, smaller: `research/backtest.md`, "HRRR's first hours at our mountains". Filling them in did nothing for the 4 am alarm ("Would the 4 am alarm have pointed at more surprises") |
 | At Collins over four winters HRRR held 29% too little water, GFS 33%; usual snow ratios hide it by being too fluffy | Pletcher and others 2024, doi 10.1175/waf-d-23-0176.1 | Agrees with our Alta water factors |
 | Little Cottonwood's biggest 12 h snowfalls come most often on west-northwest flow, the wettest on south-southwest or north-northwest, though both come on many; a moisture plume is a weak guide there | Wasserstein and Steenburgh 2024, doi 10.1175/mwr-d-23-0206.1 | Not tested |
 | Snow behind a front in the Wasatch is shallow (tops about 1,260 m above ground) and often grows near the ground, where radar probably sees little | Mountain and valley profiling radars, 2026, doi 10.1175/mwr-d-25-0305.1 (summary read) | Fits radar adding nothing to the alarm (`research/PLAN.md` §81) |
