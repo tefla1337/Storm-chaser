@@ -53,6 +53,27 @@ def test_still_to_come_is_4_am_to_noon():
     assert sc.numbers(f, dict.fromkeys(sc.SITES))["STORM"]["rest"] is None
 
 
+def test_a_failed_later_hour_never_costs_the_hint():
+    src = source(0.1)
+    def cut(read, last):
+        def f(client, grid, run, todo, want):
+            if max(todo) >= last:
+                raise OSError("cut")
+            return read(client, grid, run, todo, want)
+        return f
+    src["nbm"] = (None, None, cut(src["nbm"][2], 19))
+    x = sc.numbers(sc.forecasts(WINTER, src)[0], dict.fromkeys(sc.SITES))["STORM"]
+    assert x["rest"] is None and abs(x["runs"] - 2.4) < 1e-9 and abs(x["evening"] - 2.4) < 1e-9
+    src = source(0.1)
+    def f(client, grid, run, todo, want, read=src["hrrr"][2]):
+        if run.hour == 8 and 11 in todo:
+            raise OSError("cut")
+        return read(client, grid, run, todo, want)
+    src["hrrr"] = (None, None, f)
+    x = sc.numbers(sc.forecasts(WINTER, src)[0], dict.fromkeys(sc.SITES))["STORM"]
+    assert x["rest"] is None and abs(x["runs"] - 2.4) < 1e-9
+
+
 def test_more_to_come_lowers_the_line_and_never_raises_it():
     assert [sc.line_at("STORM", r) for r in (None, 0.0, 1.0, 1.5, 1.96, 9.0)] == [5, 5, 5, 4.5, 4, 4]
     assert sc.line_at("SMASS") == 9 and sc.line_at("SMASS", 2.0) == 8 and abs(sc.line_at("SMASS", 9.0) - 20 / 3) < 1e-9

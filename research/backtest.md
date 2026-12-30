@@ -6058,7 +6058,7 @@ Pages: `research-data`, `colorado-misses/`. Scripts: `research/colorado_near.py`
 Code: `research/surprise_alarm.py`; what it fetched: `research-data` `surprise-alarm/`.
 
 **Added Dec 29 2026: snow still to come counts too** (Aybars's wish; a count made after the reading, not a test). The live alarm now rings on 4" at the stake when HRRR and NBM still bring 2" or more by noon, on 4.5" with 1.5" (Snowmass keeps the same shape under 10"). With each morning's report standing in for the 4 am stake, the old line rings on 31 of the 68 hinted nights of these four winters and the new one on 35.
-- All four extra ones are at Steamboat, whose reports are mid-mountain. The next morning's report there, which holds that day's snow, was 6"+ on three of the four and nothing on the other.
+- All four extra ones are at Steamboat, whose reports are mid-mountain. The next morning's report there, which holds that day's snow and the next night's, was 6"+ on three of the four and nothing on the other.
 - A real stake at 4 am reads a little under the report, so both counts run high. Script: `research-data` `surprise-alarm/still_to_come.py`; it needs the private reports.
 
 ## Is the hour-by-hour shape of a ski morning real enough to show? (PLAN §82; Dec 28 2026)

@@ -50,6 +50,7 @@ GAUGES = {"CABTP": (335, 1186, 970), "CO070": (415, 485, 531), "SCEC2": (505, 60
 SHARE, GAUGE, LESS, FLOOR = 2 / 3, 0.35, 1.0, 2 / 3
 SEASON = (11, 12, 1, 2, 3, 4)
 FIRST, LAST = dt.time(3), dt.time(5)         # Mountain: the message is no use after he would have had to leave
+LATER = ("to4_hrrr", "noon_hrrr", "rest_nbm")   # read by themselves, so a failed file here never costs the hint
 LOG = HERE.parent / "live" / "surprises.csv"
 FIELDS = ("morning", "resort", "evening", "runs", "gauge", "rest", "stake_low", "stake_high", "rang", "read_at")
 
@@ -73,21 +74,21 @@ def forecasts(end, src=None):
     import snow_hours as sh
     src, got, gaps = src or sh.sources(), {}, []
     need = {}
-    for _, model, run, a, b in wanted(end):
-        need.setdefault((model, run), set()).update(range(a, b + 1) if model == "nbm" else {b})
-    for (model, run), leads in need.items():
+    for name, model, run, a, b in wanted(end):
+        need.setdefault((model, run, name in LATER), set()).update(range(a, b + 1) if model == "nbm" else {b})
+    for (model, run, later), leads in need.items():
         client, grid, read = src[model]
         for go in (1, 2):                            # a cut transfer passes on the second try (Dec 1 2026, in the rehearsal)
             try:
-                got[model, run] = read(client, grid, run.replace(tzinfo=None), sorted(leads), False)[0]
+                got[model, run, later] = read(client, grid, run.replace(tzinfo=None), sorted(leads), False)[0]
                 break
             except Exception as e:  # noqa: BLE001  the other pieces may still tell
-                got[model, run] = {}
+                got[model, run, later] = {}
                 if go == 2:
                     gaps.append(f"{model} {run:%HZ} {type(e).__name__}")
     out = {}
     for name, model, run, a, b in wanted(end):
-        x = got[model, run]
+        x = got[model, run, name in LATER]
         miss = [h for h in (range(a, b + 1) if model == "nbm" else (b,)) if h not in x]
         if miss and not any(g.startswith(f"{model} {run:%HZ}") for g in gaps):
             gaps.append(f"{model} {run:%HZ} hours {miss}")
@@ -212,9 +213,9 @@ def main(argv=None, log=LOG, keep=pathlib.Path(tempfile.gettempdir()) / "surpris
                     w.writerow(FIELDS)
                 for c, x in got.items():
                     r = rows[c]
-                    w.writerow([f"{t:%F}", SITES[c], *("" if r[k] is None else round(r[k], 2) for k in ("evening", "runs", "gauge", "rest")), *((f"{v:g}" for v in x) if x else ("", "")),
+                    w.writerow([f"{t:%F}", SITES[c], *("" if r.get(k) is None else round(r[k], 2) for k in ("evening", "runs", "gauge", "rest")), *((f"{v:g}" for v in x) if x else ("", "")),
                                 "yes" if c in woke else "no", f"{t:%H:%M}"])
-        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on {'Aspen Highlands' if c == 'SMASS' else 'the'} stake, {coming(rows[c]['rest'])}" for c in woke) if woke else
+        print("RING: " + ", ".join(f"{SITES[c]} {got[c][0]:g} to {got[c][1]:g}\" on {'Aspen Highlands' if c == 'SMASS' else 'the'} stake, {coming(rows[c].get('rest'))}" for c in woke) if woke else
               "STOP: " + ("too late" if t.time() >= LAST else "no stake shows it"))
         return 0
     if t.month not in SEASON:
