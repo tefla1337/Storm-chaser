@@ -28,8 +28,8 @@ average now has two ends. Both reach the bar the same way: LOOK. Neither does: i
 A single run never counts here: it is one run (research/backtest.md, "Is the newest European run closer than the average of the last three?"). DANGER is the one thing it can raise:
 under half the water of its run before over a standing GO's or WATCH's report mornings, from at least DANGER_IN" of it.
 
-THE ROW (--row). Range: a storm already falling, or a number to or from 0": rest_of_storm.spread(); 6" or more first due 4 to 9 days out: band_score.py --range; else the old ends times new over old.
-Water, and water at the stake: times new over old (blank from 0"). Confidence: as it was. A best day's single-morning row moves in the same proportion.
+THE ROW (--row). Range: a storm already falling, or a number to or from 0": rest_of_storm.spread(); 6" or more first due 4 to 9 days out, and Colorado's tested calls: band_score.py --range; else the old ends times new over old.
+Water, and water at the stake: times new over old (blank from 0"). Confidence: as it was. A best day's single-morning row moves in the same proportion; tomorrow's in Colorado: band_score.py --range.
 """
 import argparse
 import csv
@@ -355,7 +355,8 @@ def row(log, calls, site, first, ml, now):
         raise SystemExit("STOP: this storm is falling and has no row for what is left. Run python3 pipeline/rest_of_storm.py and log the row it asks for.")
     a, b = (dt.date.fromisoformat(k[x]) for x in ("first", "last"))
     old = next(r for r in reversed(bs.system_ranged(log)) if r["site"].strip() == site and sf.snow_window(r)[:2] == (a, b))
-    by, share = ml / k["ml"] if k["ml"] else None, bs.start_shares(ml, (a - today).days)
+    by, past = ml / k["ml"] if k["ml"] else None, bs.learned_range(site, ml, (a - today).days, (b - a).days + 1)
+    share = tuple(x / ml for x in past) if past else bs.start_shares(ml, (a - today).days)
 
     def ends(lo, hi, ml, share=None):
         lo, hi = rs.spread(ml) if falling or not by else (bs.half_up(x) for x in ((ml * share[0], ml * share[1]) if share else (lo * by, hi * by)))
@@ -368,8 +369,9 @@ def row(log, calls, site, first, ml, now):
     out, alone = [new], k.get("alone")
     if alone and alone["ml"] is not None and alone["day"] > today.isoformat():
         one = min(ml, rs.whole(alone["ml"] * (by or 0)))
+        past = bs.learned_range(site, one, (dt.date.fromisoformat(alone["day"]) - today).days, 1)
         out.append({x: new[x] for x in ("issued", "site", "conf", "method", "writer")} | dict.fromkeys(("start", "end", "snow_from", "snow_to"), alone["day"]) | {
-            "source": "system-day", "note": "short: moved with its storm; <why>", **ends(alone["lo"], alone["hi"], one)})
+            "source": "system-day", "note": "short: moved with its storm; <why>", **ends(alone["lo"], alone["hi"], one, past and tuple(x / one for x in past))})
     text = io.StringIO()
     csv.DictWriter(text, list(old), restval="", lineterminator="\n").writerows(out)
     return text.getvalue().rstrip("\n")

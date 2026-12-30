@@ -30,7 +30,7 @@ Thursday, December 31 is the pleasant one on I-70, sunny and mild, and New Year'
 
 ## Utah (2026-12-30)
 ### Ahead
-- **Sat 1/2 – Sun 1/3 · Alta, or Jackson (Tier 1): SKIP.** ~15" at Alta over the Jan 2 and Jan 3 reports, on top of ~22" over the Dec 31 and Jan 1 reports; Jackson ~5" and ~21" at Rendezvous Bowl. Decide Wednesday 12/30.
+- **Sat 1/2 – Sun 1/3 · Alta, or Jackson (Tier 1): SKIP.** ~15" at Alta over the Jan 2 and Jan 3 reports, on top of ~22" over the Dec 31 and Jan 1 reports; Jackson ~5" and ~21" at Rendezvous Bowl. Decide Wednesday 12/30, after the afternoon update.
 
   I'd save the Alta weekend, and it's the closest it has been. You wanted about 16" at Alta from the January 2 storm, with the American members up near the European ones. They came up. On the raw charts the American side has added almost half to that storm since Monday night's run, and the European side is up too, so I went from 14" to 15". By what we set last night, 15" is still a no.
 

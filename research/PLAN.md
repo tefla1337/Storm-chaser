@@ -6045,8 +6045,113 @@ Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses with
 
 **Beside, no reading:** each place alone; theirs against NBM's, each by itself; by winter; and **their low to high end**, both halves added: how often the report lands under, inside and over. No product says what share the ends stand for, and adding two halves' ends makes too wide a range, so this only says how wide a printed range was in practice. Only issues whose ends belong to their forecast (Denver from Dec 15 2022 to Oct 9 2025, Riverton from Dec 1 2022, neither from Oct 1 to Dec 10 2023); none exist for Alta, and none is given for Copper, which averages two peaks.
 
-**What it can see** (`tries`, invented reports, 200 a world; Colorado taken as reporting every morning). If the truth sits round our own start: never TAKE THEM IN; LEAVE THEM OUT in Colorado about 9 times in 10; one flag comes up falsely up to 6% of the time. If it sits round the average with them: TAKE THEM IN in Colorado about 7 times in 10 the next morning and 17 in 20 two out, at Jackson half the time, at Alta one time in four. If it sits round theirs: always. So a "no change" at Alta or Jackson isn't proof of nothing.
-**Weak spots.** The offices build their grids from NBM among others, so the two aren't independent. NBM went to a new version in May 2026: a gain over the old one may shrink. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Before mid-December 2022 the halves were printed as ending at 6 and 6, not 5 and 5, and may be an hour off (in daylight time 6 and 6 is right, an hour after the report's 5). The page doesn't say which 24 hours a Bowl value covers. Today's start at five of the seven also holds Utah's RRFS, so live they would be a fourth voice, not the third tested here. Winters already read for near relatives.
+**What it can see** (`tries`, invented reports, 200 a world; Colorado taken as reporting every morning). If the truth sits round our own start: never TAKE THEM IN; LEAVE THEM OUT in Colorado about 9 times in 10; one flag comes up falsely 0 to 4% of the time. If it sits round the average with them: TAKE THEM IN in Colorado about 7 times in 10 the next morning and 17 in 20 two out, at Jackson half the time, at Alta one time in four. If it sits round theirs: always. So a "no change" at Alta or Jackson isn't proof of nothing.
+**Weak spots.** The offices build their grids from NBM among others, so the two aren't independent. NBM went to a new version in May 2026: a gain over the old one may shrink. Alta's point moved from 8,900 to 9,800 ft in 2024-25. The halves end an hour after the report's 5 in daylight time every winter's end (6 and 6), and were printed that way in standard time too before mid-December 2022, so those may be an hour off. The page doesn't say which 24 hours a Bowl value covers. Today's start at five of the seven also holds Utah's RRFS, so live they would be a fourth voice, not the third tested here. Winters already read for near relatives.
 **April 30 2027:** this winter's issues and the odds saved since Dec 29 (`nws-odds/` on `runs-2026-27`), by the same rules, beside today's NBM.
 **Built in** `research/nws_peak_grade.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`); tests `pipeline/test_nws_peak_grade.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
 **Review (Dec 30, a different model, before any report was read):** no error in any number; its own code gave the same forecasts, storm mornings and flags from the raw issues. The rule on one pass alone and six wordings above are from it.
+
+## 99. Are the odds of 6" and 12" we show for Colorado honest, and do odds learned from past storms beat them? (rules fixed Dec 30 2026, before any of these odds was set beside a report)
+**Why.** Every mountain in the app has boxes with the chance of 6", 12" and 18". They follow from the most likely and its range by one formula (`playbook/method.md` §4: "estimates from the shape, not calibrated odds"). At Alta and Jackson they were graded and ran short (§44, §46). In Colorado, where Aybars's bar for a drive *is* 6" on the report, nobody has. The range they come from was tested there on water at gauges, never on snow.
+French and Austrian teams turn an ensemble into honest odds of new snow by fitting past forecasts to what fell (Evin and others 2021, doi 10.5194/npg-28-467-2021; Stauffer and others 2018, doi 10.5194/ascmo-4-65-2018; both read as summaries). This tries a close and simpler relative. **Gate:** the odds, and the range behind them, on every Colorado card. Nothing goes live from here without Aybars's yes.
+
+**Seen before these rules.** Every winter here has been read for near relatives: §76 (the numbers' level by mountain: Steamboat and A-Basin high, Winter Park low), §86 (said at 6"+ for the next morning, 68% of 90 days were good), §87, §94 (6"+ and 12"+ calls right, for the same starts). The blind replay's odds ran 10 to 14 points short at 6" on 25 and 47 replays, resorts of three states together. No odds were ever set beside a Colorado report.
+
+**The calls.**
+- **A, storm totals.** 2 or 3 mornings, first due 3 to 8 out, winters 2020-21 to 2025-26, at Steamboat, Winter Park, Copper, A-Basin and Snowmass, most likely 3"+. The number is today's start (`m25`): 70% European, 30% American, Winter Park's east-wind mornings halved, in whole inches.
+- **B, the next morning.** §86's number the afternoon before (NBM and HRRR), most likely 2"+, winters 2022-23 to 2025-26. Three of these start half from the NBM that was replaced in May 2026 and two from it alone, so B says less about this winter.
+- **Today's odds:** §4's formula on the most likely and its range, rounded to 5% and held to 5 to 95% as shown. The range: the card "Ranges widen with distance" from 6"+ and 4 mornings out; under 6" its 6" shares; nearer, our own habit in the log of Dec 15 to 30 (0.43 to 1.83 times at 3 mornings, the 9 rows of 6"+; 0.6 to 1.5 for the next morning, 5 rows, all of Dec 15, so thin). A low end of 0, where the app shows no odds, is read as half an inch.
+- **Learned odds:** extended logistic regression (Wilks 2009, Meteorological Applications): one curve for the chance of passing any line, from the root of the most likely, the root of the line, days ahead and the mountain. In B the mountain is left out, since its level there would be the old NBM's. Each winter's odds come from the other winters only, and are rounded and held the same way.
+- *The disagreement* of the members (A) or of NBM and HRRR (B) is a second version: the Austrian point is that a wide ensemble should mean wider odds.
+
+**1. Are today's odds honest?** At each line (A: 6" and 12"; B: 6" and 10", Aybars's Steamboat bar): how often it came less the chance said. **Too low / Too high:** 5 points or more, the 95% range clear of 0, and 4 of 6 winters (B: 3 of 4) that way. **Honest:** the whole range within 5 points. Else **Not settled**. Read twice, on every call and on those said above 5%, since many calls sit at that floor and would hide a fault: a fault in either counts, and "Honest" takes both.
+
+**2. Are the learned odds better?** By the odds score (the squared gap between said and came, both lines averaged):
+
+| Mark | |
+|---|---|
+| The odds score | better, the whole range (ten-day blocks redrawn inside each winter, 2,000 times) |
+| Size | 1% or more, §94's figure |
+| Winters | better in 4 of 6 (B: 3 of 4) |
+| Said and came | at neither line more than 2 points further off than today's |
+| Calls of 6"+ | no worse on those alone |
+
+All five: **Use the learned odds**, put to Aybars on a card with a copy of the page. Only the first fails: **A lean**, told as one, Aybars's choice. Anything else: **Today's odds stay**. The disagreement *adds* by the same marks against the plain learned odds; if it does, that version is judged against today's by all five marks, and is offered in place of the plain one only with the word it earns there.
+
+**What would go live** is one curve for every line, 18" and 24" too, so a higher line can never be likelier; those two are printed beside, ungraded, since 18" is rare here. Only for the kinds of call graded: storm totals of 2 or 3 mornings first due 3 to 8 out if A passes, the next morning if B does. Any other call, and Highlands, keeps today's odds. If the odds change and the range doesn't, the boxes come from the curve and the bar from the card, and the page Aybars is shown has both.
+
+**3. The range** on calls of 6"+ (A: first due 4 to 8 out). §44's words for its top (10% over is right). The learned range (the version question 2 offers, else the plain one) replaces it only if its score (§44's) is 3% better, whole range, in as many winters as above, with at most 15% of reports past either end. If today's top reads "Too high", the range is wider than it needs to be: said to Aybars as a lead, since he wants narrower ones, with its own rules before any change.
+
+**Beside, no reading:** by size, days ahead and mountain; how often each stated chance came; the plain share of members past each line, which is what most apps show.
+
+**What it can see** (`tries`, 60 sets of invented reports drawn from today's own range, luck shared by ten-day blocks):
+
+| The truth | A: Use / A lean | A: odds of 6", of 12" read | B: Use / A lean | B: odds of 6", of 10" read |
+|---|---|---|---|---|
+| Today's odds are right | 0 / 0% | a fault 5%, 7% | 0 / 0% | a fault 3%, 15% |
+| Snow a tenth over our number | 0 / 3% | Too low 20%, 13% | 0 / 15% | Too low 65%, 40% |
+| A fifth over | 0 / 33% | Too low 77%, 75% | 18 / 22% | Too low 100%, 90% |
+| A fifth under | 27 / 53% | Too high 97%, 98% | 50 / 37% | Too high 100%, 100% |
+
+So question 1 sees a fault of a fifth and mostly misses a tenth. "Honest" hardly ever comes up (5% at most), so "Not settled" is what honest odds will read. Question 2 rarely gets past a lean. The range mark passed in 10% of sets at most, so "stays" there says little.
+The formula asks for 6.0" where a report of 6" may be 5.5" rounded up. In these sets reports are cut down to whole inches, so that isn't counted as a fault; if the real ones are rounded, it is one (the first draft's sets rounded, and "Too low" then came up in 8 to 62% of honest worlds, mostly the next morning).
+**Weak spots.** The computed start and a rebuilt range, not our calls, which move for NBM, NWS and judgment. Six winters read many times. This fall's chart levels for all of them. The five mountains share storms, and one storm is counted for each run and window that reached it; the blocks allow for that. Reports are the resorts' own, Steamboat's at mid-mountain where we forecast the summit, so its odds may read too high here and be right on top.
+Code: `research/colorado_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_colorado_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; it worked out the starts of 400 totals, two calls' ranges and odds, and a winter's learned odds with its own code and they matched. Mended on its word: calls at the 5% floor hid faults above it, so each line is read twice; the disagreement version now has to pass against today's odds too; what would go live, and which range is judged, is spelled out; the range mark had been said never to pass. Not mended: an east-wind morning at Winter Park under 1" isn't halved (2 of 5,164 totals).
+**Done Dec 30:** read once at d79bafa. Both kinds of call: USE THE LEARNED ODDS, and the learned range; the disagreement does not add (`research/backtest.md`, "Are Colorado's odds of 6" and 12" honest"). **After it, outside these rules:** the learned range alone, with §4's formula making the odds from it, does as well as the learned odds, so that is what is put to Aybars (same page).
+
+## 100. Does the range learned on Colorado's next mornings also mend tomorrow's odds at Alta and Jackson? (rules fixed Dec 30 2026, before any of these odds was set beside a report)
+**Why.** §99 found the odds for tomorrow's report were Colorado's biggest fault: 6"+ said 27%, came 35%, because the range around the number was a habit nobody had tested. At Alta and Jackson the same number has the same kind of range, by judgment; only storm totals were graded there (§44, §46). **Gate:** the range, and so the odds, on tomorrow's report at Alta and Jackson. Nothing goes live without Aybars's yes.
+
+**The main question is a clean one:** §99's curve, taught in Colorado only and frozen (2.344, 2.009, -2.947), used as it stands, with method.md §4 making the odds from its range as the live change would. Nothing is fitted here for it.
+
+**Seen before these rules.** These winters' reports have been read many times at both places, for the level of NBM and HRRR the next morning among others (§31, §41, §45's one morning's odds of the 15-day chart). Never the odds from our own range on this number.
+
+**The calls.** Report mornings Nov 15 to Apr 15, winters 2022-23 to 2025-26, most likely 2 to 15" (the sizes the live curve covers).
+- *Alta:* the Collins board, 4 am to 4 am MST. The number: the average of NBM's and HRRR's 12z runs of the day before. They hold 23 of the board's 24 hours (from 5 am). `three_way.py` starts Alta from the 06z runs and Utah's RRFS too; neither has a past saved here.
+- *Jackson:* Rendezvous Bowl's archive, 11 am to 11 am MST (§12, inferred). The number: NBM's 18z run of the day before, alone, since HRRR's 18z isn't saved at the hours that day needs.
+- **Today's range is a habit, so two stand for it:** *narrow*, 0.6 to 1.5 times the most likely (§99's, five Colorado rows), and *wide*, 0.33 to 2 times (our two rows for Jackson of Dec 26).
+
+**Marks.** §99's five for the odds score, at 6" and 12", against the narrow habit: the whole 95% range better; 1% or more; 3 of 4 winters; at neither line more than 2 points further off; no worse on calls of 6"+. And three more: the odds score no worse than the wide habit's; the range's score no worse than either's; at most 15% of reports past either end, or no more than the narrow habit's.
+- All of them: **Use it.** Only the first fails: **A lean.** Else **Not shown.**
+- Both mountains are read together if neither loses by itself (its odds score no better than the narrow habit's, whatever the range); if one does, it is left out, and the other has to pass every mark alone.
+- *Taught here instead* (each winter's curve from the other three) takes Colorado's place only if it reads "Use it" for the same mountains and beats Colorado's there by 1% or more, range clear of 0. If Colorado's own isn't shown, the one taught here is a lead at most.
+
+**What it can see** (`tries`, 60 sets of invented reports): when either habit is right, "Use it" never came up. When Colorado's range is right it comes up 35% of the time and a lean 12%: 392 calls in 60 ten-day blocks is thin, so **"Not shown" will not mean the habit is right.** When the snow also runs a fifth over the number, 5%: a wrong level is no job for a range.
+**Weak spots.** A computed start, not our calls. The frozen curve was taught in Colorado on these same four winters, whose storms often crossed both, so it is new to the mountains and not to the weather. NBM is the one replaced in May 2026. Mornings above 15" are left out, so it says nothing of the biggest days. The two mountains share storms.
+Code: `research/west_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_west_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; ten numbers worked out again from the raw files matched, as did the ranges of the live curve. Mended on its word: Alta's runs and hours, what "loses" means, the comparison with the curve taught here now on the mountains that count, and when that one can be offered.
+**Done Dec 30:** read once at 261651d. NOT SHOWN, Colorado's and the one taught here: both failed on calls of 6"+. Small numbers ran low (`research/backtest.md`, "Does Colorado's range mend tomorrow's odds").
+
+## 101. Do NBM's first hours hold too little snow, and does that pull the evening's number for tomorrow down? (rules fixed Dec 30 2026, before any of these runs was added up; §100 is two other open pull requests')
+**Why (Aybars, Dec 30: "anywhere else that could yield improvements").** HRRR's hours 1 to 6 are a quarter short of water at our mountains (§95). NBM takes HRRR in, and its own first hours were never looked at. We lean on them harder than on HRRR's: **on our NBM page, every hour of the day already past is the first hour of the run that began as it did.** Checked Dec 30 on saved pages of Dec 24 to 28 against NOAA's files: at Alta all 9 wet past hours looked at fit that run's hour 1, and no later hour of an older run fits more than 5 of them (matches only, no amounts printed; Jackson and Steamboat are read at a neighboring cell and could not be checked). So by evening half of tomorrow's 24 hours is a string of first hours, and by 11:30 pm three quarters. That page is where every resort's number starts, but for the next morning at the five of `pipeline/three_way.py`, whose 12z start holds hours 1 to 24 of one run.
+**Gate:** whether the past hours of tomorrow's number should come from an older run. Nothing here changes a forecast, a call or the app; that takes Aybars's yes.
+
+**Not blind to:** §95 and §96; NBM's snow this fall at about 0.73 of Colorado's reports (Dec 22 check); its six-hour water record running dry since May (not read here). No total of NBM's by hour of the run was ever printed.
+
+**What is read.** NBM's own hourly snow (inches) at the five Colorado points held in every season (Steamboat's summit, Berthoud Pass for Winter Park, the Eisenhower tunnel for A-Basin, Vail Pass for Copper, Snowmass); Alta and Jackson printed. **This fall**, Oct 1 to Dec 29 2026 (version 5.0, from Nov 3 5.1): the version we use, so **it alone has a say.** Four winters of version 4 (Nov to April, 2022-23 to 2025-26) are printed beside it: is it an old habit or a new one?
+
+**Test 1. Is the start dry?** §95's: each day's 24 hours from hours 1 to 6 of the four long runs, over the same hours from hours 7 to 12 of the runs before. Model against model.
+- **Dry start:** 0.85 or less, range wholly under 0.95. **Wet start:** 1.15 or more, wholly over 1.05. **Neither:** the whole range between 0.85 and 1.15. **Unclear:** the rest.
+- Printed: hour by hour to 18 against six hours further out, and hours 13 to 18 over 7 to 12.
+
+**Test 2. Does it move tomorrow's number?** The 24 hours from 5 am to 5 am MST (12z to 12z), this fall, as each of these would have had them, over the **whole morning run** (06z, hours 7 to 30, no first hours in it):
+the 12z run (hours 1 to 24); the 12z run's first six hours and the 18z run; **the evening page** (12 first hours strung together, then the 00z run's hours 1 to 12: about 7 pm); the late page (18 first hours, then the 06z run's 1 to 6); all 24 first hours; and the evening page **mended**, every hour from hours 7 to 12 of a run.
+- The evening page decides. **Pulled down:** 0.90 or less, range wholly under 1. **Pushed up:** 1.10 or more, wholly over 1. **Neither:** the range between 0.90 and 1.10. **Unclear:** the rest.
+- **Is it the first hours?** The evening page over the mended one: they **carry it** at 0.95 or less with the range wholly under 1 (or 1.05 or more, wholly over). Otherwise the number moves with the hour for some other reason, and a mend of the first hours wouldn't help.
+- A forecast also moves because it learns. Over a whole fall that should even out; a steady fall or rise with the hour is a fault of the numbers, on one side or the other. Test 1 says which hours it sits in.
+
+**Beside the reports, a description, no reading.** Each way's total over what the five resorts reported, and its average miss, on mornings with an inch or more in a run or on the report. Our own log of reports starts Dec 12, so about 18 mornings: enough to say which way it leans, not to choose. Read whatever tests 1 and 2 say, after them.
+
+**What follows,** the first line that fits:
+1. *Pulled down or pushed up, and the first hours carry it:* a test of the mend against past winters' reports, under rules of its own, before anything is offered. Until then a caution for whoever reads the evening page.
+2. *Pulled down or pushed up, not shown to come from the first hours:* recorded as a lead of its own (what NBM says a day out against the last hours), no mend tested.
+3. *A dry or wet start, evening Neither or Unclear:* recorded with its size; a caution where a new run's next hours are read alone (the page of hours). No number changes.
+4. *The rest:* recorded, closed.
+
+**Ranges:** 95%, 10-day blocks redrawn within each season, all places in a group together, 2,000 times, seed 101. **This fall is only nine blocks and a handful of storms,** so its ranges are rough and likely too narrow; Colorado's two readings are printed again without the snowiest ten days (by the older run's snow), and one that fails there is told as a lead. In an even world (the reviewer's invented falls) "Dry start" came up falsely in 2 to 6% and "Pulled down" in 5 to 8%. Nothing is read with under 85 of the fall's 90 days whole.
+**Weak spots.** Our evening updates may hold a newer or older run than the 00z. Snow at one cell. Copper's, A-Basin's and Winter Park's points are the passes nearby. October to December only. Drier than the run before isn't drier than the truth.
+**The pull:** about 6 GB read from NOAA's free archive by the fetcher already in the repo, a few MB kept.
+Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--reviewed`); invented runs: `research/test_nbm_first_hours.py`.
+**Review (Dec 30, a different model, before any amount was read):** one error, mended: "Pulled down" could come true with first hours that weren't short, if NBM simply says more a day out, so the evening page is now set against the mended one too. The way each number is put together matched its own list of runs and hours.
+**Done Dec 30:** read once, on the rules of 7dec925. Test 1 **Neither**, test 2 **Unclear**: line 4, recorded and closed (`research/backtest.md`, "NBM's first hours at our mountains"). Two changes to the code on the way, neither to a rule: redraws of October's few blocks that held no snow at all are left out, and the table beside the reports has no ranges, since its mornings span only three blocks.
