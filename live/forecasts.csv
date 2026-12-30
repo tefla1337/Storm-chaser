@@ -22,7 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
-# three_way.py --write last ran 2026-12-30 04:32 MT: logged 4 rows: CLN three-way 6.44, CLN nbm-alone 8.43, JHRV three-way 15.45, JHRV nbm-alone 14.92.
+# three_way.py --write last ran 2026-12-30 09:41 MT: logged 2 rows: CLN three-way 6.44, CLN nbm-alone 8.43.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -404,3 +404,13 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2026-12-30,SCEC2,2027-01-02,2027-01-04,,,,3.7,,nws,grid-steps NWS BOU grid issued Tue 12/29 23:46 MT; cell 11880 ft; point 39.6287 -105.87581; fetch 202612301117Z; steps 0 0 0 0 0 0.2 0.6 1.1 1.2 0.4 0.2 0,,,2027-01-02,2027-01-04,,,,,
 2026-12-30,CO070,2027-01-02,2027-01-04,,,,3.2,,nws,grid-steps NWS BOU grid issued Tue 12/29 23:46 MT; cell 11342 ft; point 39.47859 -106.16511; fetch 202612301117Z; steps 0 0 0 0 0 0.2 0.9 1 0.9 0.2 0 0,,,2027-01-02,2027-01-04,,,,,
 2026-12-30,SMASS,2027-01-02,2027-01-04,,,,4.6,,nws,grid-steps NWS GJT grid issued Wed 12/30 03:41 MT; cell 9836 ft; point 39.19 -106.95; fetch 202612301117Z; steps 0 0 0 0 0 0.9 1.6 1.4 0.5 0.2 0 0,,,2027-01-02,2027-01-04,,,,,
+2026-12-30,CLN,2026-12-31,2026-12-31,,,,6.44,,three-way,run=2026123006 top=8.43 N=8.43 H=5.05 U=5.83 read=2026-12-30T09:41MT W=3.30 start=5.65 after=35.55,,,2026-12-31,2026-12-31,,,,,
+2026-12-30,CLN,2026-12-31,2026-12-31,,,,8.43,,nbm-alone,run=2026123006 top=8.43 N=8.43 H=5.05 U=5.83 read=2026-12-30T09:41MT W=3.30 start=5.65 after=35.55,,,2026-12-31,2026-12-31,,,,,
+2026-12-30,STORM,2027-01-01,2027-01-03,0.75,0.2,1.7,10,low,system,"Jan 2-4 storm D-3; up from 9: NBM 15z 0.9+6.1+3.8=10.8in (10z 9.3); OpenSnow model 14.5 through the Jan 4 report; Joel Gratz says the W-WNW wind behind a low NE of Colorado favors Steamboat; NWS GJT grid 05:26 6.2in; Utah ens 00z 12/29 (STALE) ENS 14.1-15.6 GEFS 5.5 SPLIT, Colorado start 12-13; raw grid 06z IFS far wetter than GEFS; range band_score --at STORM 4-17",4,17,2027-01-02,2027-01-04,,,,m27,opus-5.5/morning
+2026-12-30,SMASS,2027-01-01,2027-01-03,0.55,0.15,1.3,7,low,system,"Jan 2-4 storm D-3; up from 6: NBM 15z 0+4.6+1.6=6.2in (10z 5.5); Sam Collentine 5-10 Sat-Sun with good upside, Seth Linden Elks 6-12, OpenSnow model 11 through the Jan 4 report; NWS GJT grid 05:26 4.6in; Utah ens 00z 12/29 (STALE) ENS 9.0 GEFS 6.2, Colorado start 8; range band_score --at SMASS 3-14",3,14,2027-01-02,2027-01-04,,,,m27,opus-5.5/morning
+2026-12-30,JHRV,2026-12-31,2027-01-01,,,,15,,opensnow,"Alan Smith Jackson Hole Daily Snow post 46062 (Dec 30): 10-20 in for Jackson Hole's upper mountain Wed through Thu night, 7-14 by Thu AM; middle of range as ml (no most likely given)",10,20,2026-12-31,2027-01-01,,,,,
+2026-12-30,STORM,2026-12-31,2027-01-04,,,,14.5,,opensnow-model,half-days read 09:39 MT: 0 0 0-1 0 0 0 0-1 5-9 4-8 0-1,,,2026-12-31,2027-01-04,,,,,
+2026-12-30,CABTP,2026-12-31,2027-01-04,,,,9.5,,opensnow-model,half-days read 09:39 MT: 0 0 0 0 0 0 0 3-5 4-6 0-1,,,2026-12-31,2027-01-04,,,,,
+2026-12-30,SCEC2,2026-12-31,2027-01-04,,,,9,,opensnow-model,half-days read 09:39 MT: 0 0 0 0 0 0 0-1 3-5 3-5 0-1,,,2026-12-31,2027-01-04,,,,,
+2026-12-30,CO070,2026-12-31,2027-01-04,,,,10,,opensnow-model,half-days read 09:39 MT: 0 0 0 0 0 0 0-1 3-7 3-5 0-1,,,2026-12-31,2027-01-04,,,,,
+2026-12-30,SMASS,2026-12-31,2027-01-04,,,,11,,opensnow-model,half-days read 09:39 MT: 0 0 0 0 0 0 1-2 4-8 2-4 0-1,,,2026-12-31,2027-01-04,,,,,

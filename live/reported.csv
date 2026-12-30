@@ -284,3 +284,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-29,jacksonhole-raymer,0.0,reported,60,,5:00am,2026-12-29,"BTAC 5AM-5AM sheet Raymer 9360 (0.0 on 0 water); For December 29, 2026",report,0,
 2026-12-29,steamboat-summit,0,reported,35,,5:00am,2026-12-29,"Steamboat Daily Message 5am Dec 29 (no new-snow line; Clear skies; summit base 35; New Snow tile 0""-0""; no since-close wording)",report,,
 2026-12-29,steamboat-mid,0,reported,20,,5:00am,2026-12-29,"Steamboat Daily Message 5am Dec 29 (no new-snow line; mid base 20; Mid-Mountain TODAY tile 0""; no since-close wording)",report,,
+2026-12-30,alta,0,reported,57,81,9:00am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,snowbird,0,reported,61,98,5:05am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,jacksonhole,0,reported,60,86,6:00am,2026-12-30,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (Updated 12/30/26 6:00 AM) OVERNIGHT Summit 0,report,,0
+2026-12-30,grandtarghee,0,reported,47,93,7:30am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,steamboat,0,reported,20,61,5:39am,2026-12-30,OpenSnow snow-report (mid-mountain),report,,
+2026-12-30,winterpark,0,reported,23,51,5:02am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,arapahoebasin,0,reported,24,12,6:38am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,copper,0,reported,25,73,5:00am,2026-12-30,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 0 and 24 Hour 0 dated Dec 30 5:00 am),report,,0
+2026-12-30,snowmass,0,reported,31,72,8:46am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,aspenhighlands,0,reported,37,92,7:10am,2026-12-30,OpenSnow snow-report,report,,
+2026-12-30,jacksonhole-rendezvous-bowl,0.1,reported,54,,5:00am,2026-12-30,"BTAC 5AM-5AM sheet RBowl 9580 (0.1 on 0.01 water, density 10); For December 30, 2026",report,0.01,
+2026-12-30,jacksonhole-raymer,0.1,reported,60,,5:00am,2026-12-30,"BTAC 5AM-5AM sheet Raymer 9360 (0.1 on 0.01 water, density 10); For December 30, 2026",report,0.01,
+2026-12-30,steamboat-summit,0,reported,34,,5:00am,2026-12-30,Steamboat Daily Message 5am Dec 30 (no new-snow line; summit base 34; no since-close wording),report,,
+2026-12-30,steamboat-mid,0,reported,20,,5:00am,2026-12-30,Steamboat Daily Message 5am Dec 30 (no new-snow line; mid base 20; no since-close wording),report,,
