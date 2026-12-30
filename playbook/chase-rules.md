@@ -49,10 +49,10 @@ on a soft base, or the end of a larger cycle or something. Alternatively, I'm me
 - The grade is unchanged (Claude's default, not his words): 6"+ reported still counts as worth the drive on the scorecard (`ROADMAP.md`, Tier 3).
 
 ## Near ties on I-70 (Tier 3) `[yours]`
-**When:** our numbers for one morning's report at two of Winter Park, Copper and A-Basin are within 1" of each other, and the day is a GO, a WATCH or one we name a mountain for because of new snow.
+**When:** of Winter Park, Copper and A-Basin, the second-highest number for one morning's report is within 1" of the highest (the numbers that update gives: ours if logged, else NBM's), and we name a mountain for that day's new snow.
 **Do:** say in plain words that it is a tie. Then name one by terrain (what is open, base, what skis well that day), wind and light, and the road, and give the reason. Don't lean to Winter Park or to the slightly higher number. No number moves for it.
 **Not for:** Snowmass and Steamboat, which have their own bars above.
-**Evidence:** `[yours]`, "Just call it a tie" (Aybars, Dec 29 2026). `[backtest: 124 evenings under 1" apart, 47 to 49, research/backtest.md "Would our numbers have picked the right Colorado day trips?"; live: none]`: the number chose no better than a coin flip.  **Against:** Winter Park got a bit more in past ties with Copper or A-Basin, not shown.  **Reviewed:** 2026-12-29
+**Evidence:** `[yours]`, "Just call it a tie" (Aybars, Dec 29 2026). `[backtest: 56 evenings with Winter Park under 1" from Copper or A-Basin, research/backtest.md "With his own bar for Steamboat"; live: none]`: Winter Park got more on 25, the other on 17, the same on 14, so the number didn't settle it.  **Against:** that is a slight lean to Winter Park, not shown to be real.  **Reviewed:** 2026-12-29
 
 ## Avalanche holds on a storm morning (Tier 3)
 **Rule:** a lift hold for avalanche work on a storm morning is not by itself a reason to switch resorts.  **Status:** prior
