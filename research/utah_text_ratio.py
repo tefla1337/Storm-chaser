@@ -36,6 +36,7 @@ A, B = 5, 29                                    # hours of the 06z run that make
 WET, STORM, SAYS = .1, .3, 3.                   # inches: a wet day, the least water in a storm, the snow that puts a morning in part 2
 BETTER, DRAWS, SEED = .10, 10000, 92
 HIGH, MARGIN = 2400, .05                        # part 3: meters, and the smallest gain
+HRRR_FIT = (175.77922006647756, -0.5658923009849022, -0.03800487156496504, -0.2584244800211978, -0.033285591001853895)     # the formula as Utah fitted it to HRRR: Models/V1c_slr_model.npy, github.com/pveals/Veals_etal_2025; same terms as app_maps.UTAH
 DAY = dt.timedelta(1)
 HRRR = re.compile(r"^\s*(\d+)\s+\d\d [AP]M \w{3} \w{3} \d\d \d{4}\s.*?(\d+):1/\s*\S+\s+([\d.]+)/\s*([\d.]+)\s+([\d.]+)/\s*([\d.]+)", re.M)
 GFS = re.compile(r'^(\d+)\s+\d\d [AP]M \w{3} \w{3} \d\d \d{4}\s.*?(\d+):1 /\s*\S+\s+([\d.]+)"\s*/\s*([\d.]+)"\s+([\d.]+)"\s*/\s*([\d.]+)"', re.M)
@@ -277,6 +278,8 @@ def score(work, rd):
     for k in ("gfs", "hrrr"):
         g = redraw(miss["ours"], miss[k])
         print(f"  {FORMS[k]} against ours: miss {g[0]:+.0%} smaller, 90% range {g[1]:+.0%} to {g[2]:+.0%}, closer in {g[3]} of {len(x)}: {reading(*g[:3])}")
+    orders = {tuple(sorted(FORMS, key=lambda k: np.mean(np.delete(miss[k], i)))) for i in range(len(x))}
+    print("  added after the read: with any one storm left out, closest first:", orders, "; share of each whole miss from its largest storm:", {k: f"{max(miss[k]) / sum(miss[k]):.0%}" for k in FORMS})
     for name, pick in (("warmer than -9 C", lambda d: r[d]["t400"] > -9), ("-9 C and colder", lambda d: r[d]["t400"] <= -9)):
         d = [y for y in r if pick(y)]
         w = sum(obs[y][1] for y in d)
@@ -284,6 +287,9 @@ def score(work, rd):
     f = {d: m for d, m in forecasts(work, rd).items() if d in obs}
     inn = [s for s in storms(lambda d: d in f and any(v >= SAYS for v in f[d].values()))]
     print(f"PART 2, the forecast: {len(inn)} storms, {sum(map(len, inn))} mornings; stake {sum(obs[d][0] for s in inn for d in s):.0f} in,", {k: round(sum(f[d][k] for s in inn for d in s)) for k in "NHUG"})
+    text = load_text(work) if work else {}
+    if text:
+        print("  added after the read, water: stake", round(sum(obs[d][1] for s in inn for d in s), 1), {k: round(sum(text[k, d][B][2] - text[k, d][A][2] for s in inn for d in s), 1) for k in SAID})
     for name, old, new in PAIRS:
         a, b = ([np.mean([abs(value(f[d], k) - obs[d][0]) for d in s]) for s in inn] for k in (old, new))
         g = redraw(a, b)
@@ -344,6 +350,7 @@ def colorado(work, reviewed):
         if n > 1:       # added after the read, no reading: each one's level set by the other observers, which leaves only its shape
             for k in list(say)[:2]:
                 say[k + ", level set by the others"] = np.array([v * np.median(got[site != s]) / np.median(say[k][site != s]) for v, s in zip(say[k], site)])
+            say["Utah's formula as fitted to HRRR"] = np.clip(HRRR_FIT[0] + HRRR_FIT[1] * t + HRRR_FIT[2] * aloft(x, "T", 2400) + HRRR_FIT[3] * aloft(x, "SPD", 400) + HRRR_FIT[4] * aloft(x, "SPD", 2400), 2, 35)
         per = lambda v: np.array([np.abs(v - got)[site == s].mean() for s in range(n)])  # noqa: E731
         size = np.bincount(site)
         pick = np.random.default_rng(SEED).integers(0, n, (DRAWS, n))
