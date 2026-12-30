@@ -6637,7 +6637,7 @@ Rules and code were reviewed on another model, then Alta and Jackson were read o
 
 **This December, forecasts only (no report read):** with them in as a fourth voice beside NBM, HRRR and Utah's RRFS, Alta's next-morning start would have moved by 0 to 0.9" on its storm mornings, always down or level: Dec 16 2.1 to 1.7, Dec 22 7.8 the same, Dec 23 7.3 to 7.0, Dec 26 4.5 to 3.7, Dec 31 6.4 to 5.5.
 
-**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is, and so does Colorado. Aybars said yes the same day (PR 464).
+**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is. Aybars said yes the same day (PR 464). Colorado, read after that, stays as it is too.
 **Limits.** The old NBM (version 4); today's is version 5. Utah's RRFS wasn't in the past start, so live they'd be the fourth voice of four. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Four and five winters.
 Code: `research/nws_peak_grade.py`.
 
