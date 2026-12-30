@@ -414,10 +414,10 @@ class Score:
         ids = [(int(s), int(b)) for s, b in zip(season, (day - start) // BLOCK)]
         self.blocks = sorted(set(ids))
         self.of = np.array([self.blocks.index(i) for i in ids])
+        for v in numbers.values():
+            whole = whole & np.isfinite(v)                     # the same windows for every method
         keep = keep & (whole.sum(0) > 0) & (usual > 0)
         y, whole, usual, big = y[:, keep], whole[:, keep], usual[keep], big[keep]
-        for v in numbers.values():
-            whole = whole & np.isfinite(v[:, keep])            # the same windows for every method
         self.whole, self.big = whole, whole & (y >= big)
         self.n = self.by(whole.astype(float))
         self.m = {}
