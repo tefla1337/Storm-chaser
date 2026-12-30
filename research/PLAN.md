@@ -5836,3 +5836,39 @@ So once more, the same rules word for word, with HRRR's and NBM's **00z run**, i
 **Mended after both halves were scored (Dec 29):** §89's trimmed correction had no number on days when many forecasts were near zero, and that dropped 42% of the gauge days here for every method. An empty size now has no knot in the curve (`trim_fit`). Same picks, scored again; `research/backtest.md` says what changed.
 
 **Order of work.** As §90's: pull, counts only; rules and scorer reviewed on invented data; the choices; one scoring run, one reading, reviewed.
+
+## 92. Does RRFS place the rain/snow line better than HRRR? (rules fixed Dec 29 2026, before either model was set beside any report of rain or snow, or any balloon)
+**Why (Aybars, Dec 29: "Why wouldn't we do it now?").** Seth Linden says HRRR is better on total water and RRFS on the rain/snow line (§6, claim f; `playbook/model-trust.md`, "Inside 60 hours"). The second half has never been tested. It matters for warm Alta storms and for lower mountains.
+
+**Seen before these rules were written:** which fields each model saved, one map of each (Jan 15 2024; RRFS also Nov 15 2026) for units and blanks, one day of Salt Lake City's airport reports and one balloon. No forecast beside either.
+
+**What falls is the truth.** Hourly reports of rain or snow at every airport in the 11 western states that sends them (Iowa State's archive), nearest the hour, from 20 minutes before to 10 after. Rain or drizzle alone is rain; snow or snow grains alone is snow. Mixed, freezing, pellets and unknown are left out and counted. So is snow at 5 C or warmer, and rain at -2 C or colder: a sensor's slip.
+
+**Forecasts.** Each model's 00z run (in hand by about 7 pm MST), every third hour.
+- *The night before (main):* hours 12 to 33, 5 am to 2 am MST: each clock hour once.
+- *Two days out (printed):* hours 36 to 48, where HRRR ends.
+
+Both share one 3 km grid, so the cell is the same one, the nearest. A file missing from either drops that hour for both.
+
+**Two stretches.** *This fall:* runs of Oct 1 to Dec 27 2026, the RRFS we use now (NOAA's pre-launch run until Nov 3, then the live one). *Early 2024:* runs of Jan 9 to Feb 8, an earlier version, for a check. HRRR is version 4 in both.
+
+**Reading 1, rain or snow (the main one).** The model says snow where the airport stands above the model's snow level, else rain. Snow level = its highest freezing level less 200 m (650 ft): snow falls a bit below freezing level before it melts, about that far in published radar work. The same for both models, not fitted; 0 and 400 m are printed.
+Only hours when the two disagree count, since then exactly one is right. **RRFS's share** = the part of those it got right. Its 95% range: 10,000 redraws of whole 3-day blocks (by run date), since a storm lasts days and covers many airports.
+
+**Reading 2, the freezing level in feet.** Weather balloons at 00z and 12z at 19 western sites. Both models' highest freezing level against the balloon's highest crossing of 0 C, at hours 12 and 24 (main), 36 and 48 (printed). Only when some airport within 100 km reported rain, snow or a mix within the hour before or after, and the balloon and both models have their freezing level above the ground there. The number: HRRR's average miss less RRFS's, and the same redraws.
+
+**Reading 3, the model's own rain or snow flag.** At hours when both flag rain alone or snow alone. Printed only: the flag knows about evaporation, but at the height of the model's ground, not the airport's.
+
+**Labels.** Under 200 disagreements or 20 blocks with one this fall: *Too few*. Range of RRFS's share this fall includes 50%: ***Can't tell***. Otherwise the model it favors is named:
+- ***Better,*** if all of these are on its side too: the share at 0 and at 400 m; reading 2 this fall; the share in the interior (all but Washington, Oregon and California) this fall; early 2024's share.
+- ***Leans,*** if any of them is not, and the write-up names which.
+
+**What follows.** Nothing live changes. *Better* or *leans:* a proposal to Aybars for the wording of the "Inside 60 hours" line, for or against Seth. *Can't tell* or *too few:* the line keeps `[prior]` and says it was tried. In every case the write-up says how big the gap is: hours right out of all, and feet.
+
+**Printed, no verdict.** Shares by state, for Utah, Wyoming and Colorado together, and two days out; which way each model misses (rain called snow, or the reverse); each one's share right of all hours; average miss and lean of the freezing level by site.
+
+**This winter's held tests are untouched.** No water or snow amount is downloaded, and the scorer never says how often a model had rain or snow where none fell or missed it (§11, §18). It prints only how many hours reading 3 had to drop.
+
+**Weak spots.** Airports sit in valleys, mostly under 7,000 ft; a mountain's own snow level can sit lower than over the valley. Automatic sensors call some wet snow rain, which would favor a model that runs warm; reading 2 doesn't have that fault, and the balloons do go into both models' starting point, equally. One fall and one month, one run a day. RRFS's six-member ensemble, which the updates read, isn't tested, only its single run.
+
+**The pull:** about 5 GB, free, not kept; the values at the airports and balloon sites are. Code: `research/rain_line.py`. **Order of work.** Pull with counts only; rules and scorer reviewed on invented data; one scoring run, one reading, reviewed.
