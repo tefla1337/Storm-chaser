@@ -6535,10 +6535,10 @@ A lead at most, whichever way it had come out: it ran past §95's own stop (the 
 | Nothing filled, the runs' line lowered from 0.67 to 0.65 of the bar | 70 | 27 |
 
 **Reading: No help.** The two nights added were both Steamboat (Mar 29 2024, 3.9 to 4.3"; Nov 26 2024, 4.0 to 4.6") and no mountain reached its bar on either.
-- **Why so little (looked at after the reading):** the hours in question are a small part of the alarm's number. On nights its runs said 2" or more they said 3.5" on average, of which HRRR's night was 1.0", and HRRR counts half. The fill added 0.1" in the middle case and 1.0" at most.
+- **Why so little (looked at after the reading):** the hours in question are a small part of the alarm's number. Where its runs said 2" or more for a mountain they said 3.5" on average; HRRR's own night was 1.0", and half of that counts (worked out beside the script, checked by the reviewer). The fill added 0.1" in the middle case and 1.0" at most.
 - **The runs alone at the full bar (§81's rule 1):** 10 rings and 6 right, from 8 and 5. Its rule 4 and its fair figure (10 of 39) did not move.
 - **HRRR's own snow is short like its water** (forecast against forecast, six winters, §96's table): the 00z run to 1 am holds 0.70 to 0.89 of the run before's snow for the same hours, the 1 am run's four hours 0.51 to 0.78. Steamboat is the driest at 0.69 and 0.53.
 
-**What stands:** §95's caution. Where a new HRRR run's next few hours are read by themselves, as on the page of hours, the shortfall is most of what is read. What is left of a falling storm starts from NBM (`pipeline/rest_of_storm.py`) and isn't touched.
+**What stands:** §95's caution. It matters where a new HRRR run's next few hours are read by themselves, as on the page of hours. What is left of a falling storm starts from NBM (`pipeline/rest_of_storm.py`), except tomorrow's report at five resorts, which starts from the average of NBM, HRRR and Utah's RRFS (`pipeline/three_way.py`). There the dry hours are at most a quarter of the day in one model of three, so likely about 2% of the number; not tested.
 **Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
 Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.
