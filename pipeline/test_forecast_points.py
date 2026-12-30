@@ -81,7 +81,8 @@ fn.get_json, fw.get_json, ff.get_json = real_nbm, real_nws, real_flow
 users = {f.name for f in HERE.glob("*.py") if "fcst_point" in f.read_text() and not f.name.startswith("test_")}
 # app_maps.py and app_data.py (the web app) put the resort on the map and read NOAA's NBM and ECMWF's snow there; their Utah and flow numbers don't use it.
 # side_by_side.py asks the scorer which points moved (its fcst_points), only to leave out the rows read at the old ones; its Utah numbers don't use it.
-check(users == {"avalanche.py", "fetch_nbm.py", "fetch_nws.py", "rrfs_save.py", "score_forecasts.py", "app_maps.py", "app_data.py", "side_by_side.py"},
+# utah_snow_save.py asks Utah's point tool for any point, so it asks for the resort; it reads no plume.
+check(users == {"avalanche.py", "fetch_nbm.py", "fetch_nws.py", "rrfs_save.py", "score_forecasts.py", "app_maps.py", "app_data.py", "side_by_side.py", "utah_snow_save.py"},
       "no plume, flow, archive or replay reader looks at fcst_point (rrfs_save.py adds it as a second point, test_rrfs_save.py)")
 
 # ---------- 3. pages and stored runs ----------

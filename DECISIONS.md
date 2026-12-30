@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- Save the University of Utah's HRRR snow forecasts at our mountains, and past ones where they can be had ("Oh yes, we should probably be using these and collecting data"; "if possible to get historic data too we should look into that"). Whether any forecast uses them is open (Claude told Aybars: after the snow density test). → `pipeline/utah_snow_save.py` (Aybars, Dec 29 2026)
 - Test HRRR against RRFS on the rain/snow line now, not after the January 3 review ("Why wouldn't we do it now?"). → `research/PLAN.md` §92
 - Test HRRR beside NBM at every western gauge for the night before ("Start"). → `research/PLAN.md` §91
 - Go on with the mountain model after its first try ("Any other angles or approaches?"): 45 GB of past GraphCast forecasts may be read to test AI forecasts at the gauges (decision card, "Read it"). → `research/PLAN.md` §90
