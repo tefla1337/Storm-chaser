@@ -238,7 +238,7 @@ likely off the NBM's land closer to the report? Snow only.
   Still on the average (Dec 24 2026, before any `three-way` row was logged). From method m12 our number for the next report starts, at five
     sites, from the average of three models ("Three-model start" below), not from the NBM. A row that never left that start is not a move by us.
     - Which rows: current-point rows of method START_METHOD (m12) or later, for the next report alone (snow_from = snow_to = the day after issue,
-      so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it.
+      so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it. Alta has more: below.
     - The average standing: from the last three_way.py run logged above our row in the file, for the same issue day, site and morning. File order,
       since a run is logged before the rows that start from it: an afternoon average can't be the start of a morning row. No run above it, or that run
       logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
@@ -2292,9 +2292,9 @@ def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row
     marks = [x["start_mark"] for x in now if x.get("start_mark") is not None]
     if marks:
         had = sum(1 for m in marks if isinstance(m, float))
-        out += ["", f"Our numbers for the next report that start from the three-model average: {had} with an average standing, {had - len(still)} left it (in the table) and "
+        out += ["", f"Our numbers for the next report (at Alta also the one after it) that start from the three-model average or, at Alta, one with the Weather Service in: {had} with an average standing, {had - len(still)} left it (in the table) and "
                 f"{len(still)} never did (in no line of it: not a move by us; {sum(map(moved_off_nbm, still))} of them far enough from the NBM to have counted as moved). "
-                f"Counted as before: {marks.count('none')} with no average standing, {marks.count('long')} of several mornings that begin with the next report."]
+                f"Counted as before: {marks.count('none')} with no average standing, {marks.count('long')} of several mornings that begin with such a report."]
     _, _, n, _, _, closer, farther, tied = split(new)
     if n < MOVED_THIN:
         return out + ["", f"Fewer than {MOVED_THIN} moved rows at the current NBM point: counts only, no rate is given yet."]
