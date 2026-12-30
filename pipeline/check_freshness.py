@@ -2,7 +2,7 @@
 """Fail loudly when the outside timer or a data job stops (Dec 17 2026).
 
 GitHub fires few scheduled runs on this repo, so flow, plumes and obs are dispatched by cron-job.org
-(pipeline/README.md, "External trigger"). Eleven checks, any of which makes the run exit 1 (red X and
+(pipeline/README.md, "External trigger"). Twelve checks, any of which makes the run exit 1 (red X and
 GitHub's failed-run email):
 1. Timer: flow and plumes are each dispatched hourly by cron-job.org; the scan adds only 2-3 a day. Fewer
    than MIN_DISPATCHES in the last 12 h means the timer has stopped (one token and account serve all three
@@ -68,6 +68,8 @@ GitHub's failed-run email):
    on which nothing changed, but Aspen's log on obs gains lines every day. A missing file is "not started" until COPIES_STARTS.
 11. The avalanche center's model (Dec 27 2026; caic_save.py): each mountain's newest run in caic/runs.csv on runs-<season> must have started at most
    CAIC_LIMIT_H ago, through the save's last day. A missing file is "not started" until CAIC_STARTS.
+12. Utah's snow forecasts (Dec 30 2026; utah_snow_save.py): the same for utah-snow/runs.csv, with UTAH_SNOW_LIMIT_H and UTAH_SNOW_STARTS. Its Alta text files are not
+   checked: they stay up at the source.
 
 Usage: python3 pipeline/check_freshness.py            (reads GitHub through `gh api`)
 """
@@ -82,6 +84,7 @@ from rules_check import NO_BRIEF_FROM
 import shortrange_save as srs
 import snow_hours
 import summit_wind
+import utah_snow_save
 from archive_storms import season_branch
 
 REPO = "tefla1337/Storm-chaser"
@@ -161,6 +164,10 @@ COPIES_STARTS = datetime(2026, 12, 27, tzinfo=timezone.utc)
 # is up to about 16 h old. 36 h leaves room for a slow day at a small office. The page keeps only the newest run: runs missed are lost.
 CAIC_LIMIT_H = 36
 CAIC_STARTS = datetime(2026, 12, 30, tzinfo=timezone.utc)
+# Two runs a day, asked for from 3 h after the start by a job that runs about hourly, so a healthy newest run is up to about 17 h old. 30 h means a run
+# was missed; the source keeps a run about 53 h, so there is about a day left to mend it.
+UTAH_SNOW_LIMIT_H = 30
+UTAH_SNOW_STARTS = datetime(2027, 1, 1, tzinfo=timezone.utc)
 
 
 def parse(ts):
@@ -323,20 +330,29 @@ def check_copies(text, now):
     return [f"{'ok   ' if ok else 'STALE'} score ledger copies: last made {age:.1f} h ago (limit {COPIES_LIMIT_H} h)"], [] if ok else ["score copies"]
 
 
-def check_caic(text, now):
-    """text: caic/runs.csv on the season archive, NOT_STARTED if it does not exist, None if unreadable. Returns (lines, failing mountains)."""
-    if now.date() > caic_save.LAST:
-        return [f"ok    avalanche center model: over for the season (last day {caic_save.LAST})"], []
-    if text == NOT_STARTED and now < CAIC_STARTS:
-        return [f"ok    avalanche center model: not started (checked from {CAIC_STARTS:%Y-%m-%d})"], []
+def check_pages(text, now, name, job, folder, limit_h, starts):
+    """One save's runs.csv: does every mountain in job.SITES have a run that started at most limit_h ago? text: the file on the season archive,
+    NOT_STARTED if it does not exist, None if unreadable. Returns (lines, failing mountains)."""
+    if now.date() > job.LAST:
+        return [f"ok    {name}: over for the season (last day {job.LAST})"], []
+    if text == NOT_STARTED and now < starts:
+        return [f"ok    {name}: not started (checked from {starts:%Y-%m-%d})"], []
     if text is None or text == NOT_STARTED:
-        return ["STOP  avalanche center model: " + ("could not read caic/runs.csv" if text is None else "nothing saved on the season archive")], ["all"]
+        return [f"STOP  {name}: " + (f"could not read {folder}/runs.csv" if text is None else "nothing saved on the season archive")], ["all"]
     newest = {}
     for r in csv.DictReader(io.StringIO(text)):
         newest[r["site"]] = max(newest.get(r["site"], ""), r["run_utc"])
-    bad = [s for s in caic_save.SITES if newest.get(s, "") < f"{now - timedelta(hours=CAIC_LIMIT_H):%Y%m%d%H}"]
-    return [f"{'STALE' if bad else 'ok   '} avalanche center model: newest run " + ", ".join(f"{s} {newest.get(s, 'none')}" for s in caic_save.SITES)
-            + f" (limit {CAIC_LIMIT_H} h)"], bad
+    bad = [s for s in job.SITES if newest.get(s, "") < f"{now - timedelta(hours=limit_h):%Y%m%d%H}"]
+    return [f"{'STALE' if bad else 'ok   '} {name}: newest run " + ", ".join(f"{s} {newest.get(s, 'none')}" for s in job.SITES)
+            + f" (limit {limit_h} h)"], bad
+
+
+def check_caic(text, now):
+    return check_pages(text, now, "avalanche center model", caic_save, "caic", CAIC_LIMIT_H, CAIC_STARTS)
+
+
+def check_utah_snow(text, now):
+    return check_pages(text, now, "Utah snow forecasts", utah_snow_save, "utah-snow", UTAH_SNOW_LIMIT_H, UTAH_SNOW_STARTS)
 
 
 def check_charts(log, now):
@@ -557,15 +573,15 @@ def copies_stamp(now):
     return base64.b64decode(out).decode() if out else None
 
 
-def caic_runs(now):
-    """caic/runs.csv on this season's archive branch, read as a blob; NOT_STARTED if the branch is readable but has no such file; None if unreadable."""
+def page_runs(now, folder):
+    """<folder>/runs.csv on this season's archive branch, read as a blob; NOT_STARTED if the branch is readable but has no such file; None if unreadable."""
     branch = season_branch(now.astimezone(ZoneInfo("America/Denver")).date()).replace("storms-", "runs-", 1)
     top = gh(f"repos/{REPO}/git/trees/{branch}", ".tree[].path")
     if not top:
         return None
-    if "caic" not in top.splitlines():
+    if folder not in top.splitlines():
         return NOT_STARTED
-    sha = gh(f"repos/{REPO}/git/trees/{branch}:caic", '.tree[] | select(.path == "runs.csv") | .sha')
+    sha = gh(f"repos/{REPO}/git/trees/{branch}:{folder}", '.tree[] | select(.path == "runs.csv") | .sha')
     out = gh(f"repos/{REPO}/git/blobs/{sha}", ".content") if sha else None
     return base64.b64decode(out).decode() if out else None
 
@@ -727,9 +743,10 @@ def main(now=None):
     h_lines, h_bad = check_hours(hours_names(), now)
     w_lines, w_bad = check_summit(summit_saved(), now)
     k_lines, k_bad = check_copies(copies_stamp(now), now)
-    a_lines, a_bad = check_caic(caic_runs(now), now)
+    a_lines, a_bad = check_caic(page_runs(now, "caic"), now)
+    n_lines, n_bad = check_utah_snow(page_runs(now, "utah-snow"), now)
     e_lines, e_bad = check_updates(overview_text() if sf.update_due(now)[0] >= NO_BRIEF_FROM else None, now)
-    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + a_lines + e_lines))
+    print("\n".join(t_lines + d_lines + s_lines + p_lines + c_lines + u_lines + r_lines + h_lines + w_lines + k_lines + a_lines + n_lines + e_lines))
     if t_bad:
         print("\nThe outside timer seems to have stopped: check the cron-job.org jobs (enabled? History page "
               "answers 204?) and the token's expiry (pipeline/README.md, 'External trigger').")
@@ -767,10 +784,13 @@ def main(now=None):
     if a_bad:
         print(f"\nThe avalanche center's model is not being saved ({', '.join(a_bad)}): open the caic_save workflow's recent runs, and the page itself "
               "(address: pipeline/caic_save.py). If the center's page is the one that stopped, wait; don't ask it faster. Runs missed are lost, and no forecast uses them.")
+    if n_bad:
+        print(f"\nUtah's snow forecasts are not being saved ({', '.join(n_bad)}): open the utah_snow_save workflow's recent runs; a warning names the page and what was wrong. "
+              "The source keeps a run about two days, so mend it today and the next check catches up. If their site is down, wait; don't ask it faster. No forecast uses these.")
     if e_bad:
         print("\nA written update is missing. Is the PC on, the Claude app open, and the task's run finished (History; a run can stop on a permission "
               "prompt)? Run it late if it still helps: until it comes, the older forecast stands and the app says how old it is.")
-    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or a_bad or e_bad) else 0
+    return 1 if (t_bad or stale or s_bad or p_bad or short or u_bad or r_bad or h_bad or w_bad or k_bad or a_bad or n_bad or e_bad) else 0
 
 
 if __name__ == "__main__":
