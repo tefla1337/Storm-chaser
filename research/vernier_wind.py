@@ -108,6 +108,7 @@ def table(folder, every_zero=False, invent=None):
     total = {}
     for r in rows:                                            # snow by day is the mountain's own, the whole run's
         total[r["mountain"], r["run"]] = float(r["snow_day"])
+    utah = json.loads((folder / "utah_00z.json").read_text())
     want = {s: k for k, (s, _) in TOPS.items()} | {s: k for s, (k, _) in SPOTS.items()}
     out = []
     for r in rows:
@@ -123,9 +124,11 @@ def table(folder, every_zero=False, invent=None):
         if n["snow"] >= 0.02 and 203 <= way <= 247:
             way -= p.get("turn", 0)
         feet = SPOTS[s][1] if spot else TOPS[k][1]
-        ours = n["h_mph"] * p["by"]
+        ours = hrrr = n["h_mph"] * p["by"]
+        if k == "alta":
+            ours = (utah.get(r["run"]) or {}).get(r["valid"], ours)
         row = {"s": s, "k": k, "spot": spot, "day": dt.date.fromisoformat(r["run"]), "t": t, "month": r["run"][:7], "snow": n["snow"], "storm": total[k, r["run"]] >= 1 and n["snow"] >= 0.02,
-               "lift": 17 <= t.hour <= 23, "ours": ours * (share(TOPS[k][1] - feet) if spot else 1), "raw": n["h_mph"], "way": way % 360, "v": n["v_mph"], "vway": n["v_dir"], "near": n["near_mph"], "prior": n["prior_mph"],
+               "lift": 17 <= t.hour <= 23, "ours": ours * (share(TOPS[k][1] - feet) if spot else 1), "hrrr": hrrr, "way": way % 360, "v": n["v_mph"], "vway": n["v_dir"], "near": n["near_mph"], "prior": n["prior_mph"],
                "of": n["h_f"] - 3.6 * (feet - p["ground"]) / 1000, "vf": n["v_f"], "mph": x[0], "side": x[1], "f": x[2]}
         if invent:
             invent(row)
@@ -225,7 +228,7 @@ def storm_days(rows):
     return {s: len({r["day"] for r in rows if r["s"] == s}) for s in sorted({r["s"] for r in rows})}
 
 
-def score(rows, folder=None):
+def score(rows):
     """Every question, printed; returns the verdicts."""
     storm, out = enough(rows), {}
     n = storm_days(storm)
@@ -292,12 +295,11 @@ def score(rows, folder=None):
         if x:
             d = lambda key, k=None: st.mean(r[key] * (k[r["s"], r["month"]] if k else 1) - r["mph"] for r in x)  # noqa: E731, B023
             print(f"  {lo:3} to {hi:3}: {len(x):5} hours, Vernier {d('v'):+5.1f} {d('v', kv):+5.1f}, ours {d('ours'):+5.1f} {d('ours', ko):+5.1f}")
-    if folder and (folder / "utah_00z.json").exists():
-        utah = json.loads((folder / "utah_00z.json").read_text())
-        x = [(r, utah.get(r["day"].isoformat(), {}).get(r["t"].strftime("%Y-%m-%dT%H:%MZ"))) for r in top if r["s"] == "AMB" and r["month"] <= "2026-03"]
-        x = [(r, u) for r, u in x if u is not None]
-        if x:
-            print(f"\nAlta, {len(x)} storm hours with the University of Utah's own forecast, average miss as each comes: Utah {st.mean(abs(u - r['mph']) for r, u in x):.1f}, Vernier {st.mean(abs(r['v'] - r['mph']) for r, _ in x):.1f}, ours {st.mean(abs(r['ours'] - r['mph']) for r, _ in x):.1f} mph; with factors {st.mean(miss('v', kv)(r) for r, _ in x):.1f} and {st.mean(miss('ours', ko)(r) for r, _ in x):.1f}")
+    x = [r for r in top if r["s"] == "AMB"]
+    if x:
+        kh = learn(x, "hrrr")
+        print(f"\nAlta, {len(x)} storm hours, {sum(r['ours'] != r['hrrr'] for r in x)} with Utah's own forecast; average miss as each comes, then level taken out: Vernier {st.mean(map(miss('v'), x)):.1f} {st.mean(map(miss('v', kv), x)):.1f}, "
+              f"the page {st.mean(map(miss('ours'), x)):.1f} {st.mean(map(miss('ours', ko), x)):.1f}, HRRR alone {st.mean(map(miss('hrrr'), x)):.1f} {st.mean(map(miss('hrrr', kh), x)):.1f} mph")
     return {q: x["say"] for q, x in out.items()}
 
 
@@ -333,10 +335,10 @@ def main(argv):
     elif what == "read":
         if "--reviewed" not in argv:
             sys.exit("The rules and this code are reviewed first (PLAN §100); then add --reviewed.")
-        first = score(table(folder), folder)
+        first = score(table(folder))
         print("\n================ every zero dropped")
-        second = score(table(folder, True), folder)
-        print("\nVerdicts:", first, "\nwith every zero dropped:", second)
+        second = score(table(folder, True))
+        print("\nVerdicts:", {q: a if a == second.get(q) else "Not settled" for q, a in first.items()})
     else:
         sys.exit(__doc__)
 
