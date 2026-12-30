@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Is the snow ratio in the University of Utah's Little Cottonwood text files closer to Alta's stake than ours, and does their open model carry over to Colorado? Rules: research/PLAN.md section 92.
+"""Is the snow ratio in the University of Utah's Little Cottonwood text files closer to Alta's stake than ours, and does their open model carry over to Colorado? Rules: research/PLAN.md section 93.
 
 Usage (WORK: a scratch folder; RD: a checkout of research-data):
     utah_text_ratio.py pull   WORK              Utah's two files for every 06z run, Jan 1 to Apr 30 2026 -> WORK/text.csv.gz (240 small files)
