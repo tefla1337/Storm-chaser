@@ -6657,6 +6657,27 @@ Rules and code were reviewed on another model, mended and committed before the o
 **Proposal, Aybars decides.** In Colorado the range starts from past storms: totals of 2 or 3 mornings first due 3 to 8 out, and the next morning (not at A-Basin). The odds follow from it as they do now. No most likely number and no call moves by itself. Read again on April 30 2027 on this winter's own calls.
 Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it needs the private reports.
 
+## Does Colorado's range mend tomorrow's odds at Alta and Jackson too? (PLAN §100; Dec 30 2026)
+**For Aybars: not shown by the rules, so nothing changes. What it did find: tomorrow's small numbers there, 2 to 5", ran low in these four winters, so 6"+ came more often than we'd have said, and a better range mends only part of that.** 6"+ came 53% of the time where a range like ours says 38%. The gap was smaller in the last two winters (41% against 36% in 2025-26), and the NBM was replaced in May, so this winter's own reports have to say whether any of it holds.
+
+392 calls of 2 to 15" in 60 ten-day blocks (Alta from the average of NBM and HRRR, holding 23 of the board's 24 hours; Jackson from NBM alone), winters 2022-23 to 2025-26, rules and code reviewed on another model and mended before the one read (261651d). In brackets: 95%.
+
+| | 6"+ said, narrow habit / wide / Colorado's range | Came | Colorado's range, odds score better than the narrow habit's | than the wide one's |
+|---|---|---|---|---|
+| Both (392) | 38% / 37% / 41% | 53% | 5.9% (3.9 to 7.8), 4 of 4 winters | 2.9% (0.9 to 4.6) |
+| Alta (191) | 41% / 39% / 43% | 58% | 4.6% (1.6 to 7.3) | 2.2% (-0.4 to 4.8) |
+| Jackson (201) | 35% / 35% / 39% | 49% | 7.5% (4.1 to 10.3) | 3.7% (0.4 to 6.6) |
+
+- **Colorado's range: Not shown.** It passed every mark but one: on calls of 6"+ it did worse than the narrow habit (at 9 to 15", 6.0% worse, 1.4 to 10.8), because it reads lower there and more fell. Against the narrow habit the gain is all in calls of 2 to 5".
+- **Taught here instead: Not shown**, on the same mark, though it beat Colorado's by 3.5% (1.0 to 5.5). A lead at most.
+- **6"+ was said too seldom with every range tried.** 12"+: not settled.
+
+**After the result, descriptions** (`after.txt`). On these calls Alta's reports added up to 1.31 times the number and 61% beat it (Jackson 1.13 and 53%), most on calls of 2 to 5" (1.63 and 1.36) and little or none on 6"+ (1.19 and 1.00), and less in the last two winters (Alta 1.18 and 1.11, Jackson 1.01 and 0.93) than in the first two. Alta's missing hour adds a little to its figure. At Alta HRRR is the low one (reports 1.60 times its snow, NBM 1.12). **Even so the average is a good start at Alta** (none was tested at Jackson): over 226 Alta mornings of any size where either said 2"+, it missed by 3.55" against NBM's 4.21", 16% less (8 to 23), and in all four winters; HRRR alone 3.81". A fifth added to it brought the total near right (8.8" for 8.4") and the typical miss up (3.70"), so don't raise it.
+
+**What it says and doesn't.** A small number for tomorrow left more room above it than our ranges gave. The live average has Utah's RRFS in it as well, and a new NBM; neither was tested. Mornings over 15" were left out. The winters were read before, and "Not shown" was likely even for a right range (§100).
+
+**Next:** April 30 2027, the same two questions on this winter's own next-morning numbers at both places (`TODO.md`).
+
 ## NBM's first hours at our mountains (PLAN §101; Dec 30 2026)
 **For Aybars: NBM doesn't have HRRR's fault. Its first six hours hold 94% of the snow its earlier run had for the same hours, where HRRR's hold about 75% of the water.** Tomorrow's number on our NBM page did sink a little through the day this fall, by about 9% from morning to evening, but on so few storms that the truth could be 21% less or 6% more. Nothing changes.
 Rules and code were reviewed on another model and mended, then read once on the rules of commit 7dec925. In brackets: 95%.
