@@ -41,10 +41,10 @@ day trip, "not worth the drive unless its going to be *really* good". Below that
 ## Steamboat day trips (Tier 3) `[yours]`
 **A guide, "not a hard and fast rule"** (Aybars, Dec 29 2026). Steamboat "needs 6-8" more than anything near me probably". He won't go "unless it's like 10+ on a single day
 on a soft base, or the end of a larger cycle or something. Alternatively, I'm mega desperate for pow". So:
-- Make it the pick when we expect about 10" or more on one morning's report there and 6 to 8" more than Winter Park, Copper or A-Basin, on a soft base.
-- The end of a larger cycle can make it the pick with less. So can him saying he's desperate for powder: his to say, never assumed.
+- Only make it the pick when we expect about 10" or more on one morning's report there and 6 to 8" more than the best of Winter Park, Copper or A-Basin, on a soft base.
+- The end of a larger cycle can make it the pick with less. So can him saying he's desperate for powder: that is for Aybars to say, never assumed (Claude's reading).
 - Short of that the day goes to a near mountain. Steamboat's number still gets its line, with why it isn't the pick.
-- Read as the summit stake until he says which he means (asked Dec 29 2026).
+- **All of it is the summit stake** (about 10,580 ft), not the resort's mid-mountain headline: "in terms of the forecast I care about summit" (Dec 29 2026). Solo, Aybars skis only above mid-mountain (Storm Peak Express, Bar-UE). Mid-mountain may stand in for grading where the summit has no record.
 - For scale: over four winters its mid-mountain report had 10"+ on about 6 mornings a winter, and 7"+ more than every near mountain too on about 2; the summit gets more, perhaps 11 and 4 (`research/backtest.md`, "Would our numbers have picked the right Colorado day trips?").
 - The grade is unchanged (Claude's default, not his words): 6"+ reported still counts as worth the drive on the scorecard (`ROADMAP.md`, Tier 3).
 

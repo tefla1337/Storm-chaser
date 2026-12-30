@@ -5512,6 +5512,39 @@ Code: `research/his_wind.py`.
 Code: `research/i70_crowds.py`.
 **Result (Dec 29):** "Crowds only" (`research/backtest.md`, "When is I-70 crowded"). Not reviewed by another model before the reading; the rules and code were committed first (634dd43).
 
+## 85. Is new snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (rules fixed Dec 29 2026, revised the same day after review, before any measured snow ratio was set beside either temperature this way)
+**Why.** The app calls a powder day's snow heavy when the 700 mb air averaged warmer than -7.5 C over the 24 hours to the report, each 6 h weighted by its wetness (`pipeline/app_days.py`, `heavy()`). On Dec 27 that said "heavy snow" at every Colorado mountain for Sunday Jan 3 on a forecast morning of 7 to 19 F: a storm that starts mild and ends cold counts as heavy though the snow on top fell cold (`IMPROVE.md`). **Gate:** which hours the app's word "heavy snow" looks at in Colorado; it takes one step off a powder day's word. No snow amount, GO or WATCH moves, and any change needs Aybars's yes.
+
+**The two rules.** *Whole:* the live one. *Last:* the same, on the last two 6 h steps before the report; when those are nearly dry (their two weights add up to under 0.5), the whole storm's. The line, -7.5 C, and everything else stay.
+
+**Already seen, so not blind.** The skiers' ratings used in 2 were all read with the *whole* temperature in §34, §47, §54 and §64. Counted before the rules were fixed, no snow ratio beside a temperature: 953 mornings; *whole* calls 56, 61 and 32% of them heavy (Winter Park, Climax, Steamboat Springs), *last* 42, 45 and 26%; 125 are heavy only by *whole*, 5 only by *last*.
+
+**1. The measured ratio decides.** Three NWS observers measure new snow and its water each morning: Winter Park (9,120 ft, 2 km from the resort's point), Climax (11,340 ft, about 13 km from Copper) and Steamboat Springs (6,870 ft, in the valley). Mornings about Nov 11 to Apr 19 (the days the runs cover; 152 mornings that qualify have none), winters 2004-05 to 2025-26 without 2019-20, with 4"+ of new snow and 0.15"+ of water. The air: NOAA's American ensemble control run, on file every other day (`storm-ski/gefs.csv.gz`), at Winter Park, Copper and Steamboat, each 6 h from the newest 00z run within 48 hours, 1 mm counting as fully wet. Each morning's ratio is ranked among its own station's, so no station's level matters.
+- *How much closer:* the rank match (colder with lighter) between ratio and each rule's temperature, the mean of the three stations; the gain of *last* over *whole*. Whole winters redrawn, 2,000 draws, 90%.
+- *The mornings that would change:* where those only *whole* calls heavy lie, by average rank, between the mornings both call heavy (0) and those neither does (1).
+
+| Reading | What it needs |
+|---|---|
+| **The last hours do better** | A gain of 0.02 or more with its range over 0, over 0 also in the winters to 2014-15 and in those since each by itself, and the mornings that would change at 0.5 or more |
+| **The whole storm does better** | The gain's range under 0 |
+| **Can't tell** | Anything else |
+
+**2. A guard: how it rode.** The fresh days with a blind rating at Winter Park, Copper, Steamboat, Alta and Jackson (594): of two days at one mountain rated differently, how often the better one is the one not called heavy (same word counts half). *Last* may not be more than 2 points under *whole*, in Colorado or over all. A weak guard: on invented ratings that follow nothing it trips 17% of the time, on ones that truly follow the whole storm (match 0.3) only 20 to 30% (corrected after the reading: 20% in the author's 150 tries, 29% in the reviewer's).
+
+| Outcome | What follows |
+|---|---|
+| The last hours do better, and the guard holds | A card for Aybars, with this winter's days that would change |
+| The last hours do better, the guard fails | No change; written down |
+| The whole storm does better | Dropped; the live rule stays |
+| Can't tell | The live rule stays. If *last* is ahead in Colorado's ratings in 95% of redraws, that is a lead for the 183 fresh days whose words are still unread (§64), not a change |
+
+**What it can see** (`tries`, invented ratios on the real days): if the ratio truly follows the last hours, *last* wins 46, 76 and 99% of the time for a true match of 0.3, 0.45 and 0.6; if it follows the whole storm, *whole* wins 63, 93 and 99%, and *last* 1% at most. If both matter alike *last* wins 2 to 6%, if neither does 3%.
+
+**Weak spots, known now.** The ratio is of all 24 hours' snow, so it leans toward *whole* by its make: a win for *last* is strong, a loss doesn't say the snow on top skied heavy. That is why 2 is there, but its days are few and were read before. The observer reads at about 7 or 8 am and the air's window ends at 5; snow settles before it is measured; the town at Steamboat is 3,000 ft or more under the snow the skier rides. The live page uses the European ensemble's middle member and its share of wet members, not one American run. One control run's temperature is a forecast up to two days old, not a measurement, and the last 12 hours sometimes come from a newer run than the first 12, never an older one. The observers' ratios drift from winter to winter (middle 11 to 15.5 at Winter Park, 11.5 to 22 at Steamboat); `record_steady.py` doesn't take these stations, so the ranks inside each winter are printed beside.
+**Beside it, no reading:** each station; the gain by how old the run was, and with ratios ranked inside each station's own winter; the word right of two mornings, at -8.5, -7.5 and -6.5 C and with heavy as under 11 to 1; middle ratio in each of the four groups; the ratings in each group.
+Code: `research/heavy_last.py`.
+**Review (Dec 29, a different model, before the reading):** no smallest gain, no look at groups of winters and no word on how weak the guard is; "dry" meant exactly none. All mended above. Seen by the reviewer: each winter's middle ratio, never beside a temperature.
+
 ## 86. Would our numbers have picked the right Colorado day trips? (rules fixed Dec 29 2026, before any of these evenings was set beside a report)
 **Why (Aybars, Dec 29 2026):** spare usage before Jan 3, for "bigger ideas/experiments". Most of Aybars's ski days are Colorado day trips decided the evening before, and every test so far asked how close a number was, never whether the pick was right.
 **Gate:** the Tier 3 GO, where it sends him, and the words when two mountains look alike. **Next use:** the next Colorado day trip. Nothing goes live from this: a changed call or wording needs his yes.
