@@ -6611,3 +6611,46 @@ A lead at most, whichever way it had come out: it ran past §95's own stop (the 
 **What stands:** §95's caution. It matters where a new HRRR run's next few hours are read by themselves, as on the page of hours. What is left of a falling storm starts from NBM (`pipeline/rest_of_storm.py`), except tomorrow's report at five resorts, which starts from the average of NBM, HRRR and Utah's RRFS (`pipeline/three_way.py`). There the dry hours are at most a quarter of the day in one model of three, so likely about 2% of the number; not tested.
 **Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
 Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.
+
+## Are Colorado's odds of 6" and 12" honest, and do odds learned from past storms beat them? (PLAN §99; Dec 30 2026)
+**For Aybars: no, and yes. The odds that need mending most are for the next morning.** When the number for tomorrow is 3 to 5", our formula gives 6" a 5 to 30% chance; it came 23 to 45% of the time. Odds learned from past storms say 20 to 40%, and score better in all four winters. For storm totals 3 to 8 mornings out the gain is small but there in all six winters: 12"+ was said too often, and the ranges can be about 3" narrower at the top. **Nothing changes without his yes.**
+
+Rules and code were reviewed on another model, mended and committed before the one read (d79bafa). In brackets: 95%.
+
+**The readings (findings), as the rules set out**
+
+| | Storm totals, 3 to 8 mornings out | The next morning, said the afternoon before |
+|---|---|---|
+| Calls / ten-day blocks / winters | 23,880 / 94 / 6 | 857 / 71 / 4 |
+| Today's odds of 6"+ | said 45%, came 47%: **Not settled** | said 27%, came 35%: **Too low** |
+| Of 12"+ (next morning: 10"+) | said 19%, came 15%: **Too high** | said 13%, came 10%: **Too high** |
+| **The learned odds** | **Use the learned odds** | **Use the learned odds** |
+| Odds score, better by | 1.2% (0.3 to 2.3), 6 of 6 winters | 6.7% (3.4 to 9.7), 4 of 4 |
+| They said | 47% and 16% | 34% and 11% |
+| The range, most likely 6"+ | **Use the learned range**, score 5.9% better (2.1 to 9.8) | **Use the learned range**, 10.0% (5.4 to 14.4) |
+| Over the top / under the bottom, today's | 4% / 9%, *Too high* | 5% / 21%, *Too high* |
+| The same, learned (10% each is right) | 8% / 11%, *About right* | 7% / 12%, *Not settled* |
+| Average range, today's and learned | 2.6 to 19.3"; 3.0 to 15.9" | 5.5 to 13.8"; 4.4 to 12.7" |
+
+- **The members' disagreement adds nothing** (-0.1%, and 1.0%, -0.8 to 2.7, for NBM beside HRRR). A wide ensemble didn't mean wider odds here once the size of the number and the days ahead were known.
+- **The plain share of members past a line, as most apps show it, is no better than our formula** (0.4%, -1.0 to 1.9).
+
+**What it would look like.** The chance of 6"+ for the next morning, today's formula and learned (`after.md`):
+
+| Most likely | 2" | 3" | 4" | 5" | 6" | 8" | 10" |
+|---|---|---|---|---|---|---|---|
+| Today's | 5% | 5% | 10% | 30% | 50% | 80% | 90% |
+| Learned, all winters | 10% | 20% | 30% | 40% | 50% | 70% | 80% |
+| Came (calls) | 13% (246) | 23% (163) | 26% (125) | 45% (99) | – | – | – |
+
+**Trying to break it** (after the result, descriptions).
+- *Is it the NBM that was replaced in May?* No: started from HRRR alone, unchanged in these winters, the next morning's gain is 8.4% (4.6 to 11.7), 4 of 4.
+- *Is it our narrow habit for the next morning (0.6 to 1.5 times, from 5 rows of one day)?* Partly. Against wider habits the gain is 3.0 to 4.7%, still clear of 0 and 4 of 4 at each width tried.
+- *Is it one mountain?* Winter Park and Snowmass carry much of the next morning: 6"+ came there on 43% of these calls where today's odds said 21%, and even the learned ones say only 30%. At Steamboat, Copper and A-Basin together the gain is 2.6% (-2.6 to 6.9), 2 of 4: a lean. **At A-Basin the learned odds run 10 points too high** (30% said, 20% came), as they leave the mountain out on purpose.
+- *Storm totals:* without A-Basin the gain is 0.5% (-0.1 to 1.2), so much of it is A-Basin's high level (§76). In the last two winters 0.9% (-1.1 to 3.1).
+- *Is it only that "6 inches" on a report may be 5.5?* No: asking the formula for half an inch less leaves the gain where it was (6.9 and 1.6%).
+
+**What it says and doesn't.** The formula was fine near the middle and wrong at the edges: too sure that a 3" call won't make 6", and that a 10" call will. It grades the number a call starts from and a rebuilt range, not our calls. These winters were read many times before, though never for this. Mountains share storms. Steamboat's report is mid-mountain and we forecast its summit, so its odds up top should be better than these. 18" came less often than said (5% against 9%) and 24" as well; those lines weren't graded.
+
+**Proposal, Aybars decides.** The app's odds in Colorado, and the starting range for 6"+ totals, from the learned curve: storm totals first due 3 to 8 mornings out, and the next morning. No most likely number and no call moves by itself. Read again on April 30 2027 on this winter's own calls.
+Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it needs the private reports.

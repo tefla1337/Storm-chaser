@@ -5,6 +5,7 @@ Usage:
     colorado_odds.py counts DATA REPORTS                      calls and ten-day blocks by group, and the odds today's way gives: whether a report exists, never what it says
     colorado_odds.py tries  DATA REPORTS                      how often each mark passes on invented reports; opens no amount
     colorado_odds.py read   DATA REPORTS OUT.md --reviewed    the one read
+    colorado_odds.py after  DATA REPORTS OUT.md --reviewed    written after the result, no reading: is it the old NBM, a mountain, or the width of our ranges; and what the curve says beside today's
 
 DATA is a research-data checkout: alta-or-home/, storm-ski/, colorado-misses/, blend/asnow1h/, hrrr/. REPORTS is the private Colorado report file, read where it is and never copied; only totals and shares leave.
 Nothing from July 1 2026 on is opened (colorado_misses.LOCK). Needs numpy. Tests: pipeline/test_colorado_odds.py.
@@ -358,14 +359,76 @@ def read(data, private):
     return "\n".join(L) + "\n"
 
 
+# ---------- after the result ----------
+def held(name, c, kind, old=None, m=None):
+    """One line: today's odds against the learned, on the calls m (taught on all of c)."""
+    lines, dr = LINES[kind], redraws(c)
+    m = np.ones(len(c.y), bool) if m is None else m
+    y, old, new = came(c, lines), todays(c, lines)[0] if old is None else old, learned(c, lines, kind)[0]
+    ws = [1 - wrong(new, y)[m & (c.winter == w)].mean() / wrong(old, y)[m & (c.winter == w)].mean() for w in np.unique(c.winter[m])]
+    return f"| {name} | " + " | ".join(f"{pc(old[m, i].mean())} / {pc(new[m, i].mean())} / {pc(y[m, i].mean())}" for i in range(len(lines))) + f" | {span(*gain(new, old, y, dr, m))} | {sum(w > 0 for w in ws)} of {len(ws)} | {m.sum()} / {len(np.unique(dr.block[m]))} |"
+
+
+def wider(c, low, high, lines):
+    """Today's odds with another habit for the next morning."""
+    was = HABIT[1]
+    HABIT[1] = (low, high)
+    try:
+        return todays(c, lines)[0]
+    finally:
+        HABIT[1] = was
+
+
+def half_inch(c, lines):
+    """Today's odds asking for half an inch less, since a report of 6" may be 5.5"."""
+    return todays(c, tuple(t - .5 for t in lines))[0]
+
+
+def one_model(data, have, which):
+    """Next-morning calls started from NBM or HRRR alone, on the same mornings."""
+    nbm, hrrr = near.hourly(data)
+    src = (nbm, hrrr)[which]
+    keep = [(c, d, m) for (c, d, m) in sorted(src) if c != "HIGH" and cm.winter(m) in near.TEST and m in have[c] and (c, d, m) in nbm and (c, d, m) in hrrr and whole(src[c, d, m]) >= LEAST["B"]]
+    a = np.array([(CODES.index(c), cm.winter(m), 1, m.toordinal(), 1, src[c, d, m], have[c][m]) for c, d, m in keep], float).T
+    return Calls(*(x.astype(int) for x in a[:5]), a[5], whole(a[5]), np.zeros(a.shape[1]), np.full((a.shape[1], 2), np.nan), a[6])
+
+
+def after(data, private):
+    have = cm.reports(private)
+    got = load(data, private, True)
+    a, b = got["A"], got["B"]
+    L = ["# After the result: what makes the learned odds better", "", "Script: `research/colorado_odds.py after`. No reading. Brackets: 95%.", ""]
+    head = lambda kind: ["| Calls | " + " | ".join(f'{t:g}"+: today\'s / learned / came' for t in LINES[kind]) + " | Odds score, learned better by | Winters | Calls / blocks |", "|---|" + "---|" * (len(LINES[kind]) + 3)]  # noqa: E731
+    mixed = np.isin(b.place, [CODES.index(c) for c in near.AVERAGED])
+    n, h = one_model(data, have, 0), one_model(data, have, 1)
+    L += ["## The next morning", "", *head("B"), held("As read", b, "B"), held("Steamboat, Copper and A-Basin (half HRRR)", b, "B", m=mixed), held("Winter Park and Snowmass (NBM alone)", b, "B", m=~mixed),
+          held("Started from HRRR alone, all five", h, "B"), held("HRRR alone, Winter Park and Snowmass", h, "B", m=~np.isin(h.place, [CODES.index(c) for c in near.AVERAGED])), held("Started from NBM alone, all five", n, "B"),
+          held("Against a range of 0.55 to 1.7 times", b, "B", wider(b, .55, 1.7, LINES["B"])), held("Against 0.4 to 2 times", b, "B", wider(b, .4, 2., LINES["B"])), held("Against 0.3 to 2.5 times", b, "B", wider(b, .3, 2.5, LINES["B"])), held("Against today's asking for half an inch less", b, "B", half_inch(b, LINES["B"]))]
+    for k in (2, 3, 4, 5):
+        L.append(held(f'Said {k}"', b, "B", m=b.ml == k))
+    L += ["", "## Storm totals", "", *head("A"), held("As read", a, "A"), held("Without A-Basin", some(a, a.place != 3), "A"), held("Against today's asking for half an inch less", a, "A", half_inch(a, LINES["A"])), held("The last two winters", a, "A", m=a.winter >= 2024)]
+    L += [held("Two mornings" if k == 2 else "Three mornings", a, "A", m=a.n == k) for k in (2, 3)]
+    L += ["", "## What the curve says, taught on every winter: 6\"+ / 12\"+ (storm totals) or 10\"+ (next morning), today's then learned; and the range", "", "| Most likely | Next morning | " + " | ".join(f"{cm.SHORT[CODES[p]]}, first due {d} out" for p in (1, 0) for d in (4, 7)) + " |", "|---|" + "---|" * 5]
+    wa, wb = fit(a, "A"), fit(b, "B")
+    for ml in (2, 3, 4, 5, 6, 8, 10, 12, 16):
+        cells = []
+        for kind, w, p, d in (("B", wb, 1, 1), *(("A", wa, p, d) for p in (1, 0) for d in (4, 7))):
+            z = np.zeros(1)
+            c = Calls(np.array([p]), z, np.array([d]), z, z, z, np.array([float(ml)]), z, z, z)
+            (o1, e1), o2, e2 = todays(c, LINES[kind]), chances(c, w, LINES[kind], kind), ends(c, w, kind)
+            cells.append(f'{pc(o1[0, 0])} / {pc(o1[0, 1])}, {e1[0, 0]:.0f} to {e1[0, 1]:.0f}" → {pc(o2[0, 0])} / {pc(o2[0, 1])}, {e2[0, 0]:.0f} to {e2[0, 1]:.0f}"' if ml >= LEAST[kind] else "")
+        L.append(f'| {ml}" | ' + " | ".join(cells) + " |")
+    return "\n".join(L) + "\n"
+
+
 def main(a):
-    if len(a) < 3 or a[0] not in ("counts", "tries", "read"):
+    if len(a) < 3 or a[0] not in ("counts", "tries", "read", "after"):
         sys.exit(__doc__)
     data, private = map(pathlib.Path, a[1:3])
-    if a[0] == "read":
+    if a[0] in ("read", "after"):
         if len(a) != 5 or a[4] != "--reviewed":
             sys.exit("read only once the rules and code are reviewed: --reviewed")
-        pathlib.Path(a[3]).write_text(read(data, private))
+        pathlib.Path(a[3]).write_text({"read": read, "after": after}[a[0]](data, private))
     else:
         {"counts": counts, "tries": tries}[a[0]](data, private)
 
