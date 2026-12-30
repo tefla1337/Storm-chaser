@@ -5740,3 +5740,44 @@ A dud in A at both windows closes trees on these inputs. A bigger model is worth
 
 **The pull:** about 95 GB read from a free public archive, about 70 minutes, under 1 GB kept. Aybars said yes on Dec 29 (card, "Read all of it"). Code: `research/mountain_model.py`.
 **Order of work.** (1) These rules, reviewed. (2) Pull, counts only. (3) Scorer tried on invented data: a planted terrain effect is found, none is found where none was planted, a held-out gauge's record can't reach its forecast. (4) Choices on the first three winters. (5) One scoring run, one reading in `research/backtest.md`, reviewed.
+
+## 90. Do AI forecasts bring mountain water closer, 3 to 5 days out? (rules fixed Dec 29 2026, before any AI forecast was set beside a gauge)
+**Why (Aybars, Dec 29).** "Is there anything else worth trying here? Seems like the initial results were promising but underwhelming." §89 only corrected two forecasts we already had, and gained 2 to 3%. What is left is mostly the forecast itself being wrong, and no terrain mends that. So: put better forecasts in.
+AI models learn the weather from past weather instead of solving it, and miss in other ways than ECMWF and GEFS do, so an average with them can beat each. **Gate:** whether an AI forecast belongs in the number we start from at 3 to 5 days. Nothing here touches a forecast, a call or the app.
+
+**A second look.** The three scored winters were read once, for §89's model, and §14 and §21 used them for the ensembles. No AI forecast has been set beside a gauge in any of them. To pay for two candidates and the second look, **every range here is 99%, not 95%**, and even a win must hold on days nobody has seen (below).
+
+**Known before the rules were fixed.** §89's result and its choosing winters. GraphCast's own papers say it beats ECMWF's single run on most scores but says the heaviest rain less often. From these files: shapes, blanks, water averaged over all gauges for four runs, and how those four lined up with ECMWF's; never beside a gauge.
+
+**Forecasts.** 00z, days as in §89 (day k is 08z to 08z), water only, bilinear, below zero counts as zero.
+- **GraphCast**, the operational version, started from ECMWF's analysis, one run, 0.25 degrees, 6-hour water (NOAA's public archive, made by CIRA), runs from Jan 1 2022. It learned from weather up to 2021, so every run here is weather it never saw. This is the AI model that is judged.
+- **AIFS Single**, ECMWF's own, one run (dynamical.org, CC BY 4.0), from Apr 1 2024. One whole winter to learn from and one to score: **described, never judged.**
+- **ECMWF and GEFS** ensembles: the files of §89. Gauges, truth, counted winters, windows (days 3 to 5 added up, the main one; each of days 1 and 2) and scores are §89's too. Known gauges only (its test A). A run with no GraphCast isn't scored for anyone; the simple corrections still learn from it.
+
+**Winters.** Chosen on Jan to Apr 2022 and 2022-23, scored on 2023-24, 2024-25 and 2025-26, once. Forward only: every factor and every tree learns from earlier winters alone.
+
+**The bar.** §89's four simple corrections of ECMWF and GEFS (all earlier winters or those since June 2023; as it is or trimmed), the best of the four score by score and inside each redraw. They learn from all winters since 2020-21, more than GraphCast has: our present best against the newcomer.
+
+**Two candidates.**
+1. **The mix (the main one).** (1 - w) times §89's plain factor number, plus w times GraphCast times its own factor at that gauge (gauge total over forecast total, earlier winters). One w for the whole West in each window, from 0 to 1 by tenths, and trimmed or not: the pair with the smallest squared miss over the two choosing winters, each forecast with factors from the other winters before 2023-24, and trimmed by a curve from the other of the two (whose own GraphCast factor then has to come from itself, or the winter being forecast would leak in). In the scored winters the curve is learned on all earlier winters that have GraphCast, each with factors from the other winters before the scored one.
+2. **The learned mix.** §89's trees and setting, untouched, starting from the mix (untrimmed), with GraphCast's water added to its weather inputs: the window's, the day before it, the day after it (days 1 and 2 only: the pull stops at day 5); and how far GraphCast sits from ECMWF's average, in units of that ensemble's spread. This is where "trust this model in this setup" can be learned. No terrain inputs: §89 found they add nothing.
+   **Its twin:** the same trees on the same rows with no GraphCast anywhere, starting from §89's factor number.
+
+**Readings,** each candidate and window on its own; days 3 to 5 decide. §89's scores and labels, with 99% ranges:
+- **Dud:** under 2% closer than the bar on either miss.
+- **Closer:** both misses 5% smaller or more, both ranges clear of 0, ahead in at least two of three winters, total water within 5%. Then **Win** (big catches ahead, range clear of 0), **Win on ordinary days only** (range includes 0) or **Closer by calling low** (behind, or the size guard failed), as in §89.
+- **Small but real:** not closer by those bars, both misses 2% smaller or more with both ranges clear of 0, ahead in at least two of three winters, and the catches' range not wholly below 0.
+- **Tie:** the rest.
+
+The learned mix must also beat the mix (average and squared miss, both ranges clear of 0), or the mix is the one to use.
+
+**What follows.** *Win or Win on ordinary days only, for days 3 to 5:* the same method, frozen, is scored once more on **Jan 1 to Apr 30 2027**, which nobody has seen. If both misses are again smaller than the bar's and big catches no fewer, Aybars gets a proposal to run it quietly beside our number. *Small but real:* GraphCast becomes an input of any later model; no proposal. *Tie or Dud:* single-run AI forecasts of this kind are closed for water at these gauges; AI ensembles (§89, May 2027) stay open.
+For any proposal the 48 gauges at our mountains must also show both misses smaller and catches no worse.
+
+**Printed, no verdict.** Each model alone with its own factor; the miss at every w in the scored winters, so it shows if the choice was unlucky; each winter; our mountains and our six gauges; how alike the models' misses are; this fall (Nov 1 to Dec 28; ECMWF's newest version).
+**AIFS, 2025-26 only:** alone, in GraphCast's place in the mix, and sharing its w with GraphCast half and half; every method's factors from 2024-25 alone, so that all have learned from the same one winter.
+
+**Weak spots.** One run has no spread, and a model trained to miss little smooths its big storms: the catches are there to show that. AIFS changed version in Feb and Aug 2025 and May 2026. GraphCast ran the night we would use it, but nothing here checks how late it posts. SNOTEL's limits: §89.
+
+**The pull:** about 45 GB of GraphCast (Aybars's yes, Dec 29, card "Read it") and 5 GB of AIFS; under 100 MB kept. Code: `research/mountain_ai.py`.
+**Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented data: a forecast with misses of its own is found to help, a noise forecast is not, a scored winter's gauges can't reach its numbers. (3) The choice of w. (4) One scoring run, one reading in `research/backtest.md`, reviewed.

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""research/mountain_ai.py on invented data (research/PLAN.md section 90). Trees are tried only where lightgbm is installed."""
+import datetime as dt
+import pathlib
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "research"))
+try:
+    import pandas  # noqa: F401
+    import lightgbm  # noqa: F401
+except ImportError:
+    print("skipped: no pandas or lightgbm")
+    sys.exit(0)
+import mountain_ai as ma  # noqa: E402
+import mountain_fit as mf  # noqa: E402
+
+FAST = dict(num_leaves=15, trees=60, learning_rate=.15, power=1.5)
+
+
+def fake(ai_miss, shared=.5, seed=1, gauges=120, runs=70, setup=False):
+    """Storms; the ensembles share a miss of size `shared` a storm and gauge. The AI forecast has a miss of its own of size ai_miss, or none of the storm at all (ai_miss None).
+    setup: the AI's miss is small in west winds and large in east ones."""
+    r = np.random.default_rng(seed)
+    lat, lon = r.uniform(36, 48, gauges), r.uniform(-121, -105, gauges)
+    names = ["ecmwf", "gefs", "ecmwf_sd", "from_e", "elev", "over30", "lead"]
+    factor, x, y, day, season, ai = np.exp(r.normal(0, .3, gauges)), [], [], [], [], []
+    for s in range(2020, 2027):
+        for k in range(runs):
+            storm = r.gamma(.5, .8) * np.exp(r.normal(0, .4, gauges))
+            miss, wind = r.normal(0, shared, gauges), r.choice([-1., 1.])
+            e, g = (storm * np.exp(miss + r.normal(0, .1, gauges)) * q for q in (1, 1.2))
+            size = None if ai_miss is None else ai_miss * ((.4 if wind < 0 else 2.2) if setup else 1)
+            a = r.gamma(.5, .8, gauges) if size is None else 1.4 * storm * np.exp(r.normal(0, size, gauges))
+            x.append(np.stack([e, g, .3 * e, np.full(gauges, wind), lat, lon, np.full(gauges, 3.)], 1)), y.append(storm * factor)
+            ai.append(a if s > 2021 or (s == 2021 and k >= runs // 3) else np.full(gauges, np.nan))
+            day.append(dt.date(s, 11, 1).toordinal() + k * 2), season.append(s)
+    t = mf.Table(np.array(x, "float32"), np.array(y, "float32"), day, season, names, lat, lon, lat, lon, np.full(gauges, 20.))
+    c = np.array(ai, "float32")
+    return t, np.stack([c, np.full_like(c, np.nan), np.full_like(c, np.nan)])
+
+
+def picked(t, ai):
+    k = np.isin(t.season, mf.CHOOSE)
+    return min(ma.picking(mf.Table(t.x[k], t.y[k], t.day[k], t.season[k], t.names, t.lat, t.lon, t.elev, t.over30, t.prism), ai[0][k]))
+
+
+def read(t, ai):
+    _, w, bend = picked(t, ai)
+    parts = [ma.one_winter(t, ai, s, (w, bend), FAST, threads=2) for s in mf.SCORE]
+    n = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k != "_gain"}
+    rows = np.isin(t.season, mf.SCORE)
+    sc = mf.Score(t.y[rows], t.whole[rows], t.day[rows], t.season[rows], np.nanmean(t.y, 0), np.maximum(np.nanquantile(t.y, mf.BIG_Q, 0), mf.BIG_MIN), n, np.ones(len(t.lat), bool))
+    return w, ma.judge(sc, "mix", "factor"), ma.judge(sc, "learned", "twin"), sc
+
+
+def test_helps():
+    """An AI forecast with misses of its own gets weight and a win; one that knows nothing gets none."""
+    w, mix, learned, _ = read(*fake(.5))
+    assert .2 <= w <= .8 and mix["label"].startswith("Win") and learned["twin_r"][0] > 0, (w, mix, learned)
+    w, mix, learned, _ = read(*fake(None))
+    assert w <= .1 and not mix["label"].startswith("Win") and not learned["label"].startswith("Win"), (w, mix, learned)
+
+
+def test_setup():
+    """Where the AI forecast is good in one wind and bad in the other, the learned mix beats the plain one."""
+    *_, sc = read(*fake(.5, setup=True))
+    assert mf.ends(sc.gain("learned", ["mix"], "sq"))[0] > 0
+
+
+def test_no_leak():
+    """Nothing measured in the winter being forecast, or later, moves its numbers; nor the picks, from a scored winter."""
+    t, ai = fake(.5)
+    a = ma.one_winter(t, ai, 2024, (.4, True), FAST, threads=2)
+    p = picked(t, ai)
+    t.y[t.season >= 2024] *= 5
+    b = ma.one_winter(t, ai, 2024, (.4, True), FAST, threads=2)
+    assert all(np.allclose(a[k], b[k], equal_nan=True) for k in a)
+    t.y[t.season >= 2023] = 0
+    assert picked(t, ai) == p
+    k = np.isin(t.season, mf.CHOOSE)                          # and inside the picking: 2022's gauges can't move the numbers for 2022
+    t = mf.Table(t.x[k], t.y[k], t.day[k], t.season[k], t.names, t.lat, t.lon, t.elev, t.over30, t.prism)
+    v = []
+    for _ in range(2):
+        s = [2020, 2021]
+        v.append(ma.bent(ma.mixed(t, t.totals(), ai[0][k], .5, mf.CHOOSE, 2022), ma.curve(t, {2021: ma.mixed(t, t.totals(), ai[0][k], .5, s, 2021, c_seasons=[2021])})))
+        t.y[t.season == 2022] *= 5
+    assert np.allclose(*v, equal_nan=True)
+
+
+def test_ends():
+    """No AI forecast, no row for anyone; w = 0 is the plain factor; the window's days are the right ones."""
+    t, ai = fake(.5)
+    gone = np.flatnonzero(t.season == 2023)[5]
+    ai[:, gone] = np.nan
+    o = ma.one_winter(t, ai, 2023, (.4, False), FAST, threads=2)
+    assert np.isnan(o["mix"][5]).all() and np.isnan(o["learned"][5]).all()
+    k = np.isfinite(o["mix"])
+    assert np.allclose(o["w=0.0"][k], o["factor"][k])
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "ai").mkdir()
+        run = dt.date.fromordinal(int(t.day[0]) - 3)          # the fake rows are days 3 to 5
+        np.savez(root / f"ai/graphcast-{run}.npz", water=np.tile([1, 10, 100, 1000, -5.], (len(t.lat), 1)))
+        v = ma.water(root, "graphcast", t, 3, 5)
+        assert (v[0, 0] == 1100).all() and (v[1, 0] == 10).all() and np.isnan(v[2, 0]).all() and np.isnan(v[0, 1]).all()
+        t.x[0, :, t.names.index("lead")] = 2                  # the same day read as day 2 of a run a day later
+        np.savez(root / f"ai/graphcast-{dt.date.fromordinal(int(t.day[0]) - 2)}.npz", water=np.tile([1, 10, 100, 1000, 5.], (len(t.lat), 1)))
+        v = ma.water(root, "graphcast", t, 1, 1)
+        assert (v[0, 0] == 10).all() and (v[1, 0] == 1).all() and (v[2, 0] == 100).all()
+
+
+for name, f in list(globals().items()):
+    if name.startswith("test_"):
+        f()
+        print("ok", name, flush=True)
