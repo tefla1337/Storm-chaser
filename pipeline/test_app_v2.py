@@ -268,6 +268,35 @@ def test_the_chase_board_adds_up():
     assert dry == ["2027-01-11", "2027-01-18"] and none == ["2027-01-20", "2027-01-22"], (dry, none)            # the storm of Jan 8 and 9 is another one
 
 
+def test_the_chase_page_never_makes_up_a_morning():
+    """Storm chasing on made-up mornings (v2/chase.js): a morning without a number is a dash and is said so in the totals, home is held against the trip only on days both have, and
+    the past storms are held against the best four mornings on the board, not the ski days alone."""
+    if not shutil.which("node"):
+        return
+    code = """const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), day = (d) => new Date(`${d}T12:00`), g = (v) => `${v}`, esc = String, md = String, wd = String, num = String,
+        cap = String, inline = String, tidy = String, days2 = (a, b) => `${a} to ${b}`, daysFrom = (a, b) => { const o = []; for (let d = a; d <= b; d = plus(d, 1)) o.push(d); return o; },
+        howMany = (n) => ["none", "one", "two", "three", "four"][n] || n, firstMorning = () => "2027-01-01", look = (m) => (m.src === "ours" ? "ours" : "theirs"), stepOfSnow = () => "s1",
+        quality = () => ({ slr: 11, word: "dense" }), ahead = () => [], shared = () => 0, NAME = String, MTN = { CLN: { region: "utah" }, B: { region: "colorado", slug: "b" } }, SITES = ["CLN", "B"], WIND_AT = {},
+        [mornings, ALTA] = JSON.parse(process.argv[1]), line = (c) => mornings[c].map((v, i) => ({ d: plus("2027-01-01", i), v, src: v == null ? null : "ours" })),
+        D = { sites: { CLN: { name: "Alta", fell: { days: [] }, calls: [{ first: "2027-01-01", last: "2027-01-05" }] }, B: { name: "Bee", fell: { days: [] }, calls: [] } } };
+      """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
+      const F = { x: { first: "2027-01-03", last: "2027-01-04" }, from: "2027-01-03", to: "2027-01-05", at: ["CLN"], away: ["CLN"] }, all = ["2027-01-01", "2027-01-05"];
+      console.log(JSON.stringify([CHASE.grid(F, "CLN", [], all), CHASE.home(F, all), CHASE.winters(F, all), CHASE.grid(F, "CLN", [], ["2027-01-02", "2027-01-05"])]));"""
+    past = {"2024-25": [{"from": "2025-01-10", "in": 30, "ratio": 13}, {"from": "2025-02-10", "in": 36, "ratio": 9}, {"total": 400}], "2025-26": [{"from": "2025-12-20", "in": 35, "ratio": 13}, {"total": 300}]}
+    draw = lambda alta, home: json.loads(subprocess.run(["node", "-e", code, json.dumps([{"CLN": alta, "B": home}, past])], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    tots = lambda html: re.findall(r'<span class="tot[^"]*"><b>(.*?)</b>(?:<small>(.*?)</small>)?', html)  # noqa: E731
+    board, home, past_storms, short = draw([10, 10, 10, 5, 1], [0, 1, 3, 4, 0])
+    assert tots(board) == [('15"', ""), ('36"', "")] and "Whole cycle" in board, tots(board)
+    assert "Whole cycle" not in short and "All 4 mornings" in short, short                                   # a run longer than the board isn't called whole
+    assert 'Alta gets 8" more than Bee on your ski days' in home, home
+    assert 'add up to 35"' in past_storms and "once a winter" in past_storms, past_storms                    # 10 + 10 + 10 + 5: one of 35" or more in each winter; the ski days alone are 15"
+    board, home, past_storms, _ = draw([10, 10, None, 5, 1], [0, 1, 3, 4, None])
+    assert tots(board) == [('5"', "1 of 2 days"), ('26"', "4 of 5 days")] and past_storms == "", (tots(board), past_storms)
+    assert 'Alta gets 1" more than Bee on the one ski day with a number for both' in home, home
+    board, home, _, _ = draw([10, 10, None, None, None], [None] * 5)
+    assert tots(board)[0] == ("–", "") and home == "", (tots(board), home)                                   # no number is not 0", and not "little or nothing"
+
+
 def test_the_go_page_says_when_traffic_builds_only_where_it_was_tested():
     if not shutil.which("node"):
         return

@@ -10,7 +10,7 @@ const sum = (L) => L.reduce((t, m) => t + (m.v || 0), 0),
   reports = (k) => days2(k.first, k.last).replaceAll(" ", "\u00a0"),
   paras = (P) => P.map((p) => `<p>${inline(cap(tidy(p)))}</p>`).join("");
 /* a question, its answer as the heading, and what stands under it */
-const asks = (q, say) => `<div class="ch-ask"><p class="ch-q">${q}</p><h3>${say}</h3></div>`;
+const asks = (q, say) => `<div class="ch-ask"><p class="ch-q">${q}</p><h2>${say}</h2></div>`;
 /* a round scale for a few ranges: its top and how far apart its marks are */
 const scaleTo = (hi) => {
   const step = hi <= 5 ? 1 : hi <= 10 ? 2 : hi <= 25 ? 5 : hi <= 60 ? 10 : 20,
@@ -20,6 +20,7 @@ const scaleTo = (hi) => {
 const axis = (S, cls = "") => `<span class="ch-axis${cls}" aria-hidden="true">${Array.from({ length: S.n + 1 }, (_, i) => `<i style="left:${S.at(i * S.step)}">${i * S.step}"</i>`).join("")}</span>`;
 /* our range for one storm: possible, likely, most likely, over the scale's marks */
 const range = (k, S) => `<span class="ch-range" style="--n:${S.n}"><i class="w" style="left:${S.at(k.lo)};width:${S.at(k.hi - k.lo)}"></i>${k.band ? `<i class="b" style="left:${S.at(k.band[0])};width:${S.at(k.band[1] - k.band[0])}"></i>` : ""}<i class="m" style="left:${S.at(k.ml)}"></i></span>`;
+const ends = (k) => `${k.band ? `Likely <span class="nb">${g(k.band[0])}–${g(k.band[1])}",</span> possible` : "Possible"} <span class="nb">${g(k.lo)}–${g(k.hi)}"</span>`;
 const KEY = '<span class="kk"><span class="k m"></span> Most likely</span> <span class="kk"><span class="k b"></span> Likely</span> <span class="kk"><span class="k w"></span> Possible</span>';
 
 /* ---- one trip ---- */
@@ -41,13 +42,14 @@ function facts(x) {
     parts: STORMS.filter((s) => s.last >= from && s.first <= plus(x.last, 1)),
   };
 }
-/* The whole run of storms a trip sits in at one place: ours that follow each other with no dry morning between, back to the first and with what has already been reported of them. */
+/* The whole run of storms a trip sits in at one place: ours that follow each other with no dry morning between, back to the first and on to the last, with what has already been reported of them. */
 function cycle(c, F) {
   const L = D.sites[c].calls.map((k) => ({ first: k.before?.first || k.first, last: k.last })).sort((p, q) => (p.first < q.first ? -1 : 1)),
     hit = L.filter((k) => k.last >= F.from && k.first <= F.to);
   let a = hit[0]?.first || F.from;
-  const b = hit.at(-1)?.last || F.x.last;
+  let b = hit.map((k) => k.last).sort().at(-1) || F.x.last;
   for (const k of [...L].reverse()) if (k.last >= plus(a, -1) && k.first < a) a = k.first;
+  for (const k of L) if (k.first <= plus(b, 1) && k.last > b) b = k.last;
   return [a < F.x.first ? a : F.x.first, b < F.to ? F.to : b];
 }
 /* the board's days: that run at any of the trip's places, at most three mornings either side of the trip */
@@ -72,15 +74,17 @@ function grid(F, c, rows, [a, b]) {
     mine = days.length - pre - post,
     box = (m, d, cls) => `<span class="mc ${m ? look(m) : "theirs"} ${m?.v >= 0.5 && m.src !== "fell" ? stepOfSnow(Math.round(m.v)) : "s0"}${cls}${out(d)}">${m?.v == null ? "–" : `${g(look(m) === "theirs" ? Math.round(m.v) : m.v)}"`}</span>`,
     snow = (h, cls) => ((L) => days.map((d) => box(L.find((m) => m.d === d), d, cls)).join(""))(between(h, a, b)),
-    both = (h) => ((L) => [L.filter((m) => !out(m.d)), L].map((v) => [total(v), v.some((m) => look(m) !== "theirs")]))(between(h, a, b)), // a total no number of ours is in is set as the models' are
-    sums = (h, cls) => both(h).map(([v, us], i) => `<span class="tot${i ? " all" : ""}${cls}${us ? "" : " models"}"><b>${v}"</b></span>`).join(""),
-    beside = (h) => ((v) => `<span class="both"><b>${v[0][0]}"</b> ski days <b class="all">${v[1][0]}"</b> whole cycle</span>`)(both(h)), // a phone has no room for two more columns
+    whole = F.at.every((h) => ((r) => r[0] >= a && r[1] <= b)(cycle(h, F))) ? "Whole cycle" : `All ${days.length} mornings`, // a long run doesn't fit on the board
+    /* the ski days and the whole board: [inches or a dash, whether a number of ours is in it (else it is set as the models' are), how many mornings have a number when some don't] */
+    both = (h) => ((L) => [days.filter((d) => !out(d)), days].map((D) => ((v) => [v.length ? `${total(v)}"` : "–", v.some((m) => look(m) !== "theirs"), v.length && v.length < D.length ? `${v.length} of ${D.length} days` : ""])(L.filter((m) => m.v != null && D.includes(m.d)))))(between(h, a, b)),
+    sums = (h, cls) => both(h).map(([v, us, of], i) => `<span class="tot${i ? " all" : ""}${cls}${us ? "" : " models"}"><b>${v}</b>${of ? `<small>${of}</small>` : ""}</span>`).join(""),
+    beside = (h) => `<span class="both">${both(h).map(([v, , of], i) => `<b${i ? ' class="all"' : ""}>${v}</b> ${i ? whole.toLowerCase() : "ski days"}${of ? ` (${of})` : ""}`).join(" ")}</span>`, // a phone has no room for two more columns
     head = (n, cls, long, small) => (n ? `<span class="over${cls}" style="grid-column:span ${n}"><i class="wide">${n === 1 && days.length > 8 ? small : long}</i><i class="thin">${small}</i></span>` : ""),
     Q = c ? days.map((d) => quality(c, d)) : [],
     mph = (v, hard, d) => `<span class="q w${v >= hard ? " strong" : ""}${out(d)}">${v == null ? "–" : `<b>${v}</b> mph`}</span>`,
     gone = '<span class="gone"></span><span class="gone"></span>';
   return `<div class="ch-board trip${days.length > 8 ? " many" : ""}" style="--n:${days.length};--a:${pre};--t:${mine}"><i class="frame"></i>
-  <span class="l gone"></span>${head(pre, " pre", pre > 1 ? "Before you get there" : "The day before", "Before")}${head(mine, "", "Your ski days", "Your ski days")}${head(post, " post", post > 1 ? "After you leave" : "The day after", "After")}<span class="over tot">Ski days</span><span class="over tot">Whole cycle</span>
+  <span class="l gone"></span>${head(pre, " pre", pre > 1 ? "Before you get there" : "The day before", "Before")}${head(mine, "", "Your ski days", "Your ski days")}${head(post, " post", post > 1 ? "After you leave" : "The day after", "After")}<span class="over tot">Ski days</span><span class="over tot">${whole}</span>
   <span class="l gone"></span>${days.map((d) => `<span class="dd${out(d)}">${wd(d)}<b>${num(d)}</b></span>`).join("")}<span class="dd tot">${days2(x.first, x.last)}</span><span class="dd tot">${days2(a, b)}</span>
   ${
     c
@@ -99,7 +103,7 @@ function whichDays(F) {
     top = Math.max(0, ...L.map((m) => m.v)),
     B = biggest(L),
     n = (m) => `${g(m.src === "ours" || m.src === "fell" ? m.v : Math.round(m.v))}"`,
-    where = F.at.length > 1 ? ` at ${esc(short(c))}` : "",
+    where = `${F.at.length > 1 ? ` at ${esc(short(c))}` : ""}${L.length < daysFrom(F.from, F.x.last).length ? ", of the days with a number" : ""}`,
     by = B.length && B.every((m) => m.src !== "ours") ? ", by the models" : "";
   if (!L.length) return "These days are past our 15 mornings";
   if (top < 1) return "None of your ski days has new snow yet";
@@ -142,12 +146,12 @@ function moves(k, w, h) {
 }
 function heldBox(F) {
   const H = ours(F, (k) => !k.left && k.trend?.length > 1);
-  if (!H.length) return ours(F).length ? asks("Has our number held?", "Each of these is our first number for it") : "";
+  if (!H.length) return ((L) => (L.length && L.every((q) => !q.k.left && !q.k.before) ? asks("Has our number held?", L.length > 1 ? "Each of these is our first number for it" : `Our ${g(L[0].k.ml)}" for ${reports(L[0].k)} is our first number for it`) : ""))(ours(F)); // a storm already falling has earlier numbers, for more than what is left of it
   const { c, k } = H[0],
     v = k.trend.map((t) => t.ml),
     [lo, hi] = [Math.min(...v), Math.max(...v)],
     how = lo === hi ? "hasn't moved" : `has ${hi - lo <= Math.max(4, 0.3 * k.ml) ? "stayed" : "moved"} between ${g(lo)}" and ${g(hi)}"`;
-  return `${asks("Has our number held?", `Our ${g(k.ml)}" for ${reports(k)}${F.at.length > 1 ? ` at ${esc(short(c))}` : ""} ${how} since ${md(k.trend[0].day)}`)}${H.map((q) => `${H.length > 1 ? `<h4>${saidWhere(F, q.c)}${reports(q.k)}</h4>` : ""}${moves(q.k, innerWidth < 700 ? 340 : 540, H.length > 1 ? 190 : 290)}`).join("")}<p class="small">Each dot is one update of ours for the same mornings. The last is our number now.</p>`;
+  return `${asks("Has our number held?", `Our ${g(k.ml)}" for ${reports(k)}${F.at.length > 1 ? ` at ${esc(short(c))}` : ""} ${how} since ${md(k.trend[0].day)}`)}${H.map((q) => `${H.length > 1 ? `<h3>${saidWhere(F, q.c)}${reports(q.k)}</h3>` : ""}${moves(q.k, innerWidth < 700 ? 340 : 540, H.length > 1 ? 190 : 290)}`).join("")}<p class="small">Each dot is one update of ours for the same mornings. The last is our number now.</p>`;
 }
 /* the trip's storms in every model, a bar each. mine, val: our number and each model's, storm by storm; a model without one of the mornings is left out. */
 const MODEL = [["ecmwf", "European"], ["ai", "European AI"], ["gefs", "American"], ["nbm", "NBM"]];
@@ -173,7 +177,7 @@ function modelsBox(F) {
   if (!L.length) return "";
   const M = L[0],
     [lo, hi] = [Math.min(...M.them), Math.max(...M.them)];
-  return `${asks("Do the models agree with us?", `The models have ${lo === hi ? lo : `${lo}" to ${hi}`}"${L.length > 1 ? ` at ${esc(short(M.c))}` : ""} for the same mornings. We have ${g(M.us)}"`)}${L.map((m) => `${L.length > 1 ? `<h4>${esc(NAME(m.c))}</h4>` : ""}${m.html}`).join("")}`;
+  return `${asks("Do the models agree with us?", `The models have ${lo === hi ? lo : `${lo}" to ${hi}`}"${L.length > 1 ? ` at ${esc(short(M.c))}` : ""} for the same mornings. We have ${g(M.us)}"`)}${L.map((m) => `${L.length > 1 ? `<h3>${esc(NAME(m.c))}</h3>` : ""}${m.html}`).join("")}`;
 }
 /* our own range for each storm of the cycle, on one scale with its inches under it */
 function rangeBox(F, [a, b]) {
@@ -181,21 +185,28 @@ function rangeBox(F, [a, b]) {
   if (!R.length) return "";
   const S = scaleTo(Math.max(...R.map(({ k }) => k.hi))),
     top = ours(F, (k) => k.band)[0]?.k;
-  return `${asks("How far off could it be?", top ? `The ${g(top.ml)}" storm could be ${g(top.band[0])}" or ${g(top.band[1])}"` : "Our range for each storm")}<div class="ch-far">${R.map(({ c, k }) => `<div><span class="t"><b>${g(k.ml)}"</b><span>${saidWhere(F, c)}${reports(k)}<small>${k.band ? `Likely ${g(k.band[0])}–${g(k.band[1])}", possible` : "Possible"} ${g(k.lo)}–${g(k.hi)}"</small></span></span>${range(k, S)}</div>`).join("")}${axis(S)}</div><p class="small">${KEY}</p>`;
+  return `${asks("How far off could it be?", top ? `The ${g(top.ml)}" storm likely lands between ${g(top.band[0])}" and ${g(top.band[1])}"` : "Our range for each storm")}<div class="ch-far">${R.map(({ c, k }) => `<div><span class="t"><b>${g(k.ml)}"</b><span>${saidWhere(F, c)}${reports(k)}<small>${ends(k)}</small></span></span>${range(k, S)}</div>`).join("")}${axis(S)}</div><p class="small">${KEY}</p>`;
 }
 
 /* ---- staying home: every Colorado mountain on the board's own days ---- */
 function home(F, days) {
-  const co = SITES.filter((c) => !away1(c)),
-    trip = (c) => total(between(c, F.x.first, F.x.last)),
-    rank = co.map((c) => [c, trip(c), total(between(c, ...days))]).sort((p, q) => q[1] - p[1] || q[2] - p[2]),
+  const mine = daysFrom(F.x.first, F.x.last),
+    at = (c, a, b) => between(c, a, b).filter((m) => m.v != null),
+    has = (c, d) => at(c, d, d).length > 0,
+    all = SITES.filter((c) => !away1(c)),
+    co = all.filter((c) => mine.some((d) => has(c, d))),
+    best = [...F.away].sort((p, q) => total(at(q, F.x.first, F.x.last)) - total(at(p, F.x.first, F.x.last)))[0],
+    same = mine.filter((d) => [best, ...co].every((c) => has(c, d))); // like is held against like: only the ski days every one of them has a number for
+  if (!co.length || !same.length) return "";
+  const trip = (c) => total(at(c, F.x.first, F.x.last).filter((m) => same.includes(m.d))),
+    rank = all.map((c) => [c, trip(c), total(at(c, ...days))]).sort((p, q) => q[1] - p[1] || q[2] - p[2]),
     [top, most] = rank[0],
-    best = [...F.away].sort((p, q) => trip(q) - trip(p))[0],
     gain = trip(best) - most,
     name = esc(D.sites[top].name),
-    by = [best, top].every((c) => between(c, F.x.first, F.x.last).every((m) => look(m) === "theirs")) ? ", by the models" : "",
+    on = same.length === mine.length ? "on your ski days" : same.length > 1 ? `on the ${howMany(same.length)} ski days with a number for both` : "on the one ski day with a number for both",
+    by = [best, top].every((c) => at(c, F.x.first, F.x.last).every((m) => look(m) === "theirs")) ? ", by the models" : "",
     said = ahead().find((x) => /colorado/i.test(x.where) && shared(x, { first: F.from, last: F.to }));
-  const say = most < 3 ? `Little or nothing falls in Colorado on your ski days` : gain > 0 ? `${esc(short(best))} gets ${gain}" more than ${name} on your ski days, and ${name} is the best at home${by}` : gain < 0 ? `${name} gets ${-gain}" more than ${esc(short(best))} on your ski days${by}` : `${name} gets as much as ${esc(short(best))} on your ski days`;
+  const say = most < 3 ? `Little or nothing falls in Colorado ${on}` : gain > 0 ? `${esc(short(best))} gets ${gain}" more than ${name} ${on}, and ${name} is the best at home${by}` : gain < 0 ? `${name} gets ${-gain}" more than ${esc(short(best))} ${on}${by}` : `${name} gets as much as ${esc(short(best))} ${on}`;
   return `<section class="band ch-sec">${asks("What if you stayed home?", say)}${grid(F, null, rank.map(([c]) => c), days)}<p class="ch-home">${said ? inline(tidy(said.text)) : ""} Highlands is our Snowmass number.</p></section>`;
 }
 
@@ -205,7 +216,7 @@ function home(F, days) {
 function winters(F, [a, b]) {
   if (!ALTA || !F.away.includes("CLN")) return "";
   const L = between("CLN", a, b),
-    runs = L.map((_, i) => L.slice(i, i + 4)).filter((v, i) => v.length === 4 || !i),
+    runs = L.map((_, i) => L.slice(i, i + 4)).filter((v) => v.length === Math.min(4, L.length) && v.every((m) => m.v != null) && v.at(-1).d === plus(v[0].d, v.length - 1)), // in a row, with none missing
     best = runs.sort((p, q) => sum(q) - sum(p))[0] || [],
     k = total(best),
     least = 12; // the smallest storm in alta.json
@@ -229,10 +240,10 @@ function winters(F, [a, b]) {
     };
   const say = !hi ? `Alta had no cycle this big in ${all} winters` : lo === hi ? `Alta gets a cycle this big ${lo === 1 ? "once" : `${howMany(lo)} times`} a winter` : lo ? `Alta gets a cycle this big ${lo} to ${hi} times a winter` : `Alta gets a cycle this big up to ${hi === 1 ? "once" : `${hi} times`} a winter, and some winters none`,
     after = !hi ? "" : later === W.length ? ` In all ${all} winters, another one this big came after these dates.` : later ? ` In ${howMany(later)} of these ${all} winters, another one this big came after these dates.` : ` In none of these ${all} winters did another one this big come after these dates.`;
-  return `<section class="band ch-sec">${asks("Is this the one to spend a trip on?", say)}<div class="ch-wint"><div><p>Its ${best.length === 4 ? "best four" : howMany(best.length)} morning${best.length > 1 ? "s" : ""}, ${days2(best[0].d, best.at(-1).d)}, add${best.length > 1 ? "" : "s"} up to ${k}". Each past storm here is its best four in a row too.${after}</p>
+  return `<section class="band ch-sec">${asks("Is this the one to spend a trip on?", say)}<div class="ch-wint"><div><p>The ${best.length > 1 ? `best ${howMany(best.length)} mornings in a row above` : "one morning above"}, ${days2(best[0].d, best.at(-1).d)}, add${best.length > 1 ? "" : "s"} up to ${k}". Each past storm here is ${best.length === 4 ? "its best four in a row too" : "its best four in a row"}.${after}</p>
   <p class="mkey"><span><i class="ws li"></i>${k}" or more, 12:1 or fluffier</span><span><i class="ws"></i>${k}" or more, heavier snow</span>${floor < k ? `<span class="faint"><i class="ws li"></i>${floor}" to ${k - 1}"${floor === trip ? ", as much as your ski days alone" : ""}</span>` : ""}<span><i class="nowk"></i>This cycle${q.slr ? `, about ${q.slr}:1` : ""}</span></p>
   <p class="small">From Alta's own daily record, December to April. The inches beside each winter are its snow in those months. It counts inches and how light the snow was, not how the storms skied.</p></div>
-  <div class="wt"><span></span><span class="wm">${["Dec", "Jan", "Feb", "Mar", "Apr"].map((m, i) => `<span style="left:${[0, 31, 62, 90, 121][i] / 1.51}%">${m}</span>`).join("")}</span>${W.map((w) => `<span class="wy"><b>${w.y.replace("-", "–")}</b><small>${Math.round(w.total)}"</small></span><span class="wl"><i class="now" style="left:${X(best[0].d)}"></i>${w.s.filter((z) => z.in >= floor).sort((p, r) => p.in - r.in).map(dot(w)).join("")}</span>`).join("")}</div></div></section>`;
+  <div class="wt"><span></span><span class="wm">${["Dec", "Jan", "Feb", "Mar", "Apr"].map((m, i) => `<span style="left:${[0, 31, 62, 90, 121][i] / 1.51}%">${m}</span>`).join("")}</span>${W.map((w) => `<span class="wy"><b>${w.y.replace("-", "–")}</b><small>${Math.round(w.total)}"</small></span><span class="wl" role="img" aria-label="${big(w).length ? `This big: ${big(w).map((z) => `${Math.round(z.in)} inches from ${md(z.from)}`).join(", ")}` : "None this big"}"><i class="now" style="left:${X(best[0].d)}"></i>${w.s.filter((z) => z.in >= floor).sort((p, r) => p.in - r.in).map(dot(w)).join("")}</span>`).join("")}</div></div></section>`;
 }
 
 /* Why our number sits where it does beside the models'. Close to all of them: the bars say so. */
@@ -302,7 +313,7 @@ function trip(x, i) {
 /* how a storm's snow and wind look at Alta and Jackson, so that a smaller, better one isn't passed over for its size */
 const kind = (c, s) => {
   const q = quality(c, s.from < firstMorning() ? firstMorning() : s.from, s.to);
-  return `${q.slr ? `<i class="q ${q.word}">${cap(q.word)} ${q.slr}:1</i>` : "<i></i>"}${q.wind == null ? "<i></i>" : `<i class="q w${q.wind >= 35 ? " strong" : ""}">Wind to ${q.wind} mph</i>`}`;
+  return `${q.slr ? `<i class="q ${q.word}"><span class="wo">${cap(q.word)} </span>${q.slr}:1</i>` : "<i></i>"}${q.wind == null ? "<i></i>" : `<i class="q w${q.wind >= 35 ? " strong" : ""}"><span class="wi">Wind to </span>${q.wind} mph</i>`}`;
 };
 /* how far our number moved, in two words; trend() in charts.js says it at length */
 const moved = (k) => (!k.change ? "First call" : !k.change.by ? "No change" : `${k.change.by > 0 ? "Up" : "Down"} ${g(Math.abs(k.change.by))}"`);
@@ -325,7 +336,7 @@ function storms() {
       if (!k) return unsaid(q.s).includes(c) ? `<span class="cell none said" ${tag}>No number from us yet. NBM has ${Math.round(NBM(c, q.s))}"</span>` : `<span class="cell none">–</span>`;
       const got = k.before ? D.sites[c].fell.days.filter((m) => m.in != null && m.d >= k.before.first && m.d < k.first).reduce((t, m) => t + m.in, 0) : k.left?.got,
         so = k.before ? `Still to come${got ? `, with ${g(got)}" already reported` : ""}` : got ? `${g(got)}" of it already reported` : "";
-      return `<span class="cell" ${tag}><b>${g(k.ml)}"</b><span>${range(k, R)}<small><span>${k.band ? `Likely ${g(k.band[0])}–${g(k.band[1])}", possible` : "Possible"} ${g(k.lo)}–${g(k.hi)}"</span>${k.before || k.part ? "" : `<span class="mv">${moved(k)}${turns.length > 1 && k.change ? ` since ${esc(sinceWhen(k))}` : ""}</span>`}${so ? `<span class="so">${so}</span>` : ""}</small></span>${looks.includes(c) ? `<span class="thin kind">${kind(c, q.s)}</span>` : ""}</span>`;
+      return `<span class="cell" ${tag}><b>${g(k.ml)}"</b><span>${range(k, R)}<small><span>${ends(k)}</span>${k.before || k.part ? "" : `<span class="mv">${moved(k)}${turns.length > 1 && k.change ? ` since ${esc(sinceWhen(k))}` : ""}</span>`}${so ? `<span class="so">${so}</span>` : ""}</small></span>${looks.includes(c) ? `<span class="thin kind">${kind(c, q.s)}</span>` : ""}</span>`;
     };
   return `<section class="band ch-storms">${asks("What about the other mountains?", "Storm by storm, everywhere")}
   <p class="sub">Our number for each storm, all on one scale. ${KEY}</p>
@@ -345,5 +356,5 @@ function page() {
   ${trips.map(trip).join("")}
   ${storms()}`;
 }
-return { page, trip, storms, total, scaleTo, cycle, span, moves };
+return { page, trip, storms, total, scaleTo, cycle, span, moves, grid, home, winters };
 })();

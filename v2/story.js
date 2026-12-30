@@ -623,6 +623,12 @@ function numbersFig(s) {
     `${rest.length ? `Less than 3": ${rest.map((k) => `${esc(NAME(k.site))} ${g(k.call.ml)}"`).join(", ")}. ` : ""}${one ? "" : `Each is for its own mornings: ${W.map((w) => `${listed(all.filter((k) => when(k) === w).map((k) => esc(NAME(k.site))))} on the ${w} reports`).join("; ")}. `}The line is most likely, the bright bar likely, the darker one possible. A thin line every ${stepOf(top)}", from 0".`,
   );
 }
+/* how the storm's snow and wind look at Alta and Jackson */
+function kinds(s) {
+  const first = s.from < firstMorning() ? firstMorning() : s.from,
+    L = s.calls.filter((k) => ["CLN", "JHRV"].includes(k.site)).map((k) => [k.site, quality(k.site, first, s.to)]);
+  return L.length ? `<p class="sorts">${L.map(([c, q]) => `<span><b>${esc(D.sites[c].name)}</b>${q.slr ? `<i class="q ${q.word}">Snow ${q.slr}:1, ${q.word}</i>` : ""}${q.wind == null ? "" : `<i class="q w${q.wind >= 35 ? " strong" : ""}">Wind to ${q.wind} mph, sustained</i>`}</span>`).join("")}</p>` : "";
+}
 /* when it comes down, half a day at a time, at the two that get the most */
 const whenFig = (s) => {
   const two = topCalls(s).slice(0, 2);

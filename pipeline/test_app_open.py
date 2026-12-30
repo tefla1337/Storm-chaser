@@ -24,6 +24,7 @@ def test_what_counts_as_drawn():
     assert ao.wrong(LOADING, "", "utah").startswith("still loading") and ao.wrong("", "cannot open display", "utah") == "no page came back: cannot open display"
     assert ao.wrong('<main id="main"><section class="band goday"><h1>x</h1></section></main>', "", ao.GO) is None and ao.wrong(DRAWN, "", ao.GO) == "the page didn't draw"
     assert ao.wrong(NAV.format("utah") + '<h1>Bar</h1><main id="main"></main>', "", "utah") == "no heading in it"
+    assert ao.stood_in('[1:2:INFO:CONSOLE:9] "story.js: ReferenceError: kinds is not defined", source: http://x/v2-pages.js (9)') == "ReferenceError: kinds is not defined" and ao.stood_in(STOPPED) is None
 
 
 def test_broken_pages_in_chrome():
