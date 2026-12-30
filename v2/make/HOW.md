@@ -39,7 +39,7 @@ nothing personal, no scores that are set for a later date.
 | Colorado's ranges from past storms: 5 to 19", 2 to 7" | `python3 pipeline/band_score.py --range 12 4 --at STORM 2` and `--range 3 1 --at CABTP 1` (`m26`) |
 | The Weather Service in Alta's start, 3.67" to 3.44" | `model-trust.md`, "Alta: the Weather Service in the start"; §97 (`m27`) |
 | The seven chutes in Snowbird's Cirque, 20 feet | `local.json` on `storm-maps`; the video it names |
-| The rings on the bush jump pictures | `howscan/copper/pose.py`, the seven landmarks and where they sit in the video at 0:14 |
+| The rings on the bush jump pictures | `howscan/copper/pose.py`, the seven landmarks and where they sit in the video at 0:14; the bush, read off the same moment, is at 800, 490 |
 
 ## The workings and the second round (Dec 29 2026)
 

@@ -155,7 +155,7 @@
     const M = [
       ["NBM", "National Blend of Models", "US Weather Service", "2.5 km", "about 11 days", "The one to beat. It's dozens of models blended and corrected, it's free, and it's good. If we can't do better than NBM there's not much point to any of this."],
       ["ECMWF ENS", "European ensemble", "ECMWF, 35 countries", "9 km", "15 days, 51 runs", "Half of our starting number from 2 to 9 days out, and 70% of it in Colorado, where it's been the better one."],
-      ["GEFS", "American ensemble", "NOAA", "25 km", "16 days, 31 runs", "The other half. Usually about a fifth wetter than the European at Alta and Jackson."],
+      ["GEFS", "American ensemble", "NOAA", "25 km", "16 days, 31 runs", "The other half, or 30% in Colorado. Usually about a fifth wetter than the European at Alta and Jackson."],
       ["Utah Snow Ensemble", "Both of those at mountain height", "University of Utah", "800 m", "10 days, 82 runs", "Takes the two ensembles above and works out what Collins or Rendezvous Bowl would get. We'd be lost without it."],
       ["HRRR", "High-Resolution Rapid Refresh", "NOAA", "3 km", "18 or 48 hours, new every hour", "Timing, wind on top, light, and tomorrow morning's snow. It's great inside a day and falls off fast after that."],
       ["RRFS", "Rapid Refresh Forecast System", "NOAA", "3 km", "84 hours, small ensemble", "NOAA's new one. One forecaster we read likes it better than HRRR for where rain turns to snow. On trial since December 14."],

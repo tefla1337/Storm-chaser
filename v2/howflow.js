@@ -63,7 +63,7 @@ const HOWFLOWS = (() => {
         ]],
         ["Argue with it", [
           ["move", "A named reason to move it", "rule card, gauge, newer run, forecaster", "For example: 700 mb wind from 280 to 340 degrees and −10 C or colder at Alta, where NBM has run low. \"The Euro is higher\" isn't a reason, since the Euro is already in there."],
-          ["range", "Set the range", "band_score.py --range", "From 4 to 9 days out the width comes from past winters. A 12\" call starts at 4 to 24\" four days ahead and 3 to 28\" a week ahead. In Colorado it comes from what storms with a number like it actually brought, so the same 12\" at Steamboat starts at 5 to 19\". Closer in it's a judgment call, except tomorrow's number in Colorado: 3\" at Copper starts at 2 to 7\"."],
+          ["range", "Set the range", "band_score.py --range", "From 4 to 9 days out the width comes from past winters. A 12\" call starts at 4 to 24\" four days ahead and 3 to 28\" a week ahead. In Colorado, 3 to 8 days out, it comes from what storms with a number like it actually brought, so the same 12\" at Steamboat starts at 5 to 19\". Closer in it's a judgment call, except tomorrow's number in Colorado, other than A-Basin's: 3\" at Copper starts at 2 to 7\"."],
         ]],
         ["Out it goes", [
           ["odds", "Likely band and odds", "lognormal, 5% steps", "Worked out from the three numbers by formula. Nobody gets to nudge them.", "out"],
