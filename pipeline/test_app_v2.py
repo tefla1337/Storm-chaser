@@ -383,6 +383,39 @@ def test_what_would_change_a_call():
     assert [[x["v"] for x in b] for b in big[:7]] == [[11], [5, 6], [7, 7], [], [2], [], []] and big[7:] == ['d1, 5", and d2, 6"', 'd0 and d1, 7" each', 'd1, 9"'], big
 
 
+def test_homes_large_numbers_are_whole_storms():
+    """Under Home's headline each number is one storm of ours, never parts of two added up over a trip's days, and a storm before the trip stays (Dec 30 2026: 17 + 5 of the next one read
+    as 22, beside a 22 for New Year's that had dropped out)."""
+    if not shutil.which("node"):
+        return
+    st, pg = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("story.js", "pages.js"))
+    cut = lambda s, a, b: s[s.index(a):s.index(b)]  # noqa: E731
+    code = """const HOUR = 36e5, g = String, esc = String, md = (d) => d.slice(5), wd = (d) => d.slice(8), days2 = (a, b) => (a === b ? md(a) : `${md(a)}-${md(b)}`), NAME = String,
+        plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), mtDay = (t) => new Date(typeof t === "number" ? t : Date.parse(t.replace("Z", ":00Z"))).toISOString().slice(0, 10),
+        MTN = { CLN: { slug: "alta", region: "utah" }, JHRV: { slug: "jackson", region: "wyoming" }, STORM: { slug: "steamboat", region: "colorado" }, CO070: { slug: "copper", region: "colorado" } }, SITES = Object.keys(MTN);
+      const [START, TODAY, TRIP, CALLS, FELL, NBM] = JSON.parse(process.argv[1]), firstMorning = () => START, lastOurs = () => Date.parse("2027-01-06"), ahead = () => TRIP, over = () => NBM,
+        D = { today: TODAY, sites: Object.fromEntries(SITES.map((c) => [c, { calls: CALLS[c] || [], fell: { days: c === "CLN" ? FELL : [] } }])) },
+        line = (c) => [{ d: START, src: c === "CLN" && FELL.some((x) => x.d === START) ? "fell" : "nbm" }];
+      """ + cut(pg, "function fallsOn(", "function findStorms(") + re.search(r"^const stillToCome = .*$", pg, re.M)[0] + "const " + re.search(r"over1 = .*(?=,$)", pg, re.M)[0] + ";" + cut(st, "const daysFrom = ", "/* The large numbers") + cut(st, "function picks()", "const pickRow") + """
+      console.log(JSON.stringify(picks().map((p) => [p.c, ...p.L.map((k) => [k.v, k.falls, k.when, k.trip].join("|"))])));"""
+    draw = lambda *a: json.loads(subprocess.run(["node", "-e", code, json.dumps(a)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    call = lambda a, b, ml, **k: {"first": f"2027-01-{a:02}", "last": f"2027-01-{b:02}", "ml": ml, **k}  # noqa: E731
+    trip = [{"open": True, "call": "GO", "first": "2027-01-04", "last": "2027-01-06", "sites": ["CLN"]}]
+    calls = {"CLN": [call(4, 5, 17), call(2, 3, 22), call(6, 7, 8)], "STORM": [call(4, 6, 10)], "CO070": [call(4, 6, 5)], "JHRV": [call(2, 3, 2), call(4, 5, 1)]}
+    now = ("2027-01-02", "2027-01-01")
+    alta = ["CLN", "22|Falls 01-02|01-02-01-03 reports|before the trip", "17|Falls 03-04|01-04-01-05 reports|", "8|Falls 05-06|01-06-01-07 reports|"]
+    boat = ["STORM", "10|Falls 03-05|01-04-01-06 reports|"]
+    assert [[re.sub(r"(\d\d)–(\d\d)", r"\1-\2", x) for x in p] for p in draw(*now, trip, calls, [], 5)] == [alta, boat]
+    none = draw(*now, [], calls, [], 5)                                     # no trip: Alta, Jackson (under 3" both times, so only the larger), Colorado
+    assert [p[0] for p in none] == ["CLN", "JHRV", "STORM"] and len(none[0]) == 4 and none[1][1:] == ["2|Falls 01–02|01-02-01-03 reports|"], none
+    assert [p[0] for p in draw(*now, [{**trip[0], "sites": ["STORM"]}], calls, [], 5)] == ["CLN", "JHRV", "STORM"]
+    left = {"CLN": [call(2, 3, 22, left={"gap": False, "in": 16}), call(4, 5, 17)]}                       # this morning's report is in: what is left, on the mornings left
+    assert draw("2027-01-02", "2027-01-02", trip, left, [{"d": "2027-01-02", "in": 6}], 5)[0][1:] == ["16|Still to fall, 02|01-03 report|before the trip", "17|Falls 03–04|01-04-01-05 reports|"]
+    left["CLN"][0]["left"] = {"gap": True, "in": None}
+    assert draw("2027-01-03", "2027-01-02", trip, left, [], 5)[0][1] == "|Can't say|a morning's report is missing|before the trip"
+    assert [p[1].split("|")[:2] for p in draw(*now, [], {}, [], 0)] == [["0", "Dry"]] * 3 and draw(*now, [], {}, [], 5)[0][1].startswith("|No number yet|")
+
+
 def test_has_our_number_held():
     """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
     if not shutil.which("node"):

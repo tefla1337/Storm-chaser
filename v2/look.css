@@ -43,13 +43,16 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 /* ---- pieces the story pages share ---- */
 .x-stamp { margin: 0; font-size: 15px; color: var(--dim); max-width: none; }
 .x-stamp b { color: var(--ink); font-weight: 650; }
-.x-lead3 { display: flex; flex-wrap: wrap; gap: 8px 30px; margin: 0; }
-.x-lead3 a { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
-.x-lead3 b { font: 750 50px/.95 var(--face); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.x-lead3 u { text-decoration: none; font-weight: 500; }
-.x-lead3 span { font: 650 17px/1.2 var(--face); }
-.x-lead3 small { display: block; font-size: 14px; font-weight: 450; color: var(--dim); }
-.x-lead3 a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* the numbers under Home's headline (picks() in story.js): a place is as many columns wide as it has storms ahead, its name once over them */
+.x-lead3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px; }
+.x-lead3 a { grid-column: span var(--n); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px 20px; align-content: start; color: inherit; text-decoration: none; }
+@media (min-width: 1240px) { .x-lead3 { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* three storms at one place and Colorado's beside them */
+.x-lead3 strong { grid-column: 1 / -1; padding-bottom: 6px; border-bottom: 1px solid var(--line); font: 700 19px/1.2 var(--face); }
+.x-lead3 span { font: 650 17px/1.25 var(--face); }
+.x-lead3 b { display: block; margin-bottom: 6px; color: var(--hot); }
+.x-lead3 u { text-decoration: none; }
+.x-lead3 small { display: block; font-size: 15px; font-weight: 450; color: var(--dim); }
+.x-lead3 a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .x-callrow { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
 .x-callrow b { display: block; font: 650 17px/1.25 var(--face); }
 .x-callrow small { font-size: 15px; color: var(--dim); }
@@ -103,16 +106,11 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-read h1 { font-size: clamp(32px, 2.75vw, 54px); line-height: 1.09; font-weight: 800; letter-spacing: -.024em; max-width: 34em; margin: 0; text-wrap: balance; }
 .x-read .x-under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 18px; }
 .x-read .tops { display: grid; gap: 26px; align-content: start; margin-bottom: 26px; }
-.x-read .x-calls { display: grid; gap: 14px; }
+.x-read .x-calls { display: grid; gap: 14px; align-content: start; }
 .x-read .x-beside { grid-column: 2; grid-row: 2 / span 2; }
 .x-read .tale { grid-column: 1; }
 .x-whose { display: none; }
 .x-jump { font-size: 15px; color: var(--link); }
-.x-read .x-lead3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; }
-.x-read .x-lead3 a { display: block; }
-.x-read .x-lead3 span { display: block; margin-top: 4px; }
-.x-read .x-lead3 b { font-size: clamp(52px, 4.2vw, 76px); font-weight: 800; color: var(--hot); }
-.x-read .x-lead3 span { font-size: 18px; }
 .x-stick { position: sticky; top: 70px; display: grid; gap: 12px; }
 .nowline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
 .nowline b { font: 750 24px/1.15 var(--face); }
@@ -243,10 +241,11 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
   .x-jump { font-size: 14px; }
   .x-jump { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px -12px; }
   .x-read .tops { gap: 18px; margin-bottom: 14px; }
-  .x-read .x-lead3 { gap: 0 10px; }
-  .x-read .x-lead3 b { font-size: 46px; }
-  .x-read .x-lead3 span { font-size: 15px; }
-  .x-read .x-lead3 small { font-size: 13px; line-height: 1.25; }
+  .x-lead3, .x-lead3 a { column-gap: 12px; }
+  .x-lead3 { row-gap: 18px; }
+  .x-lead3 strong { font-size: clamp(12.5px, 4vw, 19px); } /* "Alta/Snowbird" over one column */
+  .x-lead3 span { font-size: 15.5px; }
+  .x-lead3 small { font-size: 14px; line-height: 1.3; }
   .x-callrow { min-height: 44px; }
   .x-callrow b { font-size: 16px; }
   .x-callrow small { display: block; font-size: 14.5px; line-height: 1.35; }
@@ -550,7 +549,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .x-read:not(.x-far) { grid-template-rows: auto auto 1fr; }
 .x-read:not(.x-far) .tops { grid-column: 1 / -1; }
 @media (min-width: 1001px) { .x-read:not(.x-far) .tops { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 20px clamp(36px, 4vw, 84px); margin-bottom: 30px; } }
-@media (max-width: 365px) { .x-read .x-lead3 b { font-size: 40px; } .x-read .x-lead3 span { font-size: 13px; letter-spacing: -.02em; } }
+@media (max-width: 365px) { .x-lead3 span { font-size: 14px; } .x-lead3 small { font-size: 13px; letter-spacing: -.01em; } }
 .x-read:not(.x-far) .x-beside { grid-row: 3; }
 .x-read:not(.x-far) .tale { grid-row: 3; }
 @media (min-width: 1001px) { .x-read .x-solo { height: clamp(320px, calc(100vh - 270px), 900px); } }
