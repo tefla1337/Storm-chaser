@@ -154,6 +154,47 @@ def test_a_mountain_with_a_picture_has_all_of_it():
             assert live == "jackson" or fixed["rise"] == now, (name, "drawn with an older rise of snow with height: run the picture's page files again")
 
 
+def test_every_lap_can_be_drawn_and_found():
+    """assets/where/: each mountain's laps are in its own zones and on its own pictures, with an outline inside them and a lift the picture knows, where it shows that lift at all."""
+    js, home = (ROOT / "v2" / "where.js").read_text(encoding="utf-8"), ROOT / "v2" / "assets"
+    place = dict(re.findall(r'"?(\w+)"?: "([\w-]+)"', js[js.index("const PLACE = {"):js.index("},", js.index("const PLACE = {"))]))
+    peaks = re.findall(r'\["(\w+)"', "".join(re.findall(r"pics: \[(.*)\] \},", (ROOT / "v2" / "peak.js").read_text(encoding="utf-8"))))
+    assert set(place) == set(peaks) and {f.stem for f in (home / "where").glob("*.json")} == set(place.values())
+    for slug in set(place.values()):
+        w = json.loads((home / "where" / f"{slug}.json").read_text(encoding="utf-8"))
+        assert len(w["laps"]) > 12 and any(q.get("top") for q in w["laps"]), slug
+        for q in w["laps"]:
+            assert q["a"] in w["areas"] and q["n"] and 1 <= len(q["r"]) <= 6 and q["l"] and all(0 <= x <= 5 for x in q["lv"]), (slug, q["n"])
+            if "pic" not in q:
+                continue
+            lifts = json.loads((home / "peak" / f"{q['pic']}.json").read_text(encoding="utf-8"))["lifts"]
+            assert place[q["pic"]] == slug and (q["s"] is None or q["s"] in lifts) and q["ft"] > 250, (slug, q["n"])
+            assert q["d"] and all(len(d) > 5 and len(d) % 2 == 0 and all(-1 <= x <= 101 for x in d) for d in q["d"]), (slug, q["n"])
+            assert q["box"][0] < q["box"][2] and q["box"][1] < q["box"][3] and all(-1 <= x <= 101 for x in q["at"]), (slug, q["n"])
+
+
+def test_the_laps_for_a_day():
+    """where.js: open runs only, the plan's order, well-known first in a step, one for each lift in a step, three at most, and never a lap no picture shows, but for one line of words. And the plan's words, short."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "v2" / "where.js").read_text(encoding="utf-8")
+    code = 'const cap = (s) => s[0].toUpperCase() + s.slice(1), OPEN = new Set(["o", "g", "p"]);' + js[js.index("function pick("):js.index("/* ---- words")] + "const parts = (s) => s.split(/(?<=\\.)\\s+/).filter(Boolean);" + js[js.index("const intro = "):js.index("/* ---- the button")] + """
+const lap = (n, a, l, more = {}) => ({ n, a, l, r: [n], pic: "x", ...more }),
+  W = { laps: [lap("A1", "A", "one"), lap("A2", "A", "one"), lap("B1", "B", "one", { top: 1 }), lap("C1", "C", "two", { via: ["Way"] }), lap("D0", "D", "three", { low: 1 }), lap("E1", "E", "four", { r: ["E1", "E2"] }), lap("F1", "F", "five", { pic: undefined, top: 1 }), lap("G1", "G", "six"), lap("H1", "H", "seven")] },
+  areas = ["A", "B", "C", "D", "E", "F", "G", "H"],
+  plan = (...g) => ({ groups: g.map((x) => ({ areas: x.map((i) => ({ i, why: "" })) })) }),
+  st = (o) => Object.fromEntries("A1 A2 B1 C1 Way D0 E1 E2 F1 G1 H1".split(" ").map((r) => [r, "o"]).concat(Object.entries(o))),
+  see = (p, s) => { const t = today(p, W, areas, st(s)); return [t.picks.map((q) => q.n).join(" "), t.also?.n || ""]; };
+console.log(JSON.stringify([see(plan([0, 1], [2]), {}), see(plan([0, 1], [2]), { B1: "c", A1: "h" }), see(plan([2]), { Way: "c" }), see(plan([3, 4]), { E2: "c" }), see(plan([3, 4]), {}), see(plan([5, 0], [2, 4, 6, 7]), {}), see(plan([0]), { A1: "c", A2: "c" }),
+  why({ why: "Trees beside the runs help you see the bumps. Partly out of the wind, so it may hold a little extra. Groomed runs feel the wind less." }), why({ why: "Sun from 10 am to 2 pm. Something new." }), why({ why: "Sun." }, true),
+  intro({ say: "Look for shade. Tucker Mountain should hold the softest snow. Save the Resolution side for the middle of the day." }, [{ g: 0 }]), intro({ say: "Look for shade. Tucker Mountain should hold the softest snow." }, [{ g: 1 }]),
+  back({ say: "Stay near trees. May be back: Devil's Castle and Castle Apron, closed today but open in the week before." }), back({ say: "Stay near trees." })]));"""
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert got[:7] == [["B1 C1", ""], ["A2 C1", ""], ["", ""], ["D0", ""], ["E1 D0", ""], ["A1 C1 E1", "F1"], ["", ""]], got
+    assert got[7:] == ["Trees beside it, a bit out of the wind", "Sun from 10 am to 2 pm, something new", "", "Look for shade. Tucker Mountain should hold the softest snow.", "Look for shade.",
+                       "May be back: Devil's Castle and Castle Apron.", ""], got[7:]
+
+
 def test_a_mountain_whose_plan_fails_gets_one_more_try():
     """plans.sh with a stand-in for node: Jackson fails once, Copper every time."""
     t = pathlib.Path(tempfile.mkdtemp())
