@@ -3,7 +3,7 @@ import sys,json
 from pil import *
 OUT=sys.argv[1] if len(sys.argv)>1 else M
 CX,CY=1325.7,3793.5
-TXT="bushes on an open 35° slope, about 30 ft to skier's right of the Sierra lift line and just below its fourth tower from the top. They catch snow until it stands up like a kicker: a flat top about 6 ft over the slope and a steep front that drops about 10 ft. That size is read off a photo. It takes a while to fill in, so with less snow we draw it smaller, by eye. Top about 11,910 ft"
+TXT="bushes on an open slope of about 37°, about 30 ft to skier's right of the Sierra lift line and just below its fourth tower from the top. They catch snow until it stands up like a kicker: a flat top about 6 ft over the slope and a steep front that drops about 10 ft. That size is read off a photo. It takes a while to fill in, so with less snow we draw it smaller, by eye. Top about 11,915 ft"
 def grid(x0,x1,y0,y1):
     return np.meshgrid(np.arange(x0,x1+.01,.5),np.arange(y0,y1+.01,.5))
 def lump(d,h,wn=1.5,wf=2.0,hd=42,top=1,face=64,kr=.3):
@@ -26,7 +26,7 @@ if __name__=='__main__':
     put('',2.1);put('copper-d17/',1.35,wn=1.25,wf=1.6)
     # twigs: along the fall line (down +), to skier's right, height in meters (the page sets their feet 0.3 m under an average winter's snow, 0.2 m on Dec 24)
     a=np.radians(42);dn=np.array([np.sin(a),-np.cos(a)]);rt=np.array([-dn[1],dn[0]])
-    TW=[(-.35,1.2,.66),(-.62,1.05,.6),(-.05,1.35,.5),(-.85,1.3,.5),(-.45,1.55,.5),(-.7,1.6,.42),(-2.0,1.0,.62),(-2.3,1.2,.58),(-1.75,1.25,.5),(-2.1,1.5,.5),(-1.5,.0,.6),(-2.4,-.4,.55),(.45,1.1,.4),(-1.2,1.6,.4)]
+    TW=[(-.35,1.2,.55),(-.6,1.05,.5),(-.1,1.35,.42),(-.5,1.5,.4),(-2.0,1.05,.52),(-2.25,1.25,.45),(-1.8,1.3,.42),(-1.5,.0,.5),(-2.4,-.4,.48),(.45,1.15,.35)]
     B=[[*(round(float(v),1) for v in np.array([CX,CY])+s*dn+c*rt),h] for s,c,h in TW]
     f=OUT+'local.json';t=open(f).read();J=json.loads(t);L0=[l for l in J['copper'] if l['n']=='Bush jump'][0]
-    L0['b']=B;L0['s']=[1338.5,3791,2.6];L0['t']=TXT;open(f,'w').write(json.dumps(J,ensure_ascii=False,separators=(',',':')))
+    L0['b']=B;L0['s']=[1338.5,3791,2.6,3631.8];L0['t']=TXT;open(f,'w').write(json.dumps(J,ensure_ascii=False,separators=(',',':')))
