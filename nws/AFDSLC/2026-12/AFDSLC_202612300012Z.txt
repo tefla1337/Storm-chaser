@@ -1,0 +1,151 @@
+FXUS65 KSLC 300012
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+512 PM MST Tue Dec 29 2026
+
+.KEY MESSAGES, Issued 1242 PM MST Tue Dec 29 2026...
+
+
+- South winds gusting to 50 mph are expected across western Utah 
+  Wednesday afternoon and evening. This will result in strong 
+  cross winds along east-west oriented routes including I-80, 
+  where local gusts may exceed 60 mph in favored locations. 
+
+- Periods of valley rain and accumulating mountain snow are
+  expected Wednesday night through Thursday night across much of
+  northern Utah. Mountain snow accumulation of 5 to 10 inches is
+  likely, with higher totals in southwest flow favored locations.
+  Snow levels may fall to the benches at times, but accumulations
+  should remain above 6000 feet. 
+
+- A low pressure system will bring widespread valley rain and
+  mountain snow across the region Saturday. As colder air spreads
+  into the area, snow levels will fall below 5000 feet Saturday
+  afternoon through Saturday evening before precipitation winds
+  down Saturday night. Significant snowfall looks increasingly
+  likely across the mountains, however some uncertainty remains
+  regarding the evolution of this system. 
+
+&&
+
+.DISCUSSION, Issued 1242 PM MST Tue Dec 29 2026...
+Mild southwesterly flow aloft has overspread the
+forecast area today, downstream from a landfalling atmospheric
+river (AR) and associated strong upper jet impacting much of 
+northern and central California. This airmass is helping to boost
+temperatures well above normal across much of the forecast area, 
+with max temps exceeding 10F above climo along the Wasatch Front, 
+and around 5F above climo across southern Utah. There are 
+exceptions however, as cold pools remain entrenched within the 
+Cache Valley, Salt Flats area, the Uinta Basin, and eastern 
+deserts including the San Rafael Swell where temperatures remain 
+near or below freezing midday. 
+
+Southerly flow will strengthen across the forecast area Wednesday
+as the upper jet spreads inland, and an embedded shortwave trough
+ejects into the Pacific Northwest. This will result in windy
+conditions across western Utah Wednesday afternoon and evening,
+and potentially persisting through Wednesday night in areas. Have
+gone ahead with a Wind Advisory for most of western Utah, and a
+few localized spots such as the Lake Point area along I-80 may see
+gusts approach or exceed 60 mph at times. This flow should help
+mix out most remaining inversion across northern/western Utah,
+although it's possible cold pools persist in the Cache and Ogden
+Valleys through Wednesday, and more likely the western Uinta
+Basin/eastern deserts. 
+
+Confidence has increased in the chance for valley rain/mountain
+snow Thursday through Thursday night across northern Utah, as a
+shortwave trough ejecting well to the north pushes a stalling 
+surface boundary into northern Utah. This boundary looks to stall
+around I-80 Thursday before retreating northward Thursday night.
+In addition, although the majority of moisture associated with 
+the upstream landfalling AR will remain blocked by the Sierra 
+Crest, some moisture looks to penetrate inland around the 
+northern end of the Sierra as this wave ejects inland. This 
+moisture interacting with the frontal boundary will bring a period
+of valley rain/mountain snow Thursday along this stalling 
+boundary, with isentropic ascent maintaining precipitation north 
+of the boundary as it retreats Thursday night across northern 
+Utah. Orographically induced precip may begin as early as 
+Wednesday evening in areas favored in south to southwest flow. 
+Have gone ahead with a Winter Wx Advisory for the northern 
+mountains Wednesday night through Thursday night, with the bulk 
+of the snowfall coming Thursday afternoon and evening. Snow levels
+may fall to the benches at times, but any appreciable snowfall is
+expected to remain above 6000 feet. The exception would be if 
+sheltered valleys such as the Ogden Valley fail to mix out. If 
+that occurs the potential for significant snowfall exists in those
+valleys. 
+
+A deepening upstream trough off the Pacific Coast late in the 
+week is forecast to move inland and through the Great Basin 
+region Friday night through Saturday. Ahead of this trough, 
+southerly flow will keep much of the forecast area dry in the warm
+sector, as the Thursday frontal boundary will have retreated 
+northward and away from the forecast area. The most significant 
+change in the 12Z guidance is with the evolution of the upper 
+trough, which has transitioned away from a further south closed 
+low, and toward an open ejecting wave crossing the region. This 
+shift is much more favorable for precipitation spreading across 
+all areas during the day Saturday. Additionally, as the remnant AR
+translates through southern Utah late Friday night into early 
+Saturday, a period of heavier rainfall may lead to rises on area 
+creeks, streams and normally dry washes. Snow levels will remain 
+elevated through much of Saturday as 700mb temps remain near 
+above
+-6C, keeping snow off the valley floors. Later Saturday snow 
+levels will fall to the benches, and potentially valley floors of 
+the Wasatch Front if precipitation can persist into the late 
+afternoon and evening hours Saturday. 
+
+The upper trough will exit the region Saturday night, however the
+overall pattern looks to remain progressive heading into the first
+full week of the new year. 
+
+
+&&
+
+.AVIATION...
+KSLC...VFR conditions are expected to prevail through much of the 
+TAF period, however, high end MVFR conditions will be possible after 
+09Z. Around this time, there is a 20-30% chance of rain showers over 
+the terminal, with around a 10-15% chance of rain/snow mix, which 
+may drop VIS below 5SM, mainly before 14Z. Thereafter, CIGs will 
+linger around 5-7kft AGL, obscuring local topography. Otherwise, 
+expect south winds to remain in place through the period with gusts 
+increasing after 09Z.
+
+REST OF UTAH AND SOUTHWEST WYOMING...VFR conditions will prevail for 
+a majority of the area during the overnight hours, however, there is 
+around a 30% chance for light snow in southwest Wyoming between 10Z 
+and 14Z, which may bring VIS reductions into IFR category. 
+Similarly, there is around a 30% chance of light rain and a 10-15% 
+chance of rain/snow mix that may drop VIS into the MVFR category. 
+After around 09Z, CIGs will lower along the Wasatch Front to around 
+5-7kft AGL which will act to increase mountain obscuration through 
+much of the day. Most areas are expected to see south winds through 
+the TAF period, with gusts increasing through the morning on 
+Wednesday.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Wind Advisory from 9 AM to 9 PM MST Wednesday for UTZ101-102-115-
+     122.
+
+     Winter Weather Advisory from 8 PM Wednesday to 5 AM MST Friday 
+     for UTZ110>112.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Seaman
+AVIATION...Webber
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
