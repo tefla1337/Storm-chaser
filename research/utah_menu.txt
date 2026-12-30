@@ -1,0 +1,8 @@
+ | https://www.utah.edu/
+ | index.php
+Department of Atmospheric Sciences Weather Center | https://www.atmos.utah.edu/
+Great Salt Lake Effect | http://weather.utah.edu/text/LAKE_EFFECT.txt
+Little Cottonwood (GFS) | https://home.chpc.utah.edu/~steenburgh/ml/gfslccforecast.html
+Little Cottonwood (HRRR) | https://home.chpc.utah.edu/~steenburgh/ml/hrrrlccforecast.html
+Little Cottonwood (USE) | http://weather.utah.edu/text/ensgefsdslccforecast.html
+Snowbasin (HRRR) | https://home.chpc.utah.edu/~steenburgh/ml/hrrrsnowbasinforecast.html

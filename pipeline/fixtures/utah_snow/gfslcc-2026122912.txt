@@ -1,0 +1,31 @@
+ALTA/LITTLE COTTONWOOD CANYON GFS-DERIVED FORECAST GUIDANCE
+***************************************************************
+* THIS IS AN EXPERIMENTAL, AUTOMATED, AND UNOFFICIAL FORECAST *
+***************************************************************
+
+CREATED/MAINTAINED BY THE STEENBURGH GROUP
+DEPARTMENT OF ATMOSPHERIC SCIENCES
+UNIVERSITY OF UTAH
+Contact: jim.steenburgh@utah.edu
+
+WETBULBZERO, 1H/3H QPF, ACCUM QPF DIRECTLY FROM GFS
+COLLINS T, MT BALDY T/RH, MT BALDY WIND, SLR/H2O, 1H/3H SNOW, and ACCUM SNOW based on machine learning including UU RF SLR algorithm
+
+Based on 12Z 29-Dec-2026 intialized GFS
+
+FORECAST HOURS 0-120
+FHR  VALID MOUNTAIN TIME     COLLINS T  MT BALDY T/RH  MT BALDY WIND       WETBULBZERO   SLR/H2O         1H QPF /  1H SNOW /  ACCUM QPF / ACCUM SNOW
+0    05 AM Tue Dec 29 2026   21F        19F /  27%       S  16 G  31 MPH   ≤ KSLC        12:1 /  8%      0.00"  /   0.0"       0.00"    /   0.0"
+1    06 AM Tue Dec 29 2026   21F        18F /  32%       S  19 G  35 MPH   ≤ KSLC        11:1 /  9%      0.00"  /   0.0"       0.00"    /   0.0"
+2    07 AM Tue Dec 29 2026   21F        18F /  37%       S  20 G  37 MPH   ≤ KSLC        12:1 /  8%      0.00"  /   0.0"       0.00"    /   0.0"
+3    08 AM Tue Dec 29 2026   21F        18F /  43%       S  18 G  35 MPH   ≤ KSLC        12:1 /  8%      0.00"  /   0.0"       0.00"    /   0.0"
+4    09 AM Tue Dec 29 2026   21F        17F /  46%       S  19 G  37 MPH   ≤ KSLC        13:1 /  8%      0.00"  /   0.0"       0.00"    /   0.0"
+5    10 AM Tue Dec 29 2026   24F        18F /  47%       S  19 G  38 MPH   ≤ KSLC        11:1 /  9%      0.00"  /   0.0"       0.00"    /   0.0"
+6    11 AM Tue Dec 29 2026   27F        19F /  48%       S  17 G  38 MPH   ≤ KSLC        12:1 /  8%      0.00"  /   0.0"       0.00"    /   0.0"
+7    12 PM Tue Dec 29 2026   28F        19F /  50%       S  19 G  40 MPH   4300 FT       11:1 /  9%      0.00"  /   0.0"       0.00"    /   0.0"
+8    01 PM Tue Dec 29 2026   28F        19F /  45%       S  19 G  41 MPH   4500 FT       11:1 /  9%      0.00"  /   0.0"       0.00"    /   0.0"
+9    02 PM Tue Dec 29 2026   28F        20F /  44%       S  18 G  39 MPH   4700 FT       11:1 /  9%      0.00"  /   0.0"       0.00"    /   0.0"
+10   03 PM Tue Dec 29 2026   28F        19F /  44%       S  19 G  39 MPH   4600 FT       10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
+11   04 PM Tue Dec 29 2026   25F        18F /  49%       S  20 G  42 MPH   4600 FT       10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
+12   05 PM Tue Dec 29 2026   21F        16F /  51%       S  21 G  44 MPH   ≤ KSLC        10:1 / 10%      0.00"  /   0.0"       0.00"    /   0.0"
+180  05 PM Tue Jan 05 2027   21F        17F /  74%     WSW  15 G  27 MPH   5100 FT       12:1 /  8%      0.00"  /   0.0"       2.37"    /  23.4"

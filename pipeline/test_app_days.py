@@ -99,6 +99,25 @@ def test_heavy_snow_comes_from_the_water_or_the_air():
     assert ad.heavy(d, {}) is None and ad.heavy(d - dt.timedelta(1), at(0, 0, -9, -8, -2), 14, d) is True              # yesterday's snow, warmed today
 
 
+def test_colorado_snow_judged_by_temperature_alone_gets_a_milder_word_and_the_same_rating():
+    at = lambda noon: {"2026-12-26T18:00Z": (noon, 1)}
+    d = dt.date(2026, 12, 26)
+    assert not ad.thaw(at(-6), d) and not ad.thaw({}, d) and ad.thaw(at(-3), d)
+    for new in (3, 6, 8, 12, 20):
+        for gust in (10, 36, 46):
+            a, b = (ad.tag(95, gust, 10, 2, False, None, {"in": new, "before": 8, "heavy": True} | g) for g in ({}, {"guess": True}))
+            assert a[0] == b[0] and [x.replace("milder storm", "heavy snow") for x in b[1]] == a[1]
+            assert "milder storm" in b[1] or "heavy snow" not in a[1]
+
+
+def test_one_scale_of_words_for_snow():
+    said = {5: "heavy", 9.4: "heavy", 9.5: "dense", 10: "dense", 11.4: "dense", 11.5: "medium", 14.4: "medium", 14.5: "light", 19.4: "light", 19.5: "blower", 40: "blower"}
+    assert {r: ad.density(r) for r in said} == said and set(ad.FELT) == {w for _, w in ad.DENSITY}
+    for r in said:
+        a, b = (ad.tag(20, 10, 20, 0, False, None, {"in": 12, "heavy": r < 11} | g) for g in ({}, {"ratio": r}))
+        assert a[0] == b[0] and b[1][1] == ad.FELT[said[r]]          # the words, never the rating
+
+
 def step(t, **kv):
     return {"t": t, "lo": 10, "hi": 20, "wind": 5, "gust": 12, "snow": 0.0, "sky": [90, 10], "wx": ""} | kv
 
@@ -108,6 +127,9 @@ def test_a_day_needs_both_steps_and_every_number():
     d, = ad.weather([a, b, step("2026-12-24T12:00Z")], dt.date(2026, 12, 23))
     assert (d["d"], d["lo"], d["hi"], d["gust"], d["sky"], d["snow"]) == ("2026-12-23", 4, 20, 33, 20, 0.2)     # the 5 to 8 am block is left out
     assert (d["tag"], d["why"], d["new"], d["ski"]) == ("ok", ["breezy", "sunny"], None, None)
+    new = lambda **x: ad.weather([a, b], dt.date(2026, 12, 23), snow={"2026-12-23": {"in": 8, "before": None, "heavy": True, **x}})[0]["new"]
+    assert new(**{"from": "report"}) == {"in": 8, "from": "report"} and new(**{"from": "report", "ratio": 9.0}) == {"in": 8, "from": "report", "measured": True}
+    assert new(**{"from": "ours", "thaw": True}) == {"in": 8, "from": "ours", "thaw": True}
     for k in ("gust", "wind", "snow", "hi"):
         assert ad.weather([a, b | {k: None}], dt.date(2026, 12, 23)) == []
     assert ad.weather([a, b | {"sky": [10, None]}], dt.date(2026, 12, 23)) == []

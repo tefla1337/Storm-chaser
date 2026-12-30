@@ -32,7 +32,11 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
 - Split check: the two totals 1.5+ times and 4"+ apart, a total of 2 or 3 mornings, the first 3 to 8 days after the run's date, the last 9 at most. Prints the middle of the two, the
   ensembles' one number (playbook/model-trust.md, "ECMWF and GEFS far apart"; 4" stands for the test's 0.30" of water at about
   13:1). Where a total is a range, a split needs both ends to pass; if only some do, it says so and gives no middle.
-  At the five Colorado sites the middle is rounded to a whole inch on the European side.
+  At the five Colorado sites the start is Colorado's own, below, and no middle is printed.
+- Colorado's start (Dec 30 2026; card "Colorado's start: 70% European, 30% American"), Steamboat, Winter Park, A-Basin, Copper and Snowmass: the ensembles' one number there, in the same windows, split or not: EURO of the European's total and the
+  rest of the American's (research/PLAN.md section 94). A total that is a range gives a range. Where the American is the one with far more, but at Snowmass, a second sentence says how such storms have gone: words only.
+- Storm temperature (Dec 30 2026; card "Jackson: a mild storm tends to fall short of the number"), Jackson, totals of 2 or 3 mornings first due 4 to 8 days after the run's date, the last 9 at most: C 400 m above the stake from the newest 15-day chart run whose files both hold
+  the model's own (`crest`), worked out as Alta's is, and whether that is cold (COLD or colder), mild (WARM or milder) or in between. Words only: no amount or start comes from it. No such run: no line.
 - Alta's start (card "Alta's start: the 15-day chart's middle, but in warm storms"): the ensembles' one number there, in the same windows, split or not. The families stay as drawn. Two ways:
   - The 15-day chart's, first morning November 18 to April 10, from CHART_FROM on: the middle of its European and American averages, from the newest run both have in snow15/ (keep_runs.py --snow15; app_radar.py made it), at
     most MAX_AGE_H old. Not used under 5", without such a run, or in a warm storm, where it reads high; a line then says which (research/backtest.md, "Do our odds of a big storm run short?").
@@ -41,6 +45,8 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
     Read back it is off by the wind, which the ratio carries too: on past forecasts about 1 C too cold near the line unless the wind is strong, so nearly half the warm totals would have passed for colder ones (research/PLAN.md section 75). The line printed says which it was.
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
+- Snow words (Dec 30 2026), Alta and Jackson: inches of snow to one of water on each morning's report, and the app's word for it, worked out as the page does (v2/pages.js, quality(); v2/charts.js, boxes()): the 15-day chart's newest run that all three
+  ensembles have, the European's and the American's average snow over their average water, its word by app_ad.density(), no ratio under half an inch. Words only: no amount or start comes from it. When the family totals are refused it is printed all the same.
 - Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
   both at the 15-day chart's level, so the difference is the model's change. Information only: it is no start and its inches aren't Utah's (research/PLAN.md section 56). No line without both runs.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
@@ -56,6 +62,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import app_days as ad  # noqa: E402
 import nws_rows as nr  # noqa: E402
 import utah_fam_read as uf  # noqa: E402
 
@@ -67,7 +74,10 @@ SPLIT_TIMES, SPLIT_IN, SPLIT_DAYS, SPLIT_MORNINGS, SPLIT_END = 1.5, 4.0, (3, 8),
 ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start"; RAISE_FROM is the chart's floor too
 CHART_FROM = dt.date(2027, 1, 4)            # first report morning that can start from the 15-day chart: the New Year's calls before it stay as they were made
 CHART = {"european": "European", "american": "American"}   # snow15/ folders
-WARM = -7.0                                 # C 400 m above the stake
+CHART_AI, CHART_SITES = "european-ai", ("CLN", "JHRV")      # the page draws a run once the AI ensemble has it too, and leaves that one out of its ratio
+WARM, COLD = -7.0, -11.0                    # C 400 m above the stake
+JACKSON, COLD_FROM = "JHRV", 4              # first mornings, days after the run's date, that the Jackson card was read on
+EURO = .7                                   # the European's share at the Colorado sites: model-trust.md, "Colorado's start"
 COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
 CONTRADICTED = ("overlap value above a later own", "falls below an earlier")   # plausible()'s reasons for "not this family's line"
@@ -82,10 +92,10 @@ def run_time(run):
 
 
 def fetch(name, day, into):
-    """Only this site's readings (at Alta its text runs and the 15-day chart's last days too) of day's season branch, checked out in `into`."""
+    """Only this site's readings (at Alta its text runs, there and at Jackson the 15-day chart's last days too) of day's season branch, checked out in `into`."""
     branch = nr.season_branch(day).replace("storms-", "runs-", 1)
     url = (nr.js.git("remote", "get-url", "origin") or "").strip()
-    chart = [f"/snow15/{f}/{day + dt.timedelta(days=n):%Y%m%d}*.json" for f in CHART for n in range(-2, 2)] if name == uf.SITES[ALTA] else []
+    chart = [f"/snow15/{f}/{day + dt.timedelta(days=n):%Y%m%d}*.json" for f in (*CHART, CHART_AI) for n in range(-2, 2)] if name in [uf.SITES[s] for s in CHART_SITES] else []
     for cmd in (["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, str(into)],
                 ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json",
                  f"/utah/{name}-lines/*.json", "/utah/alta/*.json", *chart],
@@ -251,6 +261,33 @@ def alta_start(r, site, first, lead, mornings):
             "Quote the families as they are; \"Long cold NW flow at Alta\" still goes first.")
 
 
+def colorado_start(r, site, lead, mornings):
+    """Colorado's number to start from (header, Colorado's start), or None."""
+    if site not in COLORADO or not covered_window(lead, mornings) or not middle(r):
+        return None
+    e, g = (r[f]["total"] for f in NAMES)
+    lo, hi = (f"{math.floor(round(EURO * a + (1 - EURO) * b, 2) + .5)}" for a, b in zip(e, g))
+    far = site != "SMASS" and all(b - a >= SPLIT_IN and b >= SPLIT_TIMES * a for a in e for b in g)      # at Snowmass such storms beat the number four times in ten
+    return (f"COLORADO'S START: {lo + ' to ' + hi if lo != hi else lo}\", {100 * EURO:.0f}% of the European and {100 - 100 * EURO:.0f}% of the American, split or not. Quote the families as they are."
+            + " The American is the one with far more: past storms like it beat this number one time in four and came in under half of it four times in ten. Say so in Why; it moves no number." * far)
+
+
+def storm_temperature(runs, site, ends, now, lead, mornings):
+    """Jackson's line on how cold the storm is (header, Storm temperature), or None."""
+    if site != JACKSON or lead < COLD_FROM or not covered_window(lead, mornings):
+        return None
+    try:
+        got = chart(runs, ends, now, site)
+    except ImportError:
+        return None
+    if not got:
+        return None
+    warm = round(got[2], 1)
+    kind = f"COLD, {COLD:.0f} or colder" if warm <= COLD else f"MILD, {WARM:.0f} or milder" if warm >= WARM else "in between: say nothing of it"
+    return (f"STORM TEMPERATURE: about {warm:.1f} C 400 m above the stake over these mornings, {kind} (15-day chart, {got[0][8:]}z {run_time(got[0]):%a %-m/%-d} run, the model's own). "
+            "For the card \"Jackson: a mild storm tends to fall short of the number\": words only, and only where our number is 6\"+.")
+
+
 def warmth(snow, water, trim, bend, every):
     """C 400 m above the stake for each step of a chart run from the average member's running inches and water (header, Alta's start); a step without water means nothing."""
     import app_radar as ar      # here and in chart(), so only Alta needs numpy
@@ -262,8 +299,8 @@ def warmth(snow, water, trim, bend, every):
     return np.where(np.arange(1, len(snow)) * every <= hours, np.interp(ratio, made[::-1], c[::-1]), ar.FIT[0] + ar.FIT[1] * ratio / trim)
 
 
-def chart(runs, ends, now):
-    """(run, {family: inches}, C 400 m above the stake, whether that is the model's own in both files) between ends in the newest chart run both families have, or None (header, Alta's start)."""
+def chart(runs, ends, now, site=ALTA):
+    """(run, {family: inches}, C 400 m above the stake, whether that is the model's own in both files) between ends in the newest chart run both families have, or None (header, Alta's start). At another site a run counts only if both files hold the model's own temperature."""
     import numpy as np
     for run in sorted((p.stem for p in (runs / "snow15" / "european").glob("*.json")), reverse=True):
         t0, inches, wet, heat, own = run_time(run), {}, 0, 0, True
@@ -272,16 +309,18 @@ def chart(runs, ends, now):
         try:
             for f in CHART:
                 j = json.loads((runs / "snow15" / f / f"{run}.json").read_text())
-                snow, water, every = np.mean(j["sum"][ALTA], 0) / 10, np.array(j["water"][ALTA]) / 100, j["every_h"]
+                snow, water, every = np.mean(j["sum"][site], 0) / 10, np.array(j["water"][site]) / 100, j["every_h"]
                 a, b = (int((t - t0).total_seconds() // 3600 // every) for t in ends)
                 if a < 0:
                     raise ValueError("it began after the window starts")
                 inches[f], fell = snow[b] - snow[a], np.diff(water)[a:b]
                 wet += fell.sum()
-                if ALTA in j.get("crest", {}):
-                    c = np.array(j["crest"][ALTA]) / 10
+                if site in j.get("crest", {}):
+                    c = np.array(j["crest"][site]) / 10
                     if c.shape != (len(water) - 1,):
                         raise ValueError("a step without its temperature")
+                elif site != ALTA:
+                    raise ValueError("no temperature of the model's own")
                 else:
                     c, own = warmth(snow, water, j.get("trim", {}).get(ALTA, 1), j.get("bend", {}).get(ALTA, ([0, 1], [1, 1], 0, 1)), every), False
                 heat += (fell * c[a:b]).sum()
@@ -314,6 +353,42 @@ def chart_start(runs, site, first, lead, mornings, ends, now):
             "Quote Utah's families as they are; \"Long cold NW flow at Alta\" still goes first."), None
 
 
+def snow_words(runs, site, ends, now):
+    """The line with the app's own ratio and word for each morning between `ends`, and for all of them (header, Snow words); None at a site the 15-day chart doesn't have."""
+    if site not in CHART_SITES:
+        return None
+
+    def ratio(j, a, b):
+        """(both, {family: its own}) to one between two steps, whole numbers as the page rounds; None where the page gives none."""
+        snow = {f: sum(m[b] - m[a] for m in j[f]["sum"][site]) / len(j[f]["sum"][site]) / 10 for f in CHART}
+        wet = {f: (j[f]["water"][site][b] - j[f]["water"][site][a]) / 100 for f in CHART}
+        whole = lambda s, w: math.floor(s / w + .5) if w > 0 else None  # noqa: E731
+        return (whole(sum(snow.values()), sum(wet.values())), {f: whole(snow[f], wet[f]) for f in CHART}) if sum(snow.values()) / 2 >= .5 and sum(wet.values()) > 0 else None
+
+    def said(got):
+        n, each = got
+        return f"{n} to 1, {ad.density(n)}" + (f" ({', '.join(f'{CHART[f]} {x}' for f, x in each.items())})" if None not in each.values() and len(set(each.values())) > 1 else "")
+
+    for run in sorted((p.stem for p in (runs / "snow15" / CHART_AI).glob("*.json")), reverse=True):
+        t0 = run_time(run)
+        age = (now - t0).total_seconds() / 3600
+        if not 0 <= age <= MAX_AGE_H:
+            continue
+        try:
+            j = {f: json.loads((runs / "snow15" / f / f"{run}.json").read_text()) for f in CHART}
+            step = [int((t - t0).total_seconds() // 3600 // j["european"]["every_h"]) for t in ends]
+            last, days = len(j["european"]["water"][site]) - 1, []
+            for t, a, b in zip(ends[1:], step, step[1:]):
+                got = None if b > last or b <= 0 else ratio(j, max(a, 0), b)
+                days.append(f"{t.astimezone(MST):%a %-m/%-d} " + (said(got) if got else "past the chart's end" if b > last else "over before the run began" if b <= 0 else "too little snow for a ratio"))
+            whole = ratio(j, max(step[0], 0), step[-1]) if len(days) > 1 and 0 < step[-1] <= last else None
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ZeroDivisionError):     # a broken file is no run
+            continue
+        return (f"SNOW WORDS, as the app has them (15-day chart, {run[8:]}z {t0:%a %-m/%-d} run" + f", STALE, {age:.0f} h old" * (age > STALE_H) + f"): {'; '.join(days)}." + (f" All together {said(whole)}." if whole else "")
+                + f" Inches of snow to one of water. The words: {', '.join(f'{w} to {top}' if top < math.inf else f'{w} above that' for top, w in ad.DENSITY)} (SCAN.md, \"Light or dense\").")
+    return f"SNOW WORDS: none, no run of the 15-day chart from the last {MAX_AGE_H} h is saved whole. Say cold or mild, and none of its words."
+
+
 def own_read(folder, site, ends, used):
     """The line on our own early read of the European ensemble (header), or None. used: the start of the run the figures above come from."""
     def amount(run):
@@ -342,7 +417,7 @@ def own_read(folder, site, ends, used):
 
 
 def split_check(r, site, lead, mornings, start=None, charted=False):
-    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: Alta's start, printed under this one; charted: it comes from the 15-day chart."""
+    """The line that says whether the families split, and the middle when they do. lead: days from the run's date to the first morning. start: Alta's or Colorado's start, printed under this one; charted: Alta's comes from the 15-day chart."""
     e, g = (r[f].get("total") for f in NAMES)
     if not e or not g:
         return "Split check: can't be made, a family has no figure."
@@ -358,13 +433,12 @@ def split_check(r, site, lead, mornings, start=None, charted=False):
         return f"Split check: far apart, but the rule covers a storm total of 2 or 3 mornings and this is {mornings}. No middle."
     if lead + mornings - 1 > SPLIT_END:
         return f"Split check: far apart, but the rule stops at the morning {SPLIT_END} days after the run's date. No middle."
+    if site in COLORADO and start:
+        return ("SPLIT: the two are far apart. " if all(hits) else "Split check: may be a split, but a range leaves it open. ") + "Give both families; start the most likely at Colorado's start below, never at the American alone."
     if not all(hits):
         return "Split check: may be a split, but a range leaves it open. Give both families; " + ("no middle." if not start else "start at Alta's start below." if charted else "start at Alta's start below, whose middle is a range.")
     lo, hi = ((a + b) / 2 for a, b in zip(e, g))
-    if site in COLORADO:
-        mid = f'{math.ceil(round(hi, 2)) if e[0] > g[1] else math.floor(round(lo, 2))}" (rounded to the European side, the Colorado lean)'
-    else:
-        mid = f'{lo:.0f} to {hi:.0f}"' if f"{lo:.0f}" != f"{hi:.0f}" else f'{lo:.0f}"'
+    mid = f'{lo:.0f} to {hi:.0f}"' if f"{lo:.0f}" != f"{hi:.0f}" else f'{lo:.0f}"'
     where = "Alta's start below" if start else "the middle"
     return f"SPLIT: the middle of the two is {mid}. Give both families; start the most likely at {where}, never at the American alone."
 
@@ -380,13 +454,18 @@ def versus(old, new):
     return f"{span(old['total'])}, now {new['total'][0] - old['total'][0]:+.1f}"
 
 
+def edges(first, last):
+    """5 am MST (12Z) the day before the first morning, then on each morning."""
+    return nr.needed(first, last)[::4] + [nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+
+
 def report(runs, site, first, last, now, early=None):
     """The lines to print (early: a checkout of branch `early`, or None); ValueError with the reason when there is no figure."""
     if site not in uf.SITES:
         raise ValueError(f"no family readings for this site (only {', '.join(uf.SITES)})")
     if last < first:
         raise ValueError("the last morning is before the first")
-    ends = nr.needed(first, last)[::4] + [nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+    ends = edges(first, last)
     saved = [p.stem for p in (runs / "utah" / f"{uf.SITES[site]}-fam").glob("*.json") if run_time(p.stem) <= now]
     if not saved:
         raise ValueError("no saved run")
@@ -424,10 +503,12 @@ def report(runs, site, first, last, now, early=None):
                     lines.append(f"  {n}: {span(r[f]['total'])}. By report morning: {days}"
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
                 lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
+                lines += ["  " + x for x in [snow_words(runs, site, ends, now)] if x]
                 window = (first - t_used.date()).days, (last - first).days + 1
                 charted, why = chart_start(runs, site, first, *window, (ends[0], ends[-1]), now)
-                start = charted or alta_start(r, site, first, *window)
-                lines += ["  " + x for x in (split_check(r, site, *window, start, bool(charted)), start, why, early and own_read(early, site, ends, t_used)) if x]
+                start = charted or alta_start(r, site, first, *window) or colorado_start(r, site, *window)
+                heat = storm_temperature(runs, site, (ends[0], ends[-1]), now, *window)
+                lines += ["  " + x for x in (split_check(r, site, *window, start, bool(charted)), start, why, heat, early and own_read(early, site, ends, t_used)) if x]
                 lines.append("  Same mornings, earlier runs:")
                 continue
             lines.append(f"    {label}: " + ", ".join(f"{n} {versus(r[f], used[f])}" for f, n in NAMES.items())
@@ -456,7 +537,13 @@ def main(argv=None, now=None):
             if not a.runs and a.site in uf.SITES:
                 fetch(uf.SITES[a.site], now.astimezone(MST).date(), runs)
                 early = fetch_early(pathlib.Path(tmp, "early"))
-            print("\n".join(report(runs, a.site, a.first, a.last, now, early)))
+            try:
+                print("\n".join(report(runs, a.site, a.first, a.last, now, early)))
+            except ValueError:
+                words = snow_words(runs, a.site, edges(a.first, a.last), now) if a.last >= a.first else None
+                if words and " to 1" in words:
+                    print(words)
+                raise
     except ValueError as e:
         print(f"no family total, {a.site} report mornings {a.first}..{a.last}: {e}", file=sys.stderr)
         return 1

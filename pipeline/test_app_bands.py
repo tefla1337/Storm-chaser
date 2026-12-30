@@ -121,13 +121,28 @@ def test_summit_wind_only_when_it_holds_the_whole_morning():
 
 def test_ecmwf_takes_the_newest_run_that_starts_in_time():
     def run(r, rise):
-        return r, {"frames": [{"h": h} for h in range(6, 361, 6)], "sites": {"JHRV": [[h * rise] for h in range(6, 361, 6)]}}
+        return r, {"frames": [{"h": h} for h in range(6, 361, 6)], "sites": {"JHRV": [[h * 9, h * rise, h] for h in range(6, 361, 6)]}}
     old = [run(T(25, 0), .1), run(T(24, 12), .2)]
     jh = FIXED["maps"]["jackson"]
     assert ab.ecmwf(None, old, T(25, 12), jh)[0] == T(25, 0)
     r, four = ab.ecmwf(None, old, T(24, 12), jh)                            # starts with the run: hour 0 is no snow
     assert r == T(24, 12) and [round(x, 1) for x in four] == [1.2] * 4
     assert ab.ecmwf(None, old, T(24, 0), jh) is None
+
+
+def test_ecmwf_is_read_at_the_ratio_the_total_snow_map_draws():
+    """Both ways in, the resort's own number and the picture's color, give Kuchera's inches, not Utah's (red) or the water (blue)."""
+    from PIL import Image
+    data = pathlib.Path(tempfile.mkdtemp())
+    j = {"w": -115, "n": 45, "step": .05, "frames": [{"h": h, "img": f"{h}.png"} for h in range(6, 31, 6)], "sites": {"JHRV": [[h, 2 * h, h / 10] for h in range(6, 31, 6)]}}
+    for h in range(6, 31, 6):
+        Image.new("RGB", (400, 400), (200, round(255 * (h / 150) ** .5), 90)).save(data / f"{h}.png")
+    _, stake = ab.ecmwf(data, [(T(25, 0), j)], T(25, 0), FIXED["maps"]["jackson"])
+    _, color = ab.ecmwf(data, [(T(25, 0), j)], T(25, 0), FIXED["maps"]["highlands"])
+    assert stake == [12] * 4 and all(abs(x - 6) < .2 for x in color)
+    root = pathlib.Path(__file__).resolve().parents[1]
+    assert f"KUCHERA = {ab.KUCHERA};" in (root / "app" / "maps.js").read_text(encoding="utf-8")
+    assert f'kuchera: {{ name: "Kuchera ratio", from: {ab.KUCHERA} }}' in (root / "v2" / "maps.js").read_text(encoding="utf-8")
 
 
 def test_ecmwf_leaves_the_06z_and_18z_runs_out():
@@ -152,7 +167,7 @@ def test_the_whole_file():
     from PIL import Image
     Image.new("RGB", (400, 400), (0, 0, 0)).save(site / "data" / "t.png")
     (site / "data" / "total.json").write_text(json.dumps({"run": "2026-12-25T00:00Z", "w": -115, "n": 45, "step": .05, "frames": [{"h": h, "img": "t.png"} for h in range(6, 361, 6)],
-                                                          "sites": {s: [[h / 6] for h in range(6, 361, 6)] for s in sites}}))
+                                                          "sites": {s: [[h, h / 6, 0] for h in range(6, 361, 6)] for s in sites}}))
     asked = []
 
     def wind(run, h, maps):

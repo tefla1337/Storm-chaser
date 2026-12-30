@@ -295,6 +295,13 @@ def test_lookbacks():
                             ("2027-01-03", "2027-01-04", "5 ski days"), ("2026-12-31", "2026-12-28", "7 ski days"), (",2026-12-29 20:00,", ",2026-12-29 20:00,1 of 4", "good_days belongs to a trip's after row")):
         one(words, (f, None, trip.replace(old, new, 1)), n=n + 1)
     one("chance is left empty in Colorado", (f, None, trip.replace("Alta", "Colorado")), n=n + 1)
+    # the test it named: a number, and an hour before he decides
+    test = trip.replace("2026-12-29 20:00,\n", "2026-12-29 20:00,,the European average at 15 inches or more,2026-12-29 13:20\n")
+    assert run((f, None, test)) == []
+    for old, new, words in (("15 inches or more", "about the same", "has no number"), ("2026-12-29 13:20", "", "go together"), ("the European average at 15 inches or more", "", "go together"), ("2026-12-29 13:20", "Tuesday afternoon", "known 'Tuesday afternoon'"),
+                            ("2026-12-29 13:20", "2026-12-29 20:00", "before decide_by"), ("2026-12-29 13:20", "2026-12-28 09:00", "before decide_by")):
+        one(words, (f, None, test.replace(old, new, 1)), n=n + 1)
+    one("turns_if belongs to a trip's before row", (f, None, good[:-1] + ",,,15 inches,\n"), n=n + 1)
     assert run((f, None, trip + then.replace("passed", "not said"))) == []
     one("before its first ski day", (f, None, trip.replace("2026-12-28 14:10", "2026-12-31 05:10").replace("2026-12-29 20", "2026-12-31 20")), n=n + 1)
     for old, new, words in (("passed", "that way", "went 'that way'"), ("2027-01-04 09:50", "2027-01-03 09:50", "the morning after the last ski day"), ("1 of 4", "1 of 3", "good_days '1 of 3'"), ("1 of 4", "5 of 4", "good_days '5 of 4'"), ("Alta", "Jackson", "answers no open storm")):

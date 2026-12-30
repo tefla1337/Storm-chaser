@@ -6,7 +6,7 @@ const fs = require("fs");
 const AT = `http://localhost:${process.env.PORT || 8200}/`;
 const [OUT, ...only] = process.argv.slice(2),
   MAPS = { alta: "altabird:Alta", snowbird: "altabird:Snowbird", jackson: "jackson", steamboat: "steamboat", "winter-park": "winterpark", copper: "copper", "a-basin": "abasin", highlands: "highlands" },
-  STAKE = { alta: 9662, snowbird: 9662, jackson: 9580, steamboat: 10580, "winter-park": 10350, copper: 11250, "a-basin": 11500, highlands: 10610 };
+  STAKE = { alta: 9662, snowbird: 9662, jackson: 9580, steamboat: 10384, "winter-park": 10350, copper: 11250, "a-basin": 11500, highlands: 10610 };
 (async () => {
   const get = async (u) => (await fetch(AT + u)).json(),
     [app, bands, data] = [await get("data/app.json"), await get("data/bands.json"), await get("maps/data.json")],

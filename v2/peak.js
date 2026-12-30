@@ -465,7 +465,6 @@ function turnTo(box, c, i) {
   arrive();
   document.querySelector(`.turns [data-view="${i}"]`)?.focus({ preventScroll: true });
 }
-const SAYS = { heavy: 11, fluffy: 15 };
 /* What the player adds: the big number, the storms to play, a line about the day, the amounts, the player and the key */
 function fill(box, P, L, info, B) {
   const all = L.reduce((n, w) => n + w.in, 0),
@@ -483,8 +482,8 @@ function fill(box, P, L, info, B) {
 function saysAt(c, L, t, end) {
   const got = (d) => sum(L, at5(d)) - sum(L, at5(plus(d, -1))), // on that morning's report
     kind = (d) => {
-      const { slr } = quality(c, d);
-      return slr ? ` ${slr <= SAYS.heavy ? "Heavy" : slr >= SAYS.fluffy ? "Fluffy" : "Medium"} snow, ${slr}:1.` : "";
+      const { slr, word } = quality(c, d);
+      return slr ? ` ${cap(word)} snow, ${slr}:1.` : "";
     };
   /* a morning's inches as the rest of the page has them (line() in pages.js), so that no two places on it disagree by a rounding */
   const inches = (d) => {

@@ -208,12 +208,12 @@ def test_whether_one_is_due():
 HEAD = "issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer".split(",")
 
 
-def moved_row(first, last, ml, new, lo=2, hi=20, water="1.0", began=None, **card):
+def moved_row(first, last, ml, new, lo=2, hi=20, water="1.0", began=None, site="CLN", **card):
     """The lines --row prints for a number of 2026-12-26 that moves."""
-    r = dict.fromkeys(HEAD, "") | {"issued": "2026-12-26", "site": "CLN", "source": "system", "conf": "low", "water_ml": water, "water_lo": "0.5", "water_hi": "2.0",
+    r = dict.fromkeys(HEAD, "") | {"issued": "2026-12-26", "site": site, "source": "system", "conf": "low", "water_ml": water, "water_lo": "0.5", "water_hi": "2.0",
                                    "snow_lo": str(lo), "snow_ml": str(ml), "snow_hi": str(hi), "snow_from": first, "snow_to": last, "start": first, "end": last, "writer": "opus-5.5/scan"}
     k = {"first": began or first, "last": last, "ml": ml, "lo": lo, "hi": hi} | card
-    text = sr.row([r], {"CLN": [k]}, "CLN", (k.get("rest") or k)["first"], new, dt.datetime(2026, 12, 26, 23, 41, tzinfo=UTC))
+    text = sr.row([r], {site: [k]}, site, (k.get("rest") or k)["first"], new, dt.datetime(2026, 12, 26, 23, 41, tzinfo=UTC))
     return [dict(zip(HEAD, x.split(","))) for x in text.splitlines()]
 
 
@@ -223,6 +223,10 @@ def test_the_row_of_a_number_that_moved():
     assert [r[x] for x in ("snow_ml", "snow_lo", "snow_hi")] == ["12", *map(str, (sr.bs.half_up(12 * x) for x in sr.bs.start_shares(12, 5)))], "band_score.py's own range, 5 days out"
     assert [r[x] for x in ("water_ml", "water_lo", "water_hi", "pw_ml", "conf")] == ["1.50", "0.75", "3.00", "", "low"]
     assert (r["issued"], r["start"], r["end"], r["snow_from"], r["snow_to"]) == ("2026-12-26", "2026-12-30", "2026-12-31", "2026-12-31", "2027-01-01") and r["writer"] == "<model>/short@16:41"
+    r, = moved_row("2026-12-31", "2027-01-01", 8, 12, site="STORM")
+    assert (r["snow_lo"], r["snow_hi"]) == tuple(map(str, sr.bs.learned_range("STORM", 12, 5, 2))) != ("4", "26"), "Colorado's range from past storms"
+    _, one = moved_row("2026-12-27", "2026-12-28", 9, 9, site="CABTP", alone={"day": "2026-12-27", "lo": 2, "ml": 4.0, "hi": 5})
+    assert (one["snow_ml"], one["snow_lo"], one["snow_hi"]) == ("4", "2", "8"), "tomorrow's report by itself too"
     r, = moved_row("2026-12-28", "2026-12-28", 6, 3)
     assert [r[x] for x in ("snow_lo", "snow_hi")] == ["1", "10"], "under 6 inches or nearer than 4 days: the old ends in proportion"
     r, = moved_row("2026-12-28", "2026-12-28", 0, 3, 0, 2, "0.0")

@@ -1,0 +1,68 @@
+name: Weather Service peak odds save
+
+# The Weather Service's experimental snow odds at nine named peaks and the Cottonwood Canyons forecast, on the never-pruned runs-<season> branch
+# under nws-odds/ (files, source and limits: pipeline/nws_odds_save.py header). Ten small files a check, 2 KB saved a forecast.
+# Trigger: after every `plumes` run (workflow_run; plumes is dispatched hourly by cron-job.org), because GitHub fires few crons here; the
+# crons are only a fallback, and a manual dispatch is always safe. The source keeps the newest forecast only, so a stop loses what was made in it.
+# rrfs_save, keep_runs, shortrange_save, caic_save and utah_snow_save write the same branch from their own groups: the push rebases and retries.
+# To stop: delete this file, or set LAST in the script to a past day.
+on:
+  workflow_run:
+    workflows: ["Archive Utah plumes"]
+    types: [completed]
+  schedule:
+    - cron: "17 2,8,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nws-odds-save
+  cancel-in-progress: false
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+    steps:
+      - name: Check out main (script)
+        uses: actions/checkout@v5
+        with:
+          path: main
+
+      - name: Name the season's archive branch
+        id: name
+        run: echo "branch=$(python3 main/pipeline/archive_storms.py branch | sed 's/^storms-/runs-/')" >> "$GITHUB_OUTPUT"
+
+      # Only the two lists are read; every other file saved is new.
+      - name: Check out the lists of what is saved from the archive branch
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch "${{ steps.name.outputs.branch }}" "$URL" keep
+          git -C keep sparse-checkout set --no-cone '/nws-odds/runs.csv' '/nws-odds/cottonwoods.jsonl'
+
+      - name: Save what is new
+        run: python3 main/pipeline/nws_odds_save.py --out keep
+
+      # Runs after a failed save too: the files that were read are kept.
+      - name: Publish (adds a commit; rebases if another job pushed)
+        if: ${{ !cancelled() }}
+        env:
+          BRANCH: ${{ steps.name.outputs.branch }}
+        run: |
+          [ -d keep/nws-odds ] || { echo "nothing saved"; exit 0; }
+          cd keep
+          git config user.name "nws-odds-save"
+          git config user.email "actions@users.noreply.github.com"
+          git add --sparse nws-odds
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Weather Service peak odds $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do
+            git push -q "$URL" "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+            git pull -q --rebase "$URL" "$BRANCH" || git rebase --abort || true
+          done
+          echo "::error::publish failed after 6 tries; the next check asks again"
+          exit 1

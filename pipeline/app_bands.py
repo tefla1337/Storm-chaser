@@ -10,14 +10,14 @@ OUR CALL (Dec 28 2026) rides along so the maps can open on it: windows() copies 
 the app itself shows, and never works out a number of its own. Its day and night boxes (day_split.py) are cut into 6 h steps by NBM's 6 h snow, evenly where
 NBM doesn't hold them, for playing the storm through; the last step is always our number. Beside the steps ride the wind up top and the snow's density (upper_wind(), density()). A storm under way with a number for the mornings left gives that one.
 It is written last and on every run, also onto a file kept because a model failed, so an old call never stays on the maps with newer ones in the app. If this
-copy itself fails, the job ends red and a new file goes out without "call": the maps then show the models.
+copy itself fails, the job warns, or ends red if the build before failed there too (app_missed.py), and a new file goes out without "call": the maps then show the models.
 
 A MORNING is the 24 h from 12Z to 12Z (5 am MST), the report day the app uses. The list starts with the one under way and holds MORNINGS.
 WHICH RUN. For each morning and model: the newest run posted that holds all of its 24 h, so one that started by the morning's own start. Runs are
 never mixed inside a morning. Runs looked at: 00, 06, 12 and 18z (HRRR reaches 48 h, RRFS 84 h). A morning no run holds whole is null.
 OUR AVERAGE is made on the page from NBM, HRRR and RRFS of ONE run, the newest that all three have for that morning (three_way.py's rule); where that
 is not each model's own newest, those older values are under "avg". It uses RRFS's own snowfall, not the Utah chart, so it is not the logged start.
-ECMWF: the app's total snow (total.json, Utah ratio; 00z and 12z runs) at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
+ECMWF: the app's total snow (total.json; 00z and 12z runs), at Kuchera's ratio like the Total snow map (closer than Utah's at all ten resorts tried: research/backtest.md, PLAN §39), at the resort's own point and stake height, so often above that map's colors, which use the model's own ground; Aspen Highlands, which has none, from the total map.
 WIND, for the page's lean: snow-weighted share of the day's wind from each of 8 directions, times how far it may move snow (nothing below 12 mph, all
 of LEAN from 30 mph). From storm.json's hours where they hold the whole morning and have snow; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
 model's ground, HIGH), weighted by its own snow. Null: no snow to time the wind by.
@@ -26,7 +26,8 @@ A MODEL WITH NO RUN AT ALL in the last LOOK_BACK_H hours ends the job red. The l
 app_bands.json (fixed, made once): "grids" {model: [rows, columns, first cell's lat, lon, last cell's]}, checked on every read, so a changed grid stops the
 job instead of reading the wrong places; "maps" {map: site, g (rise of winter water per 1,000 ft, PRISM), ref ft, center, size m, points {model: [[cell, x, y, ground
 ft]]} (x, y in m from the map's north-west corner), curve [[ft, share of the stake's snow]] in place of g where new snow is measured at several heights (Jackson only: the
-Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y of the resort's forecast point, height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
+Avalanche Center's plots, 26 winters; research/backtest.md, "Where does new snow land by height on each mountain?"), stake [x, y on ground at the stake's height (the resort's forecast point, but A-Basin's
+and Steamboat's own spots, where that point stood too high), height of its snow stake in ft], cell {model: the cell our numbers read at the stake}}.
 bands.json: {"made", "ends": [ISO], "lean", "maps": {map: {"g", "ref", "size", "stake", "curve" where set, "p": {model: [[x, y, ground ft, [inches or null per morning]]]},
 "s": {model: [inches at the stake's cell]}, "r": {model: [run or null]}, "avg": {"r": [run], "k": {morning: {model: [inches per point]}}, "s": {...}}, "wind": [...],
 "call": [{"first", "last": report mornings, "days": in words, "issued", "in": most likely inches at the stake, "likely": [low, high] or null, "t": [ISO], "so_far": [inches by each t],
@@ -51,6 +52,7 @@ import day_split  # noqa: E402
 FIXED = pathlib.Path(__file__).with_name("app_bands.json")
 MORNINGS = 7
 LEAN = 0.6
+KUCHERA = 1      # its place in total.json's "sites" and in the colors of its pictures, after Utah's
 HIGH = ("copper", "winterpark", "abasin", "snowmass", "highlands")
 SOURCE = {"hrrr": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{d:%Y%m%d}/conus/hrrr.t{d:%H}z.wrfsfcf{f:02d}.grib2",
           "rrfs": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.{d:%Y%m%d}/{d:%H}/rrfs.t{d:%H}z.2dfld.3km.f{f:03d}.conus.grib2",
@@ -173,7 +175,7 @@ def at_center(data, j, h, center):
     if h == 0:
         return 0.
     img = next(f["img"] for f in j["frames"] if f["h"] == h)
-    a = np.asarray(Image.open(data / img).convert("RGB"))[..., 0] / 255.
+    a = np.asarray(Image.open(data / img).convert("RGB"))[..., KUCHERA] / 255.
     x, y = (center[1] - j["w"]) / j["step"], (j["n"] - center[0]) / j["step"]
     return float(am.between(a * a * 150, np.array([x]), np.array([y]))[0])
 
@@ -185,7 +187,7 @@ def ecmwf(data, runs, start, m):
         if a < 0 or not all(a + 6 * k in held for k in range(5)):
             continue
         if m["site"]:
-            s = dict(zip([f["h"] for f in j["frames"]], [v[0] for v in j["sites"][m["site"]]])) | {0: 0.}
+            s = dict(zip([f["h"] for f in j["frames"]], [v[KUCHERA] for v in j["sites"][m["site"]]])) | {0: 0.}
             t = [s[a + 6 * k] for k in range(5)]
         else:
             t = [at_center(data, j, a + 6 * k, m["center"]) for k in range(5)]

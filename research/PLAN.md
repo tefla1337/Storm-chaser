@@ -472,7 +472,7 @@ its own terrain there differs by up to 233 m and is printed).
 | R-SNOWBIRD | 2,999 (about 9,840 ft, unconfirmed) | 0, 0 | 0.9 | 3,044 | same |
 | R-JACKSON | 2,920 (Rendezvous Bowl, 9,580 ft) | 0, -1 | 3.3 | 2,891 | 2,719 |
 | R-TARGHEE | 2,682 (Chief Joseph, 8,800 ft) | -1, 1 | 2.7 | 2,653 | 2,513 |
-| R-STEAMBOAT | 3,225 (summit stake, about 10,580 ft) | 0, 1 | 3.9 | 3,043 | 2,974 |
+| R-STEAMBOAT | 3,165 (summit stake, 10,384 ft; 3,225 until Dec 29 2026, same cell) | 0, 1 | 3.9 | 3,043 | 2,974 |
 | R-SNOWMASS-PLUME | 3,234 (stake, 10,610 ft) | 0, 0 | 0.04 | 3,290 | same |
 | R-WINTERPARK | 3,149 (point) | -1, 0 | 2.0 | 3,196 | 2,934 |
 | R-ABASIN | 3,696 (point) | 0, 1 | 2.0 | 3,718 | 3,431 |
@@ -2110,7 +2110,7 @@ swapping the models swaps the labels, a missing day drops for both. (2) It first
 One PR, one builder and one reviewer on different models.
 
 ## 19. Why does Steamboat's summit get more than we call? (causes, reading sheet and tests fixed Dec 24 2026, before the Dec 22 and 23 reports were read here; revised the same day after review)
-**Why (Aybars: a definite priority).** At the summit stake (site STORM, about 10,580 ft) we called 5" and 9" fell (Dec 16), and 8" and 19" fell (Dec 15 to 17 together). On Dec 12, logged as history, 13" fell on a
+**Why (Aybars: a definite priority).** At the summit stake (site STORM, 10,384 ft) we called 5" and 9" fell (Dec 16), and 8" and 19" fell (Dec 15 to 17 together). On Dec 12, logged as history, 13" fell on a
 call of 5 to 9". **Gate:** whether a Steamboat summit number should sit further above NBM, and for what reason. Next use: the next Steamboat call.
 
 **This is 3 or 4 storms, all but the last picked because they beat the call. The sheet describes them. It can't find a cause.**
@@ -2998,7 +2998,7 @@ That was water at gauges, two of them well off the resort, and never inches of s
 **The reports.** The resort's own morning number (private file, estimated mornings out, both sides then blank), counted from 5 am to 5 am MST.
 - Copper's 5 am clock is stated but unconfirmed, Winter Park's isn't stated, and that a date means the morning of the report was checked only at Alta. **So dates come first:** in both winters the run's next-morning snow must match the report best on its own date, not a day either side. A resort that fails is not read.
   This catches a date that is off by a day, not a clock that is off by hours: in the reviewer's trial a report clock 6 h off passed 9 times in 10, one 12 h off about 1 in 4 to 1 in 2. Over a winter's total a few hours matter little.
-- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,580 ft), which usually gets more. So "reads low" there is a floor, and anything else, "reads high" included, is "not settled" for that row.
+- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,384 ft), which usually gets more. So "reads low" there is a floor, and anything else, "reads high" included, is "not settled" for that row.
 - **Which mornings are missing matters.** If big ones go missing more often, R comes out too low; small ones, too high (the reviewer's trial: 0.84 to 0.88 and 1.02 to 1.07 where it should be 1). `counts` prints the share without a report by the map's own snow that morning. Where the 3"+ share differs from the under-1" share by 15 points or more in the same direction in both winters, the reading says which way R leans. It changes no label.
 
 **What is compared.** Morning k is the 24 h ending 5 am MST, k days after the run's date. **R = reported inches over the map's inches,** both only on mornings with a report. Over 1, the map reads low.
@@ -4935,6 +4935,9 @@ So a false "Tells more" came up in none of 200 tries, and against §61's lead, a
 61. Done Dec 27: §71's test of early or late, and of a word only one ensemble says, past day 10 at Alta and Jackson (`research/backtest.md`, "…: early or late, and a word only one ensemble says"): both hold at both, Jackson's lean narrowly. The lean goes in the new app at both (Aybars, Dec 27, card); the word stays as it is.
 62. Done Dec 27: §73's test of lookalikes and a storm's center against our own start at Alta (`research/backtest.md`, "Do lookalikes, or where a storm's center goes, bring our own start at Alta closer?"): "Tells more, too little to use" and "Not shown". No change.
 63. Done Dec 28: §77's test of a read of the weather setup, jet, deep moist wind and stability, against our number (`research/backtest.md`, "Does a forecaster's read of the weather setup say when our number will be beaten?"): "Not shown" at Alta and Jackson. No change; an update explains the setup and takes neither the over nor the under because of these three.
+64. Done Dec 29: §89's test of a model trained on every western gauge (`research/backtest.md`, "Can a model trained on every mountain gauge in the West bring forecast water closer?"): "Tie" at known gauges days 3 to 5, "Dud" at days 1 to 2 and at new places. Nothing runs beside our number; next look when ECMWF's AI ensemble has two winters (May 2027), with its own rules.
+65. Done Dec 29: §90's test of AI forecasts beside ECMWF and GEFS (`research/backtest.md`, "Do AI forecasts bring mountain water closer, 3 to 5 days out?"): 40% GraphCast is "Small but real" at days 3 to 5 (3.9% closer, squared 7.2%, three of three winters), "Dud" at days 1 and 2; learning when to trust which: nothing shown. Nothing live; §90's spring check comes in May 2027, with AIFS as the main one.
+66. Done Dec 29: §91's test of HRRR beside NBM at every western gauge (`research/backtest.md`, "Does HRRR bring the next day's mountain water closer than NBM, at every western gauge?"): the evening before, half of each is "Dud", and so is adding GraphCast and ECMWF with GEFS (big misses 10% smaller, the usual miss 1%). Nothing live, no follow-up for the next day.
 
 ## 74. Which 24 hours do Winter Park's, Snowmass's and Highlands' morning numbers cover? (rules fixed Dec 27 2026, before any past report there was set beside an hourly gauge)
 Aybars, Dec 27 2026: "Can you do some research here and check yourself? We might be able to look back in time and make some educated guesses".
@@ -5485,3 +5488,670 @@ Code: `research/ski_hours.py`.
 Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
 **Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.
+
+## 84. Can past traffic counts say when to leave Denver and when to head home on I-70? (rules fixed Dec 29 2026, before any count was read by hour)
+**Why.** The app forecasts the road's surface on the drive, not the crowd. **Gate:** whether a leave-by and a head-home time by kind of day is worth a line in the app. Nothing goes in without Aybars's yes.
+
+**What the data is.** Hourly counts at Colorado's permanent stations, by direction, 2017 to 2023 and 2025, from the U.S. Department of Transportation (public domain; 2024 could not be fetched). They hold **no speeds**: a road at capacity and a road in a jam can pass the same number of cars, or the jam fewer. So counts say when people drive, and delay needs a check of its own (step 1).
+**Main station:** 000120, I-70 at Idaho Springs, both ways. Beside it: 000106 (just west of the tunnel; 2019 and 2020 left out, hours given twice with different counts). For Steamboat: 000201 (CO 9 north of Silverthorne), 000231 (US 40 at Steamboat).
+**Seen already, so not blind.** How many days each station has, never a count by hour. And a personal site's table of measured drive times, C-470 to Silverthorne, typical and bad day for every hour of the week, last three ski seasons (denverdavis.com/i70, read once as a visitor). It is the yardstick in step 1 and isn't copied here: the owner gives no terms, so its full record isn't pulled.
+
+**Definitions.** Season: Dec 15 to Mar 31. *Crowded hour:* the count is at least 75% of that station and direction's 99th-percentile hour, taken on the training winters. *Start* and *end:* the first and last crowded hour, west from 4 am to noon, east from 10 am to 10 pm. A day with any hour from 5 am to 10 pm under 10% of the usual for that hour and weekday is a closure or a fault: counted, left out.
+**Kinds of day:** Monday to Thursday, Friday, Saturday, Sunday; *holiday* weekday, Saturday, Sunday (Dec 23 to Jan 2, and on to the first Sunday if that is Jan 6 or sooner); *long weekend* Saturday, Sunday, Monday (Martin Luther King and Presidents' Day).
+**Training:** Jan 2017 to Mar 10 2020 and Dec 2021 to Mar 2022. **Set aside, read once:** Dec 2022 to Mar 2023, Dec 2023, Jan to Mar 2025, Dec 2025. The winter of 2020-21 is left out (reservations, the pandemic).
+
+1. **Do counts mark delay?** Training winters' average count for each hour of the week, both ways, against the table. *Slow:* typical time 10 minutes or more over the 50 of an open road. Passes if crowded hours catch 70% of the slow ones and 70% of crowded hours are slow. The same hours' bad-day times are printed beside.
+2. **Does the kind of day tell the start and end?** From training, each kind's median start and end, or "not crowded" where under half its days have one. Set aside: how often the guessed start is within an hour (or rightly "not crowded"; the end is printed in the table only), against (a) the weekday alone, no holidays, and (b) "leave before 6, home before 1" every day. Passes if it beats (a) on holiday and long-weekend days and (b) on all days, each by 5 points, and loses no more than 2 to (a) on ordinary days.
+3. **Storms** (description only). Snowy: 0.4" of water or more that day at Loveland Basin and Berthoud Summit's snow stations, averaged. Same kind of day, snowy against dry: the day's cars, the start, the end.
+4. **The last Sunday of the holidays**, for Jan 3 2027 (description only, printed whatever 1 and 2 say): the first Sunday from Jan 2 to 6, so 2019, 2020, 2022 and 2025 (2021 printed apart), hour by hour, at the four stations, against ordinary Sundays.
+
+| Outcome | What it needs | What follows |
+|---|---|---|
+| **Goes to Aybars as a leave-by time** | 1 and 2 pass | A mockup by kind of day |
+| **Crowds only** | 2 passes, 1 fails | The mockup says "busy", never "slow" or minutes |
+| **Dropped from the app** | 2 fails | What was learned is told, nothing is drawn as a forecast |
+
+**Weak spots, known now.** Few holidays: about four of each kind to learn from. One station stands for 60 miles. 75% is a choice; 65 and 85 are printed beside and decide nothing. Crashes and closures aren't foreseen. A snowy day here is one that was, not one forecast.
+Code: `research/i70_crowds.py`.
+**Result (Dec 29):** "Crowds only" (`research/backtest.md`, "When is I-70 crowded"). Not reviewed by another model before the reading; the rules and code were committed first (634dd43).
+
+## 85. Is new snow heavy when a storm's last 12 hours were mild, rather than its whole 24? (rules fixed Dec 29 2026, revised the same day after review, before any measured snow ratio was set beside either temperature this way)
+**Why.** The app calls a powder day's snow heavy when the 700 mb air averaged warmer than -7.5 C over the 24 hours to the report, each 6 h weighted by its wetness (`pipeline/app_days.py`, `heavy()`). On Dec 27 that said "heavy snow" at every Colorado mountain for Sunday Jan 3 on a forecast morning of 7 to 19 F: a storm that starts mild and ends cold counts as heavy though the snow on top fell cold (`IMPROVE.md`). **Gate:** which hours the app's word "heavy snow" looks at in Colorado; it takes one step off a powder day's word. No snow amount, GO or WATCH moves, and any change needs Aybars's yes.
+
+**The two rules.** *Whole:* the live one. *Last:* the same, on the last two 6 h steps before the report; when those are nearly dry (their two weights add up to under 0.5), the whole storm's. The line, -7.5 C, and everything else stay.
+
+**Already seen, so not blind.** The skiers' ratings used in 2 were all read with the *whole* temperature in §34, §47, §54 and §64. Counted before the rules were fixed, no snow ratio beside a temperature: 953 mornings; *whole* calls 56, 61 and 32% of them heavy (Winter Park, Climax, Steamboat Springs), *last* 42, 45 and 26%; 125 are heavy only by *whole*, 5 only by *last*.
+
+**1. The measured ratio decides.** Three NWS observers measure new snow and its water each morning: Winter Park (9,120 ft, 2 km from the resort's point), Climax (11,340 ft, about 13 km from Copper) and Steamboat Springs (6,870 ft, in the valley). Mornings about Nov 11 to Apr 19 (the days the runs cover; 152 mornings that qualify have none), winters 2004-05 to 2025-26 without 2019-20, with 4"+ of new snow and 0.15"+ of water. The air: NOAA's American ensemble control run, on file every other day (`storm-ski/gefs.csv.gz`), at Winter Park, Copper and Steamboat, each 6 h from the newest 00z run within 48 hours, 1 mm counting as fully wet. Each morning's ratio is ranked among its own station's, so no station's level matters.
+- *How much closer:* the rank match (colder with lighter) between ratio and each rule's temperature, the mean of the three stations; the gain of *last* over *whole*. Whole winters redrawn, 2,000 draws, 90%.
+- *The mornings that would change:* where those only *whole* calls heavy lie, by average rank, between the mornings both call heavy (0) and those neither does (1).
+
+| Reading | What it needs |
+|---|---|
+| **The last hours do better** | A gain of 0.02 or more with its range over 0, over 0 also in the winters to 2014-15 and in those since each by itself, and the mornings that would change at 0.5 or more |
+| **The whole storm does better** | The gain's range under 0 |
+| **Can't tell** | Anything else |
+
+**2. A guard: how it rode.** The fresh days with a blind rating at Winter Park, Copper, Steamboat, Alta and Jackson (594): of two days at one mountain rated differently, how often the better one is the one not called heavy (same word counts half). *Last* may not be more than 2 points under *whole*, in Colorado or over all. A weak guard: on invented ratings that follow nothing it trips 17% of the time, on ones that truly follow the whole storm (match 0.3) only 20 to 30% (corrected after the reading: 20% in the author's 150 tries, 29% in the reviewer's).
+
+| Outcome | What follows |
+|---|---|
+| The last hours do better, and the guard holds | A card for Aybars, with this winter's days that would change |
+| The last hours do better, the guard fails | No change; written down |
+| The whole storm does better | Dropped; the live rule stays |
+| Can't tell | The live rule stays. If *last* is ahead in Colorado's ratings in 95% of redraws, that is a lead for the 183 fresh days whose words are still unread (§64), not a change |
+
+**What it can see** (`tries`, invented ratios on the real days): if the ratio truly follows the last hours, *last* wins 46, 76 and 99% of the time for a true match of 0.3, 0.45 and 0.6; if it follows the whole storm, *whole* wins 63, 93 and 99%, and *last* 1% at most. If both matter alike *last* wins 2 to 6%, if neither does 3%.
+
+**Weak spots, known now.** The ratio is of all 24 hours' snow, so it leans toward *whole* by its make: a win for *last* is strong, a loss doesn't say the snow on top skied heavy. That is why 2 is there, but its days are few and were read before. The observer reads at about 7 or 8 am and the air's window ends at 5; snow settles before it is measured; the town at Steamboat is 3,000 ft or more under the snow the skier rides. The live page uses the European ensemble's middle member and its share of wet members, not one American run. One control run's temperature is a forecast up to two days old, not a measurement, and the last 12 hours sometimes come from a newer run than the first 12, never an older one. The observers' ratios drift from winter to winter (middle 11 to 15.5 at Winter Park, 11.5 to 22 at Steamboat); `record_steady.py` doesn't take these stations, so the ranks inside each winter are printed beside.
+**Beside it, no reading:** each station; the gain by how old the run was, and with ratios ranked inside each station's own winter; the word right of two mornings, at -8.5, -7.5 and -6.5 C and with heavy as under 11 to 1; middle ratio in each of the four groups; the ratings in each group.
+Code: `research/heavy_last.py`.
+**Review (Dec 29, a different model, before the reading):** no smallest gain, no look at groups of winters and no word on how weak the guard is; "dry" meant exactly none. All mended above. Seen by the reviewer: each winter's middle ratio, never beside a temperature.
+
+## 86. Would our numbers have picked the right Colorado day trips? (rules fixed Dec 29 2026, before any of these evenings was set beside a report)
+**Why (Aybars, Dec 29 2026):** spare usage before Jan 3, for "bigger ideas/experiments". Most of Aybars's ski days are Colorado day trips decided the evening before, and every test so far asked how close a number was, never whether the pick was right.
+**Gate:** the Tier 3 GO, where it sends him, and the words when two mountains look alike. **Next use:** the next Colorado day trip. Nothing goes live from this: a changed call or wording needs his yes.
+**Not blind to:** §76's level of the same numbers at each mountain (Steamboat and A-Basin run high, Winter Park leans low), its counts of 6"+ mornings said and come, and §81's 39 uncalled ones. No pick between mountains has been scored. Why the 6"+ mornings at Winter Park and Steamboat went uncalled is another thread's question; here they are only counted.
+
+**Evenings:** the mornings of Nov 20 to Apr 15, winters 2022-23 to 2025-26. This winter stays locked. A reading uses those with a report at all four of Winter Park, Copper, A-Basin and Steamboat (506 of 589; A-Basin has none on 60 of the other 83, mostly January to April of the first two winters, and 24 of 225 storm evenings go with them), and at Snowmass when anyone picks it. **Reports:** as §76, the resorts' own, estimated ones out; Steamboat's is mid-mountain, while its number is the summit's.
+**Our number:** §76's stretch A, the start of a live next-morning call: the 12z runs of the day before, in by the afternoon update; NBM and HRRR averaged at Steamboat, Copper and A-Basin, NBM alone at Winter Park and Snowmass. It lacks the Utah RRFS (no past charts), the forecasters and judgment, so this grades the start and not our calls.
+
+**What a day is worth.** Good: 6"+ on the report where he went (Aybars), Snowmass 10"+. **A longer drive must bring more:** Steamboat 3" more than a near mountain, by the same rate as his own two bars (Snowmass is about two hours farther and needs 4" more, Steamboat about an hour and a half). That 3" is Claude's guess. Everything is worked out at 0" and 5" too, as a description. It decides between mountains only: with Steamboat alone at 6" he goes, since his bar there is 6".
+**Our pick:** the mountain with the highest number less that extra. **Our GO:** any mountain said at 6" (whole inches), Snowmass at 10"; then the best of those.
+
+| Beside it | |
+|---|---|
+| Always Winter Park | |
+| The highest NBM number | the drive left out, as someone reading one app would |
+| The same, Steamboat held to the same extra | reading 1 only: shows what the average with HRRR adds |
+| Ours with each mountain's lean taken out | inches fallen over inches said on 2"+ mornings of the *other three* winters, held toward 1 by 20". The one change tried |
+
+**Reading 1, which mountain.** On storm evenings, 3"+ said by us or by NBM alone at any of the four, everyone goes somewhere. Inches reported there, less the longer drive's extra: ours less each of the others.
+**Reading 2, go or stay.** The share of our GOs that were good. Then good days a winter against each habit given *as many days as ours*, its own highest numbers of the four winters.
+**Reading 3, the line.** GO at 3, 4, 5, 6, 7 or 8" said. A wasted trip and a good morning missed at home count one mistake each. Each winter gets the line the other three pick; mistakes at 6" less mistakes at that line.
+
+| Word | When |
+|---|---|
+| **Better / Worse** | the whole 95% range on one side, and three of the four winters that way. Told as worth acting on only from 0.5" a storm evening, or one good day (or mistake) a winter |
+| **No difference shown** | the rest |
+| Our GOs: **Mostly right** | 60%+ good and the range above 50%. **Mostly wrong:** 40% or less and the range below 50%. Else **About even** |
+
+Ranges: ten-day blocks redrawn whole inside each winter, 2,000 times. **The answer he gets:** for the mountain, reading 1 against always Winter Park and against the highest NBM number; for the day, the word on our GOs. The other comparisons explain those. A word in reading 1 that is another one at 0" extra is told as resting on the 3" guess.
+**Printed beside, deciding nothing:** good mornings by mountain; trips to the wrong mountain, trips for nothing and near misses (4 to 5"); by mountain sent to and by winter; and how often our first pick beat our second when their numbers were under 1", 1 to 3" and 3"+ apart.
+
+| What comes out | What follows |
+|---|---|
+| Ours Worse than a habit | Aybars is told, and the pick by number is put up for change |
+| The line, or the lean taken out, Better | put to him as a proposal; for a lean, only after April's check that NBM's new version still has it (§76), since a factor from the old one doesn't carry over |
+| No difference shown | the page says these four winters can't tell them apart, with the range. "Does as well" only if the range stays under 0.5" or one day |
+| Under 1" apart, our first pick (less the longer drive's extra) brings more in under 60% of the evenings they differ, and the range takes in 50% | a proposal that updates say "either" and choose by drive, terrain and wind |
+
+**What it can see** (`tries`, invented reports, 200 a world). If snow fell round our numbers, ours reads Better than always Winter Park every time in both readings, and than the highest NBM number in 90% of tries in reading 1. Reading 2 can hardly tell ours from the highest NBM number or from the lean taken out (1%). If the mountain were pure luck, the longer drives alone make ours read Worse than Winter Park in reading 1 (98%), and Better than the highest NBM number (100%) with no skill at all, because NBM's highest is Steamboat on 174 of 201 storm evenings and ours on 67. So that second word says whether the extra is charged, and only the 0" page and the same-extra line speak of skill.
+**Weak spots, known now.** Inches only: no wind, crowd, closed road or surface. Steamboat is 61 of our 90 GOs before any report is read, so its extra and its summit number carry much of the answer. Reading 3 counts every missed morning, though he wouldn't go out on all of them. NBM changed in May 2026: habits and lines read on it are about the old version. A habit's highest days are picked knowing the whole four winters' forecasts. In daylight time the number lacks one of the 24 hours. Four winters.
+**Review (Dec 29, a different model, before any report was read):** three wordings mended (what "no difference" may be told as, which comparison is the answer, which evenings are lost), a range beside the close picks and a mark on gains too small to act on added; it matched the evenings, the numbers and the GOs with code of its own.
+Code: `research/day_trips.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`). Tests: `pipeline/test_day_trips.py`.
+
+## 87. What did the evening miss before Winter Park's and Steamboat's big surprises? (rules fixed Dec 30 2026, revised the same evening after review, before any trait of these evenings was sorted by what fell)
+**Why.** §81 found 39 mornings in four winters when a Colorado mountain reported its bar and the evening's number had it at none of the five; 20 were at Winter Park and 15 at Steamboat. Nobody asked what those evenings had in common (`IMPROVE.md`, Dec 28 2026). **Gate:** whether an update can say, the evening before, "the number is under 6", but evenings like this one beat it more often". **Next use:** the first Colorado storm said as 2 to 6". Anything the updates would say needs Aybars's yes, with a rerun on this winter's newest forecasts.
+
+**Already seen, so not blind.** The counts above. §76 sorted the next morning's number by 700 mb temperature and wind on the same four winters, every size together: at Steamboat cold storms brought 1.39 and northwest ones 1.30 of what the number brings on other days, mild ones 0.78; at Winter Park the mildest third 0.76 and the windiest 1.13 (not shown), but from two mornings out the windiest there 1.34 and 1.31, which holds in older winters. So temperature and wind here are the same reports asked a narrower question, and a yes for them at either mountain is **no second proof**. §19 (northwest at Steamboat, NBM alone) read "Not shown". Never sorted by: the other five traits.
+
+**Evenings:** §81's uncalled ones and its number, unchanged, at Winter Park and Steamboat, each mountain by itself, where that morning has a report that isn't an estimate (private file, read where it is). **Surprise:** that mountain reported 6"+. **Ordinary:** it reported less.
+**Eight traits, all known by about 2 pm Mountain the day before,** the hour the 18z runs are in:
+
+| Trait | From |
+|---|---|
+| Temperature; how far north the wind comes from (the cosine of its direction); wind speed | the American control run at 700 mb over the report's 24 hours, as in §76 (wind from Steamboat's point for both) |
+| How far apart HRRR and NBM are; HRRR over NBM | their 18z runs, to 5 am |
+| Snow due in the 6 hours after the report (a storm that may come early) | NBM 18z |
+| The number's rise since the morning run | NBM 18z less 12z, the same hours |
+| The highest number at the other four mountains | §81's number |
+
+**1. How near was the number?** At each size of the number (cuts at 0.05, 0.3, 1, 2 and 3", at Steamboat also at 4"): how many evenings, how many got 6"+. A count, no test.
+
+**2. What else sets them apart?** A surprise is more likely when the number is 5" than when it is 0, and so is every sign of a storm, so each surprise is set only beside **ordinary evenings of the same mountain and the same size of number**. All of them, not one each as the backlog item asked: one each throws most of the evenings away. One each, the nearest number, is used in part 4.
+- **The measure:** of a surprise and an ordinary evening of that size, how often the surprise has the higher value; 50% is nothing. Surprises on mornings in a row at a mountain are one storm, and only its first morning counts.
+- **Chance:** the surprises dealt again 4,000 times among the evenings of the same mountain and size. The list is eight traits at Winter Park, at Steamboat and at both together: 24.
+
+| Word | When |
+|---|---|
+| **Stands out** | one this far off *anywhere on the list* comes up by chance under 1 time in 40, and at least three of the four winters lean that way (each beside its own winter's evenings; a winter with under two surprises has no vote). At both together, each mountain by itself must lean the same way too |
+| **Lead** | the same, but only by itself under 1 in 20. A page of nothing holds about 0.8 |
+| **Not shown** | the rest |
+
+- **The two winters before** (2020-21, 2021-22; NBM's hours aren't saved): the same with HRRR's 12z run as the number, for temperature, wind and the neighbors. Same side and by itself under 1 in 20 one-sided: "holds"; the other side: "goes the other way"; else "can't tell". §76 has read these winters' temperature and wind too.
+
+**3. Could it be used?** For whatever stands out or leads: of the evenings with a number of 2"+, the third of that mountain's evenings on the surprises' side, and the rest. **Worth proposing:** it stands out, it doesn't go the other way in the older winters, at least 5 of those evenings and at least 1 in 4 of them got 6"+, and that is at least twice what the other evenings of the same sizes would give. Every surprise counts here. It picks the trait and grades it on the same evenings, so it flatters, and the card has to say so.
+
+**4. After the storm (described, decides nothing).** Each surprise beside its one ordinary evening of the nearest number: the traits' averages; how many had a wind from the east side; gauge water before the 18z runs (11 am, noon in daylight time) and after, beside HRRR's water after; inches of snow to one of gauge water. It says whether the miss was water or fluff, and before or after the evening's runs. Also how often the morning before had no report, since one report may then hold two days.
+
+**What follows**
+
+| | |
+|---|---|
+| Worth proposing | a words-only line, on a card for Aybars, with a test copy on this winter's newest forecasts. No number or call moves |
+| Stands out but no use; a Lead | told; the eight traits are read once more on this winter's evenings with the Apr 30 2027 reads, whichever they are, only at the mountain and side named here |
+| Nothing | said plainly, with how big a tie could still hide |
+
+**What it can see** (`tries`: 100 invented sets of 20 and 15 surprises, likelier the higher the number, on the real evenings; no report's amount read). "Times" is how much the odds rise from the evening with the lowest value of a trait to the one with the highest:
+
+| Times | Stands out, both together | Stands out or Lead, both together | The same, Steamboat alone | A page with anything that stands out |
+|---|---|---|---|---|
+| 1 (nothing there) | 0% | 4% | 3% | 2% |
+| 4 | 16% | 57% | 22% | 22% |
+| 8 | 50% | 94% | 60% | 53% |
+| 16 | 73% | 96% | 74% | 74% |
+
+It was made with the number's rise, which hardly follows the number's size, and with the two mountains' surprises on their own dates, so it is a little kind. So only a strong tie can stand out; "Not shown" is weak evidence that nothing is there.
+**Weak spots.** Four winters and 35 mornings, some of them one storm at both mountains, which the dealing takes as two: with 10 of 15 shared, a page of nothing holds something that stands out 5 to 7% of the time and not 2 (the page prints how many are). The number still varies a little inside a size, which the traits that follow it (HRRR and NBM apart, the neighbors) can borrow from. The evening's number stands in for our call, and the old NBM made half of it. In daylight time the report's first hour is in no run. Weather is one coarse run, up to a day old. Steamboat's report is mid-mountain and we forecast the summit. Reports are read by hand and settle.
+Code: `research/surprise_traits.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_surprise_traits.py`. (Section 84 in commits up to 0f43614.)
+**Review (Dec 30, a different model, before any amount was read):** it worked out the number and all eight traits again for 13 evenings with its own code and they matched. Mended on its word: the size under 1" was so wide that surprises drawn from the number alone made something stand out on up to 12% of pages, hence the finer cuts; a winter's surprises were set beside every winter's evenings; the code offered a Lead as worth proposing; "worth proposing" compared big numbers with smaller ones; §76's windy storms at Winter Park were left out.
+
+## 88. How long will I-70 take, by kind of day and forecast snow? (rules fixed Dec 29 2026, before any drive time was set beside a day kind or a forecast)
+**Why.** §84's car counts couldn't say how slow a busy hour is. The owner of denverdavis.com/i70 let Aybars use the record (Dec 29: fine, "don't crash the website"): measured minutes between C-470 and Silverthorne, both ways, since February 2022. **Gate:** whether the app may say when I-70 will be slow, the evening before. Nothing goes in without Aybars's yes.
+
+**Data.** Half-hour averages as the page serves them, one small request every few seconds, kept in project files and never in this repo. An open road is about 50 minutes. **Slow** = 75 minutes or more. A half hour with no reading (closed, or no data) isn't scored; it is counted. Snow: NBM's hourly snowfall from the 00z run of the evening before (5 pm), the mean of Idaho Springs and the Eisenhower Tunnel, 1 to 9 am for going up, 8 am to 5 pm for coming home: under 0.5", 0.5 to 2", 2" or more.
+**Days.** Dec 15 to Mar 31, winters 2021-22 (from February) to 2025-26. Half hours: 5 to 11 am going up at C-470, 11 am to 8 pm coming home at Silverthorne. **Seen already:** the page's table by weekday and hour (all three last ski seasons pooled) and two whole days, Jan 5 2025 and Jan 4 2026.
+
+**Three forecasts of the chance of slow, for each half hour.** No number in them is tuned.
+- *Weekday:* the share of slow days on that weekday, Monday to Thursday as one.
+- *Kind:* the same for §84's kinds of day, drawn toward the weekday as if it held 5 more days.
+- *Kind and snow:* the kind's chance, its odds moved by how much snow of that class moved them on all Fridays to Sundays and holidays (or on plain Mondays to Thursdays) at that half hour and the ones beside it, the move shrunk by days / (days + 10).
+
+**Each winter is forecast from the other four, once.** Scored on Fridays, weekends, long weekends and holiday days by the mean squared miss of the chance (Brier). Redrawn by whole weeks, 2,000 times.
+
+| Question | Passes if |
+|---|---|
+| A. Does the kind of day beat the weekday? | 5% smaller miss, smaller in 90% of redraws and in 3 of the 5 winters |
+| B. Does forecast snow add to it? | The same, against *kind*, and against *weekday* too |
+| C. Can the words be trusted? (the best that passed, else *weekday*) | "Likely slow" (50% or more) is slow at least 60% of the time, "clear" (under 10%) at most 10%, going up and coming home each by itself, each on 30 dates or more |
+
+**D, printed beside.** A plan against a fixed clock, minutes and slow drives. Up: the latest half hour from 5:30 to 8 at C-470 under a 20% chance (else 5:30), against 6:00. Home: the first from 1:30 pm at Silverthorne under 20% (else 7:30), against 1:30, which is about leaving Copper at 1.
+**What follows.** C passes: Aybars gets a mockup, with snow in it only if B passes. One direction passing gives a mockup of that one. Plain Mondays to Thursdays aren't scored, so they show typical minutes only. C checks that the words are honest, not that they are clever; A and B do that. C fails: he gets what was learned and nothing is offered for the app. Jan 3 2027 is described either way, from the chosen forecast fitted on all five winters and the past last Sundays; the rows by snow are only a description if B fails.
+**Weak spots, known now.** Four or five of each holiday. Crashes and closures aren't foreseen, and closures are left out, so the worst days are understated. Minutes are the sum of the road at one moment, not one car's trip, and start at C-470, not Denver. A commercial feed (HERE) sits behind the page. NBM is a forecast and the road's surface isn't in here. The window for snow ignores the change to daylight time in March.
+Review (Dec 29, a different model, before the reading): no leak or wrong hour found; the bars by direction, snow against *weekday*, Mondays to Thursdays and Jan 3's forecast were spelled out.
+**Result (Dec 29):** A and B each gain 3.5%, short of 5%, so the forecast is the weekday's; its words pass going up and miss by a point coming home (`research/backtest.md`, "How long will I-70 take?").
+Code: `research/i70_delay.py`.
+
+## 89. Can a model trained on every mountain gauge in the West bring forecast water closer? (rules fixed Dec 29 2026, revised the same evening after review, before any of these forecasts was set beside a gauge here)
+**Why (Aybars, Dec 29).** "I think my end goal, albeit crazy, is to have something like the AIFS, or opensnow PEAKS". This is the first step toward a small PEAKS: keep the global models as inputs, and learn from many gauges how
+mountains change what they say. **Gate:** whether such a model is worth running quietly beside our number. Nothing here touches a forecast, a call or the app, and even a clear win only leads to a proposal.
+
+**Why it could work where 13 tweaks to the chart did not (§25).** Those had two places. This has some 800 gauges with the ground around each, so it can learn what no single place can teach: how a wind direction, a cold or warm storm or
+a steep slope upwind changes the water. **Why it may not.** §39 found that how much a mountain is under-forecast hardly changes from winter to winter, so one number a place already takes most of the gain. What is left is the part
+that changes from storm to storm, and much of that is the forecast itself being wrong, which no terrain can mend. Published work: a neural network beat older statistics at every lead for daily water in the West (Hu and others 2023, Monthly
+Weather Review), but on a 34-year archive of its own regional model. At places without a gauge, methods that borrow from many stations carry over better than ones built for a single station (arXiv 2609.07512, on temperature and wind speed). Tree
+methods can't go past the biggest storm they were shown, and neural ones have done better on heavy rain (Pic and others 2025). OpenSnow says PEAKS 2.0 does the same job in the same order (coarse forecast, finer copy, station correction); its scores are its own.
+
+**Seen before the rules were fixed.** §14 and §21 (these ensembles at six gauges, five of them in this test, on these same winters), §39 (the shortfall by gauge, winters 2021-22 on). From these files: shapes, blanks and gauge counts only.
+
+**What is compared.** Water at the gauge, inches; not snow. The ratio is a later step with its own test.
+- **Truth:** every SNOTEL gauge in the eleven western states, the day's rise in accumulated precipitation (AWDB `PREC`), 08z to 08z, Nov 1 to Apr 30: day D is the reading dated D less the one dated D-1, and runs from 08z on D to 08z the next day; a run's day k is its date plus k. A fall of 0.1" or less is a zero; a bigger fall, a day over 10" or a missing end blanks the day.
+  A gauge winter counts if 80% of its days are whole and its snowpack did not gain over 1.5 times what the gauge caught (a plugged gauge). A gauge is scored if it has a counted winter to train on and one to test on.
+- **Forecasts:** ECMWF and GEFS ensembles, 00z, every member, 0.25 degrees (dynamical.org, CC BY 4.0), read as in §14. A run missing either is left out for everyone.
+- **Two windows, never pooled: each of days 1 and 2 alone (24 hours), and days 3 to 5 added up (72 hours). Days 3 to 5 is the main one**, as in §14: it is when a trip is decided.
+- **Terrain:** AWS Terrain Tiles (public), about 235 m a pixel at 40 N. The archive holds no model ground, so the ground averaged over 30 km stands in for it. **PRISM** 1991-2020 normals, 4 km (free to use with credit).
+
+**Winters.** Forward only: no method sees a winter at or after the one it is scored on. Every choice is made on 2020-21 to 2022-23, each left out in turn. **Scored once: 2023-24, 2024-25 and 2025-26**, each with all winters before it to learn from.
+- *Model versions.* GEFS stayed at version 12. ECMWF's ensemble went from 18 to 9 km in June 2023, so 2023-24 is learned from the old version only: the hard case a live model meets at every upgrade. The older and newer winters are told apart by an input.
+  The simple factor gets the same chance (below). ECMWF changed again in May 2026: this fall (Nov 1 to Dec 28) is printed as a description.
+
+**Two tests.**
+- **A, known gauges, a winter never seen.** What we would run: our mountains have gauges near.
+- **B, places never seen either.** Six groups, each left out in turn: every gauge within 40 km of Alta, Jackson, Winter Park, Copper, A-Basin or Steamboat (**"our mountains"**), and the rest in 2 by 2 degree squares dealt at random (seed 84) into five. Gauges within 50 km of any left-out gauge
+  are kept out of training too, so no neighbor leaks. Nothing measured at a left-out gauge reaches a method; its record is used only to score.
+
+**The methods.** Each gives one number, its expected water. All of them aim at the average, none at the middle.
+- **Raw:** half ECMWF's average, half GEFS's.
+- **The bar in A, a gauge's own factor:** each ensemble times its factor for that gauge and window (gauge total over forecast total), then half and half: §14's recipe. Made four ways: from all earlier winters, or only those since June 2023 where that gauge has any; and each of those as it is or
+  **trimmed**, times a multiplier by forecast size (ten sizes, in shares of the gauge's usual; gauge total over forecast total in each, all training gauges together; worked out once, on all earlier winters). **The model must beat whichever of the four scores best, window by window and score by score.** The trimmed ones are there because forecasts this far out overshoot
+  when they are big; mending only that isn't knowing mountains.
+- **The bar in B, a terrain guess:** (i) the factors of the ten nearest training gauges at least 50 km away, by distance, moved to the place's height above the model's ground (reach and height slope fitted each time on the training gauges and winters, by hiding each gauge in turn); (ii) PRISM's Nov to Apr water over the forecast's own average there, times one number for the West. Each as it is and trimmed; again the best of
+  the four, score by score. PRISM read most of these gauges when it was made, held-out ones too, so (ii) has an unfair edge. It is kept as a hard bar only: **nothing the model or its twin sees comes from PRISM.**
+- **The model:** boosted trees (LightGBM, ordinary processors) that start from a number and learn a multiplier (Tweedie loss, which aims at the average, so it isn't paid for calling low). The start is fixed now: in A the gauge's factor from all earlier winters, untrimmed; in B guess (i), untrimmed. For a training row the start is made the way it will be at the test:
+  from winters other than the row's own, and in B from gauges at least 50 km from the row's.
+  Inputs: the start; both ensembles' averages, spread and share of members over 0.1" and 0.5"; the lead and the date; the days on either side; the forecast at the grid points around; wind direction and speed from ECMWF's 500 and 850 mb heights; the layer's temperature (their thickness) and curvature. **Terrain inputs:** the gauge's height, and its height above the ground averaged over
+  10, 30 and 60 km; the slope into the wind at 5, 20 and 60 km; the highest ground upwind within 50 and 150 km. No latitude, longitude, name or state, so it can't just memorize a place. Left out: moisture (the forecast's own water carries most of it; it would add a third to the pull). The 850 mb wind is worked out below ground over much of the Rockies, so it is a hint at best.
+- **Its twin without terrain (the second bar):** the same trees, settings and start, the terrain inputs taken out. It says whether knowing the ground added anything.
+- Choices allowed on the choosing winters, by the squared miss of score 1, A and B together, one setting for all: tree size, number of trees, learning speed, Tweedie power. The pick is the smallest average, over both tests and both windows, of a try's squared miss over the first try's. Every try is logged with its number.
+
+**Scores.**
+1. **Average miss,** every day, dry ones too; each gauge's divided by its own average water a window (all six winters, the same for every method), then all gauges alike. **Gain** = 1 minus the model's miss over the bar's. **The squared miss,** divided by that average squared, is read the same way and must agree: an average miss alone can be made smaller with no skill, by shading light days down.
+2. **Big days, on their own.** A gauge's big day (or 72 hours) is the top 2.5% of its Nov to Apr windows over the six winters, and at least 0.5".
+   - **Catches:** each method names as many big windows at a gauge as there really were (its own highest forecasts in the scored winters). The share it gets right. Every method names the same number, so calling everything high or low can't help.
+   - **Size:** on the days a big one fell, forecast over gauge. Every method falls short here, because the days are picked by what fell; it is a guard, not a prize: the model may not be more than 0.03 below the bar (or below 1, where the bar itself is over 1).
+   - **Said big:** where a method's number itself reaches the gauge's big mark, how often one came and the forecast over gauge there. Printed.
+Ranges: 95%, whole 10-day blocks redrawn within each winter, all gauges together, 2,000 times, seed 84. The bar is the best of its four inside each redraw.
+
+**What it is called.** Read for each test and window; days 3 to 5 decide. "Closer" means, against the first bar: average miss and squared miss both 5% smaller or more, both ranges clear of 0, both ahead in at least two of three winters, and total water within 5% of the gauges'. The first that fits:
+- **Dud:** the gain over the first bar is under 2% on either miss.
+- **Tie:** not closer.
+- **Closer by calling low, not a win:** closer, but big catches behind the first bar with the range clear of 0, or the size guard failed.
+- **Win on ordinary days only:** closer, and the catches' range includes 0.
+- **Win:** closer, and big catches ahead with the range clear of 0.
+
+Either win is marked **"from terrain"** if the average miss also beats the twin's with the range clear of 0, else **"not from terrain"**: still a better number, but no reason to build something bigger.
+For the size guard and the catches, the first bar is the one of the four with the smallest squared miss.
+
+**A proposal to run it quietly beside our number needs** Win in A at days 3 to 5, and at "our mountains", also in A, both misses smaller than the bar's and catches no worse (too few gauges there for a verdict of their own). A win in B alone says the model knows terrain and is worth more work, not that it helps where we ski.
+A dud in A at both windows closes trees on these inputs. A bigger model is worth a graphics card only if B's win is "from terrain".
+
+**Printed, no verdict:** each winter; Raw; the six groups; our six gauges one by one; the biggest inputs; results with the day's water taken as the larger of the gauge's and the snowpack's gain (gauges miss windblown snow). **Not compared: NBM.** Our archive of it is at the resorts' forecast points, not at these gauges, and from a run seven hours newer, so it isn't like for like.
+
+**Weak spots.** Three scored winters, some 54 blocks. SNOTEL reads to 0.1" and sits in sheltered clearings, below the tops we ski; no gauge here is a resort stake. Two ensembles' averages smooth a storm whose timing is unsure. Tests of §14 and §21 used these winters, so they are fresh for this model but not for us.
+
+**The pull:** about 95 GB read from a free public archive, about 70 minutes, under 1 GB kept. Aybars said yes on Dec 29 (card, "Read all of it"). Code: `research/mountain_model.py`.
+**Order of work.** (1) These rules, reviewed. (2) Pull, counts only. (3) Scorer tried on invented data: a planted terrain effect is found, none is found where none was planted, a held-out gauge's record can't reach its forecast. (4) Choices on the first three winters. (5) One scoring run, one reading in `research/backtest.md`, reviewed.
+
+## 90. Do AI forecasts bring mountain water closer, 3 to 5 days out? (rules fixed Dec 29 2026, revised the same night after review, before any AI forecast was set beside a gauge)
+**Why (Aybars, Dec 29).** "Is there anything else worth trying here? Seems like the initial results were promising but underwhelming." §89 only corrected two forecasts we already had, and gained 2 to 3%. What is left is mostly the forecast itself being wrong, and no terrain mends that. So: put better forecasts in.
+AI models learn the weather from past weather instead of solving it, and miss in other ways than ECMWF and GEFS do, so an average with them can beat each. **Gate:** whether an AI forecast belongs in the number we start from at 3 to 5 days. Nothing here touches a forecast, a call or the app.
+
+**A second look.** The three scored winters were read once, for §89's model, and §14 and §21 used them for the ensembles. No AI forecast has been set beside a gauge in any of them. To pay for two candidates and the second look, **every range here is 99%, not 95%**, and even a win must hold on days nobody has seen (below).
+
+**Known before the rules were fixed.** §89's result and its choosing winters. GraphCast's own papers say it beats ECMWF's single run on most scores but says the heaviest rain less often. From these files: shapes, blanks, water averaged over all gauges for four runs, and how those four lined up with ECMWF's; never beside a gauge.
+
+**Forecasts.** 00z, days as in §89 (day k is 08z to 08z), water only, bilinear, a day below zero counts as zero.
+- **GraphCast**, the operational version, started from ECMWF's analysis, one run, 0.25 degrees, 6-hour water (NOAA's public archive, made by CIRA), runs from Jan 1 2022. It learned from weather up to 2021, so every run here is weather it never saw. This is the AI model that is judged. The archive is mostly remade later from that night's analysis, by several builds of the same model; which run came from which is saved, and each build's water over ECMWF's is printed.
+- **AIFS Single**, ECMWF's own, one run (dynamical.org, CC BY 4.0), from Apr 1 2024. One whole winter to learn from and one to score: **described, never judged.**
+- **ECMWF and GEFS** ensembles: the files of §89. Gauges, truth, counted winters, windows (days 3 to 5 added up, the main one; each of days 1 and 2) and scores are §89's too. Known gauges only (its test A). A run with no GraphCast isn't scored for anyone; the simple corrections still learn from it.
+
+**Winters.** Chosen on Jan to Apr 2022 and 2022-23, scored on 2023-24, 2024-25 and 2025-26, once. Forward only: every factor and every tree learns from earlier winters alone.
+
+**The bar.** §89's four simple corrections of ECMWF and GEFS (all earlier winters or those since June 2023; as it is or trimmed), the best of the four score by score and inside each redraw. They learn from all winters since 2020-21, more than GraphCast has: our present best against the newcomer.
+
+**Two candidates.**
+1. **The mix (the main one).** (1 - w) times §89's plain factor number, plus w times GraphCast times its own factor at that gauge (gauge total over forecast total, earlier winters). One w for the whole West in each window, from 0 to 1 by tenths, and trimmed or not: the pair with the smallest squared miss over the two choosing winters, each forecast with factors from the other winters before 2023-24, and trimmed by a curve from the other of the two (whose own GraphCast factor then has to come from itself, or the winter being forecast would leak in). In the scored winters the curve is learned on all earlier winters that have GraphCast, each with factors from the other winters before the scored one.
+2. **The learned mix.** §89's trees and setting, untouched, starting from the mix (untrimmed), with GraphCast's water added to its weather inputs: the window's, the day before it, the day after it (days 1 and 2 only: the pull stops at day 5); and how far GraphCast sits from ECMWF's average, in units of that ensemble's spread. This is where "trust this model in this setup" can be learned. No terrain inputs: §89 found they add nothing.
+   **Its twin:** the same trees on the same rows with no GraphCast anywhere, starting from §89's factor number.
+
+**Readings,** each candidate and window on its own; days 3 to 5 decide. §89's scores and labels, with 99% ranges:
+- **Dud:** under 2% closer than the bar on either miss.
+- **Closer:** both misses 5% smaller or more, both ranges clear of 0, ahead in at least two of three winters, total water within 5%. Then **Win** (big catches ahead, range clear of 0), **Win on ordinary days only** (range includes 0) or **Closer by calling low** (behind, or the size guard failed), as in §89.
+- **Small but real:** not closer by those bars, both misses 2% smaller or more with both ranges clear of 0, ahead in at least two of three winters, total water within 5%, the size guard held, and the catches' range not wholly below 0.
+- **Tie:** the rest.
+
+**The learned mix earns a label above Tie only if it also beats its twin** (both misses, both ranges clear of 0). If not, it reads **"Not from GraphCast"**: §89's trees could have done it alone.
+**The one to use** is the learned mix if it has a label above Tie and also beats the mix (both misses, both ranges clear of 0); else the mix. Only the one to use leads anywhere below.
+
+**What follows.** *Win or Win on ordinary days only, for days 3 to 5:* the same method, frozen, is scored once more on **Jan 1 to Apr 30 2027**, which nobody has seen: same w, trimming and tree setting, every factor, curve and tree learned from the winters through 2025-26. If both misses are again smaller than the best of the four corrections' and big catches no fewer than those of the correction with the smallest squared miss, Aybars gets a proposal to run it quietly beside our number. *Small but real:* GraphCast becomes an input of any later model; no proposal. *Closer by calling low, Not from GraphCast, Tie or Dud:* single-run AI forecasts of this kind are closed for water at these gauges; AI ensembles (§89, May 2027) stay open.
+For any proposal the 48 gauges at our mountains must also show both misses smaller and catches no worse.
+
+**Printed, no verdict.** Each model alone with its own factor; the miss at every w in the scored winters, so it shows if the choice was unlucky; each winter; our mountains and our six gauges; how alike the models' misses are; this fall (Nov 1 to Dec 28; ECMWF's newest version).
+**AIFS, 2025-26 only:** alone, in GraphCast's place in the mix, and sharing its w with GraphCast half and half; every method's factors from 2024-25 alone, so that all have learned from the same one winter.
+
+**The spring check (fixed Dec 29 2026, after the reading above and before any of its days fell).** Jan 1 to Apr 30 2027, days 3 to 5, the same gauges and scores. Three frozen mixes, 0.4 of the AI side each, untrimmed: **AIFS Single (the main one)**, GraphCast, and half of each. Factors: ECMWF and GEFS from all winters through 2025-26 (and the bar's four as before), GraphCast from its winters, AIFS from 2024-25 and 2025-26.
+AIFS Single is the main one because it did best in 2025-26; we already read its ensemble every day, and the single run is as free. GraphCast's factor keeps to its own winters through 2025-26, and a gauge's usual and its big mark stay those of the six winters above.
+**This bar is lower than the one above, and was set knowing the 3.9%:** 2% and 95% ranges, not 5% and 99%. One four-month season can't show 5% with a clear range, these days are new, only one mix is judged, and what follows is a quiet run and not a change to a number. Aybars is told so with any proposal.
+**It holds if** the average and squared miss are both at least 2% smaller than the best of the four, both 95% ranges clear of 0, total water within 5%, and big catches no fewer than those of the correction with the smallest squared miss, and at the 48 gauges both misses smaller and catches no fewer. Then Aybars gets a proposal to run it quietly beside our number at our mountains, where it also meets NBM. If AIFS fails and either other mix holds, that is a lead, not a proposal.
+AIFS changed to version 2 in May 2026, so its factor comes from the older ones: the hard case a live model meets.
+
+**Weak spots.** One run has no spread, and a model trained to miss little smooths its big storms: the catches are there to show that. AIFS changed version in Feb and Aug 2025 and May 2026. Most GraphCast runs were made months later from that night's analysis: that leaks nothing, but nothing here shows when a run would have been in hand. A factor learned on one build is used on the next. SNOTEL's limits: §89.
+
+**The pull:** about 45 GB of GraphCast (Aybars's yes, Dec 29, card "Read it") and 5 GB of AIFS; under 100 MB kept. Code: `research/mountain_ai.py`.
+**The pick (Dec 29, choosing winters only, before the scored run): w = 0.4, untrimmed, in both windows.** Days 3 to 5, squared miss: 0.939 at w = 0, 0.896 at 0.2, 0.885 at 0.3, **0.881 at 0.4**, 0.884 at 0.5, 0.894 at 0.6, 1.002 at 1 (GraphCast alone); trimmed 0.885 at best. Days 1 and 2: 1.963 at 0, **1.878 at 0.4**, 2.028 at 1; trimmed 1.922 at best.
+**Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented data: a forecast with misses of its own is found to help, a noise forecast is not, a scored winter's gauges can't reach its numbers. (3) The choice of w. (4) One scoring run, one reading in `research/backtest.md`, reviewed.
+
+## 91. Does HRRR bring the next day's mountain water closer than NBM, at every western gauge? (rules fixed Dec 29 2026, revised the same night after review, before any of these runs was set beside a gauge here)
+**Why (Aybars, Dec 29: "Start").** Colorado day trips are decided the evening before. At five resorts our number for the next morning starts from the plain average of NBM, HRRR and Utah's RRFS chart, on evidence from 36 storms at a few places (§20). There are some 820 gauges and six winters to ask the wider question of. **Gate:** whether HRRR earns its place beside NBM the evening before, away from those five too. Nothing here touches a forecast, a call or the app.
+
+**Not the first look.** §10 and §20 set HRRR's snow beside NBM's at up to six resorts (Colorado "not shown", storm nights leaned to the average), §6 HRRR beside its own older runs, and the three scored winters were read for §89 and §90. So **99% ranges**, as in §90. NBM takes HRRR in as one of its members, so part of what HRRR knows is already there.
+**Known from these files before the rules were fixed:** shapes, blanks, and for four runs the West's mean water and how the models line up with each other; never beside a gauge.
+
+**Forecasts, all water in inches.** One window: the gauge's day 1, 08z to 08z (1 am to 1 am MST), the day after the run's date.
+- **HRRR** and **NBM**, both their 12z run, in hand by about 10 am the day before. The same hour for both is the point. Hours 20 to 44, both put together from 6-hour blocks and the two end blocks shared out by the hour, HRRR's too though it has hourly water, so neither gets sharper edges. HRRR version 4 all along (from Dec 2 2020; dynamical.org, CC BY 4.0). NBM: its own 6-hour water record (NOAA, public), versions 4.0 to 4.3 in every winter here.
+  Each at the gauge is the mean of 1, 3 by 3 or 9 by 9 of its own cells (3 km in HRRR, 2.5 in NBM): for each model the box where that model alone, corrected, has the smallest squared miss on the choosing winters.
+- **ECMWF with GEFS** (half and half, §89) and **GraphCast** (§90), 00z of the same date: twelve hours older, so nothing here says which model is better; they are in to see if older but different forecasts still add.
+Truth, counted winters, factors, trimming and scores are §89's. Known gauges only. A day missing any of the four isn't scored for anyone.
+
+**Winters.** Chosen on 2020-21 to 2022-23 (HRRR and NBM) and Jan 2022 to Apr 2023 (the four together); scored once on 2023-24, 2024-25 and 2025-26. Forward only; each model's factor at a gauge is gauge total over forecast total, all earlier winters it has, on days when both HRRR and NBM have a run (so those two's factors come from the same days; the older two learn from every day they have).
+
+**The bar: NBM, the best of three,** score by score and inside each redraw: as it is, times its factor, and that trimmed (§89's curve on earlier winters).
+
+**Candidates.**
+1. **The pair (the main one):** half NBM times its factor, half HRRR times its factor. No weight is fitted: it is the plain average we already use, corrected.
+2. **The four:** weights in tenths that add to 1 on NBM, HRRR, ECMWF with GEFS, and GraphCast, each times its factor. The set with the smallest squared miss over the two choosing winters that have GraphCast, each forecast with factors from the other winters before 2023-24.
+No trees: §90 found they did not beat a fixed mix.
+
+**Readings:** §90's labels, bars and guards (Dud, Tie, Small but real, Closer by calling low, Win on ordinary days only, Win), without the twin. The four is the one to use only if its label is above Tie and it beats the pair on both misses, both ranges clear of 0.
+
+**What follows.** This is water at gauges, not snow on a stake, and NBM's water changed in version 5 (May 2026, six-hour records about 40% drier against HRRR in Colorado), so no factor or weight from here goes live.
+- *Win or Win on ordinary days only (pair):* a proposal to test the NBM and HRRR average on **snow** at the resorts that still start from NBM alone, under its own rules.
+- *Small but real:* the average at the five resorts has wider support; no proposal, the live trial's own reading (`TODO.md`) decides.
+- *Tie or Dud:* gauges give HRRR no more than it has. If the pair is also behind NBM on either miss with the range clear of 0, the live trial's card gets a line saying so.
+- *Closer by calling low:* as Tie.
+- *If the four is the one to use:* the same steps by its label, and the write-up names which older forecast it was that added.
+- The live average is not corrected. If the pair as it is does not also beat NBM as it is on both misses, whatever is proposed says the gain needs the correction.
+
+**Printed, no verdict.** Each model alone, as it is and corrected; the pair uncorrected; every weight of HRRR against NBM; each winter; the four's weights; our mountains and our six gauges; states; this fall (Nov 1 to Dec 28, NBM version 5, factors from version 4: expected to misfit).
+
+**Weak spots.** §89's on gauges. A day here ends at 1 am, a resort's morning report about 5 am. By evening an 18z run of both is in hand, fresher than this 12z. NBM has had four versions in these winters, HRRR one, which favors HRRR's factor.
+
+**The pull:** about 16 GB of HRRR and 9 GB of NBM, both free. Code: `research/mountain_short.py`.
+**The picks (Dec 29, choosing winters only, before the scored run).** Boxes: HRRR 9 by 9 cells (squared miss 2.205; 2.217 at 3, 2.252 at its nearest cell), NBM 3 by 3 (2.042; 2.057 at its nearest, 2.070 at 9). The four: **NBM 0.3, HRRR 0.2, ECMWF with GEFS 0.2, GraphCast 0.3** (1.677; the next dozen sets within 0.6%). On the same days NBM alone 1.973, the pair 1.885, HRRR alone 2.223, ECMWF with GEFS alone 1.847.
+**Second half: the evening's run (added Dec 29 2026, after the 12z run was scored and before any 00z run was set beside a gauge).** Both halves score the same gauge days. The 00z run is the one in hand on the evening itself, 12 hours fresher than the 12z, and closer in lead to the live average (hours 0 to 24). That it is the run an evening decision has was missed when the rules were written.
+So once more, the same rules word for word, with HRRR's and NBM's **00z run**, in hand by about 7 pm MST, for the gauge day that begins at 1 am that night: hours 8 to 32, the same five 6-hour blocks. ECMWF with GEFS and GraphCast stay the 00z runs of the day before, now 24 hours older; they are what is in hand anyway. Boxes and weights are picked afresh on the choosing winters.
+**The picks for this half (choosing winters only, before its scored run).** Boxes the same (HRRR 9 by 9, 1.954; NBM 3 by 3, 1.775). The four: **NBM 0.4, HRRR 0.2, ECMWF with GEFS 0.1, GraphCast 0.3** (1.568; the next dozen within 0.6%). On the same days NBM alone 1.739, the pair 1.682, HRRR alone 1.952.
+**This half answers the question in the title, and "What follows" goes by it.** The 12z half is printed as the older run. It is one look more at the same winters; the 99% ranges stay. Seen before this was written: the whole 12z result (pair "Dud"; the four closer by 5.0 and 11.7% but "Tie", its water 6% over; both on days that wrongly left out most dry ones).
+**Mended after both halves were scored (Dec 29):** §89's trimmed correction had no number on days when many forecasts were near zero, and that dropped 42% of the gauge days here for every method. An empty size now has no knot in the curve (`trim_fit`). Same picks, scored again; `research/backtest.md` says what changed.
+
+**Order of work.** As §90's: pull, counts only; rules and scorer reviewed on invented data; the choices; one scoring run, one reading, reviewed.
+
+## 92. Does RRFS place the rain/snow line better than HRRR? (rules fixed Dec 29 2026, revised the same night after review, before either model was set beside any report of rain or snow, or any balloon)
+**Why (Aybars, Dec 29: "Why wouldn't we do it now?").** Seth Linden says HRRR is better on total water and RRFS on the rain/snow line (§6, claim f; `playbook/model-trust.md`, "Inside 60 hours"). The second half has never been tested. It matters for warm Alta storms and for lower mountains.
+
+**Seen before these rules were written:** which fields each model saved, one map of each (Jan 15 2024; RRFS also Nov 15 2026) for units and blanks, one day of Salt Lake City's airport reports and one balloon. No forecast beside either.
+
+**What falls is the truth.** Hourly reports of rain or snow at every airport in the 11 western states that sends them (Iowa State's archive), nearest the hour, from 20 minutes before to 10 after. Rain or drizzle alone is rain; snow or snow grains alone is snow. Mixed, freezing, pellets and unknown are left out and counted. So is snow at 5 C or warmer, and rain at -2 C or colder: a sensor's slip.
+
+**Forecasts.** Each model's 00z run (in hand by about 7 pm MST), every third hour.
+- *The night before (main):* hours 12 to 33, 5 am to 2 am MST: each clock hour once.
+- *Two days out (printed):* hours 36 to 48, where HRRR ends.
+
+Both share one 3 km grid, so the cell is the same one, the nearest. A file missing from either drops that hour for both.
+
+**Two stretches.** *This fall:* runs of Oct 1 to Dec 27 2026, the RRFS we use now (NOAA's pre-launch run until Nov 3, then the live one). *Early 2024:* runs of Jan 9 to Feb 8, an earlier version, for a check. HRRR is version 4 in both.
+
+**Reading 1, rain or snow (the main one).** The model says snow where the airport stands above the model's snow level, else rain. Snow level = its highest freezing level less 200 m (650 ft): snow falls a bit below freezing level before it melts, about that far in published radar work. The same for both models, not fitted; 0 and 400 m are printed.
+Only hours when the two disagree count, since then exactly one is right. **RRFS's share** = the part of those it got right. Its 95% range: 10,000 redraws of whole 3-day blocks (by run date), since a storm lasts days and covers many airports.
+
+**Reading 2, the freezing level in feet.** Weather balloons at 00z and 12z at 19 western sites. Both models' highest freezing level against the balloon's highest crossing of 0 C, at hours 12 and 24 (main), 36 and 48 (printed). Only when some airport within 100 km reported anything falling within the hour before or after. Only when the balloon found its freezing level above the ground. A model's freezing level under the ground, which both work out the same way, counts as it stands. (Changed in review: the first draft also left out hours when a model's was under the ground, which hid a cold model's worst misses; cutting it off at the ground does the same.) The number: HRRR's average miss less RRFS's, and the same redraws.
+
+**Reading 3, the model's own rain or snow flag.** At hours when both flag rain alone or snow alone. Printed only: the flag knows about evaporation, but at the height of the model's ground, not the airport's.
+
+**Labels.** Under 200 disagreements or 20 blocks with one this fall: *Too few*. Range of RRFS's share this fall includes 50%: ***Can't tell***. Otherwise the model it favors is named:
+- ***Better,*** if all of these are on its side too: the share at 0 and at 400 m; reading 2 this fall; the share in the interior (all but Washington, Oregon and California) this fall; early 2024's share.
+- ***Leans,*** if any of them is not, and the write-up names which.
+
+**What follows.** Nothing live changes. *Better* or *leans:* a proposal to Aybars for the wording of the "Inside 60 hours" line, for or against Seth. *Can't tell* or *too few:* the line keeps `[prior]` and says it was tried. In every case the write-up says how big the gap is: hours right out of all, and feet.
+
+**Printed, no verdict.** Shares by state, for Utah, Wyoming and Colorado together, and two days out; which way each model misses (rain called snow, or the reverse); each one's share right of all hours; average miss and lean of the freezing level by site.
+
+**This winter's held tests are untouched.** No water or snow amount is downloaded, and the scorer never says how often a model had rain or snow where none fell (§11, §18). Reading 3 prints how many hours it dropped, mostly because one model or both had nothing falling; it doesn't say which model.
+
+**Weak spots.** If snow really falls farther below the freezing level than 200 m, as in dry air, reading 1 favors a model that runs cold; if less, one that runs warm. The 0 and 400 m lines are there to show it, and the write-up says which way each model leans against the balloons. Under the ground a model's freezing level is a guess at a standard 6.5 C a kilometer, which tilts reading 2 a little near the ground. Airports sit in valleys, mostly under 7,000 ft; a mountain's own snow level can sit lower than over the valley. Automatic sensors call some wet snow rain, which would favor a model that runs warm; reading 2 doesn't have that fault, and the balloons do go into both models' starting point, equally. One fall and one month, one run a day. RRFS's six-member ensemble, which the updates read, isn't tested, only its single run.
+
+**The pull:** about 5 GB, free, not kept; the values at the airports and balloon sites are. Code: `research/rain_line.py`. **Order of work.** Pull with counts only; rules and scorer reviewed on invented data; one scoring run, one reading, reviewed.
+
+## 93. Is the snow ratio in Utah's Little Cottonwood text files closer to Alta's stake than ours, and does their open model carry over to Colorado? (rules fixed Dec 30 2026, before any of these ratios was set beside a measured one here; §92 in commits up to ad0f66f)
+**Why.** Aybars sent both files (Dec 29: "Is this tabular Utah hrrr output helpful at all"), then: "I'd love to know if there's anything we can use from this to apply anywhere else as well". **Gate:** at Alta, which ratio turns water into inches on the 15-day chart's first 84 hours, and which snow stands for HRRR in the next-morning average;
+in Colorado, which ratio the boxes past NBM use. Nothing goes live from this section, and the text files hold one point and two models: a win for one in part 1 would still need its method for the chart's own ensembles.
+
+**What the files are.** The University of Utah's `hrrrlccforecast_` and `gfslccforecast_` text, 00, 06, 12 and 18z, on their server since Jan 1 2026 (1,392 and 1,312 runs to Dec 30, some missing). Water at Collins straight from the model; ratio by machine learning ("UU RF SLR algorithm" on the GFS one). The HRRR file's header never changed, and its ratio by stake temperature looks alike from month to month, so no change of method was found.
+**Seen before these rules, no snow report beside any of it.** On the test's own storm days, from the same stake water, the GFS file makes 23% more snow than ours and the HRRR file 4% more (middle gap by storm 22 and 6%). For one run at one point, Utah's point tool made 27.3" of the water the HRRR file made 19.8" of. Their paper scored the open model on 14 western mountain sites as a group (average miss 3.23, a little high).
+Our ratio's GFS level was read once on this same winter (§24), so ours is not fresh there; theirs is.
+§23 had seen that this winter's snow at the stake was the densest since 2004 (8.9 to 1 in all), so a fluffier ratio such as the GFS file's could be guessed to lose. Part 2's forecasts add up to 284" NBM, 158" HRRR, 176" Utah's HRRR file and 196" its GFS file, also seen.
+
+**Part 1, the ratio alone, on the stake's own water.** Collins, days of 4 am to 4 am MST, Jan 1 to Apr 30 2026. Storms are §23's (days in a row with 0.10"+ of water, 0.30"+ in all): 10 storms, 28 of 29 days with every file. This fall and winter stay closed until Apr 30 2027. All three from the 06z run of the day, hours 5 to 29, the run Alta's next-morning number uses:
+- *Ours:* Utah's published formula with Alta's bend and 0.94, on that same GFS run from NOAA's archive (`alta_chart_swap.by_hour`), weighed by the GFS file's hourly water. *Utah's GFS file:* its hourly ratio, same weights, so only the ratio differs. *Utah's HRRR file:* its ratio by its own water. A dry day takes the plain average of its hours; an hour printed 0:1 is rain and counts as no snow.
+- A storm's miss is its inches by each ratio against the stake's, whole storm.
+- *Ours* here takes each hour on the line between the run's 3-hourly steps; the app averages a step's two ends (0.1% apart over these storms).
+
+**Part 2, the forecast.** The same 06z run's inches over those hours: NBM's snow, HRRR's own, Utah's HRRR file, Utah's GFS file. A morning is in if one of the four says 3"+; storms are such mornings in a row (14 storms, 31 mornings); a storm's miss is its mornings' average. Three pairs: Utah's HRRR file for HRRR's own snow; the same, each averaged with NBM (the live average also has the RRFS chart, which has no archive for that winter); Utah's GFS file for NBM. **The second pair decides,** since the average is what we use; the other two are descriptions. A day with a file missing ends a storm (10 of 120 are).
+
+**Reading, each pair in both parts:** CLOSER if the average miss is 10%+ smaller and the 5th percentile of the gain, storms redrawn 10,000 times, is above 0; FURTHER if 10%+ larger and the 95th is below 0; else CAN'T TELL.
+**What it can see** (`tries`, invented snow, storms off by 25%): if the GFS file's ratio were the true one it would be named CLOSER 28% of the time, the HRRR file's 16%; a wrong CLOSER 1 to 5%. **So CAN'T TELL is the likely answer.** That is part 1; part 2's odds were not worked out. What follows, for part 1's two pairs and part 2's second:
+- CLOSER: read again on Apr 30 2027 on the storms of Nov 1 2026 to Apr 30 2027 alone, by these rules. CLOSER there too: proposed to Aybars. Anything else: closed.
+- FURTHER: closed.
+- CAN'T TELL: in part 1, closed if the middle gap by storm is under 10%, since the two then say nearly the same (already so for the HRRR file); otherwise, and in part 2, one read on Apr 30 2027 with both winters' storms together. CLOSER: proposed. Anything else: closed.
+
+**Part 3, elsewhere.** Utah's ratio already reaches Colorado and Jackson by two roads: their published formula turns water into snow in the Colorado boxes past NBM and on Jackson's chart (`app_maps.UTAH`), and their RRFS charts carry their own. What is new is the group's model for the whole country (random forest, Pletcher et al. 2026, `github.com/mdpletcher/utahrfslr`), with its test set: measured ratios of volunteer observers, Nov 2022 to Apr 2024, each beside HRRR's column of air. The model never saw those winters.
+- **Where:** Colorado west of 104.9 W at 2,400 m and up: 499 mornings, 15 observers. Jackson's valley (one observer, 66 mornings, 1,808 m) is printed, no reading.
+- **What:** their model; the published formula as the app uses it (fitted to GFS, here on HRRR's air); that formula with Alta's bend, without the 0.94 that belongs to GFS at Alta; one ratio, the middle one (median) of all the other observers' mornings, the best a single number can do on an average miss. The set has no dates or water, so the score is the average miss of the ratio, and whole observers are redrawn (10,000 times, 95%).
+- **Their model CARRIES OVER** if its miss is 5%+ smaller than the formula's **and** than the one ratio's, both ranges above 0. **ALTA'S BEND CARRIES OVER** if the same holds for the bent formula. **THE FORMULA EARNS ITS PLACE** if it beats the one ratio by 5%+ with its range above 0. Otherwise each: not shown.
+- Printed beside, no reading: each one's average against the measured; rank match; of a heavy (under 11 to 1) and a lighter morning, how often it ranks the heavy one lower, beside temperature alone 400 m up (it sorts, it doesn't give the word). At Jackson the one ratio is that observer's own.
+- **What follows:** CARRIES OVER makes a candidate, set beside this winter's Colorado reports by its own rules before it is proposed. If the formula doesn't earn its place, that goes to `IMPROVE.md` with its size, since the app uses it there.
+
+**Weak spots.** Ten storms of one poor winter. Our own ratio's level was set on GFS's first hours, here it runs 5 to 29 hours ahead, as theirs does. The files print whole ratios and hundredths of water. Volunteers live in valleys and towns, 1,000 ft and more under the runs, and their snow has settled up to a day. Without dates, mornings of one storm count as separate at each observer, so the ranges are somewhat narrow.
+**Built in** `research/utah_text_ratio.py`; tests `pipeline/test_utah_text_ratio.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
+**Review (Dec 30, a different model, before the read):** outcomes without a rule, which pair decides, what was seen before, a baseline too easy to beat (an average where the middle value is stronger), and an unpickler that could be got around. All mended above. It found the hours, the parsing (5,575 hours) and the counts right.
+**Done Dec 30:** read once at 83157c3. Part 1: the GFS file FURTHER, the HRRR file CAN'T TELL with a 6% gap, so both closed. Part 2, the pair that decides: CAN'T TELL, one read on Apr 30 2027. Part 3: their model and Alta's bend not shown to carry over; the formula does not earn its place in Colorado (`research/backtest.md`, "Utah's Little Cottonwood text files").
+
+## 94. Three findings that never reached the forecast: the European's weight in Colorado, its single run beside our start, and Jackson's lean without a raise (rules fixed Dec 30 2026, before any of the three was scored)
+**Why.** Aybars (Dec 29): "I feel like some of them end with 'significant finding' but no change to call or forecast. Please double check that we haven't missed something meaningful here that SHOULD be in our calls or forecast". Every reading was set beside the cards and the code. Most findings are in use or were left out for a stated reason. Three were real, bear on a number and never had the test that would settle it. **Gate:** the start of the most likely, 3 to 8 mornings out, in Colorado and at Jackson. Nothing goes live from here without his yes.
+
+**Seen before these rules.** All these winters have been read for near relatives.
+- *Part 1:* in Colorado the European's miss of the gauges' water was 18% smaller than the American's at days 3 to 5 (11 to 25) and 13% at days 6 to 8 (§14). On split storms there: 0.40" against 0.48" for the middle (39 storms) and 0.49 against 0.55 (42). Never tried on snow or against the middle outside splits. At Alta and Jackson, 70% European gained 0.7% (§25). In stretch C of §76, 34 to 46% of reports beat the middle.
+- *Part 2:* at Kuchera's ratio the single run's storm total was 1.00 and 0.93 of what Steamboat reported in the two winters, and 0.81 to 1.45 at the other three (§33). Never set beside our start. This week's 12z 12/29 run gave 17" for January 2 to 4 where our call is 10", and Aybars asked why that changes nothing.
+- *Part 3:* a mild Jackson storm brings 0.72 of what a cold one does for each inch we say on older winters and 0.65 on the recent six (§78). Today's start holds 0.72 of what fell under -11 C and 1.21 from -7 C up on the recent six, 0.81 and 1.28 on 18 older winters (`big-odds-after.md`; both read from five members). §46's lean, 3% a degree, passed its marks on the recent six **with a raise of 1.10**; on the older winters that pair scored 3.4% worse, and the lean was shelved with it. But those winters asked for a level of 0.88 by themselves, so what failed there may be the raise: with the level fitted to the other winters, the lean gained 1.8% over a level alone on the older ones (0.1 to 3.7) and 2.5% over today's start on all of them (0.5 to 4.3). The lean at today's own level, the one that could go live, was never scored.
+
+**Part 1, Colorado.** Totals of 2 and 3 mornings in `fam_total.py`'s windows at Steamboat, Winter Park, Copper, A-Basin and Snowmass, six winters, each family at Utah's own level (§76). *Middle* is today's start; *70%* is 0.7 European and 0.3 American, one round figure fixed here from §14's sizes. A total counts when the two average 3"+. Marks:
+1. the average miss is smaller, all five together, whole 95% range (ten-day blocks redrawn); 2. smaller in four or more of six winters; 3. smaller too with each start's level evened, resort by resort, on the other winters, so it can't win by being the lower of two; 4. of 6"+ and of 12"+ totals it keeps 90% of the right calls, and the share right falls by 2 points at most.
+- **The smallest gain worth showing:** the miss 1% smaller here, the odds score 1% better in part 3, the miss 5% smaller in part 2, whose storms are one total in twelve. Under that, no, whatever the range says.
+- All four and that size: GIVE THE EUROPEAN MORE, offered as the start at the five. Only the range fails: A LEAN, put to Aybars as his choice, said as a lean. Anything else: THE MIDDLE STAYS, and it isn't asked again on these winters.
+- Beside, no reading: each resort, split totals by which family is higher, near and far, the European alone.
+
+**Part 2, the single run.** 00z runs of 2024-25 and 2025-26 at Steamboat, Winter Park, Copper and A-Basin, its water at Kuchera's ratio at the stake, totals first due 3 to 6 mornings out, the two averaging 3"+. *Far over* our start: 1.5 times and 4" or more, the split's own rule. Mark: on those, the number **halfway up to it** misses by less than our start, whole range, and in both winters. A REASON TO GO UP: offered as a card, halfway. Else NOT BY ITSELF A REASON TO GO UP: the card "one more vote" stays, and what those storms did is told in words. The run belongs to the European family, already half of our start, so this asks what it adds beyond that. Beside, no reading: Steamboat alone, with and without a split, a quarter of the run mixed into every start.
+
+**Part 3, Jackson.** Calls of 6"+ (§46's own, first due 4 to 8 out), today's start times 3% more for each degree colder than -11 C 400 m above the stake and 3% less for each milder (`big_odds.lean`), **no raise**: over all calls it moves the total by half a percent. Older: 18 winters, five American members at our level. Recent: six, our start itself. Marks: 1. the odds score is better on all winters together, whole winters redrawn, whole range; 2. no worse on the older ones; 3. better in four or more of the recent six; 4. the average miss no more than 1% larger in either group; 5. at most 15% of reports past either end on the recent six. All five: offered as Jackson's start. Anything else: words only, below, and April 30's grade of §46 stands as written.
+
+**Words, whatever the marks say** (no number moves): a Jackson card like Steamboat's, mild and cold, since §78 already read temperature as a miss of its own; part 3's page gives the shares it would quote. And Winter Park's windiest third, 3 to 8 out, which §76 found (1.31 times; older winters 1.33) and never put anywhere: offered if reports of half again our number or more come at least 10 points more often there than on its other west-side mornings, all mornings of 2"+ said taken together. That is a description of winters §76 has read, not a second proof.
+
+**What it can see** (`tries`, invented reports with misses shared by a storm): part 1, a truth at 50% European is never passed; at 70% it reads GIVE 28% and A LEAN 16% of the time; at 85%, 92%. Part 2: passed never when our start is right, half the time when the truth is halfway, 96% when the run itself is. Part 3: never with no lean in the truth, 26% with just this lean, 91% with twice it. So a no in parts 1 and 3 isn't proof of nothing.
+**Weak spots.** Part 2 has two winters and about 27 spells, on last season's model, with first-hours air for its ratio. It has no level control: a start 1.25 times too low would pass it 1.5% of the time, 1.5 times 18% (the reviewer's trial; §76 puts the level at 0.82 to 1.04). Part 1's levels come from this fall's charts. Part 3 re-scores winters whose temperature table was already known; what is new is the size without a raise. The computed start only, not a call.
+**Built in** `research/left_out.py`; tests `pipeline/test_left_out.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
+**Review (Dec 30, a different model, before the read):** the words mark for Winter Park named no deciding row and gave no verdict; no smallest gain was set. Both mended above, with five smaller points. It rebuilt the counts, one total of each kind, the single run's snow and Jackson's half percent and got the same.
+**Done Dec 30:** read once at 5fcc096c. Part 1: GIVE THE EUROPEAN MORE. Part 2: NOT BY ITSELF A REASON TO GO UP. Part 3: does not pass (1.0%, -0.1 to 2.0). Winter Park's words: offered, advised against (`research/backtest.md`, "Which findings never reached the forecast?").
+**April 30 2027, fixed Dec 30 before any of this winter was opened here.** This winter's 00z runs (`alta_or_home.py pull`) and reports, November 13 to April 15, in `after`'s layout: the same five resorts and windows, totals where the plain middle and the 70% average 3"+, Winter Park's east-wind cut in every start, no rounding. Smaller or larger is by the average miss.
+(a) *70% against the plain middle:* it stays unless it misses by 2% more or worse. One winter's range will be wide, so none is asked for. (b) *The European alone against 70%, everywhere:* proposed if it misses by 1% less on this winter, and on the seven winters together with the whole range on that side, and keeps 90% of the right 6"+ calls on the seven. (c) *The European alone against 70%, only on splits where the American is the higher:* proposed if it misses by 10% less there on this winter, and its share right at 6"+ there on the seven winters (both over either) is no more than 2 points lower. If (b) passes, (c) isn't asked.
+(d) *A quarter of the European single run at Kuchera's ratio mixed into the start in use,* first due 3 to 6 out, at part 2's four resorts: proposed if it misses by 2% less on this winter, and on the three winters together by 2% less with the whole range on that side. Anything else: closed.
+
+## 95. Is HRRR too dry in its first hours at our mountains, and is a run six hours older closer? (rules fixed Dec 30 2026, before any of these runs was added up or set beside a gauge; §94 is another open pull request's)
+**Why (Aybars, Dec 30: "a deeper dive on academic research").** Bytheway and others (2024, Journal of Hydrometeorology, doi 10.1175/jhm-d-23-0158.1) set HRRR beside Colorado's SNOTEL gauges over two winters. Its first hours, strung together run after run, held 55 to 65% too little water; its hours 5 to 12 and the plain 24-hour forecast 25 to 30% too little. They suspect the radar data each run starts from (radar sees little in these mountains) and the time a run needs to build up its own clouds.
+Nothing here had looked at that, and we lean on those hours just when it is snowing: the 4 am alarm's night is hours 1 to 8 of HRRR's 00z run (to 7 in daylight time) and 1 to 4 of its 1 am run (`pipeline/surprise_check.py`; it also reads the 18z run to hour 18 for the evening, and the 1 am run to hour 11 for the rest of the morning), and the page of hours, the rest of a falling storm and the short-range view take the newest run too. **Gate:** whether those hours should be filled in, or come from an older run. Nothing here changes a forecast, a call or the app.
+
+**Not a repeat.** §6 set whole days 1 and 2 beside each other, §91 hours 8 to 44. No test here has read hours 1 to 6 on their own.
+**Seen before the rules were fixed:** the paper's numbers above, and shapes and blanks of the files. No total.
+
+**What is compared, water in inches.** HRRR version 4, all four long runs a day (00, 06, 12, 18z; dynamical.org, CC BY 4.0), the mean of 3 by 3 cells at each gauge, by the hour. A gauge day (08z to 08z, §89's truth, counted winters and blanks) is put together from 24 hours four ways, **every way holding the same 24 hours of weather**: from hours 1 to 6 of the newest run by then (**newest**), 7 to 12 of the run before (**6 h older**), 13 to 18 (**12 h older**), 19 to 24 (**18 h older**). A day missing any of the four is out for all.
+**Where.** Main: SNOTEL gauges within 40 km of Winter Park, Copper, A-Basin or Steamboat ("Colorado"), where the alarm and the hours page are used. Printed: near Alta, near Jackson, and every gauge read (413, Utah and Wyoming to Colorado).
+The 3 by 3 mean decides; the nearest cell is run too and printed, with no say.
+**Winters.** 2020-21 (from Dec 3) to 2025-26. Test 1 reads all six. Test 2 scores 2021-22 to 2025-26, each with only the winters before it to learn from.
+
+**Test 1. Is the start dry?** Total water of *newest* over *6 h older*, Colorado. This is model against model on the same hours, so a gauge's own faults can't touch it.
+- **Dry start:** 0.85 or less, and its range wholly under 0.95. **No dry start:** the range wholly over 0.95. **Unclear:** the rest.
+- **Which hours:** for each hour h from 1 to 18, the total at hour h over the total for the same clock hours at hour h + 6. A **dry hour** is one under 0.90 with its range under 1.
+- It means drier than the same run's later hours, not drier than the truth; a wet spell in hours 7 to 12 would read the same, so hours 13 to 24 are printed beside it.
+- Printed: each way's total over the gauges'. Gauges catch too little in wind, so a forecast that matches them is still a little dry.
+
+**Test 2. Which knows more, once each is brought to the right level?** Each way times its own factor at each gauge (gauge total over forecast total, earlier winters). §89's average and squared miss, each gauge's over its own usual, then all gauges alike.
+Levels are taken out first because a dry forecast wins on the average miss with no skill at all. If Test 1 says "Dry start", *newest* here is the filled run below: on invented runs of equal skill, hours that count unevenly made the newest look worse than it was. As it is, it is printed too. Under "Unclear" it stays unfilled, so a win for the older run there may be only that.
+- **The older run knows more:** *6 h older* has both misses at least 2% smaller than *newest*, both ranges clear of 0, and is ahead in at least three of the five winters. **The newest knows more:** the same the other way. **The same:** the rest.
+- **Guard, big days:** §89's catches (the top 2.5% of a gauge's days and at least 0.5"; each way names as many as there were). If the one that "knows more" catches fewer with the range clear of 0, it reads "the same".
+
+**The filled run (only if Test 1 says "Dry start").** *Newest*, with each dry hour among its six divided by its share in Test 1's table, the table made on earlier winters alone, one set, Colorado's, used for the printed places too. Its total over the gauges', and over *6 h older*'s, is printed by winter. It **holds** if in each of the five winters its total is within 10% of *6 h older*'s.
+
+**What follows,** the first line that fits:
+1. *Dry start, and the older run knows more* (whether or not the fill holds): the alarm's four past winters (§81) are run again with the older run's hours in place of the dry ones, under rules of their own, on HRRR's snow and not its water. Then a proposal to Aybars if it helps.
+2. *Dry start, and the fill holds:* the same rerun with the dry hours filled.
+3. *Dry start, the fill doesn't hold:* a caution for whoever reads a new run mid-storm; no number changed.
+4. *No dry start or Unclear, but the older run knows more:* recorded as a lead for the hours page, no rerun of the alarm, whose trouble would then not be a dry start.
+5. *The rest:* recorded, closed. The paper's finding does not carry to how we read HRRR.
+
+**Ranges:** 95%, 10-day blocks redrawn within each winter, all gauges together, 2,000 times, seed 95.
+**Weak spots.** Water, not snow, at sheltered gauges below the tops. Only the four long runs a day; the alarm's 1 am run is a short one, taken to start the same way. NBM takes in HRRR and may share the fault in its own first hours: not tested. SNOTEL's tenth of an inch is why the reading is by day and not by the hour.
+**The pull:** about 12 GB read from a free public archive, 4 minutes, under 200 MB kept. Code: `research/hrrr_first_hours.py`.
+**Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented runs with a known dry start. (3) One reading in `research/backtest.md`, reviewed.
+
+## 96. Would the 4 am alarm have pointed at more surprises with HRRR's dry first hours filled in? (rules fixed Dec 30 2026, before any filled number was set beside a report)
+**Why.** §95 found HRRR's hours 1 to 6 about a quarter short of water at our Colorado mountains, and the alarm's night leans on them. **This runs past §95's own stop:** its fixed fill had to come within 10% in all five winters and was 11% short in one, so by its rules the alarm was not to be replayed. Claude put it to Aybars as a test only; the coordinator, a Claude session and not Aybars, said go ahead (Dec 30) because nothing live changes. **So whatever this says is a lead,** and the live alarm moves only on Aybars's yes.
+**Gate:** whether to offer Aybars the fill for the live alarm's hint. **Next use:** the first night after a yes.
+
+**Not blind to:** all of §81 on these same four winters. The live hint (runs at two thirds of the bar, or gauges at 0.35") pointed to 27 of 39 surprises on 68 nights, so 12 are left to find; the runs' part alone found 22. Raising the runs can only add nights, never lose a surprise, so more found is no news by itself: what matters is how good the added nights are.
+**Seen before the rules:** the shares below (forecast against forecast). No report was opened.
+
+**HRRR's own snow** at the resorts' nearest cells is short like its water. Added up over five mountains, Dec 3 2020 to Apr 15 2026: the 00z run to 1 am (hours 1 to 8, 7 in daylight time) over the 18z run's snow for the same hours, and the 1 am run's four hours over the 00z run's for the same.
+
+| Winter | 00z run to 1 am | 1 am run's four hours | Used on it, from the winters before |
+|---|---|---|---|
+| 2020-21 | 0.76 | 0.78 | |
+| 2021-22 | 0.77 | 0.74 | |
+| 2022-23 | 0.78 | 0.73 | 0.77, 0.75 |
+| 2023-24 | 0.71 | 0.68 | 0.77, 0.74 |
+| 2024-25 | 0.70 | 0.59 | 0.75, 0.72 |
+| 2025-26 | 0.89 | 0.51 | 0.74, 0.70 |
+
+**The fill.** Each of the two pieces divided by its share, one pair for all five mountains, learned from every winter before and none after. HRRR is half of the night's number, so half of what it adds goes in. NBM, the gauges, the day before and the **evening's number are left alone**: the evening stands for what had been said, and nothing said is filled. (It holds the 18z run's own dry hours, so a few "surprises" may owe something to that.)
+**Mornings, mountains, bars, reports, surprises:** §81's, unchanged.
+
+**The reading: the live hint as it is, and filled.** Among the nights the fill adds:
+- **Points at more:** 3 or more of the 12 surprises left, and at least 1 added night in 3 is one.
+- **A little:** 1 or 2 more, and at least 1 added night in 3.
+- **No help:** the rest.
+
+One in three because the hint as it is is right 4 nights in 10, and a hint costs a stake reading at 3:40 am, not a wake-up. Of the nights it passes over now, 12 of 428 are surprises, so by luck alone one in 36 would be.
+**Control:** the runs' line lowered, with nothing filled, until it points to at least as many nights. If it finds as many surprises, the reading carries "but no better than a lower line", and the fill is not offered; a lower line is then the simpler thing, and it would need a test of its own.
+**Printed, with no say:** every added night with its numbers and the mountains at the bar; by winter; §81's rules 1 and 4 and its fair figure (each winter by the rule picked on the other three, bar: a third caught) with the fill; how many inches the fill adds.
+
+**What follows.** *Points at more*, and better than a lower line: offered to Aybars as a lead, with the control beside it. Anything else: recorded, closed; the alarm stays, and the caution of §95 stands.
+**Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
+**Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
+Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 97. Do the Weather Service's written peak forecasts bring our snow number closer? (rules fixed Dec 30 2026, before any of these forecasts was set beside a report)
+**Why.** Aybars (Dec 30): "And if possible to get historic data too we should look into that", then "Do the comparisons". The Denver, Riverton and Salt Lake offices print their own grids at named peaks, and Iowa State keeps every issue (`research/nws_peak_text.py`). Our calls weigh the Weather Service by judgment; it was never graded on past winters here, because no archive was known.
+**Gate:** where tomorrow's number and the one for two mornings out start, and whether "they say 6 inches and we don't" is a reason to go up. **Next use:** any storm from here on. Nothing goes live from this without his yes.
+**Seen before these rules:** none of it beside a report. The forecasts alone: on storm mornings the Weather Service says more than we do for the next morning (Jackson 6.7" against 4.7", Steamboat 6.4 against 5.3, Alta 8.2 against 7.0, the others 0.3 to 1.0" more); two mornings out the same, but for Snowmass and Copper, where it says a little less. §§10, 76 and 86 have read NBM and HRRR on these same winters: Steamboat and A-Basin run high the next morning, Winter Park leans low.
+
+**The numbers,** inches over the 24 hours to a report, Nov 20 to Apr 15. **This winter stays locked.**
+
+| | The next morning, winters 2022-23 to 2025-26 | Two mornings out, 2021-22 to 2025-26 |
+|---|---|---|
+| **Weather Service** | the newest issue between 8 pm and 5 am before those 24 hours begin, its day and night halves added | the same, a day earlier |
+| **We start from** | NBM's and HRRR's 12z runs averaged at Alta, Jackson, Steamboat, A-Basin and Copper, NBM alone at Winter Park and Snowmass (the past stand-in for `three_way.py`, which has Utah's RRFS too) | NBM's 06z run, at the points it was saved at |
+| **With them** | one more equal voice in that average | the average of the two |
+| Which is newer | ours, by about 2 hours as a rule (up to 9) | theirs, by about 4 |
+
+- **An issue after 5 am isn't used,** though a midmorning update would often have one: its first half has already begun. So the next morning is a little harder on them than life.
+- **Six hour rows:** where a half has no 12 hour snow, its two 6 hour numbers are added (Denver since the fall of 2025, and at times before: 209 of Steamboat's 582 next mornings).
+- **Peaks:** Mt. Werner for Steamboat, Berthoud Pass for Winter Park (5 miles off), Loveland Pass for A-Basin, the average of Vail and Fremont Passes for Copper, which lies between, Snowmass, Alta, Rendezvous Mountain for Jackson.
+- **Reports:** Alta's Collins plot and Rendezvous Bowl (public); the resorts' own morning numbers in Colorado, estimated ones out (private file; Steamboat's is mid-mountain). A hole on any side takes the morning out; nothing is filled in.
+- **A morning counts when we or they say 2" or more** in whole inches. Picked by forecast, never by what fell.
+
+**Readings 1 and 2, one for each lead: is our start closer with them in?** Three answers each: Colorado's five together, Alta, Jackson. Marks: (1) the average miss at least 3% smaller; (2) smaller in every winter but one; (3) smaller too with both levels evened, place by place, on the other winters, so it can't win only by being the higher or lower number; (4) of the mornings where 6"+ was said or came, the share right falls by 2 points at most; (5) the whole 95% range on that side (ten-day blocks redrawn, all places together, 2,000 times).
+
+| Word | When | What follows |
+|---|---|---|
+| **TAKE THEM IN** | all five | put to Aybars as the start there, with a test copy on this winter's newest forecasts |
+| **A LEAN** | only the range fails | told as a lean, his choice |
+| **LEAVE THEM OUT** | a larger miss, whole range | said in the notes: no equal voice. They stay something to read |
+| **NO CHANGE** | the rest | weighed by judgment, as now |
+
+**Reading 3, a flag.** We say 3 to 5" and they say 6"+: does 6"+ come more often than on other mornings when we said the *same* inches? **A REASON TO GO UP:** 15 points more, whole range over zero, 20 such mornings or more. Under 20, **TOO FEW**. Else **NOT A REASON BY ITSELF**. The first is offered as a rule card's words, never a factor. Alta two mornings out has only 18 such mornings, so it is TOO FEW before the read.
+
+**One alone isn't enough.** Readings 1 and 2 give six answers and the flag six. If only one of the six passes, it is told as **A LEAN** (a lead, for the flag), since with two starts that miss exactly alike one or more of six passes 16% of the time (the reviewer's 200 worlds), and one flag of six comes up falsely now and then.
+
+**Alta and Jackson first** (added Dec 30 before any read): their reports are public, Colorado's are on Aybars's PC, which has to be connected. So those two are read now and Colorado when the file can be reached. No rule or code changes between the two, and the line above is applied once all six answers are in. (Colorado read the same morning, code unchanged.)
+
+**Beside, no reading:** each place alone; theirs against NBM's, each by itself; by winter; and **their low to high end**, both halves added: how often the report lands under, inside and over. No product says what share the ends stand for, and adding two halves' ends makes too wide a range, so this only says how wide a printed range was in practice. Only issues whose ends belong to their forecast (Denver from Dec 15 2022 to Oct 9 2025, Riverton from Dec 1 2022, neither from Oct 1 to Dec 10 2023); none exist for Alta, and none is given for Copper, which averages two peaks.
+
+**What it can see** (`tries`, invented reports, 200 a world; Colorado taken as reporting every morning). If the truth sits round our own start: never TAKE THEM IN; LEAVE THEM OUT in Colorado about 9 times in 10; one flag comes up falsely 0 to 4% of the time. If it sits round the average with them: TAKE THEM IN in Colorado about 7 times in 10 the next morning and 17 in 20 two out, at Jackson half the time, at Alta one time in four. If it sits round theirs: always. So a "no change" at Alta or Jackson isn't proof of nothing.
+**Weak spots.** The offices build their grids from NBM among others, so the two aren't independent. NBM went to a new version in May 2026: a gain over the old one may shrink. Alta's point moved from 8,900 to 9,800 ft in 2024-25. The halves end an hour after the report's 5 in daylight time every winter's end (6 and 6), and were printed that way in standard time too before mid-December 2022, so those may be an hour off. The page doesn't say which 24 hours a Bowl value covers. Today's start at five of the seven also holds Utah's RRFS, so live they would be a fourth voice, not the third tested here. Winters already read for near relatives.
+**April 30 2027:** this winter's issues and the odds saved since Dec 29 (`nws-odds/` on `runs-2026-27`), by the same rules, beside today's NBM.
+**Built in** `research/nws_peak_grade.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`); tests `pipeline/test_nws_peak_grade.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
+**Review (Dec 30, a different model, before any report was read):** no error in any number; its own code gave the same forecasts, storm mornings and flags from the raw issues. The rule on one pass alone and six wordings above are from it.
+
+## 99. Are the odds of 6" and 12" we show for Colorado honest, and do odds learned from past storms beat them? (rules fixed Dec 30 2026, before any of these odds was set beside a report)
+**Why.** Every mountain in the app has boxes with the chance of 6", 12" and 18". They follow from the most likely and its range by one formula (`playbook/method.md` §4: "estimates from the shape, not calibrated odds"). At Alta and Jackson they were graded and ran short (§44, §46). In Colorado, where Aybars's bar for a drive *is* 6" on the report, nobody has. The range they come from was tested there on water at gauges, never on snow.
+French and Austrian teams turn an ensemble into honest odds of new snow by fitting past forecasts to what fell (Evin and others 2021, doi 10.5194/npg-28-467-2021; Stauffer and others 2018, doi 10.5194/ascmo-4-65-2018; both read as summaries). This tries a close and simpler relative. **Gate:** the odds, and the range behind them, on every Colorado card. Nothing goes live from here without Aybars's yes.
+
+**Seen before these rules.** Every winter here has been read for near relatives: §76 (the numbers' level by mountain: Steamboat and A-Basin high, Winter Park low), §86 (said at 6"+ for the next morning, 68% of 90 days were good), §87, §94 (6"+ and 12"+ calls right, for the same starts). The blind replay's odds ran 10 to 14 points short at 6" on 25 and 47 replays, resorts of three states together. No odds were ever set beside a Colorado report.
+
+**The calls.**
+- **A, storm totals.** 2 or 3 mornings, first due 3 to 8 out, winters 2020-21 to 2025-26, at Steamboat, Winter Park, Copper, A-Basin and Snowmass, most likely 3"+. The number is today's start (`m25`): 70% European, 30% American, Winter Park's east-wind mornings halved, in whole inches.
+- **B, the next morning.** §86's number the afternoon before (NBM and HRRR), most likely 2"+, winters 2022-23 to 2025-26. Three of these start half from the NBM that was replaced in May 2026 and two from it alone, so B says less about this winter.
+- **Today's odds:** §4's formula on the most likely and its range, rounded to 5% and held to 5 to 95% as shown. The range: the card "Ranges widen with distance" from 6"+ and 4 mornings out; under 6" its 6" shares; nearer, our own habit in the log of Dec 15 to 30 (0.43 to 1.83 times at 3 mornings, the 9 rows of 6"+; 0.6 to 1.5 for the next morning, 5 rows, all of Dec 15, so thin). A low end of 0, where the app shows no odds, is read as half an inch.
+- **Learned odds:** extended logistic regression (Wilks 2009, Meteorological Applications): one curve for the chance of passing any line, from the root of the most likely, the root of the line, days ahead and the mountain. In B the mountain is left out, since its level there would be the old NBM's. Each winter's odds come from the other winters only, and are rounded and held the same way.
+- *The disagreement* of the members (A) or of NBM and HRRR (B) is a second version: the Austrian point is that a wide ensemble should mean wider odds.
+
+**1. Are today's odds honest?** At each line (A: 6" and 12"; B: 6" and 10", Aybars's Steamboat bar): how often it came less the chance said. **Too low / Too high:** 5 points or more, the 95% range clear of 0, and 4 of 6 winters (B: 3 of 4) that way. **Honest:** the whole range within 5 points. Else **Not settled**. Read twice, on every call and on those said above 5%, since many calls sit at that floor and would hide a fault: a fault in either counts, and "Honest" takes both.
+
+**2. Are the learned odds better?** By the odds score (the squared gap between said and came, both lines averaged):
+
+| Mark | |
+|---|---|
+| The odds score | better, the whole range (ten-day blocks redrawn inside each winter, 2,000 times) |
+| Size | 1% or more, §94's figure |
+| Winters | better in 4 of 6 (B: 3 of 4) |
+| Said and came | at neither line more than 2 points further off than today's |
+| Calls of 6"+ | no worse on those alone |
+
+All five: **Use the learned odds**, put to Aybars on a card with a copy of the page. Only the first fails: **A lean**, told as one, Aybars's choice. Anything else: **Today's odds stay**. The disagreement *adds* by the same marks against the plain learned odds; if it does, that version is judged against today's by all five marks, and is offered in place of the plain one only with the word it earns there.
+
+**What would go live** is one curve for every line, 18" and 24" too, so a higher line can never be likelier; those two are printed beside, ungraded, since 18" is rare here. Only for the kinds of call graded: storm totals of 2 or 3 mornings first due 3 to 8 out if A passes, the next morning if B does. Any other call, and Highlands, keeps today's odds. If the odds change and the range doesn't, the boxes come from the curve and the bar from the card, and the page Aybars is shown has both.
+
+**3. The range** on calls of 6"+ (A: first due 4 to 8 out). §44's words for its top (10% over is right). The learned range (the version question 2 offers, else the plain one) replaces it only if its score (§44's) is 3% better, whole range, in as many winters as above, with at most 15% of reports past either end. If today's top reads "Too high", the range is wider than it needs to be: said to Aybars as a lead, since he wants narrower ones, with its own rules before any change.
+
+**Beside, no reading:** by size, days ahead and mountain; how often each stated chance came; the plain share of members past each line, which is what most apps show.
+
+**What it can see** (`tries`, 60 sets of invented reports drawn from today's own range, luck shared by ten-day blocks):
+
+| The truth | A: Use / A lean | A: odds of 6", of 12" read | B: Use / A lean | B: odds of 6", of 10" read |
+|---|---|---|---|---|
+| Today's odds are right | 0 / 0% | a fault 5%, 7% | 0 / 0% | a fault 3%, 15% |
+| Snow a tenth over our number | 0 / 3% | Too low 20%, 13% | 0 / 15% | Too low 65%, 40% |
+| A fifth over | 0 / 33% | Too low 77%, 75% | 18 / 22% | Too low 100%, 90% |
+| A fifth under | 27 / 53% | Too high 97%, 98% | 50 / 37% | Too high 100%, 100% |
+
+So question 1 sees a fault of a fifth and mostly misses a tenth. "Honest" hardly ever comes up (5% at most), so "Not settled" is what honest odds will read. Question 2 rarely gets past a lean. The range mark passed in 10% of sets at most, so "stays" there says little.
+The formula asks for 6.0" where a report of 6" may be 5.5" rounded up. In these sets reports are cut down to whole inches, so that isn't counted as a fault; if the real ones are rounded, it is one (the first draft's sets rounded, and "Too low" then came up in 8 to 62% of honest worlds, mostly the next morning).
+**Weak spots.** The computed start and a rebuilt range, not our calls, which move for NBM, NWS and judgment. Six winters read many times. This fall's chart levels for all of them. The five mountains share storms, and one storm is counted for each run and window that reached it; the blocks allow for that. Reports are the resorts' own, Steamboat's at mid-mountain where we forecast the summit, so its odds may read too high here and be right on top.
+Code: `research/colorado_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_colorado_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; it worked out the starts of 400 totals, two calls' ranges and odds, and a winter's learned odds with its own code and they matched. Mended on its word: calls at the 5% floor hid faults above it, so each line is read twice; the disagreement version now has to pass against today's odds too; what would go live, and which range is judged, is spelled out; the range mark had been said never to pass. Not mended: an east-wind morning at Winter Park under 1" isn't halved (2 of 5,164 totals).
+**Done Dec 30:** read once at d79bafa. Both kinds of call: USE THE LEARNED ODDS, and the learned range; the disagreement does not add (`research/backtest.md`, "Are Colorado's odds of 6" and 12" honest"). **After it, outside these rules:** the learned range alone, with §4's formula making the odds from it, does as well as the learned odds, so that is what is put to Aybars (same page).
+
+## 100. Does the range learned on Colorado's next mornings also mend tomorrow's odds at Alta and Jackson? (rules fixed Dec 30 2026, before any of these odds was set beside a report)
+**Why.** §99 found the odds for tomorrow's report were Colorado's biggest fault: 6"+ said 27%, came 35%, because the range around the number was a habit nobody had tested. At Alta and Jackson the same number has the same kind of range, by judgment; only storm totals were graded there (§44, §46). **Gate:** the range, and so the odds, on tomorrow's report at Alta and Jackson. Nothing goes live without Aybars's yes.
+
+**The main question is a clean one:** §99's curve, taught in Colorado only and frozen (2.344, 2.009, -2.947), used as it stands, with method.md §4 making the odds from its range as the live change would. Nothing is fitted here for it.
+
+**Seen before these rules.** These winters' reports have been read many times at both places, for the level of NBM and HRRR the next morning among others (§31, §41, §45's one morning's odds of the 15-day chart). Never the odds from our own range on this number.
+
+**The calls.** Report mornings Nov 15 to Apr 15, winters 2022-23 to 2025-26, most likely 2 to 15" (the sizes the live curve covers).
+- *Alta:* the Collins board, 4 am to 4 am MST. The number: the average of NBM's and HRRR's 12z runs of the day before. They hold 23 of the board's 24 hours (from 5 am). `three_way.py` starts Alta from the 06z runs and Utah's RRFS too; neither has a past saved here.
+- *Jackson:* Rendezvous Bowl's archive, 11 am to 11 am MST (§12, inferred). The number: NBM's 18z run of the day before, alone, since HRRR's 18z isn't saved at the hours that day needs.
+- **Today's range is a habit, so two stand for it:** *narrow*, 0.6 to 1.5 times the most likely (§99's, five Colorado rows), and *wide*, 0.33 to 2 times (our two rows for Jackson of Dec 26).
+
+**Marks.** §99's five for the odds score, at 6" and 12", against the narrow habit: the whole 95% range better; 1% or more; 3 of 4 winters; at neither line more than 2 points further off; no worse on calls of 6"+. And three more: the odds score no worse than the wide habit's; the range's score no worse than either's; at most 15% of reports past either end, or no more than the narrow habit's.
+- All of them: **Use it.** Only the first fails: **A lean.** Else **Not shown.**
+- Both mountains are read together if neither loses by itself (its odds score no better than the narrow habit's, whatever the range); if one does, it is left out, and the other has to pass every mark alone.
+- *Taught here instead* (each winter's curve from the other three) takes Colorado's place only if it reads "Use it" for the same mountains and beats Colorado's there by 1% or more, range clear of 0. If Colorado's own isn't shown, the one taught here is a lead at most.
+
+**What it can see** (`tries`, 60 sets of invented reports): when either habit is right, "Use it" never came up. When Colorado's range is right it comes up 35% of the time and a lean 12%: 392 calls in 60 ten-day blocks is thin, so **"Not shown" will not mean the habit is right.** When the snow also runs a fifth over the number, 5%: a wrong level is no job for a range.
+**Weak spots.** A computed start, not our calls. The frozen curve was taught in Colorado on these same four winters, whose storms often crossed both, so it is new to the mountains and not to the weather. NBM is the one replaced in May 2026. Mornings above 15" are left out, so it says nothing of the biggest days. The two mountains share storms.
+Code: `research/west_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_west_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; ten numbers worked out again from the raw files matched, as did the ranges of the live curve. Mended on its word: Alta's runs and hours, what "loses" means, the comparison with the curve taught here now on the mountains that count, and when that one can be offered.
+**Done Dec 30:** read once at 261651d. NOT SHOWN, Colorado's and the one taught here: both failed on calls of 6"+. Small numbers ran low (`research/backtest.md`, "Does Colorado's range mend tomorrow's odds").
+
+## 101. Do NBM's first hours hold too little snow, and does that pull the evening's number for tomorrow down? (rules fixed Dec 30 2026, before any of these runs was added up; §100 is two other open pull requests')
+**Why (Aybars, Dec 30: "anywhere else that could yield improvements").** HRRR's hours 1 to 6 are a quarter short of water at our mountains (§95). NBM takes HRRR in, and its own first hours were never looked at. We lean on them harder than on HRRR's: **on our NBM page, every hour of the day already past is the first hour of the run that began as it did.** Checked Dec 30 on saved pages of Dec 24 to 28 against NOAA's files: at Alta all 9 wet past hours looked at fit that run's hour 1, and no later hour of an older run fits more than 5 of them (matches only, no amounts printed; Jackson and Steamboat are read at a neighboring cell and could not be checked). So by evening half of tomorrow's 24 hours is a string of first hours, and by 11:30 pm three quarters. That page is where every resort's number starts, but for the next morning at the five of `pipeline/three_way.py`, whose 12z start holds hours 1 to 24 of one run.
+**Gate:** whether the past hours of tomorrow's number should come from an older run. Nothing here changes a forecast, a call or the app; that takes Aybars's yes.
+
+**Not blind to:** §95 and §96; NBM's snow this fall at about 0.73 of Colorado's reports (Dec 22 check); its six-hour water record running dry since May (not read here). No total of NBM's by hour of the run was ever printed.
+
+**What is read.** NBM's own hourly snow (inches) at the five Colorado points held in every season (Steamboat's summit, Berthoud Pass for Winter Park, the Eisenhower tunnel for A-Basin, Vail Pass for Copper, Snowmass); Alta and Jackson printed. **This fall**, Oct 1 to Dec 29 2026 (version 5.0, from Nov 3 5.1): the version we use, so **it alone has a say.** Four winters of version 4 (Nov to April, 2022-23 to 2025-26) are printed beside it: is it an old habit or a new one?
+
+**Test 1. Is the start dry?** §95's: each day's 24 hours from hours 1 to 6 of the four long runs, over the same hours from hours 7 to 12 of the runs before. Model against model.
+- **Dry start:** 0.85 or less, range wholly under 0.95. **Wet start:** 1.15 or more, wholly over 1.05. **Neither:** the whole range between 0.85 and 1.15. **Unclear:** the rest.
+- Printed: hour by hour to 18 against six hours further out, and hours 13 to 18 over 7 to 12.
+
+**Test 2. Does it move tomorrow's number?** The 24 hours from 5 am to 5 am MST (12z to 12z), this fall, as each of these would have had them, over the **whole morning run** (06z, hours 7 to 30, no first hours in it):
+the 12z run (hours 1 to 24); the 12z run's first six hours and the 18z run; **the evening page** (12 first hours strung together, then the 00z run's hours 1 to 12: about 7 pm); the late page (18 first hours, then the 06z run's 1 to 6); all 24 first hours; and the evening page **mended**, every hour from hours 7 to 12 of a run.
+- The evening page decides. **Pulled down:** 0.90 or less, range wholly under 1. **Pushed up:** 1.10 or more, wholly over 1. **Neither:** the range between 0.90 and 1.10. **Unclear:** the rest.
+- **Is it the first hours?** The evening page over the mended one: they **carry it** at 0.95 or less with the range wholly under 1 (or 1.05 or more, wholly over). Otherwise the number moves with the hour for some other reason, and a mend of the first hours wouldn't help.
+- A forecast also moves because it learns. Over a whole fall that should even out; a steady fall or rise with the hour is a fault of the numbers, on one side or the other. Test 1 says which hours it sits in.
+
+**Beside the reports, a description, no reading.** Each way's total over what the five resorts reported, and its average miss, on mornings with an inch or more in a run or on the report. Our own log of reports starts Dec 12, so about 18 mornings: enough to say which way it leans, not to choose. Read whatever tests 1 and 2 say, after them.
+
+**What follows,** the first line that fits:
+1. *Pulled down or pushed up, and the first hours carry it:* a test of the mend against past winters' reports, under rules of its own, before anything is offered. Until then a caution for whoever reads the evening page.
+2. *Pulled down or pushed up, not shown to come from the first hours:* recorded as a lead of its own (what NBM says a day out against the last hours), no mend tested.
+3. *A dry or wet start, evening Neither or Unclear:* recorded with its size; a caution where a new run's next hours are read alone (the page of hours). No number changes.
+4. *The rest:* recorded, closed.
+
+**Ranges:** 95%, 10-day blocks redrawn within each season, all places in a group together, 2,000 times, seed 101. **This fall is only nine blocks and a handful of storms,** so its ranges are rough and likely too narrow; Colorado's two readings are printed again without the snowiest ten days (by the older run's snow), and one that fails there is told as a lead. In an even world (the reviewer's invented falls) "Dry start" came up falsely in 2 to 6% and "Pulled down" in 5 to 8%. Nothing is read with under 85 of the fall's 90 days whole.
+**Weak spots.** Our evening updates may hold a newer or older run than the 00z. Snow at one cell. Copper's, A-Basin's and Winter Park's points are the passes nearby. October to December only. Drier than the run before isn't drier than the truth.
+**The pull:** about 6 GB read from NOAA's free archive by the fetcher already in the repo, a few MB kept.
+Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--reviewed`); invented runs: `research/test_nbm_first_hours.py`.
+**Review (Dec 30, a different model, before any amount was read):** one error, mended: "Pulled down" could come true with first hours that weren't short, if NBM simply says more a day out, so the evening page is now set against the mended one too. The way each number is put together matched its own list of runs and hours.
+**Done Dec 30:** read once, on the rules of 7dec925. Test 1 **Neither**, test 2 **Unclear**: line 4, recorded and closed (`research/backtest.md`, "NBM's first hours at our mountains"). Two changes to the code on the way, neither to a rule: redraws of October's few blocks that held no snow at all are left out, and the table beside the reports has no ranges, since its mornings span only three blocks.

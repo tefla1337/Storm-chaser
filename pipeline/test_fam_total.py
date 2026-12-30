@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -266,9 +267,7 @@ def test_split_check():
         return ft.split_check(fam(e, g), site, lead, mornings)
     assert "SPLIT: the middle of the two is 13 to 14\"" in say((8.6, 10.3), (17.6, 17.6)), "Jackson, Dec 25 to 27 2026"
     assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
-    assert 'is 9" (rounded to the European' in say((10.4, 10.4), (6.0, 6.0), "STORM") and 'is 8" (rounded' in say((6.1, 6.1), (11.0, 11.0), "STORM")
     assert "2 or 3 mornings and this is 4" in say((6.0, 6.0), (12.0, 12.0), mornings=4) and "this is 1" in say((6.0, 6.0), (12.0, 12.0), mornings=1)
-    assert 'is 6" (rounded' in say((3.0, 3.0), (8.999999999999998, 8.999999999999998), "STORM"), "a whole-inch middle stays"
     assert "stops at the morning 9" in say((6.0, 6.0), (12.0, 12.0), lead=8) and "SPLIT:" in say((6.0, 6.0), (12.0, 12.0), lead=7)
     assert "hide each other" in say((3.0, 12.0), (4.0, 13.0))
     assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
@@ -277,6 +276,49 @@ def test_split_check():
     for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
         assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead, mornings=2), lead
     assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
+
+
+def test_colorado_start():
+    fam = lambda e, g: {"ecmwf": {"total": e}, "gefs": {"total": g}}  # noqa: E731
+    start = lambda e, g, site="STORM", lead=3, mornings=3: ft.colorado_start(fam(e, g), site, lead, mornings)  # noqa: E731
+    one = lambda x: (x, x)  # noqa: E731
+    assert start(one(10), one(5)).startswith('COLORADO\'S START: 9", 70% of the European and 30% of the American, split or not.'), "8.5 rounds up"
+    assert start(one(7), one(6)).startswith('COLORADO\'S START: 7"') and "far more" not in start(one(7), one(6)) + start(one(15), one(5)), "no split, or the European the higher"
+    assert start((14.1, 15.6), one(5.5)).startswith('COLORADO\'S START: 12 to 13"'), "Steamboat, Jan 2 to 4 2027, 00z Dec 29: a range stays a range"
+    assert "far more: past storms like it" in start(one(5), one(12)) and "far more" not in start((5, 9), one(12)), "only when every reading makes it a split"
+    assert "far more" not in start(one(5), one(12), site="SMASS") and "far more" in start(one(5), one(12), site="SCEC2")
+    assert [bool(start(one(9), one(9), site=x)) for x in (*ft.COLORADO, "CLN", "JHRV")] == [True] * 5 + [False] * 2
+    for lead, mornings, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
+        assert bool(start(one(9), one(11), lead=lead, mornings=mornings)) == bool(ok), (lead, mornings)
+    assert start((3.0, 12.0), (4.0, 13.0)) is None and ft.colorado_start({"ecmwf": {"why": "x"}, "gefs": {"total": (9, 9)}}, "STORM", 3, 3) is None
+    line = ft.split_check(fam(one(12), one(5)), "STORM", 3, 3, "x")
+    assert line.startswith("SPLIT: the two are far apart.") and "Colorado's start below, never at the American alone" in line and "middle" not in line
+    assert "may be a split" in ft.split_check(fam((5, 8), one(10)), "STORM", 3, 3, "x") and "no split" in ft.split_check(fam(one(7), one(6)), "STORM", 3, 3, "x")
+    out = run(saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22]), site="STORM")[1]       # 5 and 10
+    assert "COLORADO'S START: 7\"" in out and "far more: past" in out and "SPLIT: the two are far apart" in out and out.index("SPLIT:") < out.index("COLORADO'S START") < out.index("Same mornings"), out
+    assert "COLORADO'S START" not in run(saved("2026122200"), site="CLN")[1] + run(saved("2026122200"))[1]
+
+
+def test_storm_temperature_at_jackson():
+    ends, now = ft.edges(dt.date(2027, 1, 5), dt.date(2027, 1, 6)), dt.datetime(2026, 12, 31, 18, tzinfo=dt.timezone.utc)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+
+        def put(crest, run="2026123112"):
+            for f in ft.CHART:
+                j = {"every_h": 6, "sum": {"JHRV": [list(range(0, 410, 10))]}, "water": {"JHRV": list(range(0, 410, 10))}} | ({"crest": {"JHRV": [crest] * 40}} if crest is not None else {})
+                (tmp / "snow15" / f).mkdir(parents=True, exist_ok=True)
+                (tmp / "snow15" / f / f"{run}.json").write_text(json.dumps(j))
+        say = lambda site="JHRV", lead=5, mornings=2: ft.storm_temperature(tmp, site, (ends[0], ends[-1]), now, lead, mornings)  # noqa: E731
+        assert say() is None, "no chart run"
+        for t, word in ((-110, "COLD, -11 or colder"), (-109, "in between: say nothing"), (-71, "in between"), (-70, "MILD, -7 or milder")):
+            put(t)
+            assert f"about {t / 10:.1f} C" in say() and word in say(), (t, say())
+        assert [say(lead=x) is None for x in (3, 4, 8, 9)] == [True, False, False, True] and say("CLN") is None and say("STORM") is None and say(mornings=1) is None
+        put(None)
+        assert say() is None, "never read back from the ratio at Jackson"
+        put(-150, "2026123100")
+        assert "00z Thu 12/31" in say(), "an older run that holds the temperature"
 
 
 def test_alta_start():
@@ -430,7 +472,79 @@ def test_without_numpy_the_rest_still_prints():
 
 def test_no_other_site_reads_the_chart():
     both = [(f, chart(.2, -10) | {k: dict.fromkeys(("CLN", "JHRV"), chart(.2, -10)[k]["CLN"]) for k in ("sum", "water")}) for f in ft.CHART]
-    assert "chart" not in (out := alta(*both, site="JHRV")) and out == alta(site="JHRV"), out
+    out = alta(*both, site="JHRV").replace("the chart's own check", "")
+    assert "START" not in out and "isn't used" not in out and out == alta(site="JHRV").replace("the chart's own check", ""), "without the AI's run there are no snow words, and nothing else reads it\n" + out
+
+
+def flat(snow, water, run="2027010100", sites=("CLN", "JHRV"), steps=60):
+    """One saved chart run: inches of snow and of water in each 6 h step (one number: the same in every step), two members a fifth either side."""
+    each = lambda x: x if isinstance(x, list) else [x] * steps  # noqa: E731
+    add = lambda v, k: [round(k * sum(each(v)[:i])) for i in range(steps + 1)]  # noqa: E731
+    return {"run": run, "every_h": 6, "sum": {c: [add(snow, 8), add(snow, 12)] for c in sites}, "water": {c: add(water, 100) for c in sites}}
+
+
+def three(eu, us, **kw):
+    """The files of one run the page can draw: the AI ensemble has it too, and its own ratio (30 to 1) must never count."""
+    return ("european", flat(*eu, **kw)), ("american", flat(*us, **kw)), ("european-ai", flat(3, .1, **kw))
+
+
+def words(out):
+    return next((x.strip() for x in out.splitlines() if x.strip().startswith("SNOW WORDS")), None)
+
+
+def test_snow_words_are_the_european_and_the_americans_snow_over_their_water():
+    # a morning is 4 steps. European 8" on 0.40", American 4" on 0.40": 12" on 0.80" is 15 to 1
+    for site in ("CLN", "JHRV"):
+        got = words(alta(*three((2, .1), (1, .1)), site=site))
+        assert got.startswith("SNOW WORDS, as the app has them (15-day chart, 00z Fri 1/1 run): Mon 1/4 15 to 1, light (European 20, American 10); Tue 1/5 15 to 1, light (European 20, American 10). All together 15 to 1, light"), got
+    assert "SNOW" not in run(saved("2026122200"), site="STORM")[1], "only where the page has the chart"
+
+
+def test_the_words_change_at_the_pages_lines():
+    for snow, water, want in ((1.47, .1, "15 to 1, light"), (1.43, .1, "14 to 1, medium"), (1.17, .1, "12 to 1, medium"), (1.13, .1, "11 to 1, dense"), (.97, .1, "10 to 1, dense"), (.93, .1, "9 to 1, heavy"), (1.97, .1, "20 to 1, blower"), (1.93, .1, "19 to 1, light"), (.6, .1, "6 to 1, heavy")):
+        got = words(alta(*three((snow, water), (snow, water))))
+        assert f"Mon 1/4 {want};" in got, (snow, got)
+    assert "Mon 1/4 too little snow for a ratio" in words(alta(*three((.12, .01), (.12, .01)))) and "Mon 1/4 13 to 1, medium" in words(alta(*three((.26, .02), (.26, .02))))
+
+
+def test_the_words_are_the_apps():
+    page, charts, old = ((HERE.parent / p).read_text(encoding="utf-8") for p in ("v2/pages.js", "v2/charts.js", "app/app.js"))
+    got = re.search(r"SNOW_IS = (\[\[.*?\]\]),", charts)
+    ends, names = zip(*ft.ad.DENSITY)
+    assert json.loads(got[1]) == [[low, w] for low, w in zip([0, *(x + 1 for x in ends[:-1])], names)][::-1] and "word: snowIs(slr)" in page
+    dense, medium, light, blower = (x + 1 for x in ends[:-1])
+    key = f"{dense - 1}:1 or less is heavy, {dense} or {medium - 1} dense, {medium} to {light - 1} medium, {light} to {blower - 1} light, {blower} or more blower."
+    assert key in charts and key in old and f'slr <= {dense - 1} ? "heavy " : slr <= {medium - 1} ? "dense " : slr >= {blower} ? "blower " : slr >= {light} ? "light " : ""' in old
+    assert "fell >= 0.5 && water > 0 ? Math.round(fell / water)" in page and 'MIX = ["European", "American"]' in charts, "the same sum"
+
+
+def test_the_words_come_from_the_run_the_page_draws():
+    new, old = three((1, .1), (1, .1)), three((1.5, .1), (1.5, .1), run="2026123112")
+    assert "00z Fri 1/1 run): Mon 1/4 10 to 1, dense" in words(alta(*old, *new))
+    assert "12z Thu 12/31 run): Mon 1/4 15 to 1, light" in words(alta(*old, *new[:2])), "the AI ensemble isn't in yet"
+    assert "12z Thu 12/31 run): Mon 1/4" in words(alta(*old, *new[1:])), "nor the European"
+    assert "12z Thu 12/31 run): Mon 1/4" in words(alta(*old, *new[1:], ("european", new[0][1] | {"sum": {}}))), "a broken file"
+    assert "run, STALE, 33 h old): " in words(alta(*old, now=JAN + dt.timedelta(hours=4)))
+    late = words(alta(*three((1, .1), (1, .1), run="2026123012")))
+    assert late == "SNOW WORDS: none, no run of the 15-day chart from the last 48 h is saved whole. Say cold or mild, and none of its words." and words(alta()) == late
+
+
+def test_a_morning_the_run_holds_only_in_part_counts_what_it_holds():
+    snow, now = [3.0, 1.0] + [0] * 58, JAN + dt.timedelta(hours=2)         # the 12z run: its first two steps, then nothing
+    out = run(saved("2027010100"), first="2027-01-02", last="2027-01-03", now=now, charts=three((snow, [.2, .2] + [0] * 58), (snow, [.2, .2] + [0] * 58), run="2027010112"))[1]
+    assert "Sat 1/2 10 to 1, dense; Sun 1/3 too little snow for a ratio. All together 10 to 1, dense." in words(out), out
+
+
+def test_a_morning_the_run_never_held_says_so():
+    snow, now = [1.0] * 60, JAN + dt.timedelta(hours=24)                   # the 12z run on Jan 2: that morning's report was at its start
+    out = run(saved("2027010100"), first="2027-01-02", last="2027-01-03", now=now, charts=three((snow, [.1] * 60), (snow, [.1] * 60), run="2027010212"))[1]
+    assert "Sat 1/2 over before the run began; Sun 1/3 10 to 1, dense." in words(out), out
+
+
+def test_the_words_are_there_when_utahs_chart_is_not():
+    code, out, err = run(first="2027-01-14", last="2027-01-16", now=JAN, charts=three((1.3, .1), (1.3, .1)))
+    assert code == 1 and "no saved run" in err and out.count("\n") == 1, (out, err)
+    assert "Thu 1/14 13 to 1, medium; Fri 1/15 13 to 1, medium; Sat 1/16 past the chart's end." in out and "All together" not in out, out
 
 
 def test_split_line_is_printed_and_counts_from_the_run():

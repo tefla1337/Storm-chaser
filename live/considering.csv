@@ -2,3 +2,5 @@
 # python3 pipeline/considering.py --log asked|yes|no --days A..B [--who solo|company]. Public: yes or no and solo or company, never why or with whom.
 when,ski_from,ski_to,said,who
 2026-12-28 14:18,2026-12-31,2027-01-03,yes,solo
+2026-12-29 13:49,2026-12-31,2027-01-03,no,
+2026-12-29 19:08,2027-01-02,2027-01-03,yes,

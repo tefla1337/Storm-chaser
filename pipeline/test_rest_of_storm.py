@@ -330,9 +330,20 @@ def test_what_the_update_is_told():
 
 def test_the_start_and_the_range():
     assert rs.start([1.9, 1.5, 0.2], 2.4) == 2.4 + 1.5 + 0.2 and rs.start([1.9, 1.5], None) == 3.4, "NBM's own amount, tomorrow's from the average where there is one"
+    assert round(rs.start([1.9, 1.5, 0.2], 2.4, 3.0), 6) == 5.6 and rs.start([1.9], 2.4, 3.0) == 2.4, "Alta's second morning from its own start"
     want = {0: (0, 3), 1: (0, 5), 2: (0, 6), 3: (1, 8), 4: (1, 10), 6: (3, 13), 8: (4, 16), 10: (6, 18), 14: (9, 24)}
     assert {ml: rs.spread(ml) for ml in want} == want
     assert rs.spread(2.49) == want[2] and rs.spread(2.5) == want[3] and rs.spread(0.4) == want[0], "from a whole inch, half up"
+
+
+def test_alta_takes_both_starts():
+    s = {"site": "CLN", "call": None, "later": None, "rest": [], "got": [(D(26), 4)], "first": D(27), "last": D(29)}
+    page = {"runs": {"nbm": {"run": "x"}}, "sites": {"CLN": SITE}}
+    with mock.patch.object(rs, "nbm_mornings", lambda *a: [2.0, 4.0, 1.0]):
+        both = rs.report([s], page, None, {("CLN", D(27)): 3.0, ("CLN", D(28)): 7.0}, "x")
+        one = rs.report([s], page, None, {("CLN", D(27)): 3.0}, "x")
+    assert "The Mon 12/28 report starts from 7.0\"" in both and '(11.0" before rounding)' in both, both
+    assert "starts from 7" not in one and '(8.0" before rounding)' in one, one
 
 
 def test_the_range_line_at_a_colorado_site():

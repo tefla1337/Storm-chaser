@@ -22,7 +22,10 @@ once it is in, else our own number's part for that morning (day_split.by_morning
   heavy   on a powder day only: under 11 inches of snow per inch of water where the report gives the water; else the snow of the 24 h to that morning falls
           with the air at 700 mb (about 10,000 ft) warmer than -7.5 C (European ensemble, each 6 h counted by its share of wet members); or that air is
           -3 C or warmer at 11 am. With under 3" on the report it is the snow of the report before that is judged. Not known, not counted. In Colorado
-          700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast.
+          700 mb lies near or under the model's smoothed ground, so its temperature there is partly worked out by the model, not forecast. When that line
+          called Colorado snow heavy on past mornings, observers measured under 11 to 1 on 12% (research/backtest.md, PLAN section 85), so there it reads
+          "milder storm". The step it takes off is the same. A thaw (-3 C by 11 am) still reads
+          "heavy snow", and where the report gives the water, its ratio gets the word of our one scale (DENSITY); the step comes at under 11 either way.
 
 A QUIET DAY, under 6 inches (fixed Dec 22 2026; the word GOOD was "nice" until Dec 26, nothing else changed):
   ROUGH   gusts of 45 mph or more (about where the NWS issues a wind advisory, and where exposed lifts start to go on hold); or feels
@@ -66,6 +69,9 @@ SWITCH_H, AHEAD = 11, 7
 POWDER, DEEP, TWO_DAYS = 6, 10, 10       # inches
 HEAVY_RATIO, HEAVY_C, WARM_C = 11, -7.5, -3
 WORDS = ("great", "good", "ok", "rough")
+# inches of snow to one of water, rounded to a whole number: the word it gets everywhere we write, at every mountain (Aybars, Dec 29 2026: DECISIONS.md, where the sources are)
+DENSITY = ((9, "heavy"), (11, "dense"), (14, "medium"), (19, "light"), (math.inf, "blower"))
+FELT = {"heavy": "heavy snow", "dense": "dense snow", "medium": "medium-density snow", "light": "light, dry snow", "blower": "blower snow"}      # the same in a day's reasons, where "light snow" would read as a forecast of it
 # where the trees are, by resort: Aybars's own (Snowbird, Jackson's Alta Chutes, Wildcat: playbook/sites/), else trip reports and guides read Dec 26 2026 (PLAN section 54). None of it knows what is open
 TREES = {
     "CLN": "the trees off Gad 2 at Snowbird (S.T.H.), or Wildcat at Alta", "JHRV": "the Alta Chutes off Sublette, with trees on both sides",
@@ -94,6 +100,11 @@ def feels(temp, wind):
     return round(35.74 + 0.6215 * temp - 35.75 * wind ** 0.16 + 0.4275 * temp * wind ** 0.16)
 
 
+def density(ratio):
+    """The word for a snow ratio: heavy, dense, medium, light or blower."""
+    return next(w for top, w in DENSITY if math.floor(ratio + 0.5) <= top)
+
+
 def powder(snow):
     """(new inches, to the whole one, is it a powder day, is it deep) of one day's snow: {"in", "more", "before"}, any of them None."""
     new = math.floor((snow.get("in") or 0) + (snow.get("more") or 0) + 0.5)
@@ -102,7 +113,8 @@ def powder(snow):
 
 def tag(sky, gust, feel, falling, rain, light=None, snow=None):
     """(word, reasons) by the header's rule. falling: the NWS's inches while it is light. light: app_light.py's reading for the day, or None.
-    snow: {"in": the morning report, "more": 5 to 11 am, "before": the report before, "heavy": True, False or None}, or None."""
+    snow: {"in": the morning report, "more": 5 to 11 am, "before": the report before, "heavy": True, False or None, "guess": heavy() said so
+    from the storm's temperature alone, in Colorado, "ratio": the report's own, inches to one of water}, or None."""
     snow = snow or {}
     new, pow_day, deep = powder(snow)
     word = "sunny" if sky <= SUNNY else "partly sunny" if sky <= PARTLY else "mostly cloudy" if sky <= MOSTLY else "cloudy"
@@ -116,7 +128,7 @@ def tag(sky, gust, feel, falling, rain, light=None, snow=None):
         had = had if snow.get("from") != "nbm" else math.floor(had + 0.5)      # NBM's tenths say more than it knows
         why.append((f'{had:g}" new' + (f', {more}" more by 11 am' if more > 0 else "") if had else f'{new}" new by 11 am') if new >= POWDER else f'{had:g}" new on {snow["before"]:g}" the day before')
         if snow.get("heavy") is not None:
-            why.append("heavy snow" if snow["heavy"] else "dry snow")
+            why.append(FELT[density(snow["ratio"])] if snow.get("ratio") else ("milder storm" if snow.get("guess") else "heavy snow") if snow["heavy"] else "dry snow")
     if rain:
         why.append("rain")
     if gust >= NICE_GUST:
@@ -158,8 +170,14 @@ def heavy(day, steps, ratio=None, ski=None):
     return sum(c * w for c, w in got) / wet > HEAVY_C if wet else None
 
 
+def thaw(steps, ski):
+    """Is the air on the ski day warm enough by 11 am to make any new snow heavy?"""
+    noon = steps.get(f"{ski}T18:00Z")
+    return bool(noon and noon[0] >= WARM_C)
+
+
 def weather(steps, first, light=None, snow=None, code=None):
-    """[{d, tag, why, lo, hi, feel, gust, sky, snow, light, new, ski}] (light: each hour's word, where read; new: {in, from} on the morning report; ski: what to
+    """[{d, tag, why, lo, hi, feel, gust, sky, snow, light, new, ski}] (light: each hour's word, where read; new: {in, from, thaw: the air by 11 am makes it heavy, measured: its ratio is the report's own; each only where so} on the morning report; ski: what to
     ski, or None) for the ski days from `first` that the NWS grid covers whole. snow: {day: tag()'s, with "from"}."""
     at, out = {s["t"]: s for s in steps}, []
     for n in range(AHEAD):
@@ -179,7 +197,7 @@ def weather(steps, first, light=None, snow=None, code=None):
         t, why = tag(cloud, gust, feel, fell, rain, seen, got)
         out.append({"d": d.isoformat(), "tag": t, "why": why, "lo": min(a["lo"], b["lo"]), "hi": max(a["hi"], b["hi"]), "feel": feel,
                     "gust": gust, "sky": round(cloud), "snow": round(fell, 1), "light": seen and seen["hours"],
-                    "new": {"in": got["in"], "from": got["from"]} if got.get("in") is not None else None, "ski": code and where(code, gust, why, got)})
+                    "new": {"in": got["in"], "from": got["from"], **({"thaw": True} if got.get("thaw") else {"measured": True} if got.get("ratio") else {})} if got.get("in") is not None else None, "ski": code and where(code, gust, why, got)})
     return out
 
 
