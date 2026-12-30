@@ -6195,3 +6195,35 @@ Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--rev
 **Review (Dec 30, a different model, before any score):** five errors, all mended above: Alta's page wind is Utah's; what a changed verdict means; question 4's five mountains; Steamboat's station unnamed; two wordings. It rebuilt the counts at three stations, the page's wind and temperature on 180 rows and a verdict by hand, and got the same.
 **Review of the result (Dec 30, a different model):** questions 1, 2, 5 and 6 rebuilt with its own code, the same readings; no slip in the group run; two wordings mended (the group's size, temperature where it never learned).
 **Order of work.** (1) The runs and the counts. (2) Rules and code reviewed on another model, the scorer tried on invented readings. (3) One read into `research/backtest.md`. Code: `research/vernier_wind.py`; how to run the model again: its header.
+
+## 104. Is there anything for us in San Diego's West-WRF, at Alta or on its 3 km map? (rules fixed Dec 30 2026, before any of its numbers was set beside a report or a gauge; §103 is an open pull request's)
+**Why.** Aybars (Dec 30) asked for "a small test using the Alta snow model to begin with", and whether "anything on the sharper 3-kilometer map" is useful to try. West-WRF is the regional model of UC San Diego's Center for Western Weather and Water Extremes (CW3E). It runs a 200-member ensemble at 9 km and single runs at 9 and 3 km. **Gate:** whether it earns a place among the things read for an Alta total, 3 to 5 days out. **Next use:** the next Alta storm. **One early season is a screen, not proof: no forecast, call or app number changes whatever it says.**
+
+**Seen before the rules.** This fall's Alta reports; then, for the reading check, the Alta line of 32 runs at hours 36, 84, 132 and 165 as running totals, and two maps for Jan 1, which is not scored. So the storms' rough sizes on the chart were seen by someone who knew the reports. No 24 hour amount, error, factor or comparison was worked out, and the bars below are the ones asked for before any picture was read, but for the check against NBM, which only makes (b) harder.
+
+**The pictures.** Published as pictures only, so they are read by pixel. Each asked for once, 8.5 seconds apart, 200 at most; kept out of this repo. Research use only, by its terms.
+- *Alta chart* (`WWRF_9km_ENS`, 40.59 N 111.64 W, inches of snow, 3-hour steps to hour 168; its snow ratio isn't stated): the blue line, 00z runs of Nov 17 to Dec 29. **It is the average, not the median:** on every chart looked at (32) the share of members over each amount, from the chart's own lower panel, gives an average within 0.9" of the line at four hours from 36 to 165, and a median under it, by up to 4". The axis is set from each picture's own ticks and labels, and refused if its labels don't fit one straight scale. A pixel is 0.05 to 0.18", and a 24 hour amount is the difference of two reads, so good to about 0.2". A few pictures are 2 pixels narrower; each is lined up on its own frame.
+- *Maps* (`WWRF_3km_GFS` and `WWRF_9km_GFS`, snow of the last 24 hours in color steps): 00z runs of Nov 17 to Dec 23, hours 36 and 84. The map is plain latitude and longitude, 61.6 pixels a degree, so a spot is good to about a pixel (1.5 km) and is read as the average of 3 by 3 pixels, each at the middle of its color step; 7 by 7 is printed beside. The step of a color comes from the same picture's own bar, where 20 to 30, 40 to 70, 70 to 100 and 100 to 150 mm share one color each.
+- *Is the map water or depth?* The 9 km map at Alta is set beside the chart's average over the same 24 hours (forecast against forecast). A chart 6 to 25 times the map: water. About equal: depth. Else unclear, and the maps aren't scored.
+
+**The days.** Hours 12 to 36, 60 to 84 and 108 to 132 of a 00z run: **day 1, day 3, day 5**, 5 am to 5 am MST, for the report that morning. Alta's 24 hours end at 4 am, so every forecast is an hour late, all alike.
+**What fell.** *Alta's snow:* the Collins stake's daily record (`climo` branch; a day's snow is the next morning's report), then `live/reported.csv` for the mornings it doesn't have yet. *Water, for the maps:* the SNOTEL gauges the scorecard uses (Atwater and Snowbird averaged for Alta, Phillips Bench for Jackson), hourly, over the same 12z to 12z, with the map read at each gauge. Rain is in the gauge and not in the map.
+
+**Beside it, what we hold for the same hours.** *Utah's middle:* the average of the European and American lines of the same 00z run (`fam_total.read_run`; a total known only as a range is its middle). It is our start from day 3 on. *NBM:* its 06z run's own snow (`blend_archive_fetch.py`), 6 hours newer; our start on day 1. *Both:* those two averaged. **Our own calls** are totals for whole storms, too few finished at Alta to grade: printed, no say. All days that have every source count, dry ones too; they move no comparison.
+
+**Numbers, each lead.** Average miss and lean, as it comes and after **one factor for each source** (what fell over what was said, on the *other* weeks, Monday to Sunday). 6"+ mornings: caught, missed, false. Ranges: 90%, whole weeks redrawn 2,000 times, seed 104.
+
+**Reading 1, the Alta chart.** After the factor, on 30 days or more, at day 3 or day 5, either:
+(a) it misses by 10% less than the best of the three we hold; or (b) half of it and half of our start misses by 5% less than our start alone, **and** by less than half NBM and half our start, since any second opinion helps an average and that one we have already.
+
+| Word | When |
+|---|---|
+| **WORTH FOLLOWING** | (a) or (b), with that gain's whole range over zero |
+| **A LEAD** | (a) or (b), but the range reaches zero |
+| **NOTHING SHOWN** | neither |
+
+**Reading 2, the maps.** Alta and Jackson, days 1 and 3, all together, each place with its own factor for each model and day. **SHARPER HELPS:** the 3 km map misses by 10% less than the 9 km, whole range over zero. **A LEAD:** 10% less, the range reaches zero. Else **NOT SHOWN**. Each place and day is printed, no say.
+
+**What follows.** WORTH FOLLOWING or SHARPER HELPS: put to Aybars as something to read by hand for a storm this winter, and graded again by these rules in spring. A LEAD: graded again in spring on the runs after today, if he wants it. Else closed. Nothing is fetched on a schedule from here.
+**Weak spots.** Six weeks and a handful of storms; four chances to pass reading 1, so a lone lead is weak. The ensemble chart was posted between 8:30 and 10:30 am MT on the days looked at, later than the overnight update. Factors come from days both before and after, which no live forecast has. Color steps blur the maps, the big days most.
+**Code:** `research/westwrf.py` (`pull`, `read`, `check` set nothing beside a report; `score` does). Tests: `pipeline/test_westwrf.py`, invented pictures and numbers.
