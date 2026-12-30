@@ -39,7 +39,6 @@ nothing personal, no scores that are set for a later date.
 | Colorado's ranges from past storms: 5 to 19", 2 to 7" | `python3 pipeline/band_score.py --range 12 4 --at STORM 2` and `--range 3 1 --at CABTP 1` (`m26`) |
 | The Weather Service in Alta's start, 3.67" to 3.44" | `model-trust.md`, "Alta: the Weather Service in the start"; §97 (`m27`) |
 | The seven chutes in Snowbird's Cirque, 20 feet | `local.json` on `storm-maps`; the video it names |
-| The rings on the bush jump pictures | `howscan/copper/pose.py`, the seven landmarks and where they sit in the video at 0:14; the bush, read off the same moment, is at 800, 490 |
 
 ## The workings and the second round (Dec 29 2026)
 
@@ -62,7 +61,6 @@ nothing personal, no scores that are set for a later date.
 | The Diving Board story | `howscan/facts.py` (counts, drops, lift, trees), `howscan/hold.py` (the rock's held-back test); the video match: project files `sharper-terrain/looks/README.md`, "Diving Board" |
 | Supreme before and after 2025; how high the lifts hang | Alta's own story (alta.com/stories/supreme-realignment), the Salt Lake Tribune of April 3, 2025 (212 trees); `storm-maps`, `make/lifts/README.md`. The 313 trees within 30 feet are the live tree list against the line 4802,1492 to 6154,2156 |
 | Dated pictures of our map in it | the live page itself at storm-maps eed6e40d, a4031150, a7545ab9, 9709160f, c97af835, 6b944386, shot by `howscan/maps/` |
-| The bush jump at Copper | `howscan/copper/` |
 | Flow charts | `pipeline/README.md`, `pipeline/SCAN.md`, `pipeline/REVIEW.md`, and the code each box names |
 
-**Not on these pages:** anyone's name but the public forecasters', trip plans, any video's picture (a link, or YouTube's own player).
+**Not on these pages:** anyone's name but the public forecasters', trip plans, any video's picture (link only), and Copper's bush jump: Aybars took it out on Dec 30, because our map of it looks nothing like the real one in winter.

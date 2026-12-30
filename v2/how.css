@@ -339,12 +339,12 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-mroom > div { overflow: hidden; visibility: hidden; transition: visibility .42s; }
 .h-mcard.open .h-mroom { grid-template-rows: 1fr; } .h-mcard.open .h-mroom > div { visibility: visible; }
 .h-min { padding: 2px 24px 34px; }
-.h-min > p, .h-cop .h-two p:not(.small, .h-key) { margin: 10px 0 0; font-size: 18px; line-height: 1.52; max-width: 62ch; } :is(.h-min, .h-cop) a:not(.btn) { color: var(--link); }
+.h-min > p { margin: 10px 0 0; font-size: 18px; line-height: 1.52; max-width: 62ch; } .h-min a:not(.btn) { color: var(--link); }
 .h-min .x-onward { margin-top: 22px; }
-:is(.h-min, .h-cop) .h-fig { margin: 20px 0 6px; } :is(.h-min, .h-cop) h4 { margin: 0 0 8px; font-size: 17px; }
-:is(.h-min, .h-cop) .h-fig > svg { display: block; width: 100%; height: auto; } .h-heat { max-width: 430px; } .h-cut { max-width: 620px; } .h-drop { max-width: 500px; }
-:is(.h-min, .h-cop) svg text { font-size: 14.5px; fill: var(--dim); } :is(.h-min, .h-cop) svg text.on { fill: #fff; font-weight: 650; paint-order: stroke; stroke: #1d110b; stroke-width: 4px; stroke-linejoin: round; }
-.h-heat svg text.on { font-size: 16px; } .h-cut svg { background: #0000; }
+.h-min .h-fig { margin: 20px 0 6px; } .h-min h4 { margin: 0 0 8px; font-size: 17px; }
+.h-min .h-fig > svg { display: block; width: 100%; height: auto; } .h-cut { max-width: 620px; } .h-drop { max-width: 500px; }
+.h-min svg text { font-size: 14.5px; fill: var(--dim); } .h-min svg text.on { fill: #fff; font-weight: 650; paint-order: stroke; stroke: #1d110b; stroke-width: 4px; stroke-linejoin: round; }
+.h-cut svg { background: #0000; }
 @media (prefers-reduced-motion: reduce) { .h-mroom, .h-mroom > div, .h-mcard { transition: none; } }
 @media (max-width: 1000px) {
   .h-make { grid-template-columns: minmax(0, 1fr); }
@@ -352,7 +352,7 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
   .h-mpane { top: 0; z-index: 6; margin-inline: calc(50% - 50vw); padding: 8px 18px 6px; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
   .h-mframe { height: min(74vw, 42vh); border-radius: 0; margin-inline: -18px; } .h-mnow { margin-bottom: 6px; min-height: 0; } .h-mnow b { font-size: 18px; } .h-mnow span { font-size: 14.5px; }
   .h-mdots { margin-top: 2px; } .h-mlabels b { font-size: 13.5px; padding: 2px 6px 3px; }
-  .h-mcards { margin-top: 12px; } .h-min { padding: 0 16px 28px; } :is(.h-min, .h-cop) .h-drop svg text { font-size: 17px; } .h-cop .h-cut svg text { font-size: 18.5px; } .h-min > p { font-size: 17px; }
+  .h-mcards { margin-top: 12px; } .h-min { padding: 0 16px 28px; } .h-min .h-drop svg text { font-size: 17px; } .h-min > p { font-size: 17px; }
 }
 
 /* ---- charts and words stay close together on a wide screen ---- */
@@ -392,16 +392,3 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-head ~ #card > :is(table, .scroll) { max-width: 1240px; }
 .h-head ~ .band > .sf { max-width: 1760px; }
 .h-ver, .h-cols { max-width: 1240px; }
-
-/* the bush jump: the helmet video beside our map from the same spot, then where that is */
-.h-look { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 28px; margin-top: 18px; } .h-cop .h-look .h-fig { margin: 0; } .h-cop .h-look + .h-two { margin-top: 34px; }
-.h-pic { position: relative; overflow: hidden; border-radius: 6px; background: #14100e; } .h-pic img { display: block; width: 100%; height: auto; }
-.h-look .h-pic { aspect-ratio: 1193 / 672; } .h-look .h-pic > :is(img, iframe, svg) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-.h-look .h-pic .x-onward { position: absolute; left: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--bg); } .h-look .x-onward svg { width: 18px; height: 18px; } .h-look .x-onward .q { display: none; } .h-look .x-onward path { fill: currentColor; }
-.h-marks { position: absolute; inset: 0; pointer-events: none; }
-.h-marks i { position: absolute; width: 20px; height: 20px; margin: -10px; box-sizing: border-box; border: 2.5px solid #ffa877; border-radius: 50%; box-shadow: 0 0 0 1.5px #14100e99; }
-.h-marks b { position: absolute; width: max-content; font: 700 15px/1.15 var(--face); color: #fff; text-shadow: 0 0 3px #14100e, 0 0 5px #14100e, 0 0 9px #14100e; }
-.h-marks .l { right: 23px; top: 0; } .h-marks .r { left: 23px; top: 0; } .h-marks .t { bottom: 22px; left: 50%; translate: -50% 0; }
-.h-where { max-width: min(1500px, 150vh); } .h-where .h-pic > div { position: relative; } .h-cop .h-where { margin-top: 34px; }
-@media (max-width: 900px) { .h-look { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .h-marks i { width: 14px; height: 14px; margin: -7px; border-width: 2px; } .h-marks b { font-size: 13.5px; } .h-marks .l { right: 16px; top: -2px; } .h-marks .r { left: 16px; top: -2px; } .h-marks .t { bottom: 15px; } .h-look .h-pic .x-onward { left: 10px; bottom: 10px; padding: 11px 13px; font-size: 15px; } .h-where .h-pic > div { position: relative; width: 140%; margin-left: -28%; } }

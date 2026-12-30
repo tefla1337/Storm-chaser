@@ -17,8 +17,5 @@ All from map 5845.53, 1984.92, 3,111.95 m up, looking at 5901, 2048, 3,106 m, 38
 The black skies of the first two were cut out. `map-flight.mp4`: `f012` to `f083` of `fly.js`, 20 a second (ffmpeg, x264, crf 29). Shoot it and `map-now.webp` again when the live map changes there.
 
 `step-N.webp` (shown where a browser has no 3D) are screenshots of the finished scene, one for each card that isn't a picture already.
-`copper/`: the bush jump further down that page (`pose.py`, where the helmet was; `bush.py`, the slice), on `fetch1.py copper 0 1120 1760 3320 3960 sierra.npy`.
-`lens.py` bends a picture of the live map to that camera's lens (`how-bush-eye.webp`). `how-bush-map.webp`: `maps/view.js 6b944386 copper 1920 1080 45 "bp=1420,3760,+25/1326.6,3794,+1/40"`, rows 215 to 975.
 The Cirque (`how-ground-a.webp`, `-b`): `view.js` of eed6e40d (PRE as in its header) and 6b944386, `altabird:Snowbird 1600 1048`, `2215,2850,3104/2100,2975,3124/44`, rows 240 down; the first one's black sky filled with the second's.
-The page plays the helmet video in YouTube's own player, on a tap.
 Videos belong to someone else: link to them, never copy a frame here.
