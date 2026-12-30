@@ -6007,3 +6007,52 @@ One in three because the hint as it is is right 4 nights in 10, and a hint costs
 **Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
 **Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
 Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 99. Are the odds of 6" and 12" we show for Colorado honest, and do odds learned from past storms beat them? (rules fixed Dec 30 2026, before any of these odds was set beside a report)
+**Why.** Every mountain in the app has boxes with the chance of 6", 12" and 18". They follow from the most likely and its range by one formula (`playbook/method.md` §4: "estimates from the shape, not calibrated odds"). At Alta and Jackson they were graded and ran short (§44, §46). In Colorado, where Aybars's bar for a drive *is* 6" on the report, nobody has. The range they come from was tested there on water at gauges, never on snow.
+French and Austrian teams turn an ensemble into honest odds of new snow by fitting past forecasts to what fell (Evin and others 2021, doi 10.5194/npg-28-467-2021; Stauffer and others 2018, doi 10.5194/ascmo-4-65-2018; both read as summaries). This tries a close and simpler relative. **Gate:** the odds, and the range behind them, on every Colorado card. Nothing goes live from here without Aybars's yes.
+
+**Seen before these rules.** Every winter here has been read for near relatives: §76 (the numbers' level by mountain: Steamboat and A-Basin high, Winter Park low), §86 (said at 6"+ for the next morning, 68% of 90 days were good), §87, §94 (6"+ and 12"+ calls right, for the same starts). The blind replay's odds ran 10 to 14 points short at 6" on 25 and 47 replays, resorts of three states together. No odds were ever set beside a Colorado report.
+
+**The calls.**
+- **A, storm totals.** 2 or 3 mornings, first due 3 to 8 out, winters 2020-21 to 2025-26, at Steamboat, Winter Park, Copper, A-Basin and Snowmass, most likely 3"+. The number is today's start (`m25`): 70% European, 30% American, Winter Park's east-wind mornings halved, in whole inches.
+- **B, the next morning.** §86's number the afternoon before (NBM and HRRR), most likely 2"+, winters 2022-23 to 2025-26. Three of these start half from the NBM that was replaced in May 2026 and two from it alone, so B says less about this winter.
+- **Today's odds:** §4's formula on the most likely and its range, rounded to 5% and held to 5 to 95% as shown. The range: the card "Ranges widen with distance" from 6"+ and 4 mornings out; under 6" its 6" shares; nearer, our own habit in the log of Dec 15 to 30 (0.43 to 1.83 times at 3 mornings, the 9 rows of 6"+; 0.6 to 1.5 for the next morning, 5 rows, all of Dec 15, so thin). A low end of 0, where the app shows no odds, is read as half an inch.
+- **Learned odds:** extended logistic regression (Wilks 2009, Meteorological Applications): one curve for the chance of passing any line, from the root of the most likely, the root of the line, days ahead and the mountain. In B the mountain is left out, since its level there would be the old NBM's. Each winter's odds come from the other winters only, and are rounded and held the same way.
+- *The disagreement* of the members (A) or of NBM and HRRR (B) is a second version: the Austrian point is that a wide ensemble should mean wider odds.
+
+**1. Are today's odds honest?** At each line (A: 6" and 12"; B: 6" and 10", Aybars's Steamboat bar): how often it came less the chance said. **Too low / Too high:** 5 points or more, the 95% range clear of 0, and 4 of 6 winters (B: 3 of 4) that way. **Honest:** the whole range within 5 points. Else **Not settled**. Read twice, on every call and on those said above 5%, since many calls sit at that floor and would hide a fault: a fault in either counts, and "Honest" takes both.
+
+**2. Are the learned odds better?** By the odds score (the squared gap between said and came, both lines averaged):
+
+| Mark | |
+|---|---|
+| The odds score | better, the whole range (ten-day blocks redrawn inside each winter, 2,000 times) |
+| Size | 1% or more, §94's figure |
+| Winters | better in 4 of 6 (B: 3 of 4) |
+| Said and came | at neither line more than 2 points further off than today's |
+| Calls of 6"+ | no worse on those alone |
+
+All five: **Use the learned odds**, put to Aybars on a card with a copy of the page. Only the first fails: **A lean**, told as one, Aybars's choice. Anything else: **Today's odds stay**. The disagreement *adds* by the same marks against the plain learned odds; if it does, that version is judged against today's by all five marks, and is offered in place of the plain one only with the word it earns there.
+
+**What would go live** is one curve for every line, 18" and 24" too, so a higher line can never be likelier; those two are printed beside, ungraded, since 18" is rare here. Only for the kinds of call graded: storm totals of 2 or 3 mornings first due 3 to 8 out if A passes, the next morning if B does. Any other call, and Highlands, keeps today's odds. If the odds change and the range doesn't, the boxes come from the curve and the bar from the card, and the page Aybars is shown has both.
+
+**3. The range** on calls of 6"+ (A: first due 4 to 8 out). §44's words for its top (10% over is right). The learned range (the version question 2 offers, else the plain one) replaces it only if its score (§44's) is 3% better, whole range, in as many winters as above, with at most 15% of reports past either end. If today's top reads "Too high", the range is wider than it needs to be: said to Aybars as a lead, since he wants narrower ones, with its own rules before any change.
+
+**Beside, no reading:** by size, days ahead and mountain; how often each stated chance came; the plain share of members past each line, which is what most apps show.
+
+**What it can see** (`tries`, 60 sets of invented reports drawn from today's own range, luck shared by ten-day blocks):
+
+| The truth | A: Use / A lean | A: odds of 6", of 12" read | B: Use / A lean | B: odds of 6", of 10" read |
+|---|---|---|---|---|
+| Today's odds are right | 0 / 0% | a fault 5%, 7% | 0 / 0% | a fault 3%, 15% |
+| Snow a tenth over our number | 0 / 3% | Too low 20%, 13% | 0 / 15% | Too low 65%, 40% |
+| A fifth over | 0 / 33% | Too low 77%, 75% | 18 / 22% | Too low 100%, 90% |
+| A fifth under | 27 / 53% | Too high 97%, 98% | 50 / 37% | Too high 100%, 100% |
+
+So question 1 sees a fault of a fifth and mostly misses a tenth. "Honest" hardly ever comes up (5% at most), so "Not settled" is what honest odds will read. Question 2 rarely gets past a lean. The range mark passed in 10% of sets at most, so "stays" there says little.
+The formula asks for 6.0" where a report of 6" may be 5.5" rounded up. In these sets reports are cut down to whole inches, so that isn't counted as a fault; if the real ones are rounded, it is one (the first draft's sets rounded, and "Too low" then came up in 8 to 62% of honest worlds, mostly the next morning).
+**Weak spots.** The computed start and a rebuilt range, not our calls, which move for NBM, NWS and judgment. Six winters read many times. This fall's chart levels for all of them. The five mountains share storms, and one storm is counted for each run and window that reached it; the blocks allow for that. Reports are the resorts' own, Steamboat's at mid-mountain where we forecast the summit, so its odds may read too high here and be right on top.
+Code: `research/colorado_odds.py` (`counts` and `tries` see only whether a report exists; `read` refuses without `--reviewed`). Tests: `pipeline/test_colorado_odds.py`.
+**Review (Dec 30, a different model, before any amount was read):** no leak; it worked out the starts of 400 totals, two calls' ranges and odds, and a winter's learned odds with its own code and they matched. Mended on its word: calls at the 5% floor hid faults above it, so each line is read twice; the disagreement version now has to pass against today's odds too; what would go live, and which range is judged, is spelled out; the range mark had been said never to pass. Not mended: an east-wind morning at Winter Park under 1" isn't halved (2 of 5,164 totals).
+**Done Dec 30:** read once at d79bafa. Both kinds of call: USE THE LEARNED ODDS, and the learned range; the disagreement does not add (`research/backtest.md`, "Are Colorado's odds of 6" and 12" honest"). **After it, outside these rules:** the learned range alone, with §4's formula making the odds from it, does as well as the learned odds, so that is what is put to Aybars (same page).
