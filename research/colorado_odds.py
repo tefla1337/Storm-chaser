@@ -200,6 +200,13 @@ def honest(p, y, c, dr, m=None):
     return "Honest" if -OFF <= r[0] and r[1] <= OFF else "Not settled", g, r
 
 
+def said_right(p, y, c, dr):
+    """Question 1's word for a line: read on every call and on those said above 5%, since the many at the floor would hide a fault. A fault in either counts; "Honest" takes both."""
+    a, b = honest(p, y, c, dr)[0], honest(p, y, c, dr, p > .051)[0]
+    off = [w for w in (b, a) if w.startswith("Too")]
+    return off[0] if off else "Honest" if a == b == "Honest" else "Not settled"
+
+
 def judge(new, old, c, lines, dr, least=GAIN):
     """Which marks fail, and the figures."""
     y = came(c, lines)
@@ -274,11 +281,11 @@ def counts(data, private):
 
 
 def invent(c, kind, rng, block, level=1., width=1., apart=.6):
-    """Reports drawn from today's own range: its most likely times level, its width times width. The luck is shared by a ten-day block (apart of its variance) and the rest is each call's own."""
+    """Reports drawn from today's own range: its most likely times level, its width times width. The luck is shared by a ten-day block (apart of its variance) and the rest is each call's own. Cut down to whole inches, so that the chance of 6" is the formula's own."""
     _, e = todays(c, LINES[kind])
     z = np.sqrt(apart) * rng.normal(size=block.max() + 1)[block] + np.sqrt(1 - apart) * rng.normal(size=len(block))
     side = np.where(z > 0, np.log(e[:, 1] / c.ml), np.log(c.ml / np.maximum(e[:, 0], .5))) / bs.Z90
-    return whole(c.ml * level * np.exp(z * width * side))
+    return np.floor(c.ml * level * np.exp(z * width * side))
 
 
 WORLDS = {"today's odds are right": (1., 1.), "snow a tenth over our number": (1.1, 1.), "snow a fifth over": (1.2, 1.), "a fifth under": (.8, 1.), "real ranges three quarters as wide": (1., .75), "real ranges a quarter wider": (1., 1.25)}
@@ -291,7 +298,7 @@ def world(args):
     y = came(c, LINES[kind])
     p, e = learned(c, LINES[kind], kind)
     f = judge_range(e, was, c, dr, carded(c, kind))[0]
-    return word(judge(p, old, c, LINES[kind], dr)[0]), honest(old[:, 0], y[:, 0], c, dr)[0], "range changes" if not f else "range stays"
+    return word(judge(p, old, c, LINES[kind], dr)[0]), said_right(old[:, 0], y[:, 0], c, dr), said_right(old[:, 1], y[:, 1], c, dr), "range changes" if not f else "range stays"
 
 
 def tries(data, private, n=60):
@@ -301,7 +308,7 @@ def tries(data, private, n=60):
             dr = redraws(c, 300)
             for name, setting in WORLDS.items():
                 got = list(ex.map(world, [(c, kind, dr, setting, k) for k in range(n)]))
-                print(f"{kind}, {name}: " + "; ".join(", ".join(f"{w} {v / n:.0%}" for w, v in collections.Counter(x[i] for x in got).most_common()) for i in range(3)), flush=True)
+                print(f"{kind}, {name}: " + "; ".join(", ".join(f"{w} {v / n:.0%}" for w, v in collections.Counter(x[i] for x in got).most_common()) for i in range(4)), flush=True)
 
 
 pc = lambda x: f"{100 * x:.0f}%"  # noqa: E731
@@ -314,12 +321,16 @@ def section(c, kind):
     y, (old, e0), (new, e1), (more, e2) = came(c, lines), todays(c, lines), learned(c, lines, kind), learned(c, lines, kind, True)
     every = np.ones(len(c.y), bool)
     fails, v = judge(new, old, c, lines, dr)
-    L = [f"## {NAMES[kind]}", "", f"{len(c.y)} calls in {dr.times.shape[1]} ten-day blocks.", "", "**Today's odds:** " + "; ".join(f'{t:g}"+ {honest(old[:, i], y[:, i], c, dr)[0]}' for i, t in enumerate(lines)) + f". **Learned odds: {word(fails)}**" + (f" (failed: {', '.join(fails)})" if fails else "") + f", odds score better by {span(v['gain'], v['range'])}; by winter " + ", ".join(f"{w}-{(w + 1) % 100:02d} {100 * x:+.1f}%" for w, x in v["winters"].items()) + "."]
+    L = [f"## {NAMES[kind]}", "", f"{len(c.y)} calls in {dr.times.shape[1]} ten-day blocks.", "", "**Today's odds:** " + "; ".join(f'{t:g}"+ {said_right(old[:, i], y[:, i], c, dr)}' for i, t in enumerate(lines)) + f". **Learned odds: {word(fails)}**" + (f" (failed: {', '.join(fails)})" if fails else "") + f", odds score better by {span(v['gain'], v['range'])}; by winter " + ", ".join(f"{w}-{(w + 1) % 100:02d} {100 * x:+.1f}%" for w, x in v["winters"].items()) + "."]
     f2, v2 = judge(more, new, c, lines, dr, GAIN_MORE)
-    L += ["", f"The {'members' if kind == 'A' else 'two models'}' disagreement on top: **{'adds' if not f2 else 'does not add'}**" + (f" (failed: {', '.join(f2)})" if f2 else "") + f", {span(v2['gain'], v2['range'])} over the learned odds, {span(*gain(more, old, y, dr))} over today's."]
+    L += ["", f"The {'members' if kind == 'A' else 'two models'}' disagreement on top: **{'adds' if not f2 else 'does not add'}**" + (f" (failed: {', '.join(f2)})" if f2 else "") + f", {span(v2['gain'], v2['range'])} over the learned odds, {span(*gain(more, old, y, dr))} over today's. By all five marks against today's: {word(judge(more, old, c, lines, dr)[0])}."]
     if kind == "A":
         raw = np.clip(whole(c.share * 20) / 20, .05, .95)
         L += [f"The plain share of members, for scale: {span(*gain(raw, old, y, dr))} against today's odds, " + ", ".join(f'{t:g}"+ said {pc(raw[:, i].mean())}, came {pc(y[:, i].mean())}' for i, t in enumerate(lines)) + "."]
+        far_ = (18., 24.)
+        a, b, d = todays(c, far_)[0], learned(c, far_, kind)[0], came(c, far_)
+        L += ["", "The lines not graded: " + "; ".join(f'{t:g}"+ today\'s {pc(a[:, i].mean())}, learned {pc(b[:, i].mean())}, came {pc(d[:, i].mean())}, on most likely 12"+ {pc(a[c.ml >= 12, i].mean())}, {pc(b[c.ml >= 12, i].mean())}, {pc(d[c.ml >= 12, i].mean())}' for i, t in enumerate(far_)) + "."]
+    L += ["", "Said above 5%, came less said: " + "; ".join(f'{t:g}"+ today\'s {pts(*honest(old[:, i], y[:, i], c, dr, old[:, i] > .051)[1:])}, learned {pts(*honest(new[:, i], y[:, i], c, dr, new[:, i] > .051)[1:])}' for i, t in enumerate(lines)) + "."]
     L += ["", "| Calls | " + " | ".join(f'{t:g}"+: today\'s / learned / came | Came less today\'s, points | Came less learned' for t in lines) + " | Odds score, learned better by | Calls / blocks |", "|---|" + "---|" * (3 * len(lines) + 2)]
     for name, m in {"All": every, **groups(c, kind)}.items():
         if m.sum() >= 30:
@@ -328,7 +339,7 @@ def section(c, kind):
         L += ["", f"When we say it, {name} odds: how often it came (calls)", "", "| Line | 5 to 15% | 20 to 35% | 40 to 60% | 65 to 80% | 85 to 95% |", "|---|---|---|---|---|---|"]
         L += [f'| {t:g}"+ | ' + " | ".join(f"{pc(y[q, i].mean())} ({q.sum()})" if (q := (p[:, i] > a - .01) & (p[:, i] < b + .01)).sum() >= 20 else "–" for a, b in ((.05, .15), (.2, .35), (.4, .6), (.65, .8), (.85, .95))) + " |" for i, t in enumerate(lines)]
     sets = {'most likely 6"+' + (", first due 4 to 8 out (the card)" if kind == "A" else ""): carded(c, kind), 'under 6"' + (" or first due 3 out (habit)" if kind == "A" else " (habit)"): ~carded(c, kind)}
-    f3, g3, r3 = judge_range(e1, e0, c, dr, carded(c, kind))
+    f3, g3, r3 = judge_range(e1 if f2 else e2, e0, c, dr, carded(c, kind))
     L += ["", f"**The range, most likely 6\"+: {'use the learned range' if not f3 else 'the range stays'}**" + (f" (failed: {', '.join(f3)})" if f3 else "") + f", score better by {span(g3, r3)}."]
     L += ["", "| Range | Over the top (10% is right) | Under the bottom | Average range | Score, lower is better | Calls / blocks |", "|---|---|---|---|---|---|"]
     for name, m in sets.items():
