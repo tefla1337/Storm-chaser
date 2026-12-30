@@ -472,7 +472,7 @@ its own terrain there differs by up to 233 m and is printed).
 | R-SNOWBIRD | 2,999 (about 9,840 ft, unconfirmed) | 0, 0 | 0.9 | 3,044 | same |
 | R-JACKSON | 2,920 (Rendezvous Bowl, 9,580 ft) | 0, -1 | 3.3 | 2,891 | 2,719 |
 | R-TARGHEE | 2,682 (Chief Joseph, 8,800 ft) | -1, 1 | 2.7 | 2,653 | 2,513 |
-| R-STEAMBOAT | 3,225 (summit stake, about 10,580 ft) | 0, 1 | 3.9 | 3,043 | 2,974 |
+| R-STEAMBOAT | 3,165 (summit stake, 10,384 ft; 3,225 until Dec 29 2026, same cell) | 0, 1 | 3.9 | 3,043 | 2,974 |
 | R-SNOWMASS-PLUME | 3,234 (stake, 10,610 ft) | 0, 0 | 0.04 | 3,290 | same |
 | R-WINTERPARK | 3,149 (point) | -1, 0 | 2.0 | 3,196 | 2,934 |
 | R-ABASIN | 3,696 (point) | 0, 1 | 2.0 | 3,718 | 3,431 |
@@ -2110,7 +2110,7 @@ swapping the models swaps the labels, a missing day drops for both. (2) It first
 One PR, one builder and one reviewer on different models.
 
 ## 19. Why does Steamboat's summit get more than we call? (causes, reading sheet and tests fixed Dec 24 2026, before the Dec 22 and 23 reports were read here; revised the same day after review)
-**Why (Aybars: a definite priority).** At the summit stake (site STORM, about 10,580 ft) we called 5" and 9" fell (Dec 16), and 8" and 19" fell (Dec 15 to 17 together). On Dec 12, logged as history, 13" fell on a
+**Why (Aybars: a definite priority).** At the summit stake (site STORM, 10,384 ft) we called 5" and 9" fell (Dec 16), and 8" and 19" fell (Dec 15 to 17 together). On Dec 12, logged as history, 13" fell on a
 call of 5 to 9". **Gate:** whether a Steamboat summit number should sit further above NBM, and for what reason. Next use: the next Steamboat call.
 
 **This is 3 or 4 storms, all but the last picked because they beat the call. The sheet describes them. It can't find a cause.**
@@ -2998,7 +2998,7 @@ That was water at gauges, two of them well off the resort, and never inches of s
 **The reports.** The resort's own morning number (private file, estimated mornings out, both sides then blank), counted from 5 am to 5 am MST.
 - Copper's 5 am clock is stated but unconfirmed, Winter Park's isn't stated, and that a date means the morning of the report was checked only at Alta. **So dates come first:** in both winters the run's next-morning snow must match the report best on its own date, not a day either side. A resort that fails is not read.
   This catches a date that is off by a day, not a clock that is off by hours: in the reviewer's trial a report clock 6 h off passed 9 times in 10, one 12 h off about 1 in 4 to 1 in 2. Over a winter's total a few hours matter little.
-- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,580 ft), which usually gets more. So "reads low" there is a floor, and anything else, "reads high" included, is "not settled" for that row.
+- **Steamboat's number is its mid-mountain headline** (about 9,080 ft); the map's row is for the summit stake (10,384 ft), which usually gets more. So "reads low" there is a floor, and anything else, "reads high" included, is "not settled" for that row.
 - **Which mornings are missing matters.** If big ones go missing more often, R comes out too low; small ones, too high (the reviewer's trial: 0.84 to 0.88 and 1.02 to 1.07 where it should be 1). `counts` prints the share without a report by the map's own snow that morning. Where the 3"+ share differs from the under-1" share by 15 points or more in the same direction in both winters, the reading says which way R leans. It changes no label.
 
 **What is compared.** Morning k is the 24 h ending 5 am MST, k days after the run's date. **R = reported inches over the map's inches,** both only on mornings with a report. Over 1, the map reads low.
