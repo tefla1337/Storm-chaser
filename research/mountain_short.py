@@ -3,12 +3,12 @@
 
 Usage:
     mountain_short.py pull DIR [hrrr|nbm]      past 12z runs at the gauges -> DIR/short/<model>-<date>.npz (skips runs already there)
-    mountain_short.py choose DIR               HRRR's box and the four weights, on the choosing winters only -> prints; set BOX and WEIGHTS by hand
+    mountain_short.py choose DIR               each model's box and the four weights, on the choosing winters only -> prints; set BOX and WEIGHTS by hand
     mountain_short.py score DIR --reviewed     the one scoring run -> DIR/short-numbers.npz and DIR/short-result.md
     mountain_short.py report DIR               the tables again from the saved numbers
 
 Needs numpy, pandas, scipy; pull also xarray, zarr, icechunk (HRRR) and eccodes (NBM). No key. Nothing here touches a live forecast.
-A run's file: water, inches in the five 6-hour blocks ending at hours 24, 30, 36, 42 and 48 of the 12z run. hrrr [gauge, box, block]; nbm [gauge, block].
+A run's file: water, inches in the five 6-hour blocks ending at hours 24, 30, 36, 42 and 48 of the 12z run. [gauge, box, block].
 """
 import datetime as dt
 import itertools
@@ -28,7 +28,7 @@ import mountain_model as mm  # noqa: E402
 
 BLOCKS = (24, 30, 36, 42, 48)                                  # hours of the 12z run each 6-hour block ends at
 SHARE = np.array([4, 6, 6, 6, 2]) / 6                          # the part of each inside the gauge's day 1, 08z to 08z: hours 20 to 44
-BOXES = (1, 3, 9)                                              # HRRR cells a side around the gauge: 3, 9 and 27 km
+BOXES = (1, 3, 9)                                              # cells a side around the gauge: 3, 9 and 27 km in HRRR, 2.5, 7.5 and 22.5 in NBM
 FIRST = {"hrrr": dt.date(2020, 12, 2), "nbm": dt.date(2020, 10, 31)}       # HRRR version 4 went live at 12z Dec 2 2020
 NBM = "https://noaa-nbm-grib2-pds.s3.amazonaws.com"
 MM_IN = 25.4
@@ -91,7 +91,7 @@ def nbm_grid(st):
     lat, lon = (eccodes.codes_get_array(h, k).reshape(n) for k in ("latitudes", "longitudes"))
     eccodes.codes_release(h)
     r, c = nearest(st, lat, lon)
-    return n, r * n[1] + c, lat[r, c]
+    return n, r, c
 
 
 def rows_straight(v):
@@ -103,7 +103,7 @@ def rows_straight(v):
 
 def nbm(day, at):
     import eccodes
-    shape, i, lat = at
+    shape, r, c = at
     out = []
     for e in BLOCKS:
         h = nbm_field(day, e)
@@ -112,10 +112,11 @@ def nbm(day, at):
         eccodes.codes_set(h, "missingValue", -1)
         if eccodes.codes_get(h, "scanningMode") != 80:
             raise ValueError(f"another row order: {day} f{e}")
-        v = rows_straight(eccodes.codes_get_array(h, "values").reshape(shape)).ravel()[i]
+        v = rows_straight(eccodes.codes_get_array(h, "values").reshape(shape))
         eccodes.codes_release(h)
-        out.append(np.where(v < 0, np.nan, v) / MM_IN)
-    return np.stack(out, 1)
+        v = np.where(v < 0, np.nan, v)[None] / MM_IN
+        out.append(np.stack([boxed(v, r, c, k)[0] for k in BOXES]))
+    return np.stack(out).transpose(2, 1, 0)
 
 
 def pull(root, model):
@@ -160,7 +161,7 @@ def pull(root, model):
 
 
 # ---------- the numbers ----------
-BOX = None                                                     # HRRR's cells a side, from `choose`
+BOX = None                                                     # {model: cells a side}, from `choose`
 WEIGHTS = None                                                 # the four's weights in SOURCES' order, from `choose`
 SOURCES = ("nbm", "hrrr", "ensembles", "graphcast")
 BARS = ("nbm, as it is", "nbm", "nbm, trimmed")
@@ -179,25 +180,28 @@ def cut_to(t, k):
 
 
 def waters(root, t):
-    """{source: [row, gauge]} raw water; hrrr as [box, row, gauge]. Blank where a run is missing."""
-    h, n = np.full((len(BOXES), *t.y.shape), np.nan, "float32"), np.full(t.y.shape, np.nan, "float32")
+    """{source: [row, gauge]} raw water; hrrr and nbm as [box, row, gauge]. Blank where a run is missing; stops if a winter lacks over 5% of its runs."""
+    out = {m: np.full((len(BOXES), *t.y.shape), np.nan, "float32") for m in ("hrrr", "nbm")}
     for r, d in enumerate(t.day):
         run = dt.date.fromordinal(int(d) - 1)
-        for model in ("hrrr", "nbm"):
+        for model, v in out.items():
             f = root / f"short/{model}-{run}.npz"
             if f.exists():
-                v = np.load(f)["water"] @ SHARE.astype("float32")
-                if model == "hrrr":
-                    h[:, r] = v.T
-                else:
-                    n[r] = v
-    return {"hrrr": h, "nbm": n, "graphcast": ma.water(root, "graphcast", t, 1, 1)[0]}
+                v[:, r] = (np.load(f)["water"] @ SHARE.astype("float32")).T
+    out["graphcast"] = ma.water(root, "graphcast", t, 1, 1)[0]
+    for model, v in out.items():
+        got = {int(s): float(np.isfinite(v[..., t.season == s, :]).any(-1).reshape(-1, (t.season == s).sum())[0].mean()) for s in np.unique(t.season)}
+        print(model, "share of days with a run, by winter:", {s: round(q, 3) for s, q in got.items()}, flush=True)
+        if min((q for s, q in got.items() if s in mf.SCORE), default=1) < .95:
+            sys.exit(f"too many {model} runs are missing")
+    return out
 
 
 def right(t, w, box, seasons, target):
+    # box: {model: index in BOXES}
     """{source: [row of `target`, gauge]} each times its factor, learned from `seasons` less the target."""
     s, rows = [q for q in seasons if q != target], t.season == target
-    h, n = w["hrrr"][box], w["nbm"]
+    h, n = w["hrrr"][box["hrrr"]], w["nbm"][box["nbm"]]
     both = np.isfinite(h) & np.isfinite(n)                     # HRRR's and NBM's factors from the same days
     return {"nbm": n[rows] * ma.factor_of(t, np.where(both, n, np.nan), s), "hrrr": h[rows] * ma.factor_of(t, np.where(both, h, np.nan), s),
             "ensembles": ma.ours(t, t.totals(), s, rows), "graphcast": w["graphcast"][rows] * ma.factor_of(t, w["graphcast"], [q for q in s if q in ma.AI])}
@@ -212,11 +216,13 @@ def blend(r, weights):
 
 
 def picking(t, w):
-    """([(squared miss, box)], [(squared miss, weights)]) on the choosing winters; t and w hold no others. The weights with the best box."""
-    usual, boxes = np.nanmean(t.y, 0), []
+    """({model: [(squared miss, box)]}, [(squared miss, weights)]) on the choosing winters; t and w hold no others. Each model's box is the one where that model alone, corrected, misses least; the weights use those."""
+    usual, boxes = np.nanmean(t.y, 0), {"hrrr": [], "nbm": []}
     for b in range(len(BOXES)):
-        boxes.append((float(np.mean([mf.squared(t, s, right(t, w, b, mf.CHOOSE, s)["hrrr"], usual) for s in mf.CHOOSE])), BOXES[b]))
-    box = BOXES.index(min(boxes)[1])
+        r = {s: right(t, w, {"hrrr": b, "nbm": b}, mf.CHOOSE, s) for s in mf.CHOOSE}
+        for m, v in boxes.items():
+            v.append((float(np.mean([mf.squared(t, s, r[s][m], usual) for s in mf.CHOOSE])), BOXES[b]))
+    box = {m: BOXES.index(min(v)[1]) for m, v in boxes.items()}
     sums = []
     for s in FOUR:                                             # the squared miss of any mix from ten sums a gauge
         r, y = right(t, w, box, mf.CHOOSE, s), t.y[t.season == s]
@@ -226,7 +232,7 @@ def picking(t, w):
         with np.errstate(invalid="ignore", divide="ignore"):
             sums.append(np.nanmean(np.einsum("arg,brg->abg", e, e) / k.sum(0), 2))
     m = np.mean(sums, 0)
-    return sorted(boxes), sorted((float(np.array(q) @ m @ np.array(q)), q) for q in mixes())
+    return {m: sorted(v) for m, v in boxes.items()}, sorted((float(np.array(q) @ m @ np.array(q)), q) for q in mixes())
 
 
 def one_winter(t, w, target, box, weights):
@@ -236,10 +242,10 @@ def one_winter(t, w, target, box, weights):
     t = cut_to(t, keep)
     t.y = np.where((t.season == target)[:, None], np.nan, t.y)            # the target's gauges are blanked here
     t.whole &= np.isfinite(t.y)
-    b, rows = BOXES.index(box), t.season == target
+    b, rows = {m: BOXES.index(v) for m, v in box.items()}, t.season == target
     seasons = [int(s) for s in np.unique(t.season) if s < target]
     r = right(t, w, b, seasons, target)
-    raw = {"nbm": w["nbm"][rows], "hrrr": w["hrrr"][b][rows], "ensembles": t.f[rows].mean(2), "graphcast": w["graphcast"][rows]}
+    raw = {"nbm": w["nbm"][b["nbm"]][rows], "hrrr": w["hrrr"][b["hrrr"]][rows], "ensembles": t.f[rows].mean(2), "graphcast": w["graphcast"][rows]}
     out = {**r, **{f"{k}, as it is": v for k, v in raw.items()}}
     out["nbm, trimmed"] = ma.bent(r["nbm"], ma.curve(t, {s: right(t, w, b, seasons, s)["nbm"] for s in seasons}))
     out["pair"], out["pair, as it is"] = (r["nbm"] + r["hrrr"]) / 2, (raw["nbm"] + raw["hrrr"]) / 2
@@ -270,7 +276,7 @@ def report(root):
         return mf.Score(t.y[rows], t.whole[rows], t.day[rows], t.season[rows], usual, big, n, keep)
     rows, n = np.isin(t.season, mf.SCORE), {k: z[k] for k in z.files if "|" not in k}
     al, by = sc(rows, n, every), sc(rows, n, near)
-    out = ["Ranges are 99%. One window: the gauge's day after the run's date, 12z HRRR and NBM.", "", f"HRRR's box {BOX} x {BOX} cells; the four's weights " + ", ".join(f"{k} {q:.1f}" for k, q in zip(SOURCES, WEIGHTS)) + ".", "",
+    out = ["Ranges are 99%. One window: the gauge's day after the run's date, 12z HRRR and NBM.", "", f"Cells a side: {BOX}; the four's weights " + ", ".join(f"{k} {q:.1f}" for k, q in zip(SOURCES, WEIGHTS)) + ".", "",
            "| Where | Method | Reading | Best bar | Average miss smaller by | Squared miss smaller by | Winters ahead | Total over gauges | Big caught, method / bar (difference) | Size on big days, method / bar |", "|" + "---|" * 10]
     spots = [("All", every, al), ("Our mountains", near, by)] + [(name, (st.code == c).values, None) for c, name in mf.GAUGES.items()] + [(s, (st.state == s).values, None) for s in sorted(set(st.state))]
     for name, keep, s in spots:
@@ -310,7 +316,8 @@ if __name__ == "__main__":
         keep = np.isin(table.season, mf.CHOOSE)
         got = {k: v[..., keep, :] for k, v in waters(where, table).items()}
         boxes, sets = picking(cut_to(table, keep), got)
-        print("HRRR's box:", [(b, round(m, 4)) for m, b in boxes])
+        for m, v in boxes.items():
+            print(m, "cells a side:", [(b, round(q, 4)) for q, b in v])
         print("weights", SOURCES)
         for m, q in sets[:12] + [x for x in sets if x[1] in ((1, 0, 0, 0), (.5, .5, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))]:
             print(f"{m:.4f}", q)
