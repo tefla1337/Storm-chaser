@@ -21,6 +21,9 @@ together; untested per gauge). That was NBM v4: since v5.0 (May 2026) its water 
 - RRFS and HRRR are good inside about 24 h and much less reliable beyond it; HRRR is the better of the two
   on total water, RRFS on the rain/snow line. `[expert: Seth Linden, 2026-12-15]` `[prior]` (Aybars weighs
   this moderately to heavily; day 1 against day 2 and the water comparison are tests in `research/PLAN.md` §6)
+  The rain/snow half was tried and didn't show: the night before, both were right in 94% of rain or snow hours at western airports, can't tell
+  `[backtest: 531 disagreements in 24 blocks, 88 runs, research/backtest.md "Does RRFS place the rain/snow line"]`. As a description, RRFS's freezing
+  level was nearer the balloons, by 48 ft the night before (659 balloons) and 151 ft two days out (662).
   HRRR's morning-before snow was closer than its two-mornings-before snow at Arapahoe Basin, Copper, the Colorado
   pool and Jackson's headline, all days; not established on 3"+ days or at the Collins stake; the edge may partly
   be day 1 saying less. `[backtest: 163–189 non-tied blocks a series, 2025–26 agrees,

@@ -555,7 +555,7 @@ stake: said 6"+ at day 1, 86% reached 6" (n=102) against 90% (n=108).
 - **`playbook/model-trust.md`, "Inside 60 hours", Seth Linden's two claims.** "Good inside about 24 h and much less reliable
   beyond": direction supported for HRRR at the Colorado resorts and Jackson's headline (all days), not shown on 3"+ days, not established
   at the Collins stake, and the size is small; RRFS untested. "HRRR the better on total water, RRFS on the rain/snow line": not
-  testable (32 days of a retrospective; a water total says nothing about the rain/snow line). Not "holds".
+  testable (32 days of a retrospective; a water total says nothing about the rain/snow line). Not "holds". (The rain/snow line has had its own test since: "Does RRFS place the rain/snow line better than HRRR?")
 
 ### Proposals (nothing edited)
 1. **`model-trust.md`, "Inside 60 hours": keep `[expert]` `[prior]`; add one "Against" clause and one backtest tag, if Aybars
@@ -6306,6 +6306,43 @@ So a surprise is both more water than HRRR had and fluffier snow, and most of th
 **Sunday, Jan 3 2027.** Going up, C-470 by 5:30 has been slow on 3% of Sundays and by 6 on 9%. With 0.5" or more forecast it was slow on 2 of 9 at 5:30 and 4 of 10 at 6, so a snowy Sunday gives no promise at any hour (the reviewer's count). Coming home, past Silverthorne at 2:30 pm: slow on 67% of all Sundays; the last Sundays of the holidays took 104 to 183 minutes from 2 to 5 pm in 2025 and 49 to 59 in 2026. With the kind of day and snow in it, the chance is 31% with little snow and 45% with 2" or more, a description, since those didn't pass. After 7 pm it is 20% or less either way.
 
 **Limits:** `PLAN.md` §88, "Weak spots". Eight or nine of each holiday Saturday and Sunday and each long-weekend day, 33 holiday weekdays. "Clear" coming home missed by 12 half hours of 1,508, and "likely slow" going up could be anywhere from 56 to 73%, so neither verdict is a wide one. Two days in February 2023 are missing from the record. The minutes are the road at one moment, not one car's trip. **Order:** rules and code committed and reviewed by a different model before the reading (0b771b8 and the next commit). Code: `research/i70_delay.py`; the times and forecasts are in project files, `i70-crowds/`.
+
+## Does RRFS place the rain/snow line better than HRRR? (PLAN §92; Dec 29 2026)
+**What it changes for Aybars: nothing today. The evening before a storm we can't tell RRFS from HRRR on rain or snow at western airports: each was right in 94% of hours, this fall and in early 2024. Seth Linden's "RRFS on the rain/snow line" didn't show up there.** Which one comes out ahead turns on how far under the freezing level snow is taken to start (below). RRFS did put the freezing level itself a little nearer the balloons: about 50 ft the night before, about 150 ft two days out this fall.
+Rules and scorer were fixed and reviewed before anything was read (commit 24ac8fd of its pull request; one more weak spot written down after it). Full tables: `research-data` `rain-line/result.md`.
+
+**The verdict (finding, under §92's reading rules): *Can't tell.*** 88 evening runs this fall (Oct 1 to Dec 27), RRFS's share of the hours when the two disagreed, 50% being even:
+
+| The night before | Hours with rain or snow | HRRR right | RRFS right | Hours they disagree (3-day blocks) | RRFS's share | 95% range |
+|---|---|---|---|---|---|---|
+| **This fall (the one that counts)** | 21,041 | 94% | 94% | 531 (24) | **49%** | 39 to 60% |
+| This fall, away from the Pacific states | 9,718 | 91% | 91% | 376 (23) | 45% | 36 to 57% |
+| This fall, Utah, Wyoming and Colorado | 5,020 | 92% | 92% | 170 (22) | 42% | 33 to 53% |
+| Early 2024, an older RRFS (30 runs) | 13,365 | 94% | 94% | 444 (11) | 50% | 42 to 59% |
+
+**How big a gap could still be hiding (description).** Small. They disagree in 1 hour of 40. Even at the top of its range, 60%, RRFS would be right in about half an hour more out of every 100.
+
+**It leans on where snow is said to start (description).** The rules put the snow level 650 ft under the freezing level. With none, RRFS's share is 30% (21 to 43); with 1,300 ft, 56% (49 to 63). That is what a model that runs a little lower does, and HRRR does: 145 ft under the balloons this fall, RRFS 37 ft under. So neither line is a verdict on skill.
+
+**Freezing level against balloons, when something was falling nearby (description; no verdict of its own).**
+
+| | Balloons | HRRR's average miss | RRFS's | RRFS closer by | 95% range |
+|---|---|---|---|---|---|
+| This fall, hours 12 and 24 | 659 | 494 ft | 447 ft | 48 ft | 17 to 80 |
+| This fall, Utah, Wyoming and Colorado | 103 | 431 | 408 | 23 | -31 to 83 |
+| Early 2024, hours 12 and 24 | 368 | 448 | 389 | 59 | 6 to 114 |
+| **This fall, hours 36 and 48** | 662 | 689 | 538 | **151** | 94 to 213 |
+| Early 2024, hours 36 and 48 | 368 | 594 | 508 | 86 | 12 to 158 |
+
+So there may be something in what Seth says, on the height and mostly two days out, where HRRR ran 280 to 290 ft low. It didn't turn into more hours called right: two days out RRFS's share was 46% this fall (37 to 55) and 59% in early 2024 (46 to 72).
+
+**The model's own rain or snow flag (description):** also even. RRFS's share 54% this fall (46 to 62; 197 disagreements in the 8,630 hours, of 21,041, when both flagged one or the other), 47% in early 2024 (36 to 57; 129 in 8,612).
+
+**Both miss the same way (description).** Of 4,385 snow hours this fall, HRRR's line said rain in 1,033 and RRFS's in 1,104; of 16,656 rain hours they said snow in 165 and 109. So snow often reached airports lower than 650 ft under either model's freezing level. A line 1,300 ft under was right a little more often for both (95%).
+
+**Limits.** §92, "Weak spots". Airports, not mountains: nothing here is Alta's base or mid-mountain. No Denver balloon in either stretch and none from Tucson this fall, so 17 of the 19 sites this fall. RRFS's first 2024 run (Jan 9) couldn't be read. Its ensemble, which the updates read, wasn't tested.
+
+**What Claude proposes.** No reason here to favor either for tomorrow's rain/snow line. Two days out RRFS's freezing level was nearer the balloons in both stretches, which is worth knowing when the two differ; it is a description, not a rule. At Salt Lake the night before, HRRR was the nearer (21 ft, 52 balloons this fall), well inside chance. No retest is planned: a gap this small wouldn't change a call. Code: `research/rain_line.py`.
 
 ## Does HRRR bring the next day's mountain water closer than NBM, at every western gauge? (PLAN §91; Dec 29 2026)
 **What it changes for Aybars: nothing. The evening before, HRRR is not better than NBM: on its own it was 5% further off on the average miss and 13% on the squared miss, where big misses count most. Half of each beat an NBM corrected for each gauge by only 1.4 and 3.2%, a "Dud".
