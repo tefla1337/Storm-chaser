@@ -5660,10 +5660,11 @@ Code: `research/surprise_traits.py` (`counts` and `tries` see only whether a rep
 | Question | Passes if |
 |---|---|
 | A. Does the kind of day beat the weekday? | 5% smaller miss, smaller in 90% of redraws and in 3 of the 5 winters |
-| B. Does forecast snow add to it? | The same, against *kind* |
-| C. Can the words be trusted? (the best that passed, else *weekday*) | "Likely slow" (50% or more) is slow at least 60% of the time, "clear" (under 10%) at most 10%, each on 30 days or more |
+| B. Does forecast snow add to it? | The same, against *kind*, and against *weekday* too |
+| C. Can the words be trusted? (the best that passed, else *weekday*) | "Likely slow" (50% or more) is slow at least 60% of the time, "clear" (under 10%) at most 10%, going up and coming home each by itself, each on 30 dates or more |
 
 **D, printed beside.** A plan against a fixed clock, minutes and slow drives. Up: the latest half hour from 5:30 to 8 at C-470 under a 20% chance (else 5:30), against 6:00. Home: the first from 1:30 pm at Silverthorne under 20% (else 7:30), against 1:30, which is about leaving Copper at 1.
-**What follows.** C passes: Aybars gets a mockup, with snow in it only if B passes. C fails: he gets what was learned and nothing is offered for the app. Jan 3 2027 is described either way, from the final forecast fitted on all five winters and the past last Sundays.
+**What follows.** C passes: Aybars gets a mockup, with snow in it only if B passes. One direction passing gives a mockup of that one. Plain Mondays to Thursdays aren't scored, so they show typical minutes only. C checks that the words are honest, not that they are clever; A and B do that. C fails: he gets what was learned and nothing is offered for the app. Jan 3 2027 is described either way, from the chosen forecast fitted on all five winters and the past last Sundays; the rows by snow are only a description if B fails.
 **Weak spots, known now.** Four or five of each holiday. Crashes and closures aren't foreseen, and closures are left out, so the worst days are understated. Minutes are the sum of the road at one moment, not one car's trip, and start at C-470, not Denver. A commercial feed (HERE) sits behind the page. NBM is a forecast and the road's surface isn't in here. The window for snow ignores the change to daylight time in March.
+Review (Dec 29, a different model, before the reading): no leak or wrong hour found; the bars by direction, snow against *weekday*, Mondays to Thursdays and Jan 3's forecast were spelled out.
 Code: `research/i70_delay.py`.

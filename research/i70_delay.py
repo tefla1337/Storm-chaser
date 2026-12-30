@@ -124,12 +124,17 @@ def main():
                 for s in SLOTS[way]:
                     if v.get(s) is not None:
                         rows.append((way, w, d, s, v[s], [getattr(f, n)(d, s, q) for n in names]))
-                for name, slot in [("6:00 / 1:30", 6 if way == "w" else 13.5)] + [(n, plan(lambda s, n=n: getattr(f, n)(d, s, q), way)) for n in names]:
-                    if v.get(slot) is not None:
+                picks = [("6:00 / 1:30", 6 if way == "w" else 13.5)] + [(n, plan(lambda s, n=n: getattr(f, n)(d, s, q), way)) for n in names]
+                if all(v.get(slot) is not None for _, slot in picks):         # the same days for every plan
+                    for name, slot in picks:
                         plans[way, crowds.kind(d), name].append((slot, v[slot]))
                         plans[way, "all", name].append((slot, v[slot]))
     every = [(d, way, s, v.get(s)) for (d, way), v in t.items() if season(d) in winters and busy(d) for s in SLOTS[way]]
     print(f"winters {winters}; half hours scored {len(rows)}, without a reading {sum(x[3] is None for x in every)}; days with a snow forecast {len({d for d, _ in inches})}")
+
+    for c in CLASSES:
+        x = [v is None for d, way, s, v in every if (d, way) in inches and level(inches[d, way]) == c]
+        print(f"    snow forecast {c}: {st.mean(x):.1%} of {len(x)} half hours without a reading")
 
     def miss(rr, i):
         return st.mean((r[5][i] - (r[4] >= SLOW)) ** 2 for r in rr)
@@ -139,7 +144,7 @@ def main():
     sums = {k: [sum((r[5][i] - (r[4] >= SLOW)) ** 2 for r in rr) for i in range(3)] for k, rr in weeks.items()}
     rng, keys = random.Random(88), list(sums)
     draws = [[sum(sums[k][i] for k in pick) for i in range(3)] for pick in (rng.choices(keys, k=len(keys)) for _ in range(2000))]
-    for label, a, b in (("A. kind against weekday", 0, 1), ("B. snow against kind", 1, 2)):
+    for label, a, b in (("A. kind against weekday", 0, 1), ("B. snow against kind", 1, 2), ("B. snow against weekday", 0, 2)):
         gain = 1 - miss(rows, b) / miss(rows, a)
         sure = st.mean(x[b] < x[a] for x in draws)
         won = {w: 1 - miss([r for r in rows if r[1] == w], b) / miss([r for r in rows if r[1] == w], a) for w in winters}
@@ -152,11 +157,11 @@ def main():
             rr = [r for r in rows if (r[2], r[0]) in inches and level(inches[r[2], r[0]]) == c]
             print(f"    {c:14} {miss(rr, a):.4f} to {miss(rr, b):.4f} ({len({r[2] for r in rr})} days); slow {st.mean(r[4] >= SLOW for r in rr):.0%}")
     print("C. words")
-    for i, n in enumerate(names):
+    for (i, n), way in ((x, y) for x in enumerate(names) for y in "we"):
         for lo, hi, word in ((0, .1, "clear"), (.1, .3, ""), (.3, .5, ""), (.5, 1.01, "likely slow")):
-            rr = [r for r in rows if lo <= r[5][i] < hi]
+            rr = [r for r in rows if r[0] == way and lo <= r[5][i] < hi]
             if rr:
-                print(f"    {n:8} {lo:.0%}-{hi:.0%} {word:12} {len(rr):5} half hours, {len({r[2] for r in rr}):3} days, slow {st.mean(r[4] >= SLOW for r in rr):.0%}, up {st.mean([r[4] >= SLOW for r in rr if r[0] == 'w'] or [0]):.0%}, home {st.mean([r[4] >= SLOW for r in rr if r[0] == 'e'] or [0]):.0%}")
+                print(f"    {way} {n:8} {lo:.0%}-{hi:.0%} {word:12} {len(rr):5} half hours, {len({r[2] for r in rr}):3} days, slow {st.mean(r[4] >= SLOW for r in rr):.0%}")
     print("D. plans: average start, average minutes, share slow")
     for (way, k, n), x in sorted(plans.items()):
         print(f"    {way} {k:16} {n:12} {len(x):3} days  {st.mean(a for a, _ in x):5.2f}  {st.mean(b for _, b in x):5.1f}  {st.mean(b >= SLOW for _, b in x):.0%}")
