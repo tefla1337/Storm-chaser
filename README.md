@@ -65,8 +65,8 @@ Aybars asked for the maps to be checked against real terrain. What changed in `m
 - `make/look/phones/lite.py`, `make/resort.py`, `make/areas.py` and `make/areas.json` go with these. Undo: revert the one commit.
 
 ## Copper's bush jump from a photo (Dec 30 2026)
-Snow piled on bushes isn't in a summer scan, so its shape is drawn from Aybars's photo, on half-meter ground in one square, and the view flies in close to it. How, sizes, what to rerun after a redraw of
-Copper's square 1_4: `make/look/bush/README.md`. Undo: revert the one commit.
+Snow piled on bushes isn't in a summer scan, so its shape is drawn from Aybars's photo, on half-meter ground in one square, with real 3D branches and caps of snow where the photo has them, and the view flies in close to it. How, sizes, what to rerun after a redraw of
+Copper's square 1_4: `make/look/bush/README.md`. Undo: revert the pull request.
 
 ## Taken off the site (Dec 27 2026)
 Aybars agreed to drop three layers to free 332 MB of the site's 1 GB, for ground detail instead. Nothing has to be made
