@@ -36,7 +36,7 @@ DRAWS, BLOCK = 2000, 10
 G0, OMEGA = 9.81, 7.292e-5
 TERRAIN = ("elev", "over10", "over30", "over60", "slope5", "slope20", "slope60", "up50", "up150")
 SETTING = dict(num_leaves=31, trees=300, learning_rate=.05, power=1.5)      # changed by `choose` only; the final one is written in PLAN section 84's reading
-GUESS = {}                                                     # window: (reach km, height slope a km), from `choose`
+CHOSEN = False                                                 # True once `choose` has set it
 
 
 # ---------- ground ----------
@@ -345,13 +345,14 @@ def starts(t, tot, seasons, target, use=None, guess=None):
     return np.maximum(number(t, factor, t.season == target), FLOOR)
 
 
-def one_test(t, tot, seasons, test, setting, left=None, guess=None, trees=("model", "twin"), threads=4):
+def one_test(t, tot, seasons, test, setting, left=None, trees=("model", "twin"), threads=4):
     """{method: [row of the test winter, gauge]} learned on `seasons`. left: the held-out gauges (test B); None is test A.
     A held-out gauge's record is blanked here, so nothing below can reach it."""
     rows = t.season == test
     if left is not None:
         tot = {s: tuple(np.where(left if v.ndim == 1 else left[:, None], np.nan if i == 0 else v, v) for i, v in enumerate(q)) for s, q in tot.items()}
         use = clear_of(t, left)
+        guess = pick_guess(t, tot, seasons, use)
     else:
         use, guess = np.ones(len(t.lat), bool), None
     out = {"raw": t.f[rows].mean(2)}
@@ -361,7 +362,8 @@ def one_test(t, tot, seasons, test, setting, left=None, guess=None, trees=("mode
     if left is None:
         out["factor"] = number(t, own_factor(tot, seasons), rows)
         late = [s for s in seasons if s >= NEW_ERA] or seasons
-        out["factor, new"] = number(t, own_factor(tot, late), rows)
+        old, new = own_factor(tot, seasons), own_factor(tot, late)
+        out["factor, new"] = number(t, np.where(np.isfinite(new), new, old), rows)
         pairs = {"factor": st}
     else:
         out["guess"] = number(t, guess_factor(t, own_factor(tot, seasons), use, *guess), rows)
@@ -390,13 +392,14 @@ def one_test(t, tot, seasons, test, setting, left=None, guess=None, trees=("mode
     return out
 
 
-def pick_guess(t, tot):
-    """(reach km, height slope a km) for the terrain guess: the smallest squared miss of the hidden log factor on the choosing winters."""
-    f, use, best = own_factor(tot, CHOOSE), np.ones(len(t.lat), bool), None
+def pick_guess(t, tot, seasons, use):
+    """(reach km, height slope a km) for the terrain guess: the smallest squared miss of the log factor of each gauge in `use`, hidden with its neighborhood."""
+    f, best = own_factor(tot, seasons), (np.inf, 0, 0)
+    f = np.where(use[:, None], f, np.nan)
     for reach in (25, 50, 100, 200):
         for slope in np.arange(0, 1.01, .1):
             e = np.nanmean((np.log(guess_factor(t, f, use, reach, slope)) - np.log(f)) ** 2)
-            best = min(best or (9, 0, 0), (float(e), reach, float(slope)))
+            best = min(best, (float(e), reach, float(slope)))
     return best[1:]
 
 
@@ -501,7 +504,7 @@ GAUGES = {"766:UT:SNTL": "Snowbird (Alta)", "689:WY:SNTL": "Phillips Bench (Jack
 
 
 # ---------- the runs ----------
-def both_tests(t, tot, seasons, test, setting, guess, folds, which="AB", trees=("model", "twin")):
+def both_tests(t, tot, seasons, test, setting, folds, which="AB", trees=("model", "twin")):
     """{"A" or "B": {method: [row of the test winter, gauge]}}; B is put together from its left-out groups."""
     fold, out = groups(t.lat, t.lon), {}
     if "A" in which:
@@ -510,7 +513,7 @@ def both_tests(t, tot, seasons, test, setting, guess, folds, which="AB", trees=(
         whole = {}
         for f in folds:
             left = fold == f
-            for k, v in one_test(t, tot, seasons, test, setting, left=left, guess=guess, trees=trees).items():
+            for k, v in one_test(t, tot, seasons, test, setting, left=left, trees=trees).items():
                 if k == "_gain":
                     whole[k] = whole.get(k, 0) + v
                 else:
@@ -536,12 +539,11 @@ def choose(root, w):
     keep = np.isin(t.season, CHOOSE)
     t = Table(t.x[keep], t.y[keep], t.day[keep], t.season[keep], t.names, t.lat, t.lon, t.elev, t.over30, t.prism)
     tot = t.totals()
-    guess, usual, rows = pick_guess(t, tot), np.nanmean(t.y, 0), []
-    print(w, "terrain guess: reach, height slope", guess, flush=True)
+    usual, rows = np.nanmean(t.y, 0), []
     for i, setting in enumerate(TRIES):
         got = collections.defaultdict(list)
         for j, s in enumerate(CHOOSE):
-            o = both_tests(t, tot, [q for q in CHOOSE if q != s], s, setting, guess, (2 * j, 2 * j + 1), trees=("model", "twin") if i == 0 else ("model",))
+            o = both_tests(t, tot, [q for q in CHOOSE if q != s], s, setting, (2 * j, 2 * j + 1), trees=("model", "twin") if i == 0 else ("model",))
             for test, x in o.items():
                 for k, v in x.items():
                     if k != "_gain":
@@ -549,17 +551,17 @@ def choose(root, w):
         got = {k: float(np.mean(v)) for k, v in got.items()}
         if i == 0:
             print(w, {f"{a} {b}": round(v, 4) for (a, b), v in got.items()}, flush=True)
-        rows.append(setting | {"window": w, "A": got["A", "model"], "B": got["B", "model"], "guess": guess})
+        rows.append(setting | {"window": w, "A": got["A", "model"], "B": got["B", "model"]})
         print(w, rows[-1], flush=True)
     pd.DataFrame(rows).to_csv(root / f"tries-{w}.csv", index=False)
 
 
-def run(root, w, setting, guess):
+def run(root, w, setting):
     """The numbers of every method for the scored winters and, test A only, for this fall."""
     t = Table.load(root, w)
     tot, names, parts, gain = t.totals(), None, [], 0
     for s in SCORE + (NOW,):
-        o = both_tests(t, tot, [q for q in range(2020, s)], s, setting, guess, range(FOLDS + 1), which="A" if s == NOW else "AB")
+        o = both_tests(t, tot, [q for q in range(2020, s)], s, setting, range(FOLDS + 1), which="A" if s == NOW else "AB")
         gain = gain + o["A"].pop("_gain")
         for x in o.values():
             x.pop("_gain", None)
@@ -588,7 +590,7 @@ def report(root, windows=(MAIN, "1-2"), pack=False):
     for w in windows:
         t, z = Table.load(root, w), np.load(root / f"numbers-{w}.npz")
         if pack:
-            t.y = t.y_pack
+            t.y, t.whole = t.y_pack, t.whole & np.isfinite(t.y_pack)
         usual, big = np.nanmean(np.where(np.isin(t.season, CHOOSE + SCORE)[:, None], t.y, np.nan), 0), None
         big = np.maximum(np.nanquantile(np.where(np.isin(t.season, CHOOSE + SCORE)[:, None], t.y, np.nan), BIG_Q, 0), BIG_MIN)
         rows, fold = np.isin(t.season, SCORE), groups(t.lat, t.lon)
@@ -639,10 +641,10 @@ if __name__ == "__main__":
     elif job == "score":
         if "--reviewed" not in rest:
             sys.exit("scored once, after the rules and this code are reviewed: add --reviewed")
-        if not GUESS:
-            sys.exit("set SETTING and GUESS from `choose` first")
+        if not CHOSEN:
+            sys.exit("set SETTING from `choose` first, then CHOSEN = True")
         for w in WINDOWS:
-            run(where, w, SETTING, GUESS[w])
+            run(where, w, SETTING)
         (where / "result.md").write_text(report(where))
         (where / "result-snowpack.md").write_text(report(where, (MAIN,), pack=True))
         print((where / "result.md").read_text())

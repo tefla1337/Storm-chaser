@@ -50,7 +50,7 @@ def scored(t, test, keep=None):
         else:
             whole = {}
             for f in np.unique(fold):
-                o = mf.one_test(t, tot, seasons, s, FAST, left=fold == f, guess=(100, .6), threads=2)
+                o = mf.one_test(t, tot, seasons, s, FAST, left=fold == f, threads=2)
                 for k, v in o.items():
                     if k[0] != "_":
                         whole.setdefault(k, np.full(v.shape, np.nan))[:, fold == f] = v[:, fold == f]
@@ -104,10 +104,10 @@ def test_no_leak():
     """Nothing a held-out gauge, its neighborhood, or the scored winter measured can move its forecast."""
     t = fake(.5)
     left = mf.groups(t.lat, t.lon) == 1
-    a = mf.one_test(t, t.totals(), [2020, 2021, 2022], 2023, FAST, left=left, guess=(100, .6), trees=TREES, threads=2)
+    a = mf.one_test(t, t.totals(), [2020, 2021, 2022], 2023, FAST, left=left, trees=TREES, threads=2)
     t.y[:, ~mf.clear_of(t, left)] *= 7
     t.y[t.season >= 2023] *= 3
-    b = mf.one_test(t, t.totals(), [2020, 2021, 2022], 2023, FAST, left=left, guess=(100, .6), trees=TREES, threads=2)
+    b = mf.one_test(t, t.totals(), [2020, 2021, 2022], 2023, FAST, left=left, trees=TREES, threads=2)
     for k in a:
         if k[0] != "_" :
             assert np.allclose(a[k][:, left], b[k][:, left], equal_nan=True), k
@@ -115,6 +115,14 @@ def test_no_leak():
     t.y[t.season >= 2023] = 0
     d = mf.one_test(t, t.totals(), [2020, 2021, 2022], 2024, FAST, trees=TREES, threads=2)
     assert all(np.allclose(c[k], d[k]) for k in c if k[0] != "_")
+
+
+def test_blanks():
+    """A gauge with nothing since June 2023 keeps its older factor; a blank snowpack gain blanks the window, not the gauge."""
+    t = fake(0)
+    t.y[t.season == 2023, 0], t.whole[t.season == 2023, 0] = np.nan, False
+    o = mf.one_test(t, t.totals(), [2020, 2021, 2022, 2023], 2024, FAST, trees=())
+    assert np.allclose(o["factor, new"][:, 0], o["factor"][:, 0]) and not np.allclose(o["factor, new"][:, 1], o["factor"][:, 1])
 
 
 def test_planted():

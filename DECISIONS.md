@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- Try our own mountain snow model, a small PEAKS and not an AIFS (long-term aim: "something like the AIFS, or opensnow PEAKS"); first test on every western gauge, and its 95 GB of past forecasts may be read (decision card, "Read all of it"). → `research/PLAN.md` §84
 - A data site that drops out for one build no longer mails him; the same part missed in the next build does. Our own parts and the data freshness check mail as before (yes on a card, after asking to have the failure emails sorted out). → `pipeline/app_missed.py`, `app.yml`
 - No Alta trip for the New Year's storm: last minute, a holiday weekend and the drive make it not worth it, though he reads the storm by itself as leaning go. It is played through as a test, with one final call by Wednesday morning, Dec 30, and no extension. Sunday, January 3 at Steamboat is weighed next. → `live/utah-2026-12-31.md`, `live/season-2026-27.md`
 - ~~The final call on New Year's at Alta moves to Wednesday morning, Dec 30; until then his default is a Steamboat day trip on Sunday, January 3, with company.~~
