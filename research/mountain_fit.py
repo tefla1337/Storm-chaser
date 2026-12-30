@@ -34,6 +34,7 @@ FLOOR = .005                                                   # inches: the lea
 BIG_Q, BIG_MIN = .975, .5
 SIZES = (0, .2, .4, .6, .7, .8, .9, .95, .975, .99, 1)         # the ten forecast sizes of the trimmed bars
 DRAWS, BLOCK = 2000, 10
+TAILS = (2.5, 97.5)                                           # the ends of every range; section 90 widens them
 G0, OMEGA = 9.81, 7.292e-5
 TERRAIN = ("elev", "over10", "over30", "over60", "slope5", "slope20", "slope60", "up50", "up150")
 SETTING = dict(num_leaves=31, trees=150, learning_rate=.05, power=1.5)      # picked by `choose` on the first three winters, Dec 29 2026
@@ -472,7 +473,7 @@ class Score:
 
 
 def ends(v):
-    return tuple(float(q) for q in np.nanpercentile(v[1:], (2.5, 97.5)))
+    return tuple(float(q) for q in np.nanpercentile(v[1:], TAILS))
 
 
 def judge(sc, bars, who="model", twin="twin"):

@@ -6307,6 +6307,46 @@ So a surprise is both more water than HRRR had and fluffier snow, and most of th
 
 **Limits:** `PLAN.md` §88, "Weak spots". Eight or nine of each holiday Saturday and Sunday and each long-weekend day, 33 holiday weekdays. "Clear" coming home missed by 12 half hours of 1,508, and "likely slow" going up could be anywhere from 56 to 73%, so neither verdict is a wide one. Two days in February 2023 are missing from the record. The minutes are the road at one moment, not one car's trip. **Order:** rules and code committed and reviewed by a different model before the reading (0b771b8 and the next commit). Code: `research/i70_delay.py`; the times and forecasts are in project files, `i70-crowds/`.
 
+## Do AI forecasts bring mountain water closer, 3 to 5 days out? (PLAN §90; Dec 29 2026)
+**What it changes for Aybars: nothing live yet, but better forecasts going in helped more than §89's terrain model did. Adding one AI forecast (Google's GraphCast) to ECMWF and GEFS made water 3 to 5 days out 3.9% closer on the average miss and 7.2% on the squared miss, where big misses count most. The reading is "Small but real": the bar for a proposal was 5% on both.
+It is no big-storm finder: big windows caught went from 44% to 46%, which could be chance.** Water at gauges, not inches of snow; NBM was not in it. Rules reviewed and mended before any result; the weight picked on Jan to Apr 2022 and 2022-23; scored once (1d7e12d9). A second look at these winters, so ranges are 99%. Tables: `research-data` `mountain-model/ai-result.md`.
+
+**The verdicts (finding, under §90's reading rules).** 818 gauges, winters 2023-24 to 2025-26, against the best of §89's four simple corrections of ECMWF and GEFS.
+
+| Method | Days ahead | Reading | Average miss smaller by | Squared miss smaller by | Winters ahead | Big windows caught, method against the bar |
+|---|---|---|---|---|---|---|
+| **The mix: 60% ours, 40% GraphCast** | **3 to 5 (main)** | **Small but real** | 3.9% (2.4 to 5.4) | 7.2% (3.4 to 11.0) | 3 of 3 | 46% against 44% (-2 to +6 points) |
+| The learned mix (trees) | 3 to 5 | Small but real | 5.0% (2.0 to 8.1) | 7.3% (1.6 to 12.5) | 3 of 3 | 46% against 44% (-4 to +7) |
+| The mix | 1 and 2 | Dud | 1.0% (0.3 to 1.6) | 3.5% (2.1 to 4.7) | 3 of 3 | 53% against 52% (0 to +2) |
+| The learned mix | 1 and 2 | Dud | 0.2% (-2.6 to 2.9) | 6.2% (3.4 to 8.6) | 2 of 3 | 53% against 52% (-3 to +4) |
+
+**The one to use is the plain mix.** The trees did not beat it at days 3 to 5 (1.1%, -1.1 to 3.8; squared 0.1%, -3.3 to 3.1). So learning which model to trust in which setup, wind, season and spread added nothing we can show over always giving GraphCast 40%. They did beat their own twin without GraphCast, so the gain is GraphCast's.
+
+**What §90 says follows:** GraphCast becomes an input of any later model; no proposal to run it beside our number.
+
+**Why it helps (description).** It isn't the better forecast. Alone, corrected the same way, its squared miss is worse than ours (1.06 against 0.98) and its average miss about the same. It helps because it misses in its own way: its misses and ours line up at 0.79 at days 3 to 5, and at 0.88 at days 1 and 2, where it helps less.
+The weight wasn't lucky: anything from 0.3 to 0.5 scored within 1% of the pick in the scored winters too.
+
+**Our mountains (description; 48 gauges).** The mix: 4.9% closer (2.2 to 7.5), squared 7.0% (0.9 to 13.5), big windows 41% against 38% (-5 to +12). About the same as the West, so nothing special to them. All six of our gauges lean the right way, Snowbird least (2.4 and 1.5%).
+The trees again look best there (8.5 and 9.0%), most at Berthoud Summit and Grizzly Peak, but the squared miss's range includes 0 (-2.2 to 19.2) and they call low at A-Basin and Copper (0.87 and 0.83 of the water; the mix 0.90 and 0.89). It is §89's lead again, on the same winters, not a second sighting.
+
+**This fall (description; Nov 1 to Dec 28, ECMWF's newest version).** The mix was 2.8% closer, squared 6.3%, big windows 61% against 56%; at our mountains 3.9 and 7.7%.
+
+**ECMWF's own AI model looks better still (description, one winter).** 2025-26, every factor learned from 2024-25 alone, so the bar is one plain factor. All gauges, days 3 to 5:
+
+| 40% of the mix is | Average miss smaller by | Squared miss smaller by | Big windows caught (the bar: 52%) | Our mountains, average and squared |
+|---|---|---|---|---|
+| GraphCast | 2.6% | 6.4% | 55% | 4.5 and 10.3% |
+| **AIFS Single** | **4.4%** | **9.1%** | 55% | 6.3 and 13.5% |
+| Half of each | 4.1% | 9.1% | 56% | 5.9 and 13.0% |
+
+One winter, and the weight was picked for GraphCast. But it points at ECMWF's AI model, whose ensemble we already read every day (the single run tested here is as free to read). Splitting the AI share between the two did no better than AIFS alone; giving them a bigger share together wasn't tried.
+
+**Limits.** §90, "Weak spots". Three winters looked at twice. Our number at 3 to 5 days also leans on NBM and a forecaster's read, and neither is in the bar: this shows an AI model improves ECMWF plus GEFS, not that it improves our call.
+The archive's GraphCast comes from five builds: the first made every run to April 2024 and gave 1.02 of ECMWF's water, the later four 0.94 to 0.97. A factor learned on one build is a little off on the next; which way that moved the mix isn't known.
+
+**What Claude proposes.** Don't wait for a bigger model. Score the plain mix once more on Jan 1 to Apr 30 2027, which nobody has seen, with AIFS in GraphCast's place as the main one; the rules are in §90, "The spring check", fixed now. Its bar is lower than this test's (2% closer, not 5), on purpose and set after this result: §90 says why. If it holds, Aybars gets a proposal to run it quietly beside our number, which is also where it meets NBM. Code: `research/mountain_ai.py`; the pulled runs are in the project's files, `mountain-model/`.
+
 ## Can a model trained on every mountain gauge in the West bring forecast water closer? (PLAN §89; Dec 29 2026)
 **What it changes for Aybars: nothing live, and no reason yet to build a bigger one. A model that learned from 818 gauges, with the ground around each, beat one correction number a gauge only a little at days 3 to 5: 2 to 3% closer, where 5% was the bar set before, and no clear gain in big storms caught. At days 1 to 2 it was no closer on the average miss.
 At places it never saw it did 3% better than guessing from the neighbors, and worse than correcting with a long-term precipitation map (PRISM) that had already read most of those gauges. Knowing the terrain added almost nothing.** Water at gauges, not inches of snow. Rules reviewed twice and the settings picked on the first three winters before the scored ones were read; scored once (32da7184). Tables: `research-data` `mountain-model/`.
