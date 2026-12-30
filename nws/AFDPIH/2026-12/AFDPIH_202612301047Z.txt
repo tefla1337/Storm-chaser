@@ -1,0 +1,85 @@
+FXUS65 KPIH 301047
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+347 AM MST Wed Dec 30 2026
+
+.KEY MESSAGES...
+
+- Heavy mountain snow today and tonight. High winds in Southern
+  Hills and Magic Valley and Snake River Plain. Rain and snow
+  below 5 thousand feet but mostly rain today.  
+
+- Possible period of snow in Snake River Plain late tonight and
+  Thursday morning, but low confidence.  
+
+- Multiple rounds of precipitation Saturday through Monday with
+  cooling beginning Sunday.
+
+&&
+
+.DISCUSSION...
+Issued at 333 AM MST Wed Dec 30 2026
+
+Very wet system continues to push into southeast Idaho with snow
+widespread in the central mountains and pushing east through the
+day in higher elevations. Still expecting mainly rain today
+below 5 thousand feet with strong southerly winds in the 
+southern hills and Magic Valley and Snake River Plain with 40 to
+50 mph gusts expected and a wind advisory in effect. A wide 
+variety of winter storm warnings, advisories, and watches 
+remain in effect as well. Still expecting over a foot of snow in
+the Wood River Region as well as the Centennial Mountains with 
+still as much as 3 feet possible in the central mountains at 
+pass level. There remains some uncertainty with a cold front 
+moving through eastern Idaho tonight but heavier snow will shift
+east tonight to the eastern mountains with a period of snow 
+also possible in the Snake River Plain where 1 to 3 inches are 
+now forecast. Temperatures are very uncertain but there is at 
+least a 30 percent chance of some accumulating snow at the 
+valley floors. Periods of valley rain/snow and mountain snow 
+continue pretty much through Friday night and then off and on 
+Saturday through next Tuesday. Temperatures remain above normal 
+through Saturday with some cooling to near season normals Sunday
+into early next week. 
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z THURSDAY/...
+Issued at 1014 PM MST Tue Dec 29 2026
+
+Winter Storm Warnings and Watches have been issued ahead of an 
+impactful winter storm on its way into Southeast Idaho. KBYI and
+KSUN are expected to see precipitation first, beginning at 06Z 
+Wednesday, with KPIH, KIDA, and KDIJ looking at precipitation 
+moving in around 10Z. IFR to low IFR conditions are expected to 
+set in quickly for KSUN and KDIJ as snow moves moves into those 
+areas. Brief periods of IFR conditions are also possible for 
+KPIH and KIDA. Snow is expected to transition to a rain/snow mix
+as temperatures rise above freezing for KBYI, KPIH and KIDA 
+around 17Z Wednesday, moving to rain as the day progresses. 
+Uncertainty remains for the timing of the snow/rain transition 
+for KPIH, due to strong downsloping winds. Southerly winds are 
+expected to increase through Wednesday, with gusts between 30-45
+knots possible for KPIH, KIDA, and KBYI.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 11 AM MST this morning for 
+IDZ051-052.
+Wind Advisory until 2 AM MST Thursday for IDZ054>057.
+Winter Storm Watch from this afternoon through late Thursday 
+night for IDZ058-060-062-063.
+Winter Storm Warning until 11 AM MST Thursday for IDZ064.
+Winter Storm Warning until 11 AM MST Thursday for IDZ066-067.
+Winter Storm Warning until 5 AM MST Thursday for IDZ068-069-
+071>075.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...Jacoby/Messick
