@@ -267,9 +267,7 @@ def test_split_check():
         return ft.split_check(fam(e, g), site, lead, mornings)
     assert "SPLIT: the middle of the two is 13 to 14\"" in say((8.6, 10.3), (17.6, 17.6)), "Jackson, Dec 25 to 27 2026"
     assert say((6.0, 6.0), (10.0, 10.0)).startswith("SPLIT: the middle of the two is 8\"") and "Colorado" not in say((6.0, 6.0), (10.0, 10.0))
-    assert 'is 9" (rounded to the European' in say((10.4, 10.4), (6.0, 6.0), "STORM") and 'is 8" (rounded' in say((6.1, 6.1), (11.0, 11.0), "STORM")
     assert "2 or 3 mornings and this is 4" in say((6.0, 6.0), (12.0, 12.0), mornings=4) and "this is 1" in say((6.0, 6.0), (12.0, 12.0), mornings=1)
-    assert 'is 6" (rounded' in say((3.0, 3.0), (8.999999999999998, 8.999999999999998), "STORM"), "a whole-inch middle stays"
     assert "stops at the morning 9" in say((6.0, 6.0), (12.0, 12.0), lead=8) and "SPLIT:" in say((6.0, 6.0), (12.0, 12.0), lead=7)
     assert "hide each other" in say((3.0, 12.0), (4.0, 13.0))
     assert say((6.0, 6.0), (9.9, 9.9)) == say((9.0, 9.0), (13.1, 13.1)) == "Split check: no split.", "under 4 in, or under 1.5 times"
@@ -278,6 +276,49 @@ def test_split_check():
     for lead, want in ((2, "covers first mornings"), (3, "SPLIT:"), (8, "SPLIT:"), (9, "covers first mornings")):
         assert want in say((6.0, 6.0), (12.0, 12.0), lead=lead, mornings=2), lead
     assert "can't be made" in ft.split_check({"ecmwf": {"why": "x"}, "gefs": {"total": (1, 1)}}, "JHRV", 3, 3)
+
+
+def test_colorado_start():
+    fam = lambda e, g: {"ecmwf": {"total": e}, "gefs": {"total": g}}  # noqa: E731
+    start = lambda e, g, site="STORM", lead=3, mornings=3: ft.colorado_start(fam(e, g), site, lead, mornings)  # noqa: E731
+    one = lambda x: (x, x)  # noqa: E731
+    assert start(one(10), one(5)).startswith('COLORADO\'S START: 9", 70% of the European and 30% of the American, split or not.'), "8.5 rounds up"
+    assert start(one(7), one(6)).startswith('COLORADO\'S START: 7"') and "far more" not in start(one(7), one(6)) + start(one(15), one(5)), "no split, or the European the higher"
+    assert start((14.1, 15.6), one(5.5)).startswith('COLORADO\'S START: 12 to 13"'), "Steamboat, Jan 2 to 4 2027, 00z Dec 29: a range stays a range"
+    assert "far more: past storms like it" in start(one(5), one(12)) and "far more" not in start((5, 9), one(12)), "only when every reading makes it a split"
+    assert "far more" not in start(one(5), one(12), site="SMASS") and "far more" in start(one(5), one(12), site="SCEC2")
+    assert [bool(start(one(9), one(9), site=x)) for x in (*ft.COLORADO, "CLN", "JHRV")] == [True] * 5 + [False] * 2
+    for lead, mornings, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
+        assert bool(start(one(9), one(11), lead=lead, mornings=mornings)) == bool(ok), (lead, mornings)
+    assert start((3.0, 12.0), (4.0, 13.0)) is None and ft.colorado_start({"ecmwf": {"why": "x"}, "gefs": {"total": (9, 9)}}, "STORM", 3, 3) is None
+    line = ft.split_check(fam(one(12), one(5)), "STORM", 3, 3, "x")
+    assert line.startswith("SPLIT: the two are far apart.") and "Colorado's start below, never at the American alone" in line and "middle" not in line
+    assert "may be a split" in ft.split_check(fam((5, 8), one(10)), "STORM", 3, 3, "x") and "no split" in ft.split_check(fam(one(7), one(6)), "STORM", 3, 3, "x")
+    out = run(saved("2026122100", ecmwf=[*EC, 11, 11], gefs=[*GE, 22, 22]), site="STORM")[1]       # 5 and 10
+    assert "COLORADO'S START: 7\"" in out and "far more: past" in out and "SPLIT: the two are far apart" in out and out.index("SPLIT:") < out.index("COLORADO'S START") < out.index("Same mornings"), out
+    assert "COLORADO'S START" not in run(saved("2026122200"), site="CLN")[1] + run(saved("2026122200"))[1]
+
+
+def test_storm_temperature_at_jackson():
+    ends, now = ft.edges(dt.date(2027, 1, 5), dt.date(2027, 1, 6)), dt.datetime(2026, 12, 31, 18, tzinfo=dt.timezone.utc)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+
+        def put(crest, run="2026123112"):
+            for f in ft.CHART:
+                j = {"every_h": 6, "sum": {"JHRV": [list(range(0, 410, 10))]}, "water": {"JHRV": list(range(0, 410, 10))}} | ({"crest": {"JHRV": [crest] * 40}} if crest is not None else {})
+                (tmp / "snow15" / f).mkdir(parents=True, exist_ok=True)
+                (tmp / "snow15" / f / f"{run}.json").write_text(json.dumps(j))
+        say = lambda site="JHRV", lead=5, mornings=2: ft.storm_temperature(tmp, site, (ends[0], ends[-1]), now, lead, mornings)  # noqa: E731
+        assert say() is None, "no chart run"
+        for t, word in ((-110, "COLD, -11 or colder"), (-109, "in between: say nothing"), (-71, "in between"), (-70, "MILD, -7 or milder")):
+            put(t)
+            assert f"about {t / 10:.1f} C" in say() and word in say(), (t, say())
+        assert [say(lead=x) is None for x in (3, 4, 8, 9)] == [True, False, False, True] and say("CLN") is None and say("STORM") is None and say(mornings=1) is None
+        put(None)
+        assert say() is None, "never read back from the ratio at Jackson"
+        put(-150, "2026123100")
+        assert "00z Thu 12/31" in say(), "an older run that holds the temperature"
 
 
 def test_alta_start():
