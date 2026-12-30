@@ -5485,3 +5485,44 @@ Code: `research/ski_hours.py`.
 Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
 **Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.
+
+## 84. Would our numbers have picked the right Colorado day trips? (rules fixed Dec 29 2026, before any of these evenings was set beside a report)
+**Why (Aybars, Dec 29 2026):** spare usage before Jan 3, for "bigger ideas/experiments". Most of Aybars's ski days are Colorado day trips decided the evening before, and every test so far asked how close a number was, never whether the pick was right.
+**Gate:** the Tier 3 GO, where it sends him, and the words when two mountains look alike. **Next use:** the next Colorado day trip. Nothing goes live from this: a changed call or wording needs his yes.
+**Not blind to:** §76's level of the same numbers at each mountain (Steamboat and A-Basin run high, Winter Park leans low), its counts of 6"+ mornings said and come, and §81's 39 uncalled ones. No pick between mountains has been scored. Why the 6"+ mornings at Winter Park and Steamboat went uncalled is another thread's question; here they are only counted.
+
+**Evenings:** the mornings of Nov 20 to Apr 15, winters 2022-23 to 2025-26. This winter stays locked. A reading uses those with a report at all four of Winter Park, Copper, A-Basin and Steamboat (506 of 589; most of the rest are A-Basin and Copper early in the winter), and at Snowmass when anyone picks it. **Reports:** as §76, the resorts' own, estimated ones out; Steamboat's is mid-mountain, while its number is the summit's.
+**Our number:** §76's stretch A, the start of a live next-morning call: the 12z runs of the day before, in by the afternoon update; NBM and HRRR averaged at Steamboat, Copper and A-Basin, NBM alone at Winter Park and Snowmass. It lacks the Utah RRFS (no past charts), the forecasters and judgment, so this grades the start and not our calls.
+
+**What a day is worth.** Good: 6"+ on the report where he went (Aybars), Snowmass 10"+. **A longer drive must bring more:** Steamboat 3" more than a near mountain, by the same rate as his own two bars (Snowmass is about two hours farther and needs 4" more, Steamboat about an hour and a half). That 3" is Claude's guess. Everything is worked out at 0" and 5" too, as a description. It decides between mountains only: with Steamboat alone at 6" he goes, since his bar there is 6".
+**Our pick:** the mountain with the highest number less that extra. **Our GO:** any mountain said at 6" (whole inches), Snowmass at 10"; then the best of those.
+
+| Beside it | |
+|---|---|
+| Always Winter Park | |
+| The highest NBM number | the drive left out, as someone reading one app would |
+| The same, Steamboat held to the same extra | reading 1 only: shows what the average with HRRR adds |
+| Ours with each mountain's lean taken out | inches fallen over inches said on 2"+ mornings of the *other three* winters, held toward 1 by 20". The one change tried |
+
+**Reading 1, which mountain.** On storm evenings, 3"+ said by us or by NBM alone at any of the four, everyone goes somewhere. Inches reported there, less the longer drive's extra: ours less each of the others.
+**Reading 2, go or stay.** The share of our GOs that were good. Then good days a winter against each habit given *as many days as ours*, its own highest numbers of the four winters.
+**Reading 3, the line.** GO at 3, 4, 5, 6, 7 or 8" said. A wasted trip and a good morning missed at home count one mistake each. Each winter gets the line the other three pick; mistakes at 6" less mistakes at that line.
+
+| Word | When |
+|---|---|
+| **Better / Worse** | the whole 95% range on one side, and three of the four winters that way. Told as worth acting on only from 0.5" a storm evening, or one good day (or mistake) a winter |
+| **No difference shown** | the rest |
+| Our GOs: **Mostly right** | 60%+ good and the range above 50%. **Mostly wrong:** 40% or less and the range below 50%. Else **About even** |
+
+Ranges: ten-day blocks redrawn whole inside each winter, 2,000 times. **Printed beside, deciding nothing:** good mornings by mountain; trips to the wrong mountain, trips for nothing and near misses (4 to 5"); by mountain sent to and by winter; and how often our first pick beat our second when their numbers were under 1", 1 to 3" and 3"+ apart.
+
+| What comes out | What follows |
+|---|---|
+| Ours Worse than a habit | Aybars is told, and the pick by number is put up for change |
+| The line, or the lean taken out, Better | put to him as a proposal; for a lean, only after April's check that NBM's new version still has it (§76), since a factor from the old one doesn't carry over |
+| No difference shown | the page says the simple habit does as well |
+| First and second pick no better than even when close | a proposal that updates say "either" and choose by drive, terrain and wind |
+
+**What it can see** (`tries`, invented reports, 200 a world). If snow fell round our numbers, ours reads Better than always Winter Park every time in both readings, and than the highest NBM number in 90% of tries in reading 1. Reading 2 can hardly tell ours from the highest NBM number or from the lean taken out (1%). If the mountain were pure luck, the longer drives alone make ours read Worse than Winter Park in reading 1 (98%).
+**Weak spots, known now.** Inches only: no wind, crowd, closed road or surface. Steamboat is 68 of our 103 GOs before any report is read, so its extra and its summit number carry much of the answer. Reading 3 counts every missed morning, though he wouldn't go out on all of them. NBM changed in May 2026: habits and lines read on it are about the old version. A habit's highest days are picked knowing the whole four winters' forecasts. In daylight time the number lacks one of the 24 hours. Four winters.
+Code: `research/day_trips.py` (`counts` and `tries` open no amount; `read` refuses without `--reviewed`). Tests: `pipeline/test_day_trips.py`.
