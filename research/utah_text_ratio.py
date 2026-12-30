@@ -341,6 +341,9 @@ def colorado(work, reviewed):
         one = "one ratio, the other observers' middle one" if site.max() else "one ratio, this observer's own middle one"
         say[one] = np.array([np.median(got[site != s] if site.max() else got) for s in site])
         n = site.max() + 1
+        if n > 1:       # added after the read, no reading: each one's level set by the other observers, which leaves only its shape
+            for k in list(say)[:2]:
+                say[k + ", level set by the others"] = np.array([v * np.median(got[site != s]) / np.median(say[k][site != s]) for v, s in zip(say[k], site)])
         per = lambda v: np.array([np.abs(v - got)[site == s].mean() for s in range(n)])  # noqa: E731
         size = np.bincount(site)
         pick = np.random.default_rng(SEED).integers(0, n, (DRAWS, n))

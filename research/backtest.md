@@ -6414,3 +6414,44 @@ against NBM, NWS and single models, not against a factor like ours at each gauge
 
 **What Claude proposes.** Stop here on terrain corrections made from these two ensembles, and don't run this one beside our number. The small lead at our mountains stays a lead: it was looked at beside the main result, one more winter at 48 gauges is too noisy to settle it, so no re-read is planned for its own sake. Try once more when something better can go in:
 ECMWF's AI ensemble has two winters in the archive in May 2027 (§25). That test needs its own rules; the gauges, the ground, the scorer and these runs are ready for it, and the lead gets its second look there. Code: `research/mountain_model.py` (pull), `research/mountain_fit.py`; the pulled runs are kept in the project's files, `mountain-model/`.
+
+## Utah's Little Cottonwood text files, and their open snow ratio model in Colorado (PLAN §92; Dec 30 2026)
+**For Aybars: changes nothing today. Our own snow ratio at Alta stays.** The HRRR file's ratio is nearly the same as ours; the GFS file's is too fluffy. Rules and code were reviewed on another model and mended, then read once at 83157c3.
+
+**1. The ratio alone, on the stake's own water** (Collins, Jan 1 to Apr 30 2026, 10 storms, 28 days, 24.5" of water, 235.5" of snow)
+
+| | Average miss a storm | All its snow over the stake's | Against ours (90%) | Reading |
+|---|---|---|---|---|
+| Ours (Utah's published formula with Alta's bend) | 3.1" | 1.05 | | |
+| Utah's HRRR file | 3.9" | 1.10 | 25% larger (78% larger to 7% smaller), closer in 5 of 10 | CAN'T TELL; closed, since it says nearly what ours does (middle gap 6%) |
+| Utah's GFS file | 7.2" | 1.29 | 130% larger (66 to 256% larger), closer in 3 of 10 | **FURTHER**; closed |
+
+One storm, Feb 16 to 20 (53" at the stake, 68, 71 and 82" from the three), makes nearly half of the whole miss of each. The order of the three is the same with any one storm left out (added after the read).
+Our ratio's level had been checked once on this winter before; theirs had not.
+
+**2. The forecast, the 06z run for the next stake day** (14 storms, 31 mornings on which one of the four said 3"+; the stake got 234")
+
+| Swap | Average miss a morning | Gain (90%) | Reading |
+|---|---|---|---|
+| Utah's HRRR file for HRRR's own snow, each averaged with NBM (**the one that decides**) | 2.8" to 3.0" | 6% worse (18% worse to 2% better) | CAN'T TELL: one more read on Apr 30 2027 |
+| The same without NBM (description) | 3.0" to 3.3" | 8% worse (36% worse to 8% better) | CAN'T TELL |
+| Utah's GFS file for NBM (description) | 3.8" to 2.5" | 33% better (14 to 49%) | CLOSER |
+
+In all: NBM 284", HRRR 158", Utah's HRRR file 176", its GFS file 196". The last line is no reason to use the GFS file's ratio: on those mornings GFS had 16.4" of water against the stake's 24.6", so its fluffy ratio covers for missing water (water added up after the read). It is one winter, in which NBM ran high at the stake; it was named a description before the read.
+
+**3. Their model for the whole country, in Colorado's mountains** (499 measured mornings, 15 volunteer observers at 7,900 to 9,600 ft, Nov 2022 to Apr 2024, HRRR's air; middle ratio about 13, average 14.1)
+
+| | Average miss of the ratio | Average it says | Against one ratio for all (95%) | Reading |
+|---|---|---|---|---|
+| One ratio for all, about 13 to 1 | 3.45 | 13.2 | | |
+| Their open model | 3.37 | 14.6 | 2% smaller (6% larger to 10% smaller) | Not shown to carry over; 18% closer than the formula (10 to 24%) |
+| Their published formula, as the app has it | 4.09 | 11.5 | 19% larger (15 to 23%) | Does not earn its place |
+| The formula with Alta's bend | 4.88 | 10.4 | 42% larger (34 to 50%) | Not shown to carry over |
+
+- **What the formula's failure touches:** little that shows. Past NBM the app gives each Colorado mountain as a share of its own usual, so a ratio that is too low everywhere cancels out. With its level set by the other observers (added after the read) the formula is still 12% worse than one ratio and the model 6% better (3 to 9%).
+- **Heavy or light:** of a heavy morning (under 11 to 1) and a lighter one, the model ranks the heavy one lower 66% of the time, the formula 63%, temperature alone 63%. That is not enough to change the app's word.
+- **Jackson's valley** (one observer, 66 mornings; no reading): model 3.1, formula 3.7, that observer's own middle ratio 3.1.
+
+**Limits.** Ten storms of one poor winter at Alta. The observers live in valleys and towns, lower than the runs; the formula was made for mountain sites and for GFS, and here it runs on HRRR's air (Utah's version fitted to HRRR, tried after the read, is 8% worse than one ratio). Nothing here measures the ratio on a Colorado ski hill.
+The set has no dates, so mornings of one storm count as separate at each observer.
+Code: `research/utah_text_ratio.py`. The files as downloaded: the project's `utah-snow/` folder.
