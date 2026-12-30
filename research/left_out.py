@@ -33,7 +33,9 @@ MORE = .7                                                         # the European
 FLOOR = 3.                                                        # inches: a total counts when the two starts being compared average this much
 SPLIT_TIMES, SPLIT_IN = 1.5, 4.                                   # fam_total.py's split, and how far over our start a single run is called far over
 SINGLE_AT, SINGLE_FIRSTS, SINGLE_WINTERS = tuple(sr.SITES), (3, 4, 5, 6), (2024, 2025)
-LEANS_BY = -.01                                                   # a miss this much smaller that fails only on its range is a lean
+SMALLEST = -.01                                                   # the smallest gain worth showing, parts 1 and 3; a miss this much smaller that fails only on its range is a lean
+SMALLEST_FAR = -.05                                               # and in part 2, which touches about one total in twelve
+WINDY_MORE = .10                                                  # part 4: how much more often half again as much has to come
 KEEP, LOSE = .9, .02                                              # right calls that have to stay, and how much the share right may fall
 LEAN = -.03                                                       # snow a degree C warmer, from section 46's older winters; turns at bo.TURN
 DRAWS = 5000
@@ -124,6 +126,7 @@ def european(t, dr):
     wins = by_winter(new, old, t)
     level = change(evened(new, t), evened(old, t), t, dr)[0]
     fails = [] if r[1] < 0 else ["the miss"]
+    fails += [] if g <= SMALLEST else ["too small to show"]
     fails += [] if sum(v < 0 for v in wins.values()) >= 4 else ["the winters"]
     fails += [] if level < 0 else ["the miss with levels evened"]
     bars = {b: (calls(old, t.y, b), calls(new, t.y, b)) for b in (6, 12)}
@@ -132,7 +135,7 @@ def european(t, dr):
 
 
 def word(fails, v):
-    return "Give the European more" if not fails else "A lean to the European" if fails == ["the miss"] and v["change"] <= LEANS_BY else "The middle stays"
+    return "Give the European more" if not fails else "A lean to the European" if fails == ["the miss"] else "The middle stays"
 
 
 def counting(t):
@@ -153,7 +156,7 @@ def single(t, dr, q):
     half = np.where(q, (start + t.s) / 2, start)
     g, r = change(half, start, t, dr, q)
     wins = {int(w): change(half, start, t, dr, q & (t.winter == w))[0] for w in SINGLE_WINTERS}
-    fails = ([] if r[1] < 0 else ["the miss"]) + ([] if all(v < 0 for v in wins.values()) else ["the winters"])
+    fails = ([] if r[1] < 0 else ["the miss"]) + ([] if g <= SMALLEST_FAR else ["too small to show"]) + ([] if all(v < 0 for v in wins.values()) else ["the winters"])
     return fails, dict(change=g, range=r, winters=wins)
 
 
@@ -192,6 +195,7 @@ def leaned(groups, n=o.DRAWS):
     joined = {k: np.concatenate([a[k], b[k]]) for k in ("p", "q", "came", "season")}
     both = bo.gain(joined["p"], joined["q"], joined["came"], bo.Whole(joined["season"], n))
     fails = [] if both[1][0] > 0 else ["the odds score, all winters"]
+    fails += [] if both[0] >= -SMALLEST else ["too small to show"]
     fails += [] if a["gain"][0] >= 0 else ["the odds score, older winters"]
     fails += [] if sum(v > 0 for v in b["winters"].values()) >= bo.WINTERS else ["the winters"]
     fails += [f"the miss, {k}" for k, x in (("older", a), ("recent", b)) if x["miss"][1] > 1.01 * x["miss"][0]]
@@ -296,11 +300,11 @@ def read(data, private):
           "| Totals | " + " | ".join(WORDS) + " | Our start, the single run, came (averages) | Miss: our start / halfway / the single run | Totals / blocks |", "|---|" + "---|" * (len(WORDS) + 3)]
     near = ~w & (start >= FLOOR)
     rows = {"Far over, all four": w, "Far over, Steamboat": w & (s.place == 0), "Far over, the other three": w & (s.place != 0), "Far over, first due 3 or 4 out": w & (s.lead <= 4), "Far over, first due 5 or 6 out": w & (s.lead > 4),
-            "Far over, the European average over the American by a split": w & split(s) & (s.e > s.g), "Far over, no split": w & ~split(s), "The rest, our start 3\"+": near, "The rest, Steamboat": near & (s.place == 0)}
+            "Far over, the European average over the American by a split": w & split(s) & (s.e > s.g), "Far over, the American average over the European by a split": w & split(s) & (s.g > s.e), "Far over, no split": w & ~split(s), "Far over, Steamboat, a split": w & split(s) & (s.place == 0), "Far over, Steamboat, no split": w & ~split(s) & (s.place == 0), "The rest, our start 3\"+": near, "The rest, Steamboat": near & (s.place == 0)}
     L += [f"| {k} | " + " | ".join(words(np.maximum(start, .1), s.y, m)) + f" | {start[m].mean():.1f}, {s.s[m].mean():.1f}, {s.y[m].mean():.1f}\" | " + " / ".join(f"{np.abs(f - s.y)[m].mean():.2f}\"" for f in (start, half, s.s)) + f" | {m.sum()} / {len(np.unique(dr.block[m]))} |" for k, m in rows.items() if m.sum() >= 10]
     L += ["", f"A quarter of the single run mixed into every start: {span(*change(quarter, start, s, dr))}; at Steamboat {span(*change(quarter, start, s, dr, s.place == 0))}."]
-    have = o.reports(data)["JHRV"]
-    calls_ = {k: bo.reported(bo.asked(x), {"JHRV": have}["JHRV"]) for k, x in jackson(data, data / "our-start/older").items()}
+    have = {k: v for k, v in o.reports(data)["JHRV"].items() if k < cm.LOCK}
+    calls_ = {k: bo.reported(bo.asked(x), have) for k, x in jackson(data, data / "our-start/older").items()}
     rg.unlocked([c.day + D1 * (c.first + c.n - 1) for x in calls_.values() for c in x])
     fails, v, both = leaned(calls_)
     L += ["", "## 3. Jackson's lean with temperature, without a raise", "", f"**{'Passes' if not fails else 'Does not pass'}**" + (f" (failed: {', '.join(fails)})" if fails else "") + f". Odds score on all winters, older and recent: {span(*both)} better.", "",
@@ -317,12 +321,13 @@ def read(data, private):
     rs = cm.rows({k: x for k, x in num.ours.items() if k[0] == "CABTP" and (k[2] - k[1]).days in far.SINGLES}, cm.reports(private), cm.weather(data))
     speed, windy = np.hypot(rs.u, rs.v), cm.slices(rs)["windiest third"]
     east = cm.slices(rs)["east side"] == 1
-    L += ["", "## 4. Winter Park's windiest storms, 3 to 8 mornings out (a description)", "", f"From 2\" said, east-side mornings left out. The windiest third starts at {speed[windy == 1].min() * 1.944:.0f} knots at 700 mb over Steamboat.", "", "| Mornings | " + " | ".join(WORDS) + " | 6\"+ came | Mornings / blocks |", "|---|" + "---|" * 6]
+    q = rs.f >= 1.5
+    in_, out = (windy == 1) & ~east & q, (windy == 0) & ~east & q
+    more = [(rs.r[m] >= 1.5 * rs.f[m]).mean() for m in (in_, out)]
+    L += ["", "## 4. Winter Park's windiest storms, 3 to 8 mornings out (a description)", "", f"**{'The words are offered' if more[0] - more[1] >= WINDY_MORE else 'No words'}**: half again as much or more came {100 * (more[0] - more[1]):+.0f} points more often. From 2\" said, east-side mornings left out. The windiest third starts at {speed[windy == 1].min() * 1.944:.0f} knots at 700 mb over Steamboat.", "",
+          "| Mornings | " + " | ".join(WORDS) + " | 6\"+ came | Mornings / blocks |", "|---|" + "---|" * 6]
     b = cm.blocks(rs)
-    for name, m in (("windiest third", (windy == 1) & ~east), ("the others", (windy == 0) & ~east)):
-        for size, z in (("2\"+", rs.f >= 1.5), ("2 to 5\"", (rs.f >= 1.5) & (rs.f < 5.5))):
-            m_ = m & z
-            L.append(f"| {name}, {size} said | " + " | ".join(words(rs.f, rs.r, m_)) + f" | {100 * (rs.r[m_] >= 6).mean():.0f}% | {m_.sum()} / {len(np.unique(b[m_]))} |")
+    L += [f"| {name} | " + " | ".join(words(rs.f, rs.r, m)) + f" | {100 * (rs.r[m] >= 6).mean():.0f}% | {m.sum()} / {len(np.unique(b[m]))} |" for name, m in (("windiest third", in_), ("the others", out))]
     return "\n".join(L) + "\n"
 
 
