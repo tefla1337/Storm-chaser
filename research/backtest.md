@@ -6612,9 +6612,9 @@ A lead at most, whichever way it had come out: it ran past §95's own stop (the 
 **Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
 Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.
 
-## Do the Weather Service's written peak forecasts bring our snow number closer? Alta and Jackson (PLAN §97; Dec 30 2026)
-**For Aybars: at Alta yes, every winter, tomorrow and two mornings out. At Jackson it makes no difference.** Colorado isn't read yet: its reports are in the private file on his PC.
-Rules and code were reviewed on another model, then Alta and Jackson were read once at commit ea806339. Both of Alta's answers pass, so neither is one alone of six, whatever Colorado says.
+## Do the Weather Service's written peak forecasts bring our snow number closer? (PLAN §97; Dec 30 2026)
+**For Aybars: at Alta yes, every winter, tomorrow and two mornings out. At Jackson and in Colorado it makes no difference.**
+Rules and code were reviewed on another model, then Alta and Jackson were read once at commit ea806339 and Colorado, whose reports are private, once at 789ee95 the same morning, with the code unchanged. Both of Alta's answers pass, so neither is one alone of six.
 
 | Mornings we or they said 2"+ | | Mornings | Fell | We said | They said | Our miss | With them in | Change (95%) | Winters better | 6"+ right, ours and with them | |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -6622,17 +6622,22 @@ Rules and code were reviewed on another model, then Alta and Jackson were read o
 | | two mornings out | 264 | 8.0" | 7.1 | 7.3 | 4.16" | 3.75" | -10.0% (-14.6 to -5.1) | 5 of 5 | 58%, 62% | **TAKE THEM IN** |
 | **Jackson** | next morning | 254 | 5.5" | 4.7 | 6.7 | 2.52" | 2.50" | -0.5% (-6.1 to +5.3) | 2 of 4 | 56%, 57% | NO CHANGE |
 | | two mornings out | 273 | 5.8" | 4.4 | 6.1 | 2.99" | 2.93" | -1.9% (-6.8 to +3.0) | 3 of 5 | 43%, 47% | NO CHANGE |
+| **Colorado, all five** | next morning | 933 | 4.3" | 3.9 | 4.6 | 2.09" | 2.07" | -0.5% (-2.7 to +1.7) | 3 of 4 | 41%, 42% | NO CHANGE |
+| | two mornings out | 1,109 | 4.1" | 3.8 | 4.1 | 2.35" | 2.31" | -1.6% (-3.3 to +0.3) | 4 of 5 | 33%, 33% | NO CHANGE |
 
 - **It isn't only the level:** with both numbers' levels evened, Alta's gain is 7.6 and 12.0%.
 - **By itself** the Salt Lake office missed by 17% less than NBM's newer 12z run the next morning and 12% less than its 06z run two mornings out, closer in every winter. Riverton at Rendezvous missed by 18 and 9% *more* than NBM, in every winter: it says 6"+ far more often (121 mornings against NBM's 74, 81 of them right against 59).
-- **We say 3 to 5" and they say 6"+.** Alta, next morning: 6"+ came on 16 of 21, against 37% of mornings at the same inches from us: passes, but it is one of six and stands as a lead until Colorado is read. Alta, two out: 15 of 18, TOO FEW. Jackson: 12 of 33 and 21 of 40, NOT A REASON BY ITSELF.
+- **We say 3 to 5" and they say 6"+.** Alta, next morning: 6"+ came on 16 of 21, against 37% of mornings at the same inches from us: passes, but alone of the six, so it is A LEAD and no card. Alta, two out: 15 of 18, TOO FEW. Jackson, 12 of 33 and 21 of 40, and Colorado, 31 of 88 and 35 of 77 (against 34 and 33%): NOT A REASON BY ITSELF.
+- **In Colorado the Denver office by itself** missed by about 3% more than NBM at both leads (ranges across zero). At A-Basin, with Loveland Pass, by 11 and 9% more.
+- **Winter Park, with Berthoud Pass, is a lead:** with them in the miss was 4.6% smaller at both leads (2.38 to 2.27", 2.65 to 2.53"), in 4 of 4 and 4 of 5 winters, and the next morning they say 6"+ more often (45 mornings against NBM's 26; 28 and 20 of them right; it came on 60). One place of five, looked at beside the reading, and a tenth of an inch: nothing to act on. On Apr 30 it is read alone. The next morning in Colorado, taking them in helped most at Winter Park and Copper and hurt at Steamboat (5.8% more, in all four winters), whose report is mid-mountain and whose start already runs high.
+- **Denver's low to high end,** both halves added: at Snowmass the report came in *over* the high end on 45% of mornings the next day and 49% two out, at Winter Park on 31 and 35%; at Steamboat and A-Basin on 13 to 26%.
 - **Riverton's low to high end,** both halves added (3 to 9" on average): the report landed inside 69% of the time the next morning and 64% two out; over the high end 16 and 23%.
 
 **Looked at after the reading, so no rule (Alta):** where they stood 5" or more *above* us, the snow came in much nearer ours: we said 10.7", they 19.9, 12.9 fell (19 mornings; two out 11.9, 19.6, 14.4 on 16), theirs the closer on 13 of 35. Where they stood 5"+ *below* us, they were closer on 15 of 19. On the biggest calls, 18"+ with them in, both run high: about 21" said, 17.5 fell the next morning (19) and 14.7 two out (18). So they are a voice in the average, never a reason to go all the way up to theirs.
 
 **This December, forecasts only (no report read):** with them in as a fourth voice beside NBM, HRRR and Utah's RRFS, Alta's next-morning start would have moved by 0 to 0.9" on its storm mornings, always down or level: Dec 16 2.1 to 1.7, Dec 22 7.8 the same, Dec 23 7.3 to 7.0, Dec 26 4.5 to 3.7, Dec 31 6.4 to 5.5.
 
-**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is.
+**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is. Aybars said yes the same day (PR 464). Colorado, read after that, stays as it is too.
 **Limits.** The old NBM (version 4); today's is version 5. Utah's RRFS wasn't in the past start, so live they'd be the fourth voice of four. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Four and five winters.
 Code: `research/nws_peak_grade.py`.
 

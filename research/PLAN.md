@@ -6041,7 +6041,7 @@ Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses with
 
 **One alone isn't enough.** Readings 1 and 2 give six answers and the flag six. If only one of the six passes, it is told as **A LEAN** (a lead, for the flag), since with two starts that miss exactly alike one or more of six passes 16% of the time (the reviewer's 200 worlds), and one flag of six comes up falsely now and then.
 
-**Alta and Jackson first** (added Dec 30 before any read): their reports are public, Colorado's are on Aybars's PC, which has to be connected. So those two are read now and Colorado when the file can be reached. No rule or code changes between the two, and the line above is applied once all six answers are in.
+**Alta and Jackson first** (added Dec 30 before any read): their reports are public, Colorado's are on Aybars's PC, which has to be connected. So those two are read now and Colorado when the file can be reached. No rule or code changes between the two, and the line above is applied once all six answers are in. (Colorado read the same morning, code unchanged.)
 
 **Beside, no reading:** each place alone; theirs against NBM's, each by itself; by winter; and **their low to high end**, both halves added: how often the report lands under, inside and over. No product says what share the ends stand for, and adding two halves' ends makes too wide a range, so this only says how wide a printed range was in practice. Only issues whose ends belong to their forecast (Denver from Dec 15 2022 to Oct 9 2025, Riverton from Dec 1 2022, neither from Oct 1 to Dec 10 2023); none exist for Alta, and none is given for Copper, which averages two peaks.
 
