@@ -1,0 +1,153 @@
+FXUS02 KWBC 300729
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+229 AM EST Wed Dec 30 2026
+
+Valid 12Z Sat Jan 02 2027 - 12Z Wed Jan 06 2027
+
+
+...Very wet pattern continues along West Coast through next 
+week...
+
+
+...Overview...
+
+A deep East Pacific trough moves onshore and intensifies into a 
+cutoff low this weekend, while it spreads heavy rain, heavy 
+mountain snow and strong winds from California to the Great Basin 
+and Four Corners. The cutoff low induces surface cyclogenesis and 
+the resulting mid-latitude cyclone goes on to produce heavy 
+rain, wind, and possibly heavy snow concerns from the 
+Intermountain West to the Northern/Central High Plains early next 
+week. A downstream ridge begins to degrade and shift east under the
+influence of the aforementioned upstream wave, while supporting 
+well above average to record temperatures across the north-central
+U.S.. Meanwhile, a negatively-tilted shortwave over southeastern 
+Canada pivots across the Northeast, producing lake effect snow 
+for the Great Lakes. The system then redevelops into a closed low 
+over the Atlantic. Another East Pacific disturbance enters the 
+Pacific Northwest late this weekend into early next week, bringing 
+renewed chances for impactful heavy coastal rain and heavy 
+mountain snow to portions of the Western U.S.. Yet another trough
+brings more heavy precipitation to the Northwest by the middle of
+next week.
+
+
+...Guidance/Predictability Assessment...
+
+Models struggle to agree on the amplitude of the Western U.S.
+pattern on Saturday as the cutoff low begins to separate from the
+northern stream. Guidance consolidates around a closed mid-level
+low over the Central U.S., however, there's notable uncertainty
+with the intensity and timing of the newly developed low off the 
+Northeast Coast on Sunday. The pattern in the Northwest also becomes
+highly variable starting on Monday. The deterministic Euro and
+ECAIFS are favored in the blend through day 5. The ECENS, GEFS and
+AIGEFS are useful in mitigating any of the timing/intensity
+differences between deterministic guidance across the CONUS on days
+6 and 7. 
+
+
+...Weather/Hazards Highlights...
+
+A dynamic and sprawling mid-latitude cyclone develops in the lee 
+of the Rockies, spreading heavy rain/snow and high winds into 
+portions of the Intermountain West/Rockies/High Plains this weekend.
+There's an increasing signal for heavy rainfall with some
+thunderstorm activity to develop over the Central/Southern U.S. through
+early next week as well. Lingering rainfall could cause additional
+flash flooding in Southern California, where a slight risk (at 
+least 15% chance) of excessive rainfall is in effect, on Saturday.
+ 
+Another round of heavy precipitation arrives along the West Coast 
+on Sunday, but with a much less persistent stream of moisture than 
+the previous system. Given the recent heavy rainfall, flash 
+flooding will likely be a concern once again. An elongated slight
+risk extends across the central coastline, from the Bay Area down
+through Monterey County. The next round arrives on Tuesday, but
+this time along the Pacific Northwest Coast from Washington down 
+to northern California. Heavy Rain and high elevation mountain snow
+are expected.
+
+Temperatures will be well above average across portions of the 
+central U.S. Sunday through Tuesday. Minimum temperatures may be 
+tied or broken for portions of the Northern Plains, Upper Midwest 
+and Upper Great Lakes during this time.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
