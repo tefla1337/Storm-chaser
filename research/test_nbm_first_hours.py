@@ -45,4 +45,15 @@ gone = even[1].copy()
 gone[40, 2, 3] = np.nan
 x = f.by_lead_days(even[0], gone, days)
 assert np.isnan(x[:, 0, 2]).sum() == 2 and np.isnan(x[:, 0, 1]).sum() == 1, "a day short of an hour is out, at that place alone"
+# a number that shrinks with the hour for another reason isn't put down to the first hours
+hold = np.ones(30)
+hold[12:] = 1.2
+far = invent(hold, days)
+w = f.tomorrow(*far[:4], days)
+r = f.against(days, w, list(range(S)))
+assert f.label_evening(*(v[3] for v in r)) == "Pulled down" and f.evening_over_mended(days, w, list(range(S)))[1].startswith("not shown")
+w = f.tomorrow(*dry[:4], days)
+assert f.evening_over_mended(days, w, list(range(S)))[1] == "the first hours carry it"
+keep = f.without_biggest(days, w[:, 0].sum(1))
+assert (~keep).sum() == 10 and w[~keep, 0].sum() >= w[:10, 0].sum()
 print("ok")

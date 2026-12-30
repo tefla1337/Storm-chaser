@@ -84,7 +84,7 @@ def label_start(v, low, high):
 
 
 # ---------- test 2 ----------
-SPAN = 24
+ENOUGH = 85                                                     # whole days of the fall's 90, or nothing is read
 WAYS = ("whole morning run", "12z run", "by the 18z run", "evening page", "late page", "all first hours", "evening page, mended")
 
 
@@ -108,16 +108,27 @@ def tomorrow(runs, snow, cruns, first, days):
     return np.where(np.isfinite(out).all(1, keepdims=True), out, np.nan)
 
 
-def against(days, w, sites):
-    """[way] (total over the whole morning run's, low, high)."""
+def without_biggest(days, v):
+    """[day] False in the ten-day block with the most of v [day]."""
+    b = hf.blocks(days)
+    return b != np.argmax(hf.in_blocks(v, b))
+
+
+def against(days, w, sites, over=0):
+    """[way] (total over the way `over`'s, low, high); 0 is the whole morning run."""
     v = np.nan_to_num(w)[:, :, sites].sum(2)
     b = hf.in_blocks(v, hf.blocks(days))
     whole, many = b.sum(0), hf.redraw([b], np.random.default_rng(SEED))
-    return whole / whole[0], *hf.ends(many / many[:, :1])
+    return whole / whole[over], *hf.ends(many / many[:, over:over + 1])
 
 
 def label_evening(v, low, high):
     return "Pulled down" if v <= .9 and high < 1 else "Pushed up" if v >= 1.1 and low > 1 else "Neither" if low > .9 and high < 1.1 else "Unclear"
+
+
+def from_first_hours(v, low, high):
+    """The evening page over the mended one: do the first hours themselves carry the move?"""
+    return "the first hours carry it" if (v <= .95 and high < 1) or (v >= 1.05 and low > 1) else "not shown to come from the first hours"
 
 
 # ---------- beside the reports ----------
@@ -143,6 +154,11 @@ def fall_days(last=FALL[1]):
 def cell(t, i=None):
     v, a, b = (x if i is None else x[i] for x in t)
     return f"{v:.2f} ({a:.2f} to {b:.2f})"
+
+
+def evening_over_mended(days, w, sites):
+    r = against(days, w, sites, over=6)
+    return cell(r, 3), from_first_hours(*(v[3] for v in r))
 
 
 def counts(old, new):
@@ -186,10 +202,20 @@ def score(old, new):
     cs = [starts(e, five)["curve"] for e in main.values()]
     out += [f"| {h + 1} | " + " | ".join(cell(c, h) for c in cs) + " |" for h in range(18)]
     w = tomorrow(runs, s, cruns, first, days)
-    out += ["", "# Test 2: tomorrow's 24 hours, each way over the morning run's hours 7 to 30, this fall", "", "| Place | " + " | ".join(WAYS[1:]) + " | Reading, evening page |", "|" + "---|" * (len(WAYS) + 1)]
+    held = int(np.isfinite(x[:, 0, 0]).sum()), int(np.isfinite(w[:, 0, 0]).sum())
+    if min(held) < ENOUGH:
+        sys.exit(f"whole days held: test 1 {held[0]}, test 2 {held[1]}; {ENOUGH} needed")
+    keep = without_biggest(days, np.nansum(x[:, 6:12][:, :, five], (1, 2)))
+    r = starts([(days, np.where(keep[:, None, None], x, np.nan))], five)
+    out += ["", f"This fall, Colorado, without its snowiest ten days (whole days held: {held[0]} of {len(days)}): {cell(r['start'])}, {label_start(*r['start'])}."]
+    out += ["", "# Test 2: tomorrow's 24 hours, each way over the morning run's hours 7 to 30, this fall", "", "| Place | " + " | ".join(WAYS[1:]) + " | Reading, evening page | Evening page over mended |", "|" + "---|" * (len(WAYS) + 2)]
     for p, c in PLACES.items():
         r = against(days, w, [codes.index(k) for k in c])
-        out.append(f"| {p} | " + " | ".join(cell(r, i) for i in range(1, len(WAYS))) + f" | {label_evening(*(v[3] for v in r))} |")
+        out.append(f"| {p} | " + " | ".join(cell(r, i) for i in range(1, len(WAYS))) + f" | {label_evening(*(v[3] for v in r))} | {(m := evening_over_mended(days, w, [codes.index(k) for k in c]))[0]}, {m[1]} |")
+    keep = without_biggest(days, np.nansum(w[:, 0][:, five], 1))
+    b = np.where(keep[:, None, None], w, np.nan)
+    r, m = against(days, b, five), evening_over_mended(days, b, five)
+    out += ["", f"Colorado without its snowiest ten days: evening page {cell(r, 3)}, {label_evening(*(v[3] for v in r))}; over mended {m[0]}, {m[1]}."]
     wet = np.nan_to_num(w)[:, 0][:, five]
     out += ["", f"Colorado: {int(np.isfinite(w[:, 0, 0]).sum())} whole days, {int((wet.sum(1) >= 5).sum())} with an inch a mountain or more in the morning run, {wet.sum() / 5:.1f} inches a mountain in all."]
     (new / "first-result.md").write_text("\n".join(out) + "\n")
@@ -198,6 +224,8 @@ def score(old, new):
 
 def reports(new):
     import score_forecasts as sf
+    if not (new / "first-result.md").exists():
+        sys.exit("tests 1 and 2 are read first")
     codes = list(RESORTS)
     runs, s, cruns, first = fall(new, codes)
     days = pd.date_range("2026-11-01", FALL[1] - pd.Timedelta(days=1))
