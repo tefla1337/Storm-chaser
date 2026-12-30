@@ -34,7 +34,7 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
   13:1). Where a total is a range, a split needs both ends to pass; if only some do, it says so and gives no middle.
   At the five Colorado sites the start is Colorado's own, below, and no middle is printed.
 - Colorado's start (Dec 30 2026; card "Colorado's start: 70% European, 30% American"), Steamboat, Winter Park, A-Basin, Copper and Snowmass: the ensembles' one number there, in the same windows, split or not: EURO of the European's total and the
-  rest of the American's (research/PLAN.md section 94). A total that is a range gives a range. Where the American is the one with far more, a second sentence says how such storms have gone: words only.
+  rest of the American's (research/PLAN.md section 94). A total that is a range gives a range. Where the American is the one with far more, but at Snowmass, a second sentence says how such storms have gone: words only.
 - Storm temperature (Dec 30 2026; card "Jackson: a mild storm tends to fall short of the number"), Jackson, totals of 2 or 3 mornings first due 4 to 8 days after the run's date, the last 9 at most: C 400 m above the stake from the newest 15-day chart run whose files both hold
   the model's own (`crest`), worked out as Alta's is, and whether that is cold (COLD or colder), mild (WARM or milder) or in between. Words only: no amount or start comes from it. No such run: no line.
 - Alta's start (card "Alta's start: the 15-day chart's middle, but in warm storms"): the ensembles' one number there, in the same windows, split or not. The families stay as drawn. Two ways:
@@ -267,7 +267,7 @@ def colorado_start(r, site, lead, mornings):
         return None
     e, g = (r[f]["total"] for f in NAMES)
     lo, hi = (f"{math.floor(round(EURO * a + (1 - EURO) * b, 2) + .5)}" for a, b in zip(e, g))
-    far = all(b - a >= SPLIT_IN and b >= SPLIT_TIMES * a for a in e for b in g)
+    far = site != "SMASS" and all(b - a >= SPLIT_IN and b >= SPLIT_TIMES * a for a in e for b in g)      # at Snowmass such storms beat the number four times in ten
     return (f"COLORADO'S START: {lo + ' to ' + hi if lo != hi else lo}\", {100 * EURO:.0f}% of the European and {100 - 100 * EURO:.0f}% of the American, split or not. Quote the families as they are."
             + " The American is the one with far more: past storms like it beat this number one time in four and came in under half of it four times in ten. Say so in Why; it moves no number." * far)
 

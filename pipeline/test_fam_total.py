@@ -286,6 +286,7 @@ def test_colorado_start():
     assert start(one(7), one(6)).startswith('COLORADO\'S START: 7"') and "far more" not in start(one(7), one(6)) + start(one(15), one(5)), "no split, or the European the higher"
     assert start((14.1, 15.6), one(5.5)).startswith('COLORADO\'S START: 12 to 13"'), "Steamboat, Jan 2 to 4 2027, 00z Dec 29: a range stays a range"
     assert "far more: past storms like it" in start(one(5), one(12)) and "far more" not in start((5, 9), one(12)), "only when every reading makes it a split"
+    assert "far more" not in start(one(5), one(12), site="SMASS") and "far more" in start(one(5), one(12), site="SCEC2")
     assert [bool(start(one(9), one(9), site=x)) for x in (*ft.COLORADO, "CLN", "JHRV")] == [True] * 5 + [False] * 2
     for lead, mornings, ok in ((2, 3, 0), (3, 1, 0), (3, 4, 0), (7, 3, 1), (8, 3, 0), (8, 2, 1), (9, 2, 0)):
         assert bool(start(one(9), one(11), lead=lead, mornings=mornings)) == bool(ok), (lead, mornings)
