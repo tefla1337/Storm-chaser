@@ -238,12 +238,16 @@ likely off the NBM's land closer to the report? Snow only.
   Still on the average (Dec 24 2026, before any `three-way` row was logged). From method m12 our number for the next report starts, at five
     sites, from the average of three models ("Three-model start" below), not from the NBM. A row that never left that start is not a move by us.
     - Which rows: current-point rows of method START_METHOD (m12) or later, for the next report alone (snow_from = snow_to = the day after issue,
-      so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it.
+      so lead 1), with an average standing. Methods compare by the number after the m (m9 is before m12); a blank or malformed label is before it. Alta has more: below.
     - The average standing: from the last three_way.py run logged above our row in the file, for the same issue day, site and morning. File order,
       since a run is logged before the rows that start from it: an afternoon average can't be the start of a morning row. No run above it, or that run
       logged NBM alone: none stands. A page with nothing at 3"+ logs none, so this also holds rows that did start from an average nobody can now read.
       Known limit: an afternoon run that logs no row (archive not read, or after 9 pm) leaves the morning's average standing for a row of ours first
       logged that evening. The log can't tell it from an evening whose newest model run was already logged, when the morning's average is still right.
+    - Alta, issued to Apr 30 2027 from method m27 (Aybars, Dec 30 2026): its start has the Weather Service in as a fourth voice, and the three-way row's note says it
+      (`start=`). There that number is the average standing. The row's own amount stays the average of three, which "Three-model start" grades as before.
+      The report after it has a start of its own there (`after=`, NBM averaged with the Weather Service): a row for that morning alone is held against it the same way,
+      and a row of several mornings beginning there is numbered with the others below. No `after=` standing: that morning is counted against the NBM, as anywhere.
     - Left it: Moved's own two-part test with the average in the NBM's place. Then the row is counted against the NBM like any other, moved or stayed.
     - Never left it: in no line of the table, neither moved nor stayed, and never graded here ("Three-model start" grades the average). Counted under
       the table, with how many of them were far enough from the NBM to have counted as moved.
@@ -1117,6 +1121,12 @@ def is_shadow(r):
 
 def is_start(r):
     return source_of(r) in START_SOURCES
+
+
+def start_in_note(r, what="start"):
+    """Alta's start with the Weather Service in, off the note of a row three_way.py logged (its header, ALTA), or None. what: "after" for the report after next."""
+    m = re.search(rf" {what}=(\d+\.\d+)(?= |$)", r.get("note") or "")
+    return num(m[1]) if m else None
 
 
 def is_day(r):
@@ -2232,7 +2242,9 @@ def mark_starts(rows):
             if x:
                 k = (r["issued"].strip(), x["site"], x["day"])
                 run, avg = last.get(k, (None, None))
-                last[k] = (x["run"], num(r["snow_ml"]) if source_of(r) == START_SOURCES[0] else avg if run == x["run"] else None)
+                own = start_in_note(r)
+                last[k] = (x["run"], num(r["snow_ml"]) if own is None else own) if source_of(r) == START_SOURCES[0] else (x["run"], avg if run == x["run"] else None)
+                last[(*k[:2], x["day"] + dt.timedelta(1))] = (x["run"], start_in_note(r, "after"))
             continue
         m = (r.get("method") or "").strip()
         if source_of(r) != "system" or r["site"].strip() not in START_SITES or not METHOD_RE.fullmatch(m) or int(m[1:]) < START_METHOD:
@@ -2241,8 +2253,8 @@ def mark_starts(rows):
             (a, b, how), day = snow_window(r), d(r["issued"]) + dt.timedelta(1)
         except (KeyError, ValueError):   # a row no score reads
             continue
-        if how == "explicit" and a == day:
-            avg = last.get((r["issued"].strip(), r["site"].strip(), day), (None, None))[1]
+        avg = last.get((r["issued"].strip(), r["site"].strip(), a), (None, None))[1]
+        if how == "explicit" and (a == day or a == day + dt.timedelta(1) and avg is not None):
             r["start_mark"] = "long" if b > a else "none" if avg is None else avg
 
 
@@ -2280,9 +2292,9 @@ def moved_lines(sysrows, rows_in='the rows behind "Us vs NBM snow" on "every row
     marks = [x["start_mark"] for x in now if x.get("start_mark") is not None]
     if marks:
         had = sum(1 for m in marks if isinstance(m, float))
-        out += ["", f"Our numbers for the next report that start from the three-model average: {had} with an average standing, {had - len(still)} left it (in the table) and "
+        out += ["", f"Our numbers for the next report (at Alta also the one after it) that start from the three-model average or, at Alta, one with the Weather Service in: {had} with an average standing, {had - len(still)} left it (in the table) and "
                 f"{len(still)} never did (in no line of it: not a move by us; {sum(map(moved_off_nbm, still))} of them far enough from the NBM to have counted as moved). "
-                f"Counted as before: {marks.count('none')} with no average standing, {marks.count('long')} of several mornings that begin with the next report."]
+                f"Counted as before: {marks.count('none')} with no average standing, {marks.count('long')} of several mornings that begin with such a report."]
     _, _, n, _, _, closer, farther, tied = split(new)
     if n < MOVED_THIN:
         return out + ["", f"Fewer than {MOVED_THIN} moved rows at the current NBM point: counts only, no rate is given yet."]

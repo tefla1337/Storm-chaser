@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Looks taken after PLAN §100 was read, so descriptions and not tests: would a simple mend of our own numbers do as well as Vernier?   python3 research/vernier_after.py DIR   (DIR as vernier_wind.py)"""
+"""Looks taken after PLAN §102 was read, so descriptions and not tests: would a simple mend of our own numbers do as well as Vernier?   python3 research/vernier_after.py DIR   (DIR as vernier_wind.py)"""
 import pathlib
 import statistics as st
 import sys
@@ -52,6 +52,15 @@ def main(folder):
     v.show("spots it may have learned from (Alta, Jackson)", v.judge(v.cells([r for r in spot if r["k"] not in v.NEW], lambda r: abs(r["v"] - r["mph"]), lambda r: abs(r["ours"] - r["mph"])), need=3))
     kv, ko = v.learn(spot, "v"), v.learn(spot, "ours")
     v.show("all, each with its own factor a spot", v.judge(v.cells(spot, lambda r: abs(r["v"] * kv[r["s"], r["month"]] - r["mph"]), lambda r: abs(r["ours"] * ko[r["s"], r["month"]] - r["mph"]))))
+    ks = {}
+    for r in spot:
+        if (r["s"], r["month"]) not in ks:
+            others = [q for q in spot if q["k"] == r["k"] and q["s"] != r["s"]]
+            ks[r["s"], r["month"]] = sum(q["mph"] for q in others) / sum(q["ours"] for q in others) if others else None
+    pair = [r for r in spot if ks[r["s"], r["month"]]]
+    one, plain = (lambda r: abs(r["ours"] * ks[r["s"], r["month"]] - r["mph"])), (lambda r: abs(r["ours"] - r["mph"]))
+    print("\nOURS WITH ONE FACTOR LEARNED AT THE MOUNTAIN'S OTHER SPOTS, against ours as it is")
+    print("  " + ", ".join(f"{s} {st.mean(one(r) for r in x):.1f} v {st.mean(plain(r) for r in x):.1f}" for s in sorted({r["s"] for r in pair}) for x in [[r for r in pair if r["s"] == s]]))
     # our fall-off, deeper: the share at 150 m below the top that would have fit the other spots best
     full = {id(r): r["ours"] / v.share(v.TOPS[r["k"]][1] - v.SPOTS[r["s"]][1]) for r in spot}
     part = {id(r): min(max(v.TOPS[r["k"]][1] - v.SPOTS[r["s"]][1], 0) / v.DEEP, 1) for r in spot}

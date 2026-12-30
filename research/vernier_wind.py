@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vernier's 100 m wind and temperature at our stations against what the maps use. Rules: research/PLAN.md §100; the result: research/backtest.md.
+"""Vernier's 100 m wind and temperature at our stations against what the maps use. Rules: research/PLAN.md §102; the result: research/backtest.md.
 
   python3 research/vernier_wind.py counts DIR            hours in hand, nothing scored
   python3 research/vernier_wind.py tries DIR             the scorer on invented readings
@@ -328,7 +328,7 @@ def tries(folder):
 
 
 def group(folder):
-    """Question 2 again, on every third hour of each run (PLAN §100, "Added after the first read")."""
+    """Question 2 again, on every third hour of each run (PLAN §102, "Added after the first read")."""
     got = {}
     for p in sorted(folder.glob("group-*.csv")):
         for line in p.read_text().splitlines():
@@ -362,7 +362,7 @@ def main(argv):
         group(folder)
     elif what == "read":
         if "--reviewed" not in argv:
-            sys.exit("The rules and this code are reviewed first (PLAN §100); then add --reviewed.")
+            sys.exit("The rules and this code are reviewed first (PLAN §102); then add --reviewed.")
         first = score(table(folder))
         print("\n================ every zero dropped")
         second = score(table(folder, True))

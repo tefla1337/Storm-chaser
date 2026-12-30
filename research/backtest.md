@@ -6611,3 +6611,167 @@ A lead at most, whichever way it had come out: it ran past §95's own stop (the 
 **What stands:** §95's caution. It matters where a new HRRR run's next few hours are read by themselves, as on the page of hours. What is left of a falling storm starts from NBM (`pipeline/rest_of_storm.py`), except tomorrow's report at five resorts, which starts from the average of NBM, HRRR and Utah's RRFS (`pipeline/three_way.py`). There the dry hours are at most a quarter of the day in one model of three, so likely about 2% of the number; not tested.
 **Limits.** Only 12 surprises were left to find. The report stands for the stake. One pair of shares for all five mountains; Steamboat's own would add more there, and wasn't tried.
 Code: `research/alarm_filled.py`. What it fetched: `research-data` `surprise-alarm/filled.jsonl.gz`.
+
+## Do the Weather Service's written peak forecasts bring our snow number closer? (PLAN §97; Dec 30 2026)
+**For Aybars: at Alta yes, every winter, tomorrow and two mornings out. At Jackson and in Colorado it makes no difference.**
+Rules and code were reviewed on another model, then Alta and Jackson were read once at commit ea806339 and Colorado, whose reports are private, once at 789ee95 the same morning, with the code unchanged. Both of Alta's answers pass, so neither is one alone of six.
+
+| Mornings we or they said 2"+ | | Mornings | Fell | We said | They said | Our miss | With them in | Change (95%) | Winters better | 6"+ right, ours and with them | |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Alta** | next morning | 246 | 8.0" | 7.0 | 8.2 | 3.67" | 3.44" | -6.3% (-9.7 to -2.5) | 4 of 4 | 66%, 70% | **TAKE THEM IN** |
+| | two mornings out | 264 | 8.0" | 7.1 | 7.3 | 4.16" | 3.75" | -10.0% (-14.6 to -5.1) | 5 of 5 | 58%, 62% | **TAKE THEM IN** |
+| **Jackson** | next morning | 254 | 5.5" | 4.7 | 6.7 | 2.52" | 2.50" | -0.5% (-6.1 to +5.3) | 2 of 4 | 56%, 57% | NO CHANGE |
+| | two mornings out | 273 | 5.8" | 4.4 | 6.1 | 2.99" | 2.93" | -1.9% (-6.8 to +3.0) | 3 of 5 | 43%, 47% | NO CHANGE |
+| **Colorado, all five** | next morning | 933 | 4.3" | 3.9 | 4.6 | 2.09" | 2.07" | -0.5% (-2.7 to +1.7) | 3 of 4 | 41%, 42% | NO CHANGE |
+| | two mornings out | 1,109 | 4.1" | 3.8 | 4.1 | 2.35" | 2.31" | -1.6% (-3.3 to +0.3) | 4 of 5 | 33%, 33% | NO CHANGE |
+
+- **It isn't only the level:** with both numbers' levels evened, Alta's gain is 7.6 and 12.0%.
+- **By itself** the Salt Lake office missed by 17% less than NBM's newer 12z run the next morning and 12% less than its 06z run two mornings out, closer in every winter. Riverton at Rendezvous missed by 18 and 9% *more* than NBM, in every winter: it says 6"+ far more often (121 mornings against NBM's 74, 81 of them right against 59).
+- **We say 3 to 5" and they say 6"+.** Alta, next morning: 6"+ came on 16 of 21, against 37% of mornings at the same inches from us: passes, but alone of the six, so it is A LEAD and no card. Alta, two out: 15 of 18, TOO FEW. Jackson, 12 of 33 and 21 of 40, and Colorado, 31 of 88 and 35 of 77 (against 34 and 33%): NOT A REASON BY ITSELF.
+- **In Colorado the Denver office by itself** missed by about 3% more than NBM at both leads (ranges across zero). At A-Basin, with Loveland Pass, by 11 and 9% more.
+- **Winter Park, with Berthoud Pass, is a lead:** with them in the miss was 4.6% smaller at both leads (2.38 to 2.27", 2.65 to 2.53"), in 4 of 4 and 4 of 5 winters, and the next morning they say 6"+ more often (45 mornings against NBM's 26; 28 and 20 of them right; it came on 60). One place of five, looked at beside the reading, and a tenth of an inch: nothing to act on. On Apr 30 it is read alone. The next morning in Colorado, taking them in helped most at Winter Park and Copper and hurt at Steamboat (5.8% more, in all four winters), whose report is mid-mountain and whose start already runs high.
+- **Denver's low to high end,** both halves added: at Snowmass the report came in *over* the high end on 45% of mornings the next day and 49% two out, at Winter Park on 31 and 35%; at Steamboat and A-Basin on 13 to 26%.
+- **Riverton's low to high end,** both halves added (3 to 9" on average): the report landed inside 69% of the time the next morning and 64% two out; over the high end 16 and 23%.
+
+**Looked at after the reading, so no rule (Alta):** where they stood 5" or more *above* us, the snow came in much nearer ours: we said 10.7", they 19.9, 12.9 fell (19 mornings; two out 11.9, 19.6, 14.4 on 16), theirs the closer on 13 of 35. Where they stood 5"+ *below* us, they were closer on 15 of 19. On the biggest calls, 18"+ with them in, both run high: about 21" said, 17.5 fell the next morning (19) and 14.7 two out (18). So they are a voice in the average, never a reason to go all the way up to theirs.
+
+**This December, forecasts only (no report read):** with them in as a fourth voice beside NBM, HRRR and Utah's RRFS, Alta's next-morning start would have moved by 0 to 0.9" on its storm mornings, always down or level: Dec 16 2.1 to 1.7, Dec 22 7.8 the same, Dec 23 7.3 to 7.0, Dec 26 4.5 to 3.7, Dec 31 6.4 to 5.5.
+
+**Proposed to Aybars:** Alta's start takes the Weather Service in, for tomorrow and for two mornings out, as a trial to Apr 30 2027. Jackson stays as it is. Aybars said yes the same day (PR 464). Colorado, read after that, stays as it is too.
+**Limits.** The old NBM (version 4); today's is version 5. Utah's RRFS wasn't in the past start, so live they'd be the fourth voice of four. Alta's point moved from 8,900 to 9,800 ft in 2024-25. Four and five winters.
+Code: `research/nws_peak_grade.py`.
+
+## Are Colorado's odds of 6" and 12" honest, and do odds learned from past storms beat them? (PLAN §99; Dec 30 2026)
+**For Aybars: no, and yes. The odds that need mending most are for the next morning.** When the number for tomorrow is 3 to 5", our formula gives 6" a 5 to 30% chance; it came 23 to 45% of the time. Odds learned from past storms say 20 to 40%, and score better in all four winters. For storm totals 3 to 8 mornings out the gain is small but there in all six winters: 12"+ was said too often, and the ranges can be about 3" narrower at the top. **Nothing changes without Aybars's yes.**
+
+Rules and code were reviewed on another model, mended and committed before the one read (d79bafa). In brackets: 95%.
+
+**The readings (findings), as the rules set out**
+
+| | Storm totals, 3 to 8 mornings out | The next morning, said the afternoon before |
+|---|---|---|
+| Calls / ten-day blocks / winters | 23,880 / 94 / 6 | 857 / 71 / 4 |
+| Today's odds of 6"+ | said 45%, came 47%: **Not settled** | said 27%, came 35%: **Too low** |
+| Of 12"+ (next morning: 10"+) | said 19%, came 15%: **Too high** | said 13%, came 10%: **Too high** |
+| **The learned odds** | **Use the learned odds** | **Use the learned odds** |
+| Odds score, better by | 1.2% (0.3 to 2.3), 6 of 6 winters | 6.7% (3.4 to 9.7), 4 of 4 |
+| They said | 47% and 16% | 34% and 11% |
+| The range, most likely 6"+ | **Use the learned range**, score 5.9% better (2.1 to 9.8) | **Use the learned range**, 10.0% (5.4 to 14.4) |
+| Over the top / under the bottom, today's | 4% / 9%, *Too high* | 5% / 21%, *Too high* |
+| The same, learned (10% each is right) | 8% / 11%, *About right* | 7% / 12%, *Not settled* |
+| Average range, today's and learned | 2.6 to 19.3"; 3.0 to 15.9" | 5.5 to 13.8"; 4.4 to 12.7" |
+
+- **The members' disagreement adds nothing** (-0.1%, and 1.0%, -0.8 to 2.7, for NBM beside HRRR). A wide ensemble didn't mean wider odds here once the size of the number and the days ahead were known.
+- **The plain share of members past a line, as most apps show it, is no better than our formula** (0.4%, -1.0 to 1.9).
+
+**What it would look like.** The chance of 6"+ for the next morning, today's formula and learned (`after.md`):
+
+| Most likely | 2" | 3" | 4" | 5" | 6" | 8" | 10" |
+|---|---|---|---|---|---|---|---|
+| Today's | 5% | 5% | 10% | 30% | 50% | 80% | 90% |
+| Learned, all winters | 10% | 20% | 30% | 40% | 50% | 70% | 80% |
+| Came (calls) | 13% (246) | 23% (163) | 26% (125) | 45% (99) | – | – | – |
+
+**Trying to break it** (after the result, descriptions).
+- *Is it the NBM that was replaced in May?* No: started from HRRR alone, unchanged in these winters, the next morning's gain is 8.4% (4.6 to 11.7), 4 of 4.
+- *Is it our narrow habit for the next morning (0.6 to 1.5 times, from 5 rows of one day)?* Partly. Against wider habits the gain is 3.0 to 4.7%, still clear of 0 and 4 of 4 at each width tried.
+- *Is it one mountain?* Winter Park and Snowmass carry much of the next morning: 6"+ came there on 43% of these calls where today's odds said 21%, and even the learned ones say only 30%. At Steamboat, Copper and A-Basin together the gain is 2.6% (-2.6 to 6.9), 2 of 4: a lean. **At A-Basin the learned odds run 10 points too high** (30% said, 20% came), as they leave the mountain out on purpose.
+- *Storm totals:* without A-Basin the gain is 0.5% (-0.1 to 1.2), so much of it is A-Basin's high level (§76). In the last two winters 0.9% (-1.1 to 3.1).
+- *Is it only that "6 inches" on a report may be 5.5?* No: asking the formula for half an inch less leaves the gain about where it was (6.9% and, for totals, 1.6%, -0.1 to 3.3).
+
+**What it says and doesn't.** The clearest fault is the next morning's: too sure that a 3" call won't make 6". It grades the number a call starts from and a rebuilt range, not our calls. These winters were read many times before, though never for this. Mountains share storms. Steamboat's report is mid-mountain and we forecast its summit, so its odds up top should be better than these. 18" came less often than said (5% against 9%) and 24" as well; those lines weren't graded.
+
+**A lighter way does as well: change only the range** (`lighter.md`, tried after the result). Put in the learned range, its low held to 1", and let the formula in use make the odds from it. Against today's that passes the same five marks on both kinds of call: 1.3% (0.8 to 1.8), 6 of 6 winters, and 5.3% (3.3 to 7.0), 4 of 4. The learned odds themselves are no better than that (-0.1%, -0.7 to 0.6; 1.5%, -0.4 to 3.3). That points at the ranges more than the formula. The app, the updates and the grading then need no second kind of odds. For the next morning it says 6"+ 32% where 35% came (today's 27%); on calls of 3", 16% where 23% came (today's 5%). Without A-Basin the storm totals keep their gain (1.1%, 0.6 to 1.6). For A-Basin's next morning it scores no better (-1.8%, -7.6 to 2.4), so that one is left as it is. Storm totals under 6" gain on the odds and not on the range's own score (-0.6%, -2.2 to 0.9). **Its cost:** over all storm totals the range's own score gains 1.8% (0.2 to 3.4), under the 3% the rules asked of a new range, which were set for 6"+ calls first due 4 to 8 out (there the learned range passed at 5.9%). And first due 7 or 8 out, 18% of reports come in under its bottom (today's 9%; 10% is right), because a low of 0 is held to 1" so the call keeps its odds. Leaving A-Basin's next morning out was also chosen after the result.
+
+**Proposal, Aybars decides.** In Colorado the range starts from past storms: totals of 2 or 3 mornings first due 3 to 8 out, and the next morning (not at A-Basin). The odds follow from it as they do now. No most likely number and no call moves by itself. Read again on April 30 2027 on this winter's own calls.
+Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it needs the private reports.
+
+## Does Colorado's range mend tomorrow's odds at Alta and Jackson too? (PLAN §100; Dec 30 2026)
+**For Aybars: not shown by the rules, so nothing changes. What it did find: tomorrow's small numbers there, 2 to 5", ran low in these four winters, so 6"+ came more often than we'd have said, and a better range mends only part of that.** 6"+ came 53% of the time where a range like ours says 38%. The gap was smaller in the last two winters (41% against 36% in 2025-26), and the NBM was replaced in May, so this winter's own reports have to say whether any of it holds.
+
+392 calls of 2 to 15" in 60 ten-day blocks (Alta from the average of NBM and HRRR, holding 23 of the board's 24 hours; Jackson from NBM alone), winters 2022-23 to 2025-26, rules and code reviewed on another model and mended before the one read (261651d). In brackets: 95%.
+
+| | 6"+ said, narrow habit / wide / Colorado's range | Came | Colorado's range, odds score better than the narrow habit's | than the wide one's |
+|---|---|---|---|---|
+| Both (392) | 38% / 37% / 41% | 53% | 5.9% (3.9 to 7.8), 4 of 4 winters | 2.9% (0.9 to 4.6) |
+| Alta (191) | 41% / 39% / 43% | 58% | 4.6% (1.6 to 7.3) | 2.2% (-0.4 to 4.8) |
+| Jackson (201) | 35% / 35% / 39% | 49% | 7.5% (4.1 to 10.3) | 3.7% (0.4 to 6.6) |
+
+- **Colorado's range: Not shown.** It passed every mark but one: on calls of 6"+ it did worse than the narrow habit (at 9 to 15", 6.0% worse, 1.4 to 10.8), because it reads lower there and more fell. Against the narrow habit the gain is all in calls of 2 to 5".
+- **Taught here instead: Not shown**, on the same mark, though it beat Colorado's by 3.5% (1.0 to 5.5). A lead at most.
+- **6"+ was said too seldom with every range tried.** 12"+: not settled.
+
+**After the result, descriptions** (`after.txt`). On these calls Alta's reports added up to 1.31 times the number and 61% beat it (Jackson 1.13 and 53%), most on calls of 2 to 5" (1.63 and 1.36) and little or none on 6"+ (1.19 and 1.00), and less in the last two winters (Alta 1.18 and 1.11, Jackson 1.01 and 0.93) than in the first two. Alta's missing hour adds a little to its figure. At Alta HRRR is the low one (reports 1.60 times its snow, NBM 1.12). **Even so the average is a good start at Alta** (none was tested at Jackson): over 226 Alta mornings of any size where either said 2"+, it missed by 3.55" against NBM's 4.21", 16% less (8 to 23), and in all four winters; HRRR alone 3.81". A fifth added to it brought the total near right (8.8" for 8.4") and the typical miss up (3.70"), so don't raise it.
+
+**What it says and doesn't.** A small number for tomorrow left more room above it than our ranges gave. The live average has Utah's RRFS in it as well, and a new NBM; neither was tested. Mornings over 15" were left out. The winters were read before, and "Not shown" was likely even for a right range (§100).
+
+**Next:** April 30 2027, the same two questions on this winter's own next-morning numbers at both places (`TODO.md`).
+
+## NBM's first hours at our mountains (PLAN §101; Dec 30 2026)
+**For Aybars: NBM doesn't have HRRR's fault. Its first six hours hold 94% of the snow its earlier run had for the same hours, where HRRR's hold about 75% of the water.** Tomorrow's number on our NBM page did sink a little through the day this fall, by about 9% from morning to evening, but on so few storms that the truth could be 21% less or 6% more. Nothing changes.
+Rules and code were reviewed on another model and mended, then read once on the rules of commit 7dec925. In brackets: 95%.
+
+**How our page is put together (checked, not known here before).** Every hour of the day already past is the first hour of the NBM run that began as it did. By 7 pm that is 12 of tomorrow's 24 hours, by 11:30 pm 18.
+
+**1. The start: Neither dry nor wet** (hours 1 to 6 over the run before's hours 7 to 12, the same hours of weather)
+
+| | This fall, version 5, the one we use | Four winters, version 4 |
+|---|---|---|
+| **Colorado, the five** | **0.94 (0.87 to 1.00): Neither** | 1.01 (1.00 to 1.03) |
+| Steamboat | 0.92 (0.83 to 0.99) | 1.01 (0.99 to 1.02) |
+| Winter Park (Berthoud Pass) | 0.96 (0.90 to 1.02) | 1.01 (0.98 to 1.04) |
+| A-Basin (the tunnel) | 0.90 (0.80 to 1.02) | 1.02 (1.00 to 1.05) |
+| Copper (Vail Pass) | 0.94 (0.84 to 1.00) | 1.01 (0.99 to 1.04) |
+| Snowmass | 1.00 (0.92 to 1.08) | 1.02 (1.00 to 1.05) |
+| Alta | 0.98 (0.94 to 1.03) | 0.98 (0.96 to 1.00) |
+| Jackson | 0.89 (0.81 to 0.97) | 0.93 (0.92 to 0.95) |
+
+The old NBM was level in Colorado in all four winters (1.01 to 1.02). The new one's very first hour reads 0.89 (0.77 to 0.99), hours 2 to 6 0.92 to 0.97. Without the snowiest ten days: 0.94 (0.85 to 1.02), still Neither. Jackson starts a little short in both versions.
+
+**2. Tomorrow's number through the day: Unclear** (this fall, 89 days, over the morning run's hours 7 to 30)
+
+| | 12z run | With the 18z run | **Evening page, about 7 pm** | Late page, 11:30 pm | Evening page, no first hours in it |
+|---|---|---|---|---|---|
+| **Colorado, the five** | 0.95 (0.89 to 1.00) | 0.92 (0.82 to 1.02) | **0.91 (0.79 to 1.06): Unclear** | 0.86 (0.73 to 1.00) | 0.97 (0.87 to 1.08) |
+| Alta | 0.95 (0.86 to 1.01) | 0.96 (0.86 to 1.06) | 0.94 (0.85 to 1.08): Unclear | 0.90 (0.82 to 1.04) | 0.92 (0.87 to 1.01) |
+| Jackson | 0.95 (0.91 to 0.99) | 0.95 (0.91 to 1.00) | 0.90 (0.82 to 0.98): Pulled down | 0.85 (0.74 to 0.99) | 0.98 (0.91 to 1.04) |
+
+- **Is it the first hours?** By the marks they carry it: the evening page over the same page with no first hours in it is 0.94 (0.88 to 0.99) in Colorado, about two thirds of the sag, and the late page 0.89 (0.81 to 0.95, the reviewer's sum). A lead only: without the snowiest ten days the evening page still reads 0.91 (0.75 to 1.10), but the tie to the first hours no longer shows (0.95, 0.86 to 1.01).
+- Jackson's "Pulled down" is one of seven places printed beside the one that decides, so it is not a finding.
+- **It is a handful of storms.** Eighteen of the 89 days had an inch a mountain or more. The evening was lower on 14 of those 18 and in six of the eight ten-day spans with snow. The most went in Oct 31 to Nov 19 (16.2" a mountain in the morning runs, 11.5" by evening), then Dec 20 to 29 (9.6" to 7.6"); from Nov 30 to Dec 19 the evening said more.
+
+**3. Beside the reports (a description; NBM read at the resorts here, not the passes).** Dec 12 to 29, 46 resort mornings in Colorado with an inch or more: the evening page missed by 1.61" on average, the same page with no first hours by 1.70", the morning run by 1.71". So a mend would not have helped here.
+**A lead, found on the way: NBM the morning before said well under what fell.** 0.57 of the five Colorado reports together (80" of 140" over every morning held). One morning weighs a lot: 0.66 without Dec 15, 0.65 without Steamboat's summit (0.43 on its own; Snowmass 0.83). Low at Alta (31" of 58") and at Jackson (40" of the 50" at Rendezvous Bowl, of 59" on the resort's headline) too. It is 18 mornings and a few storms. The number was as low in the morning as in the evening, so it is not a first-hours fault. The Dec 22 check had 0.73 since November 1. Not a factor to use; read again on a date (`TODO.md`).
+
+**What follows, by the rules:** the fourth line of §101: recorded, closed. No mend is tested. "Unclear" leaves room for a sag of a fifth, so the same script is run once more on the whole winter (`TODO.md`, Apr 30; added after the read, not one of §101's lines).
+**Limits.** Nine ten-day blocks of one fall, so the ranges are rough. The passes stand in for Copper, A-Basin and Winter Park. What Open-Meteo puts in past hours was checked at Alta alone, on nine wet hours of three days.
+Code: `research/nbm_first_hours.py`. The runs read: the project's files, `mountain-model/nbm-first-hours/`.
+
+## Does Vernier's 100 m wind and temperature beat ours? (PLAN §102; Dec 30 2026)
+**For Aybars: not for wind on top, so the summit wind, the wind loading and the calls stay as they are.** It does know the temperature on top better, by about half a degree, and the wind lower down better at Alta's and Jackson's stations, which it may have learned from. By the rules both are put to Aybars; Claude advises against building either now.
+Vernier is Ai2's open model that sharpens HRRR to 100 m. HRRR's 00z run, January to April and November to December 2026, months it never learned from. Rules and code were reviewed on another model and mended, then read once at 94eac5a (the group forecast at 41b5e06).
+
+| Question | Average miss, Vernier | Ours | Vernier's gain (90%) | Closer at | Reading |
+|---|---|---|---|---|---|
+| 1. Wind on top in storms, as it comes | 5.9 mph | 5.4 | -9% (-18 to -1) | 3 of 9 | No real difference |
+| 2. The same, each with its own factor a mountain: single forecast | 5.1 | 5.4 | 6% (2 to 10) | 7 of 9 | No real difference, so the group was run |
+| **2. By the makers' group forecast: decides** (every third hour) | **5.5** | **5.4** | **-2% (-8 to 2)** | 5 of 9 | **No real difference** |
+| 3. Hours of 25+ mph: both, over either | 0.35 | 0.39 | | 2 of 9 | Not settled ("Worse" with every zero dropped) |
+| 4. Direction within 45 degrees | 91% | 91% | 0 (-1 to 1) | 3 of 9 | No real difference |
+| 5. Wind down the mountain in storms | 3.2 mph | 4.8 | 33% (25 to 40) | 6 of 7 | **Better** |
+| 6. Temperature on top, lift hours, one shift a mountain | 1.8 F | 2.2 | 19% (13 to 24) | 9 of 9 | **Better** |
+| Feels-like on top, each day's middle value (no say) | 3.3 F | 4.0 | 18% (12 to 23) | 9 of 9 | |
+
+24 to 49 storm days and 153 to 512 storm hours a top; Collins left out (11 days). Dropping every zero changes no reading but the third's. As it comes, with no shift, temperature is 2.1 against 2.4 F: Better, but not without Copper's old warm thermometer.
+- **By mountain, question 2 (single forecast):** closer at Copper (3.8 against 4.9 mph), Snowbird (6.9, 7.9), Steamboat (3.0, 3.8) and Jackson (4.1, 4.7); further at Winter Park (6.6, 5.6) and Alta (6.2 against 6.0, where ours is the University of Utah's own forecast). At the three tops it never learned from, 4% (-4 to 9).
+- **It reads strong wind low, as its makers say.** As it comes, 17 mph low where 35+ was measured (ours 8.5 low); with the factors, 13 and 10. Snowbird and Jackson need its wind raised by 49 and 42% to match.
+- **The group did worse than the single forecast here** (4% on the same hours, group -2%), the other way round from its makers' stations. Its hours line up with the single one's (no time shift fits better at any station), so a slip in the run is unlikely.
+
+**Looks taken afterwards (`research/vernier_after.py`), no say:**
+- **Down the mountain, most of the win is at stations it may have learned from.** Alta and Jackson: 49% (42 to 58). Snowmass and Highlands, which it never did: 8% (-12 to 22), not shown. The slopes between stations, which are what a map is for, are the second case. Give ours one factor a spot and Vernier's gain is 8% (4 to 12): it knows each spot's usual level more than which hours blow.
+- **Temperature: a mend of our own doesn't get there.** A line fitted a station, with the hour of day, takes ours from 2.2 to 2.1 F; Vernier stays 15% closer (11 to 20). Hours off by 5 F or more: 4% against 8%, of 4,569.
+- **One fall-off for every mountain is wrong both ways.** Our rule has Jackson's three lower stations at about 10 mph where 4 to 8 was measured, and Elk Camp at 5 where 10 was. A factor from the mountain's other stations helped at all three Jackson spots (5.7 to 3.1, 4.3 to 3.5, 5.3 to 3.2) and hurt at Snowmass's two (4.0 to 11.5, 5.2 to 5.7).
+
+**What follows, by the rules:** 2 is not better: wind on top is closed. 5 and 6 are: a trial of each is put to Aybars with a past storm drawn both ways (Snowmass, Feb 17 to 18 2026: project files, `vernier/snowmass-both-ways.png`). Claude's advice is to leave both: half a degree on top will rarely change a ski day, it would mean running a 1 GB model beside every update, and the fall-off win isn't shown where the map needs it. Look again only if its makers release a new one.
+**Limits.** One 100 m square for a summit; iced hours, likely the windiest, are lost; one winter's end and the next one's start; one run a day. Bridger and Teton Top have November and December only. Stations, not snow: nothing here says how a slope loaded.
+Code: `research/vernier_wind.py`; the model is run by `research/vernier_run.py`. Numbers at each station and hour: the project's files, `vernier/`.

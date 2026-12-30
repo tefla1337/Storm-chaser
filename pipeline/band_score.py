@@ -65,7 +65,41 @@ def start_shares(ml, first):
     return tuple(p + t * (q - p) for p, q in zip(*pair))
 
 
-def range_text(ml, first):
+# Colorado's starting ranges, learned from past winters (research/PLAN.md section 99: colorado_odds.fit on every winter; model-trust.md, "Colorado's ranges come from past storms").
+# The chance of T inches or more: logit = a + b * root T, with a from the root of the most likely, the mountain and the days ahead. The range is its 90% and 10% points.
+STORM_FIRST, STORM_N, STORM_ML = range(3, 9), (2, 3), (3, 24)   # first report morning days ahead, mornings in the total, inches most likely
+STORM_CURVE = 0.224, 1.790, -1.929, -0.613, 0.194               # a, root most likely, root T, days ahead, days ahead * root T
+STORM_PLACE = {"STORM": 0.0, "CABTP": 0.110, "CO070": 0.087, "SCEC2": -0.369, "SMASS": 0.039}
+NEXT_CURVE, NEXT_ML = (2.344, 2.009, -2.947), (2, 15)           # tomorrow's report by itself
+NEXT_PLACES = ("STORM", "CABTP", "CO070", "SMASS")              # not A-Basin, where the learned next morning did no better
+
+
+def learned_range(site, ml, first, n):
+    """(low, high) in whole inches from past storms, or None where they weren't tested: another place, window or size. first: days from the call to its first report morning; n: mornings."""
+    if ml is None:
+        return None
+    r = math.sqrt(max(ml, 0))
+    if site in STORM_PLACE and first in STORM_FIRST and n in STORM_N and STORM_ML[0] <= ml <= STORM_ML[1]:
+        a, m, t, d, dt_ = STORM_CURVE
+        late = (first - 5.5) / 2.5
+        a, b = a + m * r + STORM_PLACE[site] + d * late, t + dt_ * late
+    elif site in NEXT_PLACES and first == 1 and n == 1 and NEXT_ML[0] <= ml <= NEXT_ML[1]:
+        a, m, b = NEXT_CURVE
+        a += m * r
+    else:
+        return None
+    at = lambda p: half_up(max((math.log(p / (1 - p)) - a) / b, 0) ** 2)  # noqa: E731
+    return max(at(0.9), 1), at(0.1)             # a low of 0 would leave the call without odds
+
+
+def range_text(ml, first, site=None, n=None):
+    if site and site not in STORM_PLACE:
+        return f"{site}: --at takes {', '.join(STORM_PLACE)}; elsewhere leave it out"
+    ends = learned_range(site, ml, first, n)
+    if ends:
+        return f'start at {ends[0]}\u2013{ends[1]}", most likely {ml:g}" (Colorado, from past storms)'
+    if n == 1:
+        return "no starting range (one morning by itself has one only for tomorrow's report, 2 to 15\", not at A-Basin): set it by judgment"
     s = start_shares(ml, first)
     if s is None:
         why = "the most likely is under 6\"" if ml < START_MIN else "only first report mornings 4 to 9 days out are covered"
@@ -407,13 +441,14 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--brief", nargs=3, type=float, metavar=("LO", "ML", "HI"))
     ap.add_argument("--range", nargs=2, type=float, metavar=("ML", "FIRST"))
+    ap.add_argument("--at", nargs=2, metavar=("SITE", "MORNINGS"), help="with --range: a Colorado site code and how many report mornings the total covers")
     ap.add_argument("--issued", metavar="YYYY-MM-DD")
     a = ap.parse_args(argv)
     if a.brief:
         print(brief_text(*a.brief))
         return
     if a.range:
-        print(range_text(a.range[0], int(a.range[1])))
+        print(range_text(a.range[0], int(a.range[1]), *((a.at[0], int(a.at[1])) if a.at else ())))
         return
     if a.issued:
         import score_forecasts as sf

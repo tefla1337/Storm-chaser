@@ -178,6 +178,21 @@ def test_start_range():
     assert "by judgment" in b.range_text(4, 5) and "by judgment" in b.range_text(12, 3)
 
 
+def test_colorados_range():
+    """playbook/model-trust.md, "Colorado's ranges come from past storms"."""
+    at = b.learned_range
+    assert at("STORM", 9, 3, 3) == (4, 16) and at("SCEC2", 7, 4, 3) == (2, 12) and at("CABTP", 4, 1, 1) == (2, 8), "worked by the research script's own curve"
+    for call in (("CLN", 9, 4, 3), ("HIGH", 9, 4, 3), ("STORM", 9, 2, 2), ("STORM", 9, 9, 3), ("STORM", 9, 4, 1), ("STORM", 9, 4, 4), ("STORM", 2, 4, 3), ("STORM", 25, 4, 3),
+                 ("SCEC2", 6, 1, 1), ("STORM", 1, 1, 1), ("STORM", 16, 1, 1), ("STORM", None, 4, 3), (None, 9, 4, None)):
+        assert at(*call) is None, call
+    for site, first, n, sizes in [(s, d, 3, range(3, 25)) for s in b.STORM_PLACE for d in b.STORM_FIRST] + [(s, 1, 1, range(2, 16)) for s in b.NEXT_PLACES]:
+        got = [at(site, m, first, n) for m in sizes]
+        assert all(1 <= lo < m < hi for (lo, hi), m in zip(got, sizes)), "always gives a band and odds"
+        assert got == sorted(got) and [h for _, h in got] == sorted(h for _, h in got), "a bigger call never gets a smaller end"
+    assert b.range_text(9, 3, "STORM", 3).startswith("start at 4\u201316\", most likely 9\"") and b.range_text(9, 4, "STORM", 4) == b.range_text(9, 4), "a longer storm: the old card"
+    assert "--at takes" in b.range_text(9, 4, "HIGH", 3) and "--at takes" in b.range_text(4, 1, "cabtp", 1) and "by judgment" in b.range_text(8, 4, "SMASS", 1)
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in sorted(globals().items()):

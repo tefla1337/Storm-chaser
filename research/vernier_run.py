@@ -1,5 +1,5 @@
 """Run Vernier (Ai2's open model that sharpens HRRR's ground wind and temperature to 100 m) over our mountains, and read it at our stations. Forecasts only; no reading is opened here.
-What it is for: research/PLAN.md §100, scored by research/vernier_wind.py.
+What it is for: research/PLAN.md §102, scored by research/vernier_wind.py.
 
 SET UP (Dec 30 2026; Python 3.12, no graphics card, 4 cores and 15 GB are enough)
   git clone https://github.com/allenai/vernier && cd vernier && uv sync --extra hrrr       run everything below with its .venv's python and PYTHONPATH at the clone
