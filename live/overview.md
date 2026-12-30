@@ -71,5 +71,5 @@ For those mornings go by our numbers. For Alta that's 22" by New Year's and 17" 
 
 What I don't believe is the single European run, which gets Alta to 112". A big piece of that is one huge day on Tuesday, January 12, about 26", and its own members average a third of it. Past January 7 no day stands out. That's a wet pattern, not a storm to circle yet.
 
-## Latest look (2026-12-30, 12:16 pm)
-Nothing moved: the 12z European and American runs keep the New Year storms in Utah and Wyoming. The European trimmed Alta on Sunday and dropped the huge January 12 day we already doubted.
+## Latest look (2026-12-30, 4:40 pm)
+Utah's midday charts weren't in by 4:40 pm, and the Weather Service's newest Colorado and Jackson discussions keep the same reasoning. Nothing moved, and Alta stays a GO for Saturday to Monday.

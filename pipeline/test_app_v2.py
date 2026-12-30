@@ -233,21 +233,71 @@ def test_a_days_reasons_use_the_pages_own_snow_word():
 def test_a_skip_still_being_weighed_shows_its_second_opinion():
     if not shutil.which("node"):
         return
-    p = (ROOT / "v2" / "pages.js").read_text(encoding="utf-8")
+    p, st = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("pages.js", "story.js"))
     row = {"when": "Thu 12/31 – Sun 1/3", "where": "Alta, or Jackson", "call": "SKIP", "text": "I'd save the trip. Parking."}
     rows = [row | {"take": ["**Second opinion: good, not a trip.** One.", "Two."], "decide": "Decide Tuesday."}, row, row | {"call": "WATCH", "take": ["Our case."]}]
-    code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], GRIDKEY = "", asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5;
-      const esc = String, inline = String, cap = String, tidy = String, line = () => [], gap = () => "", colorado = gap, seasons = gap;
-      """ + p[p.index("const WHEREIS ="):p.index("function home() {")] + p[p.index("function trip(x, i) {"):p.index("/* Our number beside every model's")] + """
+    code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5, plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+      const esc = String, inline = String, cap = String, tidy = String, signOf = (x) => x.call, decideWord = (x) => x.decide || "";
+      """ + p[p.index("const WHEREIS ="):p.index("/* Home: the story that moves the map.")] + st[st.index("const voices ="):st.index("const theirs =")] + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
       const L = ahead().map((x) => ({ ...x, sites: [] })), trips = L;
       """ + p[p.index("  const to = (x) =>"):p.index(",\n    dec = rows.length")] + """;
-      console.log(JSON.stringify([L.map((x) => x.open), L.map(trip), L.map(to)]));"""
+      console.log(JSON.stringify([L.map((x) => x.open), L.map(CHASE.trip), L.map(to)]));"""
     opened, page, link = json.loads(subprocess.run(["node", "-e", code, json.dumps(rows)], capture_output=True, text=True, check=True).stdout)
     assert opened == [True, False, True], opened                                                    # a SKIP with nothing left to weigh stays one line
-    assert all(x in page[0] for x in ("I'd save the trip. Parking.", "good, not a trip.** One.", "<p>Two.</p>", "Decide Tuesday.")), page[0]
+    assert all(x in page[0] for x in ("I'd save the trip. Parking.", "<h2>good, not a trip</h2>", "<p>One.</p>", "<p>Two.</p>", "Decide Tuesday.")), page[0]
     assert [re.search(r'id="(\w*)"', x)[1] for x in page] == ["choice", "choice1", "choice2"]           # each trip's line on Home leads to its own section
     assert [x.split('"')[0] for x in (link[0], link[2])] == ["choice", "choice2"], link
     assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
+
+
+def test_the_chase_board_adds_up():
+    """The storm chasing page's two totals are the boxes as shown, its cycle runs back over storms with no dry morning between, and a scale's marks are round (v2/chase.js)."""
+    if not shutil.which("node"):
+        return
+    code = """const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+      const D = { sites: { A: { calls: JSON.parse(process.argv[1]).map(([first, last, before]) => ({ first, last, before: before && { first: before } })) } } };
+      """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
+      const F = (first, last, from = first) => ({ x: { first, last }, from, to: plus(last, 1), at: ["A"] });
+      console.log(JSON.stringify([CHASE.total([{ v: 6.4 }, { v: 4.4 }, { v: 2.6 }, { v: null }]), [38, 28, 11, 4].map((v) => [CHASE.scaleTo(v).max, CHASE.scaleTo(v).step]),
+        CHASE.cycle("A", F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-04", "2027-01-04")), CHASE.cycle("A", F("2027-01-11", "2027-01-12")), CHASE.cycle("A", F("2027-01-20", "2027-01-21")), CHASE.cycle("A", F("2026-12-31", "2027-01-01"))]));"""
+    calls = [["2026-12-31", "2027-01-01", "2026-12-30"], ["2027-01-02", "2027-01-03", None], ["2027-01-04", "2027-01-05", None], ["2027-01-08", "2027-01-09", None], ["2027-01-12", "2027-01-18", None]]
+    added, scales, run, board, late, dry, none, ahead = json.loads(subprocess.run(["node", "-e", code, json.dumps(calls)], capture_output=True, text=True, check=True).stdout)
+    assert added == 13 and scales == [[40, 10], [30, 10], [15, 5], [4, 1]], (added, scales)
+    assert ahead == ["2026-12-30", "2027-01-05"], ahead                                                         # and forward over the storms that follow with no dry morning
+    assert run == ["2026-12-30", "2027-01-05"] and board == ["2026-12-30", "2027-01-05"], (run, board)        # from the first report of a storm already falling
+    assert late == ["2027-01-01", "2027-01-05"], late                                                          # three mornings before the trip at most
+    assert dry == ["2027-01-11", "2027-01-18"] and none == ["2027-01-20", "2027-01-22"], (dry, none)            # the storm of Jan 8 and 9 is another one
+
+
+def test_the_chase_page_never_makes_up_a_morning():
+    """Storm chasing on made-up mornings (v2/chase.js): a morning without a number is a dash and is said so in the totals, home is held against the trip only on days both have, and
+    the past storms are held against the best four mornings on the board, not the ski days alone."""
+    if not shutil.which("node"):
+        return
+    code = """const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), day = (d) => new Date(`${d}T12:00`), g = (v) => `${v}`, esc = String, md = String, wd = String, num = String,
+        cap = String, inline = String, tidy = String, days2 = (a, b) => `${a} to ${b}`, daysFrom = (a, b) => { const o = []; for (let d = a; d <= b; d = plus(d, 1)) o.push(d); return o; },
+        howMany = (n) => ["none", "one", "two", "three", "four"][n] || n, firstMorning = () => "2027-01-01", look = (m) => (m.src === "ours" ? "ours" : "theirs"), stepOfSnow = () => "s1",
+        quality = () => ({ slr: 11, word: "dense" }), ahead = () => [], shared = () => 0, NAME = String, MTN = { CLN: { region: "utah" }, B: { region: "colorado", slug: "b" } }, SITES = ["CLN", "B"], WIND_AT = {},
+        [mornings, ALTA] = JSON.parse(process.argv[1]), line = (c) => mornings[c].map((v, i) => ({ d: plus("2027-01-01", i), v, src: v == null ? null : "ours" })),
+        D = { sites: { CLN: { name: "Alta", fell: { days: [] }, calls: [{ first: "2027-01-01", last: "2027-01-05" }] }, B: { name: "Bee", fell: { days: [] }, calls: [] } } };
+      """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
+      const F = { x: { first: "2027-01-03", last: "2027-01-04" }, from: "2027-01-03", to: "2027-01-05", at: ["CLN"], away: ["CLN"] }, all = ["2027-01-01", "2027-01-05"];
+      console.log(JSON.stringify([CHASE.grid(F, "CLN", [], all), CHASE.home(F, all), CHASE.winters(F, all), CHASE.grid(F, "CLN", [], ["2027-01-02", "2027-01-05"])]));"""
+    past = {"2024-25": [{"from": "2025-01-10", "in": 30, "ratio": 13}, {"from": "2025-02-10", "in": 36, "ratio": 9}, {"total": 400}], "2025-26": [{"from": "2025-12-20", "in": 35, "ratio": 13}, {"total": 300}]}
+    draw = lambda alta, home: json.loads(subprocess.run(["node", "-e", code, json.dumps([{"CLN": alta, "B": home}, past])], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    tots = lambda html: re.findall(r'<span class="tot[^"]*"><b>(.*?)</b>(?:<small>(.*?)</small>)?', html)  # noqa: E731
+    board, home, past_storms, short = draw([10, 10, 10, 5, 1], [0, 1, 3, 4, 0])
+    assert tots(board) == [('15"', ""), ('36"', "")] and "Whole cycle" in board, tots(board)
+    assert "Whole cycle" not in short and "All 4 mornings" in short, short                                   # a run longer than the board isn't called whole
+    assert 'Alta gets 8" more than Bee on your ski days' in home, home
+    assert 'add up to 35"' in past_storms and "once a winter" in past_storms, past_storms                    # 10 + 10 + 10 + 5: one of 35" or more in each winter; the ski days alone are 15"
+    board, home, past_storms, _ = draw([10, 10, None, 5, 1], [0, 1, 3, 4, None])
+    assert tots(board) == [('5"', "1 of 2 days"), ('26"', "4 of 5 days")] and past_storms == "", (tots(board), past_storms)
+    assert 'Alta gets 1" more than Bee on the one ski day with a number for both' in home, home
+    _, home, _, _ = draw([0, 0, 0, 0, 0], [None, None, 2, None, None])
+    assert "Little or nothing falls in Colorado on the ski days with a number" in home, home
+    board, home, _, _ = draw([10, 10, None, None, None], [None] * 5)
+    assert tots(board)[0] == ("–", "") and home == "", (tots(board), home)                                   # no number is not 0", and not "little or nothing"
 
 
 def test_the_go_page_says_when_traffic_builds_only_where_it_was_tested():
@@ -422,22 +472,20 @@ def test_has_our_number_held():
     """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
     if not shutil.which("node"):
         return
-    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
-    fn = s[s.index("function steady("):s.index("/* The block a trip")]
+    fn = (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "")
     few = [{"day": "2027-01-01", "pm": False, "ml": 10}, {"day": "2027-01-01", "pm": True, "ml": 6}, {"day": "2027-01-02", "pm": False, "at": "1:30 pm", "ml": 8.5}, {"day": "2027-01-02", "pm": False, "at": "6:30 pm", "ml": 8.5}]
     many = [{"day": f"2027-01-{d:02}", "pm": False, "at": at, "ml": 6 + (d * 5 + i * 3) % 9} for d in range(1, 15) for i, at in enumerate(("4:05 am", "9:35 am", "1:15 pm", "4:05 pm"))]
-    code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
-      plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
+    code = """const HOUR = 36e5, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
     """ + fn + """
-    const h = steady("A", D.sites.A.calls, 14);
-    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
+    const h = CHASE.moves({ trend: JSON.parse(process.argv[1]) }, 340, 190);
+    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text class="(?:now)?" x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
     draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
     dots, said, dates = draw(few)
     assert len(dots) == 4 and dates == 2 and [x[2] for x in said] == [8.5, 8.5, 6, 10], (dots, said, dates)      # the last number, then each one where it moved, newest first
-    assert [round((x - 30) / 148 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
+    assert [round((x - 34) / 142 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
     dots, said, dates = draw(many)
     assert len(dots) == 56 and dates <= 11 and said[0][2] == many[-1]["ml"]
-    assert all(abs(a[0] - b[0]) > 21 or abs(a[1] - b[1]) > 12 for i, a in enumerate(said) for b in said[:i]), said
+    assert all(abs(a[0] - b[0]) > 27 or abs(a[1] - b[1]) > 15 for i, a in enumerate(said) for b in said[:i]), said
 
 
 def test_every_day_shows_its_reasons_on_a_phone():
