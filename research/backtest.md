@@ -6218,29 +6218,42 @@ With the 3" charged a wider gap was no better a guide: the first won 47% (30 to 
 | The number's rise since morning | 51% | 59% | 55% |
 | Highest number at the other four | 40% | 46% | 42% |
 
-All others: Not shown. A page of nothing holds about one Lead. On the two winters before (HRRR alone): Steamboat's cold leans the same way but can't tell (39%, alone 0.29); its north wind holds (77%).
+All others: Not shown. A page of nothing holds about one Lead. On the two winters before (HRRR alone): Steamboat's cold can't tell (39%, alone 0.29; the two disagree, 22% and 67%); its north wind holds (77%).
 
 **3. Could it be used?** Steamboat's cold: 12 of 36 against 3 of 70, 1.4 due by size. By the rules, **worth proposing**. The north wind isn't: 15 of 48, 7.1 due, under the twice asked.
 
-**Looked at after the reading, so ideas and not results:**
-- **As an update would read it** (temperature at the wettest 6 hours, -9 °C and colder, the line the live Steamboat card already uses; every evening with 2 to 6" said, whatever the other mountains said): 13 of 48 got 6"+, against 4 of 63 on milder ones.
-- **Nearly all of it is from two winters.** By winter, cold then milder: 2022-23 8 of 22, 2 of 19; 2023-24 4 of 7, 1 of 16; 2024-25 1 of 13, 1 of 16; 2025-26 0 of 6, 0 of 12. Two snow-poor winters for big mornings, or luck: this can't say. In inches the cold does better in all four (§76: 1.30, 1.35, 1.50, 2.07).
-- **It isn't only midwinter:** cold 7 of 21 against 2 of 23 in January and February, 5 of 15 against 1 of 47 in the other months.
-- **Both models show it by themselves,** 12z runs, 2 to 6" said: HRRR, which hasn't changed, 12 of 29 at -10 or colder, 4 of 29 above -7; NBM 11 of 35, 2 of 49.
-- **When 6"+ is already said,** cold makes little difference (17 of 21 at -10 or colder, 29 of 36 above -7).
+**Looked at after the reading, so ideas and not results** (`later --reviewed`). Sorted as the live Steamboat card sorts: cold is -9 °C or colder at the wettest 6 hours, milder is everything else, from the American control run; every evening with 2 to 6" said, whatever the other mountains said.
+
+| | Cold: 6"+ came; fell over said | Milder: 6"+ came; fell over said |
+|---|---|---|
+| **All four winters** | **13 of 48; 1.28** | **4 of 63; 0.72** |
+| 2022-23 | 8 of 22; 1.25 | 2 of 19; 0.79 |
+| 2023-24 | 4 of 7; 1.84 | 1 of 16; 0.88 |
+| 2024-25 | 1 of 13; 1.11 | 1 of 16; 0.65 |
+| 2025-26 | 0 of 6; 0.93 | 0 of 12; 0.55 |
+| January and February; other months | 8 of 29; 5 of 19 | 2 of 18; 2 of 45 |
+| 2 to 3"; 3 to 4"; 4 to 6" | 2 of 18; 3 of 14; 8 of 16 | 0 of 16; 1 of 16; 3 of 31 |
+| HRRR alone (unchanged since), 12z | 13 of 37; 1.35 | 7 of 39; 0.93 |
+| NBM alone (the old version), 12z | 12 of 51; 1.05 | 5 of 66; 0.66 |
+| 6"+ already said | 26 of 33; 0.84 | 41 of 53; 0.73 |
+
+- **The big mornings are nearly all from two winters:** 12 of the 13. In the last two it is 1 of 19 cold, 1 of 28 milder, so the odds told nothing there. Snow-poor winters or luck: this can't say.
+- **In inches the cold did better in all four,** which is the steadier half of it. HRRR by itself shows it by less.
 
 **4. After the storm.** Each surprise beside its ordinary evening of the nearest number, by the gauges:
 
 | | Winter Park: surprises, ordinary | Steamboat: surprises, ordinary |
 |---|---|---|
 | Gauge water after the 18z runs; HRRR's for the same hours | 0.20 on 0.10"; 0.12 on 0.14" | 0.28 on 0.17"; 0.14 on 0.15" |
+| Gauge water before those runs | 0.07"; 0.04" | 0.07"; 0.10" |
 | Inches of snow to one of gauge water | 28; 14 | 25; 11 |
 | East-side wind | 0 of 20; 3 of 20 | 0 of 15; 1 of 15 |
 
-So a surprise is both more water than HRRR had and fluffier snow. Picking mornings by a high report makes both look bigger than they are. None followed a morning without a report, so none is two days in one.
+So a surprise is both more water than HRRR had and fluffier snow, and most of the water came after the evening's runs. Picking mornings by a high report makes both look bigger than they are. None followed a morning without a report, so none is two days in one.
 
 **What it says and doesn't.** The cold at Steamboat is §76's finding (cold storms bring 1.39 for each inch the others bring, the same winters) shown in the mornings that matter; it is **no second proof**. "Not shown" is weak: a tie that multiplies the odds by four is found only about half the time, so Winter Park may hide one. The evening's number is a stand-in for ours, half of it the old NBM. The report is mid-mountain; we forecast the summit.
 
-**Proposal, Aybars decides (words only; no number, range or call moves).** The live card on Steamboat's temperature leaves the next morning out. Add it: the evening before, with 2 to 6" said for the morning and -9 °C or colder in both models, one sentence that past cold ones this size reached 6"+ at mid-mountain about one time in four, against one in sixteen on milder ones.
-**On this December's forecasts** (no report read): with NBM's evening number at 2 to 6" the sentence would have shown for four mornings, December 14, 16, 22 and 26. Every wet Steamboat night so far was that cold, so this month it would not have told any two apart. For January 2 to 4 it would stay quiet as it stands (-6 to -10 °C).
-**Order:** rules and code committed and reviewed first (5b1ae30, mended in 0f43614); the review's finer sizes under 1" and stricter bar went in before the one reading. Code: `research/surprise_traits.py`.
+**Proposal, Aybars decides (words only, a trial; no number, range or call moves).** The live card on Steamboat's temperature leaves the next morning out. Add it: the evening before, with 2 to 6" said for the morning and -9 °C or colder in both models, one sentence that past cold ones this size reached 6"+ at mid-mountain about one time in four, milder ones one in sixteen.
+**It flatters.** The trait was picked and graded on the same evenings, and the sentence's odds are the version looked at after the reading, not the ruled 12 of 36 and 3 of 70. They were sorted by one American run; an update reads the two European ones and asks both to be cold, which was not tested and may show it less often.
+**On this December's forecasts** (no report read; NBM's evening number alone, the European ensemble's temperature from the runs saved on `runs-2026-27`): with 2 to 6" said the sentence would have shown for four mornings, December 14, 16, 22 and 26. Every wet Steamboat night so far was that cold, so this month it would not have told any two apart. For January 2 to 4 it would stay quiet as it stands (-6 to -10 °C).
+**Order:** rules and code committed and reviewed first (5b1ae30, mended in 0f43614); the review's finer sizes under 1" and stricter bar went in before the one reading. `later` was written after the reading, and after the review of this page asked for one cut throughout. Code: `research/surprise_traits.py`.

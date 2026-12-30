@@ -4,6 +4,7 @@
   surprise_traits.py DIR REPORTS counts               evenings by size of the number, and gaps: whether a report exists, never an amount
   surprise_traits.py DIR REPORTS tries                what the test can see, on invented surprises: the same
   surprise_traits.py DIR REPORTS read --reviewed      the one reading
+  surprise_traits.py DIR REPORTS later --reviewed     what was looked at after it: Steamboat's cold evenings as the live card would sort them
 DIR is laid out as for surprise_alarm.py (its pulled.jsonl unzipped), with storm-ski/gefs.csv.gz too. REPORTS is the private Colorado report file, read where it is: only counts, shares and averages are printed.
 """
 import collections
@@ -17,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import colorado_misses as cm  # noqa: E402
+import colorado_regrade as cr  # noqa: E402
 import surprise_alarm as sa  # noqa: E402
 
 PLACES = {"Winter Park": "CABTP", "Steamboat": "STORM"}
@@ -278,6 +280,29 @@ def after(root, rows, big, have):
             print(f"   inches of snow to one of gauge water, summed: {s / (d + n) if d + n else float('nan'):.1f}")
 
 
+def later(root, have):
+    """Steamboat, every evening with 2 to 6" said whatever the other mountains said, cold (-9 C and under at the wettest 6 hours) and milder. Written after the reading."""
+    air, data, (snow, _, nbm), said = cr.wettest(root), sa.load(root), points(root, sa.WINTERS), collections.defaultdict(list)
+    for (w, d), row in data.items():
+        t, r = air(d - cm.D1, d), have["STORM"].get(d)
+        if r is None or np.isnan(t):
+            continue
+        end = dt.datetime.combine(d, dt.time(5), sa.MT).astimezone(sa.UTC)
+        noon = (end - 24 * sa.H).replace(hour=12)
+        n = int((end - noon) / sa.H)
+        for name, f in (("the evening's number", row["Steamboat"]["evening"]), ("HRRR 12z alone", snow.get((f"{noon:%Y%m%d%H}", n, "Steamboat"))), ("NBM 12z alone", add(nbm, noon, 1, n, "Steamboat"))):
+            if f is not None:
+                said[name].append((w, d.month, f, t <= cr.EDGES[0], r))
+    ours = said["the evening's number"]
+    groups = [(name + ', 2 to 6"', [x for x in v if 2 <= x[2] < 6]) for name, v in said.items()]
+    two = groups[0][1]
+    groups += [(w, [x for x in two if x[0] == w]) for w in sa.WINTERS] + [("January and February", [x for x in two if x[1] in (1, 2)]), ("other months", [x for x in two if x[1] not in (1, 2)])]
+    groups += [(f'{a} to {b}"', [x for x in ours if a <= x[2] < b]) for a, b in ((2, 3), (3, 4), (4, 6))] + [('6"+ said', [x for x in ours if x[2] >= 6])]
+    for name, v in groups:
+        c, m = ([x for x in v if x[3] == k] for k in (True, False))
+        print(f'{name:32} cold: {sum(x[4] >= 6 for x in c)} of {len(c)} got 6"+, fell over said {sum(x[4] for x in c) / (sum(x[2] for x in c) or 1):.2f} | milder: {sum(x[4] >= 6 for x in m)} of {len(m)}, {sum(x[4] for x in m) / (sum(x[2] for x in m) or 1):.2f}')
+
+
 def invented(rows, trait, strength, rng):
     """Surprises drawn by the number, and by the trait's place among evenings of that size: `strength` is how many times the odds rise from its lowest to its highest evening. About 20 and 15, as section 81 counted."""
     cell = cells(rows)
@@ -319,6 +344,8 @@ def main():
             for strength, c in zip(STRENGTHS, ex.map(tried, [rows] * len(STRENGTHS), STRENGTHS)):
                 print(f"odds {strength} times from lowest to highest:", c)
         return None
+    if what == "later" and "--reviewed" in sys.argv:
+        return later(root, have)
     if what != "read" or "--reviewed" not in sys.argv:
         sys.exit("read needs --reviewed")
     rows, big = flags(rows, have)
