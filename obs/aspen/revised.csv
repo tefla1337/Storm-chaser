@@ -201,3 +201,9 @@ highlands,2026,12/26,17:00,unstated,Loge,Wind Dir,deg,,252,filled,2026-12-27T06:
 highlands,2026,12/26,17:00,unstated,Loge,Max Gust,mph,,6,filled,2026-12-27T06:11Z
 highlands,2026,12/26,17:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-27T06:11Z
 highlands,2026,12/26,17:00,unstated,Loge,Batt,V,,13.12,filled,2026-12-27T06:11Z
+highlands,2026,12/28,13:00,unstated,Loge,Temp,°F,,21,filled,2026-12-29T01:12Z
+highlands,2026,12/28,13:00,unstated,Loge,Wind Spd,mph,,5,filled,2026-12-29T01:12Z
+highlands,2026,12/28,13:00,unstated,Loge,Wind Dir,deg,,343,filled,2026-12-29T01:12Z
+highlands,2026,12/28,13:00,unstated,Loge,Max Gust,mph,,10,filled,2026-12-29T01:12Z
+highlands,2026,12/28,13:00,unstated,Loge,Net Rad,W/m²,,0,filled,2026-12-29T01:12Z
+highlands,2026,12/28,13:00,unstated,Loge,Batt,V,,14.04,filled,2026-12-29T01:12Z
