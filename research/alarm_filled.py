@@ -107,10 +107,10 @@ def big(truth, d):
     return {s for s in sa.SITES if truth.get((s, d), 0) >= sa.BAR[s]}
 
 
-def verdict(added, right):
-    if right >= MORE and right >= SHARE_RIGHT * added:
-        return "Points at more"
-    return "A little" if right and right >= SHARE_RIGHT * added else "No help"
+def verdict(added, right, control):
+    """added nights, surprises among them, surprises a lower line on the unfilled runs adds with at least as many nights"""
+    word = "No help" if not right or right < SHARE_RIGHT * added else "Points at more" if right >= MORE else "A little"
+    return word if word == "No help" or right > control else word + ", but no better than a lower line"
 
 
 def main():
@@ -140,7 +140,7 @@ def main():
     said("the live hint as it is", A)
     said("filled", B)
     more = B - A
-    print("added:", len(more), "nights,", len(more & all_big), "surprises:", verdict(len(more), len(more & all_big)))
+    print("added:", len(more), "nights,", len(more & all_big), "surprises")
     for w in sa.WINTERS:
         m = {k for k in more if k[0] == w}
         print(f"   {w}: {len(m)} added, {len(m & all_big)} surprises")
@@ -148,11 +148,13 @@ def main():
         new = [s for s in hinted(now[k]) if s not in hinted(was[k])]
         print(f"   {k[1]} {', '.join(f'{s} {was[k][s]['runs']:.1f} to {now[k][s]['runs']:.1f}' for s in new)} | at the bar: {', '.join(sorted(big(truth, k[1]))) or 'none'}")
     lines = sorted({x["runs"] / sa.BAR[s] for r in was.values() for s, x in r.items() if x["runs"] is not None and x["runs"] < LIVE[0] * sa.BAR[s]}, reverse=True)
+    C = A
     for c in lines:                                       # the same number of nights by a lower line on the runs as they are
         C = {k for k, r in was.items() if hinted(r, c - 1e-9)}
         if len(C) >= len(B):
             said(f"control, no fill, the runs' line at {c:.2f} of the bar", C)
             break
+    print("READING:", verdict(len(more), len(more & all_big), len((C - A) & all_big)))
     for name, data in (("as it is", was), ("filled", now)):
         for rule in ("1 runs alone", "4 lower runs, gauges strong"):
             t = sa.tally(data, truth, rule)
@@ -163,7 +165,7 @@ def main():
             t = sa.tally(data, truth, r, (w,)) if r else {}
             held["rings"] += t["wakes"] if r else 0
             held["right"] += t["right"] if r else 0
-        print(f"section 81's fair figure, {name}: {dict(held)}")
+        print(f"section 81's fair figure, {name}: {dict(held)} of {len(all_big)}: {'a third or more' if held['right'] >= len(all_big) / 3 else 'under a third'} caught")
     up = [now[k][s]["runs"] - was[k][s]["runs"] for k in was for s in was[k] if was[k][s]["runs"] is not None and was[k][s]["runs"] >= 2]
     print(f"where the runs said 2 inches or more the fill added {np.median(up):.1f} (middle), {max(up):.1f} at most")
 

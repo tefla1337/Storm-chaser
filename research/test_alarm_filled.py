@@ -33,7 +33,8 @@ def test():
     assert af.fill(row, have, {key[0]: (a, b)})[key]["Steamboat"]["runs"] is None
     x = {"evening": 0, "radar": None}
     assert af.hinted({"Steamboat": x | {"runs": 4.0, "gauge": None}, "Copper Mountain": x | {"runs": 3.9, "gauge": 0.34}, "Aspen Snowmass": x | {"runs": 6.6, "gauge": 0.5}}) == ["Steamboat"]
-    assert [af.verdict(*v) for v in ((9, 3), (10, 3), (3, 1), (4, 1), (0, 0), (5, 2))] == ["Points at more", "No help", "A little", "No help", "No help", "A little"]
+    assert [af.verdict(*v) for v in ((9, 3, 2), (9, 3, 3), (10, 3, 0), (3, 1, 0), (4, 1, 0), (0, 0, 0), (5, 2, 2))] == [
+        "Points at more", "Points at more, but no better than a lower line", "No help", "A little", "No help", "No help", "A little, but no better than a lower line"]
 
 
 if __name__ == "__main__":

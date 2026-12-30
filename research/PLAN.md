@@ -5971,9 +5971,10 @@ Levels are taken out first because a dry forecast wins on the average miss with 
 - **No help:** the rest.
 
 One in three because the hint as it is is right 4 nights in 10, and a hint costs a stake reading at 3:40 am, not a wake-up. Of the nights it passes over now, 12 of 428 are surprises, so by luck alone one in 36 would be.
-**Control, printed:** the runs' line lowered, with nothing filled, until it points to at least as many nights. If it finds as many surprises, the fill knows nothing a lower line doesn't, and the page says so; a lower line is then the simpler thing to offer.
+**Control:** the runs' line lowered, with nothing filled, until it points to at least as many nights. If it finds as many surprises, the reading carries "but no better than a lower line", and the fill is not offered; a lower line is then the simpler thing, and it would need a test of its own.
 **Printed, with no say:** every added night with its numbers and the mountains at the bar; by winter; §81's rules 1 and 4 and its fair figure (each winter by the rule picked on the other three, bar: a third caught) with the fill; how many inches the fill adds.
 
-**What follows.** *Points at more:* offered to Aybars as a lead, with the control beside it. *A little* or *No help:* recorded, closed; the alarm stays, and the caution of §95 stands.
-**Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once.
+**What follows.** *Points at more*, and better than a lower line: offered to Aybars as a lead, with the control beside it. Anything else: recorded, closed; the alarm stays, and the caution of §95 stands.
+**Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
+**Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
 Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
