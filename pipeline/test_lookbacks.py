@@ -40,6 +40,15 @@ near = [r for d, x in (("05", "05"), ("06", "06"), ("07", "07")) for r in (row("
 check(list(lb.often(near)) == ["cold"], "three storms one after another are three, though their mornings touch")
 slid = [row("before", "Alta", "2027-01-05", "2027-01-06"), row("before", "Alta", "2027-01-06", "2027-01-07"), row("before", "Alta", "2027-01-08", "2027-01-09")]
 check(len(lb.storms(slid)) == 1 and lb.due(slid, "2027-01-08") == [], "a storm is followed from its last row, not its first")
+named = {**trip, "when": "2027-01-03 09:50", "writer": "m/morning", "turns_if": "Utah's European members at 15 inches or more", "known": "2027-01-04 04:35", "decide_by": "2027-01-04 20:00"}
+no = [{"when": "2027-01-03 12:00", "ski_from": "2027-01-05", "ski_to": "2027-01-08", "said": "no", "who": ""}]
+at = lambda now, rows=(named,), **k: lb.tests(list(rows), now, **k)          # noqa: E731
+check("15 inches or more. Can be read from 2027-01-04 04:35" in at("2027-01-03 13:10")[0] and "1 of 3 opinions" in at("2027-01-03 13:10")[0] and "TEST, Alta" in lb.text([named], "2027-01-03"), "a main update is told the test, before its run is in too")
+check(at("2027-01-04 20:01") == at("2027-01-03 13:10", said=no) == at("2027-01-03 13:10", [{**named, "turns_if": "", "known": ""}]) == at("2027-01-03 13:10", [trip]) == [], "none once he has had to decide, after his no, with no test named, or in a row from before the columns")
+check(at("2027-01-04 04:00", short=True) == at("2027-01-04 12:20", [{**named, "known": "2027-01-04 13:20"}], short=True) == at("2027-01-04 12:20", short=True) == [], "a short update: not before it can be read, nor when a main update comes before he decides")
+check(len(at("2027-01-04 16:40", short=True)) == 1 and at("2027-01-04 16:40", [{**named, "decide_by": "2027-01-05 09:00"}], short=True) == [], "but the last look before he decides is a short update's")
+again = [{**named, "when": f"2027-01-03 {h}", "writer": w, "turns_if": f"{n} inches"} for n, (h, w) in enumerate((("10:00", "m/morning"), ("11:00", "m/chat"), ("11:30", "m/chat@11:30"), ("13:20", "m/afternoon"), ("14:00", "m/pm@14:00")))]
+check("turns on: 3 inches" in at("2027-01-03 13:30", again[:4])[0] and "2 of 3" in at("2027-01-03 13:30", again[:4])[0] and "no second look" in at("2027-01-03 14:10", again)[0], "the last opinion's test counts, his own asks aren't counted, and after three the sentence alone")
 sample = pathlib.Path(__file__).resolve().parent / "fixtures/day/live/lookbacks.csv"
 check(lb.read(sample) == [] and sample.read_text().splitlines()[-1] == lb.COLUMNS, "the file's header reads")
 print("lookbacks: all passed")

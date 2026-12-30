@@ -10,8 +10,8 @@ process, advocate.
 
 ## Open
 
-- [process] **A second opinion can name a test that nobody rechecks, or that can't be settled in time (critic note, Claude, Dec 29 2026).** *Evidence:* the 9:52 am one on New Year's at Alta said it would turn "if the midday European backs" Salt Lake's 15", with a 1:30 pm deadline. No update was due to redo it (nothing had moved by a third), Utah's 12z charts come after 4 pm, and it was redone only because he asked. It then flipped to "Yes, it's good" on a direction (up 14%), with no amount.
-  *Proposal:* in `SECOND-OPINION.md`, what would change its mind needs a number, a source and an hour before he decides; in `SCAN.md`, a named test whose run has landed makes a second look due. His yes first: it changes what the updates write. (Claude, Dec 29)
+- [weight] **The 4:35 pm short update waits for a Utah chart that has lately come about every other day (critic note, Claude, Dec 29 2026).** *Evidence:* on the season's branch, Utah's 12z snow charts are missing for 7 of the 15 days from Dec 15 to 29 (Dec 19, 21, 23, 24, 26, 27 and 29), and the Dec 29 update found nothing to read there. The 1:31 pm second opinion that day also hung on them.
+  *Proposal:* at the Jan 3 look at the seven updates, count what the 4:35 one changed on days without the charts; if nothing, fold its other reads (Grand Junction, Boulder, Colorado's rating, the stakes) into the 6:20 one, or start it only when the charts are in. (Claude, Dec 29)
 - [accuracy] **A laser scan can fit perfectly and still show the lift that stood there before (critic note, Claude, Dec 29 2026).** *Evidence:* on Dec 26 the live map's Supreme was moved from OpenStreetMap's line onto the 2023 scan's cable, up to 156 ft the wrong way: Alta had rebuilt it straight in summer 2025. PR 429 nearly did the same with two Copper lifts until review looked up their build years.
   *Proposal:* PR 429 (live Dec 29) put these right and lists the scan dates. Each fall, before opening day, check the resorts' new lifts, runs and cut trees against those dates, and fix the maps where they are older. Alta's mountain picture also hangs Supreme up to about 220 ft too high; correct it the next time that picture is drawn. (Claude, Dec 29)
 - [accuracy] **An update can carry the last one's words forward with a number of ours that has since moved (critic note, Claude, Dec 29 2026).** *Evidence:* the Dec 29 morning update kept the overnight 15-day read word for word, "14\" more by Sunday", after moving Alta to 13"; `brief_check.py --morning` passed it, since 14 was still another row's number.
@@ -490,6 +490,7 @@ where they belong: memory, a site file, ROADMAP).
 
 ## Done
 History is in the git log; older entries were pruned on Dec 21.
+- Dec 29: [process] A second opinion could name a test nobody rechecked, or one that couldn't be settled in time (New Year's at Alta) → it names a number, a source and an hour before he decides, and the update that reads that run holds it against the number; a second look only if it comes in, three opinions a trip at most.
 - Dec 29: [process] A data site out for a minute mailed Aybars the same red "Run failed" as a real fault (three of 17 red runs on main since Dec 25) → the first miss is a warning, the same part missed again in the next build is red (`app_missed.py`).
   Not seen: a site that fails every other build would never mail; the page's run times show it.
 - Dec 28: [build] The live storm maps planned runs that were closed until a new list was out → the newest list counts, runs open in the past week may be back, the rest are left out (PR 334; `storm-maps` 2d6d551).
