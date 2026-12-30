@@ -6746,3 +6746,32 @@ The old NBM was level in Colorado in all four winters (1.01 to 1.02). The new on
 **What follows, by the rules:** the fourth line of §101: recorded, closed. No mend is tested. "Unclear" leaves room for a sag of a fifth, so the same script is run once more on the whole winter (`TODO.md`, Apr 30; added after the read, not one of §101's lines).
 **Limits.** Nine ten-day blocks of one fall, so the ranges are rough. The passes stand in for Copper, A-Basin and Winter Park. What Open-Meteo puts in past hours was checked at Alta alone, on nine wet hours of three days.
 Code: `research/nbm_first_hours.py`. The runs read: the project's files, `mountain-model/nbm-first-hours/`.
+
+## Does Vernier's 100 m wind and temperature beat ours? (PLAN §102; Dec 30 2026)
+**For Aybars: not for wind on top, so the summit wind, the wind loading and the calls stay as they are.** It does know the temperature on top better, by about half a degree, and the wind lower down better at Alta's and Jackson's stations, which it may have learned from. By the rules both are put to Aybars; Claude advises against building either now.
+Vernier is Ai2's open model that sharpens HRRR to 100 m. HRRR's 00z run, January to April and November to December 2026, months it never learned from. Rules and code were reviewed on another model and mended, then read once at 94eac5a (the group forecast at 41b5e06).
+
+| Question | Average miss, Vernier | Ours | Vernier's gain (90%) | Closer at | Reading |
+|---|---|---|---|---|---|
+| 1. Wind on top in storms, as it comes | 5.9 mph | 5.4 | -9% (-18 to -1) | 3 of 9 | No real difference |
+| 2. The same, each with its own factor a mountain: single forecast | 5.1 | 5.4 | 6% (2 to 10) | 7 of 9 | No real difference, so the group was run |
+| **2. By a group of 8 of the makers' 64 members: decides** (every third hour) | **5.5** | **5.4** | **-2% (-8 to 2)** | 5 of 9 | **No real difference** |
+| 3. Hours of 25+ mph: both, over either | 0.35 | 0.39 | | 2 of 9 | Not settled ("Worse" with every zero dropped) |
+| 4. Direction within 45 degrees | 91% | 91% | 0 (-1 to 1) | 3 of 9 | No real difference |
+| 5. Wind down the mountain in storms | 3.2 mph | 4.8 | 33% (25 to 40) | 6 of 7 | **Better** |
+| 6. Temperature on top, lift hours, one shift a mountain | 1.8 F | 2.2 | 19% (13 to 24) | 9 of 9 | **Better** |
+| Feels-like on top, each day's middle value (no say) | 3.3 F | 4.0 | 18% (12 to 23) | 9 of 9 | |
+
+24 to 49 storm days and 153 to 512 storm hours a top; Collins left out (11 days). Dropping every zero changes no reading but the third's. As it comes, with no shift, temperature is 2.1 against 2.4 F: Better, but not without Copper's old warm thermometer.
+- **By mountain, question 2 (single forecast):** closer at Copper (3.8 against 4.9 mph), Snowbird (6.9, 7.9), Steamboat (3.0, 3.8) and Jackson (4.1, 4.7); further at Winter Park (6.6, 5.6) and Alta (6.2 against 6.0, where ours is the University of Utah's own forecast). At the three tops it never learned from, 4% (-4 to 9).
+- **It reads strong wind low, as its makers say.** As it comes, 17 mph low where 35+ was measured (ours 8.5 low); with the factors, 13 and 10. Snowbird and Jackson need its wind raised by 49 and 42% to match.
+- **The group was a small one:** 8 members, as §102 fixed, where its makers run 64. With the factors it did worse than the single forecast (4% on the same hours, group -2%); as each comes it was about 3% closer than it (-1 to 6). The reviewer ran all 64 on 54 station-hours: with the factors, 7% closer than the 8 (4 to 10), which on the whole record would put the group about level with the single forecast, an estimate, and still short of the bar. No slip was found in the run against the makers' own code, and its hours line up.
+
+**Looks taken afterwards (`research/vernier_after.py`), no say:**
+- **Down the mountain, most of the win is at stations it may have learned from.** Alta and Jackson: 49% (42 to 58). Snowmass and Highlands, which it never did: 8% (-12 to 22), not shown. The slopes between stations, which are what a map is for, are the second case. Give ours one factor a spot and Vernier's gain is 8% (4 to 12): it knows each spot's usual level more than which hours blow.
+- **Temperature: a mend of our own doesn't get there.** A line fitted a station, with the hour of day, takes ours from 2.2 to 2.1 F; Vernier stays 15% closer (11 to 20). Hours off by 5 F or more: 4% against 8%, of 4,569. **It holds where it never learned:** at A-Basin, Snowmass and Highlands 1.8 against 2.3 F with the shift, 21% (12 to 29), all three. Without the shift it is no closer there (2.6 against 2.3; A-Basin 3.6 against 2.5), so a trial needs one learned at each mountain.
+- **One fall-off for every mountain is wrong both ways.** Our rule has Jackson's three lower stations at about 10 mph where 4 to 8 was measured, and Elk Camp at 5 where 10 was. A factor from the mountain's other stations helped at all three Jackson spots (5.7 to 3.1, 4.3 to 3.5, 5.3 to 3.2) and hurt at Snowmass's two (4.0 to 11.5, 5.2 to 5.7).
+
+**What follows, by the rules:** 2 is not better: wind on top is closed. 5 and 6 are: a trial of each is put to Aybars with a past storm drawn both ways (Snowmass, Feb 17 to 18 2026: project files, `vernier/snowmass-both-ways.png`). Claude's advice is to leave both. The temperature gain is real and cheap to run (a minute or so an update, reviewer's estimate), but it is half a degree on average, and Claude's judgment, not a measurement, is that this rarely changes a ski day and isn't worth another model to keep running. The fall-off win isn't shown where the map needs it. Look again only if its makers release a new one.
+**Limits.** One 100 m square for a summit; iced hours, likely the windiest, are lost; one winter's end and the next one's start; one run a day. Bridger and Teton Top have November and December only. Stations, not snow: nothing here says how a slope loaded.
+Code: `research/vernier_wind.py`; the model is run by `research/vernier_run.py`. Numbers at each station and hour: the project's files, `vernier/`.

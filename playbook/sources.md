@@ -59,7 +59,7 @@ Paraphrased, never copied. "Ours" says whether we tested it. New ones: `research
 | Jackson, 42 winters, three plots: new snow is denser with warmth and, less, with wind; at mid-mountain temperature explains 18% of it | Wright and others, ISSW 2016 P4.05 | Not tested (`TODO.md`) |
 | Jackson: loose snow turns to slab somewhere from 5 to 10 m/s average summit wind; hard slab with humidity over about 90%. Ten storms | Wright and Comey, ISSW 2018 P10.27 | Not tested |
 | Steamboat's top 5% snow days since 1979: -3 to 10 °F, northwest wind up to about 20 mph | Storm Peak Laboratory, news reports only (Steamboat Pilot, 2025) | Our cold-night line leans the same way (`research/PLAN.md` §87) |
-| Vernier: an open AI model that sharpens HRRR's wind and temperature to 100 m; by its makers, strong winds still read low | arXiv 2611.39922; huggingface.co/allenai/vernier | Not tested (`TODO.md`) |
+| Vernier: an open AI model that sharpens HRRR's wind and temperature to 100 m; by its makers, strong winds still read low | arXiv 2611.39922; huggingface.co/allenai/vernier | No better for wind on top; about half a degree closer on temperature (`research/backtest.md`, "Does Vernier's 100 m wind and temperature beat ours?") |
 
 **Weather Service mountain odds** (experimental): two 12 h periods at named peaks, water and snow at 5, 25, 75 and 95%, hourly ratio and wind. `https://www.weather.gov/source/<office>/snow/js/<place>.json`, offices `slc` (`alta`), `riw` (`Rendezvous_Mountain`), `bou` (`Mt_Werner`, `Berthoud_Pass`, `Loveland_Pass`, `Vail_Pass`, `Snowmass`);
 readable from the cloud with a browser's name, Dec 30. The spread is WPC's 61-member ensemble moved to fit the office's own number. Saved since Dec 30 2026 (`pipeline/nws_odds_save.py`), not graded.
