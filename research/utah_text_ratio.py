@@ -8,7 +8,7 @@ Usage (WORK: a scratch folder; RD: a checkout of research-data):
     utah_text_ratio.py tries  WORK RD           what parts 1 can see, on invented snow
     utah_text_ratio.py score  WORK RD --reviewed
     utah_text_ratio.py colorado WORK [--reviewed]   part 3; WORK/hrrr_test.pickle, rf.pkl, rf_keys.npy from github.com/mdpletcher/utahrfslr (data/testing, models/rf). Without the flag: counts only
-Needs numpy; weather needs pygrib, colorado pandas and scikit-learn 1.2 to 1.7. Pickles are opened with nothing but numpy, pandas and scikit-learn classes allowed.
+Needs numpy; weather needs pygrib, colorado pandas and scikit-learn 1.6.1 (1.10 can't open the model). Pickles are opened with only the classes these two files need.
 """
 import collections
 import concurrent.futures as cf
@@ -291,13 +291,17 @@ def score(work, rd):
 
 
 # ---------------------------------------------------------------- part 3
+ALLOWED = {("builtins", "slice"), ("numpy", "dtype"), ("numpy", "ndarray"), ("numpy._core.multiarray", "_reconstruct"), ("numpy._core.numeric", "_frombuffer"),
+           ("pandas._libs.internals", "_unpickle_block"), ("pandas.core.frame", "DataFrame"), ("pandas.core.indexes.base", "Index"), ("pandas.core.indexes.base", "_new_Index"),
+           ("pandas.core.indexes.range", "RangeIndex"), ("pandas.core.internals.managers", "BlockManager"), ("sklearn.ensemble._forest", "RandomForestRegressor"),
+           ("sklearn.tree._classes", "DecisionTreeRegressor"), ("sklearn.tree._tree", "Tree")}
+
+
 class Safe(pickle.Unpickler):
-    """Opens a downloaded pickle with nothing but numpy, pandas and scikit-learn's own classes, so it can't run code of its own."""
-    PLAIN = {("builtins", n) for n in ("slice", "list", "dict", "set", "range", "object")} | {("copyreg", "_reconstructor")}
-    REFUSED = {"load", "save", "fromfile", "loadtxt", "genfromtxt", "memmap", "eval", "query", "read_pickle", "to_pickle", "exec_command", "system"}
+    """Opens a downloaded pickle with only the classes the two files need, so it can't run code of its own."""
 
     def find_class(self, module, name):
-        if (module, name) in self.PLAIN or (module.split(".")[0] in ("numpy", "pandas", "sklearn") and "." not in name and name not in self.REFUSED):
+        if (module, name) in ALLOWED:
             return super().find_class(module, name)
         raise pickle.UnpicklingError(f"refused {module}.{name}")
 
@@ -334,11 +338,8 @@ def colorado(work, reviewed):
         t = aloft(x, "T", 400)
         formula = np.clip(u[0] + u[1] * t + u[2] * aloft(x, "T", 2400) + u[3] * aloft(x, "SPD", 400) + u[4] * aloft(x, "SPD", 2400), 2, 35)
         say = {"their open model": model.predict(x[keys]), "their formula, as the app uses it": formula, "the formula with Alta's bend": np.clip(formula * ar.bend("CLN", t - 273.15), 2, 35)}
-        if site.max():
-            flat = np.array([got[site != s].mean() for s in site])
-        else:
-            flat = np.full(len(x), got.mean())
-        say["one ratio, the other observers' average"] = flat
+        one = "one ratio, the other observers' middle one" if site.max() else "one ratio, this observer's own middle one"
+        say[one] = np.array([np.median(got[site != s] if site.max() else got) for s in site])
         n = site.max() + 1
         per = lambda v: np.array([np.abs(v - got)[site == s].mean() for s in range(n)])  # noqa: E731
         size = np.bincount(site)
@@ -347,14 +348,14 @@ def colorado(work, reviewed):
         everyone = np.arange(n)
         for k, v in say.items():
             e = per(v)
-            line = f"  {k}: average miss {whole(e, everyone):.2f}; average {v.mean():.1f} against {got.mean():.1f} measured; rank match {rank_match(v, got) if np.ptp(v) else 0:.2f}"
-            for other in ("one ratio, the other observers' average", "their formula, as the app uses it"):
+            line = f"  {k}: average miss {whole(e, everyone):.2f}; average {v.mean():.1f} against {got.mean():.1f} measured; " + (f"rank match {rank_match(v, got):.2f}" if k != one else "")
+            for other in (one, "their formula, as the app uses it"):
                 if k != other and n > 1:
                     o = per(say[other])
                     g = 1 - whole(e, pick) / whole(o, pick)
-                    line += f"; {1 - whole(e, everyone) / whole(o, everyone):+.0%} [{np.percentile(g, 2.5):+.0%}, {np.percentile(g, 97.5):+.0%}] on {'one ratio' if other.startswith('one') else 'the formula'}"
+                    line += f"; {1 - whole(e, everyone) / whole(o, everyone):+.0%} [{np.percentile(g, 2.5):+.0%}, {np.percentile(g, 97.5):+.0%}] on {'one ratio' if other == one else 'the formula'}"
             print(line)
-        print("  under 11 to 1 (the app's \"heavy\"): " + f"{(got < 11).mean():.0%} of mornings; right word of two mornings, one heavy and one not: " + ", ".join(f"{k} {auc(v, got < 11):.0%}" for k, v in {**say, "temperature alone, 400 m up": -t}.items() if np.ptp(v)))
+        print("  under 11 to 1 (the app's \"heavy\"): " + f"{(got < 11).mean():.0%} of mornings; ranks the heavy one lower, of a heavy and a lighter morning: " + ", ".join(f"{k} {auc(v, got < 11):.0%}" for k, v in {**say, "temperature alone, 400 m up": -t}.items() if k != one))
 
 
 def auc(v, heavy):

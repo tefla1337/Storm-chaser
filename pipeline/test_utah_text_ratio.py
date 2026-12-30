@@ -77,10 +77,30 @@ def test_a_pickle_cant_run_code():
         try:
             u.opened(p)
         except pickle.UnpicklingError:
-            p.write_bytes(pickle.dumps(np.arange(3.)))
+            p.write_bytes(pickle.dumps(np.arange(3.), protocol=5))
             assert list(u.opened(p)) == [0, 1, 2]
             return
     raise AssertionError("a pickle ran code")
+
+
+def test_score_runs_on_invented_storms():
+    import contextlib
+    import io
+    day = lambda i: u.FIRST + i * u.DAY  # noqa: E731
+    wet = [day(i) for i in range(40) if i % 4 < 2]
+    obs = {day(i): (5., .5) if day(i) in wet else (0., 0.) for i in range(40)}
+    keep = u.stake, u.ratios, u.forecasts
+    u.stake = lambda rd: obs
+    u.ratios = lambda work, need: {d: {"ours": 14., "gfs": 10., "hrrr": 20., "t400": -12. + d.day % 7} for d in need}
+    u.forecasts = lambda work, rd: {d: {"N": 6., "H": 3., "U": 4., "G": 5.} if d in wet else dict.fromkeys("NHUG", 0.) for d in obs}
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            u.score(None, None)
+    finally:
+        u.stake, u.ratios, u.forecasts = keep
+    lines = [x for x in out.getvalue().splitlines() if " against ours: " in x or "in a morning" in x]
+    assert [x.rsplit(": ", 1)[1] for x in lines] == ["CLOSER", "FURTHER", "CLOSER", "CLOSER", "CLOSER"], out.getvalue()
 
 
 def test_reports_stay_shut_without_the_flag():
