@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The mountain model of research/PLAN.md section 84: the table, the bars, the trees and the score. One-off; mountain_model.py pulls the data.
+"""The mountain model of research/PLAN.md section 89: the table, the bars, the trees and the score. One-off; mountain_model.py pulls the data.
 
 Usage:
     mountain_fit.py ground DIR              terrain tiles and PRISM normals at the gauges -> DIR/ground.npz
@@ -476,7 +476,7 @@ def ends(v):
 
 
 def judge(sc, bars, who="model", twin="twin"):
-    """Section 84's label and every number it rests on."""
+    """Section 89's label and every number it rests on."""
     a, q = sc.gain(who, bars, "abs"), sc.gain(who, bars, "sq")
     first = min(bars, key=lambda b: sc.miss(b, "sq")[0])
     years = sorted({b[0] for b in sc.blocks})

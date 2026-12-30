@@ -279,7 +279,7 @@ Aybars, Dec 27 2026: "I would hope you're still reading the data and commenting 
 - **For us, in `## Notes`, every update:** `CAIC WRF:` its run, what it has where it matters (or "dry"), what I make of it, and how it did on any new morning. `live/updates/` keeps the lines, and the Feb 10 and Mar 10 looks read them (`grep -rh "CAIC WRF:" live/updates`).
 - **It moves no number, range or call yet,** and isn't in tomorrow morning's average: its grade is `research/PLAN.md` §72's.
 - **What we expect of it,** to check each storm against (`research/PLAN.md` §72, "What we expect"): about level with HRRR the next morning, most use on the third day out, short on cold light snow and high on warm dense snow; only a guess, best at which neighbor gets more when the flow is weak. Say when a storm goes against that.
-- Bear in mind: its point is about 1,000 ft below Steamboat's summit stake and 500 ft below Copper's; 300 ft below Winter Park's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
+- Bear in mind: its point is about 800 ft below Steamboat's summit stake and 500 ft below Copper's; 300 ft below Winter Park's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
 
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).
@@ -374,7 +374,7 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 > <!-- days: 2026-12-30 to 2027-01-01; show: snow, amounts, timing -->
 > On Wednesday the pattern opens up. A deep trough, the dip in the jet stream that carries storms, sits off the West Coast and aims river after river of moisture at California. What gets past the Sierra reaches Utah and the Tetons, and it grew this afternoon. I have about 14" at Rendezvous Bowl and 12" at Alta by New Year's morning.
 >
-> I'm not in love with how it skis. It's mild and windy out of the southwest, with snow levels near 6,000 to 7,000 feet, so all of it is dense. At Jackson the most falls Wednesday night, which makes Thursday the deep morning there, in flat light. Alta gets more of its share on Thursday, so its deep morning is New Year's Day, and that's when the wind starts to ease.
+> I'm not in love with how it skis. It's mild and windy out of the southwest, with snow levels near 6,000 to 7,000 feet, and it comes in dense at Jackson and heavy at Alta. At Jackson the most falls Wednesday night, which makes Thursday the deep morning there, in flat light. Alta gets more of its share on Thursday, so its deep morning is New Year's Day, and that's when the wind starts to ease.
 >
 > Colorado mostly watches this one go by to the north.
 >
@@ -398,7 +398,7 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 
 > I'd keep New Year's at Alta penciled in, but as a short trip. Drive out New Year's Eve, ski January 1 to 3, and don't worry about missing the front end. It's warm and windy, it'll ski heavy, and the European cut it in half overnight anyway.
 >
-> What I'd be going for is Sunday. The January 2 storm is colder, just about every model has it, and it lands on top of that dense layer, so you'd be skiing light snow on a 61" base with most of the mountain open. I have 16" at Alta from that one and about 25" for the whole stretch. That's a good storm for Alta, not a rare one, so I wouldn't go just for the total.
+> What I'd be going for is Sunday. The January 2 storm is colder, just about every model has it, and it lands on top of that dense layer, so you'd be skiing better snow on a 61" base with most of the mountain open. I have 16" at Alta from that one and about 25" for the whole stretch. That's a good storm for Alta, not a rare one, so I wouldn't go just for the total.
 >
 > What makes me hesitate is home. Colorado gets the same storm, and I have about 12" at Steamboat and 9" at Snowmass. Alta still gets more, but you could ski that without a full day's drive each way, and you'd still have the trip for later.
 >
@@ -471,11 +471,16 @@ At every update, every Tier 1–2 window still open (GO, WATCH, or a heads-up wi
 - **Which trips:** every Tier 1–2 window that has been a WATCH, a GO or a heads-up, until he settles it himself, **whatever our call: a SKIP doesn't end it.** Aybars, Dec 28 2026: "if I'm even considering a trip, then this second opinion should be active." `python3 pipeline/considering.py` (in the kit's `start`) prints each that has been a WATCH or GO, and what he said (a heads-up has no row there: he is asked once it is a WATCH). He hasn't said: take it as yes. He said no, or rules the window out: none, until he says otherwise.
 - **Asking him** is the daytime short updates' job ([`SCAN-SHORT.md`](SCAN-SHORT.md), steps 5 and 6), once when a window first is a WATCH or GO and once more near it; a main update never asks. Whoever hears his answer, any time, logs it: `python3 pipeline/considering.py --log yes --days <first ski day>..<last> --who solo`. **Solo is Tier 2, with company Tier 1:** a window under the other tier gets its bullet, its notice and bar (`ROADMAP.md`) and a new `call` row by his answer, and a second look at the opinion, which was written for another trip.
 - **When:** at the first main update with the day to decide 3 days away or less (none said: the first ski day 5 days away or less). **A second look** once, at the last main update before he has to decide, if the first is from an earlier day and newer runs are in; sooner if our amount for the trip has moved by a third, our call has changed, or something it said has to go right has failed. Nothing of that: no new one, it still stands. The day to decide has passed and he hasn't settled it: still due under a GO or WATCH, up to the day before the first ski day; under a SKIP no longer.
-- **How:** once our paragraphs and draft amounts are written, a separate agent (the Agent tool, on your model). Give it the path of its brief, what that brief says it is given (solo or with company, by the tier; his wishes copied from the trip's `live/` file; the amounts you are about to log, with those of the last days), and how to read the branches; for a second look, the first one's answer block too. Never our call, our paragraphs or which way he leans. No agent can be started: write none, and say so in Data gaps.
+- **The test it named** (`turns_if` in its row; `lookbacks.py`, in the kit's `start`, prints it as `TEST` while he still has to decide; no second opinion under the trip any more, nothing to do). Its run is in: hold the number against it, once, yourself. Our early read counts as the European's run: its change, times the inches the test starts from.
+  - **It came in, on the side that would turn it:** a second look is due in this update, whatever the lines above say, also when his hour passes while it is written (then `decide_by` by the file's header).
+  - **It didn't:** no agent. One sentence replaces the one that names the test: "The midday European came in at 13 inches, short of the 15 that would turn me, so this stands." "So this stands" marks it as read.
+  - **Not in, or it can't be read as that number:** nothing; the next update looks. No longer possible before he decides: the same sentence, saying so.
+  - **At most three opinions a trip from the updates,** the first included (his own asks don't count; `lookbacks.py` counts them). After the third, the sentence alone, either way: "..., past the 15 that would turn me; I haven't looked again, so this stands."
+- **How:** once our paragraphs and draft amounts are written, a separate agent (the Agent tool, on your model). Give it the path of its brief, what that brief says it is given (solo or with company, by the tier; his wishes copied from the trip's `live/` file; the amounts you are about to log, with those of the last days), and how to read the branches; for a second look, the last one's row and words too, and the test that came in with its number. Never our call, our paragraphs or which way he leans. No agent can be started: write none, and say so in Data gaps.
 - **Where:** under the trip's own paragraphs, indented like them and not counted among them (a SKIP has none: straight under its bullet), opening `**Second opinion: good, not a trip.**` (its answer, word for word) and then its text. Check each number and day in it against the page it came from; a wrong one is mended in as few words as it takes, and named in Notes. Its view is never softened, nor bent toward ours.
 - **It moves no inches, row or call.** Something true we had missed: reopen the draft, as for any source. Where we still differ, both stand; ours says nothing of it. A new one, or one whose answer changed, gets a sentence in [the message](#write-step-8-final-message).
-- **Afterward** its words stay as they are, whatever moves: only a second look replaces them. Out they go when the window is ruled out, he has settled it either way, or it is a SKIP and the day to decide has passed.
-- **Log it** each time: one `trip` row in `live/lookbacks.csv` (its header), in the same commit, for the pick alone where two places are open. The morning update after the last ski day grades it once, whether he went or not, [as for a storm](#the-setup). In public view: the hour he decides by, never why.
+- **Afterward** its words stay as they are, whatever moves: only a second look replaces them, or the one sentence on its test. Out they go when the window is ruled out, he has settled it either way, or it is a SKIP and the day to decide has passed.
+- **Log it** each time: one `trip` row in `live/lookbacks.csv` (its header), its test and hour from CHANGES MY MIND, in the same commit, for the pick alone where two places are open. The morning update after the last ski day grades it once, whether he went or not, [as for a storm](#the-setup). In public view: the hour he decides by, never why.
 
 #### Why: plain words, few numbers
 The page already draws every model's amounts.
@@ -492,6 +497,13 @@ The app and this repo are public. No file a run writes (words, `live/` logs, sea
 
 #### Warnings
 For every word he reads, the overview and the early check's message too. Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
+
+#### Light or dense
+For every word on how snow still to fall will ski at Alta/Snowbird or Jackson, the second opinion's too. The app prints a snow ratio and a word beside ours, so ours come from the same place: the `SNOW WORDS` line of `fam_total.py`, morning by morning and for the storm.
+- **The word is the line's,** and its end says where each begins: heavy, dense, medium, light, blower. Medium may go unsaid, or as its ratio ("about 13 to 1", Alta's usual). "Dense first, better on top" needs the two mornings' ratios to say so.
+- **Cold isn't light.** Cold air, a falling snow level or the ratio in `alta.md` (Utah's own, without our correction for Alta) never makes the word. "Colder" is always free to say, "lighter than what's under it" when the line bears it out. A ratio we give for a morning is this line's.
+- A small amount is "a little snow", never "light snow". No ratio for a morning: say cold or mild, and none of these words.
+- Words only: no inches, range, row or call moves by it. Snow already down, and Colorado, are not covered.
 
 #### Rules for the writing
 For the state detail, but not an open trip's paragraphs, which go by [the voice](#the-voice); the overview has its own rules below.
@@ -664,7 +676,7 @@ In the call that appends the **last** of today's `live/reported.csv` rows, run `
 - **Water** in inches at the site's SNOTEL over `start`..`end` (low–high ≈ 10th–90th percentile), the second measure; `conf` = the confidence you stated.
 - **Snow (the primary score):** `snow_ml` and `snow_lo`–`snow_hi` (≈10th–90th) are inches in the resort's own report at the site's primary resort (`pipeline/obs.json` "reports"), summed over the report mornings `snow_from`..`snow_to`: the same number and mornings the words give him ("Wednesday morning, Steamboat 3–8, most likely 5" → 5, 3, 8, Wed, Wed). Forecast that stake (Jackson: Rendezvous Bowl; Steamboat: the summit stake), not a summit grid point. A 6"+ total whose first report morning is 4 to 9 days after today starts its range at `python3 pipeline/band_score.py --range <most likely> <days to snow_from>` (`playbook/model-trust.md`, "Ranges widen with distance"); say so in `note` if you move an end.
 - **Water at the stake:** where the scored stake has `"water": true` in `obs.json` "reports" (Jackson's Rendezvous Bowl), also give `pw_ml` and `pw_lo`–`pw_hi`: the water at that stake for the same report mornings, i.e. the water the snow number was built from. On the scorecard's water error and snow ratios alone, never say which of the two caused a miss.
-- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m23,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
+- **Labels:** end every row with `method` = the current version in [Method version](#method-version) and `writer` = `<model>/<run>` (same section), e.g. `…,2026-12-22,2026-12-23,,,,m24,fable-5.2/scan`: a row with no plot water keeps its three empty `pw` fields so the labels land in the last two columns.
 
 #### Owed a number
 3"+ for a storm in NBM, the NWS or either ensemble family: that resort gets our own number and a row, a SKIP or a brush-by too. What counts: `pipeline/owed.py`, header.
@@ -774,6 +786,7 @@ Every day. Steps as above, but:
 5. **`### Next ski day (Thu 12/24)`, first in every state with a resort in play that day;** with none in play, in the one state with the best day. In this order:
    - One sentence: is it worth it, where, and when the snow falls. Nothing to chase: "nothing to chase", and whether it is a great, good, OK or rough day to be out, and why (the app's own tag: `git show origin/site:data/app.json`, `sites.<CODE>.days`).
    - A bullet per resort in play: the 24 h number for that morning's report (ours if logged, else NBM's, called NBM's); in words, how much is already down (NBM's 24 h against its 4 pm to 5 am in `hours.md`); [after the lifts close](#snow-after-the-lifts-close-in-words), to first chair, to noon, after noon, the heaviest hours, with source and run. Snow after 5 am is on the next day's report.
+   - The top I-70 mountains nearly level on new snow: [call it a tie](../playbook/chase-rules.md#near-ties-on-i-70-tier-3-yours), then pick by terrain, wind and the road. The same wherever an update names a best I-70 mountain for new snow.
    - Lift-hours snow behind the call: the ["Storm days"](../playbook/chase-rules.md#storm-days-tier-3-yours) rule, by name. Wind, temperature and light while the lifts run.
    - On a day we send him somewhere: when to leave, in one clause ([times](SCAN-EARLY.md#when-to-leave)). For Snowmass, Aspen Highlands or Steamboat settle it here: the early check comes too late to change that drive.
    - What would change it overnight, and where he can look before leaving (the resort's own report). The plan has to stand on its own: never promise the early check, which can fail. Don't write "GO or WATCH" here; `brief_check.py` reads it as a call.
@@ -802,7 +815,7 @@ The first time a trip to Utah or Jackson is a [live trip](#draft-call-and-live-t
 
 ## Method version
 Every row in `live/forecasts.csv` says which method made it and who wrote it.
-- **`method`: current `m23`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
+- **`method`: current `m24`.** Versions are `m1`, `m2`, … in order, never reused. Bump to the next number in the commit that reaches `main` with a change to how a logged amount is made:
   - a rule card's Rule, When or Do line, or its Status, in `playbook/method.md`, `patterns.md`, `model-trust.md`, `sites/` or `forecasters/`; or
   - this file's §1 Read (what a forecast reads), §2 Think, or Write step 4 (what a row means).
   - Not a bump: evidence tags, Reviewed dates, cases, research, wording that changes nothing done, the words' format, `chase-rules.md` and `decide.md` (they move the call, not the amount), pipeline code. When unsure, bump.

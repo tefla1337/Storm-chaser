@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""research/mountain_model.py and mountain_fit.py on invented data (research/PLAN.md section 84). Trees are tried only where lightgbm is installed."""
+"""research/mountain_model.py and mountain_fit.py on invented data (research/PLAN.md section 89). Trees are tried only where lightgbm is installed."""
 import pathlib
 import sys
 

@@ -1500,6 +1500,11 @@ def test_a_second_opinion_under_an_open_trip():
     for looks in ("", row.replace("Alta", "Jackson"), row.replace("2027-01-09,2027-01-11", "2027-01-16,2027-01-18")):
         assert "is not the last `trip` row" in ask(head + said, looks)[0]
     assert ask(head + said.replace("big, not good", "yes, it's good"), row + row.replace("03 14:10", "04 04:30").replace("Big, not good", "Yes, it's good")) == [], "a second look's answer is the one that counts"
+    # the test it named: asked by hand once it can be read, until its sentence is there or he has had to decide
+    test = row.replace("20:00,\n", "20:00,,the European average at 15 inches or more,2027-01-05 13:20\n")
+    asked = lambda said, day: [x for x in ask(head + said, test, day) if "its test could be read" in x]  # noqa: E731  (near()'s clock: 18:00)
+    assert asked(said, "2027-01-04") == asked(said, "2027-01-07") == [] and len(asked(said, "2027-01-05")) == len(asked(said, "2027-01-06")) == 1
+    assert asked(said.replace("by Saturday.", "by Saturday. The European came in at 13, short of the 15 that would turn me, so this stands."), "2027-01-06") == []
     # none, and none logged: asked by hand from three days before he decides, or five before the first ski day when no day is said
     due = lambda *x, **k: [y[:13] for y in ask(*x, **k)]  # noqa: E731
     assert due(head, "", "2027-01-02") == [] and due(head, "", "2027-01-03") == due(head, "", "2027-01-08") == ["CHECK BY HAND"]

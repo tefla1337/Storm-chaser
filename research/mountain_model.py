@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can a model trained on every SNOTEL gauge in the West bring forecast water closer in the mountains? Rules: research/PLAN.md section 84. One-off.
+"""Can a model trained on every SNOTEL gauge in the West bring forecast water closer in the mountains? Rules: research/PLAN.md section 89. One-off.
 
 Usage:
     mountain_model.py stations DIR           every SNOTEL gauge in the eleven western states -> DIR/stations.csv

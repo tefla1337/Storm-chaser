@@ -57,7 +57,7 @@ def resort_series(point="R-COPPER", name="Copper Mountain", obs=None, kind="reso
 DESIGN_TABLE = {   # point: (H m, cell, km, terrain m, nearest cell terrain m), research/PLAN.md section 6, "Cell"
     "CLN-STAKE": (2945, (0, 1), 2.0, 2929, 2825), "R-ALTA": (2945, (0, 1), 2.0, 2929, 2825),
     "R-SNOWBIRD": (2999, (0, 0), 0.9, 3044, 3044), "R-JACKSON": (2920, (0, -1), 3.3, 2891, 2719),
-    "R-TARGHEE": (2682, (-1, 1), 2.7, 2653, 2513), "R-STEAMBOAT": (3225, (0, 1), 3.9, 3043, 2974),
+    "R-TARGHEE": (2682, (-1, 1), 2.7, 2653, 2513), "R-STEAMBOAT": (3165, (0, 1), 3.9, 3043, 2974),
     "R-SNOWMASS-PLUME": (3234, (0, 0), 0.04, 3290, 3290), "R-WINTERPARK": (3149, (-1, 0), 2.0, 3196, 2934),
     "R-ABASIN": (3696, (0, 1), 2.0, 3718, 3431), "R-COPPER": (3434, (0, -1), 1.8, 3418, 3332),
     "R-HIGHLANDS": (3222, (-1, 0), 3.0, 3335, 2937),
@@ -294,7 +294,7 @@ check("said 6\"+ n=3 thin: hit 33% (1), bust 33% (1); reported 6\"+ n=2 thin: mi
 check({k: (hs.stated_height(OBS_CFG, k) or (None,))[0] for k in
        ("alta", "snowbird", "jacksonhole-rendezvous-bowl", "grandtarghee", "steamboat-summit", "snowmass",
         "winterpark", "arapahoebasin", "copper", "aspenhighlands")} ==
-      {"alta": 2945, "snowbird": 2999, "jacksonhole-rendezvous-bowl": 2920, "grandtarghee": 2682, "steamboat-summit": 3225,
+      {"alta": 2945, "snowbird": 2999, "jacksonhole-rendezvous-bowl": 2920, "grandtarghee": 2682, "steamboat-summit": 3165,
        "snowmass": 3234, "winterpark": None, "arapahoebasin": None, "copper": None, "aspenhighlands": None},
       "H: the stated stake height in obs.json where there is one, else none (the point's height is used)")
 pools = hs.pools_of([dict(resort_series(name=n), region=r, stated_clock=st) for n, r, st in

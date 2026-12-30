@@ -438,7 +438,7 @@ function quality(c, first, last = first) {
   const v = Object.values(noons).map(mean),
     wind = v.length ? mph5(Math.max(...v)) : null,
     blows = s.mornings.filter((m) => m.d > first && m.d <= plus(last, 1) && m.gust != null).map((m) => m.gust);
-  return { slr, word: !slr ? "" : slr <= 11 ? "dense" : slr >= 15 ? "light" : "medium", wind, gust: blows.length ? Math.round(Math.max(...blows) / 5) * 5 : null };
+  return { slr, word: snowIs(slr), wind, gust: blows.length ? Math.round(Math.max(...blows) / 5) * 5 : null };
 }
 /* A place's days, one a column: new snow, how dense, wind. One day more than the storm or the trip, since the good one is often the day after. */
 function tripGrid(c, first, last) {
@@ -447,11 +447,11 @@ function tripGrid(c, first, last) {
     mph = (v, hard) => `<span class="q w${v >= hard ? " strong" : ""}">${v == null ? "–" : `<b>${v}</b>mph`}</span>`;
   return `<div class="trip" style="--n:${L.length}"><span class="l"></span>${L.map((x) => `<span class="dd">${wd(x.d)}<b>${num(x.d)}</b></span>`).join("")}
   <span class="l"><b>New snow</b>on the 5 am report</span>${L.map((x) => `<span class="mc ${look(x)} ${x.src === "fell" ? "s0" : stepOfSnow(Math.round(x.v || 0))}">${x.v >= 0.5 ? `${g(look(x) !== "theirs" ? x.v : Math.round(x.v))}"` : x.v == null ? "–" : '0"'}</span>`).join("")}
-  ${Q.some((q) => q.slr) ? `<span class="l"><b>Snow density</b>fluffy or heavy</span>${Q.map((q) => `<span class="q ${q.word}">${q.slr ? `<b>${{ dense: "Heavy", medium: "Medium", light: "Fluffy" }[q.word]}</b>${q.slr}:1` : "–"}</span>`).join("")}` : ""}
+  ${Q.some((q) => q.slr) ? `<span class="l"><b>Snow density</b>heavy to light</span>${Q.map((q) => `<span class="q ${q.word}">${q.slr ? `<b>${cap(q.word)}</b>${q.slr}:1` : "–"}</span>`).join("")}` : ""}
   <span class="l"><b>Wind up top</b>near 10,000 ft, 11 AM</span>${Q.map((q) => mph(q.wind, 35)).join("")}
   ${Q.some((q) => q.gust != null) ? `<span class="l"><b>${WIND_AT[c] ? "Gusts, lower down" : "Gusts"}</b>${WIND_AT[c] ? `near ${WIND_AT[c][0]} ft` : "at the resort"}</span>${Q.map((q) => mph(q.gust, 40)).join("")}` : ""}</div>`;
 }
-const GRIDKEY = `Filled boxes are our number; outlined ones are models only. Density is inches of snow to one inch of water: 11:1 or less skis heavy, 15:1 or more is fluffy, and Alta's usual is 13:1. The wind up top is the European ensemble's sustained speed; the gust is NBM's highest from 6 am to the next 6 am.`;
+const GRIDKEY = `Filled boxes are our number; outlined ones are models only. Density is inches of snow to one inch of water: ${SNOW_KEY} Alta's usual is 13:1. The wind up top is the European ensemble's sustained speed; the gust is NBM's highest from 6 am to the next 6 am.`;
 /* Where on the mountain the two winds are: the height NBM's gust stands for (the NWS cell's own ground), and what 10,000 ft is there. */
 const WIND_AT = {
   CLN: ["9,400", "At Alta 10,000 ft is near the top of the lifts, so the wind up top is what you'd feel on the open ridges and traverses. Snowbird's tram goes 1,000 ft higher and can be windier. The gust is for mid-mountain, around 9,400 ft. In the trees and lower down you'd feel much less of either."],
@@ -547,14 +547,15 @@ function seasons(C) {
     n = W.map((w) => w.s.length),
     later = W.map((w) => w.s.filter((z) => dec(z.from) > dec(C.last) && z.ratio >= 12).length),
     size = (v) => Math.round(9 + (v - k) * 0.38),
+    dense = (z) => ["heavy", "dense"].includes(z.word),
     q = quality("CLN", C.first, C.last),
-    good = line("CLN").filter((m) => m.d >= C.first && m.d <= C.last && m.v >= 6 && quality("CLN", m.d).word !== "dense"),
+    good = line("CLN").filter((m) => m.d >= C.first && m.d <= C.last && m.v >= 6 && !dense(quality("CLN", m.d))),
     months = ["Dec", "Jan", "Feb", "Mar", "Apr"].map((m, i) => `<span style="left:${[0, 31, 62, 90, 121][i] / 1.51}%">${m}</span>`).join("");
   const few = Math.min(...later);
   const read =
     few >= 2
       ? `Size alone isn't a reason to use a trip on this. ${g(k)}" in four days is a good Alta storm, not a rare one, and even the poorest of these ${howMany(W.length)} winters still had ${howMany(few)} more this big to come, with fluffier snow. ${
-          q.word === "dense" || good.length < 2 ? `${good.length ? `Only ${good.length === 1 ? "one morning here has" : `${howMany(good.length)} mornings here have`} 6" or more that isn't heavy snow, so what I'd be going for is ${good.length === 1 ? fullDay(good[0].d) : "those"}, not the total.` : `None of its mornings has 6" or more that isn't heavy snow, so I'd want more than this to go.`}` : `What it has going for it is ${howMany(good.length)} mornings of 6" or more without heavy snow, and that's worth more than the total.`
+          dense(q) || good.length < 2 ? `${good.length ? `Only ${good.length === 1 ? "one morning here has" : `${howMany(good.length)} mornings here have`} 6" or more that isn't dense snow, so what I'd be going for is ${good.length === 1 ? fullDay(good[0].d) : "those"}, not the total.` : `None of its mornings has 6" or more that isn't dense snow, so I'd want more than this to go.`}` : `What it has going for it is ${howMany(good.length)} mornings of 6" or more without dense snow, and that's worth more than the total.`
         }`
       : `Storms like this run short from here. In at least one of these ${W.length} winters only ${howMany(few)} this big came later with lighter snow${C.call === "SKIP" ? "" : ", so I'd need a real reason to pass on it"}.`;
   return `<div class="winters"><h3>Is this the one to spend a trip on?</h3><p class="lead"><b>My read:</b> ${read}</p>

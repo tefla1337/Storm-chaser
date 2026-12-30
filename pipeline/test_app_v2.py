@@ -14,6 +14,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "pipeline"), str(ROOT / "v2" / "make")]
+import app_days  # noqa: E402
 import app_v2  # noqa: E402
 import plans as take_plans  # noqa: E402
 
@@ -216,6 +217,19 @@ def test_no_old_avalanche_rating_in_the_words():
         assert got == ["\n".join(keep), keep[0], "Roads: Teton Pass is open.", "- Teton Pass is open.", "", bare[1:]], (f, got)
 
 
+def test_a_days_reasons_use_the_pages_own_snow_word():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    code = """const plus = (d, n) => (n < 0 ? "before" : d), PLUME = {PLACE: {CLN: 1}}, quality = (c, d) => ({word: snowIs({d8: 8, d11: 11, d13: 13, d15: 15, d20: 20, before: 9}[d] || 0)});
+      const day = (d, x, from = "ours", c = "CLN", first = "12\\" new", inches = 12, more = {}) => whyDay(c, d, {why: [first, x, "windy"], new: {in: inches, from, ...more}}).slice(1, -1).join();
+      const H = "heavy snow", D = "dry snow";
+      console.log(JSON.stringify([["d8", "d11", "d13", "d15"].map((d) => day(d, H)), ["d8", "d13", "d15", "d20"].map((d) => day(d, D)), [day("none", H), day("none", D)], [day("d13", H, "report"), day("d11", H, "report"), day("d13", H, "report", "CLN", "", 12, {measured: true}), day("d15", H, "ours", "STORM"), day("d15", D, "ours", "STORM")],
+        [day("d13", H, "ours", "CLN", '2" new on 11" the day before', 2), day("d13", H, "ours", "CLN", '4" new on 12" the day before', 4)], [day("d13", H, "ours", "CLN", "", 12, {thaw: true})], [FELT]]));"""
+    got = subprocess.run(["node", "-e", js[js.index("const SNOW_IS"):js.index("/* A powder day")] + js[js.index("const FELT"):js.index("\n};", js.index("const whyDay")) + 3] + code], capture_output=True, text=True, check=True).stdout
+    assert json.loads(got) == [["heavy snow", "dense snow", "milder storm", "milder storm"], ["heavy snow", "medium-density snow", "light, dry snow", "blower snow"], ["heavy snow", ""], ["milder storm", "dense snow", "heavy snow", "heavy snow", "dry snow"], ["heavy snow", "milder storm"], ["heavy snow"], [app_days.FELT]], got
+
+
 def test_a_skip_still_being_weighed_shows_its_second_opinion():
     if not shutil.which("node"):
         return
@@ -381,7 +395,7 @@ def test_every_day_shows_its_reasons_on_a_phone():
         return
     a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     said = ["sunny", "partly sunny", "mostly cloudy", "cloudy", "good light", "patchy light", "flat light likely", "flat light all day", "flat light most of the day", "flat light until about noon",
-            "flat light after about noon", "heavy snow", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
+            "flat light after about noon", "heavy snow", "dense snow", "medium-density snow", "light, dry snow", "blower snow", "milder storm", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
     code = """const TAG = { good: "Good", ok: "OK" }, esc = String, wd = String, num = String, md = String, minus = String, amount = String, g = String;
       const coming = () => null, whyDay = (c, d, w) => w.why;
       const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
@@ -398,9 +412,9 @@ def test_snow_by_height_is_the_storm_maps_own():
     if not shutil.which("node"):
         return
     a, m = (ROOT / "v2" / "atlas.js").read_text(encoding="utf-8"), json.loads((ROOT / "pipeline" / "app_bands.json").read_text(encoding="utf-8"))["maps"]
-    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10580].map(rise(S))]));"
+    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10384].map(rise(S))]));"
     j, s = json.loads(subprocess.run(["node", "-e", code, json.dumps([m["jackson"], m["steamboat"]])], capture_output=True, text=True, check=True).stdout)
-    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.532], (j, s)
+    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.477], (j, s)
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
 
 
