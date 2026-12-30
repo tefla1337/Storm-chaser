@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:11+00:00",
+ "updated": "2026-12-30T05:11+00:00",
  "mb": 129.7,
  "max_mb": 800,
  "full": false,
@@ -494,7 +494,8 @@
   "text/lake/2026122800.txt": "3eb290d4965dad7c",
   "text/lake/2026122812.txt": "2df85bf4a7435875",
   "text/lake/2026122900.txt": "c33175e8659eb8cc",
-  "text/lake/2026122912.txt": "ed32329060b7d066"
+  "text/lake/2026122912.txt": "ed32329060b7d066",
+  "text/lake/2026123000.txt": "bf6e3cbc36cbb67d"
  },
  "storms": {
   "colorado-2026-12-12": {
@@ -2122,7 +2123,8 @@
     "text/lake/2026122800.txt",
     "text/lake/2026122812.txt",
     "text/lake/2026122900.txt",
-    "text/lake/2026122912.txt"
+    "text/lake/2026122912.txt",
+    "text/lake/2026123000.txt"
    ],
    "why": {
     "ens/2026122600/CLN.png": "issued",
@@ -2263,7 +2265,8 @@
     "text/lake/2026122800.txt": "cycle",
     "text/lake/2026122812.txt": "cycle",
     "text/lake/2026122900.txt": "cycle",
-    "text/lake/2026122912.txt": "cycle"
+    "text/lake/2026122912.txt": "cycle",
+    "text/lake/2026123000.txt": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []

@@ -150,7 +150,8 @@
   "text/lake/2026122800.txt",
   "text/lake/2026122812.txt",
   "text/lake/2026122900.txt",
-  "text/lake/2026122912.txt"
+  "text/lake/2026122912.txt",
+  "text/lake/2026123000.txt"
  ],
  "why": {
   "ens/2026122600/CLN.png": "issued",
@@ -291,7 +292,8 @@
   "text/lake/2026122800.txt": "cycle",
   "text/lake/2026122812.txt": "cycle",
   "text/lake/2026122900.txt": "cycle",
-  "text/lake/2026122912.txt": "cycle"
+  "text/lake/2026122912.txt": "cycle",
+  "text/lake/2026123000.txt": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
