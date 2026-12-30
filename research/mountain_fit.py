@@ -298,7 +298,8 @@ def trim_fit(start, y, whole):
     b = np.clip(np.searchsorted(edge, s, "right") - 1, 0, len(SIZES) - 2)
     n = np.bincount(b, minlength=len(SIZES) - 1)
     a = np.bincount(b, s, len(SIZES) - 1)
-    return usual, a / n, np.bincount(b, v, len(SIZES) - 1) / np.maximum(a, 1e-9)
+    k = (n > 0) & (a > 0)                                      # many dry windows make the lowest sizes one and the same: an empty size, or one of zeros only, has no multiplier
+    return usual, a[k] / n[k], np.bincount(b, v, len(SIZES) - 1)[k] / a[k]
 
 
 def trim(start, fit, usual=None):
