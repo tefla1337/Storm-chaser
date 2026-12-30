@@ -279,7 +279,7 @@ Aybars, Dec 27 2026: "I would hope you're still reading the data and commenting 
 - **For us, in `## Notes`, every update:** `CAIC WRF:` its run, what it has where it matters (or "dry"), what I make of it, and how it did on any new morning. `live/updates/` keeps the lines, and the Feb 10 and Mar 10 looks read them (`grep -rh "CAIC WRF:" live/updates`).
 - **It moves no number, range or call yet,** and isn't in tomorrow morning's average: its grade is `research/PLAN.md` §72's.
 - **What we expect of it,** to check each storm against (`research/PLAN.md` §72, "What we expect"): about level with HRRR the next morning, most use on the third day out, short on cold light snow and high on warm dense snow; only a guess, best at which neighbor gets more when the flow is weak. Say when a storm goes against that.
-- Bear in mind: its point is about 1,000 ft below Steamboat's summit stake and 500 ft below Copper's; 300 ft below Winter Park's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
+- Bear in mind: its point is about 800 ft below Steamboat's summit stake and 500 ft below Copper's; 300 ft below Winter Park's; Snowmass's is read at Aspen Highlands; it never makes snow lighter than 15:1. Not read, or a run over a day old: Data gaps.
 
 ### NWS totals
 An NWS total over several periods comes only from the grid's 6 h steps, never from adding text periods (they print some steps twice).

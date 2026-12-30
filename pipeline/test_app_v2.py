@@ -398,9 +398,9 @@ def test_snow_by_height_is_the_storm_maps_own():
     if not shutil.which("node"):
         return
     a, m = (ROOT / "v2" / "atlas.js").read_text(encoding="utf-8"), json.loads((ROOT / "pipeline" / "app_bands.json").read_text(encoding="utf-8"))["maps"]
-    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10580].map(rise(S))]));"
+    code = a[a.index("const rise = "):a.index("/* Our number is for the stake.")] + "const [J, S] = JSON.parse(process.argv[1]); console.log(JSON.stringify([[6400, 6510, 8180, 9580, 10400].map(rise(J)), [6900, 8668, 10384].map(rise(S))]));"
     j, s = json.loads(subprocess.run(["node", "-e", code, json.dumps([m["jackson"], m["steamboat"]])], capture_output=True, text=True, check=True).stdout)
-    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.532], (j, s)
+    assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.477], (j, s)
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
 
 
