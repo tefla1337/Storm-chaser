@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- Try our own mountain snow model, a small PEAKS and not an AIFS (long-term aim: "something like the AIFS, or opensnow PEAKS"); first test on every western gauge, and its 95 GB of past forecasts may be read (decision card, "Read all of it"). → `research/PLAN.md` §89
 - The GO-day page says when to be out of Denver to beat the traffic on Fridays (6:30), Saturdays (5:15) and Sundays (5:45), going up only, and credits denverdavis.com/i70 ("Sure add it"). Coming home waits for the spring reading (`TODO.md`). → `v2/charts.js`, `goCrowd` (Aybars, Dec 29 2026)
 - The drive-time record on denverdavis.com/i70 may be used: he asked the owner, who doesn't mind as long as we "don't crash the website lol". Pulled slowly, kept out of the public repo. → `research/PLAN.md` §88
 - At Alta and Jackson the updates and the second opinion take their snow words from the app's own ratio, morning by morning, never from the temperature, and the app's day reasons do too. Eight updates of Dec 26 to 29 had called Alta's Jan 3 snow light where the app showed 11 to 12 to 1 (card: "Yes, put it live"). → `pipeline/SCAN.md`, "Light or dense"; PR 443

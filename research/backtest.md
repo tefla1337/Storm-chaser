@@ -6306,3 +6306,40 @@ So a surprise is both more water than HRRR had and fluffier snow, and most of th
 **Sunday, Jan 3 2027.** Going up, C-470 by 5:30 has been slow on 3% of Sundays and by 6 on 9%. With 0.5" or more forecast it was slow on 2 of 9 at 5:30 and 4 of 10 at 6, so a snowy Sunday gives no promise at any hour (the reviewer's count). Coming home, past Silverthorne at 2:30 pm: slow on 67% of all Sundays; the last Sundays of the holidays took 104 to 183 minutes from 2 to 5 pm in 2025 and 49 to 59 in 2026. With the kind of day and snow in it, the chance is 31% with little snow and 45% with 2" or more, a description, since those didn't pass. After 7 pm it is 20% or less either way.
 
 **Limits:** `PLAN.md` §88, "Weak spots". Eight or nine of each holiday Saturday and Sunday and each long-weekend day, 33 holiday weekdays. "Clear" coming home missed by 12 half hours of 1,508, and "likely slow" going up could be anywhere from 56 to 73%, so neither verdict is a wide one. Two days in February 2023 are missing from the record. The minutes are the road at one moment, not one car's trip. **Order:** rules and code committed and reviewed by a different model before the reading (0b771b8 and the next commit). Code: `research/i70_delay.py`; the times and forecasts are in project files, `i70-crowds/`.
+
+## Can a model trained on every mountain gauge in the West bring forecast water closer? (PLAN §89; Dec 29 2026)
+**What it changes for Aybars: nothing live, and no reason yet to build a bigger one. A model that learned from 818 gauges, with the ground around each, beat one correction number a gauge only a little at days 3 to 5: 2 to 3% closer, where 5% was the bar set before, and no clear gain in big storms caught. At days 1 to 2 it was no closer on the average miss.
+At places it never saw it did 3% better than guessing from the neighbors, and worse than correcting with a long-term precipitation map (PRISM) that had already read most of those gauges. Knowing the terrain added almost nothing.** Water at gauges, not inches of snow. Rules reviewed twice and the settings picked on the first three winters before the scored ones were read; scored once (32da7184). Tables: `research-data` `mountain-model/`.
+
+**The verdicts (finding, under §89's reading rules).** Winters 2023-24 to 2025-26, each forecast by what was learned from the winters before it. The bar is the best of four simple corrections. Ranges are 95%.
+
+| Test | Days ahead | Reading | Average miss smaller by | Squared miss smaller by | Big windows caught, model against the bar | Against its twin without terrain |
+|---|---|---|---|---|---|---|
+| **A: known gauges, new winter** | **3 to 5 (main)** | **Tie** | 2.4% (0.6 to 4.4) | 3.4% (0.5 to 6.2) | 45% against 44% (-2 to +4 points) | 0.2% (0.0 to 0.5) |
+| A | 1 to 2 | Dud | -0.7% (-2.7 to 1.3) | 4.6% (3.2 to 6.2) | 52% against 52% (-2 to +3) | 0.4% (0.2 to 0.5) |
+| **B: new places, new winter** | **3 to 5 (main)** | **Dud** | -2.0% (-4.3 to 0.5) | -8.7% (-13.7 to -3.8) | 45% against 44% (-2 to +4) | 0.4% (0.2 to 0.7) |
+| B | 1 to 2 | Dud | -3.6% (-5.8 to -1.3) | -0.6% (-3.8 to 2.7) | 52% against 52% (-2 to +3) | 0.7% (0.5 to 0.8) |
+
+**What §89 says follows:** no proposal to run it beside our number (that needed a Win in A at days 3 to 5), and no graphics card (that needed a win "from terrain" in B).
+
+**Big days (the catches are the finding; the rest describes).** Over all gauges neither the corrections nor the model picked out big windows clearly better than the raw forecast. One multiplier a gauge hardly can, since it leaves the order of that gauge's forecasts nearly as it was; the model could have, and didn't. At days 3 to 5 the raw forecast, every correction and the model each name 43 to 45% of them, at days 1 to 2 51 to 52%. On the days a big one fell, the model and the factors both had about 0.6 of it, the raw forecast 0.5.
+Part of that is how such days are picked: when a number itself said big at days 3 to 5, a big one came 57% of the time, and the forecast was 9% over the gauges. So these corrections mend how much the forecast says on average, not which storm is the big one. Claude's guess is that the second has to come from better forecasts going in.
+
+**What the simple factor already does (description).** At days 3 to 5 it takes 13% off the raw forecast's squared miss, but only 2% off its average miss, and brings total water from 0.85 of the gauges' to 1.06.
+
+**Our mountains (description; 48 gauges within 40 km of the six).** The model was 5.8% closer in A at days 3 to 5 (2.8 to 8.7), 4.8% on the squared miss (-2.5 to 11.8), big windows 43% against 38% (-2 to +11 points): a Tie by the same rules, because the squared miss is under 5% and its range includes 0. The catches' range includes 0 too.
+It is spread across the gauges: without Berthoud Summit, the best of our six (10 and 16%), it is still 5.7 and 4.6%. Phillips Bench shows nothing. The twin without terrain did as well or a little better there, so whatever helped is in the weather inputs (spread, the days around, temperature, wind, season), not the ground.
+This fall, on ECMWF's newest version, the same gauges showed no gain in average miss (-0.4%, 20 big windows; days 3 to 5).
+
+**Why it fell short, as far as this can tell (description).**
+- *Whether more winters would help isn't known.* Its edge over all gauges at days 3 to 5 was 4.7, 1.5 and 1.0% in the three scored winters, while it had three, four and five to learn from. That doesn't point to more being better, but each winter differs and the first follows ECMWF's upgrade; at our mountains the squared miss went -1.8, +11.5 and +7.2%.
+- *At a new place* PRISM, made from thousands of gauges, most of these among them, probably knows better how short the forecast runs than a guess from gauges 50 km or more away. That makes it an unfairly hard bar. **Against the fair one alone** (the guess from neighbors, looked at after the result) the model is 3.0% closer (1.0 to 5.2), 4.6% on the squared miss: still a Tie.
+- *Scored again with the snowpack's gain counted where larger* (nothing refitted) the readings don't improve: A at days 3 to 5 falls to Dud (2.1 and 1.4%), B stays one.
+
+**Settings.** Nine tries on 2020-21 to 2022-23 lay within 2.5% of each other; the pick was 31 leaves, 150 trees, speed 0.05, power 1.5. Those winters already hinted at this: 1.2% on the squared miss in A at days 3 to 5. The reviewer's dozen quick tries on the same winters found nothing much better: 1.6 and 3.0% at best among models that aim at the average.
+
+**Limits.** §89, "Weak spots". One kind of model on one set of inputs: two coarse ensembles, no moisture, wind worked out from pressure heights. The trimmed bars inflate near-zero forecasts at days 1 to 2 and so score badly on average miss there; the best of the four is always used, so this can only have made the bar easier. It says nothing about PEAKS, whose own scores are
+against NBM, NWS and single models, not against a factor like ours at each gauge. NBM was not compared (§89).
+
+**What Claude proposes.** Stop here on terrain corrections made from these two ensembles, and don't run this one beside our number. The small lead at our mountains stays a lead: it was looked at beside the main result, one more winter at 48 gauges is too noisy to settle it, so no re-read is planned for its own sake. Try once more when something better can go in:
+ECMWF's AI ensemble has two winters in the archive in May 2027 (§25). That test needs its own rules; the gauges, the ground, the scorer and these runs are ready for it, and the lead gets its second look there. Code: `research/mountain_model.py` (pull), `research/mountain_fit.py`; the pulled runs are kept in the project's files, `mountain-model/`.
