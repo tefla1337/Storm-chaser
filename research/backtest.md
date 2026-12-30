@@ -6492,3 +6492,34 @@ In all: NBM 284", HRRR 158", Utah's HRRR file 176", its GFS file 196". The last 
 **Limits.** Ten storms of one poor winter at Alta. The observers live in valleys and towns, lower than the runs; the formula was made for mountain sites and for GFS, and here it runs on HRRR's air (Utah's version fitted to HRRR, added after the read, is 8% worse than one ratio). Nothing here measures the ratio on a Colorado ski hill.
 The set has no dates, so mornings of one storm count as separate at each observer.
 Code: `research/utah_text_ratio.py`. The files as downloaded: the project's `utah-snow/` folder.
+
+## HRRR's first hours at our mountains (PLAN §95; Dec 30 2026)
+**For Aybars: a brand new HRRR run has too little water in its next few hours, at every mountain we ski, every winter. When it is already snowing, lean above what it says for them.** It is an average: any one storm can still come in under. No number, call or page changes. Rules and code were reviewed on another model and mended, then read once at commit 47637ea.
+
+**1. The start is dry** (finding; 32 gauges within 40 km of Winter Park, Copper, A-Basin or Steamboat, six winters)
+
+| Gauges near | How many | Hours 1 to 6 over the run before, same hours (95%) | Hours 1 to 6 over the gauges | Hours 7 to 12 | Hours 13 to 18 | Hours 19 to 24 |
+|---|---|---|---|---|---|---|
+| **Colorado, the four** | 32 | **0.75 (0.73 to 0.77): Dry start** | 0.74 | 0.99 | 1.01 | 1.01 |
+| Winter Park | 17 | 0.76 (0.74 to 0.79) | 0.80 | 1.05 | 1.07 | 1.07 |
+| Copper | 14 | 0.77 (0.74 to 0.80) | 0.84 | 1.10 | 1.11 | 1.10 |
+| A-Basin | 12 | 0.77 (0.73 to 0.80) | 0.82 | 1.07 | 1.08 | 1.07 |
+| Steamboat | 7 | 0.70 (0.68 to 0.73) | 0.57 | 0.81 | 0.85 | 0.86 |
+| Alta | 14 | 0.80 (0.77 to 0.83) | 0.66 | 0.83 | 0.89 | 0.93 |
+| Jackson | 3 | 0.82 (0.78 to 0.85) | 0.67 | 0.82 | 0.93 | 0.96 |
+| All read | 413 | 0.74 (0.73 to 0.75) | 0.71 | 0.96 | 1.04 | 1.07 |
+
+By winter, Colorado: 0.77, 0.80, 0.77, 0.74, 0.69, 0.73. Winter Park, Copper and A-Basin share gauges. Gauges catch too little in wind, so a run that matches them is still a little dry.
+**Hour by hour, Colorado,** against the same clock hours six hours further out: 0.51, 0.63, 0.76, 0.82, 0.86, 0.89 (the dry hours, 1 to 6), then 0.93, 0.96, 0.97 and 0.98 to 1.01 from hour 10 on. Alta's first hour is nearly whole (0.92), its second 0.70.
+The published study found 55 to 65% missing in the first hours and 25 to 30% later on; here it is about 26% and nothing. Its own gauges, winters and way of stringing the hours differ (it strung hour 1 of every run; our hour 1 is half dry).
+
+**2. An older run knows no more** (Colorado: "The same"). With each brought to the right level, and the dry hours filled, the run six hours older missed by 3.0% more (0.1 to 6.0), 3.2% on the squared miss (12.0 more to 5.0 less), and was behind on both in four winters of five; it caught 56% of 923 big gauge days against 57%. Twelve and eighteen hours older were worse still.
+So waiting for an older run isn't the mend. Read on its own, Winter Park is "The newest knows more" (the older run 4.9 and 10.3% further off); every other place is "The same". At Steamboat the older run leaned closer (11% on the squared miss, 0.9 more to 20.7 less): seven gauges, not a finding.
+
+**3. Filling the dry hours: does not hold, by one point.** Each dry hour divided by its share in the winters before came within 10% of the older run's total in four winters (1.02, 0.95, 0.92, 0.96) and not in 2024-25 (0.89). Unfilled, those five were 0.80, 0.77, 0.74, 0.69, 0.73. So a fixed fill takes most of the shortfall away and tends to leave a little.
+
+**What follows, by the rules:** the third line of §95: a caution, no number changed. The alarm's replay was tied to the fill holding; Claude proposes it all the same, as a test only, and Aybars decides, because the filled hours were 11% short in their worst winter and the unfilled ones 20 to 31% short in all five.
+**What it touches (worked out from the table, not tested).** Of the 12 night hours the 4 am alarm takes from HRRR, eight are hours 1 to 8 of the 00z run and four are hours 1 to 4 of the 1 am run. With Colorado's shares that half would hold about 76% of its water. It is averaged with NBM's, so the night's sum would be about an eighth low if NBM's is right.
+
+**Limits.** Water at sheltered gauges, not snow on a stake; HRRR's own snow was not read. Only the four long runs a day; the 1 am run is a short one and is taken to start the same way. NBM's own first hours were not looked at. The nearest cell in place of the 3 by 3 mean gives the same readings throughout.
+Code: `research/hrrr_first_hours.py`. The runs read: the project's files, `mountain-model/first-hours/`.

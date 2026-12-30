@@ -5906,3 +5906,40 @@ Our ratio's GFS level was read once on this same winter (§24), so ours is not f
 **Built in** `research/utah_text_ratio.py`; tests `pipeline/test_utah_text_ratio.py`, invented data. **Order of work:** rules, code and tests committed; reviewed on another model; one read; `research/backtest.md`.
 **Review (Dec 30, a different model, before the read):** outcomes without a rule, which pair decides, what was seen before, a baseline too easy to beat (an average where the middle value is stronger), and an unpickler that could be got around. All mended above. It found the hours, the parsing (5,575 hours) and the counts right.
 **Done Dec 30:** read once at 83157c3. Part 1: the GFS file FURTHER, the HRRR file CAN'T TELL with a 6% gap, so both closed. Part 2, the pair that decides: CAN'T TELL, one read on Apr 30 2027. Part 3: their model and Alta's bend not shown to carry over; the formula does not earn its place in Colorado (`research/backtest.md`, "Utah's Little Cottonwood text files").
+
+## 95. Is HRRR too dry in its first hours at our mountains, and is a run six hours older closer? (rules fixed Dec 30 2026, before any of these runs was added up or set beside a gauge; §94 is another open pull request's)
+**Why (Aybars, Dec 30: "a deeper dive on academic research").** Bytheway and others (2024, Journal of Hydrometeorology, doi 10.1175/jhm-d-23-0158.1) set HRRR beside Colorado's SNOTEL gauges over two winters. Its first hours, strung together run after run, held 55 to 65% too little water; its hours 5 to 12 and the plain 24-hour forecast 25 to 30% too little. They suspect the radar data each run starts from (radar sees little in these mountains) and the time a run needs to build up its own clouds.
+Nothing here had looked at that, and we lean on those hours just when it is snowing: the 4 am alarm's night is hours 1 to 8 of HRRR's 00z run (to 7 in daylight time) and 1 to 4 of its 1 am run (`pipeline/surprise_check.py`; it also reads the 18z run to hour 18 for the evening, and the 1 am run to hour 11 for the rest of the morning), and the page of hours, the rest of a falling storm and the short-range view take the newest run too. **Gate:** whether those hours should be filled in, or come from an older run. Nothing here changes a forecast, a call or the app.
+
+**Not a repeat.** §6 set whole days 1 and 2 beside each other, §91 hours 8 to 44. No test here has read hours 1 to 6 on their own.
+**Seen before the rules were fixed:** the paper's numbers above, and shapes and blanks of the files. No total.
+
+**What is compared, water in inches.** HRRR version 4, all four long runs a day (00, 06, 12, 18z; dynamical.org, CC BY 4.0), the mean of 3 by 3 cells at each gauge, by the hour. A gauge day (08z to 08z, §89's truth, counted winters and blanks) is put together from 24 hours four ways, **every way holding the same 24 hours of weather**: from hours 1 to 6 of the newest run by then (**newest**), 7 to 12 of the run before (**6 h older**), 13 to 18 (**12 h older**), 19 to 24 (**18 h older**). A day missing any of the four is out for all.
+**Where.** Main: SNOTEL gauges within 40 km of Winter Park, Copper, A-Basin or Steamboat ("Colorado"), where the alarm and the hours page are used. Printed: near Alta, near Jackson, and every gauge read (413, Utah and Wyoming to Colorado).
+The 3 by 3 mean decides; the nearest cell is run too and printed, with no say.
+**Winters.** 2020-21 (from Dec 3) to 2025-26. Test 1 reads all six. Test 2 scores 2021-22 to 2025-26, each with only the winters before it to learn from.
+
+**Test 1. Is the start dry?** Total water of *newest* over *6 h older*, Colorado. This is model against model on the same hours, so a gauge's own faults can't touch it.
+- **Dry start:** 0.85 or less, and its range wholly under 0.95. **No dry start:** the range wholly over 0.95. **Unclear:** the rest.
+- **Which hours:** for each hour h from 1 to 18, the total at hour h over the total for the same clock hours at hour h + 6. A **dry hour** is one under 0.90 with its range under 1.
+- It means drier than the same run's later hours, not drier than the truth; a wet spell in hours 7 to 12 would read the same, so hours 13 to 24 are printed beside it.
+- Printed: each way's total over the gauges'. Gauges catch too little in wind, so a forecast that matches them is still a little dry.
+
+**Test 2. Which knows more, once each is brought to the right level?** Each way times its own factor at each gauge (gauge total over forecast total, earlier winters). §89's average and squared miss, each gauge's over its own usual, then all gauges alike.
+Levels are taken out first because a dry forecast wins on the average miss with no skill at all. If Test 1 says "Dry start", *newest* here is the filled run below: on invented runs of equal skill, hours that count unevenly made the newest look worse than it was. As it is, it is printed too. Under "Unclear" it stays unfilled, so a win for the older run there may be only that.
+- **The older run knows more:** *6 h older* has both misses at least 2% smaller than *newest*, both ranges clear of 0, and is ahead in at least three of the five winters. **The newest knows more:** the same the other way. **The same:** the rest.
+- **Guard, big days:** §89's catches (the top 2.5% of a gauge's days and at least 0.5"; each way names as many as there were). If the one that "knows more" catches fewer with the range clear of 0, it reads "the same".
+
+**The filled run (only if Test 1 says "Dry start").** *Newest*, with each dry hour among its six divided by its share in Test 1's table, the table made on earlier winters alone, one set, Colorado's, used for the printed places too. Its total over the gauges', and over *6 h older*'s, is printed by winter. It **holds** if in each of the five winters its total is within 10% of *6 h older*'s.
+
+**What follows,** the first line that fits:
+1. *Dry start, and the older run knows more* (whether or not the fill holds): the alarm's four past winters (§81) are run again with the older run's hours in place of the dry ones, under rules of their own, on HRRR's snow and not its water. Then a proposal to Aybars if it helps.
+2. *Dry start, and the fill holds:* the same rerun with the dry hours filled.
+3. *Dry start, the fill doesn't hold:* a caution for whoever reads a new run mid-storm; no number changed.
+4. *No dry start or Unclear, but the older run knows more:* recorded as a lead for the hours page, no rerun of the alarm, whose trouble would then not be a dry start.
+5. *The rest:* recorded, closed. The paper's finding does not carry to how we read HRRR.
+
+**Ranges:** 95%, 10-day blocks redrawn within each winter, all gauges together, 2,000 times, seed 95.
+**Weak spots.** Water, not snow, at sheltered gauges below the tops. Only the four long runs a day; the alarm's 1 am run is a short one, taken to start the same way. NBM takes in HRRR and may share the fault in its own first hours: not tested. SNOTEL's tenth of an inch is why the reading is by day and not by the hour.
+**The pull:** about 12 GB read from a free public archive, 4 minutes, under 200 MB kept. Code: `research/hrrr_first_hours.py`.
+**Order of work.** (1) The pull, counts only. (2) These rules and the scorer reviewed, the scorer tried on invented runs with a known dry start. (3) One reading in `research/backtest.md`, reviewed.
