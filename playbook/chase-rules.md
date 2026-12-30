@@ -48,6 +48,12 @@ on a soft base, or the end of a larger cycle or something. Alternatively, I'm me
 - For scale: over four winters its mid-mountain report had 10"+ on about 6 mornings a winter, and 7"+ more than every near mountain too on about 2; the summit gets more, perhaps 11 and 4 (`research/backtest.md`, "Would our numbers have picked the right Colorado day trips?").
 - The grade is unchanged (Claude's default, not his words): 6"+ reported still counts as worth the drive on the scorecard (`ROADMAP.md`, Tier 3).
 
+## Near ties on I-70 (Tier 3) `[yours]`
+**When:** our numbers for one morning's report at two of Winter Park, Copper and A-Basin are within 1" of each other, and the day is a GO, a WATCH or one we name a mountain for because of new snow.
+**Do:** say in plain words that it is a tie. Then name one by terrain (what is open, base, what skis well that day), wind and light, and the road, and give the reason. Don't lean to Winter Park or to the slightly higher number. No number moves for it.
+**Not for:** Snowmass and Steamboat, which have their own bars above.
+**Evidence:** `[yours]`, "Just call it a tie" (Aybars, Dec 29 2026). `[backtest: 124 evenings under 1" apart, 47 to 49, research/backtest.md "Would our numbers have picked the right Colorado day trips?"; live: none]`: the number chose no better than a coin flip.  **Against:** Winter Park got a bit more in past ties with Copper or A-Basin, not shown.  **Reviewed:** 2026-12-29
+
 ## Avalanche holds on a storm morning (Tier 3)
 **Rule:** a lift hold for avalanche work on a storm morning is not by itself a reason to switch resorts.  **Status:** prior
 **When:** a Tier 3 day with a lift at the pick on hold for avalanche work; not a wind hold or a closure for the day, which can be a reason to go elsewhere.
