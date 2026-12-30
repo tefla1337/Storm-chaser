@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- Test HRRR beside NBM at every western gauge for the night before ("Start"). → `research/PLAN.md` §91
 - Go on with the mountain model after its first try ("Any other angles or approaches?"): 45 GB of past GraphCast forecasts may be read to test AI forecasts at the gauges (decision card, "Read it"). → `research/PLAN.md` §90
 - Try our own mountain snow model, a small PEAKS and not an AIFS (long-term aim: "something like the AIFS, or opensnow PEAKS"); first test on every western gauge, and its 95 GB of past forecasts may be read (decision card, "Read all of it"). → `research/PLAN.md` §89
 - The GO-day page says when to be out of Denver to beat the traffic on Fridays (6:30), Saturdays (5:15) and Sundays (5:45), going up only, and credits denverdavis.com/i70 ("Sure add it"). Coming home waits for the spring reading (`TODO.md`). → `v2/charts.js`, `goCrowd` (Aybars, Dec 29 2026)

@@ -125,6 +125,17 @@ def test_blanks():
     assert np.allclose(o["factor, new"][:, 0], o["factor"][:, 0]) and not np.allclose(o["factor, new"][:, 1], o["factor"][:, 1])
 
 
+def test_dry():
+    """With most windows dry, the lowest sizes hold nothing: the trimmed bar must still have a number for every window."""
+    r = np.random.default_rng(5)
+    v = np.where(r.random((400, 20)) < .55, 0, r.gamma(.5, .8, (400, 20)))
+    y = v * np.exp(r.normal(0, .3, v.shape))
+    fit = mf.trim_fit(v, y, np.ones(v.shape, bool))
+    out = mf.trim(v, fit)
+    assert np.isfinite(out).all() and (np.diff(fit[1]) > 0).all() and (out[v == 0] == 0).all()
+    assert abs(out.sum() / y.sum() - 1) < .1
+
+
 def test_planted():
     if not TREES:
         return
