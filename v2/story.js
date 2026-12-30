@@ -324,7 +324,7 @@ const daysFrom = (a, b) => {
   for (let d = a; d <= b; d = plus(d, 1)) out.push(d);
   return out;
 };
-/* The large numbers under the headline: the trip being weighed (Alta and Jackson when there is none), then Colorado, each with every storm of ours still ahead there, one number a
+/* The large numbers under the headline: the trip being weighed (Alta and Jackson when there is none), then Colorado (the trip's own mountain, or the one with the most), each with every storm of ours still ahead there, one number a
    storm. They were one sum over the trip's days, so a storm just before the trip dropped out and parts of two storms added up to a number we never called (Aybars, Dec 30 2026).
    A storm is one number of ours, said by the days its snow falls and the reports it is on. Under 3" it stands only where the place has nothing larger. */
 function picks() {
@@ -352,7 +352,7 @@ function picks() {
         v: m.v,
         falls: m.v == null ? "Can't say" : `${m.begun ? "Still to fall," : "Falls"} ${a === b ? wd(a) : `${wd(a)}–${wd(b)}`}`,
         when: m.v == null ? "a morning's report is missing" : onReports(m.first, m.k.last),
-        trip: x && x.sites.includes(c) && !inCo(c) ? (m.k.last < x.first ? "before the trip" : m.first > x.last ? "after the trip" : "") : "",
+        trip: x && x.sites.includes(c) && !inCo(c) ? (m.k.last < x.first ? "before the trip" : m.first > plus(x.last, 1) ? "after the trip" : "") : "", // the report after the trip holds the snow of its last day
       };
     },
     /* no storm of ours ahead: 0" when ours is zero, or NBM's is where we made no call; a dash when we have no number */
@@ -368,7 +368,7 @@ function picks() {
     },
     much = (c) => storms(c).reduce((t, m) => t + (m.v || 0), 0),
     away = x ? x.sites.filter((c) => !inCo(c)) : [],
-    co = SITES.filter(inCo).sort((p, q) => much(q) - much(p))[0];
+    co = (x?.sites.some(inCo) ? x.sites : SITES).filter(inCo).sort((p, q) => much(q) - much(p))[0];
   return [...(away.length ? away.map((c) => place(c, start < x.first ? x.first : start, x.last)) : ["CLN", "JHRV"].map((c) => place(c))), place(co)];
 }
 const pickRow = () =>

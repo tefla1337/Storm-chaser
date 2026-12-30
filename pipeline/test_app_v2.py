@@ -408,7 +408,9 @@ def test_homes_large_numbers_are_whole_storms():
     assert [[re.sub(r"(\d\d)–(\d\d)", r"\1-\2", x) for x in p] for p in draw(*now, trip, calls, [], 5)] == [alta, boat]
     none = draw(*now, [], calls, [], 5)                                     # no trip: Alta, Jackson (under 3" both times, so only the larger), Colorado
     assert [p[0] for p in none] == ["CLN", "JHRV", "STORM"] and len(none[0]) == 4 and none[1][1:] == ["2|Falls 01–02|01-02-01-03 reports|"], none
-    assert [p[0] for p in draw(*now, [{**trip[0], "sites": ["STORM"]}], calls, [], 5)] == ["CLN", "JHRV", "STORM"]
+    assert [p[0] for p in draw(*now, [{**trip[0], "sites": ["CO070"]}], calls, [], 5)] == ["CLN", "JHRV", "CO070"]     # its own mountain, though Steamboat has more
+    late = {"CLN": [call(7, 7, 8), call(8, 9, 6)]}                                                        # the report after the trip is snow of its last day
+    assert [x.split("|")[3] for x in draw(*now, trip, late, [], 5)[0][1:]] == ["", "after the trip"]
     left = {"CLN": [call(2, 3, 22, left={"gap": False, "in": 16}), call(4, 5, 17)]}                       # this morning's report is in: what is left, on the mornings left
     assert draw("2027-01-02", "2027-01-02", trip, left, [{"d": "2027-01-02", "in": 6}], 5)[0][1:] == ["16|Still to fall, 02|01-03 report|before the trip", "17|Falls 03–04|01-04-01-05 reports|"]
     left["CLN"][0]["left"] = {"gap": True, "in": None}
