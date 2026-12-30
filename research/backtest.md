@@ -6114,3 +6114,52 @@ Code: `research/ski_hours.py`. Data: project files `storm-map-wind/`, `go-day-wi
 
 **Limits:** one station for 60 miles; about four holidays of each kind to learn from; the yardstick covers other winters (the last three) than the training counts; it is one site's reading of a commercial feed, seen as a visitor, not copied. The mark for "crowded" was a choice, **and the verdict turns on it.** Test 2 fails at 65% (ordinary days lose 9 points) and at 85% (the holiday gain shrinks to 1), which would have meant "Dropped". Test 1's averages leave out the holiday weeks, which §84 didn't say; it matters little at 75%, but at 85% test 1 passes without them and fails with them (62%, the reviewer's count). "6 and 1" can never say "not crowded", which flatters us: on days with a crowded hour it is 67% against 61%.
 **What would answer it:** measured drive times day by day since February 2022 (denverdavis.com/i70), with the owner's permission, tested against the snow forecast. Code: `research/i70_crowds.py`.
+
+## Would our numbers have picked the right Colorado day trips? (PLAN §86; Dec 29 2026)
+**For Aybars: on whether to go, mostly yes. On which mountain, not really.** Played one evening at a time over four winters (506 evenings), the number our calls start from said go about 22 times a winter, and two of three of those days were good (6"+ where it sent you). That beats going to Winter Park on its own best-looking days by about four good days a winter. But most of its GOs were Steamboat, and that is where its edge comes from. On storm evenings its pick found 76 good mornings and always driving to Winter Park 56. Ask Steamboat for 9" before the longer drive counts as worth it, and it is even, 55 to 56. In inches, with 3" charged for that drive (my guess, not yours), its choice of mountain did no better than always Winter Park.
+
+**The readings (findings), as the rules set out** (rules and code reviewed and committed first, b7f2a41b; read once). In brackets, the 95% range.
+
+| | What came out | Word |
+|---|---|---|
+| 1. Which mountain, 201 storm evenings: ours less always Winter Park | -0.41" an evening (-0.80 to -0.03), behind in 4 of 4 winters | **Worse, too small to act on** |
+| 1. Ours less the highest NBM number | +1.29" (+0.93 to +1.64), 4 of 4 | **Better**, mostly for charging the drive: with no charge +0.04" (-0.09 to +0.17), no difference shown; with both charged +0.29" (+0.02 to +0.55), too small to act on |
+| 1. Ours less ours with each mountain's lean taken out | -0.50" (-0.71 to -0.30), behind in 4 of 4 | **Worse:** taking the lean out helped, by just the 0.5" asked. At 0" no difference shown (-0.21", -0.45 to +0.02) |
+| 2. Our GOs that were good | 68% of 90 (58 to 77) | **Mostly right** |
+| 2. Good days a winter, ours less Winter Park on as many days | +4.5 (+1.0 to +8.3), 4 of 4 | **Better** |
+| 2. The same, less the highest NBM number | 0.0 (-1.8 to +1.8) | No difference shown: four winters can't tell them apart |
+| 3. Mistakes a winter, GO at 6" less at the line the other winters pick | -1.5 (-3.5 to +0.3) | No difference shown: 6" stays |
+
+**What it is worth to choose a mountain rests on the 3".** With nothing extra asked of Steamboat ours beats always Winter Park by 0.94" (0.42 to 1.47); at 5" it loses by 0.56" (0.23 to 0.90). Go or stay hardly moves (66 to 68% good at all three). The "Worse" itself is thin: without 2023-24 or 2024-25 its range takes in no difference, and Winter Park's reports a tenth lower would erase it. "No better" stands either way.
+
+**Where it would have cost him, in four winters**
+
+| Our 90 GOs | Days | Good | Another mountain was good | Nothing anywhere |
+|---|---|---|---|---|
+| Steamboat | 61 | 45 | 6 | 10 |
+| Winter Park, Copper, A-Basin | 26 | 15 | 6 | 5 |
+| Snowmass | 3 | 1 | 0 | 2 |
+| All | 90 | 61 | 12 | 17 |
+
+- **Out for nothing: 17 days,** about four a winter, 10 of them still with 4 or 5" (Snowmass 7 to 9") where it sent him. Of all 29 days that weren't good, 17 did.
+- **Good mornings missed at home: 34,** eight or nine a winter, of 107 with a good one somewhere. 22 were at Winter Park, Copper or A-Basin. On 23 of the 34 our highest number was already 4 or 5". Why they were missed is another job.
+- **A 5" line is a fair trade, not a better one.** Five more days out a winter, two of them good. Mistakes stay level (64 and 63).
+
+| Go at | Days a winter | Good, four winters | Not good | Missed |
+|---|---|---|---|---|
+| 4" | 35 | 74 | 67 | 11 |
+| 5" | 28 | 69 | 42 | 22 |
+| **6"** | 22.5 | 61 | 29 | 34 |
+| 7" | 20 | 57 | 22 | 40 |
+
+**When two mountains look alike, the number can't choose.** Under 1" apart, the drive's extra counted, our first pick brought more on 47 evenings and the second on 49 (28 the same): 49%, 41 to 58. It is 49 and 54% with 0" and 5" asked of Steamboat. That meets the rule for a proposal that updates say "either".
+With the 3" charged a wider gap was no better a guide: the first won 47% (30 to 64) at 1 to 3" apart and 48% (26 to 68) at 3"+. With nothing charged it was, 70% and 83%. So the number does say where the most snow falls, which is often Steamboat; it doesn't say when that pays for the drive.
+
+**A look after the reading** (descriptions, `after.txt`; ideas, not results)
+- **Steamboat was good, but often not needed.** On the 61 days it sent him there, Steamboat averaged 7.5" and Winter Park 5.8". Steamboat beat Winter Park by 3"+ on 22 of them, and Winter Park had 6"+ of its own on 29.
+- **Among the three near mountains Winter Park was the one to beat.** On 115 evenings with 3"+ said at one of them, our pick averaged 5.3", always Winter Park 5.7" (ours less that -0.37", -0.86 to +0.09), the best one known afterward 6.7". Winter Park got more even when Copper or A-Basin was said up to 1" higher (17 evenings to 4). From 1 to 3" higher it was even (17 to 20, 8 the same). At 3"+ the other won 8 to 3.
+- **Beside it:** on mornings said as 2"+, Winter Park brought 1.37 times its number, Copper 1.11, A-Basin 0.91 and Steamboat 0.82 (§76's leans again). Winter Park's shrank over the four winters: 1.79, 1.29, 1.39, 1.06.
+
+**What it changes.** Nothing yet. Proposed to Aybars: when two mountains come within 1" of each other, the update says "either" and picks by drive, terrain and wind. That was 124 of 201 storm evenings; on days with two mountains at 6" already, 15 of 38, about four a winter. The rules also put the pick by number up for change when it is Worse than a habit. It was, by 0.41", under the 0.5" set as worth acting on, so always picking Winter Park isn't proposed. Not proposed now either: the lean, since NBM changed in May 2026 and a factor from the old version doesn't carry over (§76). It waits for the April check (`TODO.md`).
+
+**Limits.** This grades the number a call starts from, not our calls: no Utah RRFS, forecasters or judgment. Inches only, so nothing on wind, crowds, roads or how it skied. The 3" for Steamboat is Claude's guess. The 24 hours Winter Park's report covers are inferred from gauges (§74), not stated by the resort. Steamboat's number is its summit and its report mid-mountain, so its days were probably better up top than counted. The 83 evenings left out lacked a report, mostly A-Basin's. The lean taken out is made from the other winters, later ones too. Tables: `research-data`, `day-trips/`. Code: `research/day_trips.py`; it needs the private reports.
