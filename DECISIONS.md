@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-29
+- The GO-day page says when to be out of Denver to beat the traffic on Fridays (6:30), Saturdays (5:15) and Sundays (5:45), going up only, and credits denverdavis.com/i70 ("Sure add it"). Coming home waits for the spring reading (`TODO.md`). → `v2/charts.js`, `goCrowd` (Aybars, Dec 29 2026)
 - The drive-time record on denverdavis.com/i70 may be used: he asked the owner, who doesn't mind as long as we "don't crash the website lol". Pulled slowly, kept out of the public repo. → `research/PLAN.md` §88
 - At Alta and Jackson the updates and the second opinion take their snow words from the app's own ratio, morning by morning, never from the temperature, and the app's day reasons do too. Eight updates of Dec 26 to 29 had called Alta's Jan 3 snow light where the app showed 11 to 12 to 1 (card: "Yes, put it live"). → `pipeline/SCAN.md`, "Light or dense"; PR 443
 - The 4 am surprise alarm keeps 6" at Steamboat, not 10", "but weigh the potential for what is supposed to continue falling". So at every mountain the snow the models still bring by noon counts beside the stake, and the message says how much; never on less than two thirds of the bar already down (Claude's floor). → `pipeline/surprise_check.py`, "THE RING"; `pipeline/SCAN-EARLY.md` (Aybars, Dec 29 2026)
