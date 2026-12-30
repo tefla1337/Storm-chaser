@@ -4,13 +4,13 @@ Big days: the same count named by each method. Size: forecast over gauge on the 
 
 | Where | Reading | Best bar | Average miss smaller by | Squared miss smaller by | Winters ahead | Total over gauges | Big days caught, model / bar (difference) | Size on big days, model / bar | Average miss against the twin |
 |---|---|---|---|---|---|---|---|---|---|
-| **All 828 gauges** (436,233 windows, 11,990 big) | Tie | factor, trimmed | +2.4% (+0.6% to +4.4%) | +3.4% (+0.5% to +6.2%) | 3 | 1.01 | 45% / 44% (-2.3% to +3.5%) | 0.60 / 0.61 | +0.2% (-0.0% to +0.5%) |
-| Our mountains (49 gauges, 810 big) | Tie | factor, trimmed | +5.8% (+2.8% to +8.7%) | +4.8% (-2.5% to +11.8%) | 2 | 0.98 | 43% / 38% (-2.3% to +11.4%) | 0.52 / 0.54 | -0.4% (-0.8% to +0.1%) |
-| Group 1 (163) | Tie | factor, trimmed | +2.1% (+0.1% to +4.1%) | +2.8% (+0.1% to +5.3%) | 3 | 0.97 | 48% / 48% (-4.3% to +4.2%) | 0.59 / 0.59 | +0.4% (+0.1% to +0.8%) |
+| **All 818 gauges** (436,233 windows, 11,990 big) | Tie | factor, trimmed | +2.4% (+0.6% to +4.4%) | +3.4% (+0.5% to +6.2%) | 3 | 1.01 | 45% / 44% (-2.3% to +3.5%) | 0.60 / 0.61 | +0.2% (-0.0% to +0.5%) |
+| Our mountains (48 gauges, 810 big) | Tie | factor, trimmed | +5.8% (+2.8% to +8.7%) | +4.8% (-2.5% to +11.8%) | 2 | 0.98 | 43% / 38% (-2.3% to +11.4%) | 0.52 / 0.54 | -0.4% (-0.8% to +0.1%) |
+| Group 1 (162) | Tie | factor, trimmed | +2.1% (+0.1% to +4.1%) | +2.8% (+0.1% to +5.3%) | 3 | 0.97 | 48% / 48% (-4.3% to +4.2%) | 0.59 / 0.59 | +0.4% (+0.1% to +0.8%) |
 | Group 2 (83) | Dud | factor, trimmed | +1.6% (-0.6% to +3.8%) | +3.5% (-0.6% to +7.7%) | 2 | 1.03 | 42% / 44% (-4.7% to +1.6%) | 0.57 / 0.59 | +0.0% (-0.3% to +0.3%) |
-| Group 3 (178) | Dud | factor, new | +1.9% (-0.2% to +4.2%) | +1.2% (-3.5% to +4.8%) | 2 | 1.02 | 44% / 43% (-1.4% to +3.9%) | 0.65 / 0.62 | +0.1% (-0.2% to +0.4%) |
-| Group 4 (147) | Tie | factor | +3.0% (+0.7% to +5.4%) | +3.5% (-0.4% to +7.4%) | 3 | 1.01 | 42% / 40% (-2.6% to +4.9%) | 0.57 / 0.58 | +0.3% (-0.1% to +0.6%) |
-| Group 5 (208) | Tie | factor, trimmed | +2.2% (+0.2% to +4.2%) | +5.3% (+1.7% to +8.9%) | 2 | 1.03 | 46% / 45% (-3.1% to +4.1%) | 0.62 / 0.63 | +0.4% (+0.1% to +0.6%) |
+| Group 3 (176) | Dud | factor, new | +1.9% (-0.2% to +4.2%) | +1.2% (-3.5% to +4.8%) | 2 | 1.02 | 44% / 43% (-1.4% to +3.9%) | 0.65 / 0.62 | +0.1% (-0.2% to +0.4%) |
+| Group 4 (143) | Tie | factor | +3.0% (+0.7% to +5.4%) | +3.5% (-0.4% to +7.4%) | 3 | 1.01 | 42% / 40% (-2.6% to +4.9%) | 0.57 / 0.58 | +0.3% (-0.1% to +0.6%) |
+| Group 5 (206) | Tie | factor, trimmed | +2.2% (+0.2% to +4.2%) | +5.3% (+1.7% to +8.9%) | 2 | 1.03 | 46% / 45% (-3.1% to +4.1%) | 0.62 / 0.63 | +0.4% (+0.1% to +0.6%) |
 | Snowbird (Alta) | Tie | factor, new | +4.7% (+0.8% to +8.3%) | +9.0% (-0.2% to +15.0%) | 3 | 1.01 | 43% / 50% (-30.8% to +16.7%) | 0.66 / 0.60 | -0.9% (-2.5% to +0.6%) |
 | Phillips Bench (Jackson) | Dud | factor | +1.4% (-2.9% to +5.5%) | -1.8% (-11.4% to +6.2%) | 1 | 1.00 | 52% / 57% (-14.3% to +0.0%) | 0.66 / 0.64 | +0.0% (-1.3% to +1.2%) |
 | Berthoud Summit (Winter Park) | Win, not from terrain | factor, trimmed | +10.3% (+5.7% to +14.9%) | +15.9% (+8.0% to +24.9%) | 3 | 0.95 | 43% / 22% (+5.6% to +43.8%) | 0.55 / 0.52 | -1.9% (-3.1% to -0.7%) |
@@ -32,13 +32,13 @@ Big days: the same count named by each method. Size: forecast over gauge on the 
 
 | Where | Reading | Best bar | Average miss smaller by | Squared miss smaller by | Winters ahead | Total over gauges | Big days caught, model / bar (difference) | Size on big days, model / bar | Average miss against the twin |
 |---|---|---|---|---|---|---|---|---|---|
-| **All 828 gauges** (439,283 windows, 12,070 big) | Dud | prism, trimmed | -2.0% (-4.3% to +0.5%) | -8.7% (-13.7% to -3.8%) | 0 | 1.07 | 45% / 44% (-2.0% to +3.7%) | 0.65 / 0.61 | +0.4% (+0.2% to +0.7%) |
+| **All 824 gauges** (439,283 windows, 12,070 big) | Dud | prism, trimmed | -2.0% (-4.3% to +0.5%) | -8.7% (-13.7% to -3.8%) | 0 | 1.07 | 45% / 44% (-2.0% to +3.7%) | 0.65 / 0.61 | +0.4% (+0.2% to +0.7%) |
 | Our mountains (49 gauges, 816 big) | Dud | prism | +1.2% (-2.1% to +4.5%) | +3.1% (-3.8% to +9.2%) | 2 | 1.04 | 44% / 38% (-1.4% to +11.3%) | 0.57 / 0.51 | -0.9% (-1.4% to -0.4%) |
-| Group 1 (163) | Dud | prism, trimmed | -0.6% (-3.3% to +2.3%) | -6.6% (-11.9% to -1.0%) | 0 | 1.07 | 47% / 48% (-5.0% to +3.4%) | 0.65 / 0.64 | +0.5% (+0.2% to +0.9%) |
+| Group 1 (162) | Dud | prism, trimmed | -0.6% (-3.3% to +2.3%) | -6.6% (-11.9% to -1.0%) | 0 | 1.07 | 47% / 48% (-5.0% to +3.4%) | 0.65 / 0.64 | +0.5% (+0.2% to +0.9%) |
 | Group 2 (83) | Dud | prism, trimmed | -4.4% (-7.0% to -1.7%) | -10.7% (-15.4% to -5.7%) | 0 | 1.08 | 44% / 44% (-3.7% to +3.7%) | 0.61 / 0.60 | +0.2% (-0.4% to +0.8%) |
 | Group 3 (178) | Dud | prism, trimmed | -5.4% (-8.8% to -1.8%) | -21.6% (-33.9% to -9.6%) | 0 | 1.12 | 45% / 45% (-3.9% to +3.5%) | 0.74 / 0.63 | -0.3% (-0.9% to +0.3%) |
-| Group 4 (147) | Dud | prism | -4.7% (-7.5% to -1.9%) | -11.0% (-15.7% to -6.7%) | 0 | 1.12 | 43% / 41% (-1.4% to +5.5%) | 0.63 / 0.57 | +0.7% (+0.2% to +1.2%) |
-| Group 5 (208) | Dud | prism, trimmed | +1.8% (-0.6% to +4.1%) | +0.9% (-3.1% to +5.2%) | 2 | 1.01 | 47% / 45% (-1.7% to +3.9%) | 0.62 / 0.64 | +1.2% (+0.8% to +1.6%) |
+| Group 4 (145) | Dud | prism | -4.7% (-7.5% to -1.9%) | -11.0% (-15.7% to -6.7%) | 0 | 1.12 | 43% / 41% (-1.4% to +5.5%) | 0.63 / 0.57 | +0.7% (+0.2% to +1.2%) |
+| Group 5 (207) | Dud | prism, trimmed | +1.8% (-0.6% to +4.1%) | +0.9% (-3.1% to +5.2%) | 2 | 1.01 | 47% / 45% (-1.7% to +3.9%) | 0.62 / 0.64 | +1.2% (+0.8% to +1.6%) |
 
 | Method | Average miss (share of a usual window) | Squared | Total over gauges | Big days caught | Size on big days | Said big | of those, came | forecast over gauge then | Average miss 2023-24 | Average miss 2024-25 | Average miss 2025-26 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -60,13 +60,13 @@ This fall, our mountains (new ECMWF version, learned on six winters; 2,744 windo
 
 | Where | Reading | Best bar | Average miss smaller by | Squared miss smaller by | Winters ahead | Total over gauges | Big days caught, model / bar (difference) | Size on big days, model / bar | Average miss against the twin |
 |---|---|---|---|---|---|---|---|---|---|
-| **All 828 gauges** (882,364 windows, 25,536 big) | Dud | factor, trimmed | -0.7% (-2.7% to +1.3%) | +4.6% (+3.2% to +6.2%) | 1 | 1.00 | 52% / 52% (-2.1% to +2.9%) | 0.61 / 0.62 | +0.4% (+0.2% to +0.5%) |
-| Our mountains (49 gauges, 1612 big) | Dud | factor, trimmed | +1.7% (-1.3% to +4.5%) | +6.0% (+0.6% to +10.6%) | 3 | 0.97 | 51% / 50% (-5.8% to +5.1%) | 0.57 / 0.60 | -0.2% (-0.5% to +0.2%) |
-| Group 1 (163) | Dud | factor, trimmed | -0.6% (-2.5% to +1.3%) | +3.8% (+2.5% to +5.1%) | 0 | 0.97 | 54% / 54% (-2.5% to +2.6%) | 0.60 / 0.60 | +0.7% (+0.5% to +0.8%) |
+| **All 818 gauges** (882,364 windows, 25,536 big) | Dud | factor, trimmed | -0.7% (-2.7% to +1.3%) | +4.6% (+3.2% to +6.2%) | 1 | 1.00 | 52% / 52% (-2.1% to +2.9%) | 0.61 / 0.62 | +0.4% (+0.2% to +0.5%) |
+| Our mountains (48 gauges, 1612 big) | Dud | factor, trimmed | +1.7% (-1.3% to +4.5%) | +6.0% (+0.6% to +10.6%) | 3 | 0.97 | 51% / 50% (-5.8% to +5.1%) | 0.57 / 0.60 | -0.2% (-0.5% to +0.2%) |
+| Group 1 (162) | Dud | factor, trimmed | -0.6% (-2.5% to +1.3%) | +3.8% (+2.5% to +5.1%) | 0 | 0.97 | 54% / 54% (-2.5% to +2.6%) | 0.60 / 0.60 | +0.7% (+0.5% to +0.8%) |
 | Group 2 (83) | Dud | factor, trimmed | -1.0% (-3.1% to +1.1%) | +5.6% (+3.4% to +7.6%) | 1 | 1.00 | 51% / 50% (-1.9% to +4.1%) | 0.59 / 0.60 | +0.4% (+0.2% to +0.6%) |
-| Group 3 (178) | Dud | factor, trimmed | -1.1% (-2.9% to +0.8%) | +3.5% (+2.1% to +5.2%) | 1 | 1.01 | 52% / 52% (-2.6% to +2.6%) | 0.66 / 0.66 | +0.1% (-0.1% to +0.4%) |
-| Group 4 (147) | Dud | factor, trimmed | -1.3% (-3.5% to +1.0%) | +3.4% (+1.0% to +5.9%) | 1 | 0.98 | 52% / 52% (-2.5% to +3.4%) | 0.59 / 0.61 | +0.4% (+0.1% to +0.6%) |
-| Group 5 (208) | Dud | factor, trimmed | -0.5% (-2.5% to +1.4%) | +6.6% (+4.2% to +8.8%) | 1 | 1.01 | 52% / 51% (-2.0% to +3.6%) | 0.62 / 0.62 | +0.5% (+0.3% to +0.6%) |
+| Group 3 (176) | Dud | factor, trimmed | -1.1% (-2.9% to +0.8%) | +3.5% (+2.1% to +5.2%) | 1 | 1.01 | 52% / 52% (-2.6% to +2.6%) | 0.66 / 0.66 | +0.1% (-0.1% to +0.4%) |
+| Group 4 (143) | Dud | factor, trimmed | -1.3% (-3.5% to +1.0%) | +3.4% (+1.0% to +5.9%) | 1 | 0.98 | 52% / 52% (-2.5% to +3.4%) | 0.59 / 0.61 | +0.4% (+0.1% to +0.6%) |
+| Group 5 (206) | Dud | factor, trimmed | -0.5% (-2.5% to +1.4%) | +6.6% (+4.2% to +8.8%) | 1 | 1.01 | 52% / 51% (-2.0% to +3.6%) | 0.62 / 0.62 | +0.5% (+0.3% to +0.6%) |
 | Snowbird (Alta) | Tie | factor, trimmed | +3.0% (-1.0% to +6.7%) | +4.9% (-1.6% to +10.8%) | 3 | 0.99 | 47% / 38% (+0.0% to +18.8%) | 0.59 / 0.57 | -1.2% (-2.5% to -0.0%) |
 | Phillips Bench (Jackson) | Dud | factor | +1.0% (-2.0% to +3.7%) | +6.7% (+1.8% to +11.7%) | 2 | 0.99 | 67% / 64% (-7.7% to +13.9%) | 0.75 / 0.72 | -0.1% (-1.4% to +1.4%) |
 | Berthoud Summit (Winter Park) | Tie | factor, trimmed | +9.4% (+3.8% to +14.1%) | +25.4% (+12.9% to +35.5%) | 3 | 0.94 | 53% / 50% (-17.7% to +17.9%) | 0.59 / 0.64 | -1.2% (-2.9% to +0.3%) |
@@ -88,13 +88,13 @@ This fall, our mountains (new ECMWF version, learned on six winters; 2,744 windo
 
 | Where | Reading | Best bar | Average miss smaller by | Squared miss smaller by | Winters ahead | Total over gauges | Big days caught, model / bar (difference) | Size on big days, model / bar | Average miss against the twin |
 |---|---|---|---|---|---|---|---|---|---|
-| **All 828 gauges** (888,532 windows, 25,732 big) | Dud | prism | -3.6% (-5.8% to -1.3%) | -0.6% (-3.8% to +2.7%) | 0 | 1.06 | 52% / 52% (-2.2% to +3.0%) | 0.65 / 0.67 | +0.7% (+0.5% to +0.8%) |
+| **All 824 gauges** (888,532 windows, 25,732 big) | Dud | prism | -3.6% (-5.8% to -1.3%) | -0.6% (-3.8% to +2.7%) | 0 | 1.06 | 52% / 52% (-2.2% to +3.0%) | 0.65 / 0.67 | +0.7% (+0.5% to +0.8%) |
 | Our mountains (49 gauges, 1632 big) | Dud | prism | -2.0% (-4.8% to +0.5%) | +5.4% (+0.5% to +9.8%) | 1 | 1.01 | 51% / 51% (-4.7% to +5.2%) | 0.60 / 0.59 | -0.1% (-0.5% to +0.4%) |
-| Group 1 (163) | Dud | prism | -0.9% (-3.3% to +1.5%) | +2.8% (-1.1% to +6.8%) | 1 | 1.07 | 54% / 53% (-2.3% to +3.2%) | 0.65 / 0.70 | +1.1% (+0.9% to +1.3%) |
+| Group 1 (162) | Dud | prism | -0.9% (-3.3% to +1.5%) | +2.8% (-1.1% to +6.8%) | 1 | 1.07 | 54% / 53% (-2.3% to +3.2%) | 0.65 / 0.70 | +1.1% (+0.9% to +1.3%) |
 | Group 2 (83) | Dud | prism | -5.3% (-7.9% to -2.7%) | -1.2% (-5.6% to +2.9%) | 0 | 1.05 | 51% / 51% (-2.8% to +3.3%) | 0.62 / 0.65 | +0.3% (+0.0% to +0.7%) |
 | Group 3 (178) | Dud | prism | -6.3% (-8.4% to -4.2%) | -8.3% (-13.4% to -2.9%) | 0 | 1.11 | 52% / 52% (-2.8% to +2.8%) | 0.73 / 0.71 | +0.5% (+0.1% to +0.9%) |
-| Group 4 (147) | Dud | prism | -7.6% (-10.3% to -4.9%) | -5.2% (-9.1% to -1.3%) | 0 | 1.08 | 52% / 52% (-2.8% to +3.4%) | 0.64 / 0.64 | +0.3% (-0.0% to +0.7%) |
-| Group 5 (208) | Dud | prism | -0.5% (-2.7% to +1.5%) | +5.6% (+1.4% to +9.1%) | 2 | 1.00 | 52% / 51% (-1.8% to +3.6%) | 0.61 / 0.66 | +1.0% (+0.7% to +1.2%) |
+| Group 4 (145) | Dud | prism | -7.6% (-10.3% to -4.9%) | -5.2% (-9.1% to -1.3%) | 0 | 1.08 | 52% / 52% (-2.8% to +3.4%) | 0.64 / 0.64 | +0.3% (-0.0% to +0.7%) |
+| Group 5 (207) | Dud | prism | -0.5% (-2.7% to +1.5%) | +5.6% (+1.4% to +9.1%) | 2 | 1.00 | 52% / 51% (-1.8% to +3.6%) | 0.61 / 0.66 | +1.0% (+0.7% to +1.2%) |
 
 | Method | Average miss (share of a usual window) | Squared | Total over gauges | Big days caught | Size on big days | Said big | of those, came | forecast over gauge then | Average miss 2023-24 | Average miss 2024-25 | Average miss 2025-26 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
