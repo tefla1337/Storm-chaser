@@ -1,5 +1,7 @@
 # storm-maps: the experimental wind and sun maps for the web app
 
+What is still open or unproven: [`OPEN.md`](OPEN.md).
+
 `maps/` is a finished page the app copies as it is. It opens on its own at any address, uses only its own files,
 and links back with `../`. It is **experimental and not tested on the hill**; a different model reviewed it on Dec 23 2026 and its fixes are in: a guide to compare with what you find, within one
 mountain. It never touches GO / WATCH / SKIP and is not for the backcountry.
