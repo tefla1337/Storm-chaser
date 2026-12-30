@@ -394,7 +394,7 @@ def test_every_day_shows_its_reasons_on_a_phone():
         return
     a = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
     said = ["sunny", "partly sunny", "mostly cloudy", "cloudy", "good light", "patchy light", "flat light likely", "flat light all day", "flat light most of the day", "flat light until about noon",
-            "flat light after about noon", "heavy snow", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
+            "flat light after about noon", "heavy snow", "dense snow", "medium-density snow", "light, dry snow", "blower snow", "milder storm", "dry snow", "rain", "breezy", "windy", "very windy", "cold", "very cold", "bitter cold"]
     code = """const TAG = { good: "Good", ok: "OK" }, esc = String, wd = String, num = String, md = String, minus = String, amount = String, g = String;
       const coming = () => null, whyDay = (c, d, w) => w.why;
       const at = (name, tag, why, n) => ({ name, fell: { days: [] }, days: tag ? [{ d: "x", tag, why, new: { in: n, from: "nbm" } }] : [] });
