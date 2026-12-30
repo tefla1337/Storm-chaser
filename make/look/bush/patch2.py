@@ -20,7 +20,7 @@ r("function seat(q,off){for(const{m,c}of G)","function seat(q,off){BUSH.seat(q,o
 r("BLD.key(),TREES.k()","BLD.key(),BUSH.n,TREES.k()")
 r("if(gl){const f=R3.render.bind(R3);R3.render=(a,b)=>{",r"""// Bushes that carry a jump (make/look/bush): real branches, only at spots whose line in local.json names a file (b). a: where they stand, map meters; r: scanned bushes this close give way to them; h: heading of the caps, degrees;
 // s: shoots, 9 numbers each (middle of the foot x, up, y; direction; length; how open to the sky; color), in thousandths; p: caps of snow, 7 each (middle, half sizes along, up, across; shape). They stand on the half-meter ground and are drawn only where that is
-const BUSH=(()=>{const no={load:()=>Promise.resolve(),seat(){},hit:()=>false,n:0};if(!gl||!R3.capabilities.isWebGL2)return no;let ms=null,A=null,mk='',tk=0,ready=Promise.resolve();const U=mat.uniforms;
+const BUSH=(()=>{const no={can:()=>false,load:()=>Promise.resolve(),seat(){},hit:()=>false,n:0};if(!gl||!R3.capabilities.isWebGL2)return no;let ms=null,A=null,mk='',tk=0,ready=Promise.resolve();const U=mat.uniforms;
  const mt=new THREE.ShaderMaterial({side:THREE.DoubleSide,extensions:{derivatives:true},uniforms:{d:U.d,f:U.f,ia:U.ia,ig:U.ig,ib:U.ib,bt:U.bt,bw:U.bw},vertexShader:'attribute vec3 n;attribute vec4 e;attribute float k;uniform float bw;uniform sampler2D bt;uniform vec4 ia;uniform vec3 ib[8];uniform vec2 ig;varying vec4 bcl,E;varying vec3 wp,N0;varying float K;vec3 bc(float b){b=clamp(b-ia.y,0.,ia.z);vec3 c=ib[0];for(int i=1;i<8;i++)if(float(i)<b+.5)c=ib[i];return c;}void main(){vec4 w=modelMatrix*vec4(position,1.);wp=w.xyz;N0=n;E=e;K=k;bcl=vec4(0.);if(bw>0.)bcl=vec4(bc(floor(textureLod(bt,(wp.xz/20.+.25)/ig,0.).r/ia.x)),bw*ia.w);gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:'x'});
  // E: x meters along the shoot (below 0: snow), y -1 to 1 across it, z its length, w how open to the sky
  const FR=`uniform sampler2D d;uniform float f;varying vec4 bcl,E;varying vec3 N0;varying float K;
@@ -38,8 +38,8 @@ const BUSH=(()=>{const no={load:()=>Promise.resolve(),seat(){},hit:()=>false,n:0
   const h=j.h*Math.PI/180,ch=Math.cos(h),sh=Math.sin(h);for(let o=0;o<C.length;o+=7){const NU=C[o+3]>150?26:10,NV=C[o+3]>150?14:6,i0=P.length/3,t=C[o+6]/1e3*40,at=(u,v)=>{const y=Math.cos(v),r=Math.sin(v),X=r*Math.cos(u),Z=r*Math.sin(u),m=1+.13*Math.sin(X*3.1+t)*Math.cos(Z*2.7+t*2)+.09*Math.sin(X*6.3-t+Z*5.1)+.06*Math.cos(y*7+t)+.05*Math.sin(X*11+y*6+t*3),a=X*m*C[o+3]/1e3,b=Z*m*C[o+5]/1e3;return[C[o]/1e3+a*ch-b*sh,C[o+1]/1e3+y*m*(y<0?.7:1)*C[o+4]/1e3,C[o+2]/1e3+a*sh+b*ch]};
    for(let q=0;q<=NV;q++)for(let i=0;i<=NU;i++){const u=i/NU*2*Math.PI,v=Math.max(.02,Math.min(3.12,q/NV*Math.PI)),p=at(u,v),a=at(u+.02,v),b=at(u,v+.02),n=V(a[0]-p[0],a[1]-p[1],a[2]-p[2]).cross(V(b[0]-p[0],b[1]-p[1],b[2]-p[2])).normalize();if(n.x*(p[0]-C[o]/1e3)+n.y*(p[1]-C[o+1]/1e3)+n.z*(p[2]-C[o+2]/1e3)<0)n.negate();P.push(...p);N.push(n.x,n.y,n.z);E.push(-1,0,0,.80+.20*Math.min(1,Math.max(0,n.y+.5)));K.push(0);if(q&&i){const k=i0+q*(NU+1)+i;I.push(k-NU-2,k-NU-1,k-1,k-NU-1,k,k-1)}}}
   const g=new THREE.BufferGeometry;for(const[k,a,c]of[['position',P,3],['n',N,3],['e',E,4],['k',K,1]])g.setAttribute(k,new THREE.Float32BufferAttribute(a,c));g.setIndex(I);return g}
- async function get(m){const t=++tk;await LOCP;const l=((LOC||{})[m]||[]).find(l=>l.b);if(!l||t!=tk||matchMedia('(pointer:coarse)').matches&&!ROCK.on)return;const r=await fetch(l.b);if(!r.ok)throw 0;const j=await r.json();if(t!=tk)return;A=j;ms=new THREE.Mesh(build(j),mt);ms.visible=false;ms.frustumCulled=false;scene.add(ms);B.n++;FINE.seat();ask()}
- const B={n:0,load(m){if(m==mk)return ready;mk=m;if(ms){scene.remove(ms);ms.geometry.dispose()}ms=A=null;B.n++;return ready=get(m).catch(()=>{if(mk==m)mk=''})},hit:(x,z)=>!!A&&Math.hypot(x-A.a[0],z-A.a[1])<A.r,
+ async function get(m){const t=++tk;await LOCP;const l=((LOC||{})[m]||[]).find(l=>l.b);if(!l||t!=tk||!B.can())return;const r=await fetch(l.b);if(!r.ok)throw 0;const j=await r.json();if(t!=tk)return;A=j;ms=new THREE.Mesh(build(j),mt);ms.visible=false;ms.frustumCulled=false;scene.add(ms);B.n++;FINE.seat();ask()}
+ const B={n:0,can:()=>!matchMedia('(pointer:coarse)').matches||ROCK.on,load(m,again){if(m==mk&&!again)return ready;mk=m;if(ms){scene.remove(ms);ms.geometry.dispose()}ms=A=null;B.n++;return ready=get(m).catch(()=>{if(mk==m)mk=''})},hit:(x,z)=>!!A&&Math.hypot(x-A.a[0],z-A.a[1])<A.r,
   seat(q,off){if(!ms)return;const[x,z]=A.a;if(x<q.x||z<q.y||x>=q.x+q.w||z>=q.y+q.h)return;const y=!off&&q.fm?FINE.at(x,z):null,v=y!=null;if(v)ms.position.set(x,y,z);if(ms.visible!=v||v)B.n++;ms.visible=v;ms.updateMatrixWorld()}};
  return B})();
 if(gl){const f=R3.render.bind(R3);R3.render=(a,b)=>{""")
@@ -50,5 +50,8 @@ r("nr=low()?2:8","nr=low()?1:8")
 # 4. a spot may look at something a step away from its pin
 r("const[a,b,u,top]=l.s,C=new THREE.Vector3(x,Math.max(hAt(x,z),top||0),z)","const[a,b,u,top,X=x,Z=z]=l.s,C=new THREE.Vector3(X,Math.max(hAt(X,Z),top||0),Z)")
 # 5. close in, the pin's name no longer lies over what it points at
-r("for(const l of locals()){if(l.f&&(cl<l.f[0]||cl>l.f[1]))continue;const p=proj(l.x,l.y,.8);","for(const l of locals()){if(l.f&&(cl<l.f[0]||cl>l.f[1])||l.s&&cl<30)continue;const p=proj(l.x,l.y,.8);")
+r("for(const l of locals()){if(l.f&&(cl<l.f[0]||cl>l.f[1]))continue;const p=proj(l.x,l.y,.8);","for(const l of locals()){if(l.f&&(cl<l.f[0]||cl>l.f[1])||l.s&&CLO&&cl<30)continue;const p=proj(l.x,l.y,.8);")
+# 6. phones with the 3D detail switched off keep the usual view of the spot, and get the branches when it is switched back on
+r("CLO=l.s?{m:M.m,x:l.x,y:l.y}:null;if(l.s){","CLO=l.s&&BUSH.can()?{m:M.m,x:l.x,y:l.y}:null;if(CLO){")
+r("$('rkO').onclick=()=>{r={};put(r);R.on=able;$('rkB').hidden=true;FINE.open()};","$('rkO').onclick=()=>{r={};put(r);R.on=able;$('rkB').hidden=true;FINE.open();if(M)BUSH.load(M.m,1)};")
 open(p,'w').write(s);print('done')

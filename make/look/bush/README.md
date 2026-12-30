@@ -22,5 +22,5 @@ thinner snow more of the bush shows.
 - `ui.js`: picks the jump from the list like a person would and takes a picture.
 
 **After any redraw of Copper's square 1_4** run `python3 mk.py`, then `python3 light.py` ONCE on fresh light pictures (twice would shade it twice). The two patches were one-time changes.
-Phones that have the 3D detail switched off (too little memory) show the plain slope and no branches.
+Phones that have the 3D detail switched off (too little memory) show the plain slope with the scanned bush as a small tree, from the usual distance.
 Undo: revert the pull request. The photo is Aybars's own and isn't in this repository.
