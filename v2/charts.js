@@ -2239,13 +2239,13 @@ addEventListener("click", (e) => {
    denverdavis.com/i70, whose owner said yes; C-470 is taken as 15 minutes from downtown. Tests and numbers: research/i70_delay.py and research/backtest.md, "How long will I-70
    take". Coming home failed its test, so the page says nothing of it. The pick's own leave time is for the lifts and stands; this is only when traffic starts to cost. */
 const GO_CROWD = {
-  5: "<b>Friday traffic usually holds off if you're out of Denver by 6:30.</b> C-470 to Silverthorne is usually about 55 minutes until then. Leave at 7:45 and one Friday in four takes 75 or more.",
+  5: "<b>For traffic alone, being out of Denver by 6:30 usually works on a Friday.</b> C-470 to Silverthorne is usually about 55 minutes until then. Leave at 7:45 and one Friday in four takes 75 or more.",
   6: "<b>Saturday traffic builds early, so be out of Denver by 5:15.</b> C-470 to Silverthorne is usually about 55 minutes then, 70 if you leave at 5:45, and an hour and 45 if you leave at 6:45.",
-  0: "<b>Sunday traffic usually holds off if you're out of Denver by 5:45.</b> C-470 to Silverthorne is usually about 55 minutes until then. Leave at 6:45 and one Sunday in three takes 75 or more.",
+  0: "<b>For traffic alone, being out of Denver by 5:45 usually works on a Sunday.</b> C-470 to Silverthorne is usually about 55 minutes until then. Leave at 6:45 and one Sunday in three takes 75 or more.",
 };
 function goCrowd(e) {
   const say = GO_CROWD[new Date(`${e.day}T12:00Z`).getUTCDay()];
-  return say ? `<p class="tell">${say} Snowy mornings have run 10 to 15 minutes longer.</p>
+  return say ? `<p class="tell">${say} With snow in the forecast it has run 10 to 15 minutes longer even then, and leaving later has cost a lot more.</p>
     <p class="small">Drive times from <a href="https://denverdavis.com/i70" target="_blank" rel="noopener">denverdavis.com/i70</a>, winters 2022 to 2026</p>` : "";
 }
 function goDrive(e) {
