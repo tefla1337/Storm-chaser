@@ -3,6 +3,7 @@
 
 Usage:
     mountain_ai.py pull DIR [graphcast|aifs]   past AI forecasts at the gauges -> DIR/ai/<model>-<date>.npz (skips runs already there)
+    mountain_ai.py builds DIR                  which build of GraphCast made each run -> DIR/ai-builds.csv
     mountain_ai.py choose DIR                  the mix's one weight and trimmed or not, on the choosing winters only -> prints; set PICK by hand
     mountain_ai.py score DIR --reviewed        the one scoring run -> DIR/ai-numbers-<window>.npz and DIR/ai-result.md
     mountain_ai.py report DIR                  the tables again from the saved numbers; fits nothing
@@ -91,12 +92,35 @@ def graphcast(day, st, pool):
         a = np.frombuffer(raw, "u1").reshape(4, -1).T.copy().view("<f4") if shuffle else np.frombuffer(raw, "<f4")
         return a.reshape(len(lats), len(lons))
     got = np.stack(list(pool.map(one, at)))                        # step, lat, lon
-    ends = ends[[0] + want]
-    west = lons.max() > 180
-    i, j, w = mm.bilinear(st.assign(lon=st.lon % 360) if west else st, lats, lons)
+    return gauge_days(got, ends[want], st, lats, lons), float(got.min()), float(got.max())
+
+
+def gauge_days(got, ends, st, lats, lons):
+    """[gauge, day] inches from 6-hour water in meters [step, lat, lon], each step ending at its hour in `ends`."""
+    i, j, w = mm.bilinear(st.assign(lon=st.lon % 360) if lons.max() > 180 else st, lats, lons)
     x = (got[:, i, j] * w).sum(2) * 1000 / MM_IN                   # step, gauge: inches in the step
-    share = mm.day_weights(ends[1:])[:LAST_DAY] / 6                 # the part of each step inside the gauge's day
-    return (share @ x).T, float(got.min()), float(got.max())
+    return (mm.day_weights(ends)[:LAST_DAY] / 6 @ x).T              # the part of each step inside the gauge's day
+
+
+def builds(root):
+    import fsspec
+    import h5py
+
+    def one(f):
+        d = dt.date.fromisoformat(f.stem[-10:])
+        for i in range(4):
+            try:
+                with fsspec.filesystem("http").open(f"{BUCKET}/GRAP_v100_IFS/{d:%Y/%m%d}/GRAP_v100_IFS_{d:%Y%m%d}00_f000_f240_06.nc", block_size=1 << 18) as u, H5, h5py.File(u, "r") as h:
+                    a = {k: v.decode() if isinstance(v, bytes) else str(v) for k, v in h.attrs.items()}
+                return {"run": d, "build": a.get("version"), "made": a.get("creation_time")}
+            except (OSError, http.client.HTTPException):
+                if i == 3:
+                    raise
+                time.sleep(3)
+    with ThreadPoolExecutor(8) as ex:
+        t = pd.DataFrame(ex.map(one, sorted((root / "ai").glob("graphcast-*.npz"))))
+    t.to_csv(root / "ai-builds.csv", index=False)
+    print(t.groupby("build", dropna=False).run.agg(["count", "min", "max"]))
 
 
 def aifs_store():
@@ -161,6 +185,7 @@ def pull(root, model):
 # ---------- the numbers ----------
 AI = (2021, 2022, 2023, 2024, 2025, 2026)                      # winters with GraphCast; 2021-22 from January
 PICKING = (2021, 2022)
+mf.TAILS = (.5, 99.5)                                          # section 90's ranges are 99%
 WEIGHTS = tuple(i / 10 for i in range(11))
 PICK = {}                                                      # {window: (weight, trimmed)}, from `choose`
 BARS = mf.BARS["A"]
@@ -217,16 +242,21 @@ def bent(v, fit):
     return mf.trim(v, fit, np.where(np.isfinite(fit[0]), fit[0], np.nanmean(v, 0)))
 
 
+def picking_numbers(t, tot, c, w, s):
+    """(the mix, the trimmed mix) for picking winter s: nothing measured in s goes in."""
+    other = PICKING[1 - PICKING.index(s)]
+    v = mixed(t, tot, c, w, mf.CHOOSE, s)
+    return v, bent(v, curve(t, {other: mixed(t, tot, c, w, [q for q in mf.CHOOSE if q != s], other, c_seasons=[other])}))
+
+
 def picking(t, c):
     """[(squared miss over the picking winters alike, weight, trimmed)]. t holds the choosing winters only."""
     tot, usual, out = t.totals(), np.nanmean(t.y, 0), []
     for w in WEIGHTS:
         plain, trimmed = [], []
         for s in PICKING:
-            other = PICKING[1 - PICKING.index(s)]
-            v = mixed(t, tot, c, w, mf.CHOOSE, s)
-            fit = curve(t, {other: mixed(t, tot, c, w, [q for q in mf.CHOOSE if q != s], other, c_seasons=[other])})
-            plain.append(mf.squared(t, s, v, usual)), trimmed.append(mf.squared(t, s, bent(v, fit), usual))
+            v, b = picking_numbers(t, tot, c, w, s)
+            plain.append(mf.squared(t, s, v, usual)), trimmed.append(mf.squared(t, s, b, usual))
         out += [(float(np.mean(plain)), w, False), (float(np.mean(trimmed)), w, True)]
     return out
 
@@ -305,12 +335,19 @@ def score(root):
 
 
 # ---------- the reading ----------
+def beats(sc, a, b):
+    """Both misses smaller, both ranges clear of 0."""
+    return min(mf.ends(sc.gain(a, [b], k))[0] for k in ("abs", "sq")) > 0
+
+
 def judge(sc, who, twin, bars=BARS):
-    """Section 90's label: section 89's, and "Small but real"."""
+    """Section 90's label: section 89's, "Small but real", and "Not from GraphCast" where the learned mix's twin did as well."""
     r = mf.judge(sc, bars, who, twin)
     r["label"] = r["label"].replace(", not from terrain", "").replace(", from terrain", "")
-    if r["label"] == "Tie" and min(r["abs_r"][0], r["sq_r"][0]) > 0 and r["ahead"] >= 2 and r["catch_r"][1] >= 0:
+    if r["label"] == "Tie" and min(r["abs_r"][0], r["sq_r"][0]) > 0 and r["ahead"] >= 2 and r["catch_r"][1] >= 0 and abs(r["total"] - 1) <= .05 and r["size"] >= min(r["size_bar"], 1) - .03:
         r["label"] = "Small but real"
+    if who == "learned" and r["label"] not in ("Tie", "Dud") and not beats(sc, who, twin):
+        r["label"] = "Not from GraphCast"
     return r
 
 
@@ -318,7 +355,6 @@ HEAD = ["| Where | Method | Reading | Best bar | Average miss smaller by | Squar
 
 
 def report(root):
-    mf.TAILS = (.5, 99.5)
     out = ["Ranges are 99%. The learned mix's twin has no GraphCast; the mix's twin column is its lead over the plain factor.", ""]
     st = pd.read_csv(root / "stations.csv")
     for w in (mf.MAIN, "1-2"):
@@ -340,7 +376,9 @@ def report(root):
                 r = judge(s, who, twin)
                 out.append(f"| {name} ({s.whole.shape[1]} gauges, {int(s.bigs.sum()):,} big) | {who} " + mf.line(r))
         a, q = everywhere.gain("learned", ["mix"], "abs"), everywhere.gain("learned", ["mix"], "sq")
-        out += ["", f"The learned mix against the mix: average miss {mf.pct(a[0])} ({mf.pct(mf.ends(a)[0])} to {mf.pct(mf.ends(a)[1])}), squared {mf.pct(q[0])} ({mf.pct(mf.ends(q)[0])} to {mf.pct(mf.ends(q)[1])}).", ""]
+        out += ["", f"The learned mix against the mix: average miss {mf.pct(a[0])} ({mf.pct(mf.ends(a)[0])} to {mf.pct(mf.ends(a)[1])}), squared {mf.pct(q[0])} ({mf.pct(mf.ends(q)[0])} to {mf.pct(mf.ends(q)[1])}). "
+                f"Against its twin: squared {mf.pct(everywhere.gain('learned', ['twin'], 'sq')[0])}, beats it: {beats(everywhere, 'learned', 'twin')}. "
+                f"The one to use: {'learned' if judge(everywhere, 'learned', 'twin')['label'] not in ('Tie', 'Dud', 'Not from GraphCast') and beats(everywhere, 'learned', 'mix') else 'mix'}.", ""]
         out += ["| Method | Average miss | Squared miss | Total over gauges | Big caught | Size on big days |" + "".join(f" Average / squared {s}-{(s + 1) % 100} |" for s in mf.SCORE) + " Our mountains, average / squared / caught |", "|" + "---|" * (7 + len(mf.SCORE))]
         by = sc(rows, n, near)
         for k in ["raw", *BARS, "graphcast", "mix", "twin", "learned"] + [k for k in n if k.startswith("w=")]:
@@ -368,6 +406,8 @@ if __name__ == "__main__":
     if job == "pull":
         for m in rest or FIRST:
             pull(where, m)
+    elif job == "builds":
+        builds(where)
     elif job == "choose":
         for w in mf.WINDOWS:
             for sq, q, bend in sorted(picking(*choosing(where, w))):

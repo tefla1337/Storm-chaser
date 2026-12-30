@@ -80,14 +80,54 @@ def test_no_leak():
     assert all(np.allclose(a[k], b[k], equal_nan=True) for k in a)
     t.y[t.season >= 2023] = 0
     assert picked(t, ai) == p
-    k = np.isin(t.season, mf.CHOOSE)                          # and inside the picking: 2022's gauges can't move the numbers for 2022
+    k = np.isin(t.season, mf.CHOOSE)                          # and inside the picking: a winter's gauges can't move that winter's numbers
     t = mf.Table(t.x[k], t.y[k], t.day[k], t.season[k], t.names, t.lat, t.lon, t.elev, t.over30, t.prism)
-    v = []
-    for _ in range(2):
-        s = [2020, 2021]
-        v.append(ma.bent(ma.mixed(t, t.totals(), ai[0][k], .5, mf.CHOOSE, 2022), ma.curve(t, {2021: ma.mixed(t, t.totals(), ai[0][k], .5, s, 2021, c_seasons=[2021])})))
-        t.y[t.season == 2022] *= 5
-    assert np.allclose(*v, equal_nan=True)
+    for s in ma.PICKING:
+        a = ma.picking_numbers(t, t.totals(), ai[0][k], .5, s)
+        t.y[t.season == s] *= np.linspace(1, 9, len(t.lat))
+        b = ma.picking_numbers(t, t.totals(), ai[0][k], .5, s)
+        assert all(np.allclose(p, q, equal_nan=True) for p, q in zip(a, b)), s
+
+
+def test_labels():
+    """The learned mix needs GraphCast's inputs, not only its start; the twin never sees them; calling low is not "Small but real"; ranges are 99%."""
+    assert mf.TAILS == (.5, 99.5)
+    t, ai = fake(.5)
+    a = ma.one_winter(t, ai, 2023, (.4, False), FAST, threads=2)
+    more = ai.copy()
+    more[2] = np.nan_to_num(t.y)                              # a day after that gives the answer away
+    b = ma.one_winter(t, more, 2023, (.4, False), FAST, threads=2)
+    k = np.isfinite(a["learned"])
+    assert not np.allclose(a["learned"][k], b["learned"][k]) and np.allclose(a["twin"][k], b["twin"][k]) and np.allclose(a["mix"][k], b["mix"][k])
+    r = np.random.default_rng(3)
+    y = r.gamma(.4, .7, (540, 60))
+    day = np.concatenate([dt.date(s, 11, 1).toordinal() + np.arange(180) for s in mf.SCORE])
+    usual, big = y.mean(0), np.maximum(np.quantile(y, .975, 0), .5)
+    bar = y * np.exp(r.normal(0, .5, y.shape))
+    better = y * np.exp((np.log(bar) - np.log(y)) * .5)
+    better *= y.sum() / better.sum()
+
+    def lab(m, who="mix", twin=bar):
+        n = {"bar": bar, who: m, "twin": twin}
+        return ma.judge(mf.Score(y, np.ones(y.shape, bool), day, np.repeat(mf.SCORE, 180), usual, big, n, np.ones(60, bool)), who, "twin", ("bar",))
+    assert lab(better)["label"] == "Win" and lab(better, "learned")["label"] == "Win"
+    assert lab(better, "learned", better)["label"] == "Not from GraphCast"
+    slight = .9 * bar + .1 * better
+    low = lab(slight * .84 * y.sum() / slight.sum())
+    assert min(low["abs"], low["sq"]) > .02 and low["label"] == "Tie", low
+
+
+def test_days():
+    """GraphCast's 6-hour steps: the one ending at hour 36 gives day 1 its last four hours, the one ending at 60 splits days 1 and 2."""
+    import pandas as pd
+    lats, lons = np.arange(45, 34.9, -.25), np.arange(240, 260.1, .25)
+    ends = np.arange(6, 159, 6)
+    st = pd.DataFrame({"lat": [40.1], "lon": [-110.1]})
+    for end, want in ((36, (4, 0)), (30, (0, 0)), (42, (6, 0)), (60, (2, 4))):
+        got = np.zeros((len(ends), len(lats), len(lons)), "float32")
+        got[ends == end] = .0254 * 6                          # an inch an hour
+        d = ma.gauge_days(got, ends, st, lats, lons)
+        assert np.allclose(d[0, :2], want, atol=1e-4) and np.allclose(d[0, 2:], 0), (end, d)
 
 
 def test_ends():
