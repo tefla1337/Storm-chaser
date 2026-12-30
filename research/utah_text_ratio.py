@@ -279,7 +279,7 @@ def score(work, rd):
         g = redraw(miss["ours"], miss[k])
         print(f"  {FORMS[k]} against ours: miss {g[0]:+.0%} smaller, 90% range {g[1]:+.0%} to {g[2]:+.0%}, closer in {g[3]} of {len(x)}: {reading(*g[:3])}")
     orders = {tuple(sorted(FORMS, key=lambda k: np.mean(np.delete(miss[k], i)))) for i in range(len(x))}
-    print("  added after the read: with any one storm left out, closest first:", orders, "; share of each whole miss from its largest storm:", {k: f"{max(miss[k]) / sum(miss[k]):.0%}" for k in FORMS})
+    print("  added after the read: with any one storm left out, closest first:", orders, "; share of each whole miss from its largest storm:", {k: f"{max(miss[k]) / max(sum(miss[k]), 1e-9):.0%}" for k in FORMS})
     for name, pick in (("warmer than -9 C", lambda d: r[d]["t400"] > -9), ("-9 C and colder", lambda d: r[d]["t400"] <= -9)):
         d = [y for y in r if pick(y)]
         w = sum(obs[y][1] for y in d)
