@@ -6007,3 +6007,39 @@ One in three because the hint as it is is right 4 nights in 10, and a hint costs
 **Weak spots.** Twelve surprises are all there is to find. The report stands for the stake, which was never tested. The shares differ by mountain (Steamboat's are the lowest, 0.69 and 0.53) and by winter; one pair is used because §95 allowed one. The older run's own hours 7 to 9 are a little dry too, so the fill leaves some out. Four winters already read once. "The live hint" is §81's rebuild of it, whose gauges were cleaned with later hours. An added night counts as right whichever of the five mountains got the snow.
 **Review (Dec 30, a different model, before any report was read):** no error; it worked out the shares and two filled nights again on its own; its three smaller points (the control has a say, two limits, the fair figure's bar) are in.
 Code: `research/alarm_filled.py` (`counts` opens no report; `score` refuses without `--reviewed`).
+
+## 100. Does Vernier, an open AI model that sharpens HRRR to 100 m, know our mountains' wind and temperature better than what we use? (rules fixed Dec 30 2026, before any Vernier number was set beside a reading; §97 to §99 are other open pull requests')
+**Why (Aybars, Dec 30: "Start n2 in the research findings").** Vernier (Ai2, December 2026: arXiv 2611.39922, huggingface.co/allenai/vernier) learned from US weather stations, 2017 to 2025, to turn HRRR's 3 km wind and temperature into a 100 m map. Its makers cut HRRR's wind miss by more than half at stations, and say it reads strong wind low: 2.5 to 3.3 m/s (6 to 7 mph) under wherever 8 m/s (18 mph) or more was measured. Most of its stations stand low and sheltered; ours stand on ridges. **Gate:** whether to build a trial for the storm maps (summit wind, and how it falls off down the mountain) or for how a ski day feels. Nothing live changes on this alone.
+
+**The record**
+- **Vernier:** the released single forecast (`vernier-det-ops`, their operational set), as shipped, run on HRRR's 00z run on 14.4 km squares over our mountains; the 100 m square each station stands in. Fair only from January 2026.
+- **Ours:** for wind, what the storm maps show: HRRR's 80 m wind at the page's cells, times the page's factor, with its turn (`pipeline/app_wind.py`). For temperature, HRRR's 2 m one brought up to the station at 3.6 F a thousand feet, as the page does. Same runs, same hours.
+- **Days:** January 1 to April 30 and November 1 to December 28 2026 (Utah and Jackson: no April). Each run's hours 1 to 23. **Storm hours:** 0.02" or more in HRRR's own snow on a day with 1" or more by 4 pm (§53). **Lift hours:** 17z to 23z on those days, 18z, 20z and 21z on the others.
+- **Measured:** the stations of §53 and §55 at the nine tops, readings within 30 minutes of the hour, NOAA's failed ones dropped. Iced hours dropped: zeros three or more running (two when the readings are 2 or 3 hours apart), or six or more alike (three). A second run drops every zero.
+- **Eight spots below the tops** (Big Burn, Elk Camp, Loge, top of Collins, Collins, Raymer, Bridger, Teton Top). By the counts Collins has 11 storm days and will be left out; Bridger and Teton Top have November and December only.
+
+**Not blind to:** how HRRR did at all these stations, January to March in §53 and §55, November and December in `summit_test.py`. Our factors were learned on winters that include January to March 2026, and the 0.48 below on some of these spots: a head start for ours, which "level taken out" removes. No Vernier number has been looked at but two wind fields, to see that the code reads them as its makers do. **It may have learned from the Utah and Jackson stations and the two airport ones up to 2025;** the avalanche center's (A-Basin, Snowmass, Highlands) are in none of its samples, by its makers' own list. Printed apart.
+
+**Questions**
+1. **Strength on top, storm hours, as it comes.** Miss an hour, Vernier against ours. This is what we would get by swapping one for the other.
+2. **Strength on top, level taken out: this decides.** Each times one factor a mountain, all measured over all forecast, learned on the other months' storm hours. A mountain's level is one number and we have it already; what is worth having is which hours blow.
+3. **Strong hours.** After question 2's factors, at 25 mph (the maps' "strong"): hours both forecast and measured, over hours either. More is better.
+4. **Direction.** Storm hours measured at 10 mph or more: the share within 45 degrees.
+5. **Down the mountain, storm hours.** At the eight spots, Vernier's own wind against the map's rule: ours on top, times a share that falls evenly from 1 at the top to 0.48 at 150 m below it and under. Speed only.
+6. **Temperature, lift hours.** Miss an hour in F, as each comes, and with one shift a mountain learned on the other months. Copper's thermometer read warm for years (§50's look), so the first is printed without Copper too. Beside it the feels-like (`ski_day.chill`) from each one's own temperature and question 2's wind, against the measured pair: the miss on each day's middle value.
+
+**Bars.** All mountains alike (the mean of their misses), 90% range from 1,000 redraws of whole calendar weeks, every mountain together, seed 100. "**Better**": the miss is 10% less or more, less in 90% of redraws, and less at six places or more, tops or spots. "**Worse**": the same the other way. Else "**No real difference**". Question 3: better if ahead in 90% of redraws and at five of the nine; question 4: five points more, in 90% of redraws. A mountain needs 15 storm days with 3 storm hours or more in hand, else it is out and named; under seven tops, "Too few".
+
+**The makers' best is a group forecast,** 7 to 9% closer than the single one on wind in their own test, and eight times the work here. It is run (4 and 4 of its two models' members, storm hours) only if question 2 comes out 5% to 10% better, or 10% without the rest; it is then read once by the same bars and decides question 2.
+
+**What follows**
+- *2 is better:* a trial for the maps' and the 4 am page's wind on top, with factors from 2026, put to Aybars with a past storm drawn both ways.
+- *5 is better:* a trial in place of the map's fall-off rule, the same way.
+- *6 is better,* with the shift: the same for the temperature on top.
+- *3 or 4 alone:* recorded as a lead.
+- *None, or 1 alone:* closed; the line in `playbook/sources.md` says tested. Look again only if its makers release a new one. 1 alone would mean its level is nearer than ours, and ours is one factor away.
+
+**What it can't say.** One 100 m square stands for a summit; the ridge is narrower, and printed beside it is the strongest wind within 300 m, with no say. HRRR picks the storm hours. Four winter months of 2026, a poor snow winter's end and this one's start. One run a day. The iced hours lost are likely the windiest.
+**The counts, before any score:** 24 to 49 storm days and 153 to 512 storm hours at each top. **The scorer on invented readings** (`tries`, with a made-up forecast in Vernier's place): *Better* on every question when that forecast is the truth, *Worse* on every one when ours is.
+**Printed, no say:** each mountain; the never-learned-from tops apart; lift hours' wind; Vernier's physics-only first step; bias by measured strength; at Alta the University of Utah's own forecast, January to March.
+**Order of work.** (1) The runs and the counts. (2) Rules and code reviewed on another model, the scorer tried on invented readings. (3) One read into `research/backtest.md`. Code: `research/vernier_wind.py`; how to run the model again: its header.
