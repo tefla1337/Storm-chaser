@@ -74,6 +74,9 @@ check(np.allclose(x.cost(one, np.array([[5., 20]] * 3)), [1.5, 1.5 + 2, 1.5 + 2]
 m = x.carded(t, "A")
 check(not m[(t.lead == 3) | (t.ml < 6)].any() and m[(t.lead > 3) & (t.ml >= 6)].all(), "the range is graded where the card gives it")
 check(x.judge_range(e, e, t, dr, m)[0] != [] and x.judge_range(r, e, t, dr, m)[1] > 0, "the same range changes nothing; the learned one scores better here")
+lo, ml, hi = 4, 9, 16
+one = x.some(t, np.arange(2))._replace(ml=np.array([9., 3]))
+check(x.through(one, np.array([[lo, hi], [0., 8]]), (6., 12.)).tolist() == [[bs.chance(6, lo, ml, hi), bs.chance(12, lo, ml, hi)], [bs.chance(6, 1, 3, 8), bs.chance(12, 1, 3, 8)]], "the lighter way: section 4's odds from the range, a low of 0 held to 1\"")
 
 out = subprocess.run([sys.executable, str(ROOT / "research/colorado_odds.py"), "read", "a", "b", "c.md"], capture_output=True, text=True)
 check(out.returncode != 0 and "--reviewed" in out.stderr, "no read before the review")

@@ -6,6 +6,7 @@ Usage:
     colorado_odds.py tries  DATA REPORTS                      how often each mark passes on invented reports; opens no amount
     colorado_odds.py read   DATA REPORTS OUT.md --reviewed    the one read
     colorado_odds.py after  DATA REPORTS OUT.md --reviewed    written after the result, no reading: is it the old NBM, a mountain, or the width of our ranges; and what the curve says beside today's
+    colorado_odds.py lighter DATA REPORTS OUT.md --reviewed   after the result: only the range changes, and the formula in use makes the odds from it
 
 DATA is a research-data checkout: alta-or-home/, storm-ski/, colorado-misses/, blend/asnow1h/, hrrr/. REPORTS is the private Colorado report file, read where it is and never copied; only totals and shares leave.
 Nothing from July 1 2026 on is opened (colorado_misses.LOCK). Needs numpy. Tests: pipeline/test_colorado_odds.py.
@@ -421,14 +422,43 @@ def after(data, private):
     return "\n".join(L) + "\n"
 
 
+def through(c, e, lines):
+    """Method.md section 4's own odds from the ranges e, whose low is held to 1\" (a low of 0 gives no odds)."""
+    row, k = np.unique(np.column_stack([np.maximum(e[:, 0], 1), c.ml, np.maximum(e[:, 1], c.ml + 1)]), axis=0, return_inverse=True)
+    return np.array([[bs.chance(t, min(lo, ml - .5), ml, hi) for t in lines] for lo, ml, hi in row])[k.ravel()]
+
+
+def lighter(data, private):
+    """Only the range changes: the learned range, and the odds the formula in use makes of it."""
+    L = ["# The lighter way: only the range changes", "", "Script: `research/colorado_odds.py lighter`. The learned range goes in, its low held to 1\"; the odds are method.md section 4's from it. Run after the reading. Brackets: 95%.", ""]
+    for kind, c in load(data, private, True).items():
+        lines = LINES[kind]
+        dr, y, (old, was) = redraws(c), came(c, lines), todays(c, lines)
+        p, e = learned(c, lines, kind)
+        new = through(c, e, lines)
+        fails, d = judge(new, old, c, lines, dr)
+        L += [f"## {NAMES[kind]}", "", f"All five marks against today's: **{word(fails)}**{' (failed: ' + ', '.join(fails) + ')' if fails else ''}, {span(d['gain'], d['range'])}; winters {sum(v > 0 for v in d['winters'].values())} of {len(d['winters'])}. The learned odds over these: {span(*gain(p, new, y, dr))}.", "",
+              "| Calls | " + " | ".join(f"{t:g}\"+: today's / lighter / learned / came" for t in lines) + " | Odds score, lighter better by | Range score, better by | Over the top, today's / new | Under the bottom | Calls / blocks |", "|---|" + "---|" * (len(lines) + 5)]
+        ew = np.column_stack([np.maximum(e[:, 0], 1), np.maximum(e[:, 1], c.ml + 1)])
+        groups_ = {"All": c.ml > 0, **groups(c, kind), "All but A-Basin": c.place != 3, **{f'said {k}"': c.ml == k for k in (2, 3, 4, 5) if kind == "B"}}
+        for name, m in groups_.items():
+            if m.sum() < 30:
+                continue
+            g, r = ratio(cost(c, ew), cost(c, was), dr, m)
+            o = lambda x, over: pc(((c.y > x[:, 1]) if over else (c.y < x[:, 0]))[m].mean())  # noqa: E731
+            L.append(f"| {name} | " + " | ".join(" / ".join(pc(x[m, i].mean()) for x in (old, new, p, y)) for i in range(2)) + f" | {span(*gain(new, old, y, dr, m))} | {span(1 - g, (1 - r[1], 1 - r[0]))} | {o(was, 1)} / {o(ew, 1)} | {o(was, 0)} / {o(ew, 0)} | {m.sum()} / {len(np.unique(dr.block[m]))} |")
+        L.append("")
+    return "\n".join(L)
+
+
 def main(a):
-    if len(a) < 3 or a[0] not in ("counts", "tries", "read", "after"):
+    if len(a) < 3 or a[0] not in ("counts", "tries", "read", "after", "lighter"):
         sys.exit(__doc__)
     data, private = map(pathlib.Path, a[1:3])
-    if a[0] in ("read", "after"):
+    if a[0] in ("read", "after", "lighter"):
         if len(a) != 5 or a[4] != "--reviewed":
             sys.exit("read only once the rules and code are reviewed: --reviewed")
-        pathlib.Path(a[3]).write_text({"read": read, "after": after}[a[0]](data, private))
+        pathlib.Path(a[3]).write_text({"read": read, "after": after, "lighter": lighter}[a[0]](data, private))
     else:
         {"counts": counts, "tries": tries}[a[0]](data, private)
 
