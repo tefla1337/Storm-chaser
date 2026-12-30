@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 
@@ -430,7 +431,72 @@ def test_without_numpy_the_rest_still_prints():
 
 def test_no_other_site_reads_the_chart():
     both = [(f, chart(.2, -10) | {k: dict.fromkeys(("CLN", "JHRV"), chart(.2, -10)[k]["CLN"]) for k in ("sum", "water")}) for f in ft.CHART]
-    assert "chart" not in (out := alta(*both, site="JHRV")) and out == alta(site="JHRV"), out
+    out = alta(*both, site="JHRV").replace("the chart's own check", "")
+    assert "START" not in out and "isn't used" not in out and out == alta(site="JHRV").replace("the chart's own check", ""), "without the AI's run there are no snow words, and nothing else reads it\n" + out
+
+
+def flat(snow, water, run="2027010100", sites=("CLN", "JHRV"), steps=60):
+    """One saved chart run: inches of snow and of water in each 6 h step (one number: the same in every step), two members a fifth either side."""
+    each = lambda x: x if isinstance(x, list) else [x] * steps  # noqa: E731
+    add = lambda v, k: [round(k * sum(each(v)[:i])) for i in range(steps + 1)]  # noqa: E731
+    return {"run": run, "every_h": 6, "sum": {c: [add(snow, 8), add(snow, 12)] for c in sites}, "water": {c: add(water, 100) for c in sites}}
+
+
+def three(eu, us, **kw):
+    """The files of one run the page can draw: the AI ensemble has it too, and its own ratio (30 to 1) must never count."""
+    return ("european", flat(*eu, **kw)), ("american", flat(*us, **kw)), ("european-ai", flat(3, .1, **kw))
+
+
+def words(out):
+    return next((x.strip() for x in out.splitlines() if x.strip().startswith("SNOW WORDS")), None)
+
+
+def test_snow_words_are_the_european_and_the_americans_snow_over_their_water():
+    # a morning is 4 steps. European 8" on 0.40", American 4" on 0.40": 12" on 0.80" is 15 to 1
+    for site in ("CLN", "JHRV"):
+        got = words(alta(*three((2, .1), (1, .1)), site=site))
+        assert got.startswith("SNOW WORDS, as the app has them (15-day chart, 00z Fri 1/1 run): Mon 1/4 15 to 1, light (European 20, American 10); Tue 1/5 15 to 1, light (European 20, American 10). All together 15 to 1, light"), got
+    assert "SNOW" not in run(saved("2026122200"), site="STORM")[1], "only where the page has the chart"
+
+
+def test_the_words_change_at_the_pages_lines():
+    for snow, water, want in ((1.47, .1, "15 to 1, light"), (1.43, .1, "14 to 1, medium"), (1.17, .1, "12 to 1, medium"), (1.13, .1, "11 to 1, dense"), (.97, .1, "10 to 1, dense"), (.93, .1, "9 to 1, heavy"), (1.97, .1, "20 to 1, blower"), (1.93, .1, "19 to 1, light"), (.6, .1, "6 to 1, heavy")):
+        got = words(alta(*three((snow, water), (snow, water))))
+        assert f"Mon 1/4 {want};" in got, (snow, got)
+    assert "Mon 1/4 too little snow for a ratio" in words(alta(*three((.12, .01), (.12, .01)))) and "Mon 1/4 13 to 1, medium" in words(alta(*three((.26, .02), (.26, .02))))
+
+
+def test_the_words_are_the_apps():
+    page, charts, old = ((HERE.parent / p).read_text(encoding="utf-8") for p in ("v2/pages.js", "v2/charts.js", "app/app.js"))
+    got = re.search(r"SNOW_IS = (\[\[.*?\]\]),", charts)
+    assert tuple(map(tuple, json.loads(got[1]))) == ft.WORDS and "word: snowIs(slr)" in page
+    blower, light, medium, dense, _ = (n for n, _ in ft.WORDS)
+    key = f"{dense - 1}:1 or less is heavy, {dense} or {medium - 1} dense, {medium} to {light - 1} medium, {light} to {blower - 1} light, {blower} or more blower."
+    assert key in charts and key in old and f'slr <= {dense - 1} ? "heavy " : slr <= {medium - 1} ? "dense " : slr >= {blower} ? "blower " : slr >= {light} ? "light " : ""' in old
+    assert "fell >= 0.5 && water > 0 ? Math.round(fell / water)" in page and 'MIX = ["European", "American"]' in charts, "the same sum"
+
+
+def test_the_words_come_from_the_run_the_page_draws():
+    new, old = three((1, .1), (1, .1)), three((1.5, .1), (1.5, .1), run="2026123112")
+    assert "00z Fri 1/1 run): Mon 1/4 10 to 1, dense" in words(alta(*old, *new))
+    assert "12z Thu 12/31 run): Mon 1/4 15 to 1, light" in words(alta(*old, *new[:2])), "the AI ensemble isn't in yet"
+    assert "12z Thu 12/31 run): Mon 1/4" in words(alta(*old, *new[1:])), "nor the European"
+    assert "12z Thu 12/31 run): Mon 1/4" in words(alta(*old, *new[1:], ("european", new[0][1] | {"sum": {}}))), "a broken file"
+    assert "run, STALE, 33 h old): " in words(alta(*old, now=JAN + dt.timedelta(hours=4)))
+    late = words(alta(*three((1, .1), (1, .1), run="2026123012")))
+    assert late == "SNOW WORDS: none, no run of the 15-day chart from the last 48 h is saved whole. Say cold or mild, and none of its words." and words(alta()) == late
+
+
+def test_a_morning_the_run_holds_only_in_part_counts_what_it_holds():
+    snow, now = [3.0, 1.0] + [0] * 58, JAN + dt.timedelta(hours=2)         # the 12z run: its first two steps, then nothing
+    out = run(saved("2027010100"), first="2027-01-02", last="2027-01-03", now=now, charts=three((snow, [.2, .2] + [0] * 58), (snow, [.2, .2] + [0] * 58), run="2027010112"))[1]
+    assert "Sat 1/2 10 to 1, dense; Sun 1/3 too little snow for a ratio. All together 10 to 1, dense." in words(out), out
+
+
+def test_the_words_are_there_when_utahs_chart_is_not():
+    code, out, err = run(first="2027-01-14", last="2027-01-16", now=JAN, charts=three((1.3, .1), (1.3, .1)))
+    assert code == 1 and "no saved run" in err and out.count("\n") == 1, (out, err)
+    assert "Thu 1/14 13 to 1, medium; Fri 1/15 13 to 1, medium; Sat 1/16 past the chart's end." in out and "All together" not in out, out
 
 
 def test_split_line_is_printed_and_counts_from_the_run():

@@ -398,7 +398,7 @@ For [an open trip](#an-open-trip-told-in-paragraphs), [Overall](#overall-its-sha
 
 > I'd keep New Year's at Alta penciled in, but as a short trip. Drive out New Year's Eve, ski January 1 to 3, and don't worry about missing the front end. It's warm and windy, it'll ski heavy, and the European cut it in half overnight anyway.
 >
-> What I'd be going for is Sunday. The January 2 storm is colder, just about every model has it, and it lands on top of that dense layer, so you'd be skiing light snow on a 61" base with most of the mountain open. I have 16" at Alta from that one and about 25" for the whole stretch. That's a good storm for Alta, not a rare one, so I wouldn't go just for the total.
+> What I'd be going for is Sunday. The January 2 storm is colder, just about every model has it, and it lands on top of that dense layer, so you'd be skiing better snow on a 61" base with most of the mountain open. I have 16" at Alta from that one and about 25" for the whole stretch. That's a good storm for Alta, not a rare one, so I wouldn't go just for the total.
 >
 > What makes me hesitate is home. Colorado gets the same storm, and I have about 12" at Steamboat and 9" at Snowmass. Alta still gets more, but you could ski that without a full day's drive each way, and you'd still have the trip for later.
 >
@@ -497,6 +497,13 @@ The app and this repo are public. No file a run writes (words, `live/` logs, sea
 
 #### Warnings
 For every word he reads, the overview and the early check's message too. Keep a warning or an uncertainty only if it is **specific to this situation** and **not common knowledge** for an experienced skier, storm chaser and weather enthusiast without formal training. Then name what is uncertain in this setup and what will settle it, and when. Never a generic line: models can't be trusted this far out, there is always uncertainty, an open road can close. Nothing specific: say nothing.
+
+#### Light or dense
+For every word on how snow still to fall will ski at Alta/Snowbird or Jackson, the second opinion's too. The app prints a snow ratio and a word beside ours, so ours come from the same place: the `SNOW WORDS` line of `fam_total.py`, morning by morning and for the storm.
+- **The word is the line's,** and its end says where each begins: heavy, dense, medium, light, blower. Medium may go unsaid, or as its ratio ("about 13 to 1", Alta's usual). "Dense first, better on top" needs the two mornings' ratios to say so.
+- **Cold isn't light.** Cold air, a falling snow level or the ratio in `alta.md` (Utah's own, without our correction for Alta) never makes the word. "Colder" is always free to say, "lighter than what's under it" when the line bears it out. A ratio we give for a morning is this line's.
+- A small amount is "a little snow", never "light snow". No ratio for a morning: say cold or mild, and none of these words.
+- Words only: no inches, range, row or call moves by it. Snow already down, and Colorado, are not covered.
 
 #### Rules for the writing
 For the state detail, but not an open trip's paragraphs, which go by [the voice](#the-voice); the overview has its own rules below.

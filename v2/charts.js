@@ -660,8 +660,21 @@ function miniWeek(list, days) {
     )
     .join("")}</div>${note.length ? `<p class="small mini7note">${note.join(" ")}</p>` : ""}`;
 }
-/* A powder day's reasons. "Dry snow" only where the ratio is on the fluffy side of what the same page calls medium, or the two contradict each other. */
-const whyDay = (c, d, w) => (PLUME?.PLACE[c] && quality(c, d).word !== "light" ? w.why.filter((x) => x !== "dry snow") : w.why);
+/* What we call snow by its ratio, a whole number: the word from this many inches to one of water up. The one place in v2; SNOW_KEY says it in words, and
+   pipeline/fam_total.py (WORDS) gives the writers of the updates the same (a test holds them together). */
+const SNOW_IS = [[20, "blower"], [15, "light"], [12, "medium"], [10, "dense"], [0, "heavy"]],
+  SNOW_KEY = "9:1 or less is heavy, 10 or 11 dense, 12 to 14 medium, 15 to 19 light, 20 or more blower.",
+  snowIs = (slr) => (slr ? SNOW_IS.find(([from]) => slr >= from)[1] : "");
+/* A powder day's reasons. app_days.py says "heavy snow" or "dry snow", mostly from the air's temperature. At Alta and Jackson the page has a ratio for the same morning (the one before,
+   under less than 3" new), so its word goes there. A day marked down for warmth though the ratio is medium or better had a milder storm. What a report measured stands. */
+const whyDay = (c, d, w) => {
+  if (!PLUME?.PLACE[c]) return w.why;
+  const below = w.new?.in < 3 && w.why.some((x) => x.endsWith("the day before")),
+    word = w.new?.from === "report" ? "" : quality(c, below ? plus(d, -1) : d).word;
+  return w.why.flatMap((x) =>
+    x === "heavy snow" && word ? (["heavy", "dense"].includes(word) ? `${word} snow` : "milder storm") : x === "dry snow" ? (["light", "blower"].includes(word) ? `${word} snow` : []) : x,
+  );
+};
 /* Powder days with flat light or wind: what to ski, one line for the days a place says the same thing. */
 function whereTo(list) {
   const lines = [];
@@ -1140,13 +1153,13 @@ async function farOut() {
           snow = Math.round(all(t, c, to)) - Math.round(all(t, c, from)),
           [lo, hi] = [0.1, 0.9].map((q) => share(inches(t, c, to, from), q)),
           wet = snow > 0 || Math.round(hi) >= 1,
-          /* inches of snow to one of water, and a word when it is well off Alta's usual 13 */
+          /* inches of snow to one of water, and a word when it is off the middle */
           fell = all(t, c, to) - all(t, c, from),
           water = rain(t, c, to) - rain(t, c, from),
           slr = snow > 0 && fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0;
-        return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}${to - from < 4 ? `<i class="part">${(to - from) * 6} h</i>` : ""}<b>${wet ? `${snow}"` : `0"`}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
+        return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}${to - from < 4 ? `<i class="part">${(to - from) * 6} h</i>` : ""}<b>${wet ? `${snow}"` : `0"`}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${snowIs(slr) === "medium" ? "" : `${snowIs(slr)} `}<span>${slr}:1</span></em>` : ""}</div>`;
       })
-      .join("")}</div><p class="sub">${cutsOf(t).some(([a, b]) => b - a < 4) ? "The first and last boxes hold only the hours marked, where the run starts and stops. " : ""}The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
+      .join("")}</div><p class="sub">${cutsOf(t).some(([a, b]) => b - a < 4) ? "The first and last boxes hold only the hours marked, where the run starts and stops. " : ""}The bottom line is the snow ratio, inches of snow to one of water: ${SNOW_KEY} Alta's usual is about 13:1.</p>`;
   };
   /* The three ensembles member by member on the same days: a row a member, snowiest first, under a row of averages, in steps of color (FELL).
      Under each, how many members have 3" or more that day. Bracketed and said on the spot: the days one ensemble's average is well apart from the other two. */

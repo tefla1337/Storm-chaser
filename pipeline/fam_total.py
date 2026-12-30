@@ -41,6 +41,8 @@ clone of only those files into a temporary folder (as obs.yml does), or a checko
     Read back it is off by the wind, which the ratio carries too: on past forecasts about 1 C too cold near the line unless the wind is strong, so nearly half the warm totals would have passed for colder ones (research/PLAN.md section 75). The line printed says which it was.
   - Utah's (Dec 24 2026), wherever the chart's isn't used: first morning January 1 to April 10, a middle of 5" or more a tenth higher: on rebuilt past charts
     those months' reports beat Utah's middle 6 to 6.5 times in 10 (research/backtest.md, "Why our European reads twice Utah's at Alta").
+- Snow words (Dec 30 2026), Alta and Jackson: inches of snow to one of water on each morning's report, and the app's word for it, worked out as the page does (v2/pages.js, quality(); v2/charts.js, boxes()): the 15-day chart's newest run that all three
+  ensembles have, the European's and the American's average snow over their average water, its word by WORDS, no ratio under half an inch. Words only: no amount or start comes from it. When the family totals are refused it is printed all the same.
 - Our own early read (Dec 26 2026), Alta and Jackson: while branch `early` (early_ens.py) holds a newer European ensemble run than the Utah chart the figures come from, one line gives its average for these mornings beside the run 12 hours before it, both read by us and
   both at the 15-day chart's level, so the difference is the model's change. Information only: it is no start and its inches aren't Utah's (research/PLAN.md section 56). No line without both runs.
 - A refusal prints its reason on stderr and exits 1: then there is no figure.
@@ -67,6 +69,8 @@ SPLIT_TIMES, SPLIT_IN, SPLIT_DAYS, SPLIT_MORNINGS, SPLIT_END = 1.5, 4.0, (3, 8),
 ALTA, RAISE, RAISE_FROM = "CLN", 1.1, 5.0   # model-trust.md, "Alta's start"; RAISE_FROM is the chart's floor too
 CHART_FROM = dt.date(2027, 1, 4)            # first report morning that can start from the 15-day chart: the New Year's calls before it stay as they were made
 CHART = {"european": "European", "american": "American"}   # snow15/ folders
+CHART_AI, CHART_SITES = "european-ai", ("CLN", "JHRV")      # the page draws a run once the AI ensemble has it too, and leaves that one out of its ratio
+WORDS = ((20, "blower"), (15, "light"), (12, "medium"), (10, "dense"), (0, "heavy"))        # from this many to one up: the page's own (v2/charts.js, SNOW_IS). The only place on this side; a test holds the two together
 WARM = -7.0                                 # C 400 m above the stake
 COLORADO = ("STORM", "CABTP", "SCEC2", "CO070", "SMASS")
 MST = dt.timezone(dt.timedelta(hours=-7))
@@ -82,10 +86,10 @@ def run_time(run):
 
 
 def fetch(name, day, into):
-    """Only this site's readings (at Alta its text runs and the 15-day chart's last days too) of day's season branch, checked out in `into`."""
+    """Only this site's readings (at Alta its text runs, there and at Jackson the 15-day chart's last days too) of day's season branch, checked out in `into`."""
     branch = nr.season_branch(day).replace("storms-", "runs-", 1)
     url = (nr.js.git("remote", "get-url", "origin") or "").strip()
-    chart = [f"/snow15/{f}/{day + dt.timedelta(days=n):%Y%m%d}*.json" for f in CHART for n in range(-2, 2)] if name == uf.SITES[ALTA] else []
+    chart = [f"/snow15/{f}/{day + dt.timedelta(days=n):%Y%m%d}*.json" for f in (*CHART, CHART_AI) for n in range(-2, 2)] if name in [uf.SITES[s] for s in CHART_SITES] else []
     for cmd in (["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "-b", branch, url, str(into)],
                 ["-C", str(into), "sparse-checkout", "set", "--no-cone", f"/utah/{name}-fam/*.json",
                  f"/utah/{name}-lines/*.json", "/utah/alta/*.json", *chart],
@@ -314,6 +318,42 @@ def chart_start(runs, site, first, lead, mornings, ends, now):
             "Quote Utah's families as they are; \"Long cold NW flow at Alta\" still goes first."), None
 
 
+def snow_words(runs, site, ends, now):
+    """The line with the app's own ratio and word for each morning between `ends`, and for all of them (header, Snow words); None at a site the 15-day chart doesn't have."""
+    if site not in CHART_SITES:
+        return None
+
+    def ratio(j, a, b):
+        """(both, {family: its own}) to one between two steps, whole numbers as the page rounds; None where the page gives none."""
+        snow = {f: sum(m[b] - m[a] for m in j[f]["sum"][site]) / len(j[f]["sum"][site]) / 10 for f in CHART}
+        wet = {f: (j[f]["water"][site][b] - j[f]["water"][site][a]) / 100 for f in CHART}
+        whole = lambda s, w: math.floor(s / w + .5) if w > 0 else None  # noqa: E731
+        return (whole(sum(snow.values()), sum(wet.values())), {f: whole(snow[f], wet[f]) for f in CHART}) if sum(snow.values()) / 2 >= .5 and sum(wet.values()) > 0 else None
+
+    def said(got):
+        n, each = got
+        return f"{n} to 1, {next(w for least, w in WORDS if n >= least)}" + (f" ({', '.join(f'{CHART[f]} {x}' for f, x in each.items())})" if None not in each.values() and len(set(each.values())) > 1 else "")
+
+    for run in sorted((p.stem for p in (runs / "snow15" / CHART_AI).glob("*.json")), reverse=True):
+        t0 = run_time(run)
+        age = (now - t0).total_seconds() / 3600
+        if not 0 <= age <= MAX_AGE_H:
+            continue
+        try:
+            j = {f: json.loads((runs / "snow15" / f / f"{run}.json").read_text()) for f in CHART}
+            step = [int((t - t0).total_seconds() // 3600 // j["european"]["every_h"]) for t in ends]
+            last, days = len(j["european"]["water"][site]) - 1, []
+            for t, a, b in zip(ends[1:], step, step[1:]):
+                got = None if b > last or b <= 0 else ratio(j, max(a, 0), b)
+                days.append(f"{t.astimezone(MST):%a %-m/%-d} " + (said(got) if got else "past the chart's end" if b > last else "too little snow for a ratio"))
+            whole = ratio(j, max(step[0], 0), step[-1]) if len(days) > 1 and 0 < step[-1] <= last else None
+        except (OSError, ValueError, KeyError, TypeError, IndexError, ZeroDivisionError):     # a broken file is no run
+            continue
+        return (f"SNOW WORDS, as the app has them (15-day chart, {run[8:]}z {t0:%a %-m/%-d} run" + f", STALE, {age:.0f} h old" * (age > STALE_H) + f"): {'; '.join(days)}." + (f" All together {said(whole)}." if whole else "")
+                + f" Inches of snow to one of water. The words: {', '.join(f'{w} from {least}' if least else f'{w} under that' for least, w in WORDS)} (SCAN.md, \"Light or dense\").")
+    return f"SNOW WORDS: none, no run of the 15-day chart from the last {MAX_AGE_H} h is saved whole. Say cold or mild, and none of its words."
+
+
 def own_read(folder, site, ends, used):
     """The line on our own early read of the European ensemble (header), or None. used: the start of the run the figures above come from."""
     def amount(run):
@@ -380,13 +420,18 @@ def versus(old, new):
     return f"{span(old['total'])}, now {new['total'][0] - old['total'][0]:+.1f}"
 
 
+def edges(first, last):
+    """5 am MST (12Z) the day before the first morning, then on each morning."""
+    return nr.needed(first, last)[::4] + [nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+
+
 def report(runs, site, first, last, now, early=None):
     """The lines to print (early: a checkout of branch `early`, or None); ValueError with the reason when there is no figure."""
     if site not in uf.SITES:
         raise ValueError(f"no family readings for this site (only {', '.join(uf.SITES)})")
     if last < first:
         raise ValueError("the last morning is before the first")
-    ends = nr.needed(first, last)[::4] + [nr.needed(last, last)[-1] + dt.timedelta(hours=6)]
+    ends = edges(first, last)
     saved = [p.stem for p in (runs / "utah" / f"{uf.SITES[site]}-fam").glob("*.json") if run_time(p.stem) <= now]
     if not saved:
         raise ValueError("no saved run")
@@ -424,6 +469,7 @@ def report(runs, site, first, last, now, early=None):
                     lines.append(f"  {n}: {span(r[f]['total'])}. By report morning: {days}"
                                  + (f"\n    NOTE {r[f]['note']}" if r[f]["note"] else ""))
                 lines.append(f"  For the brief: {brief(r)} ({label} run{', STALE' if age > STALE_H else ''}).")
+                lines += ["  " + x for x in [snow_words(runs, site, ends, now)] if x]
                 window = (first - t_used.date()).days, (last - first).days + 1
                 charted, why = chart_start(runs, site, first, *window, (ends[0], ends[-1]), now)
                 start = charted or alta_start(r, site, first, *window)
@@ -456,7 +502,13 @@ def main(argv=None, now=None):
             if not a.runs and a.site in uf.SITES:
                 fetch(uf.SITES[a.site], now.astimezone(MST).date(), runs)
                 early = fetch_early(pathlib.Path(tmp, "early"))
-            print("\n".join(report(runs, a.site, a.first, a.last, now, early)))
+            try:
+                print("\n".join(report(runs, a.site, a.first, a.last, now, early)))
+            except ValueError:
+                words = snow_words(runs, a.site, edges(a.first, a.last), now) if a.last >= a.first else None
+                if words and " to 1" in words:
+                    print(words)
+                raise
     except ValueError as e:
         print(f"no family total, {a.site} report mornings {a.first}..{a.last}: {e}", file=sys.stderr)
         return 1

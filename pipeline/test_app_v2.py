@@ -216,6 +216,19 @@ def test_no_old_avalanche_rating_in_the_words():
         assert got == ["\n".join(keep), keep[0], "Roads: Teton Pass is open.", "- Teton Pass is open.", "", bare[1:]], (f, got)
 
 
+def test_a_days_reasons_use_the_pages_own_snow_word():
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "v2" / "charts.js").read_text(encoding="utf-8")
+    code = """const plus = (d, n) => (n < 0 ? "before" : d), PLUME = {PLACE: {CLN: 1}}, quality = (c, d) => ({word: snowIs({d8: 8, d11: 11, d13: 13, d15: 15, d20: 20, before: 9}[d] || 0)});
+      const day = (d, x, from = "ours", c = "CLN", first = "12\\" new", inches = 12) => whyDay(c, d, {why: [first, x, "windy"], new: {in: inches, from}}).slice(1, -1).join();
+      const H = "heavy snow", D = "dry snow";
+      console.log(JSON.stringify([["d8", "d11", "d13", "d15"].map((d) => day(d, H)), ["d8", "d13", "d15", "d20"].map((d) => day(d, D)), [day("none", H), day("none", D)], [day("d13", H, "report"), day("d15", H, "ours", "STORM"), day("d15", D, "ours", "STORM")],
+        [day("d13", H, "ours", "CLN", '2" new on 11" the day before', 2), day("d13", H, "ours", "CLN", '4" new on 12" the day before', 4)]]));"""
+    got = subprocess.run(["node", "-e", js[js.index("const SNOW_IS"):js.index("/* A powder day")] + js[js.index("const whyDay"):js.index("};", js.index("const whyDay")) + 2] + code], capture_output=True, text=True, check=True).stdout
+    assert json.loads(got) == [["heavy snow", "dense snow", "milder storm", "milder storm"], ["", "", "light snow", "blower snow"], ["heavy snow", ""], ["heavy snow", "heavy snow", "dry snow"], ["heavy snow", "milder storm"]], got
+
+
 def test_a_skip_still_being_weighed_shows_its_second_opinion():
     if not shutil.which("node"):
         return

@@ -1135,9 +1135,9 @@
             fell = all(t, c, to) - all(t, c, from),
             water = rain(t, c, to) - rain(t, c, from),
             slr = snow > 0 && fell >= 0.5 && water > 0 ? Math.round(fell / water) : 0;
-          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 11 ? "dense " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
+          return `<div${wet ? ` class="wet${snow > 8 ? " deep" : ""}" style="--q:${tint(snow)}%"` : ""}>${wd(d)} ${num(d)}<b>${wet ? `${snow}"` : "–"}</b>${wet ? `<small>${range([lo, hi])}</small>` : ""}${slr ? `<em>${slr <= 9 ? "heavy " : slr <= 11 ? "dense " : slr >= 20 ? "blower " : slr >= 15 ? "light " : ""}<span>${slr}:1</span></em>` : ""}</div>`;
         })
-        .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water. Dense is 11:1 or less, light 15:1 or more. Alta's usual is about 13:1.</p>`;
+        .join("")}</div><p class="sub">The bottom line is the snow ratio, inches of snow to one of water: 9:1 or less is heavy, 10 or 11 dense, 12 to 14 medium, 15 to 19 light, 20 or more blower. Alta's usual is about 13:1.</p>`;
     };
     /* The three ensembles member by member on the same days: a row a member, snowiest first, under a row of averages, in steps of color (FELL).
        Under each, how many members have 3" or more that day. Bracketed and said on the spot: the days one ensemble's average is well apart from the other two. */
