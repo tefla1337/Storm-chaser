@@ -5503,7 +5503,7 @@ Code: `research/his_wind.py`.
 | **The whole storm does better** | The gain's range under 0 |
 | **Can't tell** | Anything else |
 
-**2. A guard: how it rode.** The fresh days with a blind rating at Winter Park, Copper, Steamboat, Alta and Jackson (594): of two days at one mountain rated differently, how often the better one is the one not called heavy (same word counts half). *Last* may not be more than 2 points under *whole*, in Colorado or over all. A weak guard: on invented ratings that follow nothing it trips 17% of the time, on ones that truly follow the whole storm (match 0.3) only 20%.
+**2. A guard: how it rode.** The fresh days with a blind rating at Winter Park, Copper, Steamboat, Alta and Jackson (594): of two days at one mountain rated differently, how often the better one is the one not called heavy (same word counts half). *Last* may not be more than 2 points under *whole*, in Colorado or over all. A weak guard: on invented ratings that follow nothing it trips 17% of the time, on ones that truly follow the whole storm (match 0.3) only 20 to 30% (corrected after the reading: 20% in the author's 150 tries, 29% in the reviewer's).
 
 | Outcome | What follows |
 |---|---|
