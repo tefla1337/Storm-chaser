@@ -6775,3 +6775,35 @@ Vernier is Ai2's open model that sharpens HRRR to 100 m. HRRR's 00z run, January
 **What follows, by the rules:** 2 is not better: wind on top is closed. 5 and 6 are: a trial of each is put to Aybars with a past storm drawn both ways (Snowmass, Feb 17 to 18 2026: project files, `vernier/snowmass-both-ways.png`). Claude's advice is to leave both. The temperature gain is real and cheap to run (a minute or so an update, reviewer's estimate), but it is half a degree on average, and Claude's judgment, not a measurement, is that this rarely changes a ski day and isn't worth another model to keep running. The fall-off win isn't shown where the map needs it. Look again only if its makers release a new one.
 **Limits.** One 100 m square for a summit; iced hours, likely the windiest, are lost; one winter's end and the next one's start; one run a day. Bridger and Teton Top have November and December only. Stations, not snow: nothing here says how a slope loaded.
 Code: `research/vernier_wind.py`; the model is run by `research/vernier_run.py`. Numbers at each station and hour: the project's files, `vernier/`.
+
+## Where the forecasters moved our numbers, Dec 14 to 30 (PLAN §103, part A; Dec 30 2026)
+**A description of 17 days, no test.** Rules: section 103, written after the updates' lines were read and before any change here was set beside a report. No miss is worked out: our record opens Feb 10.
+
+**How many.** 87 times a storm number of ours changed between two updates (same resort, same report mornings, all ahead; seven resorts). "Moved the call" names a forecaster in 12. Three more aren't such rows: a first number (Dec 14, Alta), a storm already falling (Dec 20, Jackson) and a change of call (Dec 22). The older count, "8 of 28", was Alta's and Jackson's alone, to about Dec 26; the same eight come out here (marked 8).
+
+| Day | What moved | Who, and what the post said | Also up or down that day | Brought |
+|---|---|---|---|---|
+| Dec 14 (8) | Alta, Dec 22 + 23: 10 to 15" the day before, to 6" | Evan: "one-off", fights high pressure, dry 15 days | NBM about 10"; Utah's charts stale. **Past the models** | setup |
+| Dec 17 (8) | Jackson, Dec 19 to 23: 15 to 11" | Alan: 4 to 8" down to 2 to 6" for the first part | both ensembles down 2", Riverton farther north | amount |
+| Dec 18 (8) | Jackson, the same: 11 to 12" | Alan: back up, 3 to 8" | NBM 14 to 18" | amount |
+| Dec 19 (8) | Alta, Dec 22 + 23: 18 to 16" | Evan: each run a bit drier | European 14 to 12", Salt Lake's grid down | model |
+| Dec 20 (8) | Jackson, Christmas: 9 to 12", and WATCH | Alan: a good signal, moist air into cold; no number | Riverton's grid doubled, NBM up 1" | setup |
+| Dec 20 (8) | Jackson, Dec 21 to 23: 11" (four mornings, one gone with 1") to 5" | Alan: Monday 2 to 6" down to 2 to 4" | NBM, both ensembles and Riverton 6.5 to 13". **Past the models** (with the bowl's low reports) | amount |
+| Dec 21 | Snowmass, Dec 22 + 23: 10 to 11" | Sam: up to 6 to 12", 10 to 14" in play | ensembles 11 to 12"; NBM down to 11" | amount |
+| Dec 22 (8) | Jackson, Christmas: WATCH to SKIP, number held | Alan: a warm-up after it, so no last good day | third look under the bar, Riverton's grid down | setup |
+| Dec 23 (8) | Jackson, Christmas: 12 to 10" | Alan: 4 to 12" down to 4 to 10" | NBM, both ensembles, Riverton's grid down | amount |
+| Dec 27 | Alta, Dec 31 + Jan 1: 7 to 8" | Evan: 6 to 18" up high, from three models | NBM 7 to 14" | amount |
+| Dec 28 | A-Basin 7 to 8", Copper 6 to 7", Jan 2 to 4 | Seth: the low farther north; Joel: double digits | NBM up 1.5" at both | setup |
+| Dec 29 | Jackson, Jan 2 + 3: 5 to 4" | Alan: weaker, farther south | American family down 2" | setup |
+| Dec 30 | Steamboat 9 to 10", Snowmass 6 to 7", Jan 2 to 4 | Joel: a west wind suits both; Sam: 5 to 10", room above | NBM up 1.5" and 0.7" | setup |
+
+**What it shows**
+- **In all 12 number changes the models had moved the same way or held the new number already,** so what the post added can't be told from the record. Two of the three listed apart took us past everything else we had: Alta Dec 14, which was back to 15" a day later when Utah's charts returned, and Jackson's falling storm Dec 20.
+- **At Jackson it is one person:** Alan is in six of the first eight and in Dec 29's. Alta's are all Evan's.
+- **Half of the 12 brought an amount alone or a run we read ourselves,** half a reason (with the three apart, 7 and 8). Each reason is of a kind our own setup pages have read since Dec 28: track, wind direction, moist air into cold, a warm-up behind the storm.
+- **The record doesn't say who did what.** On Dec 28 "Moved the call" named Seth and Joel beside NBM for A-Basin and Copper, while Colorado's Why gave the raise to NBM alone. On Dec 27, 28 and 30 a newer NBM and the posts were read in one go. Section 103's lock settles the runs first.
+- **Two storms have a write-up.** Christmas at Jackson brought 18" (`live/jackson-2026-12-25.md`): the raise to 12" was the right way, the trim to 10" the wrong way, with Alan and every model down together, and the SKIP "cost a good trip on the snow alone". On Dec 24 Alan wrote that he was above the models because snow does well there in cold air and light wind (4 to 8" for Christmas, 4 to 10" for the second wave); we held 10", because part of that snow fell on Monday's report and our calls at the bowl had been running high. That was a reason about the place, the useful kind, and it moved nothing. In Colorado on Dec 22 Sam's bump took Snowmass the wrong way: 8" fell on 11" (`live/colorado-2026-12-22.md`).
+
+**What it can't show:** whether the forecasters help. Fifteen changes are nine storms at most, two of them written up; three of the fifteen are one Christmas storm. "Moved the call" is the writer's own word for what mattered, and the 4:35 am number already holds the posts of the day before.
+
+**How to redo the count:** `system` rows of `live/forecasts.csv` in file order, each against the last row for the same site that shares a report morning with it, counted when the two cover the same mornings (`snow_from`..`snow_to`; rows with neither: the days after `start`..`end`), all ahead, and `snow_ml` differs. Matching on the mornings alone gives 88: it pairs Jackson's Dec 14 row with Dec 19's, across four rows for the longer storm; then the "Moved the call:" lines in `live/briefs/` to Dec 24 and `live/updates/` since.

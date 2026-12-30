@@ -51,6 +51,7 @@ from collections import Counter
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import band_score as bs  # noqa: E402
+import before_posts as bfp  # noqa: E402
 import brief_pointer as bp  # noqa: E402
 import owed as ow  # noqa: E402
 import rest_of_storm as rs  # noqa: E402
@@ -1376,6 +1377,8 @@ class Updates(Check):
         "Colorado by resort"; no post newer than the overnight read)? The files can't tell, so by hand, and Data gaps answers it. Rows of only some resorts: colorado_lines()."""
         if self.slot != "mid":
             return
+        for x in bfp.problems(self.main, self.day):
+            (self.hand if "can't be made up" in x else self.miss)(x)
         if not any(sf.source_of(r) == "opensnow-model" for r in self.all_rows) and not self.said_not_read(r"OpenSnow['’]?s? pages?\b|Colorado pages\b"):
             self.hand('no opensnow-model row today: add them, or write "Colorado: OpenSnow pages not read" and why (dry, or it failed) in Data gaps')
         log = self.main / "live" / "experts.csv"
