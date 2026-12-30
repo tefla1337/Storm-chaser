@@ -3,7 +3,7 @@
 
     nws_peak_grade.py counts DATA [PRIVATE]                      forecasts by place and winter: whether a report exists, never an amount
     nws_peak_grade.py tries  DATA [PRIVATE]                      what the readings can see, on invented reports: whether a report exists, never an amount
-    nws_peak_grade.py read   DATA PRIVATE OUT.md --reviewed      the one read. No date and no single report leaves
+    nws_peak_grade.py read   DATA PRIVATE OUT.md --reviewed      the one read. No date and no single report leaves. PRIVATE "-": Alta and Jackson only, whose reports are public
 
 DATA is a research-data checkout: nws-peaks, blend/asnow, blend/asnow1h/12z, hrrr, backtest/obs, rendezvous-bowl. PRIVATE is the private Colorado report file, read where it is; without it only Alta and Jackson count.
 
@@ -336,8 +336,10 @@ def cm_name(y):
 
 
 def settle(text, good, told):
-    """The words between @ marks, once all of them are known."""
+    """The words between @ marks, once all six are known: with places still unread they stand as they came."""
     parts = text.split("@")
+    if len(parts) < 13:
+        return "".join(parts)
     parts[1::2] = alone(parts[1::2], good, told)
     return "".join(parts)
 
@@ -384,10 +386,10 @@ def tries(Rs, k=200):
 
 def main(a):
     if a[:1] == ["read"] and (len(a) != 5 or a[4] != "--reviewed"):
-        sys.exit("read sets reports beside forecasts: only after the rules and the code are reviewed, with --reviewed, and all places at once")
+        sys.exit("read sets reports beside forecasts: only after the rules and the code are reviewed, with --reviewed")
     if a[:1] not in (["counts"], ["tries"], ["read"]) or len(a) not in (2, 3, 5):
         sys.exit(__doc__)
-    have = reports(a[1], a[2] if len(a) > 2 else None)
+    have = reports(a[1], a[2] if len(a) > 2 and a[2] != "-" else None)
     nums, Rs, lost = models(a[1]), {}, {}
     for which in TITLE:
         Rs[which], lost[which] = rows(which, a[1], have if a[0] == "read" else there(have), nums)
