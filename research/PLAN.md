@@ -6198,7 +6198,7 @@ Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--rev
 
 ## 103. What do the forecasters' posts add to our numbers? (rules fixed Dec 30 2026, before any change was set beside a report here, and before the first number was locked)
 **Why:** Aybars, Dec 30: lock our number and reasons before the posts are opened, note what the posts changed, grade both; in the long run our own reasons, with nobody named, learning from the forecasters "in the same way that we kind of blind ourselves when we're doing testing".
-**Gate:** whether the morning update goes on moving numbers on posts, and what of theirs we should learn to work out ourselves. Not whether the app names them: that is his choice at any result. **Next use:** the May 1 2027 method changes.
+**Gate:** whether the morning update goes on moving numbers on posts, and what of theirs we should learn to work out ourselves. Not whether the app names them: that is Aybars's choice at any result. **Next use:** the May 1 2027 method changes.
 
 **Forecasters** here are the people whose posts the morning update opens: OpenSnow's (Evan Thayer, Alan Smith, Joel Gratz, Sam Collentine), Jim Steenburgh, Seth Linden, Chris Horner. The Weather Service isn't: its grids and discussions are read before the lock, like a model. OpenSnow's own model numbers aren't either.
 

@@ -1,0 +1,7 @@
+# Our numbers before the forecasters' posts are opened, and what the posts then changed (Aybars, Dec 30 2026). Written only by pipeline/before_posts.py in the morning update (pipeline/SCAN.md, "Before the posts"); append only.
+# How it is graded, and not before Mar 10 2027: research/PLAN.md section 103.
+# day: MT. time: UTC, the computer's clock. step: lock (a number of ours before the posts) | reason (one a state, naming no forecaster) | moved (the same storm's number after them) |
+#   new (a number the lock didn't have; never graded) | closed (inches = how many numbers held; why = "late..." when a post was read before the lock, and that morning isn't graded).
+# site, snow_from, snow_to, inches: as in live/forecasts.csv (snow_ml); a reason's site is the state. post: whose, as `author` in live/experts.csv, two joined by "+".
+# brought: amount (only their number) | setup (how the storm is built) | place (how that mountain does in such a storm) | model (a run we hadn't read) | ground (something seen) | other | not posts (something else moved it; not graded).
+day,time,step,site,snow_from,snow_to,inches,post,brought,why,writer
