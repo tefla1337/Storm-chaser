@@ -6677,3 +6677,43 @@ Tables: `research-data`, `colorado-odds/`. Code: `research/colorado_odds.py`; it
 **What it says and doesn't.** A small number for tomorrow left more room above it than our ranges gave. The live average has Utah's RRFS in it as well, and a new NBM; neither was tested. Mornings over 15" were left out. The winters were read before, and "Not shown" was likely even for a right range (§100).
 
 **Next:** April 30 2027, the same two questions on this winter's own next-morning numbers at both places (`TODO.md`).
+
+## NBM's first hours at our mountains (PLAN §101; Dec 30 2026)
+**For Aybars: NBM doesn't have HRRR's fault. Its first six hours hold 94% of the snow its earlier run had for the same hours, where HRRR's hold about 75% of the water.** Tomorrow's number on our NBM page did sink a little through the day this fall, by about 9% from morning to evening, but on so few storms that the truth could be 21% less or 6% more. Nothing changes.
+Rules and code were reviewed on another model and mended, then read once on the rules of commit 7dec925. In brackets: 95%.
+
+**How our page is put together (checked, not known here before).** Every hour of the day already past is the first hour of the NBM run that began as it did. By 7 pm that is 12 of tomorrow's 24 hours, by 11:30 pm 18.
+
+**1. The start: Neither dry nor wet** (hours 1 to 6 over the run before's hours 7 to 12, the same hours of weather)
+
+| | This fall, version 5, the one we use | Four winters, version 4 |
+|---|---|---|
+| **Colorado, the five** | **0.94 (0.87 to 1.00): Neither** | 1.01 (1.00 to 1.03) |
+| Steamboat | 0.92 (0.83 to 0.99) | 1.01 (0.99 to 1.02) |
+| Winter Park (Berthoud Pass) | 0.96 (0.90 to 1.02) | 1.01 (0.98 to 1.04) |
+| A-Basin (the tunnel) | 0.90 (0.80 to 1.02) | 1.02 (1.00 to 1.05) |
+| Copper (Vail Pass) | 0.94 (0.84 to 1.00) | 1.01 (0.99 to 1.04) |
+| Snowmass | 1.00 (0.92 to 1.08) | 1.02 (1.00 to 1.05) |
+| Alta | 0.98 (0.94 to 1.03) | 0.98 (0.96 to 1.00) |
+| Jackson | 0.89 (0.81 to 0.97) | 0.93 (0.92 to 0.95) |
+
+The old NBM was level in Colorado in all four winters (1.01 to 1.02). The new one's very first hour reads 0.89 (0.77 to 0.99), hours 2 to 6 0.92 to 0.97. Without the snowiest ten days: 0.94 (0.85 to 1.02), still Neither. Jackson starts a little short in both versions.
+
+**2. Tomorrow's number through the day: Unclear** (this fall, 89 days, over the morning run's hours 7 to 30)
+
+| | 12z run | With the 18z run | **Evening page, about 7 pm** | Late page, 11:30 pm | Evening page, no first hours in it |
+|---|---|---|---|---|---|
+| **Colorado, the five** | 0.95 (0.89 to 1.00) | 0.92 (0.82 to 1.02) | **0.91 (0.79 to 1.06): Unclear** | 0.86 (0.73 to 1.00) | 0.97 (0.87 to 1.08) |
+| Alta | 0.95 (0.86 to 1.01) | 0.96 (0.86 to 1.06) | 0.94 (0.85 to 1.08): Unclear | 0.90 (0.82 to 1.04) | 0.92 (0.87 to 1.01) |
+| Jackson | 0.95 (0.91 to 0.99) | 0.95 (0.91 to 1.00) | 0.90 (0.82 to 0.98): Pulled down | 0.85 (0.74 to 0.99) | 0.98 (0.91 to 1.04) |
+
+- **Is it the first hours?** By the marks they carry it: the evening page over the same page with no first hours in it is 0.94 (0.88 to 0.99) in Colorado, about two thirds of the sag, and the late page 0.89 (0.81 to 0.95, the reviewer's sum). A lead only: without the snowiest ten days the evening page still reads 0.91 (0.75 to 1.10), but the tie to the first hours no longer shows (0.95, 0.86 to 1.01).
+- Jackson's "Pulled down" is one of seven places printed beside the one that decides, so it is not a finding.
+- **It is a handful of storms.** Eighteen of the 89 days had an inch a mountain or more. The evening was lower on 14 of those 18 and in six of the eight ten-day spans with snow. The most went in Oct 31 to Nov 19 (16.2" a mountain in the morning runs, 11.5" by evening), then Dec 20 to 29 (9.6" to 7.6"); from Nov 30 to Dec 19 the evening said more.
+
+**3. Beside the reports (a description; NBM read at the resorts here, not the passes).** Dec 12 to 29, 46 resort mornings in Colorado with an inch or more: the evening page missed by 1.61" on average, the same page with no first hours by 1.70", the morning run by 1.71". So a mend would not have helped here.
+**A lead, found on the way: NBM the morning before said well under what fell.** 0.57 of the five Colorado reports together (80" of 140" over every morning held). One morning weighs a lot: 0.66 without Dec 15, 0.65 without Steamboat's summit (0.43 on its own; Snowmass 0.83). Low at Alta (31" of 58") and at Jackson (40" of the 50" at Rendezvous Bowl, of 59" on the resort's headline) too. It is 18 mornings and a few storms. The number was as low in the morning as in the evening, so it is not a first-hours fault. The Dec 22 check had 0.73 since November 1. Not a factor to use; read again on a date (`TODO.md`).
+
+**What follows, by the rules:** the fourth line of §101: recorded, closed. No mend is tested. "Unclear" leaves room for a sag of a fifth, so the same script is run once more on the whole winter (`TODO.md`, Apr 30; added after the read, not one of §101's lines).
+**Limits.** Nine ten-day blocks of one fall, so the ranges are rough. The passes stand in for Copper, A-Basin and Winter Park. What Open-Meteo puts in past hours was checked at Alta alone, on nine wet hours of three days.
+Code: `research/nbm_first_hours.py`. The runs read: the project's files, `mountain-model/nbm-first-hours/`.
