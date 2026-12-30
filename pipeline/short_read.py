@@ -29,7 +29,7 @@ A single run never counts here: it is one run (research/backtest.md, "Is the new
 under half the water of its run before over a standing GO's or WATCH's report mornings, from at least DANGER_IN" of it.
 
 THE ROW (--row). Range: a storm already falling, or a number to or from 0": rest_of_storm.spread(); 6" or more first due 4 to 9 days out, and Colorado's tested calls: band_score.py --range; else the old ends times new over old.
-Water, and water at the stake: times new over old (blank from 0"). Confidence: as it was. A best day's single-morning row moves in the same proportion.
+Water, and water at the stake: times new over old (blank from 0"). Confidence: as it was. A best day's single-morning row moves in the same proportion; tomorrow's in Colorado: band_score.py --range.
 """
 import argparse
 import csv
@@ -369,8 +369,9 @@ def row(log, calls, site, first, ml, now):
     out, alone = [new], k.get("alone")
     if alone and alone["ml"] is not None and alone["day"] > today.isoformat():
         one = min(ml, rs.whole(alone["ml"] * (by or 0)))
+        past = bs.learned_range(site, one, (dt.date.fromisoformat(alone["day"]) - today).days, 1)
         out.append({x: new[x] for x in ("issued", "site", "conf", "method", "writer")} | dict.fromkeys(("start", "end", "snow_from", "snow_to"), alone["day"]) | {
-            "source": "system-day", "note": "short: moved with its storm; <why>", **ends(alone["lo"], alone["hi"], one)})
+            "source": "system-day", "note": "short: moved with its storm; <why>", **ends(alone["lo"], alone["hi"], one, past and tuple(x / one for x in past))})
     text = io.StringIO()
     csv.DictWriter(text, list(old), restval="", lineterminator="\n").writerows(out)
     return text.getvalue().rstrip("\n")

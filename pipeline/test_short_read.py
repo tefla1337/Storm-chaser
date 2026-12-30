@@ -225,6 +225,8 @@ def test_the_row_of_a_number_that_moved():
     assert (r["issued"], r["start"], r["end"], r["snow_from"], r["snow_to"]) == ("2026-12-26", "2026-12-30", "2026-12-31", "2026-12-31", "2027-01-01") and r["writer"] == "<model>/short@16:41"
     r, = moved_row("2026-12-31", "2027-01-01", 8, 12, site="STORM")
     assert (r["snow_lo"], r["snow_hi"]) == tuple(map(str, sr.bs.learned_range("STORM", 12, 5, 2))) != ("4", "26"), "Colorado's range from past storms"
+    _, one = moved_row("2026-12-27", "2026-12-28", 9, 9, site="CABTP", alone={"day": "2026-12-27", "lo": 2, "ml": 4.0, "hi": 5})
+    assert (one["snow_ml"], one["snow_lo"], one["snow_hi"]) == ("4", "2", "8"), "tomorrow's report by itself too"
     r, = moved_row("2026-12-28", "2026-12-28", 6, 3)
     assert [r[x] for x in ("snow_lo", "snow_hi")] == ["1", "10"], "under 6 inches or nearer than 4 days: the old ends in proportion"
     r, = moved_row("2026-12-28", "2026-12-28", 0, 3, 0, 2, "0.0")

@@ -93,9 +93,13 @@ def learned_range(site, ml, first, n):
 
 
 def range_text(ml, first, site=None, n=None):
+    if site and site not in STORM_PLACE:
+        return f"{site}: --at takes {', '.join(STORM_PLACE)}; elsewhere leave it out"
     ends = learned_range(site, ml, first, n)
     if ends:
         return f'start at {ends[0]}\u2013{ends[1]}", most likely {ml:g}" (Colorado, from past storms)'
+    if n == 1:
+        return "no starting range (one morning by itself has one only for tomorrow's report, 2 to 15\", not at A-Basin): set it by judgment"
     s = start_shares(ml, first)
     if s is None:
         why = "the most likely is under 6\"" if ml < START_MIN else "only first report mornings 4 to 9 days out are covered"

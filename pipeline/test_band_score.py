@@ -189,7 +189,8 @@ def test_colorados_range():
         got = [at(site, m, first, n) for m in sizes]
         assert all(1 <= lo < m < hi for (lo, hi), m in zip(got, sizes)), "always gives a band and odds"
         assert got == sorted(got) and [h for _, h in got] == sorted(h for _, h in got), "a bigger call never gets a smaller end"
-    assert b.range_text(9, 3, "STORM", 3).startswith("start at 4\u201316\", most likely 9\"") and b.range_text(9, 4, "HIGH", 3) == b.range_text(9, 4), "elsewhere the old card"
+    assert b.range_text(9, 3, "STORM", 3).startswith("start at 4\u201316\", most likely 9\"") and b.range_text(9, 4, "STORM", 4) == b.range_text(9, 4), "a longer storm: the old card"
+    assert "--at takes" in b.range_text(9, 4, "HIGH", 3) and "--at takes" in b.range_text(4, 1, "cabtp", 1) and "by judgment" in b.range_text(8, 4, "SMASS", 1)
 
 
 if __name__ == "__main__":
