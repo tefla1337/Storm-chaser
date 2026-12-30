@@ -165,8 +165,8 @@ def pull(root, model):
 
 
 # ---------- the numbers ----------
-BOX = {"12z": {"hrrr": 9, "nbm": 3}, "00z": None}               # {run: {model: cells a side}}, from `choose`, Dec 29 2026
-WEIGHTS = {"12z": (.3, .2, .2, .3), "00z": None}                # the four's weights in SOURCES' order, from `choose`, Dec 29 2026
+BOX = {"12z": {"hrrr": 9, "nbm": 3}, "00z": {"hrrr": 9, "nbm": 3}}      # {run: {model: cells a side}}, from `choose`, Dec 29 2026
+WEIGHTS = {"12z": (.3, .2, .2, .3), "00z": (.4, .2, .1, .3)}     # the four's weights in SOURCES' order, from `choose`, Dec 29 2026
 SOURCES = ("nbm", "hrrr", "ensembles", "graphcast")
 BARS = ("nbm, as it is", "nbm", "nbm, trimmed")
 FOUR = (2021, 2022)                                            # choosing winters with GraphCast
