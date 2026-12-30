@@ -106,8 +106,8 @@ def test_colorado_snow_judged_by_temperature_alone_gets_a_milder_word_and_the_sa
     for new in (3, 6, 8, 12, 20):
         for gust in (10, 36, 46):
             a, b = (ad.tag(95, gust, 10, 2, False, None, {"in": new, "before": 8, "heavy": True} | g) for g in ({}, {"guess": True}))
-            assert a[0] == b[0] and [x.replace("not the lightest snow", "heavy snow") for x in b[1]] == a[1]
-            assert "not the lightest snow" in b[1] or "heavy snow" not in a[1]
+            assert a[0] == b[0] and [x.replace("medium-weight snow", "heavy snow") for x in b[1]] == a[1]
+            assert "medium-weight snow" in b[1] or "heavy snow" not in a[1]
 
 
 def step(t, **kv):
