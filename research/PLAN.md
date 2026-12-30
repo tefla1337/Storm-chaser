@@ -5485,3 +5485,29 @@ Code: `research/ski_hours.py`.
 Two points in 2 is about two days' worth of words, so 2 guards against harm and proves nothing. (Wrong, found after the reading: one day's word is worth 0.4 points on average; see the result.) Where a station gives no gust its mean wind stands in (over half of Copper's readings, about a fifth at Winter Park and Highlands).
 **Review (Dec 28, a different model, before the reading):** the 45 mph count took in the morning; noise could earn the second card, hence the coin; 1 point was one day's worth on the days with an account, hence 2, and the fresh days no longer decide.
 Code: `research/his_wind.py`.
+
+## 84. Can past traffic counts say when to leave Denver and when to head home on I-70? (rules fixed Dec 29 2026, before any count was read by hour)
+**Why.** The app forecasts the road's surface on the drive, not the crowd. **Gate:** whether a leave-by and a head-home time by kind of day is worth a line in the app. Nothing goes in without Aybars's yes.
+
+**What the data is.** Hourly counts at Colorado's permanent stations, by direction, 2017 to 2023 and 2025, from the U.S. Department of Transportation (public domain; 2024 could not be fetched). They hold **no speeds**: a road at capacity and a road in a jam can pass the same number of cars, or the jam fewer. So counts say when people drive, and delay needs a check of its own (step 1).
+**Main station:** 000120, I-70 at Idaho Springs, both ways. Beside it: 000106 (just west of the tunnel; 2019 and 2020 left out, hours given twice with different counts). For Steamboat: 000201 (CO 9 north of Silverthorne), 000231 (US 40 at Steamboat).
+**Seen already, so not blind.** How many days each station has, never a count by hour. And a personal site's table of measured drive times, C-470 to Silverthorne, typical and bad day for every hour of the week, last three ski seasons (denverdavis.com/i70, read once as a visitor). It is the yardstick in step 1 and isn't copied here: the owner gives no terms, so its full record isn't pulled.
+
+**Definitions.** Season: Dec 15 to Mar 31. *Crowded hour:* the count is at least 75% of that station and direction's 99th-percentile hour, taken on the training winters. *Start* and *end:* the first and last crowded hour, west from 4 am to noon, east from 10 am to 10 pm. A day with any hour from 5 am to 10 pm under 10% of the usual for that hour and weekday is a closure or a fault: counted, left out.
+**Kinds of day:** Monday to Thursday, Friday, Saturday, Sunday; *holiday* weekday, Saturday, Sunday (Dec 23 to Jan 2, and on to the first Sunday if that is Jan 6 or sooner); *long weekend* Saturday, Sunday, Monday (Martin Luther King and Presidents' Day).
+**Training:** Jan 2017 to Mar 10 2020 and Dec 2021 to Mar 2022. **Set aside, read once:** Dec 2022 to Mar 2023, Dec 2023, Jan to Mar 2025, Dec 2025. The winter of 2020-21 is left out (reservations, the pandemic).
+
+1. **Do counts mark delay?** Training winters' average count for each hour of the week, both ways, against the table. *Slow:* typical time 10 minutes or more over the 50 of an open road. Passes if crowded hours catch 70% of the slow ones and 70% of crowded hours are slow. The same hours' bad-day times are printed beside.
+2. **Does the kind of day tell the start and end?** From training, each kind's median start and end, or "not crowded" where under half its days have one. Set aside: how often the guessed start is within an hour (or rightly "not crowded"; the end is printed in the table only), against (a) the weekday alone, no holidays, and (b) "leave before 6, home before 1" every day. Passes if it beats (a) on holiday and long-weekend days and (b) on all days, each by 5 points, and loses no more than 2 to (a) on ordinary days.
+3. **Storms** (description only). Snowy: 0.4" of water or more that day at Loveland Basin and Berthoud Summit's snow stations, averaged. Same kind of day, snowy against dry: the day's cars, the start, the end.
+4. **The last Sunday of the holidays**, for Jan 3 2027 (description only, printed whatever 1 and 2 say): the first Sunday from Jan 2 to 6, so 2019, 2020, 2022 and 2025 (2021 printed apart), hour by hour, at the four stations, against ordinary Sundays.
+
+| Outcome | What it needs | What follows |
+|---|---|---|
+| **Goes to Aybars as a leave-by time** | 1 and 2 pass | A mockup by kind of day |
+| **Crowds only** | 2 passes, 1 fails | The mockup says "busy", never "slow" or minutes |
+| **Dropped from the app** | 2 fails | What was learned is told, nothing is drawn as a forecast |
+
+**Weak spots, known now.** Few holidays: about four of each kind to learn from. One station stands for 60 miles. 75% is a choice; 65 and 85 are printed beside and decide nothing. Crashes and closures aren't foreseen. A snowy day here is one that was, not one forecast.
+Code: `research/i70_crowds.py`.
+**Result (Dec 29):** "Crowds only" (`research/backtest.md`, "When is I-70 crowded"). Not reviewed by another model before the reading; the rules and code were committed first (634dd43).
