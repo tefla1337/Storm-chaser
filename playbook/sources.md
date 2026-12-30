@@ -46,6 +46,24 @@ own signed-in account at a modest pace; store rules and short notes, not copies 
 | NWS point forecast | Each office's issued grid and text periods at each site | api.weather.gov via the flow Action, `flow` branch `latest/nws.md`. How chats read it: `method.md`, "Live questions". |
 | Alta-Collins and other resort stations | New snow last 12 h / 12–24 h | OpenSnow `location/<slug>/weather-stations` (built-in browser). Synoptic API: paid or .edu only (Dec 11). |
 
+## Research and tools we go by (first review Dec 30 2026)
+Paraphrased, never copied. "Ours" says whether we tested it. New ones: `research/new_finds.py`, monthly (`TODO.md`).
+| Finding | Source | Ours |
+|---|---|---|
+| HRRR's first hours hold far too little water in Colorado's mountains (0 to 1 h strung together about 60% low); hours 5 to 12 are 25 to 30% low | Bytheway and others 2024, doi 10.1175/jhm-d-23-0158.1 | True at our gauges, smaller: `research/backtest.md`, "HRRR's first hours at our mountains" |
+| At Collins over four winters HRRR held 29% too little water, GFS 33%; usual snow ratios hide it by being too fluffy | Pletcher and others 2024, doi 10.1175/waf-d-23-0176.1 | Agrees with our Alta water factors |
+| Little Cottonwood's biggest 12 h snowfalls come most often on west-northwest flow, the wettest on south-southwest or north-northwest, though both come on many; a moisture plume is a weak guide there | Wasserstein and Steenburgh 2024, doi 10.1175/mwr-d-23-0206.1 | Not tested |
+| Snow behind a front in the Wasatch is shallow (tops about 1,260 m above ground) and often grows near the ground, where radar probably sees little | Mountain and valley profiling radars, 2026, doi 10.1175/mwr-d-25-0305.1 (summary read) | Fits radar adding nothing to the alarm (`research/PLAN.md` §81) |
+| HRRR in Colorado and Wyoming: light winds too strong, strong winds too weak, worst in the lee of high mountains | 2024, doi 10.1175/waf-d-23-0036.1 (summary read) | Our own summit factors: `research/PLAN.md` §53 and §55 |
+| Formulas for new snow density from weather at the snow's surface (eight compared) did poorly at Alta, 16 storms | Morrison and others, ISSW 2026 P4.1 | Ours uses the air above |
+| Jackson, 42 winters, three plots: new snow is denser with warmth and, less, with wind; at mid-mountain temperature explains 18% of it | Wright and others, ISSW 2016 P4.05 | Not tested (`TODO.md`) |
+| Jackson: loose snow turns to slab somewhere from 5 to 10 m/s average summit wind; hard slab with humidity over about 90%. Ten storms | Wright and Comey, ISSW 2018 P10.27 | Not tested |
+| Steamboat's top 5% snow days since 1979: -3 to 10 °F, northwest wind up to about 20 mph | Storm Peak Laboratory, news reports only (Steamboat Pilot, 2025) | Our cold-night line leans the same way (`research/PLAN.md` §87) |
+| Vernier: an open AI model that sharpens HRRR's wind and temperature to 100 m; by its makers, strong winds still read low | arXiv 2611.39922; huggingface.co/allenai/vernier | Not tested (`TODO.md`) |
+
+**Weather Service mountain odds** (experimental): two 12 h periods at named peaks, water and snow at 5, 25, 75 and 95%, hourly ratio and wind. `https://www.weather.gov/source/<office>/snow/js/<place>.json`, offices `slc` (`alta`), `riw` (`Rendezvous_Mountain`), `bou` (`Mt_Werner`, `Berthoud_Pass`, `Loveland_Pass`, `Vail_Pass`, `Snowmass`);
+readable from the cloud with a browser's name, Dec 30. The spread is WPC's 61-member ensemble moved to fit the office's own number. Not saved or graded yet.
+
 ## Verification data
 | Source | What |
 |---|---|
