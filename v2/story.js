@@ -324,30 +324,57 @@ const daysFrom = (a, b) => {
   for (let d = a; d <= b; d = plus(d, 1)) out.push(d);
   return out;
 };
+/* The large numbers under the headline: the trip being weighed (Alta and Jackson when there is none), then Colorado (the trip's own mountain, or the one with the most), each with every storm of ours still ahead there, one number a
+   storm. They were one sum over the trip's days, so a storm just before the trip dropped out and parts of two storms added up to a number we never called (Aybars, Dec 30 2026).
+   A storm is one number of ours, said by the days its snow falls and the reports it is on. Under 3" it stands only where the place has nothing larger. */
 function picks() {
-  const end = mtDay(lastOurs()),
-    x = ahead().find((k) => k.open && k.call !== "SKIP" && k.last >= firstMorning() && k.first <= end),
-    from = x && firstMorning() < x.first ? x.first : firstMorning(),
-    to = x ? x.last : end,
-    /* the days beside a number are the ones it covers: a morning of ours we can't split out is left to the models, not counted as none */
-    one = (c, a, b, home) => {
-      const own = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours"),
-        L = own.filter((m) => m.v > 0);
-      if (!L.length) {
-        /* 0" when ours is zero, or NBM's is where we made no call; a dash when we have no number, or one that can't be told apart by morning */
-        const days = daysFrom(a, b),
-          blur = D.sites[c].calls.some((k) => k.first <= b && k.last >= a && k.ml > 0 && days.some((d) => d >= k.first && d <= k.last && !own.some((m) => m.d === d))),
-          dry = own.length || (days.length && days.every((d) => (over(c, "nbm", d, d) ?? 9) < 0.25));
-        return { c, home, v: dry && !blur ? 0 : null, when: `${own.length ? days2(own[0].d, own.at(-1).d) : days2(a, b)} reports` };
-      }
-      return { c, home, v: L.reduce((t, m) => t + m.v, 0), when: home ? `by the ${md(L.at(-1).d)} report` : `${days2(L[0].d, L.at(-1).d)} reports` };
+  const start = firstMorning(),
+    end = mtDay(lastOurs()),
+    x = ahead().find((k) => k.open && k.call !== "SKIP" && k.last >= start && k.first <= end),
+    inCo = (c) => MTN[c].region === "colorado",
+    onReports = (a, b) => `${days2(a, b)} report${a === b ? "" : "s"}`,
+    storms = (c) => {
+      const next = line(c)[0].src === "fell" ? plus(start, 1) : start, // the first morning not reported yet
+        L = D.sites[c].calls
+          .filter((k) => k.last >= next && !over1(k))
+          .map((k) => {
+            const begun = !!(k.left || k.before); // partly reported: only what is left of it, on the mornings left
+            return { v: k.left?.gap ? null : stillToCome(k) ?? k.ml, k, begun, first: begun && k.first < next ? next : k.first };
+          })
+          .filter((m) => m.v == null || m.v > 0)
+          .sort((p, q) => (p.first < q.first ? -1 : 1));
+      const large = L.filter((m) => m.v == null || m.v >= 3);
+      return large.length ? large : L.sort((p, q) => q.v - p.v).slice(0, 1);
     },
-    co = SITES.filter((c) => MTN[c].region === "colorado")
-      .map((c) => one(c, firstMorning(), end, true))
-      .sort((p, q) => q.v - p.v)[0];
-  return [...(x ? x.sites.filter((c) => MTN[c].region !== "colorado") : ["CLN", "JHRV"]).map((c) => one(c, from, to)), co];
+    said = (c, m) => {
+      const [a, b] = fallsOn({ from: m.first, to: m.k.last, starts: plus(m.first, -1), calls: [{ site: c, call: m.k }] });
+      return {
+        v: m.v,
+        falls: m.v == null ? "Can't say" : `${m.begun ? "Still to fall," : "Falls"} ${a === b ? wd(a) : `${wd(a)}–${wd(b)}`}`,
+        when: m.v == null ? "a morning's report is missing" : onReports(m.first, m.k.last),
+        trip: x && x.sites.includes(c) && !inCo(c) ? (m.k.last < x.first ? "before the trip" : m.first > plus(x.last, 1) ? "after the trip" : "") : "", // the report after the trip holds the snow of its last day
+      };
+    },
+    /* no storm of ours ahead: 0" when ours is zero, or NBM's is where we made no call; a dash when we have no number */
+    none = (c, a, b) => {
+      const own = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours"),
+        days = daysFrom(a, b),
+        dry = own.length || (days.length && days.every((d) => (over(c, "nbm", d, d) ?? 9) < 0.25));
+      return { v: dry ? 0 : null, falls: dry ? "Dry" : "No number yet", when: own.length ? onReports(own[0].d, own.at(-1).d) : onReports(a, b), trip: "" };
+    },
+    place = (c, a = start, b = end) => {
+      const L = storms(c).map((m) => said(c, m));
+      return { c, L: L.length ? L : [none(c, a, b)] };
+    },
+    much = (c) => storms(c).reduce((t, m) => t + (m.v || 0), 0),
+    away = x ? x.sites.filter((c) => !inCo(c)) : [],
+    co = (x?.sites.some(inCo) ? x.sites : SITES).filter(inCo).sort((p, q) => much(q) - much(p))[0];
+  return [...(away.length ? away.map((c) => place(c, start < x.first ? x.first : start, x.last)) : ["CLN", "JHRV"].map((c) => place(c))), place(co)];
 }
-const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MTN[k.c].slug}"><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b><span>${esc(NAME(k.c))}<small>${esc(k.v == null ? "no number of ours yet" : k.when)}</small></span></a>`).join("")}</div>`;
+const pickRow = () =>
+  `<div class="x-lead3">${picks()
+    .map((p) => `<a href="#${MTN[p.c].slug}" style="--n:${Math.min(3, p.L.length)}"><strong>${esc(NAME(p.c))}</strong>${p.L.map((k) => `<span><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b>${esc(k.falls)}<small>${esc(k.when)}</small>${k.trip ? `<small>${k.trip}</small>` : ""}</span>`).join("")}</a>`)
+    .join("")}</div>`;
 /* Each call with its reason beside it, never behind a press (Aybars): our own sentence for it, and for a trip still being weighed how its case opens.
    A first sentence that opens on inches ("~12\" at Alta over...") is left to the numbers above. No links inside, since the row is one. */
 const flat = (s) => inline(cap(s)).replace(/<\/?a\b[^>]*>/g, "");
