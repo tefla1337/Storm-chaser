@@ -17,7 +17,7 @@ WHICH RUN. For each morning and model: the newest run posted that holds all of i
 never mixed inside a morning. Runs looked at: 00, 06, 12 and 18z (HRRR reaches 48 h, RRFS 84 h). A morning no run holds whole is null.
 OUR AVERAGE is made on the page from NBM, HRRR and RRFS of ONE run, the newest that all three have for that morning (three_way.py's rule); where that
 is not each model's own newest, those older values are under "avg". It uses RRFS's own snowfall, not the Utah chart, so it is not the logged start.
-ECMWF: the app's total snow (total.json, Utah ratio; 00z and 12z runs) at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
+ECMWF: the app's total snow (total.json; 00z and 12z runs), at Kuchera's ratio as the Total snow map draws it (Utah's made this run read lower at all ten resorts tried: research/backtest.md, PLAN §39), at the resort's own point and stake height; Aspen Highlands, which has none, from the total map.
 WIND, for the page's lean: snow-weighted share of the day's wind from each of 8 directions, times how far it may move snow (nothing below 12 mph, all
 of LEAN from 30 mph). From storm.json's hours where they hold the whole morning and have snow; else ECMWF at 700 hPa every 6 h (600 hPa times 0.6 where 700 hPa is under the
 model's ground, HIGH), weighted by its own snow. Null: no snow to time the wind by.
@@ -52,6 +52,7 @@ import day_split  # noqa: E402
 FIXED = pathlib.Path(__file__).with_name("app_bands.json")
 MORNINGS = 7
 LEAN = 0.6
+KUCHERA = 1      # its place in total.json's "sites" and in the colors of its pictures, after Utah's
 HIGH = ("copper", "winterpark", "abasin", "snowmass", "highlands")
 SOURCE = {"hrrr": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{d:%Y%m%d}/conus/hrrr.t{d:%H}z.wrfsfcf{f:02d}.grib2",
           "rrfs": "https://noaa-rrfs-ops-pds.s3.amazonaws.com/rrfs.{d:%Y%m%d}/{d:%H}/rrfs.t{d:%H}z.2dfld.3km.f{f:03d}.conus.grib2",
@@ -174,7 +175,7 @@ def at_center(data, j, h, center):
     if h == 0:
         return 0.
     img = next(f["img"] for f in j["frames"] if f["h"] == h)
-    a = np.asarray(Image.open(data / img).convert("RGB"))[..., 0] / 255.
+    a = np.asarray(Image.open(data / img).convert("RGB"))[..., KUCHERA] / 255.
     x, y = (center[1] - j["w"]) / j["step"], (j["n"] - center[0]) / j["step"]
     return float(am.between(a * a * 150, np.array([x]), np.array([y]))[0])
 
@@ -186,7 +187,7 @@ def ecmwf(data, runs, start, m):
         if a < 0 or not all(a + 6 * k in held for k in range(5)):
             continue
         if m["site"]:
-            s = dict(zip([f["h"] for f in j["frames"]], [v[0] for v in j["sites"][m["site"]]])) | {0: 0.}
+            s = dict(zip([f["h"] for f in j["frames"]], [v[KUCHERA] for v in j["sites"][m["site"]]])) | {0: 0.}
             t = [s[a + 6 * k] for k in range(5)]
         else:
             t = [at_center(data, j, a + 6 * k, m["center"]) for k in range(5)]
