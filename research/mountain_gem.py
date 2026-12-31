@@ -11,7 +11,7 @@ Usage:
 
 DIR also holds section 89's stations.csv, table-3-5.npz, ground.npz and section 90's ai/ and ai-numbers-3-5.npz. Needs numpy, pandas. No key. Nothing here touches a live forecast.
 
-Open-Meteo keeps no whole Canadian runs before April 2026, only hourly columns "previous_dayK": the newest run started at least K days before the hour (00z and 12z runs; pipeline/backtest_score.py, source_run, checked there).
+Open-Meteo keeps no whole Canadian runs before April 2026, only hourly columns "previous_dayK": the newest run started at least K days before the hour (00z and 12z runs; `feeds`).
 So a day k after a 00z run of date d is put together hour by hour, never from a run newer than d 00z ("fair"): half its hours are that run's, half the run 12 hours older. "fresh": the same with the other half from the run 12 hours NEWER; printed only. A whole 00z run should land between the two.
 """
 import datetime as dt
@@ -41,6 +41,7 @@ JACKSON_KM = 80                                                # only 3 gauges l
 BATCH = 10                                                     # gauges a request
 CAP, HOURLY = 9000, 4500                                       # calls as Open-Meteo counts them: its free limits are 10,000 a day and 5,000 an hour
 MM_IN = 25.4
+NEW_MODEL = dt.datetime(2026, 5, 26, 12, tzinfo=bs.UTC)         # the first run steered toward an AI forecast (ECCC's notice to data users)
 LEARN, SCORED, NOW = 2023, (2024, 2025), 2026
 W = mf.MAIN                                                    # days 3 to 5 only
 PICK = None                                                    # the weight, from `choose`
@@ -121,9 +122,15 @@ def pull(root):
 
 
 # ---------- gauge days ----------
+def feeds(t, k):
+    """The run that hour t of previous_dayK comes from. Before the new model a 3-hour step came whole from one run, so an hour goes with the hour its step ends in (seen in these files: every step flat, the first run's data
+    starting at 10z, not 12z); this fall's columns change run hour by hour (seen, and pipeline/backtest_score.py's gate on December 2026)."""
+    return bs.source_run(MODEL, t + dt.timedelta(hours=-t.hour % 3) if t < NEW_MODEL else t, k)
+
+
 def column(t, issue, k, fair=True):
     """The column that holds hour t of day k after the 00z run of `issue`: the newest run no newer than it (fair), or no more than 12 hours newer (fresh)."""
-    return k + (bs.source_run(MODEL, t, k) > issue + dt.timedelta(hours=0 if fair else 12))
+    return k + (feeds(t, k) > issue + dt.timedelta(hours=0 if fair else 12))
 
 
 def gauge_day(series, issue, k, fair=True):

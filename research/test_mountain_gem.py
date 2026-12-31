@@ -12,22 +12,26 @@ import mountain_gem as mg  # noqa: E402
 
 ma, mf, bs = mg.ma, mg.mf, mg.bs
 warnings.filterwarnings("ignore", "Mean of empty slice|All-NaN slice")
-issue = dt.date(2025, 1, 10)
-run = dt.datetime(2025, 1, 10, tzinfo=bs.UTC)
 
-# hours: never from a run newer than the 00z run, half of them its own, half 12 hours older; "fresh" has half from the run 12 hours newer
-for k in range(1, 6):
-    hours = [run + dt.timedelta(hours=24 * k + 8 + h) for h in range(1, 25)]
-    age = [(run - bs.source_run(mg.MODEL, t, mg.column(t, run, k))).total_seconds() / 3600 for t in hours]
-    new = [(run - bs.source_run(mg.MODEL, t, mg.column(t, run, k, False))).total_seconds() / 3600 for t in hours]
-    assert sorted(set(age)) == [0, 12] and age.count(0) == 12, (k, age)
-    assert sorted(set(new)) == [-12, 0], (k, new)
-    series = {c: {t: 25.4 for t in hours} for c in mg.COLUMNS}
-    assert abs(mg.gauge_day(series, issue, k) - 24) < 1e-9
-    before = {c: {**v, hours[0] - dt.timedelta(hours=1): 999, hours[-1] + dt.timedelta(hours=1): 999} for c, v in series.items()}
-    assert abs(mg.gauge_day(before, issue, k) - 24) < 1e-9       # 08z to 08z and no further
-    del series[k + 1][hours[-1]]
-    assert np.isnan(mg.gauge_day(series, issue, k))              # a missing hour blanks the day
+# hours: never from a run newer than the 00z run, half of them its own, half 12 hours older; "fresh" has half from the run 12 hours newer. The true run is worked out here, not by the code under test
+def true_run(t, k, step):
+    end = -(-t.timestamp() // (3600 * step)) * 3600 * step       # the end of the step that holds the hour ending at t
+    return dt.datetime.fromtimestamp((end - 86400 * k) // 43200 * 43200, bs.UTC)
+
+
+for issue, step in ((dt.date(2025, 1, 10), 3), (dt.date(2026, 12, 1), 1)):
+    run = dt.datetime.combine(issue, dt.time(0), bs.UTC)
+    for k in range(1, 6):
+        hours = [run + dt.timedelta(hours=24 * k + 8 + h) for h in range(1, 25)]
+        age, new = ([(run - true_run(t, mg.column(t, run, k, f), step)).total_seconds() / 3600 for t in hours] for f in (True, False))
+        assert sorted(set(age)) == [0, 12] and age.count(0) == 12, (k, age)
+        assert sorted(set(new)) == [-12, 0] and new.count(0) == 12, (k, new)
+        series = {c: {t: 25.4 for t in hours} for c in mg.COLUMNS}
+        assert abs(mg.gauge_day(series, issue, k) - 24) < 1e-9
+        before = {c: {**v, hours[0] - dt.timedelta(hours=1): 999, hours[-1] + dt.timedelta(hours=1): 999} for c, v in series.items()}
+        assert abs(mg.gauge_day(before, issue, k) - 24) < 1e-9   # 08z to 08z and no further
+        del series[k + 1][hours[-1]]
+        assert np.isnan(mg.gauge_day(series, issue, k))          # a missing hour blanks the day
 
 
 def world(seed, skill):
