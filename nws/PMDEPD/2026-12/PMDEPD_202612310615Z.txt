@@ -1,0 +1,147 @@
+FXUS02 KWBC 310615
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+115 AM EST Thu Dec 31 2026
+
+Valid 12Z Sun Jan 03 2027 - 12Z Thu Jan 07 2027
+
+
+...A very wet pattern continues along the West Coast through next 
+week...
+
+
+...Overview...
+
+A closed mid-level low gradually weakens as it slowly moves north 
+through the Great Plains and Mississippi Valley early next week.
+Snowfall is possible over the Central High Plains, while some heavy
+rainfall potential exist across the Plains and Mississippi Valley
+through Tuesday. Persistent troughing in the East Pacific will 
+support continued heavy rainfall along the Northwest Coast down to
+central California and heavy snowfall along the coastal mountain 
+ranges next week.
+
+
+...Guidance/Predictability Assessment...
+
+Models begin to detract considerably by Monday (day 4). The AIGFS
+deviates considerably from consensus when resolving the complicated
+and dynamic Central U.S. disturbance. Heights generally increase
+across the CONUS, but guidance struggle to agree upon a solution to
+the East Pacific pattern, which ejects a number of shortwave
+disturbances through the northern tier/northwest during the week.
+The ECAIFS and deterministic Euro are favored in the blend through
+day 5. The ensemble means and AIGEFS make up a majority of the days
+6 and 7 blends due to the uncertainty in the northern stream.
+
+
+...Weather/Hazards Highlights...
+
+A dynamic mid-latitude cyclone develops in the lee of the Rockies
+on Sunday, spreading heavy rain/snow and high winds into portions 
+of the Intermountain West/Rockies/High Plains into early next 
+week. There's an increasing signal for heavy rainfall with some 
+thunderstorm activity to develop over the Central/Southern U.S. 
+beginning early next week.
+ 
+Another round of heavy precipitation arrives along the West Coast 
+on Sunday, but with a much less persistent stream of moisture than 
+the previous system. Given the recent heavy rainfall, flash 
+flooding will likely be a concern once again. An elongated slight
+risk extends across the central coastline, from the Bay Area down
+through Monterey County. Heavy snow is expected for the Sierra with
+this system. The next round arrives on Tuesday, but this time 
+along the Pacific Northwest Coast from Washington down to northern 
+California. Heavy Rain and high elevation mountain snow are 
+expected. Yet another round arrives on Wednesday, spreading more 
+heavy coastal rain and mountain snow across the Pacific Northwest 
+and into the Northern Rockies. 
+
+Temperatures will be well above average across portions of the 
+central U.S. Sunday through Tuesday. Minimum temperatures may be 
+tied or broken for portions of the Northern Plains, Upper Midwest 
+and Upper Great Lakes during this time. Some warm day time
+temperatures may break maximum records as well on Sunday and
+Monday.
+
+
+Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$

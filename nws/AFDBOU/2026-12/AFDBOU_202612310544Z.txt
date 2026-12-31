@@ -1,0 +1,98 @@
+FXUS65 KBOU 310544
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1044 PM MST Wed Dec 30 2026
+
+.KEY MESSAGES... 
+
+- Dry and mild to round out the year, with well above normal
+  temperatures expected from Wednesday through Saturday.
+
+- A storm system could bring snow to the mountains and portions of
+  the northeast plains Saturday night through Sunday.
+
+- There is a 20 percent chance of significant impacts over far
+  northeast Colorado, due to snow and wind, mainly Sunday 
+  morning.
+
+&&
+
+.DISCUSSION /Through Wednesday/...
+Issued at 1040 PM MST Wed Dec 30 2026
+
+SW flow aloft will be in place for Thu and Fri with varying amounts 
+of mid and high level moisture embedded in the flow.  Cross-sections 
+continue to show some lower level moisture affecting the far nrn 
+mtns, over wrn portions of Jackson county, on Thu.  Thus will keep 
+in a slight chc of light snow showers in this area.  Otherwise it 
+will remain dry over the area.  Temps will remain above normal with 
+readings in the mid 50's to lower 60's both days across the plains.
+
+By the weekend, a storm system will move from srn California into 
+the swrn US and Great Basin on Sat.  Ahead of this system, will see 
+increasing SSW flow aloft as sfc low pres intensfies from ern WY 
+into ern CO.  As a result, this will allow for gusty SSW winds to 
+occur over the plains on Sat. As far as precip chances, it appears 
+it will remain mainly dry thru Sat aftn with only a slight chc 
+showers by late aftn in the mtns.  Temps will remain above normal 
+with readings in the 50's to around 60 across nern CO.
+
+For Sat night into Sun, there still remains some uncertainty on 
+where a closed upper level low will develop and how fast it will 
+move away from the area.  The GFS continues to develop an upper 
+level low further south over east central CO late Sat night and then 
+moves it into west central NE by midday on Sun.  The Canadian model 
+develops an upper level low near the CO-NE border late Sat night and 
+then moves it quickly into central South Dakota by midday Sun.  The 
+ECMWF has a similar solution to the Canadian model.
+
+Overall, the Canadian and ECMWF solutions would keep the majority of 
+precip to the north and northeast of nern CO.  Meanwhile, the GFS 
+solution would lead to a better chc of precip across far nern CO 
+with some potential for heavier snow on the west side of the low. In 
+addition, the GFS solution would lead to a threat of strong winds, 
+especially along and near the WY-NE border on Sun.  Overall trends 
+the past few days have been for a quicker moving system with a 
+further northward track.  In the mtns, will see periods of snow Sat 
+night thru Sun but amounts look to be in the advisory category. 
+Finally, QG fields do show decent ascent as the system moves across 
+Sat night, so there still could be a brief period of rain showers 
+changing to snow across the plains, even if the system does take a 
+more nrn track.
+
+For the early part of next week, the flow aloft will be WNW with a 
+possible disturbance moving across on Mon. This feature would bring 
+another chc of snow to the mtns with dry conditions over the plains.
+For now, Tue looks dry with highs slightly above normal.
+
+&&
+
+.AVIATION /00Z TAFS through 00Z Friday/...
+Issued at 450 PM MST Wed Dec 30 2026
+
+VFR conditions to prevail through the TAF period. Winds will remain 
+light and variable at all three TAF sites for the next few hours 
+before settling into light drainage by around 03Z. 
+South/southwesterly winds are expected to persist into tomorrow 
+morning, becoming light and variable again around 20-21Z. BJC could 
+see some 8-12kt westerlies tomorrow between 19-23Z, but confidence 
+is low on this being a dominant direction throughout the afternoon. 
+Around 03Z tomorrow evening, winds should start to settle back into 
+a southerly direction and remain light. Cloud ceilings are expected 
+to be similar to what they were today, with a scattered to broken 
+deck above 20,000 ft and few to scattered clouds in the mid levels 
+(10,000-15,000 ft).
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...AGS
