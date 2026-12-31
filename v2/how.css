@@ -170,6 +170,7 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
 .h-ver { display: flex; align-items: end; gap: 6px; margin: 24px 0 14px; }
 .h-ver div { flex: 1 1 0; display: grid; gap: 4px; }
 .h-ver b { display: grid; place-items: center; height: 32px; border-radius: 4px; background: var(--soft); font-size: 15px; font-weight: 650; }
+.h-ver small i { font-style: normal; }
 .h-ver small { padding-top: 5px; border-top: 2px solid var(--line); text-align: center; font-size: 14px; color: var(--dim); white-space: nowrap; }
 
 /* cards of words */
@@ -282,7 +283,7 @@ main .band .small a, .h-vs a, .h-p a { color: var(--link); }
   .h-odds .lines { grid-template-columns: 1fr 1fr; }
   .h-units .u i { width: 23px; height: 23px; }
   .h-cols { gap: 2px; } .h-cols b { font-size: 14px; } .h-cols div:nth-child(even) small { display: none; } .h-cols small { font-size: 13.5px; }
-  .h-ver { gap: 4px; } .h-ver b { font-size: 14px; } .h-ver small { font-size: 13.5px; } .h-ver div:not(:has(b)) { display: none; }
+  .h-ver { gap: 4px; } .h-ver b { font-size: 14px; } .h-ver small { font-size: 13.5px; } .h-ver div:not(:has(b)) { display: none; } .h-ver small i { display: none; }
   .h-split i { padding: 10px 7px; font-size: 14px; } .h-split b { font-size: 22px; }
   .h-wipe b { font-size: 14px; } .h-wipe ol li { width: 18px; height: 18px; margin: -9px; font-size: 13.5px; }
   .h-tally button { width: 27px; height: 27px; }
