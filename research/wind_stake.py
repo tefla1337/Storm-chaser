@@ -7,6 +7,8 @@ Usage:
     wind_stake.py counts  WORK            how many boards, storms and hours, and the wind lines: opens no amount at the stake
     wind_stake.py trial   WORK            how often each word comes up on invented stakes, with and without a planted loss
     wind_stake.py read    WORK --reviewed the one read at Alta
+    wind_stake.py gaugecheck WORK         why the gauges were no good for this: how their hours go beside their snow pillows
+    wind_stake.py mended  WORK --reviewed the same words on Snowbird's snow pillow and the village observer (section 106, "What broke")
     wind_stake.py stakewind WORK          wind at the stake itself, last winter (WORK/cln, WORK/climo.csv): wind only
     wind_stake.py elsewhere WORK DATA PRIVATE --reviewed     Jackson and Colorado, descriptions (DATA: a research-data checkout; PRIVATE: the reports' folder). Prints totals and shares, never a day's amount.
 
@@ -97,8 +99,8 @@ def table(work, files):
                 seen.setdefault(dt.datetime.strptime(a, "%Y-%m-%d %H"), (arf.number(snow), arf.number(water)))
     hours = {s: hourly(work, s) for s in ("766", "628", "366")}
     with open(work / "village.json") as o:
-        num = lambda v: 0. if v[0].startswith("T") else np.nan if v[0] == "M" or v[0][-1:] in "AS" or v[1] != 18 else float(v[0])  # noqa: E731
-        village = {d: (num(p), num(s)) for d, p, s in json.load(o)["data"]}
+        num = lambda v: 0. if v[0].startswith("T") else np.nan if v[0] == "M" or v[0][-1:] in "AS" else float(v[0])  # noqa: E731
+        village = {d: (num(p), num(s)) for d, p, s in json.load(o)["data"] if p[1] == 18}      # the snow carries no hour before 2026: it is read with the water
     for y in WINTERS:
         t = dt.datetime(y, 11, 1, 4)
         while t < dt.datetime(y + 1, 4, 16, 4):
@@ -242,6 +244,14 @@ def mornings(b):
     return m
 
 
+def village_days(b):
+    """Two boards to a day, 4 pm to 4 pm, beside the village observer's 6 pm to 6 pm."""
+    at = {t: k for k, t in enumerate(b["start"])}
+    p, q = np.array([(k, at[t - 12 * H]) for t, k in at.items() if t.hour == 4 and t - 12 * H in at]).T
+    d = {k: b[k][p] + b[k][q] for k in ("snow", "water", "snowbird", "snowbird_pillow")} | {k: (b[k][p] + b[k][q]) / 2 for k in ("wind", "t0", "t400", "t2400")}
+    return d | {k: b[k][p] for k in ("vsnow", "vwater", "from", "start")}
+
+
 def missed(m, short, seed=SEED):
     """Share of mornings that came up short: calm, middle and windy third, and windy less calm with its 95% range."""
     lo, hi = np.quantile(m["wind"], (1 / 3, 2 / 3))
@@ -289,10 +299,7 @@ def read(work):
         i = pick(b, r) & ~np.isnan(b[r + "_pillow"])
         say(f"the stake's water over {r}'s pillow", apart(b["water"][i], b[r + "_pillow"][i], *sets(b, r, i)))
     print(f"\n## Against the village observer, 24 hours (his to 6 pm, the stake's to 4 pm)\n{HEAD}")
-    at = {t: k for k, t in enumerate(b["start"])}
-    p = np.array([(k, at[t - 12 * H]) for t, k in at.items() if t.hour == 4 and t - 12 * H in at]).T
-    d = {k: b[k][p[0]] + b[k][p[1]] for k in ("snow", "water")} | {k: (b[k][p[0]] + b[k][p[1]]) / 2 for k in ("wind", "t0", "t400")}
-    d |= {k: b[k][p[0]] for k in ("vsnow", "vwater", "from", "start")}
+    d = village_days(b)
     for name, a, v, least in (("water", "water", "vwater", 2 * ENOUGH), ("snow", "snow", "vsnow", 4)):
         i = (d[a] + d[v] >= least) & (d["t0"] <= 0) & (flow(d["from"]) != "")
         say(f"{name}, stake over village", apart(d[a][i], d[v][i], *sets(d, None, i)))
@@ -317,6 +324,71 @@ def read(work):
             print(f"| ... word: **{more}**; lines {x['lines'][0]:.0f} and {x['lines'][1]:.0f} mph | | | | |")
     s = m["snow"] < HALF * m["said"]
     print(f"\nOf the {s.sum()} short mornings, the stake's own water was under half the gauges' on {(m['water'][s] < .5 * .5 * (m['snowbird'] + m['north'])[s]).sum()}; mild on {(m['t400'][s] >= MILD).sum()}, of all {len(s)} mornings {(m['t400'] >= MILD).sum()} mild.")
+
+
+# ---------- the mended read ----------
+def gaugecheck(work):
+    """Why the gauges can't be asked about 12 hours: beside a snow pillow at the same spot, and beside the stake."""
+    print("| Gauge | Jump into and out of midnight PST, on average | Gauge and its own snow pillow over the same 12 hours move at |\n|---|---|---|")
+    for f in sorted({p.name.split("_")[0] for p in (work / "snotel").glob("*_*.csv")}):
+        h, jump, both = hourly(work, f), ([], []), []
+        for t, x in h.items():
+            y = h.get(t + H, (np.nan,) * 2)
+            if t.hour in (0, 1) and y[0] - x[0] == y[0] - x[0]:
+                jump[t.hour].append(y[0] - x[0])
+            if t.hour in (4, 16):
+                both.append([gain(h, t, t + 12 * H, k) for k in (0, 1)])
+        both = np.array(both)
+        both = both[~np.isnan(both).any(1)]
+        print(f"| {f} | {np.mean(jump[0]):+.2f}, {np.mean(jump[1]):+.2f}\" | {np.corrcoef(both.T)[0, 1]:.2f} |")
+    b = load(work)
+    for name, d, refs in (("12 hours", b, ("snowbird", "north", "snowbird_pillow", "north_pillow")), ("24 hours", village_days(b), ("snowbird", "snowbird_pillow", "vwater"))):
+        print(f"The stake's water over {name} moves with " + ", ".join(f"{k} at {np.corrcoef(d['water'][i], d[k][i])[0, 1]:.2f}" for k in refs for i in [~np.isnan(d["water"] + d[k])]))
+
+
+def mended(work):
+    b = load(work)
+    d = village_days(b)
+    refs, found, halves, water = (("Snowbird's snow pillow, 12 hours", b, "snowbird_pillow"), ("the village observer, 24 hours", d, "vwater")), [], [], []
+    print(f"# The same words on references that work\n\n## Inches at the stake for the inches that water makes\n{HEAD}")
+    for name, x, k in refs:
+        odd = np.array([arf.winter(t) % 2 == 1 for t in x["start"]])
+        found.append(headline(x, k))
+        halves.append((headline(x, k, ~odd)["change"], headline(x, k, odd)["change"]))
+        say(f"by {name}", found[-1])
+        print(f"| ... even winters {100 * halves[-1][0]:+.0f}%, odd {100 * halves[-1][1]:+.0f}% | | | | |")
+    print(f"\nWord: **{word(found, halves)}**\n\n## Taken apart\n{HEAD}")
+    for name, x, k in refs:
+        i = pick(x, k)
+        water.append(apart(x["water"][i], x[k][i], *sets(x, k, i)))
+        say(f"water: the stake over {name}", water[-1])
+    i = pick(b, "snowbird_pillow") & (b["water"] >= .1)
+    own = apart(b["snow"][i], (b["water"] * ratio(b) * heavier(b["water"]))[i], *sets(b, None, i))
+    say("the stake's snow for its own water", own)
+    j = pick(d, "vwater") & (d["vwater"] >= .1) & ~np.isnan(d["vsnow"])
+    say("the village's snow for its own water", apart(d["vsnow"][j], (d["vwater"] * ratio(d) * heavier(d["vwater"]))[j], *sets(d, None, j)))
+    j = pick(d, "vwater") & (d["snowbird_pillow"] == d["snowbird_pillow"])
+    drift = apart(d["snowbird_pillow"][j], d["vwater"][j], *sets(d, None, j))
+    say("how far the two references drift apart (pillow over village)", drift)
+    print(f"\nCause: **{cause(water, own, drift)}**\n\n## The strongest wind, and by direction\n{HEAD}")
+    for name, x, k in refs:
+        i, f = pick(x, k), flow(x["from"])
+        lines = (np.quantile(x["wind"][i], 1 / 3), np.quantile(x["wind"][i], .9))
+        say(f"water, windiest tenth: the stake over {name}", apart(x["water"][i], x[k][i], *sets(x, k, i), lines=lines))
+        for w in FLOWS:
+            say(f"water, {w}: the stake over {name}", apart(x["water"][i & (f == w)], x[k][i & (f == w)], *sets(x, k, i & (f == w))))
+    live = np.clip(am.UTAH[0] + am.UTAH[1] * (b["t400"] + 273.15) + am.UTAH[2] * (b["t2400"] + 273.15) + am.UTAH[3] * b["wind"] / MPH + am.UTAH[4] * CALM_WIND[1], 2, 35) * ar.bend("CLN", b["t400"])
+    i = pick(b, "snowbird_pillow") & (b["water"] >= .1)
+    say("the stake's snow for its own water, with the ridge wind let into the ratio as our chart does", apart(b["snow"][i], (b["water"] * live * heavier(b["water"]))[i], *sets(b, None, i)))
+    m = (d["vwater"] >= BIG_MORNING - 1e-9) & (d["snowbird_pillow"] >= BIG_MORNING - 1e-9) & (d["t0"] <= 0)
+    m = {k: v[m] for k, v in d.items()}
+    even = .5 * (m["vwater"] + m["snowbird_pillow"])
+    said = even * ratio(m) * heavier(even)
+    said *= m["snow"].sum() / said.sum()
+    print(f"\n## Days when both had {BIG_MORNING}\"+ of water\n| | Calm | Middle | Windy | Windy less calm (95%) |\n|---|---|---|---|---|")
+    for name, short in ((f"stake's snow under {HALF:.0%} of what the water makes", m["snow"] < HALF * said), (f"stake's water under {HALF:.0%} of theirs", m["water"] < HALF * even * m["water"].sum() / even.sum()), (f"stake's water over {1 / HALF:.0f} times theirs", m["water"] > even / HALF * m["water"].sum() / even.sum()), (f"stake {NOTHING:.0f}\" or less", m["snow"] <= NOTHING)):
+        x = missed(m, short)
+        print(f"| {name} | " + " | ".join(f"{c} of {n} ({100 * v:.0f}%)" for c, n, v in zip(x["came"], x["n"], x["share"])) + f" | {100 * x['apart']:+.0f} points ({100 * x['range'][0]:+.0f} to {100 * x['range'][1]:+.0f}) |")
 
 
 # ---------- before the read ----------
@@ -455,10 +527,10 @@ def elsewhere(work, data, private):
 
 def main():
     a, work = sys.argv[1:], pathlib.Path(sys.argv[2])
-    if a[0] in ("read", "elsewhere") and "--reviewed" not in a:
+    if a[0] in ("read", "mended", "elsewhere") and "--reviewed" not in a:
         sys.exit("only after the rules are reviewed (section 106): add --reviewed")
     a = [x for x in a if x != "--reviewed"]
-    {"pull": pull, "counts": counts, "trial": trial, "read": read, "stakewind": stakewind}.get(a[0], lambda w: table(w, a[2:]) if a[0] == "table" else elsewhere(w, pathlib.Path(a[2]), pathlib.Path(a[3])))(work)
+    {"pull": pull, "counts": counts, "trial": trial, "read": read, "gaugecheck": gaugecheck, "mended": mended, "stakewind": stakewind}.get(a[0], lambda w: table(w, a[2:]) if a[0] == "table" else elsewhere(w, pathlib.Path(a[2]), pathlib.Path(a[3])))(work)
 
 
 if __name__ == "__main__":
