@@ -1,0 +1,12 @@
+{
+ "about": "Read by terrain_watch.py. `starts`: where to begin in an area that just opened, by day or `any`, from the lap order. `snow_before`: Alta's season total before the watch began: 173 inches at 4 pm on Dec 31 2026, 9 of them that day, and 0 on the reports of Dec 29, 30 and 31 (live/reported.csv).",
+ "snow_before": {
+  "Alta": [
+   [
+    "2026-12-29T06:00:00-07:00",
+    164.0
+   ]
+  ]
+ },
+ "starts": {}
+}
