@@ -6304,3 +6304,44 @@ Rehearsed on GraphCast, already read: on early 2024 alone the way of picking a w
 **The pick (Dec 30, early 2024 only, before the scored run): w = 0.1.** Squared miss: 0.995 at w = 0, **0.984 at 0.1**, 0.993 at 0.2, 1.023 at 0.3, 1.073 at 0.4, 1.795 at 1 (the Canadian alone).
 **Order of work.** (1) These rules and the code, reviewed. (2) The pull, counts only. (3) The pick of w, written here. (4) One scoring run, one reading in `research/backtest.md`, reviewed.
 **Done Dec 30: Dud** at All and at Our mountains; the older Canadian is closed for water 3 to 5 days out at these gauges, and by this fall's row today's is too, until it has two winters (`research/backtest.md`, "Does the Canadian model bring mountain water closer").
+
+## 106. Does wind make Alta's snow stake read low for the water that fell? (rules fixed Dec 31 2026, before any stake amount was sorted by wind this way)
+**Why (Aybars, Dec 31):** "wind can/might be a factor in measurements, especially on the snow stake, but maybe not elsewhere … something you'll likely want to at least consider or think about for windy systems". So that a forecast isn't graded a bust when the measurement was off, and so that wind isn't used as an excuse when it wasn't.
+**Gate:** whether the check after a storm may name wind as a cause of a low report, and how strongly. Nothing here changes a forecast, a logged report or a grade.
+
+**Known before the rules were fixed.** Section 24: new weights for the two winds in Utah's ratio did not help at Alta (the ratio only; whether the stake loses snow *and* water together was never asked). Section 78: strong-wind storms brought 1.09 and 0.84 of what light-wind ones did for each inch we said, not shown. The stake collects more water than Snowbird's gauge every winter. Gauges miss some snow in wind: said here often, never measured. The morning that raised it (Dec 31 2026) is one case and is in none of this.
+Opened while these rules were written: how many boards have a gauge, and wind alone. Last winter (57 snowy days, every 2nd hour), the wind sensor at the stake read a middle of 1 mph and never reached 10 (highest 8), with Mt Baldy at a middle of 17.
+
+**What is compared.** Collins's 12-hour boards (cleared 4 am and 4 pm MST; snow, and water from a core of the same board; University of Utah, as section 24), Nov 1 to Apr 15, 2004-05 to 2023-24. Dry ones count too when a gauge says it snowed.
+- **Two references, always read apart:** Snowbird's SNOTEL gauge (766, 2 km southwest), and Mill-D North (628) with Brighton (366), averaged, one canyon north. Hourly, their clock turned from PST to MST. All three sit in sheltered clearings, but may lose snow to wind too, which would hide a loss at the stake; the gauges' own snow pillows are printed beside them.
+- **Wind:** Salt Lake City's balloon 400 m above the stake (the height of Mt Baldy), average of the two near the board's ends. It is wind on the ridge. The stake has its own wind only since last winter, so this asks what a windy *storm* does to the stake.
+- **A board counts** against a reference when the stake's water and the reference's add up to 0.2" or more (both, so neither side picks the boards), and it is 0 C or colder at the stake.
+- **Calm and windy:** the lowest and highest third of the ridge wind among the boards that count (about under 20 and 27+ mph).
+- **Like with like:** windy is set against calm inside six kinds of board (wind from the south 135 to 225 degrees, west to 290, north to 45; each colder or milder than -10 C at ridge height), then averaged by how much water each has. East wind is left out.
+
+**The number.** Inches at the stake over the inches the reference's water makes at that temperature: Utah's formula with the bend of section 24, its two winds held at their averages so that wind can't hide in the ratio, and 8% less an inch for each doubling of water. How much it changes from calm to windy; 95% range, whole storms redrawn 2,000 times.
+
+**Reading 1.**
+- **Reads low in wind:** 10% lower or more against *both* references, both ranges below 0, and lower in the even and the odd winters against both. **Reads high in wind:** the mirror.
+- **Too small to matter:** both ranges within 10% either way.
+- **Not shown:** anything else. Then say how big a loss could still hide.
+
+**Reading 2, mornings that came up short.** Of mornings when both references had 0.30"+ in 24 hours: how often the stake had under half of what their water makes (scaled to be right over all such mornings). **Commoner** or **rarer** on windy mornings: 10 points or more, range clear of 0.
+
+**Taken apart (no word; it says what kind of loss).** The stake's water over the gauges', and its snow over its own water. Less snow for the same water is real: wind breaks crystals and packs them, and it skis that way. Less of both is either snow blown off the board or snow that never fell there, and **this can't tell those two apart.** So a loss may be called "the measurement" only if water is what is missing, and Snowbird's gauge over the north pair, two sheltered gauges with nothing in common but the storm, does *not* drift as far with wind. If they do, the difference may be terrain.
+**Beside it (no word):** by wind direction and temperature; the windiest tenth; the gauges against their pillows; the village weather observer (8,710 ft, a second person measuring snow by hand, 24 hours to 6 pm).
+**Wind at the stake itself:** last winter's hours only. New dry snow starts to blow at about 17 mph (7.5 m/s; Shulski and Seeley 2004, citing Li and Pomeroy 1997). If the plot stays under 10 in storms, snow is not blown off the board there, whatever the ridge does; what is left is snow that swirls past the plot before it lands.
+
+**Elsewhere (descriptions, no word).** *Jackson:* Rendezvous Bowl and Raymer over the sheltered mid-mountain plot, by the wind on top of the tram, 2020-21 to 2025-26, storm days held from section 55. No water is measured there, so a change could be the storm as easily as the plot. *Colorado:* Winter Park, Copper and A-Basin reports over the nearest gauge's water, by the wind on top, December to March of the same winters. The gauges are up to 10 km off and may lose snow in wind themselves. Four kinds of day only (wind from the northern or southern half, colder or milder than the middle). Totals only; the reports are private. Steamboat's summit stake has no past record.
+
+**Rehearsed on invented stakes** (real wind and temperature, invented amounts, 60 tries each): with nothing planted, "Not shown" 60 of 60. A 10% loss is called 20 times, 20% 56, 30% 60, each found at its size to within a point or two. Reading 2 is blunt: it catches a 30% loss 26 times in 60.
+
+**What follows.**
+- *Reads low, and water is what is missing:* put to Aybars: the check after a storm says "windy: the stake tends to read about X% low" with the gauge beside it. Report and grade stay as they are.
+- *Reads low, and it is the ratio:* the check may say the snow was wind-packed; that is a real miss of ours.
+- *Too small to matter or Not shown:* the check may not blame wind at Alta because it was windy. It may only for a morning with its own evidence: the gauges had the water and the stake didn't.
+- *Reads high:* put to Aybars as it is.
+
+**Weak spots.** One stake. A balloon 35 km off, twice a day. More wind also means more lift, so windy storms favor some spots over others for real; three wind directions take out only part of it. Gauges read to 0.1". A gauge that also loses in wind hides a loss at the stake.
+**Code:** `research/wind_stake.py`; tests on invented boards: `pipeline/test_wind_stake.py`.
+**Order of work.** (1) These rules and the code, reviewed. (2) One read at Alta, then the descriptions. (3) One reading in `research/backtest.md`, reviewed.
