@@ -885,8 +885,19 @@ class Check:
         if y <= PRACTICE_END and "\n## Afternoon update" not in (self.brief(y) or ""):
             self.miss(f"yesterday's brief ({y}) has no afternoon update")
 
+    def reasons(self):
+        """SCAN.md, "Why a number of ours moved": a number that moved far enough has its `move` row (lookbacks.py, moves())."""
+        import considering as cs
+        import lookbacks as lb
+        log = self.main / "live" / "lookbacks.csv"
+        if self.day < lb.MOVES_FROM or not log.exists():
+            return
+        rows = [r for r in bs.read_forecasts(self.main) if (r["issued"].strip(), sf.slot(r)) <= (self.day, self.slot)]
+        for x in lb.moves(rows, [c for c in cs.table(self.main / "live/decisions.csv") if c["issued"] <= self.day], lb.reports(self.main), [r for r in lb.read(log) if r["when"][:10] <= self.day], self.day):
+            self.miss(f'{x}. It moved and no reason is saved: a `move` row in live/lookbacks.csv (its header, "MOVE ROWS"; "not known" is an answer)')
+
     def run(self):
-        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines, self.morning_reads,
+        for f in (self.layout, self.opening, self.method, self.amounts, self.decisions, self.times, self.graded_early, self.single_morning, self.timing, self.reasons, self.nws, self.three_way, self.owed, self.rest, self.windows, self.dropped, self.open_calls, self.go_lines, self.colorado_lines, self.morning_reads,
                   self.weekdays, self.deepest, self.ours, self.tracks, self.files):
             try:
                 f()
@@ -1481,7 +1492,7 @@ class Short(Updates):
     def run(self):
         steps = [self.look, self.saved, self.too_late, self.method, self.times]
         if self.new and not self.new.get("quiet"):
-            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks, self.story_days, self.who_said]
+            steps += [self.opening, self.amounts, self.decisions, self.single_morning, self.timing, self.reasons, self.windows, self.open_calls, self.go_lines, self.weekdays, self.ours, self.tracks, self.story_days, self.who_said]
         elif self.slot >= "pm+16":                    # Colorado's rating for tomorrow is out: a GO that still says it isn't
             steps.append(self.go_lines)
         for f in steps:

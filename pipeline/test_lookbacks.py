@@ -53,4 +53,26 @@ again = [{**named, "when": f"2027-01-03 {h}", "writer": w, "turns_if": f"{n} inc
 check("turns on: 3 inches" in at("2027-01-03 13:30", again[:4])[0] and "2 of 3" in at("2027-01-03 13:30", again[:4])[0] and "no second look" in at("2027-01-03 14:10", again)[0], "the last opinion's test counts, his own asks aren't counted, and after three the sentence alone")
 sample = pathlib.Path(__file__).resolve().parent / "fixtures/day/live/lookbacks.csv"
 check(lb.read(sample) == [] and sample.read_text().splitlines()[-1] == lb.COLUMNS, "the file's header reads")
+# a number that moved with no reason saved
+def f(issued, site, a, b, ml, water, start=None):
+    before = lambda x: f"{lb.dt.date.fromisoformat(x) - lb.dt.timedelta(1)}"          # noqa: E731
+    return {"issued": issued, "site": site, "source": "system", "snow_from": a, "snow_to": b, "snow_ml": str(ml), "water_ml": str(water), "start": start or before(a), "end": before(b)}
+
+
+A, B = ("2027-01-10", "CABTP", "2027-01-12", "2027-01-13"), ("2027-01-11", "CABTP", "2027-01-12", "2027-01-13")
+saved = lambda way, where="Winter Park", b="2027-01-13": {**row("before", where, "2027-01-12", b, way=way), "kind": "move"}          # noqa: E731
+owes = lambda rows, looks=(), calls=(), got=None, today="2027-01-11": lb.moves(rows, list(calls), got or {}, list(looks), today)          # noqa: E731
+check(owes([f(*A, 10, 0.8), f(*B, 7, 0.6)])[0].startswith("Winter Park, reports 2027-01-12 to 2027-01-13: 10 to 7. By our own rows, water 0.8\" to 0.6\" is -2.4\" of it, and snow to water 12 to 12 is -0.6\""), "a number that moved with no reason is named, with its water and its ratio")
+check(owes([f(*A, 10, 0.8), f(*B, 9, 0.7)]) == owes([f(*A, 20, 1.6), f(*B, 17, 1.4)]) == [] and len(owes([f(*A, 10, 1), f(*B, 9, 1), f(*B, 8, 1)])) == 1, "an inch owes none, nor 3 inches of 20; small steps add up")
+check(owes([f(*A, 10, 0.8), f(*B, 7, 0.6)], [saved("10 to 7")]) == [] and "7 to 4" in owes([f(*A, 10, 0.8), f(*B, 7, 0.6), f(*B, 4, 0.4)], [saved("10 to 7")])[0], "its reason saved, none is owed until it moves on from there")
+check(len(owes([f(*A, 10, 0.8), f(*B, 7, 0.6)], [saved("10 to 7", "Copper")])) == 1 and owes([f("2027-01-08", *A[1:], 14, 1), f(*B, 10, 0.8)]) == [], "another place's reason doesn't count, and a number from over 3 days out starts nothing")
+check(owes([f(*A, 10, 0.8), f("2027-01-11", "CABTP", "2027-01-12", "2027-01-14", 15, 1.2)]) == [] and len(owes([f(*A, 10, 0.8), f(*B, 7, 0.6), f("2027-01-11", "CABTP", "2027-01-14", "2027-01-15", 7, 0.6)])) == 1, "a storm that grew starts again; one whose mornings only touch is another")
+call = {"kind": "call", "region": "Utah", "call": "GO", "tier": "2", "ski_from": "2027-01-14", "ski_to": "2027-01-16"}
+alta = [f("2027-01-10", "CLN", "2027-01-12", "2027-01-13", 20, 2), f("2027-01-11", "CLN", "2027-01-12", "2027-01-13", 18, 2)]
+check(len(owes(alta, calls=[call])) == 1 and owes(alta) == owes(alta, calls=[call, {**call, "call": "SKIP"}]) == owes(alta, calls=[{**call, "ski_from": "2027-01-15"}]) == [], "2 inches is enough for a trip's storm or the one right before it, while the trip is on")
+rest = [f(*A, 10, 0.8), f("2027-01-12", "CABTP", "2027-01-13", "2027-01-13", 2, 0.2)]
+check("10 to 6 (4\" of that already reported, 0\" before)" in owes(rest, got={("CABTP", "2027-01-12"): 4.0}, today="2027-01-12")[0] and owes(rest, got={("CABTP", "2027-01-12"): 8.0}, today="2027-01-12") == [], "a falling storm counts what is reported and what is left")
+check(owes(rest, today="2027-01-12") == owes(rest, got={("CABTP", "2027-01-12"): 4.0}, today="2027-01-13") == [], "a report that is missing says nothing, and on the last report morning it is past saving")
+check("Water isn't comparable" in owes([f(*A, 10, 0.8, start="2027-01-12"), f(*B, 7, 0.6)])[0], "water for other days than the snow is never split")
+
 print("lookbacks: all passed")

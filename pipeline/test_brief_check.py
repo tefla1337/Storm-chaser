@@ -1375,6 +1375,21 @@ def call_row(region="Utah", site="CLN", call="WATCH", a="2026-12-31", b="2027-01
     return f"call,2026-12-25,10:30,{region},{site},,{a},{b},,{call},low,{tier},{M},m/scan,,,,\n"
 
 
+def test_a_number_that_moved_says_why():
+    rows = "".join(f"{d},CABTP,2027-01-11,2027-01-12,{ml},system,,{ml - 2},{ml + 3},2027-01-12,2027-01-13,{M},m/{x}\n" for d, ml, x in (("2027-01-10", 10, "scan"), ("2027-01-11", 7, "morning@09:50"), ("2027-01-11", 2, "afternoon")))
+
+    def owed(looks):
+        with tempfile.TemporaryDirectory() as t:
+            p = pathlib.Path(t) / "live"
+            p.mkdir()
+            for name, text in {"states.md": "", "overview.md": "", "forecasts.csv": FHEAD + rows, "decisions.csv": DHEAD, "reported.csv": "morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window\n", "lookbacks.csv": lb.COLUMNS + "\n" + looks}.items():
+                (p / name).write_text(text, encoding="utf-8")
+            c = bc.Updates(t, "2027-01-11", "mid", now=mt("2027-01-11", "10:00"))
+            c.reasons()
+            return c.out
+    assert len(owed("")) == 1 and owed("")[0].startswith("MISS: Winter Park, reports 2027-01-12 to 2027-01-13: 10 to 7") and "no reason is saved" in owed("")[0]
+    assert owed("before,move,2027-01-11 09:50,Winter Park,2027-01-12,2027-01-13,not known,10 to 7,,,,,,,m/morning\n") == []
+
 def test_near_trip_window_needs_a_call():
     for pm in (False, True):
         out = near(NEW_YEAR, pm=pm)
