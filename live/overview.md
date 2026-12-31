@@ -76,3 +76,6 @@ The American is the one that moved. It lost 27" for the same days in two runs, a
 For the weekend go by my number, 17" by Sunday at Alta. The chart's European runs higher than Utah's own, and the American has just shown how far it can swing.
 
 One later stretch to watch at Alta is around Tuesday, January 12. About a third of the members have a foot and a half or more around it, twice the usual rate but still the less likely outcome. The single European run has about 40" from the 12th to the 14th. I don't believe that part, since its own members average half as much.
+
+## Latest look (2026-12-31, 12:16 pm)
+Nothing moved. The 12z European and American runs keep Alta's weekend storm about the same, and the European more than halves the big one it had there for January 12 to 14.
