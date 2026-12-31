@@ -6,7 +6,7 @@ Usage:
                                    morning has come and it has none), any miss that has now come in three storms, and each TEST a second opinion named that he still has to decide on
     lookbacks.py --tests           for a short update: only a TEST that can be read by now and is needed before the next main update that writes to him, or "No test to read."
 
-A trip (kind trip) is due the morning after its last ski day. A storm is one kind and place, and mornings that share a day or touch. One system over two or three places counts once toward the three, and so does one
+A trip (kind trip) is due the morning after its last ski day. A storm is one kind and place, and mornings that share a day or touch (kind move, why a number of ours moved: that share a day). One system over two or three places counts once toward the three, and so does one
 told both as a storm and as a trip.
 """
 import csv
@@ -43,7 +43,7 @@ def storms(rows):
             same = [s for s in at if (s[0][-1]["snow_from"], s[0][-1]["snow_to"]) == (r["snow_from"], r["snow_to"])]
             if same:
                 same[-1][1] = r
-        elif same := [s for s in at if meet(s[0][-1], r)]:
+        elif same := [s for s in at if meet(s[0][-1], r, r["kind"] != "move")]:      # a move is one storm's number: the next storm's mornings may touch it
             same[-1][0].append(r)
         else:
             out.append([[r], None])

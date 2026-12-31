@@ -14,6 +14,7 @@ without new evidence, and name the line you're challenging when you do.
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
 ## 2026-12-31
+- Keep how we got to a number, not only the number ("it's not just the number but how we got there"), to look back on when we audit: the reason is saved when it moves and checked after the storm, wind at the stake included. No call or grade changes. → `live/lookbacks.csv`, "MOVE ROWS", PR 477 (Aybars, Dec 31 2026)
 - The New Year's trip to Alta/Snowbird is set, January 1 to 5, whatever Friday's report says ("the rethinking stage is over now"). Updates stop saying what would turn it and tell what helps on the trip: which day where, roads, parking, openings, timing. A forecast that drops is still said plainly, with by how much; a real safety problem or road closure is still raised; numbers and grading stay. → `live/utah-2026-12-31.md`, "THE TRIP IS SET" (Aybars, Dec 31 2026)
 
 ## 2026-12-30
