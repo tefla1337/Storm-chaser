@@ -6878,3 +6878,43 @@ Said and fell are sums over the 37 days. Read over 7 by 7 pixels the answer is t
 **Limits.** One early season. Utah's day 1 total is known only within 2" or more on 22 of its 35 mornings, where its two lines lie together (its middle is used); 8, 5 and 4 mornings had none, Nov 18's 19" among them on day 1. Factors use weeks after as well as before. Rain is in the gauges, not in the maps. The European-fed maps weren't read. Colorado isn't on the 3 km map.
 **What follows, by the rules:** closed; no spring grade is owed.
 Code: `research/westwrf.py`. The numbers read off: the project's files, `westwrf/read/`.
+
+## Does wind make Alta's snow stake read low? (PLAN §106; Dec 31 2026)
+
+**For Aybars: no sign of it at Alta. No loss of water was found on the stake in windy storms; the snow is denser.** For the same water and temperature, the windiest third of storms leaves about a fifth fewer inches than the calmest third. It does the same at the village, where another person measures by hand, so it looks like the snow and not the stake. The ratio on our 15-day chart already holds most of it.
+**What looks unreliable is the automatic gauges we would check the stake against.** Snow sticks in them and drops through later. For a storm just past, use the snow pillow at the same site, not the gauge.
+**What changes: nothing in a forecast, a report or a grade.** The check after a storm gets one line (`live/lookbacks.csv`, "MOVE ROWS"): at Alta fewer inches from the same water is denser snow, a real miss; the stake is to blame only when its inches are short of other stakes' over the same hours, or its water is short of a snow pillow's or a second observer's.
+
+**The wind at the stake itself.** On 57 snowy days last winter (every 2nd hour, 664 readings) it was 1 mph in the middle and never reached 10, even in the 72 hours when Mt Baldy blew 30+. Dry snow starts to blow around that speed at the very least. So snow isn't being swept off that board. Before last winter the sensor has no wind on file.
+
+**The first read failed, and why.** By rules and code fixed and reviewed first (PR 478), the stake "Reads high in wind": 36% (15 to 61) and 50% (31 to 74) more inches than the gauges' water makes, windy against calm. That is the gauges, not the stake: over the same 12 hours Snowbird's gauge moves with the stake at only 0.40, its own snow pillow at 0.79 (§106, "What broke"). It should have been checked before the read.
+
+**The second look: same words, on references that work** (Collins's 12-hour boards, 2004-05 to 2023-24; wind at ridge height from the balloon, calm under 21 mph, windy 29+; compared inside the same wind direction and temperature; 95%, whole storms redrawn). The references were picked after the first read had shown them, so this describes; it isn't a fresh test. Word: **Not shown.**
+
+| Windy over calm | Against Snowbird's snow pillow | Against the village observer |
+|---|---|---|
+| Inches, for the inches that water makes | -4% (-12 to +6) | -19% (-26 to -12) |
+| **Water** | +18% (+9 to +30); -9 to +18 by which boards count | **-3% (-10 to +4)** |
+| Water, windiest tenth (37+ mph) | +22% (+7 to +38) | -4% (-13 to +6) |
+
+| Windy over calm | |
+|---|---|
+| **The stake's inches for its own water** | **-18% (-21 to -14)** |
+| The village's inches for its own water | -17% (-23 to -11) |
+| The stake's, with the ridge wind let into the ratio as our chart does | -4% (-8 to 0) |
+
+- **The village is the better witness** (24-hour water at 0.91 with the stake). By it a loss of over a tenth of the water is unlikely in the windiest third, and over about an eighth in the windiest tenth. The reviewer's other cuts (wind lines, amounts, whole storms, no grouping) all came within -7 and +6%. The pillow can't say: its answer runs from -9% (-15 to -3) to +18% by which boards count, and -1% over 24 hours.
+- **"Denser" is shown, not why.** The fifth holds however the amount of water is counted (-13 to -30% in the reviewer's tries) and nearly goes with Utah's two wind terms in the ratio (-1%). Wind breaking and packing the crystals is the usual reason; it wasn't tested.
+- **The gauges, once mended, agree.** On their midnight values, corrected by their keepers, the reviewer's own read gives "Not shown" and no loss of water (24 hours, 0.88 with the stake). It too came after the result.
+- **Now and then it does come up short.** On days when the pillow and the village both had 0.30"+ of water, the stake had under half the snow that makes on 17 of 204 windy days and 5 of 204 calm ones. Its own water was under half of theirs on 9 and 2. Six points apart (2 to 10) is under the ten the rules asked. Whether the snow blew past or fell elsewhere can't be told.
+- **The hour of the report** isn't a windy-day problem: Alta's reports (2020-21 to 2023-24) add up to 0.98 of the boards to 4 am on windy mornings and 0.87 on calm ones. On 9 of those 182 mornings the report said 0 or 1" with 3"+ on the boards, 7 of them calm. So a report can miss snow the boards had, for some other reason.
+
+**Elsewhere (descriptions; nothing there tells the measurement from the storm).** Windy over calm:
+- *Jackson* (storm days, 2020-21 to 2025-26, wind on top of the tram): Rendezvous Bowl over the sheltered mid-mountain plot -10% (-19 to -1); Raymer, nearly as high, 0% (-10 to +11). With the plots' day ending at 5 am instead of 11, which isn't settled, the Bowl's is -4% (-15 to +8), so nothing is shown against mid-mountain. Against Raymer the Bowl is lower either way (-11%, -19 to -2): the wind may move a little snow between those two.
+- *Colorado:* reports over the nearest gauge's water: Winter Park -32% (-47 to -14), Copper -10% (-29 to +17), A-Basin -11% (-29 to +13). Those are the same kind of raw gauges, up to 10 km off, and denser snow alone would give about what Alta shows, so nothing is concluded.
+- *Steamboat's summit stake* has no past record to test.
+
+**The morning that raised it (Dec 31 2026).** Alta's 9 am report said 0"; the Collins station showed 2" on 0.26" of water in the 12 hours to about 9:20, and Mt Baldy gusted to 56 while the sensor at the stake averaged 3 to 6 mph (read by another thread that morning, not checked here). The two cover different hours, since a report's day closes early in the morning, so they needn't disagree. Wind at the stake is an unlikely reason either way.
+
+**Limits.** One stake. A stake that gets more snow in windy storms can hide a loss: a 20% loss with 20% more snow isn't seen. The village plot could lose snow to wind too, and Utah checked the stake's older record against it. The balloon is 35 km away. Boards end in spring 2024.
+**Closed for Alta** unless a storm brings its own evidence. Code: `research/wind_stake.py`; data and the report-hour script: project files, `wind-stake/`.
