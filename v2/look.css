@@ -812,6 +812,7 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .marks .w-pin span { padding: 7px 10px; border-radius: 4px; background: color-mix(in srgb, var(--bg) 90%, transparent); }
 .summit .marks .w-pin:hover span { background: var(--ink); color: var(--bg); }
 .summit :is(.marks .w-pin, .laps button):focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.summit .cap .heard { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .summit .laps h2 { margin: 20px 0 0; font-size: 25px; line-height: 1.15; }
 .summit .laps p { margin: 8px 0 0; color: var(--dim); font-size: 17px; line-height: 1.4; }
 .summit .laps ol { list-style: none; margin: 14px 0 0; padding: 0; }
@@ -828,8 +829,11 @@ header .bar { height: 54px; padding-inline: max(28px, calc((100vw - var(--w)) / 
 .summit .laps .more { font-size: 15.5px; }
 .summit .laps .all { all: unset; box-sizing: border-box; cursor: pointer; min-height: 44px; margin-top: 12px; padding: 0 16px; border-radius: 5px; background: var(--ink); color: var(--bg); font: 650 16px/44px var(--face); }
 @media (prefers-reduced-motion: reduce) { .summit .view, .summit .lit, .summit .shade, .summit .marks > *, .summit .marks .w-pin { transition: none; } }
-/* the buttons for its other sides stay, as words, so the list has the room. On a laptop they are words all the time: the new button took the room their pictures had, and the player must stay on the screen */
-@media (min-width: 1001px) and (max-height: 950px) { .summit .cap .turns { margin-top: 10px; } .summit .cap .turns img { display: none; } .summit .cap .turns button { flex: 0 1 auto; } .summit .cap .turns span { padding: 7px 10px; } }
+/* the buttons for its other sides stay, as words, so the list has the room. On most screens they are words all the time: the new button took the room their pictures had, and the player must stay on the screen */
+@media (min-width: 1001px) and (max-height: 950px) { .summit .sees { margin-top: 10px; } .summit .cap .much { margin-top: 12px; } .summit .cap .say { margin-top: 10px; } }
+/* the giant number's box is taller than its figures and reaches over the buttons above it */
+.summit .much b { pointer-events: none; }
+@media (min-width: 1001px) and (max-height: 1150px) { .summit .cap .turns { margin-top: 10px; } .summit .cap .turns img { display: none; } .summit .cap .turns button { flex: 0 1 auto; } .summit .cap .turns span { padding: 7px 10px; } }
 @media (min-width: 1001px), (orientation: landscape) and (min-width: 701px) { .summit.where .turns img { display: none; } .summit.where .turns button { flex: 0 1 auto; } .summit.where .turns span { padding: 7px 10px; } }
 /* a phone keeps the whole mountain: numbers on the picture, names in the list under it */
 @media (max-width: 1000px) and (orientation: portrait), (max-width: 700px) and (min-height: 501px) {

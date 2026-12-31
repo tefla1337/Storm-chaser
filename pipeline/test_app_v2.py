@@ -174,25 +174,25 @@ def test_every_lap_can_be_drawn_and_found():
 
 
 def test_the_laps_for_a_day():
-    """where.js: open runs only, the plan's order, well-known first in a step, one for each lift in a step, three at most, and never a lap no picture shows, but for one line of words. And the plan's words, short."""
+    """where.js: open runs only, the plan's order, well-known first in a step, one for each lift in a step, a part of the mountain's next lap off another lift when there is room, three at most, and never a lap no picture shows, but for one line of words. And the plan's words, short."""
     if not shutil.which("node"):
         return
     js = (ROOT / "v2" / "where.js").read_text(encoding="utf-8")
     code = 'const cap = (s) => s[0].toUpperCase() + s.slice(1), OPEN = new Set(["o", "g", "p"]);' + js[js.index("function pick("):js.index("/* ---- words")] + "const parts = (s) => s.split(/(?<=\\.)\\s+/).filter(Boolean);" + js[js.index("const intro = "):js.index("/* ---- the button")] + """
 const lap = (n, a, l, more = {}) => ({ n, a, l, r: [n], pic: "x", ...more }),
-  W = { laps: [lap("A1", "A", "one"), lap("A2", "A", "one"), lap("B1", "B", "one", { top: 1 }), lap("C1", "C", "two", { via: ["Way"] }), lap("D0", "D", "three", { low: 1 }), lap("E1", "E", "four", { r: ["E1", "E2"] }), lap("F1", "F", "five", { pic: undefined, top: 1 }), lap("G1", "G", "six"), lap("H1", "H", "seven")] },
+  W = { laps: [lap("A1", "A", "one"), lap("A2", "A", "one"), lap("B1", "B", "one", { top: 1 }), lap("C1", "C", "two", { via: ["Way"] }), lap("D0", "D", "three", { low: 1 }), lap("E1", "E", "four", { r: ["E1", "E2"] }), lap("F1", "F", "five", { pic: undefined, top: 1 }), lap("G1", "G", "six"), lap("H1", "H", "seven"), lap("H2", "H", "seven"), lap("H3", "H", "eight")] },
   areas = ["A", "B", "C", "D", "E", "F", "G", "H"],
   plan = (...g) => ({ groups: g.map((x) => ({ areas: x.map((i) => ({ i, why: "" })) })) }),
-  st = (o) => Object.fromEntries("A1 A2 B1 C1 Way D0 E1 E2 F1 G1 H1".split(" ").map((r) => [r, "o"]).concat(Object.entries(o))),
+  st = (o) => Object.fromEntries("A1 A2 B1 C1 Way D0 E1 E2 F1 G1 H1 H2 H3".split(" ").map((r) => [r, "o"]).concat(Object.entries(o))),
   see = (p, s) => { const t = today(p, W, areas, st(s)); return [t.picks.map((q) => q.n).join(" "), t.also?.n || ""]; };
-console.log(JSON.stringify([see(plan([0, 1], [2]), {}), see(plan([0, 1], [2]), { B1: "c", A1: "h" }), see(plan([2]), { Way: "c" }), see(plan([3, 4]), { E2: "c" }), see(plan([3, 4]), {}), see(plan([5, 0], [2, 4, 6, 7]), {}), see(plan([0]), { A1: "c", A2: "c" }),
+console.log(JSON.stringify([see(plan([0, 1], [2]), {}), see(plan([0, 1], [2]), { B1: "c", A1: "h" }), see(plan([2]), { Way: "c" }), see(plan([3, 4]), { E2: "c" }), see(plan([3, 4]), {}), see(plan([5, 0], [2, 4, 6, 7]), {}), see(plan([0]), { A1: "c", A2: "c" }), see(plan([7], [2]), {}),
   why({ why: "Trees beside the runs help you see the bumps. Partly out of the wind, so it may hold a little extra. Groomed runs feel the wind less." }), why({ why: "Sun from 10 am to 2 pm. Something new." }), why({ why: "Sun." }, true),
   intro({ say: "Look for shade. Tucker Mountain should hold the softest snow. Save the Resolution side for the middle of the day." }, [{ g: 0 }]), intro({ say: "Look for shade. Tucker Mountain should hold the softest snow." }, [{ g: 1 }]),
   back({ say: "Stay near trees. May be back: Devil's Castle and Castle Apron, closed today but open in the week before." }), back({ say: "Stay near trees." })]));"""
     got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
-    assert got[:7] == [["B1 C1", ""], ["A2 C1", ""], ["", ""], ["D0", ""], ["E1 D0", ""], ["A1 C1 E1", "F1"], ["", ""]], got
-    assert got[7:] == ["Trees beside it, a bit out of the wind", "Sun from 10 am to 2 pm, something new", "", "Look for shade. Tucker Mountain should hold the softest snow.", "Look for shade.",
-                       "May be back: Devil's Castle and Castle Apron.", ""], got[7:]
+    assert got[:8] == [["B1 C1", ""], ["A2 C1", ""], ["", ""], ["D0", ""], ["E1 D0", ""], ["A1 C1 E1", "F1"], ["", ""], ["H1 H3 C1", ""]], got
+    assert got[8:] == ["Trees beside it, a bit out of the wind", "Sun from 10 am to 2 pm, something new", "", "Look for shade. Tucker Mountain should hold the softest snow.", "Look for shade.",
+                       "May be back: Devil's Castle and Castle Apron.", ""], got[8:]
 
 
 def test_a_mountain_whose_plan_fails_gets_one_more_try():

@@ -15,27 +15,28 @@ const PLACE = { alta: "alta", snowbird: "snowbird", mineral: "snowbird", jackson
   MOVES = 950; // ms, as in look.css
 let UP = null; // {one}: it is showing, and the lap picked, by name. Kept while one picture gives way to another
 
-/* Which laps to show: the plan's order (best snow or light first), only laps whose every run is open, the well-known ones first inside a step of the plan, one for each lift in a step, n at most.
-   seen: those on a picture, or those on none. A lap marked low (a cat track, a beginner hill) only makes it two when there are fewer. */
+/* Which laps to show: the plan's order (best snow or light first), only laps whose every run is open, each zone's best one, the well-known ones first inside a step of the plan, one for each lift in a step,
+   n at most. Fewer than n: a zone's next one, when it is off a lift that isn't in the list yet. A lap marked low (a cat track, a beginner hill) only makes it two when there are fewer.
+   seen: those on a picture, or those on none. */
 function pick(plan, W, areas, st, n = 3, seen = true) {
   const out = [],
     runs = new Set(),
     open = (r) => OPEN.has(st[r]);
-  for (const low of [false, true])
+  for (const [low, next] of [[false, false], [false, true], [true, false]])
     for (const [g, group] of plan.groups.entries()) {
-      const lifts = new Set(),
+      const lifts = new Set(next ? out.map((q) => q.l) : []),
         own = group.areas
-          .flatMap((a, at) => W.laps.filter((q) => q.a === areas[a.i] && !!q.low === low && !!q.pic === seen && q.r.every(open) && (q.via || []).every((v) => open(v) || !(v in st))).slice(0, 1).map((q) => ({ ...q, g, at2: at, why: a.why })))
+          .flatMap((a, at) => W.laps.filter((q) => q.a === areas[a.i] && !!q.low === low && !!q.pic === seen && q.r.every(open) && (q.via || []).every((v) => open(v) || !(v in st))).slice(next ? 1 : 0, next ? 9 : 1).map((q) => ({ ...q, g, at2: at, why: a.why })))
           .sort((a, b) => (b.top || 0) - (a.top || 0) || a.at2 - b.at2);
       for (const q of own) {
-        if (out.length >= (low ? 2 : n)) return out;
+        if (out.length >= (low ? 2 : n)) break;
         if (q.r.some((r) => runs.has(r)) || lifts.has(q.l)) continue;
         q.r.forEach((r) => runs.add(r));
         lifts.add(q.l);
         out.push(q);
       }
     }
-  return out;
+  return out.sort((a, b) => a.g - b.g);
 }
 /* The laps to show, and the one well-known lap no picture has (Winter Park's front side, the bottom of Highlands), for a line of words */
 function today(plan, W, areas, st) {
@@ -104,10 +105,11 @@ function arrive(box, io) {
     size = ""; // the frame's, when the picture was last placed in it
   view.insertAdjacentHTML("beforeend", `<svg class="lit" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>`);
   view.insertAdjacentHTML("afterend", `<div class="shade" aria-hidden="true"></div><div class="marks"></div>`);
-  (box.querySelector(".turns") || seg).insertAdjacentHTML("afterend", `<div class="laps" hidden></div>`);
+  (box.querySelector(".turns") || seg).insertAdjacentHTML("afterend", `<p class="heard" role="status"></p><div class="laps" hidden></div>`);
   const svg = view.querySelector(".lit"),
     marks = box.querySelector(".marks"),
-    ways = box.querySelector(".laps");
+    ways = box.querySelector(".laps"),
+    told = box.querySelector(".heard"); // for a screen reader: what the press brought
   /* asked for once, on the first press or when the mouse nears the button */
   let coming = null;
   const get = () =>
@@ -116,6 +118,7 @@ function arrive(box, io) {
         st = S[MAP(slug)]?.r || {};
         L = { ...today(P, W, SKIDAY[slug].areas || W.areas, st), list: S[MAP(slug)]?.d };
         L.here = L.picks.filter((q) => q.pic === io.pic);
+        made = false; // drawn again after a try that got nothing
       },
       (e) => {
         console.warn("where to ski:", e.message);
@@ -135,6 +138,7 @@ function arrive(box, io) {
         return `<li${one() && one() !== q ? ' class="dim"' : ""}><button type="button" data-lap="${i}" aria-pressed="${one() === q}">${quiet ? "" : `<i>${i + 1}</i>`}<b>${esc(q.n)}</b><span class="ride">Ride ${esc(lift(q.l))}</span>${q.how ? `<span>${esc(q.how)}</span>` : ""}<span>${[hard(q), g, q.ft ? `${q.ft.toLocaleString("en-US")} ft drop` : ""].filter(Boolean).join(", ")}${said ? `. ${esc(said)}.` : ""}</span>${q.pic === io.pic ? "" : `<span class="there">On the ${esc(other(q))} picture</span>`}</button></li>`;
       };
     const words = intro(P, L.picks);
+    told.textContent = L.lost ? "The runs didn't load" : one() ? `${one().n}, on the picture` : `${L.picks.length || "No"} ${L.picks.length === 1 ? "lap" : "laps"} for ${dayOf(date)}`;
     ways.innerHTML = `<h2>${quiet ? `Nothing stands out ${dayOf(date)}` : dayOf(date)}</h2><p>${esc(words)}${L.lost ? " The runs to go with it didn’t load. Press the button again to try once more." : L.picks.length ? "" : " None of the runs we’d send you to is on the resort’s list of open runs yet."}</p>${L.picks.length ? `<ol${quiet ? ' class="even"' : ""}>${L.picks.map(row).join("")}</ol>` : ""}${one() && L.here.length > 1 ? `<button type="button" class="all">${L.picks.length > 2 ? "See them all" : "See both"}</button>` : `${L.also ? `<p class="more">Not on this picture: ${esc(L.also.n)}, off ${esc(lift(L.also.l))}.</p>` : ""}${back(P) ? `<p class="more">${esc(back(P))}</p>` : ""}`}<p class="more">${L.list ? `Open and groomed runs as of ${dayOf(L.list)}. ` : ""}<a href="#map-${slug}">Go through the day on the live map</a></p>`;
   }
 
@@ -206,17 +210,18 @@ function arrive(box, io) {
         m.e.classList.toggle("gone", !g);
         if (g) m.to = g;
       };
-    const lap = small() ? [] : L.here.flatMap((q) => q.d.flatMap((d) => d.flatMap((_, i) => (i % 2 ? [] : [at(c, d[i], d[i + 1])])))); // the lit ground, which a name should stay off
+    const lap = small() ? [] : lit().flatMap((q) => q.d.flatMap((d) => d.flatMap((_, i) => (i % 2 ? [] : [at(c, d[i], d[i + 1])])))); // the lit ground, which a name should stay off
     for (const p of pins) {
       const [x, y] = at(c, ...p.q.at),
         w = p.e.offsetWidth,
         h = p.e.offsetHeight,
-        others = L.here.filter((q) => q !== p.q).map((q) => at(c, ...q.at)),
+        others = (one() ? [] : L.here).filter((q) => q !== p.q).map((q) => at(c, ...q.at)),
         mine = [...(p.q.parts || []).map((a) => at(c, a[1], a[2])), [x, y]],
         away = (X, Y, [u, v]) => Math.hypot(Math.max(0, Math.abs(X - u) - w / 2), Math.max(0, Math.abs(Y - v) - h / 2));
       let best = null,
         low = 1e9;
-      if (!one() && UP)
+      const up = UP && (!one() || (one() === p.q && !p.q.parts?.length)); // one lap picked: its two runs say their own names
+      if (up)
         for (const m of mine)
           for (const dy of small() ? [0, -14, 14, -26, 26] : [0, -34, 34, -62, 62, -92, 92, -124, 124, -160, 160])
             for (const dx of [-1, 1, 0])
@@ -228,7 +233,7 @@ function arrive(box, io) {
                   cost = own + Math.abs(dy) * 0.1 + (!small() && lap.some(([u, v]) => Math.abs(X - u) < w / 2 + 4 && Math.abs(Y - v) < h / 2 + 4) ? 70 : 0) + (others.some((u) => away(X, Y, u) < own) ? 160 : 0) + (others.some((u) => away(X, Y, u) < 8) ? 300 : 0);
                 if (cost < low && free(about(X, Y, w, h))) ((low = cost), (best = [X - w / 2, Y - h / 2]));
               }
-      if (!one() && UP) best ||= [Math.min(W - w - 10, Math.max(left, x - w / 2)), Math.max(T, Math.min(H - h, y - h / 2))];
+      if (up) best ||= [Math.min(W - w - 10, Math.max(left, x - w / 2)), Math.max(T, Math.min(H - h, y - h / 2))];
       put(p, best);
       if (best) full.push([best[0], best[1], best[0] + w, best[1] + h]);
     }
@@ -370,6 +375,7 @@ function arrive(box, io) {
     if (!UP) return;
     const from = now();
     UP = null;
+    told.textContent = "";
     seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sees === "snow"));
     box.classList.remove("where");
     ways.hidden = true;
