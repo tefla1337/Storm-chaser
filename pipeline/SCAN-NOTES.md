@@ -345,6 +345,16 @@ A link in the message: Aybars, Dec 14 (then the brief's; the app's since the bri
   anyone, unless that section asks for one: end with one line saying what changed."
 - **It runs in the cloud:** nothing it reads needs his PC. OpenSnow, WeatherBell, the stakes and the reports do, or aren't up yet.
 
+## The morning update
+### Before the posts
+- **Why (Aybars, Dec 30 2026):** they'd like, in the long run, to go by our own reasons and learn from the forecasters apart, "in the same way that we kind of blind ourselves when we're doing testing". Until then the morning update read a newer NBM and the posts in one go, so nothing could say what a post had added
+  (`research/backtest.md`, "Where the forecasters moved our numbers": in all 12 number changes that named one, the models had moved the same way or already held the new number).
+- **Why the newer runs now come first:** a run read after the posts would be credited to them, or they to it. The cost is one message (`lock`) and one at the end (`close`), and the posts a few minutes later.
+- **Tried on Dec 30's morning** (its files as they stood before that update, its real rows after): the lock wrote 13 numbers; the close named the two the update had moved, Steamboat 9 to 10" and Snowmass 6 to 7". NBM's newer run had moved both as well, so in the new order the lock would have taken part of that first. The browser half can't be rehearsed in the cloud.
+  Then a fresh Sonnet 5.6 agent did that whole morning update on a stand-in copy, by the task's words, with short texts in place of the browser's pages: it read the runs, moved two weekend numbers on them, locked 13, opened all six posts after that, and closed with 13 held. It named no doubt about these steps; they took two messages.
+- **Not on a morning that does the overnight's work:** that one follows the Overnight list, which opens the posts with everything else. Rare, so its order stays.
+- **Off switch:** revert the change to `SCAN.md`, `brief_check.py` and `test_preflight.py` of the PR that added `pipeline/before_posts.py`, and bump the method; `preflight.py`'s check and the rows stay.
+
 ## The short updates
 - Aybars, Dec 26 2026: an update "every time a major new thing comes out, which matches how I typically operate", tried through Jan 3 with the usage watched (`DECISIONS.md`). The steps are all in `pipeline/SCAN-SHORT.md`, so that a run reads that and not `SCAN.md`:
   the morning update of Dec 26 made 130 calls and cost $11 at list price, an old light afternoon look 31 calls and $2.15 (measured Dec 26). Target here: about 25 calls and $2.
@@ -495,5 +505,7 @@ The prompt (this is the copy; the live scheduled message is updated to match it 
     On the rows of Dec 30 for January 2 to 4: Steamboat 3 to 19" becomes 4 to 16", Winter Park 2 to 15" 3 to 14", A-Basin 2 to 13" 2 to 11", Copper 1 to 11" 2 to 11", Snowmass 2 to 13" 2 to 12".
   - `m27`, from 2026-12-30 (the merge commit of the PR that added `with_nws` to `pipeline/three_way.py`; correct the date if it merges later): at Alta, to April 30 2027, the start for the next report is the average of NBM, HRRR, Utah's RRFS chart and the Weather Service's grid, and for the report after it the average of NBM and that grid (`research/PLAN.md` section 97; `model-trust.md`, "Alta: the Weather Service in the start").
     On the morning of December 30: December 31's start 6.4" to 5.7", January 1's 27.6" to 34.0". On December's earlier storm mornings the next report's start would have moved 0 to 0.9", down or level.
+  - `m28`, from 2026-12-31 (the merge commit of the PR that added `pipeline/before_posts.py`; correct the date if it merges later): the morning update settles the reports and the newer runs, and locks its numbers and reasons, before it opens a forecaster's post (`SCAN.md`, "Before the posts"; `research/PLAN.md` section 103).
+    What a post may do to a number is unchanged; the bump is because the order may change what we make of it.
 - Not `research/PLAN.md` §7's replay `method` (`pb-<main SHA>+<model ID>`): that labels replay rows by playbook
   copy; here `m…` maps to its `main` SHA in this log, and `writer`'s model is the same model ID shortened.
