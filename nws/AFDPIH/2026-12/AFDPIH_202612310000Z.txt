@@ -1,0 +1,125 @@
+FXUS65 KPIH 310000
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+500 PM MST Wed Dec 30 2026
+
+.KEY MESSAGES...
+
+- Moderate to heavy rain and snow continues through tomorrow
+  night 
+
+- A band of heavier precipitation along the cold front tonight
+  may produce a burst of impactful snow across lower elevations
+ 
+- Multiple rounds of precipitation return Friday heading into
+  next week
+
+&&
+
+.DISCUSSION...
+Issued at 1211 PM MST Wed Dec 30 2026
+
+OVERALL PATTERN: The general idea continues with moderate to 
+heavy precipitation through this evening. Outside of where 
+continued upslope maintains more consistent snow across the 
+central mountains up into Island Park and the Big Holes, we will
+see one or two band developing AHEAD of the cold front that 
+will shift northeast across eastern Idaho. The cold front arrive
+early in the evening for the central mountains and Magic 
+Valley. By midnight, the band of precipitation and front race to
+near the I-15 corridor, and out of eastern Idaho around 
+sunrise. Behind the front will see precipitation winding down, 
+while along and ahead of it, snow will continue through the 
+morning. While, snow squalls are not necessarily favored now 
+with the front, we will likely see some embedded heavier showers
+and maybe a few thunderstorms. Also, snow levels along the 
+front will be very, VERY tricky. Models are showing a difference
+of 1000-1500 feet within a 10-20 mile span, along with heavier 
+showers or storms briefly driving snow levels down. For tomorrow
+afternoon and night, the cold front actually lifts back to the 
+north across the southern half of eastern Idaho as a warm front.
+South of this boundary, we are likely going to see snow in the 
+mountains and mix for lower valleys. North of it, mostly snow if
+not all snow. The front then pushes back southeast and out of 
+our area tomorrow night. Again, with the front there could some 
+higher rates of rain or snow. 
+
+HEADLINES: All WINTER STORM WARNINGS currently in effect will
+remain in place through expiration times (central mountains -
+5am and eastern highlands - 11am). The WIND ADVISORY for the
+Magic Valley, Lower Snake Plain, and adjacent benches and
+highlands remains in place through 2am. We upgraded the
+southeast highlands and Bear River Range above 6500 feet to a
+WINTER STORM WARNING starting overnight and continuing into
+tomorrow night. We may need additional headlines or short-
+duration headlines based on what happens with the cold front and
+band of precipitation. 
+
+SNOWFALL AMOUNTS: Through tonight across the central mountains
+and areas WEST of the I-15 corridor, we are forecasting 2-8" with
+locally higher amounts in the valleys, with an additional 8 to 
+24 inches for the mountains. For higher elevations of the South 
+Hills/Albion Mountains, 2-6" is possible. Lower elevations
+outside of the warning area may see up to 2" of snow especially
+with the front. The highest end of the range in the Blend of
+Models is approaching 3" with the front. For tonight through 
+tomorrow night, areas EAST of I-15 at lowest elevations are 
+possibly looking anywhere from a dusting to 3". The highest end 
+of the Blend of Models range is 3-4" for lower valleys. For the 
+eastern highlands, 2-6" for valley locations (lowest - Teton 
+Valley) and 9-15" for Island Park and higher elevations. For mid
+and upper elevations, we are looking at 6-12" with locally
+higher amounts. The Bear River Range may see up to 2 feet. 
+
+FRIDAY AND BEYOND: We will have lingering showers during the day
+Friday, but a decent but short break. Later Friday through
+Saturday will see another quick burst of rain and snow as the
+low currently offshore actually will cross through the western
+states. While most areas see lighter snow accumulations, we may
+see another round of strong upslope snow across the central
+mountains and up to the Montana border. Sunday through Tuesday
+will see some showers but many areas will remain dry. Another
+potential push of strong Pacific moisture arrives midweek. This
+event looks to dump across the Cascades through the northern
+Sierras. We will have to monitor to see how things trend in
+terms in how much moisture spills over into Idaho.
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z FRIDAY/...
+Issued at 500 PM MST Wed Dec 30 2026
+
+Complicated forecast for the period. Ongoing strong winds and
+precip are present across Eastern Idaho. Will begin to see 
+conditions worsen further for all TAF sites late tonight and 
+into the overnight due to frontal passage. Temperatures will be
+warm enough for RA at KBYI, KPIH, and KIDA initially. Will 
+begin to see CIGs/VIS fall back to LIFR/IFR for KSUN beginning 
+around 01-03Z timeframe and 06-08z for the rest of the TAF 
+sites. CIGs expected to improve in the morning for KBYI and 
+KSUN, with lower confidence on improving CIGs for KPIH, KIDA, 
+and KDIJ where low CIGs and -SN may linger into the afternoon, 
+but confidence is low in the scenario. Another round of -SN 
+expected towards the end of the window affecting KSUN once 
+again.
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Wind Advisory until 2 AM MST Thursday for IDZ054>057.
+Winter Storm Warning from 11 PM this evening to 5 AM MST 
+Friday for IDZ058-060-062-063.
+Winter Storm Warning until 11 AM MST Thursday for IDZ064-066-
+067.
+Winter Storm Warning until 5 AM MST Thursday for IDZ068-069-
+071>075.
+
+&&
+
+$$
+
+DISCUSSION...Keyes
+AVIATION...Bramblett/TW
