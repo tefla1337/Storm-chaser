@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Tests for terrain_watch.py (run: python3 pipeline/test_terrain_watch.py [--show]). No network. Pages as printed Dec 31 2026, 4:32 pm MT, trimmed, and
+the real lift changes of Dec 23-31 from the summit-wind branch, in pipeline/fixtures/terrain/. --show prints the replayed days' messages."""
+import copy
+import csv
+import datetime as dt
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import urllib.error
+
+sys.path.insert(0, os.path.dirname(__file__))
+import terrain_watch as T
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "terrain"
+CFG = json.loads((T.HERE / "terrain_watch.json").read_text())
+ALTA, LIFTS, TRAILS = [(FIX / n).read_text() for n in ("alta.html", "snowbird-lifts.json", "snowbird-trails.json")]
+fails = []
+
+
+def ok(name, good, got=""):
+    print(("ok    " if good else "FAIL  ") + name + ("" if good else f"  got: {got}"))
+    if not good:
+        fails.append(name)
+
+
+def at(h, m=0, day=2):
+    return dt.datetime(2027, 1, day, h, m, tzinfo=T.MT)
+
+
+# ---- reading the real pages
+alta, fresh = T.read_alta(ALTA)
+bird, _ = T.read_bird(LIFTS, TRAILS)
+both = {"Alta": alta, "Snowbird": bird}
+ok("every watched name is on the real lists, in every place it is looked for",
+   all(k in both[w["resort"]] for w in CFG["watch"] for k in w["any"]), [k for w in CFG["watch"] for k in w["any"] if k not in both[w["resort"]]])
+ok("names are not repeated", len({w["name"] for w in CFG["watch"]}) == len(CFG["watch"]))
+ok("closing times", (alta["lift:Supreme"]["close"], bird["lift:Mineral Basin"]["close"], bird["lift:Aerial Tram"]["close"]) == ("15:30", "15:30", "15:45"))
+ok("hours like '9 am - 4 pm '", T.clock("4 pm ") == dt.time(16) and T.clock("12:15 pm") == dt.time(12, 15) and T.clock("x") is None)
+ok("Alta's stamp is mountain time", fresh == dt.datetime(2026, 12, 31, 16, 5, 7, tzinfo=T.MT), fresh)
+ok("hiking trails are left out", "run:Creek Road (Gad Valley)" not in bird)
+try:
+    T.read_alta(ALTA.replace('"open": false', '"open": "no"'))
+    ok("a changed Alta page is refused", False)
+except ValueError:
+    ok("a changed Alta page is refused", True)
+
+
+def day(**now_open):
+    """The real evening lists with some things set: day(Alta={"gate:Sugarloaf Pass": "open"})"""
+    got = {k: {"items": copy.deepcopy(v), "fresh": None} for k, v in both.items()}
+    for resort, sets in now_open.items():
+        for k, s in sets.items():
+            got[resort]["items"][k]["s"] = s
+    return got
+
+
+UP = dict(Alta={"lift:" + x: "open" for x in ("Collins", "Wildcat", "Sugarloaf", "Supreme")},
+          Snowbird={"lift:Aerial Tram": "open", "lift:Peruvian": "open", "lift:Mineral Basin": "hold", "lift:Baldy": "hold"})
+
+
+def plus(**more):
+    return day(**{r: {**UP[r], **more.get(r, {})} for r in UP})
+
+
+def morning(got=None):
+    s = T.new_state()
+    T.step(CFG, s, day(), at(7))
+    m, _ = T.step(CFG, s, got or plus(), at(9, 21))
+    return s, m
+
+
+s, m = morning()
+ok("openings before the rundown make one message", len(m) == 1 and "This morning" in m[0]["title"], m)
+ok("the rundown says what is on hold", "On hold: Mineral Basin, Baldy lift." in m[0]["message"], m)
+ok("last night's open run under a lift on hold is not called open",
+   "West Baldy" not in morning(plus(Snowbird={"lift:Aerial Tram": "hold"}))[1][0]["message"] and "West Baldy" in m[0]["message"], m)
+ok("nothing new, no message", T.step(CFG, s, plus(), at(9, 26)) == ([], []))
+
+mineral = {"lift:Mineral Basin": "open", "lift:Baldy": "open"}
+a, rows = T.step(CFG, copy.deepcopy(s), plus(Snowbird=mineral), at(10, 40))
+ok("Mineral Basin opening: one loud message at the first look", len(a) == 1 and a[0]["priority"] == 5 and a[0]["title"].startswith("OPEN: Mineral Basin"), a)
+ok("gate shut: not sent there from Alta", "Sugarloaf Pass gate isn't open" in a[0]["message"] and "From Snowbird: Tram." in a[0]["message"], a)
+ok("both changes are recorded", [r["name"] for r in rows] == ["Mineral Basin", "Baldy lift"], rows)
+a, _ = T.step(CFG, copy.deepcopy(s), plus(Snowbird=mineral, Alta={"gate:Sugarloaf Pass": "open"}), at(10, 40))
+ok("gate open: the way from Alta", "From Alta: Sugarloaf lift, then the Sugarloaf Pass gate (both open)." in a[0]["message"], a)
+a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"run:East Castle": "open"}), at(13, 5))
+ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x in a if x["priority"] == 5][0]["title"] and "Off Supreme." in a[-1]["message"] + a[0]["message"], a)
+a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Backside": "limited"}), at(11))
+ok("a word never seen is passed on, not dropped", a and "limited" in a[0]["message"], a)
+
+# closings
+c = copy.deepcopy(s)
+T.step(CFG, c, plus(Alta={"gate:Sugarloaf Pass": "open"}), at(11))
+one, _ = T.step(CFG, c, plus(), at(11, 5))
+back, _ = T.step(CFG, c, plus(Alta={"gate:Sugarloaf Pass": "open"}), at(11, 10))
+ok("one odd look is not a closing", one == [] and back == [], (one, back))
+T.step(CFG, c, plus(), at(11, 15))
+two, _ = T.step(CFG, c, plus(), at(11, 20))
+ok("two looks are", len(two) == 1 and two[0]["title"] == "CLOSED: Sugarloaf Pass gate" and two[0]["priority"] == 4, two)
+c = copy.deepcopy(s)
+a, _ = T.step(CFG, c, plus(Snowbird={"lift:Mineral Basin": "closed", "lift:Baldy": "closed"}), at(11))
+ok("on hold, then off for the day, is said", a and a[0]["title"] == "CLOSED: Mineral Basin, Baldy lift", a)
+c = copy.deepcopy(s)
+T.step(CFG, c, plus(), at(12, 1))
+ev = [x for t in (at(15, 31), at(15, 36), at(16, 1), at(16, 6), at(16, 31)) for x in T.step(CFG, c, day(), t)[0]]
+late = T.step(CFG, copy.deepcopy(s), plus(), at(15, 36))
+ok("the normal end of the day is silent", [x for x in ev if "Collins" not in x["title"]] == [], ev)
+
+# feeds
+c, bad = copy.deepcopy(s), {**plus(), "Alta": {"error": "HTTPError: 500"}}
+quiet = T.step(CFG, c, bad, at(10))[0] + T.step(CFG, c, bad, at(10, 10))[0]
+loud, again = T.step(CFG, c, bad, at(10, 16))[0], T.step(CFG, c, bad, at(10, 21))[0]
+ok("a list unread for 15 minutes is said once", quiet == [] and len(loud) == 1 and "can't read Alta" in loud[0]["title"] and again == [], (quiet, loud, again))
+ok("an unread list closes nothing", c["seen"]["Collins lift"]["s"] == "open")
+noon = T.step(CFG, c, bad, at(12))[0]
+ok("the noon rundown says so too", len(noon) == 1 and "ALTA: can't read its list right now." in noon[0]["message"], noon)
+b = T.step(CFG, c, plus(Alta={"area:Ballroom": "open"}), at(12, 5))[0]
+ok("back again, with what opened meanwhile", [x["title"] for x in b] == ["Alta is back", "OPEN: Ballroom"], b)
+c, g = copy.deepcopy(s), plus()
+g["Alta"]["fresh"] = at(6)
+ok("a frozen Alta page is said once", len(T.step(CFG, c, g, at(10))[0]) == 1 and T.step(CFG, c, g, at(10, 5))[0] == [])
+c, g = copy.deepcopy(s), plus()
+del g["Snowbird"]["items"]["lift:Mineral Basin"]
+a = T.step(CFG, c, g, at(10))[0]
+ok("a name gone from the list is said", len(a) == 1 and a[0]["title"] == "Mineral Basin is gone from Snowbird's list", a)
+ok("one bad page doesn't stop the others", (lambda g: "error" in g["Alta"] and "items" in g["Snowbird"])(
+    T.look(at(9), get=lambda u: {T.BIRD + "lifts": LIFTS, T.BIRD + "trails": TRAILS}.get(u, "nothing"), road=False)))
+
+
+def refuse(u):
+    raise T.Refused("HTTP 429")
+
+
+ok("a refusal is marked", T.look(at(9), get=refuse)["Alta"]["refused"] is True)
+
+# the road
+page = "<h2>Road and Parking Status Updates</h2><strong>1:10pm 1/3</strong><p>SR-210 CLOSED at the mouth for avalanche work.</p><strong>9:00am 1/3</strong><p>SR-190 is closed.</p>" \
+       "<strong>8:00am 1/3</strong><p>SR-210 UPDATE Snow and slush, limited visibility.</p><strong>7:24am 1/3</strong><p>SR-190 &amp; SR-210 FORECAST closures possible</p> View All "
+posts = T.read_road(page)
+ok("only Little Cottonwood closing or opening", len(posts) == 1 and posts[0][1].startswith("1:10pm 1/3 SR-210 CLOSED"), posts)
+c = copy.deepcopy(s)
+first = T.step(CFG, c, {"Road": {"posts": [], "fresh": None}}, at(12))[0]
+new, rep = [T.step(CFG, c, {"Road": {"posts": posts, "fresh": None}}, at(13, k))[0] for k in (10, 20)]
+ok("a new road post is sent once", len(new) == 1 and rep == [], (new, rep))
+
+# sending
+s, sent = T.new_state(), []
+M = {"title": "OPEN: East Castle", "message": "x", "priority": 5}
+mailed = []
+ok("ntfy says no: it waits", T.send(s, [M], at(10), lambda m: "HTTP 429", mailed.append) and len(s["unsent"]) == 1 and not mailed)
+T.send(s, [], at(10, 5), lambda m: "HTTP 429", mailed.append)
+T.send(s, [], at(10, 10), lambda m: "HTTP 429", mailed.append)
+ok("after two misses it is emailed, once", len(mailed) == 1, mailed)
+ok("then sent, saying it is late", not T.send(s, [], at(10, 15), lambda m: sent.append(m)) and sent[0]["title"].endswith("(15 min late)") and s["unsent"] == [], sent)
+T.send(s, [M], at(10), lambda m: "HTTP 429")
+T.send(s, [], at(11), lambda m: sent.append(m))
+ok("an hour-old buzz is dropped", len(sent) == 1)
+
+# days
+ok("trip days only", T.trip_time(CFG, at(8)) > 0 and T.trip_time(CFG, at(8, day=6)) == 0 and T.trip_time(CFG, at(17)) == 0 and T.trip_time(CFG, at(4)) == 0)
+with tempfile.TemporaryDirectory() as d:
+    out = pathlib.Path(d) / "out"
+    T.save(out, T.new_state(), rows)
+    T.save(out, T.new_state(), rows)
+    ok("state and changes are written", len(list(csv.DictReader((out / "changes.csv").open()))) == 4 and json.loads((out / "state.json").read_text())["seen"] == {})
+
+# ---- the real lift changes of Dec 25, 26, 30, 31, looked at every 5 minutes. The moment of a change is the resort's own stamp; our hourly log can miss short ones.
+lifts_cfg = {**CFG, "watch": [w for w in CFG["watch"] if w["any"][0].startswith("lift:")]}
+log = []
+for r in csv.DictReader((FIX / "lifts-dec-2026.csv").open()):
+    u = r["feed_updated"]
+    t = dt.datetime.fromtimestamp(int(u), T.MT) if u.isdigit() else dt.datetime.strptime(u, "%Y-%m-%d %H:%M:%S").replace(tzinfo=T.MT)
+    log.append((t, r["resort"], "lift:" + r["lift"], T.BIRD_WORD.get(r["status"], r["status"])))
+log.sort(key=lambda x: x[0])
+
+
+def replay(d):
+    items, state, told = {"Alta": {}, "Snowbird": {}}, T.new_state(), []
+    t = dt.datetime(2026, 12, d, 7, 2, tzinfo=T.MT)
+    while t.hour < 17:
+        for when, resort, k, status in log:
+            if when <= t:
+                items[resort][k] = T.item(status, when.strftime("%H:%M"), T.clock(both[resort][k]["close"]))
+        got = {r: {"items": copy.deepcopy(x), "fresh": None} for r, x in items.items()}
+        told += [(t, m) for m in T.step(lifts_cfg, state, got, t)[0]]
+        t += dt.timedelta(minutes=5)
+    return told
+
+
+days = {d: replay(d) for d in (25, 26, 27, 28, 30, 31)}
+if "--show" in sys.argv:
+    for d, told in days.items():
+        print(f"\n===== Dec {d}")
+        for t, m in told:
+            print(f"[{t:%H:%M} p{m['priority']}] {m['title']}\n    " + m["message"].replace("\n", "\n    "))
+hit = [t for t, m in days[31] if m["title"].startswith("OPEN: Mineral Basin")]
+ok("Dec 31: Mineral Basin buzzes within 5 minutes of its 9:44 stamp", len(hit) == 1 and dt.time(9, 44) <= hit[0].time() <= dt.time(9, 50), hit)
+shut = [t for t, m in days[30] if "Collins lift" in m["title"]]
+ok("Dec 30: Collins and Sugarloaf closing for wind buzzes before Alta's 1:53 pm post", len(shut) == 1 and shut[0].time() < dt.time(13, 54), shut)
+ok("Dec 27 and 28, nothing on hold: only the two rundowns", all(len(days[d]) == 2 for d in (27, 28)), [[m["title"] for _, m in days[d]] for d in (27, 28)])
+
+print(f"\n{len(fails)} failed" + (": " + ", ".join(fails) if fails else ""))
+sys.exit(bool(fails))
