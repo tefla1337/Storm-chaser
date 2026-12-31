@@ -287,7 +287,7 @@ def step(cfg, state, got, now):
         rows.append(dict(zip(FIELDS, [f"{now:%Y-%m-%d %H:%M}", w["resort"], name, old["s"], r["s"], r["at"]])))
         if too_late(r, now):
             continue
-        if quiet and (now.time() < EARLY or r["s"] != "open" or (r["kind"] == "lift" and old["s"] != "hold")):
+        if quiet and (now.time() < EARLY or r["s"] in ("closed", "hold", "waiting") or (r["kind"] == "lift" and old["s"] != "hold")):
             continue
         if r["s"] == "open" or r["s"] not in WORD:
             opened.append((w, r))

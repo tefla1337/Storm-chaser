@@ -79,6 +79,8 @@ e = T.new_state()
 T.step(CFG, e, plus(Alta={"lift:Collins": "hold"}, Snowbird={"lift:Aerial Tram": "waiting"}), at(8))
 a = T.step(CFG, e, plus(Alta={"gate:Sugarloaf Pass": "open"}), at(9, 2))[0]
 ok("before the rundown a gate and a lift off hold buzz, a lift that starts on time doesn't", [x["title"] for x in a] == ["OPEN: Sugarloaf Pass gate, Collins lift"], a)
+a = T.step(CFG, e, plus(Alta={"gate:Sugarloaf Pass": "open", "area:East Castle": "opened"}), at(9, 7))[0]
+ok("so does a word never seen", len(a) == 1 and "East Castle" in a[0]["title"], a)
 ok("last night's open run under a lift on hold is not called open",
    "West Baldy" not in morning(plus(Snowbird={"lift:Aerial Tram": "hold"}))[1][0]["message"] and "West Baldy" in m[0]["message"], m)
 ok("nothing new, no message", T.step(CFG, s, plus(), at(9, 26)) == ([], []))
