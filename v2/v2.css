@@ -114,6 +114,18 @@ footer { background: #17393d; }
 .matrix .we, .matrix .we b { color: var(--ink); font-weight: 700; }
 .brace { grid-row: 1; grid-column: calc(var(--a) + 2) / calc(var(--b) + 3); margin: 0 2px; border-top: 4px solid var(--ink); padding: 5px 0 3px; text-align: center; text-decoration: none; color: var(--ink); font: 600 17px/1.1 var(--face); min-height: 34px; white-space: nowrap; display: grid; justify-items: center; }
 .brace:hover span { text-decoration: underline; text-underline-offset: 3px; }
+/* A label never leaves its own storm's columns, or two storms side by side print over each other (Dec 31 2026). The two days share a line where they fit and stack
+   where they don't; on a storm one column wide the dash and "falls" go, and the letters shrink with the column. */
+.brace { grid-template-columns: minmax(0, 1fr); }
+.brace .full { min-width: 0; }
+.brace .tiny { justify-self: stretch; min-width: 0; white-space: normal; }
+.brace .tiny small { display: block; }
+.brace .days { display: flex; flex-wrap: wrap; justify-content: center; }
+.brace .days i { font-style: normal; }
+@container (max-width: 34px) {
+  .brace .tiny small, .brace .days i { display: none; }
+  .brace .days { flex-direction: column; align-items: center; font-size: min(11px, 56cqw); letter-spacing: -.2px; }
+}
 .matrix .dates { grid-column: 1; }
 .mkey { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; font-size: 15px; max-width: none; }
 .mkey span { display: inline-flex; align-items: center; gap: 8px; }
@@ -131,7 +143,6 @@ footer { background: #17393d; }
   .matrix .md b { font-size: 15px; }
   .matrix .md s { display: none; }
   .brace { font-size: 14px; margin: 0 1px; border-top-width: 3px; min-height: 44px; }
-  .brace span { width: max-content; }
   .brace { grid-column: calc(var(--a) + 1) / calc(var(--b) + 2); }
   .matrix .md { grid-row: 2; }
   .back .md { grid-row: 1; }
@@ -315,7 +326,7 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .mc.odd small { display: none; }
   .brace .full { display: none; }
   .brace .tiny { display: inline; font-size: 12px; }
-  .brace .tiny small { display: block; font-size: 12px; font-weight: 400; }
+  .brace .tiny small { font-size: 12px; font-weight: 400; }
   .changes { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 359px) { .brace .tiny { font-size: 11px; letter-spacing: -.2px; } }
   .moves td:last-child { padding-left: 8px; }

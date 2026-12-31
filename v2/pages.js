@@ -176,7 +176,7 @@ function matrix() {
     at = (d) => dates.indexOf(d);
   const braces = STORMS.map((s) => [s, Math.max(0, at(s.first)), at(s.last)])
     .filter(([s, , b]) => b >= 0 || (s.last > dates.at(-1) && s.first <= dates.at(-1)))
-    .map(([s, a, b]) => `<a class="brace" href="#${s.id}" style="--a:${a};--b:${b < 0 ? 14 : b}"><span class="full">${esc(s.name)}</span><span class="tiny"><small>falls</small>${days1(s.falls)}</span></a>`)
+    .map(([s, a, b]) => `<a class="brace" href="#${s.id}" style="--a:${a};--b:${b < 0 ? 14 : b}"><span class="full">${esc(s.name)}</span><span class="tiny"><small>falls</small><span class="days">${days1(s.falls).split("–").map((d, i, all) => `<span>${d}${i < all.length - 1 ? "<i>–</i>" : ""}</span>`).join("")}</span></span></a>`)
     .join("");
   const cell = (c) => (x) => {
     const why =
