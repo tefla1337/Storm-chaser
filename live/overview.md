@@ -4,7 +4,7 @@ Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overni
 every section, so an old one drops off the page by itself.
 
 ## What changed (2026-12-31, afternoon)
-New Year's snow at Alta comes down a little more, to about 16" on Friday's report from 18" this morning, because the newest HRRR, NBM and European runs all trimmed it. The weekend storm didn't follow. Salt Lake's grid came down onto my 17", and the European came up a touch, so that stays.
+New Year's snow at Alta comes down a little more, to about 16" on Friday's report from 18" this morning, mostly because the front is now expected to slide north toward Idaho tonight and take the late snow with it. The newest HRRR, NBM and European runs all came down. The weekend storm didn't follow. Salt Lake's grid came down onto my 17", and the European came up a touch, so that stays.
 
 Snowmass is down an inch, to 6", after NBM lost two inches there. No other snow numbers moved.
 
