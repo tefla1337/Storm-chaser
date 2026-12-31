@@ -44,7 +44,7 @@ MM_IN = 25.4
 NEW_MODEL = dt.datetime(2026, 5, 26, 12, tzinfo=bs.UTC)         # the first run steered toward an AI forecast (ECCC's notice to data users)
 LEARN, SCORED, NOW = 2023, (2024, 2025), 2026
 W = mf.MAIN                                                    # days 3 to 5 only
-PICK = None                                                    # the weight, from `choose`
+PICK = .1                                                      # the weight, from `choose` on Jan 21 to Apr 30 2024, Dec 30 2026
 
 
 # ---------- the pull ----------
