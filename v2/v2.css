@@ -117,7 +117,7 @@ footer { background: #17393d; }
 /* A label never leaves its own storm's columns, or two storms side by side print over each other (Dec 31 2026). The two days share a line where they fit and stack
    where they don't; on a storm one column wide the dash and "falls" go, and the letters shrink with the column. */
 .brace { grid-template-columns: minmax(0, 1fr); }
-.brace .full { min-width: 0; overflow-wrap: anywhere; }
+.brace .full { min-width: 0; }
 .brace .tiny { justify-self: stretch; min-width: 0; white-space: normal; }
 .brace .tiny small { display: block; }
 .brace .days { display: flex; flex-wrap: wrap; justify-content: center; }
