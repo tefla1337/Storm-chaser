@@ -1,0 +1,70 @@
+[
+{
+"name": "Thunder Bowl",
+"status": "closed",
+"type": "alpine_trail",
+"updated": 1798730946,
+"lift": {
+"name": "Gad 2"
+}
+},
+{
+"name": "Road to Provo",
+"status": "closed",
+"type": "alpine_trail",
+"updated": 1798645630,
+"lift": {
+"name": "Little Cloud"
+}
+},
+{
+"name": "Bookends Bowl",
+"status": "closed",
+"type": "alpine_trail",
+"updated": 1798645630,
+"lift": {
+"name": "Mineral Basin"
+}
+},
+{
+"name": "Junior's Powder Paradise",
+"status": "closed",
+"type": "alpine_trail",
+"updated": 1798729197,
+"lift": {
+"name": "Mineral Basin"
+}
+},
+{
+"name": "High Stakes",
+"status": "open",
+"type": "alpine_trail",
+"updated": 1798739287,
+"lift": {
+"name": "Mineral Basin"
+}
+},
+{
+"name": "West Baldy",
+"status": "open",
+"type": "alpine_trail",
+"updated": 1798732539,
+"lift": {
+"name": "Aerial Tram"
+}
+},
+{
+"name": "Creek Road (Gad Valley)",
+"status": "closed",
+"type": "hiking_trail",
+"updated": 1793570446,
+"lift": null
+},
+{
+"name": "Observation Point Trail",
+"status": "closed",
+"type": "hiking_trail",
+"updated": 1793570446,
+"lift": null
+}
+]

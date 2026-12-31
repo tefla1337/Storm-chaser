@@ -1,0 +1,355 @@
+fetched_utc,resort,lift,status,feed_updated
+2026-12-23T21:40Z,Snowbird,Aerial Tram,open,1798041485
+2026-12-23T21:40Z,Snowbird,Peruvian,open,1798041486
+2026-12-23T21:40Z,Snowbird,Peruvian Tunnel,open,1798048391
+2026-12-23T21:40Z,Snowbird,Chickadee,open,1798041485
+2026-12-23T21:40Z,Snowbird,Little Cloud,open,1798041485
+2026-12-23T21:40Z,Snowbird,Mineral Basin,open,1798048391
+2026-12-23T21:40Z,Snowbird,Baldy,open,1798048391
+2026-12-23T21:40Z,Snowbird,Chickadee Conveyor,open,1798041485
+2026-12-23T21:40Z,Snowbird,Gad 2,open,1798041485
+2026-12-23T21:40Z,Snowbird,Gadzoom,open,1798041485
+2026-12-23T21:40Z,Snowbird,Mid-Gad,open,1798041485
+2026-12-23T21:40Z,Snowbird,Wilbere,open,1798041486
+2026-12-23T21:40Z,Snowbird,Baby Thunder,open,1798041559
+2026-12-23T21:40Z,Snowbird,Baby Thunder Conveyor,open,1798041559
+2026-12-23T21:40Z,Alta,Sunnyside,open,2026-12-23 09:15:31
+2026-12-23T21:40Z,Alta,Supreme,open,2026-12-23 09:42:46
+2026-12-23T21:40Z,Alta,Sugarloaf,open,2026-12-23 09:15:32
+2026-12-23T21:40Z,Alta,Collins,open,2026-12-23 09:15:29
+2026-12-23T21:40Z,Alta,Wildcat,open,2026-12-23 09:15:30
+2026-12-23T22:55Z,Snowbird,Peruvian Tunnel,expected,1798064959
+2026-12-23T22:55Z,Snowbird,Mineral Basin,expected,1798064959
+2026-12-23T22:55Z,Snowbird,Baldy,expected,1798064959
+2026-12-23T22:55Z,Alta,Supreme,closed,2026-12-23 15:30:40
+2026-12-24T00:17Z,Snowbird,Aerial Tram,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Peruvian,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Chickadee,expected,1798070445
+2026-12-24T00:17Z,Snowbird,Little Cloud,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Chickadee Conveyor,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Gad 2,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Gadzoom,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Mid-Gad,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Wilbere,expected,1798069417
+2026-12-24T00:17Z,Snowbird,Baby Thunder,expected,1798067948
+2026-12-24T00:17Z,Snowbird,Baby Thunder Conveyor,expected,1798067948
+2026-12-24T00:17Z,Alta,Sunnyside,closed,2026-12-23 16:55:27
+2026-12-24T00:17Z,Alta,Sugarloaf,closed,2026-12-23 16:55:26
+2026-12-24T00:17Z,Alta,Collins,closed,2026-12-23 16:55:28
+2026-12-24T00:17Z,Alta,Wildcat,closed,2026-12-23 16:55:27
+2026-12-24T16:18Z,Snowbird,Aerial Tram,open,1798127435
+2026-12-24T16:18Z,Snowbird,Peruvian,open,1798127436
+2026-12-24T16:18Z,Snowbird,Peruvian Tunnel,open,1798127436
+2026-12-24T16:18Z,Snowbird,Chickadee,open,1798127435
+2026-12-24T16:18Z,Snowbird,Little Cloud,open,1798127436
+2026-12-24T16:18Z,Snowbird,Mineral Basin,open,1798127436
+2026-12-24T16:18Z,Snowbird,Baldy,open,1798127435
+2026-12-24T16:18Z,Snowbird,Chickadee Conveyor,open,1798127435
+2026-12-24T16:18Z,Snowbird,Gad 2,open,1798127435
+2026-12-24T16:18Z,Snowbird,Gadzoom,open,1798127436
+2026-12-24T16:18Z,Snowbird,Mid-Gad,open,1798127436
+2026-12-24T16:18Z,Snowbird,Wilbere,open,1798127436
+2026-12-24T16:18Z,Snowbird,Baby Thunder,open,1798127435
+2026-12-24T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798127435
+2026-12-24T16:18Z,Alta,Sunnyside,open,2026-12-24 09:15:14
+2026-12-24T16:18Z,Alta,Supreme,open,2026-12-24 09:15:15
+2026-12-24T16:18Z,Alta,Sugarloaf,open,2026-12-24 09:15:14
+2026-12-24T16:18Z,Alta,Collins,open,2026-12-24 09:15:12
+2026-12-24T16:18Z,Alta,Wildcat,open,2026-12-24 09:15:13
+2026-12-24T23:16Z,Snowbird,Aerial Tram,expected,1798152331
+2026-12-24T23:16Z,Snowbird,Peruvian,expected,1798153398
+2026-12-24T23:16Z,Snowbird,Peruvian Tunnel,expected,1798151414
+2026-12-24T23:16Z,Snowbird,Little Cloud,expected,1798152331
+2026-12-24T23:16Z,Snowbird,Mineral Basin,expected,1798151414
+2026-12-24T23:16Z,Snowbird,Baldy,expected,1798151414
+2026-12-24T23:16Z,Snowbird,Chickadee Conveyor,expected,1798153398
+2026-12-24T23:16Z,Snowbird,Gad 2,expected,1798153398
+2026-12-24T23:16Z,Snowbird,Gadzoom,expected,1798153398
+2026-12-24T23:16Z,Snowbird,Mid-Gad,expected,1798153398
+2026-12-24T23:16Z,Snowbird,Baby Thunder,expected,1798152331
+2026-12-24T23:16Z,Snowbird,Baby Thunder Conveyor,expected,1798152331
+2026-12-24T23:16Z,Alta,Supreme,closed,2026-12-24 15:36:38
+2026-12-24T23:16Z,Alta,Sugarloaf,closed,2026-12-24 16:01:05
+2026-12-24T23:16Z,Alta,Wildcat,closed,2026-12-24 16:01:06
+2026-12-25T00:17Z,Snowbird,Chickadee,expected,1798156820
+2026-12-25T00:17Z,Snowbird,Wilbere,expected,1798154991
+2026-12-25T00:17Z,Alta,Sunnyside,closed,2026-12-24 16:51:02
+2026-12-25T00:17Z,Alta,Collins,closed,2026-12-24 16:51:01
+2026-12-25T16:18Z,Snowbird,Aerial Tram,on_hold,1798214462
+2026-12-25T16:18Z,Snowbird,Peruvian,open,1798214448
+2026-12-25T16:18Z,Snowbird,Peruvian Tunnel,open,1798214448
+2026-12-25T16:18Z,Snowbird,Chickadee,open,1798214448
+2026-12-25T16:18Z,Snowbird,Little Cloud,open,1798214448
+2026-12-25T16:18Z,Snowbird,Mineral Basin,open,1798214448
+2026-12-25T16:18Z,Snowbird,Baldy,on_hold,1798214448
+2026-12-25T16:18Z,Snowbird,Chickadee Conveyor,open,1798214448
+2026-12-25T16:18Z,Snowbird,Gad 2,open,1798214448
+2026-12-25T16:18Z,Snowbird,Gadzoom,open,1798214448
+2026-12-25T16:18Z,Snowbird,Mid-Gad,open,1798214448
+2026-12-25T16:18Z,Snowbird,Wilbere,open,1798214448
+2026-12-25T16:18Z,Snowbird,Baby Thunder,open,1798214448
+2026-12-25T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798214448
+2026-12-25T16:18Z,Alta,Sunnyside,open,2026-12-25 09:15:25
+2026-12-25T16:18Z,Alta,Supreme,open,2026-12-25 09:15:25
+2026-12-25T16:18Z,Alta,Sugarloaf,open,2026-12-25 09:15:17
+2026-12-25T16:18Z,Alta,Collins,open,2026-12-25 09:15:05
+2026-12-25T16:18Z,Alta,Wildcat,open,2026-12-25 09:15:06
+2026-12-25T17:12Z,Snowbird,Baldy,open,1798215623
+2026-12-25T18:17Z,Snowbird,Aerial Tram,open,1798219696
+2026-12-25T23:14Z,Snowbird,Aerial Tram,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Peruvian,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Peruvian Tunnel,expected,1798238416
+2026-12-25T23:14Z,Snowbird,Little Cloud,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Mineral Basin,expected,1798238416
+2026-12-25T23:14Z,Snowbird,Baldy,expected,1798238416
+2026-12-25T23:14Z,Snowbird,Chickadee Conveyor,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Gad 2,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Gadzoom,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Mid-Gad,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Baby Thunder,expected,1798239637
+2026-12-25T23:14Z,Snowbird,Baby Thunder Conveyor,expected,1798239637
+2026-12-25T23:14Z,Alta,Supreme,closed,2026-12-25 15:31:24
+2026-12-25T23:14Z,Alta,Sugarloaf,closed,2026-12-25 16:00:18
+2026-12-25T23:14Z,Alta,Wildcat,closed,2026-12-25 16:00:17
+2026-12-26T00:18Z,Snowbird,Chickadee,expected,1798243220
+2026-12-26T00:18Z,Snowbird,Wilbere,expected,1798241420
+2026-12-26T00:18Z,Alta,Sunnyside,closed,2026-12-25 16:30:22
+2026-12-26T00:18Z,Alta,Collins,closed,2026-12-25 16:30:21
+2026-12-26T16:18Z,Snowbird,Aerial Tram,open,1798300288
+2026-12-26T16:18Z,Snowbird,Peruvian,on_hold,1798300288
+2026-12-26T16:18Z,Snowbird,Peruvian Tunnel,on_hold,1798300288
+2026-12-26T16:18Z,Snowbird,Chickadee,open,1798300288
+2026-12-26T16:18Z,Snowbird,Little Cloud,open,1798300288
+2026-12-26T16:18Z,Snowbird,Mineral Basin,on_hold,1798300288
+2026-12-26T16:18Z,Snowbird,Baldy,on_hold,1798300288
+2026-12-26T16:18Z,Snowbird,Chickadee Conveyor,open,1798300288
+2026-12-26T16:18Z,Snowbird,Gad 2,open,1798300288
+2026-12-26T16:18Z,Snowbird,Gadzoom,open,1798300288
+2026-12-26T16:18Z,Snowbird,Mid-Gad,open,1798300288
+2026-12-26T16:18Z,Snowbird,Wilbere,open,1798300288
+2026-12-26T16:18Z,Snowbird,Baby Thunder,open,1798300288
+2026-12-26T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798300288
+2026-12-26T16:18Z,Alta,Sunnyside,open,2026-12-26 09:15:21
+2026-12-26T16:18Z,Alta,Supreme,open,2026-12-26 09:15:25
+2026-12-26T16:18Z,Alta,Sugarloaf,open,2026-12-26 09:15:22
+2026-12-26T16:18Z,Alta,Collins,open,2026-12-26 09:15:09
+2026-12-26T16:18Z,Alta,Wildcat,open,2026-12-26 09:15:10
+2026-12-26T17:14Z,Snowbird,Peruvian,open,1798302041
+2026-12-26T17:14Z,Snowbird,Peruvian Tunnel,open,1798303394
+2026-12-26T17:14Z,Snowbird,Mineral Basin,open,1798303394
+2026-12-26T17:14Z,Snowbird,Baldy,open,1798303394
+2026-12-26T23:18Z,Snowbird,Aerial Tram,expected,1798325168
+2026-12-26T23:18Z,Snowbird,Peruvian,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Peruvian Tunnel,expected,1798324229
+2026-12-26T23:18Z,Snowbird,Little Cloud,expected,1798325168
+2026-12-26T23:18Z,Snowbird,Mineral Basin,expected,1798324229
+2026-12-26T23:18Z,Snowbird,Baldy,expected,1798324229
+2026-12-26T23:18Z,Snowbird,Chickadee Conveyor,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Gad 2,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Gadzoom,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Mid-Gad,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Baby Thunder,expected,1798326025
+2026-12-26T23:18Z,Snowbird,Baby Thunder Conveyor,expected,1798326025
+2026-12-26T23:18Z,Alta,Supreme,closed,2026-12-26 15:31:26
+2026-12-27T00:08Z,Snowbird,Chickadee,expected,1798329837
+2026-12-27T00:08Z,Snowbird,Wilbere,expected,1798327822
+2026-12-27T00:08Z,Alta,Sunnyside,closed,2026-12-26 16:30:29
+2026-12-27T00:08Z,Alta,Sugarloaf,closed,2026-12-26 16:19:54
+2026-12-27T00:08Z,Alta,Collins,closed,2026-12-26 16:30:28
+2026-12-27T00:08Z,Alta,Wildcat,closed,2026-12-26 16:19:54
+2026-12-27T16:18Z,Snowbird,Aerial Tram,open,1798386837
+2026-12-27T16:18Z,Snowbird,Peruvian,open,1798386837
+2026-12-27T16:18Z,Snowbird,Peruvian Tunnel,open,1798386837
+2026-12-27T16:18Z,Snowbird,Chickadee,open,1798386837
+2026-12-27T16:18Z,Snowbird,Little Cloud,open,1798386837
+2026-12-27T16:18Z,Snowbird,Mineral Basin,open,1798386837
+2026-12-27T16:18Z,Snowbird,Baldy,open,1798386837
+2026-12-27T16:18Z,Snowbird,Chickadee Conveyor,open,1798386837
+2026-12-27T16:18Z,Snowbird,Gad 2,open,1798386837
+2026-12-27T16:18Z,Snowbird,Gadzoom,open,1798386837
+2026-12-27T16:18Z,Snowbird,Mid-Gad,open,1798386837
+2026-12-27T16:18Z,Snowbird,Wilbere,open,1798386837
+2026-12-27T16:18Z,Snowbird,Baby Thunder,open,1798386837
+2026-12-27T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798386837
+2026-12-27T16:18Z,Alta,Sunnyside,open,2026-12-27 09:16:57
+2026-12-27T16:18Z,Alta,Supreme,open,2026-12-27 09:16:53
+2026-12-27T16:18Z,Alta,Sugarloaf,open,2026-12-27 09:16:49
+2026-12-27T16:18Z,Alta,Collins,open,2026-12-27 09:16:36
+2026-12-27T16:18Z,Alta,Wildcat,open,2026-12-27 09:16:37
+2026-12-27T23:17Z,Snowbird,Aerial Tram,expected,1798411288
+2026-12-27T23:17Z,Snowbird,Peruvian,expected,1798412339
+2026-12-27T23:17Z,Snowbird,Peruvian Tunnel,expected,1798410261
+2026-12-27T23:17Z,Snowbird,Little Cloud,expected,1798411289
+2026-12-27T23:17Z,Snowbird,Mineral Basin,expected,1798410261
+2026-12-27T23:17Z,Snowbird,Baldy,expected,1798410261
+2026-12-27T23:17Z,Snowbird,Chickadee Conveyor,expected,1798412339
+2026-12-27T23:17Z,Snowbird,Gad 2,expected,1798412339
+2026-12-27T23:17Z,Snowbird,Gadzoom,expected,1798412339
+2026-12-27T23:17Z,Snowbird,Mid-Gad,expected,1798412339
+2026-12-27T23:17Z,Snowbird,Baby Thunder,expected,1798411288
+2026-12-27T23:17Z,Snowbird,Baby Thunder Conveyor,expected,1798410261
+2026-12-27T23:17Z,Alta,Supreme,closed,2026-12-27 15:30:27
+2026-12-27T23:17Z,Alta,Sugarloaf,closed,2026-12-27 16:00:43
+2026-12-27T23:17Z,Alta,Wildcat,closed,2026-12-27 16:00:42
+2026-12-28T00:18Z,Snowbird,Wilbere,expected,1798414040
+2026-12-28T13:18Z,Alta,Sunnyside,closed,2026-12-28 05:45:03
+2026-12-28T13:18Z,Alta,Collins,closed,2026-12-28 05:45:02
+2026-12-28T16:18Z,Snowbird,Aerial Tram,open,1798473356
+2026-12-28T16:18Z,Snowbird,Peruvian,open,1798473357
+2026-12-28T16:18Z,Snowbird,Peruvian Tunnel,open,1798473357
+2026-12-28T16:18Z,Snowbird,Little Cloud,open,1798473357
+2026-12-28T16:18Z,Snowbird,Mineral Basin,open,1798473357
+2026-12-28T16:18Z,Snowbird,Baldy,open,1798473356
+2026-12-28T16:18Z,Snowbird,Chickadee Conveyor,open,1798473357
+2026-12-28T16:18Z,Snowbird,Gad 2,open,1798473357
+2026-12-28T16:18Z,Snowbird,Gadzoom,open,1798473357
+2026-12-28T16:18Z,Snowbird,Mid-Gad,open,1798473357
+2026-12-28T16:18Z,Snowbird,Wilbere,open,1798473357
+2026-12-28T16:18Z,Snowbird,Baby Thunder,open,1798473356
+2026-12-28T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798473356
+2026-12-28T16:18Z,Alta,Sunnyside,open,2026-12-28 09:15:12
+2026-12-28T16:18Z,Alta,Supreme,open,2026-12-28 09:15:07
+2026-12-28T16:18Z,Alta,Sugarloaf,open,2026-12-28 09:15:01
+2026-12-28T16:18Z,Alta,Collins,open,2026-12-28 09:14:53
+2026-12-28T16:18Z,Alta,Wildcat,open,2026-12-28 09:14:54
+2026-12-28T23:18Z,Snowbird,Aerial Tram,expected,1798497984
+2026-12-28T23:18Z,Snowbird,Peruvian Tunnel,expected,1798497068
+2026-12-28T23:18Z,Snowbird,Little Cloud,expected,1798497984
+2026-12-28T23:18Z,Snowbird,Mineral Basin,expected,1798497068
+2026-12-28T23:18Z,Snowbird,Baldy,expected,1798497068
+2026-12-28T23:18Z,Snowbird,Baby Thunder,expected,1798497984
+2026-12-28T23:18Z,Snowbird,Baby Thunder Conveyor,expected,1798497068
+2026-12-28T23:18Z,Alta,Supreme,closed,2026-12-28 15:30:21
+2026-12-28T23:18Z,Alta,Sugarloaf,closed,2026-12-28 16:00:28
+2026-12-28T23:18Z,Alta,Wildcat,closed,2026-12-28 16:00:26
+2026-12-29T00:18Z,Snowbird,Peruvian,expected,1798500410
+2026-12-29T00:18Z,Snowbird,Chickadee,expected,1798502052
+2026-12-29T00:18Z,Snowbird,Chickadee Conveyor,expected,1798500410
+2026-12-29T00:18Z,Snowbird,Gad 2,expected,1798500410
+2026-12-29T00:18Z,Snowbird,Gadzoom,expected,1798500410
+2026-12-29T00:18Z,Snowbird,Mid-Gad,expected,1798500410
+2026-12-29T00:18Z,Snowbird,Wilbere,expected,1798500713
+2026-12-29T00:18Z,Alta,Sunnyside,closed,2026-12-28 16:30:19
+2026-12-29T00:18Z,Alta,Collins,closed,2026-12-28 16:30:18
+2026-12-29T16:18Z,Snowbird,Aerial Tram,open,1798559756
+2026-12-29T16:18Z,Snowbird,Peruvian Tunnel,open,1798559756
+2026-12-29T16:18Z,Snowbird,Chickadee,open,1798559756
+2026-12-29T16:18Z,Snowbird,Little Cloud,open,1798559756
+2026-12-29T16:18Z,Snowbird,Mineral Basin,open,1798559756
+2026-12-29T16:18Z,Snowbird,Baldy,open,1798559756
+2026-12-29T16:18Z,Snowbird,Chickadee Conveyor,open,1798559756
+2026-12-29T16:18Z,Snowbird,Gad 2,open,1798559756
+2026-12-29T16:18Z,Snowbird,Gadzoom,open,1798559756
+2026-12-29T16:18Z,Snowbird,Mid-Gad,open,1798559756
+2026-12-29T16:18Z,Snowbird,Wilbere,open,1798559756
+2026-12-29T16:18Z,Snowbird,Baby Thunder,open,1798559756
+2026-12-29T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798559756
+2026-12-29T16:18Z,Alta,Sunnyside,open,2026-12-29 09:13:50
+2026-12-29T16:18Z,Alta,Supreme,open,2026-12-29 09:13:51
+2026-12-29T16:18Z,Alta,Sugarloaf,open,2026-12-29 09:13:50
+2026-12-29T16:18Z,Alta,Collins,open,2026-12-29 09:13:45
+2026-12-29T16:18Z,Alta,Wildcat,open,2026-12-29 09:13:48
+2026-12-29T17:19Z,Snowbird,Peruvian,open,1798561916
+2026-12-29T23:18Z,Snowbird,Aerial Tram,expected,1798584328
+2026-12-29T23:18Z,Snowbird,Peruvian,expected,1798585281
+2026-12-29T23:18Z,Snowbird,Peruvian Tunnel,expected,1798583279
+2026-12-29T23:18Z,Snowbird,Little Cloud,expected,1798584328
+2026-12-29T23:18Z,Snowbird,Mineral Basin,expected,1798583279
+2026-12-29T23:18Z,Snowbird,Baldy,expected,1798583279
+2026-12-29T23:18Z,Snowbird,Chickadee Conveyor,expected,1798585281
+2026-12-29T23:18Z,Snowbird,Gad 2,expected,1798585281
+2026-12-29T23:18Z,Snowbird,Gadzoom,expected,1798585281
+2026-12-29T23:18Z,Snowbird,Mid-Gad,expected,1798585281
+2026-12-29T23:18Z,Snowbird,Baby Thunder,expected,1798584328
+2026-12-29T23:18Z,Snowbird,Baby Thunder Conveyor,expected,1798583279
+2026-12-29T23:18Z,Alta,Supreme,closed,2026-12-29 15:31:52
+2026-12-29T23:18Z,Alta,Sugarloaf,closed,2026-12-29 16:00:37
+2026-12-29T23:18Z,Alta,Wildcat,closed,2026-12-29 16:00:40
+2026-12-30T00:18Z,Snowbird,Chickadee,expected,1798588558
+2026-12-30T00:18Z,Snowbird,Wilbere,expected,1798586930
+2026-12-30T00:18Z,Alta,Sunnyside,closed,2026-12-29 16:30:36
+2026-12-30T00:18Z,Alta,Collins,closed,2026-12-29 16:30:35
+2026-12-30T16:18Z,Snowbird,Aerial Tram,on_hold,1798645740
+2026-12-30T16:18Z,Snowbird,Peruvian,open,1798645740
+2026-12-30T16:18Z,Snowbird,Peruvian Tunnel,on_hold,1798645740
+2026-12-30T16:18Z,Snowbird,Chickadee,open,1798645740
+2026-12-30T16:18Z,Snowbird,Little Cloud,open,1798645740
+2026-12-30T16:18Z,Snowbird,Mineral Basin,on_hold,1798645740
+2026-12-30T16:18Z,Snowbird,Baldy,on_hold,1798645740
+2026-12-30T16:18Z,Snowbird,Chickadee Conveyor,open,1798645740
+2026-12-30T16:18Z,Snowbird,Gad 2,open,1798645740
+2026-12-30T16:18Z,Snowbird,Gadzoom,open,1798645740
+2026-12-30T16:18Z,Snowbird,Mid-Gad,open,1798645740
+2026-12-30T16:18Z,Snowbird,Wilbere,open,1798645740
+2026-12-30T16:18Z,Snowbird,Baby Thunder,open,1798645740
+2026-12-30T16:18Z,Snowbird,Baby Thunder Conveyor,open,1798645740
+2026-12-30T17:15Z,Alta,Sunnyside,open,2026-12-30 09:20:11
+2026-12-30T17:15Z,Alta,Supreme,open,2026-12-30 09:20:17
+2026-12-30T17:15Z,Alta,Sugarloaf,open,2026-12-30 09:20:12
+2026-12-30T17:15Z,Alta,Collins,open,2026-12-30 09:20:09
+2026-12-30T17:15Z,Alta,Wildcat,open,2026-12-30 09:20:10
+2026-12-30T18:07Z,Snowbird,Aerial Tram,open,1798651468
+2026-12-30T19:18Z,Snowbird,Aerial Tram,on_hold,1798657177
+2026-12-30T19:18Z,Snowbird,Little Cloud,on_hold,1798657765
+2026-12-30T19:18Z,Snowbird,Gad 2,on_hold,1798656584
+2026-12-30T21:22Z,Snowbird,Peruvian Tunnel,expected,1798662878
+2026-12-30T21:22Z,Snowbird,Little Cloud,open,1798662686
+2026-12-30T21:22Z,Snowbird,Mineral Basin,closed,1798662878
+2026-12-30T21:22Z,Snowbird,Baldy,closed,1798662878
+2026-12-30T21:22Z,Alta,Sugarloaf,closed,2026-12-30 13:43:48
+2026-12-30T21:22Z,Alta,Collins,closed,2026-12-30 13:43:47
+2026-12-30T22:18Z,Snowbird,Peruvian Tunnel,closed,1798668065
+2026-12-30T22:18Z,Snowbird,Gad 2,open,1798668053
+2026-12-30T23:18Z,Snowbird,Aerial Tram,expected,1798669762
+2026-12-30T23:18Z,Snowbird,Peruvian,expected,1798671629
+2026-12-30T23:18Z,Snowbird,Peruvian Tunnel,expected,1798669762
+2026-12-30T23:18Z,Snowbird,Little Cloud,expected,1798670865
+2026-12-30T23:18Z,Snowbird,Mineral Basin,expected,1798669762
+2026-12-30T23:18Z,Snowbird,Baldy,expected,1798669762
+2026-12-30T23:18Z,Snowbird,Chickadee Conveyor,expected,1798671628
+2026-12-30T23:18Z,Snowbird,Gad 2,expected,1798671628
+2026-12-30T23:18Z,Snowbird,Gadzoom,expected,1798671628
+2026-12-30T23:18Z,Snowbird,Mid-Gad,expected,1798671628
+2026-12-30T23:18Z,Snowbird,Baby Thunder,expected,1798670865
+2026-12-30T23:18Z,Snowbird,Baby Thunder Conveyor,expected,1798670865
+2026-12-30T23:18Z,Alta,Supreme,closed,2026-12-30 16:00:14
+2026-12-31T00:18Z,Snowbird,Chickadee,expected,1798675229
+2026-12-31T00:18Z,Snowbird,Wilbere,expected,1798673461
+2026-12-31T00:18Z,Alta,Sunnyside,closed,2026-12-30 16:33:18
+2026-12-31T00:18Z,Alta,Wildcat,closed,2026-12-30 16:33:17
+2026-12-31T16:21Z,Snowbird,Aerial Tram,open,1798732605
+2026-12-31T16:21Z,Snowbird,Peruvian,open,1798732605
+2026-12-31T16:21Z,Snowbird,Peruvian Tunnel,on_hold,1798732655
+2026-12-31T16:21Z,Snowbird,Chickadee,open,1798732605
+2026-12-31T16:21Z,Snowbird,Little Cloud,open,1798732605
+2026-12-31T16:21Z,Snowbird,Mineral Basin,on_hold,1798732641
+2026-12-31T16:21Z,Snowbird,Baldy,on_hold,1798732622
+2026-12-31T16:21Z,Snowbird,Chickadee Conveyor,open,1798732605
+2026-12-31T16:21Z,Snowbird,Gad 2,open,1798732605
+2026-12-31T16:21Z,Snowbird,Gadzoom,open,1798732605
+2026-12-31T16:21Z,Snowbird,Mid-Gad,open,1798732605
+2026-12-31T16:21Z,Snowbird,Wilbere,open,1798732605
+2026-12-31T16:21Z,Snowbird,Baby Thunder,open,1798732605
+2026-12-31T16:21Z,Snowbird,Baby Thunder Conveyor,open,1798732605
+2026-12-31T16:21Z,Alta,Sunnyside,open,2026-12-31 09:15:36
+2026-12-31T16:21Z,Alta,Supreme,open,2026-12-31 09:15:34
+2026-12-31T16:21Z,Alta,Sugarloaf,open,2026-12-31 09:15:34
+2026-12-31T16:21Z,Alta,Collins,open,2026-12-31 09:15:09
+2026-12-31T16:21Z,Alta,Wildcat,open,2026-12-31 09:15:10
+2026-12-31T17:19Z,Snowbird,Peruvian Tunnel,open,1798735486
+2026-12-31T17:19Z,Snowbird,Mineral Basin,open,1798735477
+2026-12-31T17:19Z,Snowbird,Baldy,open,1798735467
+2026-12-31T23:18Z,Snowbird,Aerial Tram,expected,1798756996
+2026-12-31T23:18Z,Snowbird,Peruvian,expected,1798757976
+2026-12-31T23:18Z,Snowbird,Peruvian Tunnel,expected,1798756297
+2026-12-31T23:18Z,Snowbird,Little Cloud,expected,1798756996
+2026-12-31T23:18Z,Snowbird,Mineral Basin,expected,1798756297
+2026-12-31T23:18Z,Snowbird,Baldy,expected,1798756297
+2026-12-31T23:18Z,Snowbird,Chickadee Conveyor,expected,1798757976
+2026-12-31T23:18Z,Snowbird,Gad 2,expected,1798757976
+2026-12-31T23:18Z,Snowbird,Gadzoom,expected,1798757976
+2026-12-31T23:18Z,Snowbird,Mid-Gad,expected,1798757976
+2026-12-31T23:18Z,Snowbird,Baby Thunder,expected,1798756996
+2026-12-31T23:18Z,Alta,Supreme,closed,2026-12-31 15:31:19
+2026-12-31T23:18Z,Alta,Sugarloaf,closed,2026-12-31 16:00:26
+2026-12-31T23:18Z,Alta,Wildcat,closed,2026-12-31 16:00:26

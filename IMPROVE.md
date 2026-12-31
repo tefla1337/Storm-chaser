@@ -15,6 +15,10 @@ process, advocate.
 
 ## Open
 
+### Critic note, Dec 31 2026 (terrain watch)
+- [build] **We learn of an opening from a list a person updates, and don't know how late that is.** *Evidence:* on Dec 31 Snowbird's list had the Mineral Basin lift open at 9:44 and its runs only at 10:37; on Dec 30 Alta's list had Collins and Sugarloaf shut at 1:43 pm, ten minutes before its own post on X.
+  *Proposal:* on the January trip Aybars tells us two or three times when a rope really dropped; set them beside `changes.csv` before trusting the buzz as "now" or adding mountains. (Claude, Dec 31)
+
 ### Critic note, Dec 31 2026 (phone check)
 - [build] **The phone check only tries the dates we have today (critic note, Claude, Dec 31 2026).** *Evidence:* the 15-mornings chart let two storm labels print over each other from the 12:16 pm update on Dec 31 (PR 479): it took a storm down to one column, which no earlier pull request's data had. The same code also overlapped on computers about 820 to 1100 px wide, where no check looks.
   *Proposal:* give `pipeline/app_open.py --phone` one made-up set of storms (one column wide, side by side, every weekday) beside the live ones. (Claude, Dec 31)
