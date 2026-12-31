@@ -6375,6 +6375,33 @@ Neither is snow, RRFS or the live hours, so its own reading (`TODO.md`) still de
 
 **What Claude proposes.** Don't lean on HRRR over NBM the night before, away from the five resorts whose live average is on trial. No further mixing of these models for the next day: what is left there isn't in which model to weigh. Three to five days out is where another model helps (§90's spring check). Code: `research/mountain_short.py`.
 
+## Does the Canadian model bring mountain water closer, 3 to 5 days out? (PLAN §105; Dec 30 2026)
+**For Aybars: no, so nothing changes. Added to ECMWF and GEFS, the Canadian global model made water 3 to 5 days out 0.3% closer on the average miss and 1.0% on the squared miss, where 2% was the least that would count, and ours is as good without it in Colorado, Alta and Jackson alike.** Rules and code were reviewed and mended first; scored once (78f113d). Water at gauges, not inches of snow.
+It rests on **two winters** (2024-25 and 2025-26), with the weight and first corrections learned on Jan 21 to Apr 30 2024. In May 2026 the Canadian was rebuilt around an AI forecast, so this is a verdict on the older one.
+
+**The verdict (finding).** Days 3 to 5 added up, 99% ranges, against the best of §89's four simple corrections of ECMWF and GEFS. The weight picked was 10%.
+
+| Where | Gauges | Storms | Reading | Average miss smaller by | Squared miss smaller by | Big windows caught, with it / without |
+|---|---|---|---|---|---|---|
+| **All** | 169 | | **Dud** | 0.3% (-0.5 to 0.8) | 1.0% (-0.3 to 1.9) | 48 / 47% |
+| Our mountains | 47 | | Dud | 0.3% (-0.5 to 1.0) | 0.3% (-1.5 to 1.8) | 35 / 34% |
+| Colorado | 32 | 28 | | -0.0% (-1.2 to 0.8) | -0.6% (-3.0 to 1.1) | 32 / 31% |
+| Alta | 13 | 38 | | -0.9% (-2.9 to 1.1) | 2.8% (-3.9 to 6.2) | 39 / 37% |
+| Jackson | 14 | 33 | | -0.6% (-2.4 to 1.0) | -0.5% (-5.6 to 3.8) | 61 / 62% |
+
+A storm is a spell of days averaging 0.25" of water or more over the region's gauges. Alta is gauges within 40 km, Jackson within 80 km.
+
+**GraphCast, on the same gauges and winters: 4.0 and 7.1% closer.** So the test could see a gain of that size. The Canadian added on top of the GraphCast mix brought 0.2 and 0.9%, both ranges including 0.
+
+**Why it doesn't help (description).** It does miss in its own way, more than GraphCast does (its misses and ours line up at 0.66, GraphCast's at 0.81). But alone it is much further off: squared miss 1.62 against our 0.89 and GraphCast's 0.94, and it names 34% of the big windows against 47%. One run of an ordinary model puts the storm in one exact place and time, and 3 to 5 days out that is often the wrong one; the ensembles' averages and GraphCast are smoother.
+
+**It wasn't the weight or the piecing (description).** No other weight did better on both misses: 20% gave 0.585 and 0.889 against 0.583 and 0.881 at 10%, and more was worse. Half its hours came from a run 12 hours older than ours; with that half 12 hours *newer* instead, a head start no live forecast has, it read 0.8 and 1.8%, still under 2%.
+
+**This fall, on today's Canadian (description; Nov 1 to Dec 28, 7 ten-day blocks, 16 big windows at our mountains).** All gauges 0.2 and 1.1% closer; our mountains 0.9 and 1.3% further off. By §105 that closes today's version too, until it has two winters. Its correction was learned on the old version, so this is a weak look.
+
+**Limits.** §105, "Weak spots". NBM, which takes Canadian models in itself, wasn't in the test. Nothing here is about the Canadian's storm track, about days 1 and 2, or about its ensemble, which would need a sign-up for the TIGGE archive and has no sign of being worth one.
+**Closed.** The spring check of AI forecasts (§90) goes on without it. Code: `research/mountain_gem.py`; tables on `research-data`, `mountain-model/gem-result.md`; the pulled runs in the project's files, `mountain-model/`.
+
 ## Do AI forecasts bring mountain water closer, 3 to 5 days out? (PLAN §90; Dec 29 2026)
 **What it changes for Aybars: nothing live yet, but better forecasts going in helped more than §89's terrain model did. Adding one AI forecast (Google's GraphCast) to ECMWF and GEFS made water 3 to 5 days out 3.9% closer on the average miss and 7.2% on the squared miss, where big misses count most. The reading is "Small but real": the bar for a proposal was 5% on both.
 It is no big-storm finder: big windows caught went from 44% to 46%, which could be chance.** Water at gauges, not inches of snow; NBM was not in it. Rules reviewed and mended before any result; the weight picked on Jan to Apr 2022 and 2022-23; scored once (1d7e12d9). A second look at these winters, so ranges are 99%. Tables: `research-data` `mountain-model/ai-result.md`.
