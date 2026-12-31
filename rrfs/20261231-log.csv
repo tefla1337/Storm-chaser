@@ -12,5 +12,12 @@ run_utc,site,part,status,detail
 2026123106,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2026123106,*,A,fetch,requests=326 MB=100.8
 2026123106,*,A,done,"requests=326 MB=100.8 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2026123106,CABTP,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026123106,CLN,B,verified,"18 hours, worst 0.0227 in, tolerance 0.0260 in (2.5 px)"
+2026123106,CO070,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026123106,JHRV,B,verified,"17 hours, worst 0.0081 in, tolerance 0.0151 in (2.5 px)"
+2026123106,SCEC2,B,verified,"18 hours, worst 0.0013 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026123106,SMASS,B,verified,"18 hours, worst 0.0026 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
+2026123106,STORM,B,verified,"18 hours, worst 0.0015 in, tolerance 0.0151 in (2.5 px); dry chart (apcp, snow_utah mean on the zero line every hour)"
 2026123106,*,H,fetch,requests=24 MB=8.4
 2026123106,*,H,done,"requests=24 MB=8.4 fetches=1 leads=1,2,5,24,25,26,29,30"
