@@ -38,7 +38,7 @@ H = dt.timedelta(hours=1)
 LEFT, STEP3, STEPS, ZERO, TOP = 163, 689 / 56, 57, 644, 139     # x of hour 0, pixels in 3 hours, points of the line, y of 0 inches, y of the frame's top
 SIZE = 1634, 2038
 MAJOR = 10.0                        # inches between the numbered ticks, read off each picture by eye
-MAJORS = {}                         # run: another spacing, where the picture has one
+MAJORS = {"2026122600": 20.0}         # run: another spacing, where the picture has one
 AMOUNTS = (0, 1, 2, 4, 6, 8, 12, 18, 24, 36, 48, 72)
 SHADES = ((0, 235, 255), (0, 133, 255), (0, 31, 255), (38, 188, 13), (156, 225, 6), (255, 244, 0), (255, 188, 0), (255, 139, 0), (255, 7, 0), (114, 41, 155),
           (174, 133, 198), (215, 194, 226))
@@ -48,6 +48,7 @@ WEST, NORTH = (108.5, -125.0), (90.5, 50.0)
 DEGREE = 1231.5 / 20
 BAR_X, BAR_TOP, BAR_END = 1536, 90.5, 1322.5
 MM = (.1, 1, 2.5, 5, 7.5, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200, 225, 250)
+LAND = 229
 GAUGES = {"1308:UT:SNTL": ("Alta", 40.59124, -111.63775), "766:UT:SNTL": ("Alta", 40.56914, -111.65852), "689:WY:SNTL": ("Jackson", 43.51687, -110.91258)}
 PLACES = "Alta", "Jackson"
 
@@ -117,8 +118,8 @@ def picture(path):
 
 
 def framed(a):
-    """The chart moved so its upper left panel's frame sits where the numbers above have it: a few pictures are 2 pixels narrower."""
-    if a.shape[0] != SIZE[0] or abs(a.shape[1] - SIZE[1]) > 4:
+    """The chart moved so its upper left panel's frame sits where the numbers above have it: a few pictures are 2 pixels narrower or 6 wider."""
+    if a.shape[0] != SIZE[0] or abs(a.shape[1] - SIZE[1]) > 8:
         raise ValueError(f"size {a.shape}")
     dark = a.sum(2) < 250
     x = [i for i in range(145, 162) if dark[TOP:ZERO, i].mean() > .95]
@@ -196,10 +197,12 @@ def pixel(lat, lon):
 
 
 def spot(a, bar, lat, lon, half):
-    """Average mm over the square of pixels around a point. Land with no color is 0; a pixel of a border or a contour line is left out."""
+    """Average mm over the square of pixels around a point. Land with no color is 0; a border's pixel is left out.
+    A step's edge is drawn in the bar's color and its inside a tenth see-through, the land's gray coming up from under it: both are that step."""
     x, y = pixel(lat, lon)
     box = a[y - half:y + half + 1, x - half:x + half + 1].reshape(-1, 3)
-    colors, mm = np.array([c for c, _ in bar] + [(229, 229, 229)]), np.array([v for _, v in bar] + [0.0])
+    c = np.array([c for c, _ in bar])
+    colors, mm = np.vstack([c, c * .9 + LAND * .1, [LAND] * 3]), np.array([v for _, v in bar] * 2 + [0.0])
     gap = np.abs(box[:, None] - colors[None]).sum(2)
     ok = gap.min(1) <= 24
     if ok.mean() < .5:
@@ -270,7 +273,7 @@ def check(pics, out):
 
 
 # ---------- what fell ----------
-AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={}&elements=PREC&duration=HOURLY&beginDate=2026-11-17%2000:00&endDate=2026-12-30%2023:00"
+AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={}&elements=PREC&duration=HOURLY&beginDate=2026-11-16%2000:00&endDate=2026-12-30%2023:00"
 
 
 def gauges(path):
@@ -280,7 +283,7 @@ def gauges(path):
         with urllib.request.urlopen(AWDB.format(g), timeout=120) as r:
             v = {dt.datetime.strptime(x["date"], "%Y-%m-%d %H:%M"): x["value"] for x in json.loads(r.read())[0]["data"][0]["values"] if x.get("value") is not None}
         at = {}
-        for d in (dt.datetime(2026, 11, 18, 4) + dt.timedelta(i) for i in range(43)):
+        for d in (dt.datetime(2026, 11, 17, 4) + dt.timedelta(i) for i in range(44)):
             near = [v[t] for t in (d - H, d, d + H) if t in v]
             if near:
                 at[d.date()] = float(np.median(near))

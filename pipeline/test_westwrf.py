@@ -113,7 +113,13 @@ m[y - 10:y + 11, x - 10:x + 11] = 229
 assert w.spot(m, bar, 40.59, -111.64, 1) == 0, "bare land is 0"
 m[y - 1:y + 2, x - 1:x + 2] = colors[5]
 m[y, x] = 0
-assert w.spot(m, bar, 40.59, -111.64, 1) == 11, "a border line's pixel is left out"
+assert abs(w.spot(m, bar, 40.59, -111.64, 1) - 11) < 1e-9, "a border line's pixel is left out"
+m[y - 1:y + 2, x - 1:x + 2] = (100, 107, 237)
+real = [((86, 114, 243), 13.5), ((88, 88, 238), 17.5), ((90, 70, 235), 25.0)]
+assert w.spot(m, real, 40.59, -111.64, 1) == 17.5, "the inside of a step, though its color is nearer the bar's step below"
+m[y - 1:y + 2, x - 1:x + 2] = (103, 88, 234)
+assert w.spot(m, real, 40.59, -111.64, 1) == 25, "and here nearer one that is two edges away"
+m[y - 1:y + 2, x - 1:x + 2] = colors[5]
 assert 0 < w.spot(m, bar, 40.59, -111.64, 3) < 11
 m[y - 10:y + 11, x - 10:x + 11] = 0
 refuses(w.spot, m, bar, 40.59, -111.64, 1)
