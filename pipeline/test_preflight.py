@@ -310,6 +310,24 @@ def test_lookbacks():
     one("before the row above it", (f, None, good + good.replace("04:30", "04:10")), n=n + 2)
 
 
+def test_why_a_number_moved():
+    f = "live/lookbacks.csv"
+    n, _ = last(f)
+    move = "before,move,2026-12-31 14:20,Winter Park,2026-12-31,2027-01-01,the front goes north overnight,22 to 16,70,,,,,,opus-5.6/chat\n"
+    then = "after,move,2027-01-01 09:50,Winter Park,2026-12-31,2027-01-01,,,,right by luck,no,partly,ratio,the front stayed and the snow was lighter,opus-5.6/morning\n"
+    blank = move.replace("the front goes north overnight", "not known").replace(",70,", ",,")
+    assert run((f, None, move + then)) == run((f, None, blank)) == run((f, None, move + then.replace("right by luck", "right reason").replace("ratio", "none"))) == run((f, None, move + then.replace("right by luck", "missed").replace("ratio", "stake"))) == []
+    after = move.replace("12-31 14:20", "12-31 15:20").replace("2026-12-31,2027-01-01", "2027-01-02,2027-01-03")
+    assert run((f, None, move + after + then)) == []                                                    # the next storm's mornings touch, and it is another number
+    for old, new, words in (("22 to 16", "down six", "way 'down six'"), (",70,", ",,", "chance is empty when"), ("the front goes north overnight", "not known", "chance is empty when"), (",70,", ",95,", "chance '95'"),
+                            ("12-31 14:20", "12-31", "when '2026-12-31'"), ("2026-12-31 14:20", "2027-01-01 05:00", "before the last report morning"), ("Winter Park", "Colorado", "where 'Colorado'")):
+        one(words, (f, None, move.replace(old, new, 1)), n=n + 1)
+    for old, new, words in (("right by luck", "that way", "went 'that way'"), ("ratio", "none", "miss none goes with"), ("right by luck", "right reason", "miss none goes with"), ("2027-01-01 09:50", "2026-12-31 15:50", "waits for the last report")):
+        one(words, (f, None, move + then.replace(old, new, 1)), n=n + 2)
+    good = "after,setup,2027-01-03 09:50,Alta,2027-01-02,2027-01-03,,,,that way,no,yes,ratio,x,opus-5.6/morning\n"
+    one("miss 'ratio'", (f, None, good), n=n + 1)                                                       # the setup's own words stay as they were
+
+
 def test_reported():
     n, _ = last(R)
     good = "2026-12-23,copper,7,reported,28,20,05:30,2026-12-23,,report,,3\n"

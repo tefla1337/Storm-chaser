@@ -297,8 +297,10 @@ def setup_reads(main):
     return out
 
 
-LOOK = {"row": ("before", "after"), "kind": ("setup", "trip"), "where": ("Alta", "Jackson", "Colorado")}
+LOOK = {"row": ("before", "after"), "kind": ("setup", "trip", "move"), "where": ("Alta", "Jackson", "Colorado")}
 AFTER = {"went": ("that way", "other way", "neither"), "shown": ("yes", "no", "can't tell"), "held": ("yes", "partly", "no"), "miss": ("none", "cold", "track", "timing", "wind", "amount", "split", "other")}
+MOVE = {"where": ("Alta", "Jackson", "Steamboat", "Winter Park", "Copper", "A-Basin", "Snowmass")}
+MOVE_AFTER = {"went": ("right reason", "right by luck", "missed"), "miss": (*AFTER["miss"], "ratio", "stake")}
 TRIP_ONLY = {"decide_by": "before", "good_days": "after", "turns_if": "before", "known": "before"}
 
 
@@ -332,6 +334,24 @@ def trip_row(r, before):
     return why
 
 
+def move_row(r, before):
+    """What a move's row must hold (live/lookbacks.csv, "MOVE ROWS")."""
+    why = []
+    if before:
+        if not re.fullmatch(r"\d+(\.\d+)? to \d+(\.\d+)?", r["way"]):
+            why.append(f"way {r['way']!r} is not the number then and now, as \"22 to 16\"")
+        if (r["hangs_on"] == "not known") != (r["chance"] == ""):
+            why.append("chance is empty when the reason is \"not known\", and only then")
+        if r["when"][:10] >= r["snow_to"]:
+            why.append("a move's before row is written before the last report morning")
+    else:
+        if r["when"][:10] < r["snow_to"]:
+            why.append("an after row waits for the last report")
+        if (r["went"] == "right reason") != (r["miss"] == "none"):
+            why.append("miss none goes with right reason, and only with it")
+    return why
+
+
 def considering(main):
     """live/considering.csv: whether he is considering a longer trip (considering.py)."""
     if not (main / "live/considering.csv").exists():
@@ -358,8 +378,8 @@ def lookbacks(main):
     """live/lookbacks.csv: what each storm hung on, written before it and never after, and how it came out (its header; lookbacks.py)."""
     rows, out = table(main, "lookbacks")
     for n, r in rows:
-        before, trip = r["row"] == "before", r["kind"] == "trip"
-        one_of = LOOK | ({"way": lookbacks_py.ANSWERS} if before and trip else {} if before else AFTER | ({"went": ("yes", "passed", "elsewhere", "not said")} if trip else {}))
+        before, trip, move = r["row"] == "before", r["kind"] == "trip", r["kind"] == "move"
+        one_of = LOOK | ({"way": lookbacks_py.ANSWERS} if before and trip else {} if before else AFTER | ({"went": ("yes", "passed", "elsewhere", "not said")} if trip else MOVE_AFTER if move else {})) | (MOVE if move else {})
         why = [f"{k} {r[k]!r} is not one of {'; '.join(v)}" for k, v in one_of.items() if r[k] not in v]
         why += [f"{k} {r[k]!r} is not YYYY-MM-DD" for k in ("snow_from", "snow_to") if not is_day(r[k])]
         why += [f"{k} is empty" for k in (("hangs_on", "way") if before else ("lesson",)) if not r[k]]
@@ -368,7 +388,7 @@ def lookbacks(main):
         lo, hi = (5, 95) if trip else (10, 90)
         if before and trip and r["where"] == "Colorado":
             why += ["chance is left empty in Colorado, where no good ski day is counted"] * bool(r["chance"])
-        elif before and not (r["chance"].isdigit() and lo <= int(r["chance"]) <= hi):
+        elif before and not (move and not r["chance"]) and not (r["chance"].isdigit() and lo <= int(r["chance"]) <= hi):
             why.append(f"chance {r['chance']!r} is not {lo} to {hi}")
         elif before and r["way"] == "no lean" and r["chance"] != "50":
             why.append("no lean goes with chance 50")
@@ -376,6 +396,8 @@ def lookbacks(main):
             why.append(f"when {r['when']!r} is not YYYY-MM-DD HH:MM")
         elif not why and trip:
             why += trip_row(r, before)
+        elif not why and move:
+            why += move_row(r, before)
         elif not why and before and (dt.date.fromisoformat(r["snow_from"]) - dt.date.fromisoformat(r["when"][:10])).days < 2:
             why.append("a before row is written two days or more before the first report morning")
         elif not why and not before and r["when"][:10] < r["snow_to"]:
