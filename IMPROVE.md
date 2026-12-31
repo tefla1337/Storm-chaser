@@ -16,7 +16,7 @@ process, advocate.
 ## Open
 
 ### Critic note, Dec 31 2026 (hike-to laps)
-- [accuracy] **"Where to ski" was checked against trail maps, which don't say how you get to hike-to terrain (critic note, Claude, Dec 31 2026).** *Evidence:* it sent people to East Castle off Sugarloaf by a traverse; [Alta](https://www.alta.com/stories/the-8-steepest-ski-runs-at-alta) says Supreme and a 30 to 45 minute sidestep. Found only when the terrain alerts read Alta's own list.
+- [accuracy] **"Where to ski" was checked against trail maps, which don't say how you get to hike-to terrain (critic note, Claude, Dec 31 2026).** *Evidence:* it would have sent people to East Castle off Sugarloaf by a traverse, had it opened; [Alta](https://www.alta.com/stories/the-8-steepest-ski-runs-at-alta) says Supreme and a 30 to 45 minute sidestep. Found only when the terrain alerts read Alta's own list.
   *Proposal:* check the lift and the time of the other hike-to laps (Highland Bowl, Jackson's Headwall and Casper Bowl, A-Basin's East Wall, Steamboat's East Face) on each resort's own page. (Claude, Dec 31)
 
 ### Critic note, Dec 31 2026 (phone check)
