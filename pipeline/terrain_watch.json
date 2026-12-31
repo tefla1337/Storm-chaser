@@ -9,8 +9,8 @@
   "every_min": 5,
   "watch": [
     {"name": "Sugarloaf Pass gate", "resort": "Alta", "any": ["gate:Sugarloaf Pass"], "star": true},
-    {"name": "Devil's Castle", "resort": "Alta", "any": ["area:Devil's Castle", "run:Devil's Castle"], "star": true},
-    {"name": "East Castle", "resort": "Alta", "any": ["area:East Castle", "run:East Castle"], "star": true},
+    {"name": "Devil's Castle", "resort": "Alta", "any": ["area:Devil's Castle", "run:Devil's Castle"], "star": true, "way": "Off Sugarloaf, then a sidestep through the gate near the top."},
+    {"name": "East Castle", "resort": "Alta", "any": ["area:East Castle", "run:East Castle"], "star": true, "way": "Off Supreme, then a sidestep of about 30 to 45 minutes."},
     {"name": "Baldy Chutes", "resort": "Alta", "any": ["area:Mount Baldy", "run:Baldy Chutes"], "star": true, "way": "Off Sugarloaf, then a 25 to 40 minute hike."},
     {"name": "Catherine's Area", "resort": "Alta", "any": ["area:Catherine's Area"], "star": true},
     {"name": "Supreme lift", "resort": "Alta", "any": ["lift:Supreme"], "star": true},
