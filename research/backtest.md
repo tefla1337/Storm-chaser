@@ -6807,3 +6807,47 @@ Code: `research/vernier_wind.py`; the model is run by `research/vernier_run.py`.
 **What it can't show:** whether the forecasters help. Fifteen changes are nine storms at most, two of them written up; three of the fifteen are one Christmas storm. "Moved the call" is the writer's own word for what mattered, and the 4:35 am number already holds the posts of the day before.
 
 **How to redo the count:** `system` rows of `live/forecasts.csv` in file order, each against the last row for the same site that shares a report morning with it, counted when the two cover the same mornings (`snow_from`..`snow_to`; rows with neither: the days after `start`..`end`), all ahead, and `snow_ml` differs. Matching on the mornings alone gives 88: it pairs Jackson's Dec 14 row with Dec 19's, across four rows for the longer storm; then the "Moved the call:" lines in `live/briefs/` to Dec 24 and `live/updates/` since.
+
+## Is there anything for us in San Diego's West-WRF, at Alta or on its 3 km map? (PLAN §104; Dec 30 2026)
+**For Aybars: no, not this winter so far. Nothing changes.** Its Alta snow chart missed by more than what we already read for the next day and three days out, and by about the same at five. Its 3 km map was no closer than its own 9 km map at Alta or Jackson. This is six weeks and a handful of storms: a screen, not proof.
+West-WRF is UC San Diego's regional model (CW3E): 200 members at 9 km for the Alta chart, single runs at 9 and 3 km for the maps. Rules fixed at 6439fa8, before any of its numbers was set beside a report; scored once. All of this is a *description*.
+
+**1. The Alta chart: NOTHING SHOWN** (00z runs of Nov 17 to Dec 29; inches a morning, dry mornings in)
+
+| | Day 1 (35 mornings, 7 of 6"+) | Day 3 (36, 8 of 6"+) | Day 5 (35, 6 of 6"+) |
+|---|---|---|---|
+| Fell / West-WRF said, all mornings | 89 / 57 | 105 / 75 | 81 / 52 |
+| **Average miss as it comes:** West-WRF | 1.61 | 1.95 | 2.01 |
+| Utah's middle · NBM · the two averaged | 1.19 · 1.39 · 1.09 | 1.38 · 1.53 · 1.34 | 2.02 · 1.88 · 1.94 |
+| **After one factor each, from the other weeks:** West-WRF | 1.90 | 1.95 | 2.15 |
+| Utah's middle · NBM · the two averaged | 1.26 · 1.84 · 1.09 | 1.42 · 1.74 · 1.37 | 2.03 · 2.01 · 1.99 |
+| (a) West-WRF's gain over the best of those (needs 10%) | -75% (-121 to -31) | -42% (-102 to -2) | -8% (-20 to 6) |
+| (b) Half of it mixed into our start (needs 5%, and more than the other mix) | 12% (-34 to 32) | -11% (-45 to 12) | -2% (-11 to 8) |
+| The same mix with the other one we hold | 36% (-3 to 54) | 0% (-23 to 26) | 2% (-5 to 9) |
+| 6"+ mornings it caught, as it comes · after the factor | 2 of 7 · 3 | 3 of 8 · 5 | 0 of 6 · 2 |
+| Utah's middle, the same | 6 · 5 | 7 · 7 | 3 · 2 |
+
+Only days 3 and 5 decide; our start is NBM on day 1 and Utah's middle after. False 6"+ calls: none by West-WRF as it comes; 2, 1 and 0 after the factor. Ranges are 90%, whole weeks redrawn.
+- **It reads low at Alta, on the big mornings:** 34" of the 69" that fell on day 1's seven mornings of 6"+, 40" of 81" on day 3's eight, while saying a bit more than fell on the rest (24" for 21", 35" for 25"). One factor can't mend both.
+- **Beside our own calls, too few to grade:** for Dec 22 and 23 it said 9 to 12" on five days running, we said 16 to 18", 19" fell. For the small storm of Dec 26 to 28 it said 7 to 8", we said 6", 6" fell.
+
+**2. The 3 km map against the 9 km one, both from the American model: NOT SHOWN.** 3 km missed by 4% more (90% range 9% more to level), 37 days each, Alta and Jackson, days 1 and 3 together, after factors.
+
+| Water, inches a day | Fell | 3 km said | 9 km said | Miss after factor, 3 km · 9 km | 3 km's gain |
+|---|---|---|---|---|---|
+| Alta, day 1 | 9.6 | 7.4 | 7.5 | 0.192 · 0.182 | -5% (-26 to 4) |
+| Alta, day 3 | 8.0 | 7.3 | 5.4 | 0.184 · 0.195 | 6% (-16 to 28) |
+| Jackson, day 1 | 7.4 | 5.7 | 5.8 | 0.133 · 0.118 | -12% (-27 to 4) |
+| Jackson, day 3 | 7.6 | 4.9 | 4.7 | 0.171 · 0.160 | -7% (-28 to 10) |
+
+Said and fell are sums over the 37 days. Read over 7 by 7 pixels the answer is the same (-4%, -9 to 1).
+- **The maps are melted water, not snow depth,** though they are titled "Accumulated Snowfall": at Alta the chart's inches are 9.7 and 13.6 times the 9 km map's at hours 36 and 84. A "1.6 in" there is a foot or more of snow.
+
+**Looks taken afterwards (`after`), no say**
+- **Its snow seems to come about 6 hours early.** With its window moved 6 hours earlier it follows the reports better (r 0.66 to 0.84 on day 1, 0.72 to 0.82 on day 3, 0.56 to 0.64 on day 5) and misses by 1.14, 1.49 and 1.97. That isn't our reading of its clock: against the hours printed on the maps the chart fits best unmoved. Even so moved it would pass neither bar on days 3 and 5 (+1% at best over the best we hold, +4% at best mixed in). Chosen after seeing the scores, so a lead at most. NBM leans the same way on day 1.
+- **With the mornings Utah has no reading for put back** (43, 41 and 39 mornings), West-WRF misses by 7% and 9% more than NBM on days 1 and 3 and the same on day 5, every range across zero.
+
+**How well the pictures read.** 193 were asked for, once each, and all came: 43 charts and 150 maps, of which 148 are scored (two are for Jan 1). The chart's blue line is the members' average, not their median: it is within 6% of the average its own lower panel gives (126 looks), and 10% over the median. A 24 hour amount is good to about 0.2", up to 0.5" on the one chart that ran to 120". The maps are good to a color step, and above 40 mm one color covers 40 to 70; a spot is good to about 1.5 km, half a 3 km square.
+**Limits.** One early season. Utah's day 1 total is known only within 2" or more on 22 of its 35 mornings, where its two lines lie together (its middle is used); 8, 5 and 4 mornings had none, Nov 18's 19" among them on day 1. Factors use weeks after as well as before. Rain is in the gauges, not in the maps. The European-fed maps weren't read. Colorado isn't on the 3 km map.
+**What follows, by the rules:** closed; no spring grade is owed.
+Code: `research/westwrf.py`. The numbers read off: the project's files, `westwrf/read/`.
