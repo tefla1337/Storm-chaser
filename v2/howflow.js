@@ -33,7 +33,7 @@ const HOWFLOWS = (() => {
         ["What we do with it", [
           ["idea", "Something looks off", "a miss, or a hunch", "Usually it's the same miss for the third time at the same mountain. Sometimes it's something skiers have always said."],
           ["test", "Test it on past winters", "rules written first", "The test, the winters and the passing mark are written down and reviewed before anybody opens the results."],
-          ["rule", "Change the method", "m27 today", "If it holds up it goes in, and the version number goes up, so old forecasts aren't graded as if they'd known.", "out"],
+          ["rule", "Change the method", "m28 today", "If it holds up it goes in, and the version number goes up, so old forecasts aren't graded as if they'd known.", "out"],
         ]],
       ],
       ["global>watch", "short>watch", "nbm>watch", "people>setup", "ground>lanes", "watch>lanes", "lanes>setup", "lanes>num", "setup>num", "num>ski", "ski>call", "num>map", "num>log", "ground>score", "log>score", "score>idea", "archive>test", "idea>test", "test>rule:holds up", "rule>num"],
@@ -63,14 +63,15 @@ const HOWFLOWS = (() => {
         ]],
         ["Argue with it", [
           ["move", "A named reason to move it", "rule card, gauge, newer run, forecaster", "For example: 700 mb wind from 280 to 340 degrees and −10 C or colder at Alta, where NBM has run low. \"The Euro is higher\" isn't a reason, since the Euro is already in there."],
+          ["posts", "Lock it, then read the posts", "before_posts.py, the 9:35 am update", "Once the resort reports and the newer runs are in, our number and the reason for it get saved. Then we open OpenSnow and Jim Steenburgh. If a post changes our mind, the number moves, and we save what moved it and by how much. Started December 31, and we read the result once, on April 30.", "store"],
           ["range", "Set the range", "band_score.py --range", "From 4 to 9 days out the width comes from past winters. A 12\" call starts at 4 to 24\" four days ahead and 3 to 28\" a week ahead. In Colorado, 3 to 8 days out, it comes from what storms with a number like it actually brought, so the same 12\" at Steamboat starts at 5 to 19\". Closer in it's a judgment call, except tomorrow's number in Colorado, other than A-Basin's: 3\" at Copper starts at 2 to 7\"."],
         ]],
         ["Out it goes", [
           ["odds", "Likely band and odds", "lognormal, 5% steps", "Worked out from the three numbers by formula. Nobody gets to nudge them.", "out"],
-          ["log", "Logged", "ml, lo, hi, m27, time", "Before the storm, next to the models' numbers for the same mornings. It can't be edited afterward, only added to.", "store"],
+          ["log", "Logged", "ml, lo, hi, m28, time", "Before the storm, next to the models' numbers for the same mornings. It can't be edited afterward, only added to.", "store"],
         ]],
       ],
-      ["storm>when", "east>half:yes", "when>fall:started", "when>three:tomorrow", "when>mid:2 to 9 days", "when>warm:Alta", "when>word:10+ days", "fall>left:yes", "warm>chart:no", "warm>tenth:yes", "left>move", "three>move", "mid>move", "chart>move", "tenth>move", "half>move", "move>range", "range>odds", "range>log"],
+      ["storm>when", "east>half:yes", "when>fall:started", "when>three:tomorrow", "when>mid:2 to 9 days", "when>warm:Alta", "when>word:10+ days", "fall>left:yes", "warm>chart:no", "warm>tenth:yes", "left>move", "three>move", "mid>move", "chart>move", "tenth>move", "half>move", "move>posts", "posts>range", "range>odds", "range>log"],
       { label: "How the snow number is chosen", start: "when" }
     );
 

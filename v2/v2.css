@@ -138,21 +138,9 @@ footer { background: #17393d; }
 }
 
 /* the open decision, both sides of it */
-.pick2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; margin: 22px 0 14px; }
-.side { border-top: 3px solid var(--ink); padding-top: 12px; }
-.side h3 { font-size: 25px; font-weight: 700; }
-.side h3 a, .st h3 a, .sfr h3 a, .sr h3 a { color: inherit; text-decoration: none; }
-.side h3 a:hover, .st h3 a:hover, .sfr h3 a:hover, .sr h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.side .big { display: flex; gap: 12px; align-items: baseline; margin: 6px 0 10px; line-height: 1.2; }
-.side .big b { font: 700 52px/1 var(--face); }
-.side .tbl { margin: 12px 0 0; }
+.sfr h3 a, .sr h3 a { color: inherit; text-decoration: none; }
+.sfr h3 a:hover, .sr h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tipline { border-left: 0; font-size: 19px; line-height: 1.45; max-width: 60ch; }
-@media (max-width: 700px) {
-  .pick2 { gap: 16px; }
-  .side .big { display: block; }
-  .side .big span { display: block; font-size: 15px; margin-top: 4px; }
-      .side h3 { font-size: 22px; }
-}
 
 /* storm by storm */
 .k { display: inline-block; width: 22px; height: 12px; border-radius: 2px; margin: 0 4px 0 12px; vertical-align: -1px; }
@@ -160,12 +148,6 @@ footer { background: #17393d; }
 .k.b { background: var(--indigo); }
 .k.w { background: var(--soft); }
 .k.f { background: var(--ink); width: 12px; height: 12px; border-radius: 0; transform: rotate(45deg); }
-.st { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px 56px; padding: 24px 0 26px; border-top: 2px solid var(--ink); }
-.st h3 { font-size: 28px; font-weight: 700; }
-.st .when { color: var(--dim); margin: 3px 0 10px; }
-.st .words p { max-width: 46ch; }
-.st .rows { border: 0; margin: 0; }
-.st .open { margin: 14px 0 0; }
 .sr.lite { grid-template-columns: 1fr auto; gap: 2px 14px; padding: 10px 0 9px; }
 .sr.lite > * { grid-row: auto; grid-column: auto; }
 .sr.lite .plot, .sr.lite .said { grid-column: 1 / -1; margin: 4px 8px 0 0; }
@@ -181,7 +163,7 @@ footer { background: #17393d; }
 .cols { columns: 2; column-gap: 56px; }
 .cols p { break-inside: avoid; }
 @media (max-width: 860px) {
-  .hero2, .st { grid-template-columns: minmax(0, 1fr); }
+  .hero2 { grid-template-columns: minmax(0, 1fr); }
   .hero2 .b, .hero2 .c, .top h1 { grid-column: 1; grid-row: auto; }
   .cols { columns: 1; }
 }
@@ -245,7 +227,6 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .sr.lite .plot { grid-column: 1; margin-left: 2px; }
   .sr.lite .said { grid-column: 2; align-self: center; min-width: 92px; text-align: right; }
   .sr.lite .said span { display: none; }
-  .st { padding: 18px 0; }
 }
 @media (max-width: 350px) { .sr.lite h3 { font-size: 19px; } }
 
@@ -268,9 +249,6 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
 .sorts span { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .sorts b { min-width: 72px; }
 .sorts .q { padding: 3px 9px; border-radius: 3px; font-size: 15px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.winters { border-top: 3px solid var(--ink); margin-top: 34px; padding-top: 14px; }
-.winters > h3 { font-size: 25px; font-weight: 700; }
-.winters > p { max-width: 68ch; }
 .wt { display: grid; column-gap: 12px; grid-template-columns: 132px minmax(0, 1fr); margin: 16px 0 12px; }
 .wm { position: relative; height: 24px; margin-right: 16px; }
 .wm span { position: absolute; font-size: 14px; color: var(--dim); }
@@ -292,10 +270,6 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .wy { padding-right: 8px; }
   .wy b { font-size: 15px; }
   .wy small { font-size: 13px; }
-}
-@media (max-width: 860px) {
-  .pick2 { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .side .big { display: flex; }
 }
 /* phone: storms, mountains and tools in a strip that slides; the tools in two rows, so most are in sight */
 @media (max-width: 819px) {
@@ -347,31 +321,21 @@ select { font: 600 17px/1.2 var(--face); color: inherit; background: var(--bg); 
   .moves td:last-child { padding-left: 8px; }
 }
 /* the chase */
-.trips > .on { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
-.trips > .on p { margin: 6px 0 0; max-width: 76ch; }
 .take { margin: 22px 0 6px; }
 .take p { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
 .big3 { font-size: 25px; font-weight: 700; }
-.why h4 { font: 700 20px/1.2 var(--face); margin: 0 0 6px; }
-.pick2.why { margin-top: 12px; }
-.gap .us td { font-weight: 700; color: var(--hot); }
-.gap td, .gap th { padding-block: 6px; }
 .why p { margin: 10px 0 0; max-width: 60ch; }
 .wide { max-width: 76ch; }
 .trip { grid-template-columns: 112px repeat(var(--n), minmax(0, 1fr)); }
 .trip .l b { display: block; font: 600 16px/1.15 var(--face); color: var(--ink); }
-.matrix.co { max-width: 760px; }
-.trips .block { border-top: 3px solid var(--ink); padding-top: 14px; margin-top: 30px; }
 
 @media (max-width: 860px) { .trip { grid-template-columns: 88px repeat(var(--n), minmax(0, 1fr)); } .trip .l b { font-size: 14px; } }
-@media (max-width: 560px) { .trips > .on { grid-template-columns: 1fr; gap: 10px; } .trips > .on .sign { justify-self: start; } }
 .mc.odd i[style] { height: calc(var(--h) * .55); }
 .mc.odd small { align-self: start; padding-top: 7px; }
 @media (max-width: 819px) { .mc.odd i[style] { height: var(--h); } }
 .mkey .mc.odd i[style] { height: var(--h); }
-.big3 + p, .winters > h3 + p { margin-top: 8px; }
+.big3 + p { margin-top: 8px; }
 .changes h2 + .md { margin-top: 8px; }
-.trips .mc.s0 { background: color-mix(in srgb, var(--ink) 4%, var(--bg)); }
 /* ---- Explore, round 4 ---- */
 .explore { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 0 44px; align-items: start; }
 .explore .tool > h1 { margin-top: 0; }
@@ -908,7 +872,6 @@ button.farsay::after { content: ""; flex: none; width: 7px; height: 7px; margin-
 .cols > p:first-child, .cols > ul:first-child { margin-top: 0; }
 .cols p { margin: 0 0 14px; } /* a margin above would start the second column lower than the first */
 .feel + .row { margin-top: 14px; }
-.winters .mkey + .small { margin-top: 12px; }
 .kk { white-space: nowrap; }
 .look.figs { align-content: start; }
 .look.figs p { align-content: start; }

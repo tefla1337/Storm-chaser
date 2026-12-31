@@ -4,7 +4,9 @@ Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overni
 every section, so an old one drops off the page by itself.
 
 ## What changed (2026-12-30, afternoon)
-NBM's midday run and Salt Lake's own grid both came up for Alta's weekend storm, and the American main run no longer pinches a low off to the southwest before it reaches Utah. So I'm up from 15" to 17" for the January 2 and 3 reports. With the trip now solo, Saturday to Monday, that's enough to go. No other snow numbers moved.
+NBM's midday run and Salt Lake's own grid both came up for Alta's weekend storm, and the American main run no longer pinches a low off to the southwest before it reaches Utah. So I'm up from 15" to 17" for the January 2 and 3 reports. With the trip now solo, Saturday to Monday, that's enough to go.
+
+This evening Jackson went from 5" to 8" for the January 2 and 3 reports. Utah's own charts finally updated, with the 12z run, and came up a lot there, and NBM's evening run is in the same place. No other snow numbers moved.
 
 ## Headline (2026-12-30, afternoon)
 Deep, heavy snow Thursday, a colder storm Saturday.
@@ -23,7 +25,7 @@ The weekend storm hangs on whether its trough crosses in one piece, and the midd
 
 The European runs average about 23" at Alta for the two mornings and the American about 17". I'm at 17", because those charts run high there, and NBM and Salt Lake's own grid both came up to about the same today.
 
-What's left is how far south the best moisture goes, since Salt Lake's forecasters favor southern Utah on Saturday. Utah's own snow charts are two days late, and Thursday's short-range models are the next real look.
+What's left is how far south the best moisture goes, since Salt Lake's forecasters favor southern Utah on Saturday. Utah's own snow charts are back this evening after two days, at about 16" from both models, right by my number. Thursday's short-range models are the next real look.
 
 <!-- days: 2027-01-02 to 2027-01-03; show: snow, amounts, timing -->
 Either way it's colder, and it lands on top of the heavy stuff, which is the order you want. About 17" comes at Alta between Friday's leftovers, Saturday and Saturday night, on light wind. Sunday is the best morning of the week in Utah, and Jackson only catches the edge.
@@ -71,5 +73,5 @@ For those mornings go by our numbers. For Alta that's 22" by New Year's and 17" 
 
 What I don't believe is the single European run, which gets Alta to 112". A big piece of that is one huge day on Tuesday, January 12, about 26", and its own members average a third of it. Past January 7 no day stands out. That's a wet pattern, not a storm to circle yet.
 
-## Latest look (2026-12-30, 12:16 pm)
-Nothing moved: the 12z European and American runs keep the New Year storms in Utah and Wyoming. The European trimmed Alta on Sunday and dropped the huge January 12 day we already doubted.
+## Latest look (2026-12-30, 6:24 pm)
+Jackson is up to 8" from 5" for the January 2 and 3 reports, after Utah's late charts and NBM both rose. Alta stays a GO: NBM has 17" for Sunday and Monday, so the second opinion's yes stands.

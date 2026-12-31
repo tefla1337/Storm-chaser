@@ -40,6 +40,13 @@ nothing personal, no scores that are set for a later date.
 | The Weather Service in Alta's start, 3.67" to 3.44" | `model-trust.md`, "Alta: the Weather Service in the start"; §97 (`m27`) |
 | The seven chutes in Snowbird's Cirque, 20 feet | `local.json` on `storm-maps`; the video it names |
 
+## Before it went live (Dec 30 2026, evening)
+
+| On the page | Source |
+|---|---|
+| Our number locked before the posts (`m28`) | `pipeline/SCAN.md`, "Before the posts"; `research/PLAN.md` §103 (counts Feb 10, reading Apr 30) |
+| The mountain screen, one number over its range | the live app, Dec 30, 10:49 pm Mountain, by `howshots.js` |
+
 ## The workings and the second round (Dec 29 2026)
 
 | On the page | Source |

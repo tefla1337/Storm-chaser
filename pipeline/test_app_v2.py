@@ -154,6 +154,47 @@ def test_a_mountain_with_a_picture_has_all_of_it():
             assert live == "jackson" or fixed["rise"] == now, (name, "drawn with an older rise of snow with height: run the picture's page files again")
 
 
+def test_every_lap_can_be_drawn_and_found():
+    """assets/where/: each mountain's laps are in its own zones and on its own pictures, with an outline inside them and a lift the picture knows, where it shows that lift at all."""
+    js, home = (ROOT / "v2" / "where.js").read_text(encoding="utf-8"), ROOT / "v2" / "assets"
+    place = dict(re.findall(r'"?(\w+)"?: "([\w-]+)"', js[js.index("const PLACE = {"):js.index("},", js.index("const PLACE = {"))]))
+    peaks = re.findall(r'\["(\w+)"', "".join(re.findall(r"pics: \[(.*)\] \},", (ROOT / "v2" / "peak.js").read_text(encoding="utf-8"))))
+    assert set(place) == set(peaks) and {f.stem for f in (home / "where").glob("*.json")} == set(place.values())
+    for slug in set(place.values()):
+        w = json.loads((home / "where" / f"{slug}.json").read_text(encoding="utf-8"))
+        assert len(w["laps"]) > 12 and any(q.get("top") for q in w["laps"]), slug
+        for q in w["laps"]:
+            assert q["a"] in w["areas"] and q["n"] and 1 <= len(q["r"]) <= 6 and q["l"] and all(0 <= x <= 5 for x in q["lv"]), (slug, q["n"])
+            if "pic" not in q:
+                continue
+            lifts = json.loads((home / "peak" / f"{q['pic']}.json").read_text(encoding="utf-8"))["lifts"]
+            assert place[q["pic"]] == slug and (q["s"] is None or q["s"] in lifts) and q["ft"] > 250, (slug, q["n"])
+            assert q["d"] and all(len(d) > 5 and len(d) % 2 == 0 and all(-1 <= x <= 101 for x in d) for d in q["d"]), (slug, q["n"])
+            assert q["box"][0] < q["box"][2] and q["box"][1] < q["box"][3] and all(-1 <= x <= 101 for x in q["at"]), (slug, q["n"])
+
+
+def test_the_laps_for_a_day():
+    """where.js: open runs only, the plan's order, well-known first in a step, one for each lift in a step, a part of the mountain's next lap off another lift when there is room, three at most, and never a lap no picture shows, but for one line of words. And the plan's words, short."""
+    if not shutil.which("node"):
+        return
+    js = (ROOT / "v2" / "where.js").read_text(encoding="utf-8")
+    code = 'const cap = (s) => s[0].toUpperCase() + s.slice(1), OPEN = new Set(["o", "g", "p"]);' + js[js.index("function pick("):js.index("/* ---- words")] + "const parts = (s) => s.split(/(?<=\\.)\\s+/).filter(Boolean);" + js[js.index("const intro = "):js.index("/* ---- the button")] + """
+const lap = (n, a, l, more = {}) => ({ n, a, l, r: [n], pic: "x", ...more }),
+  W = { laps: [lap("A1", "A", "one"), lap("A2", "A", "one"), lap("B1", "B", "one", { top: 1 }), lap("C1", "C", "two", { via: ["Way"] }), lap("D0", "D", "three", { low: 1 }), lap("E1", "E", "four", { r: ["E1", "E2"] }), lap("F1", "F", "five", { pic: undefined, top: 1 }), lap("G1", "G", "six"), lap("H1", "H", "seven"), lap("H2", "H", "seven"), lap("H3", "H", "eight")] },
+  areas = ["A", "B", "C", "D", "E", "F", "G", "H"],
+  plan = (...g) => ({ groups: g.map((x) => ({ areas: x.map((i) => ({ i, why: "" })) })) }),
+  st = (o) => Object.fromEntries("A1 A2 B1 C1 Way D0 E1 E2 F1 G1 H1 H2 H3".split(" ").map((r) => [r, "o"]).concat(Object.entries(o))),
+  see = (p, s) => { const t = today(p, W, areas, st(s)); return [t.picks.map((q) => q.n).join(" "), t.also?.n || ""]; };
+console.log(JSON.stringify([see(plan([0, 1], [2]), {}), see(plan([0, 1], [2]), { B1: "c", A1: "h" }), see(plan([2]), { Way: "c" }), see(plan([3, 4]), { E2: "c" }), see(plan([3, 4]), {}), see(plan([5, 0], [2, 4, 6, 7]), {}), see(plan([0]), { A1: "c", A2: "c" }), see(plan([7], [2]), {}),
+  why({ why: "Trees beside the runs help you see the bumps. Partly out of the wind, so it may hold a little extra. Groomed runs feel the wind less." }), why({ why: "Sun from 10 am to 2 pm. Something new." }), why({ why: "Sun." }, true),
+  intro({ say: "Look for shade. Tucker Mountain should hold the softest snow. Save the Resolution side for the middle of the day." }, [{ g: 0 }]), intro({ say: "Look for shade. Tucker Mountain should hold the softest snow." }, [{ g: 1 }]),
+  back({ say: "Stay near trees. May be back: Devil's Castle and Castle Apron, closed today but open in the week before." }), back({ say: "Stay near trees." })]));"""
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert got[:8] == [["B1 C1", ""], ["A2 C1", ""], ["", ""], ["D0", ""], ["E1 D0", ""], ["A1 C1 E1", "F1"], ["", ""], ["H1 H3 C1", ""]], got
+    assert got[8:] == ["Trees beside it, a bit out of the wind", "Sun from 10 am to 2 pm, something new", "", "Look for shade. Tucker Mountain should hold the softest snow.", "Look for shade.",
+                       "May be back: Devil's Castle and Castle Apron.", ""], got[8:]
+
+
 def test_a_mountain_whose_plan_fails_gets_one_more_try():
     """plans.sh with a stand-in for node: Jackson fails once, Copper every time."""
     t = pathlib.Path(tempfile.mkdtemp())
@@ -233,21 +274,71 @@ def test_a_days_reasons_use_the_pages_own_snow_word():
 def test_a_skip_still_being_weighed_shows_its_second_opinion():
     if not shutil.which("node"):
         return
-    p = (ROOT / "v2" / "pages.js").read_text(encoding="utf-8")
+    p, st = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("pages.js", "story.js"))
     row = {"when": "Thu 12/31 – Sun 1/3", "where": "Alta, or Jackson", "call": "SKIP", "text": "I'd save the trip. Parking."}
     rows = [row | {"take": ["**Second opinion: good, not a trip.** One.", "Two."], "decide": "Decide Tuesday."}, row, row | {"call": "WATCH", "take": ["Our case."]}]
-    code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], GRIDKEY = "", asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5;
-      const esc = String, inline = String, cap = String, tidy = String, line = () => [], gap = () => "", colorado = gap, seasons = gap;
-      """ + p[p.index("const WHEREIS ="):p.index("function home() {")] + p[p.index("function trip(x, i) {"):p.index("/* Our number beside every model's")] + """
+    code = """const D = { brief: { rows: JSON.parse(process.argv[1]) }, sites: {} }, MTN = { CLN: {}, JHRV: {} }, STORMS = [], asOf = () => "2026-12-28", firstMorning = () => "2026-12-29", day = (d) => new Date(d) / 864e5, plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+      const esc = String, inline = String, cap = String, tidy = String, signOf = (x) => x.call, decideWord = (x) => x.decide || "";
+      """ + p[p.index("const WHEREIS ="):p.index("/* Home: the story that moves the map.")] + st[st.index("const voices ="):st.index("const theirs =")] + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
       const L = ahead().map((x) => ({ ...x, sites: [] })), trips = L;
       """ + p[p.index("  const to = (x) =>"):p.index(",\n    dec = rows.length")] + """;
-      console.log(JSON.stringify([L.map((x) => x.open), L.map(trip), L.map(to)]));"""
+      console.log(JSON.stringify([L.map((x) => x.open), L.map(CHASE.trip), L.map(to)]));"""
     opened, page, link = json.loads(subprocess.run(["node", "-e", code, json.dumps(rows)], capture_output=True, text=True, check=True).stdout)
     assert opened == [True, False, True], opened                                                    # a SKIP with nothing left to weigh stays one line
-    assert all(x in page[0] for x in ("I'd save the trip. Parking.", "good, not a trip.** One.", "<p>Two.</p>", "Decide Tuesday.")), page[0]
+    assert all(x in page[0] for x in ("I'd save the trip. Parking.", "<h2>good, not a trip</h2>", "<p>One.</p>", "<p>Two.</p>", "Decide Tuesday.")), page[0]
     assert [re.search(r'id="(\w*)"', x)[1] for x in page] == ["choice", "choice1", "choice2"]           # each trip's line on Home leads to its own section
     assert [x.split('"')[0] for x in (link[0], link[2])] == ["choice", "choice2"], link
     assert "Our case." in page[2] and "Parking" not in page[2], page[2]                              # its own paragraphs are our case already
+
+
+def test_the_chase_board_adds_up():
+    """The storm chasing page's two totals are the boxes as shown, its cycle runs back over storms with no dry morning between, and a scale's marks are round (v2/chase.js)."""
+    if not shutil.which("node"):
+        return
+    code = """const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+      const D = { sites: { A: { calls: JSON.parse(process.argv[1]).map(([first, last, before]) => ({ first, last, before: before && { first: before } })) } } };
+      """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
+      const F = (first, last, from = first) => ({ x: { first, last }, from, to: plus(last, 1), at: ["A"] });
+      console.log(JSON.stringify([CHASE.total([{ v: 6.4 }, { v: 4.4 }, { v: 2.6 }, { v: null }]), [38, 28, 11, 4].map((v) => [CHASE.scaleTo(v).max, CHASE.scaleTo(v).step]),
+        CHASE.cycle("A", F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-02", "2027-01-04")), CHASE.span(F("2027-01-04", "2027-01-04")), CHASE.cycle("A", F("2027-01-11", "2027-01-12")), CHASE.cycle("A", F("2027-01-20", "2027-01-21")), CHASE.cycle("A", F("2026-12-31", "2027-01-01"))]));"""
+    calls = [["2026-12-31", "2027-01-01", "2026-12-30"], ["2027-01-02", "2027-01-03", None], ["2027-01-04", "2027-01-05", None], ["2027-01-08", "2027-01-09", None], ["2027-01-12", "2027-01-18", None]]
+    added, scales, run, board, late, dry, none, ahead = json.loads(subprocess.run(["node", "-e", code, json.dumps(calls)], capture_output=True, text=True, check=True).stdout)
+    assert added == 13 and scales == [[40, 10], [30, 10], [15, 5], [4, 1]], (added, scales)
+    assert ahead == ["2026-12-30", "2027-01-05"], ahead                                                         # and forward over the storms that follow with no dry morning
+    assert run == ["2026-12-30", "2027-01-05"] and board == ["2026-12-30", "2027-01-05"], (run, board)        # from the first report of a storm already falling
+    assert late == ["2027-01-01", "2027-01-05"], late                                                          # three mornings before the trip at most
+    assert dry == ["2027-01-11", "2027-01-18"] and none == ["2027-01-20", "2027-01-22"], (dry, none)            # the storm of Jan 8 and 9 is another one
+
+
+def test_the_chase_page_never_makes_up_a_morning():
+    """Storm chasing on made-up mornings (v2/chase.js): a morning without a number is a dash and is said so in the totals, home is held against the trip only on days both have, and
+    the past storms are held against the best four mornings on the board, not the ski days alone."""
+    if not shutil.which("node"):
+        return
+    code = """const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), day = (d) => new Date(`${d}T12:00`), g = (v) => `${v}`, esc = String, md = String, wd = String, num = String,
+        cap = String, inline = String, tidy = String, days2 = (a, b) => `${a} to ${b}`, daysFrom = (a, b) => { const o = []; for (let d = a; d <= b; d = plus(d, 1)) o.push(d); return o; },
+        howMany = (n) => ["none", "one", "two", "three", "four"][n] || n, firstMorning = () => "2027-01-01", look = (m) => (m.src === "ours" ? "ours" : "theirs"), stepOfSnow = () => "s1",
+        quality = () => ({ slr: 11, word: "dense" }), ahead = () => [], shared = () => 0, NAME = String, MTN = { CLN: { region: "utah" }, B: { region: "colorado", slug: "b" } }, SITES = ["CLN", "B"], WIND_AT = {},
+        [mornings, ALTA] = JSON.parse(process.argv[1]), line = (c) => mornings[c].map((v, i) => ({ d: plus("2027-01-01", i), v, src: v == null ? null : "ours" })),
+        D = { sites: { CLN: { name: "Alta", fell: { days: [] }, calls: [{ first: "2027-01-01", last: "2027-01-05" }] }, B: { name: "Bee", fell: { days: [] }, calls: [] } } };
+      """ + (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "") + """
+      const F = { x: { first: "2027-01-03", last: "2027-01-04" }, from: "2027-01-03", to: "2027-01-05", at: ["CLN"], away: ["CLN"] }, all = ["2027-01-01", "2027-01-05"];
+      console.log(JSON.stringify([CHASE.grid(F, "CLN", [], all), CHASE.home(F, all), CHASE.winters(F, all), CHASE.grid(F, "CLN", [], ["2027-01-02", "2027-01-05"])]));"""
+    past = {"2024-25": [{"from": "2025-01-10", "in": 30, "ratio": 13}, {"from": "2025-02-10", "in": 36, "ratio": 9}, {"total": 400}], "2025-26": [{"from": "2025-12-20", "in": 35, "ratio": 13}, {"total": 300}]}
+    draw = lambda alta, home: json.loads(subprocess.run(["node", "-e", code, json.dumps([{"CLN": alta, "B": home}, past])], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    tots = lambda html: re.findall(r'<span class="tot[^"]*"><b>(.*?)</b>(?:<small>(.*?)</small>)?', html)  # noqa: E731
+    board, home, past_storms, short = draw([10, 10, 10, 5, 1], [0, 1, 3, 4, 0])
+    assert tots(board) == [('15"', ""), ('36"', "")] and "Whole cycle" in board, tots(board)
+    assert "Whole cycle" not in short and "All 4 mornings" in short, short                                   # a run longer than the board isn't called whole
+    assert 'Alta gets 8" more than Bee on your ski days' in home, home
+    assert 'add up to 35"' in past_storms and "once a winter" in past_storms, past_storms                    # 10 + 10 + 10 + 5: one of 35" or more in each winter; the ski days alone are 15"
+    board, home, past_storms, _ = draw([10, 10, None, 5, 1], [0, 1, 3, 4, None])
+    assert tots(board) == [('5"', "1 of 2 days"), ('26"', "4 of 5 days")] and past_storms == "", (tots(board), past_storms)
+    assert 'Alta gets 1" more than Bee on the one ski day with a number for both' in home, home
+    _, home, _, _ = draw([0, 0, 0, 0, 0], [None, None, 2, None, None])
+    assert "Little or nothing falls in Colorado on the ski days with a number" in home, home
+    board, home, _, _ = draw([10, 10, None, None, None], [None] * 5)
+    assert tots(board)[0] == ("–", "") and home == "", (tots(board), home)                                   # no number is not 0", and not "little or nothing"
 
 
 def test_the_go_page_says_when_traffic_builds_only_where_it_was_tested():
@@ -383,26 +474,59 @@ def test_what_would_change_a_call():
     assert [[x["v"] for x in b] for b in big[:7]] == [[11], [5, 6], [7, 7], [], [2], [], []] and big[7:] == ['d1, 5", and d2, 6"', 'd0 and d1, 7" each', 'd1, 9"'], big
 
 
+def test_homes_large_numbers_are_whole_storms():
+    """Under Home's headline each number is one storm of ours, never parts of two added up over a trip's days, and a storm before the trip stays (Dec 30 2026: 17 + 5 of the next one read
+    as 22, beside a 22 for New Year's that had dropped out)."""
+    if not shutil.which("node"):
+        return
+    st, pg = ((ROOT / "v2" / f).read_text(encoding="utf-8") for f in ("story.js", "pages.js"))
+    cut = lambda s, a, b: s[s.index(a):s.index(b)]  # noqa: E731
+    code = """const HOUR = 36e5, g = String, esc = String, md = (d) => d.slice(5), wd = (d) => d.slice(8), days2 = (a, b) => (a === b ? md(a) : `${md(a)}-${md(b)}`), NAME = String,
+        plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), mtDay = (t) => new Date(typeof t === "number" ? t : Date.parse(t.replace("Z", ":00Z"))).toISOString().slice(0, 10),
+        MTN = { CLN: { slug: "alta", region: "utah" }, JHRV: { slug: "jackson", region: "wyoming" }, STORM: { slug: "steamboat", region: "colorado" }, CO070: { slug: "copper", region: "colorado" } }, SITES = Object.keys(MTN);
+      const [START, TODAY, TRIP, CALLS, FELL, NBM] = JSON.parse(process.argv[1]), firstMorning = () => START, lastOurs = () => Date.parse("2027-01-06"), ahead = () => TRIP, over = () => NBM,
+        D = { today: TODAY, sites: Object.fromEntries(SITES.map((c) => [c, { calls: CALLS[c] || [], fell: { days: c === "CLN" ? FELL : [] } }])) },
+        line = (c) => [{ d: START, src: c === "CLN" && FELL.some((x) => x.d === START) ? "fell" : "nbm" }];
+      """ + cut(pg, "function fallsOn(", "function findStorms(") + re.search(r"^const stillToCome = .*$", pg, re.M)[0] + "const " + re.search(r"over1 = .*(?=,$)", pg, re.M)[0] + ";" + cut(st, "const daysFrom = ", "/* The large numbers") + cut(st, "function picks()", "const pickRow") + """
+      console.log(JSON.stringify(picks().map((p) => [p.c, ...p.L.map((k) => [k.v, k.falls, k.when, k.trip].join("|"))])));"""
+    draw = lambda *a: json.loads(subprocess.run(["node", "-e", code, json.dumps(a)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
+    call = lambda a, b, ml, **k: {"first": f"2027-01-{a:02}", "last": f"2027-01-{b:02}", "ml": ml, **k}  # noqa: E731
+    trip = [{"open": True, "call": "GO", "first": "2027-01-04", "last": "2027-01-06", "sites": ["CLN"]}]
+    calls = {"CLN": [call(4, 5, 17), call(2, 3, 22), call(6, 7, 8)], "STORM": [call(4, 6, 10)], "CO070": [call(4, 6, 5)], "JHRV": [call(2, 3, 2), call(4, 5, 1)]}
+    now = ("2027-01-02", "2027-01-01")
+    alta = ["CLN", "22|Falls 01-02|01-02-01-03 reports|before the trip", "17|Falls 03-04|01-04-01-05 reports|", "8|Falls 05-06|01-06-01-07 reports|"]
+    boat = ["STORM", "10|Falls 03-05|01-04-01-06 reports|"]
+    assert [[re.sub(r"(\d\d)–(\d\d)", r"\1-\2", x) for x in p] for p in draw(*now, trip, calls, [], 5)] == [alta, boat]
+    none = draw(*now, [], calls, [], 5)                                     # no trip: Alta, Jackson (under 3" both times, so only the larger), Colorado
+    assert [p[0] for p in none] == ["CLN", "JHRV", "STORM"] and len(none[0]) == 4 and none[1][1:] == ["2|Falls 01–02|01-02-01-03 reports|"], none
+    assert [p[0] for p in draw(*now, [{**trip[0], "sites": ["CO070"]}], calls, [], 5)] == ["CLN", "JHRV", "CO070"]     # its own mountain, though Steamboat has more
+    late = {"CLN": [call(7, 7, 8), call(8, 9, 6)]}                                                        # the report after the trip is snow of its last day
+    assert [x.split("|")[3] for x in draw(*now, trip, late, [], 5)[0][1:]] == ["", "after the trip"]
+    left = {"CLN": [call(2, 3, 22, left={"gap": False, "in": 16}), call(4, 5, 17)]}                       # this morning's report is in: what is left, on the mornings left
+    assert draw("2027-01-02", "2027-01-02", trip, left, [{"d": "2027-01-02", "in": 6}], 5)[0][1:] == ["16|Still to fall, 02|01-03 report|before the trip", "17|Falls 03–04|01-04-01-05 reports|"]
+    left["CLN"][0]["left"] = {"gap": True, "in": None}
+    assert draw("2027-01-03", "2027-01-02", trip, left, [], 5)[0][1] == "|Can't say|a morning's report is missing|before the trip"
+    assert [p[1].split("|")[:2] for p in draw(*now, [], {}, [], 0)] == [["0", "Dry"]] * 3 and draw(*now, [], {}, [], 5)[0][1].startswith("|No number yet|")
+
+
 def test_has_our_number_held():
     """The chart of our own number on Storm chasing, on made-up updates: a dot each at its own hour, the newest number always written, and no two on top of each other when there are many."""
     if not shutil.which("node"):
         return
-    s = (ROOT / "v2" / "story.js").read_text(encoding="utf-8")
-    fn = s[s.index("function steady("):s.index("/* The block a trip")]
+    fn = (ROOT / "v2" / "chase.js").read_text(encoding="utf-8").replace('"use strict";', "")
     few = [{"day": "2027-01-01", "pm": False, "ml": 10}, {"day": "2027-01-01", "pm": True, "ml": 6}, {"day": "2027-01-02", "pm": False, "at": "1:30 pm", "ml": 8.5}, {"day": "2027-01-02", "pm": False, "at": "6:30 pm", "ml": 8.5}]
     many = [{"day": f"2027-01-{d:02}", "pm": False, "at": at, "ml": 6 + (d * 5 + i * 3) % 9} for d in range(1, 15) for i, at in enumerate(("4:05 am", "9:35 am", "1:15 pm", "4:05 pm"))]
-    code = """const HOUR = 36e5, NAME = (c) => c, esc = (x) => x, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, firstMorning = () => "2027-01-05",
-      plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10), D = { sites: { A: { calls: [{ last: "2027-01-20", dates: "x", trend: JSON.parse(process.argv[1]) }] } } };
+    code = """const HOUR = 36e5, md = (d) => d.slice(5), num = (d) => +d.slice(8), g = (v) => `${v}`, plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
     """ + fn + """
-    const h = steady("A", D.sites.A.calls, 14);
-    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
+    const h = CHASE.moves({ trend: JSON.parse(process.argv[1]) }, 340, 190);
+    console.log(JSON.stringify([[...h.matchAll(/<circle cx="([\\d.]+)"/g)].map((m) => +m[1]), [...h.matchAll(/<text class="(?:now)?" x="([\\d.]+)" y="([\\d.]+)">([\\d.]+)"/g)].map((m) => m.slice(1).map(Number)), (h.match(/<text class="d"[^>]*>[^<"]*</g) || []).length]));"""
     draw = lambda t: json.loads(subprocess.run(["node", "-e", code, json.dumps(t)], capture_output=True, text=True, check=True).stdout)  # noqa: E731
     dots, said, dates = draw(few)
     assert len(dots) == 4 and dates == 2 and [x[2] for x in said] == [8.5, 8.5, 6, 10], (dots, said, dates)      # the last number, then each one where it moved, newest first
-    assert [round((x - 30) / 148 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
+    assert [round((x - 34) / 142 * 24, 1) for x in dots] == [5, 16, 37.5, 42.5], dots
     dots, said, dates = draw(many)
     assert len(dots) == 56 and dates <= 11 and said[0][2] == many[-1]["ml"]
-    assert all(abs(a[0] - b[0]) > 21 or abs(a[1] - b[1]) > 12 for i, a in enumerate(said) for b in said[:i]), said
+    assert all(abs(a[0] - b[0]) > 27 or abs(a[1] - b[1]) > 15 for i, a in enumerate(said) for b in said[:i]), said
 
 
 def test_every_day_shows_its_reasons_on_a_phone():
@@ -431,6 +555,25 @@ def test_snow_by_height_is_the_storm_maps_own():
     j, s = json.loads(subprocess.run(["node", "-e", code, json.dumps([m["jackson"], m["steamboat"]])], capture_output=True, text=True, check=True).stdout)
     assert [round(x, 3) for x in j] == [0.314, 0.346, 0.835, 1, 1] and [round(x, 3) for x in s] == [0.508, 1, 1.477], (j, s)
     assert "E = rise(B)" in (ROOT / "v2" / "make" / "stage.js").read_text(encoding="utf-8") and "curve: B.curve" in (ROOT / "v2" / "make" / "skiday.js").read_text(encoding="utf-8")
+
+
+def test_the_pictures_sky_is_the_forecasts():
+    """The sky behind a mountain's picture: blue only on a clear day, in the days table's own words, and nothing said where the forecast has no cloud."""
+    if not shutil.which("node"):
+        return
+    import app_days
+    js = (ROOT / "v2" / "peak.js").read_text(encoding="utf-8")
+    code = js[js.index("const CLEAR = "):js.index("function skyAt(")] + js[js.index("const cloudAt = "):js.index("/* how the wind leans the snow")]
+    code = "const HOUR = 36e5, at5 = (d) => Date.parse(d + 'T12:00Z');" + code + """
+const steps = [{ t: "2027-01-01T12:00Z", sky: [100, null] }, { t: "2027-01-01T18:00Z", sky: [0, 0] }];
+const D = { sites: { A: { days: [{ d: "2027-01-01", sky: 20 }, { d: "2027-01-02", sky: null }], steps }, B: { days: [], steps: [{ t: "2027-01-01T12:00Z", sky: [null, null] }] }, C: {} } };
+console.log(JSON.stringify([[0, 37, 38, 62, 63, 87, 88, 100].map((x) => cloudWord(x / 100)),
+  [cloudOn("A", "2027-01-01"), cloudOn("A", "2027-01-02"), cloudAt("A", Date.parse("2027-01-01T13:00Z")), cloudOn("B", "2027-01-01"), cloudOn("C", "2027-01-01"), cloudOn("A", "2027-01-05")],
+  [0, 0.2, 0.7, 1, null].map(calm).map((x) => [x.clouds, x.w[1]])]));"""
+    words, clouds, skies = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert words == ["sunny" if x <= app_days.SUNNY else "partly sunny" if x <= app_days.PARTLY else "mostly cloudy" if x <= app_days.MOSTLY else "cloudy" for x in (0, 37, 38, 62, 63, 87, 88, 100)]
+    assert clouds == [0.2, None, 1, None, None, None], clouds
+    assert skies[0] == skies[1] == [0, 0] and 0 < skies[2][0] < 1 and skies[3] == [1, 0.6] and skies[4][1] == 0, skies
 
 
 def test_the_page_signs_its_messages_to_the_live_map():

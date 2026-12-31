@@ -6195,3 +6195,76 @@ Code: `research/nbm_first_hours.py` (`score` and `reports` refuse without `--rev
 **Review (Dec 30, a different model, before any score):** five errors, all mended above: Alta's page wind is Utah's; what a changed verdict means; question 4's five mountains; Steamboat's station unnamed; two wordings. It rebuilt the counts at three stations, the page's wind and temperature on 180 rows and a verdict by hand, and got the same.
 **Review of the result (Dec 30, a different model):** questions 1, 2, 5 and 6 rebuilt with its own code, the same readings; no slip in the group run; two wordings mended (the group's size, temperature where it never learned).
 **Order of work.** (1) The runs and the counts. (2) Rules and code reviewed on another model, the scorer tried on invented readings. (3) One read into `research/backtest.md`. Code: `research/vernier_wind.py`; how to run the model again: its header.
+
+## 103. What do the forecasters' posts add to our numbers? (rules fixed Dec 30 2026, before any change was set beside a report here, and before the first number was locked)
+**Why:** Aybars, Dec 30: lock our number and reasons before the posts are opened, note what the posts changed, grade both; in the long run our own reasons, with nobody named, learning from the forecasters "in the same way that we kind of blind ourselves when we're doing testing".
+**Gate:** whether the morning update goes on moving numbers on posts, and what of theirs we should learn to work out ourselves. Not whether the app names them: that is Aybars's choice at any result. **Next use:** the May 1 2027 method changes.
+
+**Forecasters** here are the people whose posts the morning update opens: OpenSnow's (Evan Thayer, Alan Smith, Joel Gratz, Sam Collentine), Jim Steenburgh, Seth Linden, Chris Horner. The Weather Service isn't: its grids and discussions are read before the lock, like a model. OpenSnow's own model numbers aren't either.
+
+**A. The look back, Dec 14 to 30 2026.** A description, no test.
+- *All changes:* a `system` row in `live/forecasts.csv` whose most likely differs from the row before it for the same resort and the same report mornings, all still ahead.
+- *A forecaster had a hand in it:* the update's "Moved the call" line names one of them as a cause. Three that aren't such a row are listed apart and named as such: a first number, a storm already falling, a change of call.
+- *Past the models:* the new number lies outside everything we had in hand for those mornings from NBM, the two ensemble families and the Weather Service's grid, as that day's row or update quotes them. Otherwise *with the models*.
+- *What the post brought:* one of the words under B.
+- *What fell* is said only where the storm's own write-up in `live/` already says it. No miss is worked out here and none is added up: our calls' record opens Feb 10 (`TODO.md`, item B). The write-ups on Christmas at Jackson and Dec 22 in Colorado had been read before this was written.
+
+**B. From the first morning after this merges.** `pipeline/before_posts.py`, `live/before_posts.csv` (its header has the columns), `pipeline/SCAN.md`, "Before the posts".
+- *Locked:* before a post is opened, each storm number of ours whose report mornings are all still ahead, as the reports and the newest runs leave it, with one reason a state that names no forecaster. The clock on the row is the computer's.
+- *Moved:* the same storm's number after the posts, when its most likely differs; whose post, what it brought, and why. A change the posts didn't cause is marked so and left out.
+- *Moved to other mornings:* a post can shift which mornings a number covers. The number before and the one after then aren't about the same snow, so it is counted apart and never graded (added Dec 30 after review, before any number was locked).
+- *What a post brings,* one word: `amount` (only their number), `setup` (how the storm is built: track, wind, moisture, cold), `place` (how that mountain does in such a storm), `model` (a run or model we hadn't read), `ground` (something seen: snow, depth, density), `other`.
+
+**How it is read.** Of each moved number: the miss before less the miss after, against the resort's own report over the same mornings (as `score_forecasts.py` reads them; every morning reported, else out). Above 0, the posts brought us closer. One vote a storm: moves in one region whose mornings touch or overlap are averaged first. Range: storms redrawn 10,000 times, 95%, seed 103.
+- **Until Mar 10 2027 only counts:** mornings, numbers locked, moved, by whom, by what they brought.
+- **Mar 10:** the figure, as a first impression, if ten storms have a moved number. Nothing changes because of it.
+- **Apr 30:** read by the table, once.
+
+| Apr 30, moved numbers in at least 10 storms | What is said |
+|---|---|
+| The whole range above 0 | "The posts help", by how much, and which of the words the help sits under |
+| The whole range below 0 | "The posts hurt": propose reading them for reasons only, never for a number |
+| The whole range inside 0.5" either way | "No difference that matters": propose the same, as simpler |
+| None of these, or fewer storms | "Can't tell", and whether another winter would settle it |
+
+A range that is both on one side of 0 and inside 0.5" gets both sentences.
+
+**What it can't say**
+- *It counts what a morning's posts add on top.* The number locked today already holds what yesterday's posts did. Leaving them out altogether takes a second forecast every day that never sees a post, about the cost of another main update; worth asking about only if this reads "help".
+- *One cause a change.* Where a run and a post both moved a number after the lock, it goes to the one the writer names. Moves made on a post read at a later update aren't measured.
+- *Little, probably.* From Dec 27 to 30 the posts moved numbers by an inch at a time. An inch before or after can bring a number at most an inch closer, so ten or fifteen storms may well end in "can't tell".
+- *Numbers only:* not calls, ranges, timing or how it skis, where a forecaster may well add more.
+- *Locking may itself change us:* a writer who has just written a number down may hold on to it. The counts show it if the moves dry up.
+
+## 104. Is there anything for us in San Diego's West-WRF, at Alta or on its 3 km map? (rules fixed Dec 30 2026, before any of its numbers was set beside a report or a gauge)
+**Why.** Aybars (Dec 30) asked for "a small test using the Alta snow model to begin with", and whether "anything on the sharper 3-kilometer map" is useful to try. West-WRF is the regional model of UC San Diego's Center for Western Weather and Water Extremes (CW3E). It runs a 200-member ensemble at 9 km and single runs at 9 and 3 km. **Gate:** whether it earns a place among the things read for an Alta total, 3 to 5 days out. **Next use:** the next Alta storm. **One early season is a screen, not proof: no forecast, call or app number changes whatever it says.**
+
+**Seen before the rules.** This fall's Alta reports; then, for the reading check, the Alta line of 32 runs at hours 36, 84, 132 and 165 as running totals, and two maps for Jan 1, which is not scored. So the storms' rough sizes on the chart were seen by someone who knew the reports. No 24 hour amount, error, factor or comparison was worked out, and the bars below are the ones asked for before any picture was read, but for the check against NBM, which only makes (b) harder.
+
+**The pictures.** Published as pictures only, so they are read by pixel. Each asked for once, 8.5 seconds apart, 200 at most; kept out of this repo. Research use only, by its terms.
+- *Alta chart* (`WWRF_9km_ENS`, 40.59 N 111.64 W, inches of snow, 3-hour steps to hour 168; its snow ratio isn't stated): the blue line, 00z runs of Nov 17 to Dec 29. **It is the average, not the median:** on all 43 charts the share of members over each amount, from the chart's own lower panel, gives an average within 6% of the line wherever it is 3" or more (126 looks, the middle one 1.6% off), while the line stands 10% over the median those shares give. The axis is set from each picture's own ticks and labels, and refused if its labels don't fit one straight scale. A pixel is 0.05 to 0.24", and a 24 hour amount is the difference of two reads, so good to about 0.2". A few pictures are a little wider or narrower; each is lined up on its own frame.
+- *Maps* (`WWRF_3km_GFS` and `WWRF_9km_GFS`, snow of the last 24 hours in color steps): 00z runs of Nov 17 to Dec 23, hours 36 and 84. The map is plain latitude and longitude, 61.6 pixels a degree, so a spot is good to about a pixel (1.5 km) and is read as the average of 3 by 3 pixels, each at the middle of its color step; 7 by 7 is printed beside. The step of a color comes from the same picture's own bar, where 20 to 30, 40 to 70, 70 to 100 and 100 to 150 mm share one color each. The inside of a step is drawn a tenth see-through, its edge isn't; both are read as that step (found and mended before any scoring).
+- *Is the map water or depth?* The 9 km map at Alta is set beside the chart's average over the same 24 hours (forecast against forecast). A chart 6 to 25 times the map: water. About equal: depth. Else unclear, and the maps aren't scored. (Read Dec 30, before scoring: 9.7 and 13.6 times at hours 36 and 84, 37 runs each. **Water.**)
+
+**The days.** Hours 12 to 36, 60 to 84 and 108 to 132 of a 00z run: **day 1, day 3, day 5**, 5 am to 5 am MST, for the report that morning. Alta's 24 hours end at 4 am, so every forecast is an hour late, all alike.
+**What fell.** *Alta's snow:* the Collins stake's daily record (`climo` branch; a day's snow is the next morning's report), then `live/reported.csv` for the mornings it doesn't have yet. *Water, for the maps:* the SNOTEL gauges the scorecard uses (Atwater and Snowbird averaged for Alta, Phillips Bench for Jackson), hourly, over the same 12z to 12z, with the map read at each gauge. Rain is in the gauge and not in the map.
+
+**Beside it, what we hold for the same hours.** *Utah's middle:* the average of the European and American lines of the same 00z run (`fam_total.read_run`; a total known only as a range is its middle). It is our start from day 3 on. *NBM:* its 06z run's own snow (`blend_archive_fetch.py`), 6 hours newer; our start on day 1. *Both:* those two averaged. **Our own calls** are totals for whole storms, too few finished at Alta to grade: printed, no say. All days that have every source count, dry ones too; they move no comparison.
+
+**Numbers, each lead.** Average miss and lean, as it comes and after **one factor for each source** (what fell over what was said, on the *other* weeks, Monday to Sunday). 6"+ mornings: caught, missed, false. Ranges: 90%, whole weeks redrawn 2,000 times, seed 104.
+
+**Reading 1, the Alta chart.** After the factor, on 30 days or more, at day 3 or day 5, either:
+(a) it misses by 10% less than the best of the three we hold; or (b) half of it and half of our start misses by 5% less than our start alone, **and** by less than half NBM and half our start, since any second opinion helps an average and that one we have already.
+
+| Word | When |
+|---|---|
+| **WORTH FOLLOWING** | (a) or (b), with that gain's whole range over zero |
+| **A LEAD** | (a) or (b), but the range reaches zero |
+| **NOTHING SHOWN** | neither |
+
+**Reading 2, the maps.** Alta and Jackson, days 1 and 3, all together, each place with its own factor for each model and day. **SHARPER HELPS:** the 3 km map misses by 10% less than the 9 km, whole range over zero. **A LEAD:** 10% less, the range reaches zero. Else **NOT SHOWN**. Each place and day is printed, no say.
+
+**What follows.** WORTH FOLLOWING or SHARPER HELPS: put to Aybars as something to read by hand for a storm this winter, and graded again by these rules in spring. A LEAD: graded again in spring on the runs after today, if he wants it. Else closed. Nothing is fetched on a schedule from here.
+**Weak spots.** Six weeks and a handful of storms; four chances to pass reading 1, so a lone lead is weak. The ensemble chart is mostly posted between 8:20 and 9:30 am MT (its files' own times), after the overnight update. Factors come from days both before and after, which no live forecast has. Color steps blur the maps, the big days most.
+**Code:** `research/westwrf.py` (`pull`, `read`, `check` set nothing beside a report; `score` does). Tests: `pipeline/test_westwrf.py`, invented pictures and numbers.
+**Done Dec 30:** rules at 6439fa8, reading mended at eb636ae, scored once. **Reading 1: NOTHING SHOWN. Reading 2: NOT SHOWN.** Closed (`research/backtest.md`, "Is there anything for us in San Diego's West-WRF?").

@@ -317,37 +317,64 @@ const decideWord = (x) => {
     d = m && nearYear(`${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`),
     rest = m ? m[3].replace(/[.]$/, "") : "",
     now = OLD ? asOf() : mtDay(new Date().toISOString()); // by the reader's own day: a page opened after midnight can be from the evening before
-  return !m ? x.decide || "" : d === now ? `Decide today${rest}` : d === plus(now, 1) ? `Decide tomorrow${rest}` : `Decide ${/^ by\b/.test(rest) ? "" : "by "}${wd(d)} ${md(d)}${rest}`;
+  return !m ? x.decide || "" : d === now ? (/^, tonight$/.test(rest) ? "Decide tonight" : `Decide today${rest}`) : d === plus(now, 1) ? `Decide tomorrow${rest}` : `Decide ${/^ by\b/.test(rest) ? "" : "by "}${wd(d)} ${md(d)}${rest}`;
 };
 const daysFrom = (a, b) => {
   const out = [];
   for (let d = a; d <= b; d = plus(d, 1)) out.push(d);
   return out;
 };
+/* The large numbers under the headline: the trip being weighed (Alta and Jackson when there is none), then Colorado (the trip's own mountain, or the one with the most), each with every storm of ours still ahead there, one number a
+   storm. They were one sum over the trip's days, so a storm just before the trip dropped out and parts of two storms added up to a number we never called (Aybars, Dec 30 2026).
+   A storm is one number of ours, said by the days its snow falls and the reports it is on. Under 3" it stands only where the place has nothing larger. */
 function picks() {
-  const end = mtDay(lastOurs()),
-    x = ahead().find((k) => k.open && k.call !== "SKIP" && k.last >= firstMorning() && k.first <= end),
-    from = x && firstMorning() < x.first ? x.first : firstMorning(),
-    to = x ? x.last : end,
-    /* the days beside a number are the ones it covers: a morning of ours we can't split out is left to the models, not counted as none */
-    one = (c, a, b, home) => {
-      const own = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours"),
-        L = own.filter((m) => m.v > 0);
-      if (!L.length) {
-        /* 0" when ours is zero, or NBM's is where we made no call; a dash when we have no number, or one that can't be told apart by morning */
-        const days = daysFrom(a, b),
-          blur = D.sites[c].calls.some((k) => k.first <= b && k.last >= a && k.ml > 0 && days.some((d) => d >= k.first && d <= k.last && !own.some((m) => m.d === d))),
-          dry = own.length || (days.length && days.every((d) => (over(c, "nbm", d, d) ?? 9) < 0.25));
-        return { c, home, v: dry && !blur ? 0 : null, when: `${own.length ? days2(own[0].d, own.at(-1).d) : days2(a, b)} reports` };
-      }
-      return { c, home, v: L.reduce((t, m) => t + m.v, 0), when: home ? `by the ${md(L.at(-1).d)} report` : `${days2(L[0].d, L.at(-1).d)} reports` };
+  const start = firstMorning(),
+    end = mtDay(lastOurs()),
+    x = ahead().find((k) => k.open && k.call !== "SKIP" && k.last >= start && k.first <= end),
+    inCo = (c) => MTN[c].region === "colorado",
+    onReports = (a, b) => `${days2(a, b)} report${a === b ? "" : "s"}`,
+    storms = (c) => {
+      const next = line(c)[0].src === "fell" ? plus(start, 1) : start, // the first morning not reported yet
+        L = D.sites[c].calls
+          .filter((k) => k.last >= next && !over1(k))
+          .map((k) => {
+            const begun = !!(k.left || k.before); // partly reported: only what is left of it, on the mornings left
+            return { v: k.left?.gap ? null : stillToCome(k) ?? k.ml, k, begun, first: begun && k.first < next ? next : k.first };
+          })
+          .filter((m) => m.v == null || m.v > 0)
+          .sort((p, q) => (p.first < q.first ? -1 : 1));
+      const large = L.filter((m) => m.v == null || m.v >= 3);
+      return large.length ? large : L.sort((p, q) => q.v - p.v).slice(0, 1);
     },
-    co = SITES.filter((c) => MTN[c].region === "colorado")
-      .map((c) => one(c, firstMorning(), end, true))
-      .sort((p, q) => q.v - p.v)[0];
-  return [...(x ? x.sites.filter((c) => MTN[c].region !== "colorado") : ["CLN", "JHRV"]).map((c) => one(c, from, to)), co];
+    said = (c, m) => {
+      const [a, b] = fallsOn({ from: m.first, to: m.k.last, starts: plus(m.first, -1), calls: [{ site: c, call: m.k }] });
+      return {
+        v: m.v,
+        falls: m.v == null ? "Can't say" : `${m.begun ? "Still to fall," : "Falls"} ${a === b ? wd(a) : `${wd(a)}–${wd(b)}`}`,
+        when: m.v == null ? "a morning's report is missing" : onReports(m.first, m.k.last),
+        trip: x && x.sites.includes(c) && !inCo(c) ? (m.k.last < x.first ? "before the trip" : m.first > plus(x.last, 1) ? "after the trip" : "") : "", // the report after the trip holds the snow of its last day
+      };
+    },
+    /* no storm of ours ahead: 0" when ours is zero, or NBM's is where we made no call; a dash when we have no number */
+    none = (c, a, b) => {
+      const own = line(c).filter((m) => m.d >= a && m.d <= b && m.src === "ours"),
+        days = daysFrom(a, b),
+        dry = own.length || (days.length && days.every((d) => (over(c, "nbm", d, d) ?? 9) < 0.25));
+      return { v: dry ? 0 : null, falls: dry ? "Dry" : "No number yet", when: own.length ? onReports(own[0].d, own.at(-1).d) : onReports(a, b), trip: "" };
+    },
+    place = (c, a = start, b = end) => {
+      const L = storms(c).map((m) => said(c, m));
+      return { c, L: L.length ? L : [none(c, a, b)] };
+    },
+    much = (c) => storms(c).reduce((t, m) => t + (m.v || 0), 0),
+    away = x ? x.sites.filter((c) => !inCo(c)) : [],
+    co = (x?.sites.some(inCo) ? x.sites : SITES).filter(inCo).sort((p, q) => much(q) - much(p))[0];
+  return [...(away.length ? away.map((c) => place(c, start < x.first ? x.first : start, x.last)) : ["CLN", "JHRV"].map((c) => place(c))), place(co)];
 }
-const pickRow = () => `<div class="x-lead3">${picks().map((k) => `<a href="#${MTN[k.c].slug}"><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b><span>${esc(NAME(k.c))}<small>${esc(k.v == null ? "no number of ours yet" : k.when)}</small></span></a>`).join("")}</div>`;
+const pickRow = () =>
+  `<div class="x-lead3">${picks()
+    .map((p) => `<a href="#${MTN[p.c].slug}" style="--n:${Math.min(3, p.L.length)}"><strong>${esc(NAME(p.c))}</strong>${p.L.map((k) => `<span><b>${k.v == null ? "–" : `${g(k.v)}<u>"</u>`}</b>${esc(k.falls)}<small>${esc(k.when)}</small>${k.trip ? `<small>${k.trip}</small>` : ""}</span>`).join("")}</a>`)
+    .join("")}</div>`;
 /* Each call with its reason beside it, never behind a press (Aybars): our own sentence for it, and for a trip still being weighed how its case opens.
    A first sentence that opens on inches ("~12\" at Alta over...") is left to the numbers above. No links inside, since the row is one. */
 const flat = (s) => inline(cap(s)).replace(/<\/?a\b[^>]*>/g, "");
@@ -595,6 +622,12 @@ function numbersFig(s) {
     `<div class="rows">${big.map((k) => row(k.site, k.call, top, [], true)).join("")}</div>`,
     `${rest.length ? `Less than 3": ${rest.map((k) => `${esc(NAME(k.site))} ${g(k.call.ml)}"`).join(", ")}. ` : ""}${one ? "" : `Each is for its own mornings: ${W.map((w) => `${listed(all.filter((k) => when(k) === w).map((k) => esc(NAME(k.site))))} on the ${w} reports`).join("; ")}. `}The line is most likely, the bright bar likely, the darker one possible. A thin line every ${stepOf(top)}", from 0".`,
   );
+}
+/* how the storm's snow and wind look at Alta and Jackson */
+function kinds(s) {
+  const first = s.from < firstMorning() ? firstMorning() : s.from,
+    L = s.calls.filter((k) => ["CLN", "JHRV"].includes(k.site)).map((k) => [k.site, quality(k.site, first, s.to)]);
+  return L.length ? `<p class="sorts">${L.map(([c, q]) => `<span><b>${esc(D.sites[c].name)}</b>${q.slr ? `<i class="q ${q.word}">Snow ${q.slr}:1, ${q.word}</i>` : ""}${q.wind == null ? "" : `<i class="q w${q.wind >= 35 ? " strong" : ""}">Wind to ${q.wind} mph, sustained</i>`}</span>`).join("")}</p>` : "";
 }
 /* when it comes down, half a day at a time, at the two that get the most */
 const whenFig = (s) => {
@@ -1158,65 +1191,12 @@ function board() {
     })
     .join("")}</div>${passed.length ? `<ul class="passed">${passed.join("")}</ul>` : ""}`;
 }
-/* How our number for each storm has moved, update by update: steadiness is one of the things a trip waits on. */
-function steady(c, calls, high) {
-  /* the hour an update was written: its own clock time when it has one ("1:15 pm"), or about when that kind comes (app_data.py, "trend") */
-  const hour = (t) => {
-    const [, h, m, half] = /^(\d+)(?::(\d+))?\s*([ap])m/i.exec(t.at || "") || [];
-    return h ? (h % 12) + (m || 0) / 60 + (half.toLowerCase() === "p" ? 12 : 0) : t.mid ? 10 : t.pm ? 16 : 5;
-  };
-  if (!calls.length) return "";
-  const step = [5, 10, 20].find((v) => (high + 1) / v <= 5) || 50,
-    top = Math.ceil((high + 1) / step) * step;
-  return `<div class="steady">${calls
-    .map((k) => {
-      const T = k.trend.map((t) => ({ ...t, at: Date.parse(`${t.day}T00:00Z`) + hour(t) * HOUR })),
-        w = 330,
-        h = 172,
-        L = 30,
-        d0 = T[0].day,
-        days = Math.round((Date.parse(T.at(-1).day) - Date.parse(d0)) / 864e5) + 1,
-        x = (ms) => L + ((ms - Date.parse(d0)) / 864e5 / days) * (w - L - 4),
-        y = (v) => 16 + (h - 46) * (1 - v / top);
-      /* a number at each dot where it moved and at the last one: under the line at a low before a rise, and left out where it would sit on a newer one */
-      const said = [];
-      for (let i = T.length - 1; i >= 0; i--) {
-        if (i < T.length - 1 && T[i - 1]?.ml === T[i].ml) continue;
-        const at = { i, x: x(T[i].at), y: y(T[i].ml) + (T[i + 1]?.ml > T[i].ml ? 21 : -10) };
-        if (said.every((k) => Math.abs(k.x - at.x) > 21 || Math.abs(k.y - at.y) > 12)) said.push(at);
-      }
-      const every = Math.ceil(days / 11); // dates a phone has room for
-      return `<figure><figcaption><b>${esc(NAME(c))}, ${esc(k.dates.replace(/ morning reports?$/, ""))}</b></figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Our number update by update: ${T.map((t) => `${md(t.day)}, ${t.ml} inches`).join("; ")}">${Array.from({ length: top / step + 1 }, (_, i) => i * step)
-        .map((v) => `<line class="${v ? "" : "zero"}" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text class="d" x="${L - 6}" y="${y(v) + 4.5}" text-anchor="end">${v}"</text>`)
-        .join("")}${Array.from({ length: days }, (_, i) => plus(d0, i))
-        .map((d, i) => `${i ? `<line class="tick" x1="${x(Date.parse(d))}" x2="${x(Date.parse(d))}" y1="${y(0)}" y2="${y(0) + 5}"/>` : ""}${i % every ? "" : `<text class="d" x="${x(Date.parse(d) + 12 * HOUR)}" y="${h - 9}">${i ? num(d) : md(d)}</text>`}`)
-        .join("")}<path d="M${T.map((t) => `${x(t.at)} ${y(t.ml)}`).join("L")}"/>${T.map((t, i) => `<circle cx="${x(t.at)}" cy="${y(t.ml)}" r="${i === T.length - 1 ? 5.5 : 3.5}"><title>${md(t.day)}: ${g(t.ml)}"</title></circle>`).join("")}${said.map((k) => `<text x="${k.x}" y="${k.y}">${g(T[k.i].ml)}"</text>`).join("")}</svg></figure>`;
-    })
-    .join("")}</div>`;
-}
-/* The block a trip's case carries: its own storms at every away place, all on one scale so they compare. An update's number for other mornings than the storm has now isn't in trend. */
-function held(sites, trip) {
-  const mine = (c) => (D.sites[c]?.calls || []).filter((k) => !k.left && k.trend?.length > 1 && k.last >= firstMorning() && k.last >= trip.first && k.first <= trip.last),
-    all = sites.flatMap(mine).flatMap((k) => k.trend.map((t) => t.ml));
-  return all.length ? `<div class="block"><h3 class="big3">Has our number held?</h3><p class="small">Inches we called for, by the day we called it. Each dot is one update, and the last is our number now. A storm starts over here when its mornings change.</p><div class="holds">${sites.map((c) => steady(c, mine(c), Math.max(...all))).join("")}</div></div>` : "";
-}
-/* The case for each trip and the storms below it are the ones pages.js has always made (trip, stormList). */
-function chasePage() {
-  const trips = ahead().filter((x) => x.open),
-    x = trips.find((k) => k.call !== "SKIP") || trips[0],
-    d = x && decideWord(x);
-  return `<section class="band chase">${bigLine(x ? `${x.where}: ${x.call === "SKIP" ? "our call is to skip it" : d ? d.charAt(0).toLowerCase() + d.slice(1) : x.when}` : "No trip on the table right now")}${stamp()}${board()}</section>
-  ${trips.map(trip).join("")}
-  ${stormList()}`;
-}
-
 /* ---- coming and going: pages.js calls these from route() ---- */
 window.STORY = {
-  held,
   here: callHere,
   home: storyHome,
   /* #choice: older links to a trip's case, which Home used to carry */
-  pages: { chase: [chasePage, "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [chasePage, "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
+  pages: { chase: [() => CHASE.page(), "chase", "Storm chasing"], ...Object.fromEntries([0, 1, 2].map((i) => [`choice${i || ""}`, [() => CHASE.page(), "chase", "Storm chasing"]])), long: [longPage, "long", "Long range"] },
   leave() {
     clearTimeout(CLOCK.wait); // the pause between two parts
     stopClock();
