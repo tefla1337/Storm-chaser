@@ -5,3 +5,20 @@
 # site, snow_from, snow_to, inches: as in live/forecasts.csv (snow_ml); a reason's site is the state. post: whose, as `author` in live/experts.csv, two joined by "+".
 # brought: amount (only their number) | setup (how the storm is built) | place (how that mountain does in such a storm) | model (a run we hadn't read) | ground (something seen) | other | not posts (something else moved it; not graded).
 day,time,step,site,snow_from,snow_to,inches,post,brought,why,writer
+2026-12-31,2026-12-31T16:39Z,lock,CABTP,2027-01-02,2027-01-04,4,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,CLN,2027-01-01,2027-01-01,18,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,CLN,2027-01-02,2027-01-03,17,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,CLN,2027-01-04,2027-01-05,6,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,CO070,2027-01-02,2027-01-04,3,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,JHRV,2027-01-01,2027-01-01,13,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,JHRV,2027-01-02,2027-01-03,8,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,JHRV,2027-01-04,2027-01-05,5,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,SCEC2,2027-01-02,2027-01-04,3,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,SMASS,2027-01-02,2027-01-04,7,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,lock,STORM,2027-01-02,2027-01-04,10,,,,opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,reason,Utah,,,,,,"New Year's snow is late: 0 at Alta by 9 am, HRRR and the office well under NBM, so 18 not 22; weekend holds, NBM 16.5, office 20, Utah's charts 16 and 12",opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,reason,Wyoming,,,,,,"12 at the bowl on 1.1 of water, a bit over what was due; the average gives about 13 more by Friday; the weekend sources agree near 8",opus-5.6/morning
+2026-12-31,2026-12-31T16:39Z,reason,Colorado,,,,,,Utah's 00z European lost more snow on I-70; NBM and Boulder's grid are lower still; Steamboat's two families now sit near 10,opus-5.6/morning
+2026-12-31,2026-12-31T16:49Z,new,SMASS,2027-01-01,2027-01-01,0,,not posts,"what is left of the falling storm: a dry 0 from rest_of_storm.py, due at any morning update",opus-5.6/morning
+2026-12-31,2026-12-31T16:49Z,new,STORM,2027-01-01,2027-01-01,0,,not posts,"what is left of the falling storm: a dry 0 from rest_of_storm.py, due at any morning update",opus-5.6/morning
+2026-12-31,2026-12-31T16:49Z,closed,,,,11,,,,opus-5.6/morning

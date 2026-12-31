@@ -19,3 +19,6 @@ checked,morning,resort,row_24h,page,page_24h,result,writer,note
 2026-12-29,2026-12-29,jacksonhole-raymer,0.0,none (only the BTAC sheet gives Raymer; jacksonhole.com shows Summit and Mid),,unavailable,opus-5.5/morning,jacksonhole.com Past 24 Hours Summit 0 Mid 0 (updated 12/29/26 6:00 AM) for context
 2026-12-30,2026-12-30,alta,0,Alta's own snow report (alta.com/weather),0,match,opus-5.5/morning,"24 HOURS 0, 12 HOURS 0, last update 9:00 am"
 2026-12-30,2026-12-30,copper,0,Copper's own snow report (coppercolorado.com),0,match,opus-5.5/morning,"24 Hour 0, Overnight 0, dated Dec 30 5:00 am"
+2026-12-31,2026-12-31,steamboat,0,Steamboat's own Daily Message (steamboat.com),0,match,opus-5.6/morning,5 am message has no new-snow line; mid base 19.5 matches OpenSnow 20
+2026-12-31,2026-12-31,arapahoebasin,0,A-Basin's own snow report (arapahoebasin.com),0,match,opus-5.6/morning,24h snow 0; read 9:50 am when the update was rebuilt
+2026-12-31,2026-12-31,jacksonhole-rendezvous-bowl,12.0,"Alan Smith's Daily Snow (post 46095), which reads the same plot; jacksonhole.com Summit 12",12,match,opus-5.6/morning,only the BTAC sheet gives the bowl itself; Summit 24 h 12 updated 7:34 AM
