@@ -1,0 +1,74 @@
+FXUS65 KPIH 311032
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+332 AM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Cold front has moved through Idaho with snow levels reaching
+  valley floors. Likely to produce a couple inches in the Magic
+  Valley and Snake River Plain this morning. A winter weather
+  advisory has been issued for the Snake River Plain with this
+  band of heavier snow. 
+ 
+- Another band of heavy rain and snow tonight in the Snake Plain
+  and southeastern mountains tonight.  Multiple rounds of 
+  precipitation return Friday heading into next week.
+
+&&
+
+.DISCUSSION...
+Issued at 321 AM MST Thu Dec 31 2026
+
+Cold front has moved through Idaho and rain has turned to snow
+in valleys with 2 inches at the Pocatello airport and added a
+winter weather advisory this morning for the Snake River Plain
+with the potential for travel issues. Snow today likely in the
+southeast mountains where heaviest snow will fall. Will likely
+see snow taper off late this morning and perhaps turn to rain
+again in the Snake Plain with another band of heavy precipiation
+setting up tonight from from the interstate 15 corridor and
+east. Still rain/snow questions in the Snake River Plain with
+winter storm warnings continuing through tonight for much of the
+southeast higher terrain. The heavier precipitation Friday night
+and Saturday will shift back to the central mountains with
+another cold front shifting east Saturday into Sunday with rain
+and snow throughout the entire region once again. It appears it
+will be a wet pattern through next week with temperatures
+warming up again with mainly rain in valleys and high elevation
+snows. The significant warmup likely moves in next Tuesday. 
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z FRIDAY/...
+Issued at 1029 PM MST Wed Dec 30 2026
+
+Snow and rain will cause conditions to deteriorate for all TAF 
+sites as a cold front moves through the region tonight, with 
+CIGS/VIS dropping to IFR. KPIH, KIDA, and KBYI start out as rain
+or a rain/snow mix due to warmer temps. KBYI and KSUN are 
+expected to see an improvement in CIGS in the morning, with 
+lower confidence for CIG improvement for KPIH, KIDA and KDIJ. 
+Conditions look to transition back to IFR around 0-3Z Friday as 
+another round of snow moves in. Winds remain gusty until they 
+start to steadily decrease after 08Z as the front moves through.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until noon MST today for IDZ053-054.
+Winter Storm Warning until 5 AM MST Friday for IDZ058-060-062-
+063.
+Winter Storm Warning until 11 AM MST this morning for IDZ064-
+066-067.
+Winter Storm Warning until 5 AM MST early this morning for 
+IDZ068-069-071>075.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...Jacoby/Messick
