@@ -103,7 +103,8 @@ def reports(main):
 def numbers(rows, got):
     """{site: [storm]}, a storm: {"from", "to", "at": [{"issued", "total", "had", "water", "days"}]}, our number for the same report mornings each time we logged one, oldest first; had: the part of it already reported. rows: `system` rows of live/forecasts.csv, in file
     order. A row for what is left of a falling storm counts with what is already reported (got); a report missing: no number that time. A storm that lasts
-    longer, logged as SCAN.md has it (a row for the added mornings, then the longer one), goes on as the old mornings alone, the longer row less the added one. Else other mornings than before start it again."""
+    longer, logged as SCAN.md has it (a row for the added mornings, then the longer one), goes on: its earlier numbers
+    gain what the added mornings started with (grew: each earlier last morning, and what its numbers gained since). Else other mornings than before start it again."""
     day, out = dt.date.fromisoformat, {}
     for r in rows:
         a, b, ml = r["snow_from"], r["snow_to"], r["snow_ml"]
@@ -113,11 +114,17 @@ def numbers(rows, got):
         if days != (f"{day(a) - dt.timedelta(1)}", f"{day(b) - dt.timedelta(1)}"):          # its water is for other days than its snow
             water = None
         met = sorted((s for s in mine if s["from"] <= b and a <= s["to"]), key=lambda s: s["from"])
-        s, more = met[0] if met else None, 0
-        if s and b > s["to"] and s["from"] <= a:          # it lasts longer: what the added mornings have, from this update's own row for them
+        s = met[0] if met else None
+        if s and s["from"] <= a and b <= s["to"] and (a, b) != (s["from"], s["to"]) and not (b == s["to"] and day(a) <= day(r["issued"]) + dt.timedelta(1)):
+            continue          # some of its mornings alone: not its number
+        if s and s["from"] <= a and b > s["to"]:          # it lasts longer: every earlier number gains what the added mornings start with, from this update's own row for them
             add = next((x for x in met[1:] if x["from"] == f"{day(s['to']) + dt.timedelta(1)}" and x["to"] == b and x["at"][-1]["by"] == (r["issued"], r["writer"])), None)
             if add:
-                more, b, water = add["at"][-1]["total"], s["to"], None
+                more = add["at"][-1]["total"]
+                s["grew"] = [(to, n + more) for to, n in [*s["grew"], (s["to"], 0)]]
+                s["at"] = [{**x, "total": x["total"] + more, "water": None} for x in s["at"]]
+                s["to"] = b
+                mine.remove(add)
         if s and a > s["from"] and b == s["to"] and day(a) <= day(r["issued"]) + dt.timedelta(1):          # what is left of it
             had = [got.get((r["site"], f"{day(s['from']) + dt.timedelta(n)}")) for n in range((day(a) - day(s["from"])).days)]
             if None in had:
@@ -126,9 +133,9 @@ def numbers(rows, got):
         elif not s or (a, b) != (s["from"], s["to"]):
             for x in met:
                 mine.remove(x)
-            s = {"from": a, "to": b, "at": []}
+            s = {"from": a, "to": b, "at": [], "grew": []}
             mine.append(s)
-        s["at"].append({"issued": r["issued"], "by": (r["issued"], r["writer"]), "total": fell + float(ml) - more, "had": fell, "water": water, "days": days})
+        s["at"].append({"issued": r["issued"], "by": (r["issued"], r["writer"]), "total": fell + float(ml), "had": fell, "water": water, "days": days})
     return out
 
 
@@ -145,11 +152,12 @@ def moves(rows, calls, got, looks, today):
             at = [x for x in s["at"] if x["issued"] >= MOVES_FROM and (day(s["from"]) - day(x["issued"])).days <= NEAR_DAYS]
             if s["to"] <= today or not at:
                 continue
-            saved = [r for r in looks if (r["row"], r["kind"], r["where"], r["snow_from"], r["snow_to"]) == ("before", "move", PLACES[site], s["from"], s["to"])
+            gained = {**dict(s["grew"]), s["to"]: 0}          # a reason saved before it grew is for the shorter storm
+            saved = [float(r["way"].split(" to ")[1]) + gained[r["snow_to"]] for r in looks if (r["row"], r["kind"], r["where"], r["snow_from"]) == ("before", "move", PLACES[site], s["from"]) and r["snow_to"] in gained
                      and r["way"].count(" to ") == 1 and r["way"].split(" to ")[1].replace(".", "", 1).isdigit()]
             was, now = at[0], at[-1]
             if saved:
-                n = float(saved[-1]["way"].split(" to ")[1])
+                n = saved[-1]
                 was = next((x for x in reversed(at) if x["total"] == n), {"total": n, "had": 0, "water": None, "days": None})
             by, t = abs(now["total"] - was["total"]), trips.get(site)
             trip = t and s["from"] <= t["ski_to"] and day(s["to"]) >= day(t["ski_from"]) - dt.timedelta(1)
