@@ -15,6 +15,10 @@ process, advocate.
 
 ## Open
 
+### Critic note, Dec 31 2026 (phone check)
+- [build] **The phone check only tries the dates we have today (critic note, Claude, Dec 31 2026).** *Evidence:* the 15-mornings chart let two storm labels print over each other from the 12:16 pm update on Dec 31 (PR 479): it took a storm down to one column, which no earlier pull request's data had. The same code also overlapped on computers about 820 to 1100 px wide, where no check looks.
+  *Proposal:* give `pipeline/app_open.py --phone` one made-up set of storms (one column wide, side by side, every weekday) beside the live ones. (Claude, Dec 31)
+
 ### The number and the call
 - [accuracy] **One broken gauge can point the surprise alarm at a mountain where nothing fell (critic note, Claude, Dec 31 2026).** *Evidence:* the alarm averages a mountain's gauges and takes any jump as snow (`pipeline/surprise_check.py`, `gauge_water`). On Dec 7 2024 one of Steamboat's jumped 32.6", which made its average 10.87" on a dry night; Feb 3 2023 was the same at 2.9" (`research/backtest.md`, "Would snow pillows catch more surprise mornings"). The first came from an error value (-25.0") at the start, with no pillow reading beside it. It costs a stake reading, never a wake-up by itself.
   *Proposal:* with the next change to the alarm, drop readings under zero, and leave out a gauge that rose 1"+ while its own pillow rose under 0.1"; the first rule catches Dec 7 2024, the second Feb 3 2023. Not worth a change by itself. (Claude, Dec 31)
