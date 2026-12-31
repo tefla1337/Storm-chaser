@@ -28,7 +28,7 @@ def test_a_planted_loss_is_found_at_its_size_and_none_is_not():
     found, _, word = w.answer(boards(loss=.3))
     assert word == "Reads low in wind" and all(-.33 < f["change"] < -.2 for f in found.values())
     found, _, word = w.answer(boards())
-    assert word == "Too small to matter" and all(abs(f["change"]) < .05 for f in found.values())
+    assert word == "Small at most" and all(abs(f["change"]) < .05 for f in found.values())
 
 
 def test_a_kind_of_storm_that_is_windier_and_snowier_does_not_look_like_wind():
@@ -46,9 +46,22 @@ def test_words_need_both_references_and_both_halves():
     assert w.word([low, low], [down, down]) == "Reads low in wind"
     assert w.word([low, flat], [down, down]) == "Not shown"
     assert w.word([low, low], [down, (-.3, .01)]) == "Not shown"
-    assert w.word([f(-.09, -.12, -.02)] * 2, [down, down]) == "Not shown"
+    assert w.word([f(-.09, -.25, -.02)] * 2, [down, down]) == "Not shown"
     assert w.word([high, high], [up, up]) == "Reads high in wind"
-    assert w.word([flat, flat], [down, up]) == "Too small to matter"
+    assert w.word([flat, flat], [down, up]) == "Small at most"
+
+
+def test_the_cause_needs_water_to_go_missing_and_the_gauges_to_hold():
+    f = lambda c, a, z: {"change": c, "range": (a, z)}  # noqa: E731
+    low, flat, drift = f(-.2, -.3, -.1), f(0, -.05, .05), f(-.11, -.2, 0)
+    assert w.cause([low, low], flat, flat) == "water is missing" and w.cause([low, low], low, flat) == "both"
+    assert w.cause([flat, low], low, flat) == "the snow is packed" and w.cause([flat, low], flat, flat) == "cause not told"
+    assert w.cause([low, low], flat, drift).startswith("cause not told: two")
+
+
+def test_an_iced_sensor_is_not_a_calm_one():
+    hours = {T + k * w.H: [(m, 200., 10.)] for k, m in enumerate((20., 0., 0., 0., 18.))}
+    assert sorted(w.uniced(hours)) == [T, T + 4 * w.H]
 
 
 def test_flow_wraps_and_leaves_east_out():

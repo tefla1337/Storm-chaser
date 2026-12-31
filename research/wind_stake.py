@@ -29,16 +29,18 @@ sys.path[:0] = [str(HOME), str(HOME.parent / "pipeline")]
 import alta_ratio_fit as arf  # noqa: E402
 import app_maps as am  # noqa: E402
 import app_radar as ar  # noqa: E402
+import storm_map_west as smw  # noqa: E402
 
 H, MPH = dt.timedelta(hours=1), 2.2369363
-GAUGES = {"snowbird": ("766",), "north": ("628", "366")}      # Snowbird's; Mill-D North and Brighton averaged, one and two canyons north
+GAUGES = {"snowbird": ("766",), "north": ("628", "366")}      # Snowbird's; Mill-D North and Brighton averaged, one canyon north
+OTHER = {"snowbird": "north", "north": "snowbird"}
 WINTERS = tuple(range(2004, 2024))
 ENOUGH = .2            # inches of water, stake and gauge added up: a board counts from here
 MILD = -10.            # C, 400 m above the stake: the cut between the two temperature groups
 FLOWS = {"south": (135, 225), "west": (225, 290), "north": (290, 45)}
 CALM_WIND = (11., 18.)     # m/s: Utah's two wind terms are held here, so that wind can't hide inside the ratio
 WETTER = np.log2(.92)      # 8% less snow an inch for each doubling of water (section 24)
-SMALL, HALF, BIG_MORNING, NOTHING, SHARE = .10, .5, .3, 1., .10
+SMALL, WIDE, HALF, BIG_MORNING, NOTHING, SHARE = .10, .20, .5, .3, 1., .10
 DRAWS, SEED = 2000, 20261231
 AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={}:{}:SNTL&elements=PREC,WTEQ&duration=HOURLY&beginDate={}%2000:00&endDate={}%2023:00"
 COLORADO = {"Winter Park": ("335", "0CO"), "Copper Mountain": ("415", "CCU"), "Arapahoe Basin": ("505", "CAABT")}
@@ -188,9 +190,18 @@ def word(found, halves):
         return "Reads low in wind"
     if all(f["change"] >= SMALL and f["range"][0] > 0 for f in found) and all(x > 0 for h in halves for x in h):
         return "Reads high in wind"
-    if all(-SMALL <= f["range"][0] and f["range"][1] <= SMALL for f in found):
-        return "Too small to matter"
+    if all(-WIDE <= f["range"][0] and f["range"][1] <= WIDE for f in found):
+        return "Small at most"
     return "Not shown"
+
+
+def cause(water, own, drift):
+    """What is missing when the stake reads low: water (its water over each reference's), or snow for its own water. drift: Snowbird's gauge over the north pair's. Section 106's words."""
+    dry = all(w["change"] <= -SMALL and w["range"][1] < 0 for w in water)
+    packed = own["change"] <= -SMALL and own["range"][1] < 0
+    if dry and drift["change"] < np.mean([w["change"] for w in water]) / 2:
+        return "cause not told: two sheltered gauges drift apart with wind too"
+    return {(True, False): "water is missing", (False, True): "the snow is packed", (True, True): "both"}.get((dry, packed), "cause not told")
 
 
 def pick(b, ref):
@@ -261,14 +272,17 @@ def read(work):
         say(f"by {r}", found[r])
         print(f"| ... even winters {100 * halves[r][0]:+.0f}%, odd {100 * halves[r][1]:+.0f}% | | | | |")
     print(f"\n## Taken apart\n{HEAD}")
+    water = []
     for r in GAUGES:
         i = pick(b, r)
-        say(f"the stake's water over {r}'s", apart(b["water"][i], b[r][i], *sets(b, r, i)))
+        water.append(apart(b["water"][i], b[r][i], *sets(b, r, i)))
+        say(f"the stake's water over {r}'s", water[-1])
     i = pick(b, "snowbird") & (b["water"] >= .1)
-    say("the stake's snow for its own water, temperature and amount taken out", apart(b["snow"][i], (b["water"] * ratio(b) * heavier(b["water"]))[i], *sets(b, "snowbird", i)))
+    say("the stake's snow for its own water, temperature and amount taken out", own := apart(b["snow"][i], (b["water"] * ratio(b) * heavier(b["water"]))[i], *sets(b, "snowbird", i)))
     print(f"\n## The gauges by themselves\n{HEAD}")
     i = pick(b, "snowbird") & pick(b, "north")
-    say("Snowbird's gauge over the north pair's", apart(b["snowbird"][i], b["north"][i], *sets(b, "north", i)))
+    say("Snowbird's gauge over the north pair's", drift := apart(b["snowbird"][i], b["north"][i], *sets(b, "north", i)))
+    print(f"| ... cause, asked only if the word is \"Reads low\": **{cause(water, own, drift)}** | | | | |")
     for r in GAUGES:
         i = (b[r] + b[r + "_pillow"] >= ENOUGH) & (b["t0"] <= 0) & (flow(b["from"]) != "")
         say(f"{r}: gauge over its own snow pillow", apart(b[r][i], b[r + "_pillow"][i], *sets(b, r, i)))
@@ -289,6 +303,8 @@ def read(work):
         for k in FLOWS:
             say(f"{k}, by {r}", headline(b, r, f == k))
         for k, w in (("cold", b["t400"] < MILD), ("mild", b["t400"] >= MILD)):
+            say(f"{k}, by {r}", headline(b, r, w))
+        for k, w in (("little water at the other gauge (under 0.2\")", b[OTHER[r]] < .2), ("more (0.2\"+)", b[OTHER[r]] >= .2)):
             say(f"{k}, by {r}", headline(b, r, w))
         say(f"windiest tenth, by {r}", headline(b, r, lines=(lo, np.quantile(b["wind"][pick(b, r)], .9))))
     m = mornings(b)
@@ -377,6 +393,13 @@ def average(rows):
     return a[:, 0].mean(), np.degrees(np.arctan2((a[:, 0] * np.sin(r)).sum(), (a[:, 0] * np.cos(r)).sum())) % 360
 
 
+def uniced(readings):
+    """{hour: [(mph, from, F)]} to {hour: (mph, from, F)}: one reading an hour, long runs of zeros or of one value taken out (storm_map_west.clean)."""
+    one = {t: x[0] for t, x in readings.items() if x[0][0] == x[0][0] and x[0][1] == x[0][1]}
+    keep = smw.clean({t: {"mph": x[0], "dir": x[1]} for t, x in one.items()})
+    return {t: one[t] for t in keep}
+
+
 def days_apart(name, days, top, under, wind, side, temp):
     i = ~np.isnan(np.stack([top, under, wind, side, temp])).any(0)
     kind = np.array([f"{'north' if 270 <= d or d < 45 else 'south'} {'mild' if t >= m else 'cold'}" for d, t, m in zip(side[i], temp[i], np.full(i.sum(), np.median(temp[i])))], dtype=object)
@@ -390,14 +413,15 @@ def elsewhere(work, data, private):
         for s, t, w, _, d, temp, _ in json.loads(f.read_text())["rows"]:
             if s == "JHS":
                 tram[dt.datetime.strptime(t[:13], "%Y-%m-%dT%H") - 7 * H].append((num(w), num(d), num(temp)))
+    tram = uniced(tram)
     with open(data / "rendezvous-bowl/rb_daily.csv") as o:
         plots = {dt.date.fromisoformat(r["date"]): [num(r[k]) for k in ("bowl_in", "raymer_in", "midmtn_in")] for r in csv.DictReader(o)}
     rows = []
     for d, p in sorted(plots.items()):
-        five = dt.datetime(d.year, d.month, d.day, 5)
-        h = [x for k in range(1, 25) for x in tram.get(five - k * H, [])]
-        if sum(five - k * H in tram for k in range(1, 25)) >= 6:
-            rows.append((five, *p, *average([x[:2] for x in h]), np.nanmean([x[2] for x in h])))
+        end = dt.datetime(d.year, d.month, d.day, 11)                    # these plots' day ends at 11 am
+        h = [tram[end - k * H] for k in range(1, 25) if end - k * H in tram]
+        if len(h) >= 6:
+            rows.append((end, *p, *average([x[:2] for x in h]), np.nanmean([x[2] for x in h])))
     if rows:
         day, (bowl, raymer, mid, w, side, temp) = [r[0] for r in rows], np.array([r[1:] for r in rows], float).T
         for name, a, z in (("Rendezvous Bowl (9,580 ft) over mid-mountain (8,180 ft)", bowl, mid), ("Raymer (9,360 ft) over mid-mountain", raymer, mid), ("Rendezvous Bowl over Raymer", bowl, raymer)):
@@ -414,14 +438,15 @@ def elsewhere(work, data, private):
         for r in csv.DictReader(o):
             if r["resort"] in COLORADO and r["estimated"] == "no" and r["snow_in"] != "":
                 said[r["resort"]][dt.date.fromisoformat(r["date"])] = float(r["snow_in"])
+    air = {k: uniced(v) for k, v in air.items()}
     for resort, (gauge, station) in COLORADO.items():
         hours, rows = hourly(work, gauge), []
         for d, snow in sorted(said[resort].items()):
             if d.month in (12, 1, 2, 3) and d < dt.date(2026, 7, 1):
                 five = dt.datetime(d.year, d.month, d.day, 5)
-                h = [x for k in range(1, 25) for x in air[station].get(five - k * H, [])]
+                h = [air[station][five - k * H] for k in range(1, 25) if five - k * H in air[station]]
                 water = gain(hours, five - 24 * H, five, 0)
-                if sum(five - k * H in air[station] for k in range(1, 25)) >= 12 and snow / 13 + water >= 2 * ENOUGH:
+                if len(h) >= 12 and snow / 13 + water >= 2 * ENOUGH:
                     rows.append((five, snow, water, *average([x[:2] for x in h]), np.nanmean([x[2] for x in h])))
         if len(rows) >= 30:
             a = np.array([r[1:] for r in rows], float).T
