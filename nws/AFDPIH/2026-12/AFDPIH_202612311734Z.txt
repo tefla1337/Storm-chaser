@@ -1,0 +1,79 @@
+FXUS65 KPIH 311734
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1034 AM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Cold front has moved through Idaho with snow levels reaching
+  valley floors. Likely to produce a couple inches in the Magic
+  Valley and Snake River Plain this morning. A winter weather
+  advisory has been issued for the Snake River Plain with this
+  band of heavier snow. 
+ 
+- Another band of heavy rain and snow tonight in the Snake Plain
+  and southeastern mountains tonight.  Multiple rounds of 
+  precipitation return Friday heading into next week.
+
+&&
+
+.DISCUSSION...
+Issued at 321 AM MST Thu Dec 31 2026
+
+Cold front has moved through Idaho and rain has turned to snow
+in valleys with 2 inches at the Pocatello airport and added a
+winter weather advisory this morning for the Snake River Plain
+with the potential for travel issues. Snow today likely in the
+southeast mountains where heaviest snow will fall. Will likely
+see snow taper off late this morning and perhaps turn to rain
+again in the Snake Plain with another band of heavy precipiation
+setting up tonight from from the interstate 15 corridor and
+east. Still rain/snow questions in the Snake River Plain with
+winter storm warnings continuing through tonight for much of the
+southeast higher terrain. The heavier precipitation Friday night
+and Saturday will shift back to the central mountains with
+another cold front shifting east Saturday into Sunday with rain
+and snow throughout the entire region once again. It appears it
+will be a wet pattern through next week with temperatures
+warming up again with mainly rain in valleys and high elevation
+snows. The significant warmup likely moves in next Tuesday.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z FRIDAY/...
+Issued at 1025 AM MST Thu Dec 31 2026
+
+This round of TAFs may indeed up being very problematic, due to
+lower confidence in what may transpire. At all TAF sites but
+SUN, current forecasts indicate we should be solid IFR/LIFR
+for most of the next 18 hours or so. However, that is not the
+case. We are going with prevailing VFR ceilings and VCSH. We
+have multiple periods of PROB30 or TEMPO (dependent on what 
+confidence we do have) as we should a couple of bands of heavier
+precipitation redeveloping along a front that will continue to 
+slosh back and forth across southeast Idaho into Utah and 
+Wyoming. During those periods, that would solidly put us at
+IFR/LIFR thresholds. We also went with a rain/snow mix for the
+valley TAF sites as temperatures will be borderline for a
+transition between rain and snow. Temperatures will also be
+somewhat dependent on where the front pushes back north today
+before swinging back southeast overnight. We went snow at SUN 
+and DIJ due to colder temperatures and potential snow levels.  
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until noon MST today for IDZ053-054.
+Winter Storm Warning until 5 AM MST Friday for IDZ058-060-062-
+063.
+Winter Storm Warning until 11 AM MST this morning for IDZ064-
+066-067.
+
+&&
+
+$$
+
+DISCUSSION...GK
+AVIATION...Keyes
