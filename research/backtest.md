@@ -6918,3 +6918,50 @@ Code: `research/westwrf.py`. The numbers read off: the project's files, `westwrf
 
 **Limits.** One stake. A stake that gets more snow in windy storms can hide a loss: a 20% loss with 20% more snow isn't seen. The village plot could lose snow to wind too, and Utah checked the stake's older record against it. The balloon is 35 km away. Boards end in spring 2024.
 **Closed for Alta** unless a storm brings its own evidence. Code: `research/wind_stake.py`; data and the report-hour script: project files, `wind-stake/`.
+
+## Would snow pillows catch more surprise mornings than the gauges the 4 am alarm reads? (PLAN §107; Dec 31 2026)
+
+**For Aybars: hardly. By the rules the pillow counts as "Better", but in four winters it comes to one more big morning caught and one false alarm fewer, which is within luck. For the 4 am page the gauge is the better of the two.** Alta's problem, a gauge that lags its pillow, is not what happens at the I-70 mountains.
+Rules and code were reviewed on another model, then read once at commit 1f8858e. Every value is the one first sent, none later than 2 am.
+
+**Reading 1, which nights a stake gets looked at** (496 mornings nobody had called, 39 of them surprises, winters 2022-23 to 2025-26):
+
+| The alarm reads | Nights pointed at | Surprises among them | At the right mountain | For nothing | Word |
+|---|---|---|---|---|---|
+| **Gauge (as it is)** | 68 | 27 | 24 | 41 | |
+| **Pillow** | 68 | 30 | 25 | 38 | **Better** |
+| Average of the two | 69 | 29 | 25 | 40 | No real difference |
+| Higher of the two | 81 | 31 | 27 | 50 | No real difference (a lower line on the gauge finds 29.6 on as many nights) |
+
+**If he had been woken as the alarm rings today,** with the morning's report standing for the stake:
+
+| | Wake-ups | On a surprise | For nothing | Surprises slept through, of 39 |
+|---|---|---|---|---|
+| **Gauge** | 35 | 26 | 9 | 13 |
+| **Pillow** | 35 | 27 | 8 | 12 |
+| Average | 35 | 27 | 8 | 12 |
+| Higher | 40 | 29 | 11 | 10 |
+
+- **"Better" sits exactly on its line and is thin.** The pillow gains four surprises and loses one. One of the four (Dec 8 2023) pointed at Steamboat while the snow was at Winter Park, so the stake read would have been the wrong one; without it the word is "No real difference". Several gains are 0.37" against 0.33", one step of the sensor. Three ways were tried on winters already read twice.
+- **On real mornings the pillow would have rung for** Steamboat on Jan 19 2023 and Mar 27 2024 and Winter Park on Feb 9 2025, where the gauge stayed quiet. **It would have missed** Copper on Mar 12 2023 and Winter Park on Mar 29 2025, which the gauge caught. It drops one wake-up for nothing.
+- **The pillow isn't faster.** At the 51 surprise and mountain pairs, 27 had neither gauge nor pillow at the line by 2 am. Of the rest the gauge got there first at 8 and alone at 7, the pillow first at 1 and alone at 5; three tied.
+- **Waking him with no stake read** (§81's two rules) is no better with any of them: 7 to 19 wake-ups for nothing in four winters.
+
+**Reading 2, the water itself:** how often a 6"+ morning has more water than another wet one (half is a coin toss), Winter Park, Copper and A-Basin, six winters.
+
+| | The alarm's gauges, 5 am to 2 am | The 4 am page's own gauges, 4 pm to 2 am |
+|---|---|---|
+| **Gauge** | 0.896 | 0.809 |
+| **Pillow** | 0.892, -0.003 (-0.019 to +0.012): **The same** | 0.642, -0.168 (-0.224 to -0.114): **Further off** |
+| Average | 0.904, +0.008 (+0.001 to +0.016): **The same** | 0.750, -0.059 (-0.095 to -0.024): **Further off** |
+| Higher | 0.896, 0.000 (-0.011 to +0.011): **The same** | 0.659, -0.150 (-0.199 to -0.101): **Further off** |
+
+- **So the 4 am page keeps the gauge.** Looked at after the reading (the reviewer's working): from 4 pm the pillow doesn't miss more of the big mornings, it moves more often on the others, up 0.1"+ on 34, 24 and 14% of them (Winter Park, Copper, A-Basin) against the gauge's 19, 8 and 6%. The size hangs on which mornings count: over all of them it is -0.042 (-0.074 to -0.011). From 5 am to 2 pm the pillow is level or ahead, so it is these hours, not a short window by itself. Why isn't known; no lag shows between the two.
+- **Every daily report, 0" included** (correlation over the alarm's hours): Winter Park gauge 0.77, pillow 0.72; Copper 0.73 and 0.80; A-Basin 0.81 both. Over the page's hours the gauge leads: 0.48 and 0.31, 0.61 and 0.22, 0.71 and 0.54. (Copper without Apr 9 2022, when both sensors jumped by 30" or more; with that one day both are 0.00.)
+- **Steamboat's gauges look worse than its pillows only because of broken readings** (looked at after the reading): 0.38 against 0.79 as read, 0.77 against 0.80 with station jumps over 2.5" left out. One gauge jumped 32.6" on a dry night (Dec 7 2024), which made the mountain's average 10.87". Snowmass keeps a gap, 0.58 against 0.71. A lead, not tested.
+- **Wind:** no steady loss by the pillows shows (§107). They dip on 7% of dry mornings in Winter Park's windiest third, and a dip counts as nothing.
+
+**This winter so far** (Nov 20 to Dec 31 2026, no report read): gauge and pillow cross the line on the same mountains and mornings but one, Steamboat on Dec 13 (0.37" and 0.33").
+
+**What follows.** The rules say a "Better" is offered to Aybars, so it is, with Claude's advice to leave the alarm as it is: three mornings gained and two lost is no difference he would notice. The 4 am page stays on the gauge. **Limits:** §107's; twelve surprises were left to find, and "No real difference" is not "the same".
+Code: `research/alarm_pillow.py`; what was looked at afterward: project files, `pillow-alarm/`.
