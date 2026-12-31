@@ -75,7 +75,7 @@ class Stop(Exception):
 def http(url):
     """(status, bytes, last-modified)"""
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "storm-research-lookup"}), timeout=90) as r:
             return r.status, r.read(), r.headers.get("Last-Modified", "")
     except urllib.error.HTTPError as e:
         return e.code, b"", ""
