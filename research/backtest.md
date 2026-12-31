@@ -6910,7 +6910,7 @@ Code: `research/westwrf.py`. The numbers read off: the project's files, `westwrf
 - **The hour of the report** isn't a windy-day problem: Alta's reports (2020-21 to 2023-24) add up to 0.98 of the boards to 4 am on windy mornings and 0.87 on calm ones. On 9 of those 182 mornings the report said 0 or 1" with 3"+ on the boards, 7 of them calm. So a report can miss snow the boards had, for some other reason.
 
 **Elsewhere (descriptions; nothing there tells the measurement from the storm).** Windy over calm:
-- *Jackson* (storm days, 2020-21 to 2025-26, wind on top of the tram): Rendezvous Bowl over the sheltered mid-mountain plot -10% (-19 to -1); Raymer, nearly as high, 0% (-10 to +11). With the plots' day ending at 5 am instead of 11, which isn't settled, the Bowl's is -4% (-15 to +8). So nothing is shown there.
+- *Jackson* (storm days, 2020-21 to 2025-26, wind on top of the tram): Rendezvous Bowl over the sheltered mid-mountain plot -10% (-19 to -1); Raymer, nearly as high, 0% (-10 to +11). With the plots' day ending at 5 am instead of 11, which isn't settled, the Bowl's is -4% (-15 to +8), so nothing is shown against mid-mountain. Against Raymer the Bowl is lower either way (-11%, -19 to -2): the wind may move a little snow between those two.
 - *Colorado:* reports over the nearest gauge's water: Winter Park -32% (-47 to -14), Copper -10% (-29 to +17), A-Basin -11% (-29 to +13). Those are the same kind of raw gauges, up to 10 km off, and denser snow alone would give about what Alta shows, so nothing is concluded.
 - *Steamboat's summit stake* has no past record to test.
 
