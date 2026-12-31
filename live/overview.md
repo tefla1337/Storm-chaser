@@ -73,5 +73,5 @@ For those mornings go by our numbers. For Alta that's 22" by New Year's and 17" 
 
 What I don't believe is the single European run, which gets Alta to 112". A big piece of that is one huge day on Tuesday, January 12, about 26", and its own members average a third of it. Past January 7 no day stands out. That's a wet pattern, not a storm to circle yet.
 
-## Latest look (2026-12-30, 6:24 pm)
-Jackson is up to 8" from 5" for the January 2 and 3 reports, after Utah's late charts and NBM both rose. Alta stays a GO: NBM has 17" for Sunday and Monday, so the second opinion's yes stands.
+## Latest look (2026-12-30, 11:21 pm)
+The 00z European run has a little more water for Alta January 2 to 4, so the GO stands. It's lighter at Steamboat for Monday's report and nearly drops Alta's January 10 storm. Nothing moved.
