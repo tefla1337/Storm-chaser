@@ -383,13 +383,13 @@ const ATLAS = (() => {
       above = F.stake > F.top - 200 ? "; the stake is about as high as the lifts go" : F.curve && hi === Math.round(inches) ? ` and about the same <b>${hi}"</b> at the top (${ft(F.top)} ft)` : ` and <b>${hi}"</b> at the top (${ft(F.top)} ft)`;
     return `<p class="a-ht">Our ${g(inches)}" for ${esc(dates)} is at ${site === "SMASS" ? "Snowmass's" : "the"} stake, ${ft(F.stake)} ft. Going by how much more ${esc(p.name)} usually gets higher up, look for about <b>${lo}"</b> at the bottom (${ft(F.base)} ft)${above}.</p>`;
   }
-  /* The way in: straight to the day's plan when there is one (for a trip, one that falls inside it), else the bare ground */
-  function doors(site, name, from = "", last = "9") {
+  /* onIt: the picture above says where to ski by itself (where.js). The way in: straight to the day's plan when there is one (for a trip, one that falls inside it), else the bare ground */
+  function doors(site, name, from = "", last = "9", onIt = false) {
     const p = places(site)[0],
-      d = Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= today1() && d >= from && d <= last).sort()[0],
+      d = !onIt && Object.keys(SKIDAY?.[p.slug]?.days || {}).filter((d) => d >= today1() && d >= from && d <= last).sort()[0],
       plan = d && `<a class="btn" href="#map-${p.slug}${d === first(p)[0] ? "" : `-${d}`}">Where to ski ${day(d).toLocaleDateString("en-US", { weekday: "long" })}</a>`,
       scout = STILL() ? (places(site).some((p) => KNOWN?.[p.key]) && !name ? `<a class="btn" href="#map-${p.slug}-scout">Jumps and cliffs</a>` : "") : `<a class="btn" href="#map-${p.slug}-scout">${name ? `Look over the ground at ${esc(name)}` : "Scout in 3D"}</a>`;
     return name ? plan || scout : (plan || "") + scout;
   }
-  return { page, teaser, height, doors, get state() { return S; } };
+  return { page, teaser, height, doors, first: (slug) => first(GROUNDS.find((p) => p.slug === slug)), get state() { return S; } };
 })();
