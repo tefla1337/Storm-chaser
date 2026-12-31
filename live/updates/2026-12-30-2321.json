@@ -1,0 +1,1927 @@
+{
+ "at": "2026-12-31T06:21Z",
+ "written": "2026-12-30",
+ "overview": {
+  "overall": "Thursday is Jackson's morning. It's snowing there now, and a heavy band crosses the Tetons tonight, so Thursday is dense and deep with flat light and not much wind. I have about 21\" at Rendezvous Bowl by New Year's morning.\n\nAlta gets most of its share Thursday and Thursday night, out of a mild southwest flow with snow levels near 7,000 feet, so it comes in heavy. New Year's Day is the deep one there, about 22\" by that morning, and it keeps snowing into Friday.\n\nColorado sits it out, sunny and mild, with a gusty Thursday afternoon up high, while the deep trough off the coast keeps burying California's mountains.\n\nThe weekend storm hangs on whether its trough crosses in one piece, and the midday runs settled it further that way. The American main run, which pinched a low off far to the southwest this morning, now brings the trough through whole like the European, and almost none of either model's runs have a low south of Utah anymore.\n\nThe European runs average about 23\" at Alta for the two mornings and the American about 17\". I'm at 17\", because those charts run high there, and NBM and Salt Lake's own grid both came up to about the same today.\n\nWhat's left is how far south the best moisture goes, since Salt Lake's forecasters favor southern Utah on Saturday. Utah's own snow charts are back this evening after two days, at about 16\" from both models, right by my number. Thursday's short-range models are the next real look.\n\nEither way it's colder, and it lands on top of the heavy stuff, which is the order you want. About 17\" comes at Alta between Friday's leftovers, Saturday and Saturday night, on light wind. Sunday is the best morning of the week in Utah, and Jackson only catches the edge.\n\nColorado gets its first real storm of the new year out of it. Saturday is mostly wind. The snow comes Saturday night and Sunday, best at Steamboat with about 10\" by Monday morning. Sunday has the new snow with cold and hard wind on top, so think trees, and Monday is the calm one.\n\nOne more piece comes through Sunday night. I have about 8\" at Alta over Monday's and Tuesday's reports, most of it on Monday's, on cold snow with light wind. Then a ridge builds and it dries out for a couple of days.",
+  "ai": "They're close through Monday, and yesterday's gap in timing is mostly gone at Alta. Both bring the weekend storm through the same way. The AI still puts a little more of it in by 5 pm Saturday, 59% of its members wet at Alta against 40% on the regular one, and by Sunday evening it's 43% against 63%.\n\nThe AI is lighter on the New Year's snow, though. Fewer of its members are wet at Alta through Thursday and Friday, and its average there is a bit over half the regular one's. I don't give it much weight on that. The finer models and the Weather Service are all on the wetter side.\n\nThe real difference is next week, and it held from yesterday. From Tuesday, January 5 on the AI keeps the heights lower over the West while the regular one builds a ridge. By Thursday evening, January 7 that's a storm on the AI, with 42% of its members wet at Alta and 65% at Jackson, against 11% and 33% on the regular one.\n\nI'm leaning a little toward the AI on that one, because the American ensemble has the same storm and this is the second day in a row for it. For our mountains my guess is it would favor Jackson first and Alta second, on mild snow. It's still eight days out, so watch it, but I wouldn't plan around it.",
+  "look": {
+   "day": "2026-12-30",
+   "at": "11:21 pm",
+   "text": "The 00z European run has a little more water for Alta January 2 to 4, so the GO stands. It's lighter at Steamboat for Monday's report and nearly drops Alta's January 10 storm. Nothing moved."
+  },
+  "changed": "NBM's midday run and Salt Lake's own grid both came up for Alta's weekend storm, and the American main run no longer pinches a low off to the southwest before it reaches Utah. So I'm up from 15\" to 17\" for the January 2 and 3 reports. With the trip now solo, Saturday to Monday, that's enough to go.\n\nThis evening Jackson went from 5\" to 8\" for the January 2 and 3 reports. Utah's own charts finally updated, with the 12z run, and came up a lot there, and NBM's evening run is in the same place. No other snow numbers moved.",
+  "headline": "Deep, heavy snow Thursday, a colder storm Saturday.\nCalifornia stays buried into Friday, and Colorado's first real storm of the year arrives Saturday night.",
+  "pm": true,
+  "story": [
+   {
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "hangs": false,
+    "show": [
+     "snow",
+     "amounts",
+     "timing"
+    ],
+    "text": "Thursday is Jackson's morning. It's snowing there now, and a heavy band crosses the Tetons tonight, so Thursday is dense and deep with flat light and not much wind. I have about 21\" at Rendezvous Bowl by New Year's morning."
+   },
+   {
+    "from": null,
+    "to": null,
+    "hangs": false,
+    "text": "Alta gets most of its share Thursday and Thursday night, out of a mild southwest flow with snow levels near 7,000 feet, so it comes in heavy. New Year's Day is the deep one there, about 22\" by that morning, and it keeps snowing into Friday."
+   },
+   {
+    "from": null,
+    "to": null,
+    "hangs": false,
+    "text": "Colorado sits it out, sunny and mild, with a gusty Thursday afternoon up high, while the deep trough off the coast keeps burying California's mountains."
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
+    "hangs": true,
+    "show": [
+     "models",
+     "runs",
+     "mornings"
+    ],
+    "text": "The weekend storm hangs on whether its trough crosses in one piece, and the midday runs settled it further that way. The American main run, which pinched a low off far to the southwest this morning, now brings the trough through whole like the European, and almost none of either model's runs have a low south of Utah anymore."
+   },
+   {
+    "from": null,
+    "to": null,
+    "hangs": false,
+    "text": "The European runs average about 23\" at Alta for the two mornings and the American about 17\". I'm at 17\", because those charts run high there, and NBM and Salt Lake's own grid both came up to about the same today."
+   },
+   {
+    "from": null,
+    "to": null,
+    "hangs": false,
+    "text": "What's left is how far south the best moisture goes, since Salt Lake's forecasters favor southern Utah on Saturday. Utah's own snow charts are back this evening after two days, at about 16\" from both models, right by my number. Thursday's short-range models are the next real look."
+   },
+   {
+    "from": "2027-01-02",
+    "to": "2027-01-03",
+    "hangs": false,
+    "show": [
+     "snow",
+     "amounts",
+     "timing"
+    ],
+    "text": "Either way it's colder, and it lands on top of the heavy stuff, which is the order you want. About 17\" comes at Alta between Friday's leftovers, Saturday and Saturday night, on light wind. Sunday is the best morning of the week in Utah, and Jackson only catches the edge."
+   },
+   {
+    "from": null,
+    "to": null,
+    "hangs": false,
+    "text": "Colorado gets its first real storm of the new year out of it. Saturday is mostly wind. The snow comes Saturday night and Sunday, best at Steamboat with about 10\" by Monday morning. Sunday has the new snow with cold and hard wind on top, so think trees, and Monday is the calm one."
+   },
+   {
+    "from": "2027-01-04",
+    "to": "2027-01-04",
+    "hangs": false,
+    "show": [
+     "pattern",
+     "runs"
+    ],
+    "text": "One more piece comes through Sunday night. I have about 8\" at Alta over Monday's and Tuesday's reports, most of it on Monday's, on cold snow with light wind. Then a ridge builds and it dries out for a couple of days."
+   }
+  ],
+  "long": "It's a good pattern for the West through the first two weeks of January, and best along the coast.\n\nCalifornia and southern Oregon stay in the middle of it, with feet in the Sierra this week and more rounds from Sunday and Tuesday. The interior gets the pieces that break off, Utah and Wyoming first. After the weekend storm the national forecasters now lean wetter than normal for all three of our states into mid-January.\n\nThe reason is a deep trough over the eastern Pacific that keeps reloading and inching toward the coast. After Monday a ridge pops up over the interior for a few days. The flow ahead of the next trough is mild, so the cold only shows up when a piece actually crosses.\n\nI trust the outline. The European and American models have it, and the national forecasters put their confidence at four out of five. What I trust less is how far inland the next storm gets around Thursday, January 7. The American members and the AI models have a real one for Utah and Wyoming, and the regular European barely has one.\n\nWhat would change my mind is that ridge. If it stays flat, we're in the storms by next Thursday. If it builds, they stall on the coast. We should know by the weekend.",
+  "colorado": "**In the crosshairs.** Sunny and mild through New Year's Day on I-70. The first real storm of the new year comes in Saturday night, January 2 and snows through Sunday, best at Steamboat. The catch is how little the I-70 mountains get, and that Sunday is windy and cold.",
+  "utah": "**In the middle of it.** Heavy snow Thursday, December 31 into New Year's morning, and a lot of it. The colder storm on Saturday, January 2 lands on top, and Sunday is the day to have. The catch is Saturday, a storm day on heavy snow.",
+  "wyoming": "**In the middle of it.** Snowing now and hardest tonight, about 21\" at Rendezvous Bowl by New Year's morning under a Winter Storm Warning. Dense but deep, and Thursday is the morning. Most of the weekend storm passes to the south.",
+  "aiDay": "2026-12-30",
+  "aiRun": "2026-12-30T00:00Z",
+  "plume": "Alta comes out well above a normal 15 days on all three, around 80\" where 50\" is usual. Jackson is above normal too, by a third to two thirds.\n\nThe American did most of the moving. It has gone from 62\" to 83\" for the same days at Alta in two runs, level with the others now. At Jackson all three rose since yesterday. Saturday, January 2 is still the biggest day at Alta on the European and the AI, while the American has Thursday on top. Jackson's is Thursday on all three.\n\nFor those mornings go by our numbers. For Alta that's 22\" by New Year's and 17\" more by Sunday. The chart runs higher than we do on the weekend storm, and it's lower on the first one, where the finer models see more water.\n\nWhat I don't believe is the single European run, which gets Alta to 112\". A big piece of that is one huge day on Tuesday, January 12, about 26\", and its own members average a third of it. Past January 7 no day stands out. That's a wet pattern, not a storm to circle yet.",
+  "plumeDay": "2026-12-30",
+  "plumeRun": "2026-12-30T00:00Z"
+ },
+ "brief": {
+  "day": "2026-12-30",
+  "issued": null,
+  "url": null,
+  "lead": "",
+  "pmLead": "",
+  "rows": [
+   {
+    "when": "Sat 1/2 – Mon 1/4",
+    "where": "Alta",
+    "tier": "Tier 2",
+    "call": "GO",
+    "status": "",
+    "text": "~17\" over the Jan 2 and Jan 3 reports and ~8\" over Jan 4 and 5, on top of ~22\" over the Dec 31 and Jan 1 reports; Jackson SKIP, ~8\" at Rendezvous Bowl on Jan 2 and 3. None of Alta's days look cold and calm yet, though most of those still ski well.",
+    "ask": "",
+    "take": [
+     "I'd go. Drive Friday afternoon, ski Saturday to Monday at Alta, and come home Monday night. The midday runs went your way: NBM came up to about 18\" for the January 2 and 3 reports, Salt Lake's grid has gone from about 11\" last night to 16\", the European ensemble held, and the American main run no longer pinches a low off to the southwest before it gets to Utah. I'm up to 17\", well clear of the 12\" you said would turn you back, and past the 16\" you wanted.",
+     "What I like is the order it comes in. About 22\" of heavy New Year's snow goes down first and keeps falling into Friday morning, so Saturday's report already has about 5\". Then the colder storm comes in Saturday on light wind, about 6\" during the day and 6\" more that night, and lands dense on top of the heavy layer, and a trailing wave Sunday night leaves a few inches of medium snow for Monday before it dries out on Tuesday. Sunday, January 3 is the day: most of the storm is down by first chair, the wind is down and it's colder. Monday is the last refresh before a dry stretch, on a deep, soft base, which is the kind of day you've liked best. Over the five mornings it's about 44\", a notable stretch for Alta and the biggest cycle of the season so far, though most of it is wet.",
+     "What I don't like is Saturday. It's a storm day on heavy snow in flat light, and after about three inches of water since Thursday the canyon road will likely open late for avalanche work, so plan a slow morning and the trees off Wildcat. If you ski Snowbird on Saturday, Mineral Basin may open late. The Castles and Baldy usually wait for a clear break, so Monday is the likelier day for them.",
+     "Home gets about 10\" on Steamboat's summit and 7\" at Winter Park over the same three mornings, with gusts near 50 mph on top Sunday. In past winters with Alta this far ahead of Colorado, Alta got at least 6\" more about seven times in ten, and Colorado got more about one time in seven. The one thing that would have turned me tonight was NBM's evening run taking Sunday's and Monday's reports at Alta under about 10\" together, and it came in at about 17\". With a GO, the place that can't be refunded is fine to book. Alta needs a [parking reservation](https://reserve.altaparking.com) on Saturday and Sunday, and on Monday only if you park before 8 am, so book it now; you get the money back if you cancel before 8 am on the day.",
+     "**Second opinion: Yes, it's good.** I'd go, and what turned me is the trip, not the test. Today's rise was mostly New Year's snow landing on Saturday's report; the weekend storm held near a foot. But solo, with Monday added, you get two cold, fairly calm mornings, Sunday and Monday, on top of about two feet from New Year's. That's the season's biggest cycle so far, and a foot more than any Colorado mountain those mornings. Saturday is the weak day: heavy snow, warmer on top, still falling.",
+     "Sunday's snow is dense but right side up, Monday's medium, and your friends are there. It needs the canyon road and upper lifts open Sunday and Monday after three feet in four days, and the weekend wave not sliding south as Salt Lake hints. NBM has twice our New Year's number; Salt Lake's grid sits near ours. At home, Steamboat's summit is best, and short of its bar.",
+     "NBM's 22z run came in at 17 inches for the Sunday and Monday reports together, well clear of the 10 that would turn me, so this stands. Fairly sure; about even odds of two good days."
+    ],
+    "decide": "Decide Wednesday 12/30, tonight."
+   },
+   {
+    "when": "Sat 1/2 – Mon 1/4",
+    "where": "Colorado",
+    "tier": "Tier 3",
+    "call": "",
+    "status": "",
+    "text": "~10\" on Steamboat's summit and ~7\" at Winter Park and Snowmass over the Jan 2 to Jan 4 reports, with ~6\" at A-Basin and ~5\" at Copper. It starts late Saturday and snows into Sunday, so Sunday, January 3 and Monday, January 4 are the mornings with new snow. No call yet; I decide Thursday 12/31.",
+    "ask": ""
+   }
+  ]
+ },
+ "states": {
+  "colorado": {
+   "pm": true,
+   "next": "Nothing to chase on Thursday, December 31, but it's a good day to be out on I-70: sunny, with good light all day at Winter Park, Copper and A-Basin, on the same firm groomers.\n- No new snow anywhere in Colorado on Thursday's report or while the lifts run, by both HRRR 18z and NBM 18z.\n- NBM's gusts are 21 mph at Winter Park, 27 at Copper and 30 at A-Basin for the day; Seth Linden, the Colorado forecaster on Facebook, expected northwest gusts of 40 to 60 mph above 10,000 feet in the afternoon this morning, so ski the upper mountain early.\n- Nothing overnight should change it; the resort's own morning report will show any surprise.",
+   "nextDay": "Thu 12/31",
+   "ahead": "- **Sat 1/2 – Mon 1/4 · Colorado (Tier 3).** ~10\" on Steamboat's summit and ~7\" at Winter Park and Snowmass over the Jan 2 to Jan 4 reports, with ~6\" at A-Basin and ~5\" at Copper. It starts late Saturday and snows into Sunday, so Sunday, January 3 and Monday, January 4 are the mornings with new snow. No call yet; I decide Thursday 12/31.",
+   "why": "- **I'm holding every Colorado number.** NBM's midday run barely moved anywhere, a little down at Steamboat and Snowmass and a little up at Copper, and the Weather Service's grids split: Grand Junction's came up at Steamboat, Boulder's eased on the I-70 mountains.\n- **Steamboat stays the best placed of the five.** The European members are still far wetter there than the American ones on all three days, on the raw grid and on Utah's two-day-old charts alike, and Grand Junction's grid now sits near my number.\n- **The I-70 mountains are still the shakiest.** Boulder's forecasters keep the storm trending away from real impacts for most of their area, with mountain snow Saturday night into Sunday at advisory levels. Grand Junction's, writing at 1 pm, favor the San Juans and say the ensembles still disagree on how much.\n- **The low's path is settled enough, and it doesn't pick a mountain.** On the midday runs nearly every member of both ensembles takes it out over the Nebraska Panhandle by Sunday morning.\n- **No cut for an east wind at Winter Park.** The American ensemble's average keeps the wind over Steamboat on the west side every storm morning.\n- **Snowmass at about 7\" is the graded stake;** Highlands is the one to ski.\n- **Confidence:** fairly sure it snows, since nearly every member has it at Steamboat and Snowmass. Low on the amount, and lowest on I-70, where the American side has so little.\n- **What would change it:** Utah's new charts, still not posted. Thursday's short-range runs start to reach Saturday night.",
+   "skiing": "Mostly groomers on a firm base, with nothing new on Wednesday's reports. Bases are still thin in the north: Winter Park 23\" (51% open), Copper 25\" (73%), A-Basin 24\" (12%), Steamboat's summit 34\" and mid-mountain 20\" (61% open), Snowmass 31\" (72%), Highlands 37\" (92%). Season so far: northern Colorado well behind, Aspen near normal.",
+   "days": "Thursday, December 31 and New Year's Day are the pleasant ones on I-70, sunny and mild, New Year's Day the calmer with NBM gusts near 15 mph at Winter Park; on Thursday ski the top early before the afternoon wind. Saturday, January 2 is the one to skip, with gusts near 50 mph at Copper and A-Basin and almost nothing down yet (NBM). Sunday, January 3 has the new snow with cold and hard wind on top, so ski the trees: the Mary Jane side at Winter Park, or Shadows and Closet at Steamboat. Monday, January 4 is the calmer morning after (NBM gusts near 25 mph at Winter Park), and Tuesday, January 5 looks quiet and cold.",
+   "sources": "- Jan 2–4 reports, now against the morning update. NBM 18z Dec 30 (15z): Steamboat 10.0\" (10.8\") · Winter Park 3.9\" (4.0\") · A-Basin 3.4\" (3.6\") · Copper 4.3\" (3.9\") · Snowmass 5.6\" (6.2\"). Utah Snow Ensemble 00z Dec 29, 44 h old, European / American: Steamboat 14.1–15.6\" / 5.5\", split, Colorado's start 12 to 13\" · Winter Park 12.3\" / 4.1\", split, start 10\" · A-Basin 9.6\" / 3.8\", split, start 8\" · Copper 7.6–7.8\" / 4.4\", start 7\" · Snowmass 9.0\" / 6.2\", start 8\". OpenSnow's model (read 9:39 am): Steamboat 14.5\" · Winter Park 9.5\" · A-Basin 9\" · Copper 10\" · Snowmass 11\".\n- NWS grids, all three mornings: Steamboat 9.2\" (Grand Junction, 11:56 am Dec 30; was 6.2\") · Snowmass 4.6\" (11:56 am; unchanged) · Winter Park 3.5\" (Boulder, 11:45 am; was 4.6\") · A-Basin 3.1\" (3.7\") · Copper 3.3\" (3.2\").\n- Forecasters, Wednesday morning: Joel Gratz, northern mountains 6–12\" through Sunday; Sam Collentine, Snowmass 5–10\" Saturday and Sunday; Seth Linden, I-70 ski areas 5–10\" by Monday afternoon.\n- Runs, grids and posts: NBM 18z Dec 30 · HRRR 18z Dec 30 · raw grid: European 12z (our early read), American 12z, European AI 06z, WeatherNext 00z, American AI 12z Dec 29 · setup and lows: European, American and Canadian 12z Dec 30 · Utah Snow Ensemble 00z Dec 29 · CAIC WRF 2 km 06z Dec 30 · Boulder discussion 10:34 am Dec 30 (10:39 pm text) · Grand Junction 1:10 pm Dec 30 · WPC 2:49 pm EST Dec 30 · CPC 3 pm EST Dec 30 · Joel (post 46073), Sam (post 46072) and Seth (9:05 am), Wednesday morning."
+  },
+  "utah": {
+   "pm": true,
+   "ahead": "- **Sat 1/2 – Mon 1/4 · Alta (Tier 2): GO.** ~17\" over the Jan 2 and Jan 3 reports and ~8\" over Jan 4 and 5, on top of ~22\" over the Dec 31 and Jan 1 reports; Jackson SKIP, ~8\" at Rendezvous Bowl on Jan 2 and 3. None of Alta's days look cold and calm yet, though most of those still ski well. Decide Wednesday 12/30, tonight.\n\n  I'd go. Drive Friday afternoon, ski Saturday to Monday at Alta, and come home Monday night. The midday runs went your way: NBM came up to about 18\" for the January 2 and 3 reports, Salt Lake's grid has gone from about 11\" last night to 16\", the European ensemble held, and the American main run no longer pinches a low off to the southwest before it gets to Utah. I'm up to 17\", well clear of the 12\" you said would turn you back, and past the 16\" you wanted.\n\n  What I like is the order it comes in. About 22\" of heavy New Year's snow goes down first and keeps falling into Friday morning, so Saturday's report already has about 5\". Then the colder storm comes in Saturday on light wind, about 6\" during the day and 6\" more that night, and lands dense on top of the heavy layer, and a trailing wave Sunday night leaves a few inches of medium snow for Monday before it dries out on Tuesday. Sunday, January 3 is the day: most of the storm is down by first chair, the wind is down and it's colder. Monday is the last refresh before a dry stretch, on a deep, soft base, which is the kind of day you've liked best. Over the five mornings it's about 44\", a notable stretch for Alta and the biggest cycle of the season so far, though most of it is wet.\n\n  What I don't like is Saturday. It's a storm day on heavy snow in flat light, and after about three inches of water since Thursday the canyon road will likely open late for avalanche work, so plan a slow morning and the trees off Wildcat. If you ski Snowbird on Saturday, Mineral Basin may open late. The Castles and Baldy usually wait for a clear break, so Monday is the likelier day for them.\n\n  Home gets about 10\" on Steamboat's summit and 7\" at Winter Park over the same three mornings, with gusts near 50 mph on top Sunday. In past winters with Alta this far ahead of Colorado, Alta got at least 6\" more about seven times in ten, and Colorado got more about one time in seven. The one thing that would have turned me tonight was NBM's evening run taking Sunday's and Monday's reports at Alta under about 10\" together, and it came in at about 17\". With a GO, the place that can't be refunded is fine to book. Alta needs a [parking reservation](https://reserve.altaparking.com) on Saturday and Sunday, and on Monday only if you park before 8 am, so book it now; you get the money back if you cancel before 8 am on the day.\n\n  **Second opinion: Yes, it's good.** I'd go, and what turned me is the trip, not the test. Today's rise was mostly New Year's snow landing on Saturday's report; the weekend storm held near a foot. But solo, with Monday added, you get two cold, fairly calm mornings, Sunday and Monday, on top of about two feet from New Year's. That's the season's biggest cycle so far, and a foot more than any Colorado mountain those mornings. Saturday is the weak day: heavy snow, warmer on top, still falling.\n\n  Sunday's snow is dense but right side up, Monday's medium, and your friends are there. It needs the canyon road and upper lifts open Sunday and Monday after three feet in four days, and the weekend wave not sliding south as Salt Lake hints. NBM has twice our New Year's number; Salt Lake's grid sits near ours. At home, Steamboat's summit is best, and short of its bar.\n\n  NBM's 22z run came in at 17 inches for the Sunday and Monday reports together, well clear of the 10 that would turn me, so this stands. Fairly sure; about even odds of two good days.",
+   "roads": "- Avalanche (UAC, Salt Lake at Alta/Snowbird): moderate (2 of 5), valid Wed 12/30 6:40 am to Thu 12/31 6:40 am MT. Backcountry zone rating, not the ski area's. Problems: https://utahavalanchecenter.org/forecast/salt-lake. Saturday's, Sunday's and Monday's ratings come out on those mornings; after about three inches of water by Saturday, expect it higher by then.\n- Roads, read at 1:30 pm Wednesday: SR-210 up Little Cottonwood is open, with no closure or traction restriction posted; UDOT's newest post (5:30 pm Tuesday) expects on and off mountain snow from Wednesday night to Friday morning and says nothing yet of Saturday. WYDOT's closures page lists no closure on I-80 across Wyoming (3:25 pm Tuesday); the Rawlins to Evanston conditions and I-70 in Colorado weren't read. Friday's drive is in the lull between the two storms by Salt Lake's forecast; the roads for it come with Friday morning's update.",
+   "why": "- **I'm calling the trip a GO.** It's now solo, Saturday to Monday, and at 17\" for the January 2 and 3 reports it clears both lines you set at noon and the solo-trip bar: clearly more than home, and the biggest cycle of the winter so far.\n- **I'm up two inches, to about 17\", for the January 2 and 3 reports.** NBM and Salt Lake's grid both moved above my 15\", and the short-range ensemble keeps the New Year's snow going into Friday morning. Part of NBM's rise is that Friday snow, which lands on Saturday's report, so I stay a little under it.\n- **The trough now crosses in one piece on nearly every run.** The American main run, which closed a low off far to the southwest this morning, no longer does, and almost no member of either ensemble has a low south of Utah. The American main run is still drier at Alta Saturday night than the European.\n- **Salt Lake's forecasters say the best moisture on Saturday favors southern Utah,** with 6 to 16\" for the northern mountains. That's the downside, and the reason I'm not higher.\n- **I'm holding about 22\" for the December 31 and January 1 reports.** The starts for Thursday's and Friday's reports add to about 31\", but the app's ratio has this snow at about 7 to 1, heavy, and Salt Lake cut its own grid to about 19\" today. NBM and the short-range models want nearly twice mine.\n- **I'm holding about 8\" for Monday's wave, on the January 4 and 5 reports,** about 5\" of it on Monday's. NBM held and Salt Lake's grid came up to about my number, while the European's early read for those mornings dropped.\n- **Confidence:** medium on the GO. Low on the New Year's amount, where the finer models are twice the ensembles.\n- **What would change it:** Saturday's snow sliding south. NBM's evening run, the other test, came in fine.",
+   "skiing": "Soft but settling, with nothing new on Wednesday's reports, on bases of 57\" at Alta (81% open) and 61\" at Snowbird (98%). The New Year's snow comes in heavy, about 7 to 1, Saturday's report heavy at about 8 to 1, Sunday's dense at about 11 to 1 and Monday's medium at about 12 to 1, so better on top. Season: Alta's base is below the 66\" of December 23, and this cycle should take it well past that.",
+   "days": "Thursday, December 31 is the one to avoid, with heavy snow, flat light and gusts near 40 mph (NBM). New Year's Day has the most new snow, deep and heavy, so stay in the trees off Gad 2 at Snowbird or Wildcat at Alta. Saturday, January 2 is a storm day that gets better by the hour, with lighter wind (NBM gusts near 30 mph), Wildcat's trees again. Sunday, January 3 is the best of the week, with most of Saturday's snow down, some sun and gusts near 30 mph. Monday, January 4 brings a few more inches on a cold, calm morning (gusts near 20 mph), and Tuesday, January 5 and Wednesday, January 6 are quiet.",
+   "sources": "- New Year's, January 2–3 and 4–5 at Alta: the dated tables in `live/utah-2026-12-31.md` (Afternoon update, Wed Dec 30).\n- Runs, grids and posts: NBM 18z Dec 30 · HRRR 18z Dec 30 · RRFS 12z Dec 30 · raw grid: European 12z (our early read), American 12z, European AI 06z · setup and lows: European, American and Canadian 12z Dec 30 · 15-day chart 00z Dec 30 · Utah Snow Ensemble 00z Dec 29 · Salt Lake discussion 12:18 pm and grid 12:41 pm Dec 30 · WPC heavy snow discussion 3:04 pm EST Dec 30 · Evan (post 46075), Wednesday morning · UDOT Cottonwood Canyons, WYDOT closures · Wednesday's resort reports."
+  },
+  "wyoming": {
+   "pm": true,
+   "why": "- **I'm holding about 21\" at the bowl for the Dec 31 and Jan 1 reports.** NBM's midday run eased to about 25\" and Riverton's grid eased too, while the European ensemble rose a little: nothing to move on. The start for Thursday's report is about 14\".\n- **The heavy part is tonight.** Riverton's forecasters see a heavy band crossing the Tetons between midnight and 5 am, and the HRRR has about 10\" at the bowl between the lifts' close and Thursday's report.\n- **Alan Smith, OpenSnow's Jackson forecaster, had 10 to 20\" on the upper mountain this morning,** and worries more about a bust low than high. My 21\" sits just above his top, between him and the models.\n- **I'm up from 5\" to about 8\" for the January 2–3 edge.** Utah's own charts finally updated this evening, with the 12z run, and both families came up a lot at the bowl. NBM's evening run rose to the same place. I still have about 5\" more on the Jan 4 and 5 reports.\n- **Jackson is a SKIP for the weekend trip;** the pick is Alta (the bullet is under Utah). The colder storm mostly goes south of the Tetons.\n- **Confidence:** medium on well over a foot up high by New Year's morning; low on the later waves.\n- **What would change it:** the heavy band tonight landing north or south of the bowl.",
+   "skiing": "Good as of Wednesday morning, with only a tenth of an inch on the sheet at Rendezvous Bowl since Monday's 5\" of light snow. The resort is at 60\" and 86% open; Targhee 47\", 93% open. The new snow comes in dense, about 10 to 1 on Thursday and closer to 12 to 1 by Friday. Season: 150\" at the summit so far (resort, December 30), about normal up high.",
+   "days": "Thursday, December 31 is the powder morning, dense and deep, with light wind (NBM gusts near 20 mph) and flat light, so ski the trees of the Alta Chutes off Sublette. New Year's Day still has some new snow, with gusts near 30 mph. Saturday, January 2 to Tuesday, January 5 bring refreshes of a few inches each in light wind, Sunday, January 3 the brightest of them.",
+   "sources": "- New Year's, January 2–3 and 4–5 at the bowl: the dated tables in `live/jackson-2026-12-31.md` (Afternoon update, Wed Dec 30).\n- Runs, grids and posts: NBM 18z Dec 30 · HRRR 18z Dec 30 · raw grid: European 12z (our early read), American 12z · setup: European and American 12z Dec 30 · Utah Snow Ensemble 12z Dec 30 and NBM 23z Dec 30 (January 2–3, evening) · Riverton grid 11:46 am and update 12:35 pm Dec 30 · Alan (post 46062), Wednesday morning · BTAC 5 am sheet, Wednesday."
+  },
+  "notes": "Short-range check: none. No Tier 3 candidate within 60 hours (Colorado is dry through New Year's Day), and the 12z RRFS ends 5 pm Friday, January 1, before the January 2 storm the trip turns on; its Alta plume was read for New Year's snow running into Friday (runs: rrfs/2026123012 CLN).\nCAIC WRF: the 06z 12/30 run is dry at the five Colorado resorts through the January 2 report but for 0.8\" and 0.5\" at Steamboat's summit on the January 1 and 2 reports; NBM and HRRR agree, and nothing near 3\" to grade.\n12z runs: in, the European ensemble (our early read, saved 1:14 pm), the American ensemble, the European, American and Canadian main runs, NBM 18z, HRRR 18z and the RRFS 12z. Not in: the European AI ensemble (06z), the American AI ensemble (12z 12/29, stale), WeatherNext (00z) and Utah's 12z charts; the 15-day chart and the AI comparison are still the 00z run.\nEvening, 6:23 pm: Utah's 12z 12/30 charts came in at 5:09 pm and NBM's 22z at Alta reads 12.6\" + 4.3\" for the Jan 3 and 4 reports; Jackson 5\" → 8\" over the Jan 2 + 3 reports. The next line was true at 1:30 pm.\nData gaps: Utah's charts (the Utah Snow Ensemble) are still the 00z 12/29 run, 44 hours old; no run has posted since, so every family amount and Alta's start (13\") rest on it, and `owed.py` couldn't read the families. Colorado's discussions: Boulder's is the morning's (10:34 am); Grand Junction's 1:10 pm is in. No posts reopened (Evan, Alan, Joel, Sam, Seth: the morning's), and WeatherBell not reopened. I-80 from Rawlins to Evanston and I-70 in Colorado not read. Avalanche ratings for the ski days aren't out.\nBy hand: 12\", 14\" and 16\" in the trip's paragraphs are Aybars's own marks for this trip; 5\" and 6\" are `day_split.py`'s shares of our 17\", and 44\" is our three Alta numbers over five mornings (22\" + 17\" + Monday's 5\"); 10\" is Steamboat's summit and the second opinion's test; the GO matches today's 13:28 `call` row; 11\" and 16\" at Alta are Salt Lake's grid last night and today; 10\" in the second opinion's test is its own; 20\" at Jackson is the top of Alan Smith's range.\nMoved the call: NBM 18z, Salt Lake's 12:41 pm grid, the RRFS 12z and the American 12z main run → Alta 15\" → 17\" over the Jan 2 + 3 reports. The trip settled at noon as solo, Saturday to Monday → Utah SKIP to GO (Tier 2); Jackson SKIP for the same days.\nInputs as issued: 12:15Z · flow IFS 12/30 00z, AIFS 12/30 00z, GEFS 12/30 00z, AIGEFS 12/29 12z, WN2 12/30 00z · NBM run 10z fetched 11:17Z · Utah ensemble 12/29 00z (stale, 36 h old) · obs as of 04:00 MT · SNOTEL: CABTP 335:CO:SNTL; CLN 1308:UT:SNTL, 766:UT:SNTL; CO070 415:CO:SNTL; JHRV 689:WY:SNTL; SCEC2 505:CO:SNTL, 602:CO:SNTL; SMASS 1326:CO:SNTL, 542:CO:SNTL; STORM 825:CO:SNTL · main 4d0f75d"
+ },
+ "issued": "2026-12-30",
+ "calls": {
+  "CLN": [
+   {
+    "issued": "2026-12-30",
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "head": "Wed to Fri morning",
+    "dates": "Dec 31–Jan 1 morning reports",
+    "lo": 9.0,
+    "ml": 22.0,
+    "hi": 38.0,
+    "band": [
+     14,
+     29
+    ],
+    "odds": [
+     [
+      6.0,
+      0.95
+     ],
+     [
+      12.0,
+      0.8
+     ],
+     [
+      18.0,
+      0.6
+     ],
+     [
+      24.0,
+      0.4
+     ]
+    ],
+    "change": {
+     "by": 5.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-23",
+      "pm": false,
+      "ml": 13.0
+     },
+     {
+      "day": "2026-12-24",
+      "pm": false,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-25",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-25",
+      "pm": true,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-26",
+      "pm": true,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 8.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-27",
+      "pm": true,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": true,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 17.0,
+      "at": "12:16 pm"
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 22.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2026-12-30T12:00Z",
+      "steps": 2,
+      "label": "Wed day",
+      "in": 1,
+      "share": 0.028
+     },
+     {
+      "at": "2026-12-31T00:00Z",
+      "steps": 2,
+      "label": "Wed night",
+      "in": 2,
+      "share": 0.069
+     },
+     {
+      "at": "2026-12-31T12:00Z",
+      "steps": 2,
+      "label": "Thu day",
+      "in": 11,
+      "share": 0.52
+     },
+     {
+      "at": "2027-01-01T00:00Z",
+      "steps": 2,
+      "label": "Thu night",
+      "in": 8,
+      "share": 0.383
+     }
+    ]
+   },
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-03",
+    "head": "Fri to Sun morning",
+    "dates": "Jan 2–3 morning reports",
+    "lo": 8.0,
+    "ml": 17.0,
+    "hi": 28.0,
+    "band": [
+     11,
+     22
+    ],
+    "odds": [
+     [
+      6.0,
+      0.95
+     ],
+     [
+      12.0,
+      0.7
+     ],
+     [
+      18.0,
+      0.45
+     ],
+     [
+      24.0,
+      0.2
+     ]
+    ],
+    "change": {
+     "by": 3.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-25",
+      "pm": false,
+      "ml": 15.0
+     },
+     {
+      "day": "2026-12-25",
+      "pm": true,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": true,
+      "ml": 13.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 13.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-29",
+      "pm": true,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 15.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": true,
+      "ml": 17.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 4,
+      "share": 0.232
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 1,
+      "share": 0.046
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 7,
+      "share": 0.394
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 5,
+      "share": 0.328
+     }
+    ]
+   },
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-04",
+    "last": "2027-01-05",
+    "head": "Sun to Tue morning",
+    "dates": "Jan 4–5 morning reports",
+    "lo": 3.0,
+    "ml": 8.0,
+    "hi": 18.0,
+    "band": [
+     5,
+     12
+    ],
+    "odds": [
+     [
+      6.0,
+      0.65
+     ],
+     [
+      12.0,
+      0.25
+     ],
+     [
+      18.0,
+      0.1
+     ]
+    ],
+    "change": null,
+    "trend": [
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 8.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 0.5,
+      "share": 0.058
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 4.5,
+      "share": 0.588
+     },
+     {
+      "at": "2027-01-04T12:00Z",
+      "steps": 2,
+      "label": "Mon day",
+      "in": 2.5,
+      "share": 0.308
+     },
+     {
+      "at": "2027-01-05T00:00Z",
+      "steps": 2,
+      "label": "Mon night",
+      "in": 0.5,
+      "share": 0.046
+     }
+    ]
+   }
+  ],
+  "JHRV": [
+   {
+    "issued": "2026-12-30",
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "head": "Wed to Fri morning",
+    "dates": "Dec 31–Jan 1 morning reports",
+    "lo": 12.0,
+    "ml": 21.0,
+    "hi": 32.0,
+    "band": [
+     16,
+     26
+    ],
+    "odds": [
+     [
+      6.0,
+      0.95
+     ],
+     [
+      12.0,
+      0.9
+     ],
+     [
+      18.0,
+      0.65
+     ],
+     [
+      24.0,
+      0.35
+     ]
+    ],
+    "change": {
+     "by": 5.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-23",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-24",
+      "pm": false,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-25",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-26",
+      "pm": true,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 10.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": true,
+      "ml": 14.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 16.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 21.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2026-12-30T12:00Z",
+      "steps": 2,
+      "label": "Wed day",
+      "in": 4,
+      "share": 0.215
+     },
+     {
+      "at": "2026-12-31T00:00Z",
+      "steps": 2,
+      "label": "Wed night",
+      "in": 8,
+      "share": 0.361
+     },
+     {
+      "at": "2026-12-31T12:00Z",
+      "steps": 2,
+      "label": "Thu day",
+      "in": 3,
+      "share": 0.152
+     },
+     {
+      "at": "2027-01-01T00:00Z",
+      "steps": 2,
+      "label": "Thu night",
+      "in": 6,
+      "share": 0.272
+     }
+    ]
+   },
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-03",
+    "head": "Fri to Sun morning",
+    "dates": "Jan 2–3 morning reports",
+    "lo": 2.0,
+    "ml": 8.0,
+    "hi": 18.0,
+    "band": [
+     4,
+     12
+    ],
+    "odds": [
+     [
+      6.0,
+      0.6
+     ],
+     [
+      12.0,
+      0.25
+     ],
+     [
+      18.0,
+      0.1
+     ]
+    ],
+    "change": {
+     "by": 4.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 5.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 5.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 4.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 5.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 8.0,
+      "at": "6:24 pm"
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 3.0,
+      "share": 0.36
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0.5,
+      "share": 0.064
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 1.5,
+      "share": 0.22
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 3.0,
+      "share": 0.356
+     }
+    ]
+   },
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-04",
+    "last": "2027-01-05",
+    "head": "Sun to Tue morning",
+    "dates": "Jan 4–5 morning reports",
+    "lo": 1.0,
+    "ml": 5.0,
+    "hi": 11.0,
+    "band": [
+     2,
+     8
+    ],
+    "odds": [
+     [
+      6.0,
+      0.4
+     ],
+     [
+      12.0,
+      0.1
+     ]
+    ],
+    "change": {
+     "by": 1.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-29",
+      "pm": true,
+      "ml": 4.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 5.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 0.0,
+      "share": 0.065
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 2.5,
+      "share": 0.473
+     },
+     {
+      "at": "2027-01-04T12:00Z",
+      "steps": 2,
+      "label": "Mon day",
+      "in": 2.0,
+      "share": 0.377
+     },
+     {
+      "at": "2027-01-05T00:00Z",
+      "steps": 2,
+      "label": "Mon night",
+      "in": 0.5,
+      "share": 0.085
+     }
+    ]
+   }
+  ],
+  "STORM": [
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-04",
+    "head": "Fri to Mon morning",
+    "dates": "Jan 2–4 morning reports",
+    "lo": 4.0,
+    "ml": 10.0,
+    "hi": 17.0,
+    "band": [
+     6,
+     13
+    ],
+    "odds": [
+     [
+      6.0,
+      0.75
+     ],
+     [
+      12.0,
+      0.35
+     ],
+     [
+      18.0,
+      0.1
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 11.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 10.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 10.0,
+      "mid": true
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 0,
+      "share": 0.005
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 0,
+      "share": 0.046
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 5,
+      "share": 0.508
+     },
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 4,
+      "share": 0.365
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 1,
+      "share": 0.075
+     }
+    ]
+   }
+  ],
+  "CABTP": [
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-04",
+    "head": "Fri to Mon morning",
+    "dates": "Jan 2–4 morning reports",
+    "lo": 2.0,
+    "ml": 7.0,
+    "hi": 15.0,
+    "band": [
+     4,
+     10
+    ],
+    "odds": [
+     [
+      6.0,
+      0.55
+     ],
+     [
+      12.0,
+      0.2
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": -1.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 12.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 8.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 7.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 0.0,
+      "share": 0.04
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 3.5,
+      "share": 0.501
+     },
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 3.0,
+      "share": 0.407
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 0.5,
+      "share": 0.051
+     }
+    ]
+   }
+  ],
+  "SMASS": [
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-04",
+    "head": "Fri to Mon morning",
+    "dates": "Jan 2–4 morning reports",
+    "lo": 3.0,
+    "ml": 7.0,
+    "hi": 14.0,
+    "band": [
+     4,
+     10
+    ],
+    "odds": [
+     [
+      6.0,
+      0.6
+     ],
+     [
+      12.0,
+      0.15
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": 0.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-26",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 7.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 7.0,
+      "mid": true
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 1.0,
+      "share": 0.167
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 4.0,
+      "share": 0.549
+     },
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 1.5,
+      "share": 0.243
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 0.5,
+      "share": 0.042
+     }
+    ]
+   }
+  ],
+  "SCEC2": [
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-04",
+    "head": "Fri to Mon morning",
+    "dates": "Jan 2–4 morning reports",
+    "lo": 2.0,
+    "ml": 6.0,
+    "hi": 13.0,
+    "band": [
+     3,
+     9
+    ],
+    "odds": [
+     [
+      6.0,
+      0.5
+     ],
+     [
+      12.0,
+      0.15
+     ],
+     [
+      18.0,
+      0.05
+     ]
+    ],
+    "change": {
+     "by": -1.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 9.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 8.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 7.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 6.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 0.5,
+      "share": 0.063
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 3.0,
+      "share": 0.53
+     },
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 2.5,
+      "share": 0.386
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 0.0,
+      "share": 0.021
+     }
+    ]
+   }
+  ],
+  "CO070": [
+   {
+    "issued": "2026-12-30",
+    "first": "2027-01-02",
+    "last": "2027-01-04",
+    "head": "Fri to Mon morning",
+    "dates": "Jan 2–4 morning reports",
+    "lo": 1.0,
+    "ml": 5.0,
+    "hi": 11.0,
+    "band": [
+     2,
+     8
+    ],
+    "odds": [
+     [
+      6.0,
+      0.4
+     ],
+     [
+      12.0,
+      0.1
+     ]
+    ],
+    "change": {
+     "by": -1.0,
+     "since": ""
+    },
+    "trend": [
+     {
+      "day": "2026-12-27",
+      "pm": false,
+      "ml": 8.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 6.0
+     },
+     {
+      "day": "2026-12-28",
+      "pm": false,
+      "ml": 7.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 7.0
+     },
+     {
+      "day": "2026-12-29",
+      "pm": false,
+      "ml": 6.0,
+      "mid": true
+     },
+     {
+      "day": "2026-12-30",
+      "pm": false,
+      "ml": 5.0
+     }
+    ],
+    "alone": null,
+    "start": null,
+    "split": [
+     {
+      "at": "2027-01-01T12:00Z",
+      "steps": 2,
+      "label": "Fri day",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T00:00Z",
+      "steps": 2,
+      "label": "Fri night",
+      "in": 0.0,
+      "share": 0.0
+     },
+     {
+      "at": "2027-01-02T12:00Z",
+      "steps": 2,
+      "label": "Sat day",
+      "in": 0.5,
+      "share": 0.145
+     },
+     {
+      "at": "2027-01-03T00:00Z",
+      "steps": 2,
+      "label": "Sat night",
+      "in": 3.0,
+      "share": 0.543
+     },
+     {
+      "at": "2027-01-03T12:00Z",
+      "steps": 2,
+      "label": "Sun day",
+      "in": 1.5,
+      "share": 0.287
+     },
+     {
+      "at": "2027-01-04T00:00Z",
+      "steps": 2,
+      "label": "Sun night",
+      "in": 0.0,
+      "share": 0.025
+     }
+    ]
+   }
+  ]
+ },
+ "timing": [],
+ "decisions": {
+  "wyoming": [
+   {
+    "call": "SKIP",
+    "site": "JHRV",
+    "alt": [],
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "best": "",
+    "conf": "medium",
+    "tier": "2",
+    "issued": "2026-12-28",
+    "time": "14:23"
+   },
+   {
+    "call": "SKIP",
+    "site": "JHRV",
+    "alt": [],
+    "from": "2027-01-02",
+    "to": "2027-01-04",
+    "best": "",
+    "conf": "medium",
+    "tier": "2",
+    "issued": "2026-12-30",
+    "time": "13:28"
+   }
+  ],
+  "utah": [
+   {
+    "call": "SKIP",
+    "site": "CLN",
+    "alt": [],
+    "from": "2026-12-31",
+    "to": "2027-01-01",
+    "best": "",
+    "conf": "medium",
+    "tier": "2",
+    "issued": "2026-12-28",
+    "time": "14:23"
+   },
+   {
+    "call": "GO",
+    "site": "CLN",
+    "alt": [],
+    "from": "2027-01-02",
+    "to": "2027-01-04",
+    "best": "2027-01-03",
+    "conf": "medium",
+    "tier": "2",
+    "issued": "2026-12-30",
+    "time": "13:28"
+   }
+  ]
+ },
+ "models": {
+  "CLN": [
+   {
+    "d": "2026-12-31",
+    "nbm": 3.9
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 29.7,
+    "ecmwf": 11.2,
+    "gefs": 11.2,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 4.8,
+    "ecmwf": 1.1,
+    "gefs": 3.6
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 11.3,
+    "gefs": 12.6
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 3.0,
+    "gefs": 4.0
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 2.1,
+    "ecmwf": 1.7,
+    "gefs": 2.6
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.7,
+    "ecmwf": 0.7,
+    "gefs": 1.1
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.5,
+    "ecmwf": 0.5,
+    "gefs": 1.1
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 2.6,
+    "ecmwf": 2.1,
+    "gefs": 6.4
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 3.7,
+    "ecmwf": 1.7,
+    "gefs": 7.9
+   }
+  ],
+  "JHRV": [
+   {
+    "d": "2026-12-31",
+    "nbm": 14.4
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 11.8,
+    "gefs": 7.2
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 4.6,
+    "ecmwf": 2.5,
+    "gefs": 2.5,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 2.4,
+    "ecmwf": 6.2,
+    "gefs": 6.2,
+    "one": true
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 2.2,
+    "ecmwf": 2.8,
+    "gefs": 2.8,
+    "one": true
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 2.5,
+    "ecmwf": 0.1,
+    "gefs": 3.4
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 2.9,
+    "ecmwf": 1.7,
+    "gefs": 4.0
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 3.1,
+    "ecmwf": 2.5,
+    "gefs": 5.9
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 3.5,
+    "ecmwf": 2.8,
+    "gefs": 6.9
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 2.3,
+    "ecmwf": 1.9,
+    "gefs": 4.7
+   }
+  ],
+  "GTFM": [
+   {
+    "d": "2026-12-31",
+    "nbm": 10.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 7.5
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 1.8
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 2.8
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 2.7
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 3.2
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 3.7
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 3.8
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 5.0
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 3.2
+   }
+  ],
+  "STORM": [
+   {
+    "d": "2026-12-31",
+    "nbm": 0.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 4.6,
+    "ecmwf": 7.2,
+    "gefs": 4.2
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 4.7,
+    "ecmwf": 7.7,
+    "gefs": 2.7
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 2.7,
+    "ecmwf": 4.3,
+    "gefs": 2.3
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.4,
+    "ecmwf": 0.9,
+    "gefs": 0.5
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.3,
+    "ecmwf": 0.6,
+    "gefs": 0.4
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 1.1,
+    "ecmwf": 1.9,
+    "gefs": 2.2
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 2.1,
+    "ecmwf": 1.8,
+    "gefs": 3.7
+   }
+  ],
+  "CABTP": [
+   {
+    "d": "2026-12-31",
+    "nbm": 0.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 1.8,
+    "ecmwf": 3.2,
+    "gefs": 3.2,
+    "one": true
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 1.8,
+    "ecmwf": 3.4,
+    "gefs": 1.3
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 1.1,
+    "ecmwf": 2.4,
+    "gefs": 0.9
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.0,
+    "ecmwf": 0.4,
+    "gefs": 0.1
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.0,
+    "ecmwf": 0.2,
+    "gefs": 0.0
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 0.4,
+    "ecmwf": 0.8,
+    "gefs": 0.6
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 1.2,
+    "ecmwf": 0.9,
+    "gefs": 2.5
+   }
+  ],
+  "SCEC2": [
+   {
+    "d": "2026-12-31",
+    "nbm": 0.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 1.8,
+    "ecmwf": 2.9,
+    "gefs": 2.9,
+    "one": true
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 1.4,
+    "ecmwf": 2.1,
+    "gefs": 1.2
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 0.9,
+    "ecmwf": 1.9,
+    "gefs": 0.9
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.0,
+    "ecmwf": 0.3,
+    "gefs": 0.1
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.0,
+    "ecmwf": 0.1,
+    "gefs": 0.0
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 0.2,
+    "ecmwf": 0.7,
+    "gefs": 0.5
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 1.2,
+    "ecmwf": 0.6,
+    "gefs": 2.3
+   }
+  ],
+  "CO070": [
+   {
+    "d": "2026-12-31",
+    "nbm": 0.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 1.8,
+    "ecmwf": 1.9,
+    "gefs": 3.5
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 1.1,
+    "ecmwf": 2.2,
+    "gefs": 1.4
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 1.1,
+    "ecmwf": 1.2,
+    "gefs": 1.2,
+    "one": true
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.1,
+    "ecmwf": 0.2,
+    "gefs": 0.2,
+    "one": true
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.0,
+    "ecmwf": 0.1,
+    "gefs": 0.1,
+    "one": true
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 0.3,
+    "ecmwf": 0.6,
+    "gefs": 0.6,
+    "one": true
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 1.1,
+    "ecmwf": 1.0,
+    "gefs": 2.6
+   }
+  ],
+  "SMASS": [
+   {
+    "d": "2026-12-31",
+    "nbm": 0.0
+   },
+   {
+    "d": "2027-01-01",
+    "nbm": 0.0,
+    "ecmwf": 0.1,
+    "gefs": 0.1,
+    "one": true
+   },
+   {
+    "d": "2027-01-02",
+    "nbm": 0.0,
+    "ecmwf": 0,
+    "gefs": 0,
+    "one": true
+   },
+   {
+    "d": "2027-01-03",
+    "nbm": 3.9,
+    "ecmwf": 5.7,
+    "gefs": 5.7,
+    "one": true
+   },
+   {
+    "d": "2027-01-04",
+    "nbm": 1.7,
+    "ecmwf": 3.5,
+    "gefs": 1.8
+   },
+   {
+    "d": "2027-01-05",
+    "nbm": 1.6,
+    "ecmwf": 1.9,
+    "gefs": 1.7
+   },
+   {
+    "d": "2027-01-06",
+    "nbm": 0.0,
+    "ecmwf": 0.3,
+    "gefs": 0.3
+   },
+   {
+    "d": "2027-01-07",
+    "nbm": 0.0,
+    "ecmwf": 0.1,
+    "gefs": 0.1
+   },
+   {
+    "d": "2027-01-08",
+    "nbm": 0.5,
+    "ecmwf": 0.5,
+    "gefs": 1.6
+   },
+   {
+    "d": "2027-01-09",
+    "nbm": 1.1,
+    "ecmwf": 0.9,
+    "gefs": 3.4
+   }
+  ]
+ },
+ "runs": {
+  "nbm": {
+   "run": "2026-12-31T05:00Z"
+  },
+  "utah": {
+   "CLN": "2026-12-30T12:00Z",
+   "JHRV": "2026-12-30T12:00Z",
+   "STORM": "2026-12-30T12:00Z",
+   "CABTP": "2026-12-30T12:00Z",
+   "SCEC2": "2026-12-30T12:00Z",
+   "CO070": "2026-12-30T12:00Z",
+   "SMASS": "2026-12-30T12:00Z"
+  }
+ },
+ "short": "23:21",
+ "quiet": true
+}
