@@ -1,0 +1,151 @@
+FXUS65 KSLC 312031
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+131 PM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Winter weather advisories remain in effect for the northern
+  mountains, with an additional 10 to 15 inches by Friday morning
+  with this initial round of precipitation. Rainfall will 
+  continue across mainly the northern valleys.
+
+- After a relative lull, widespread precipitation will develop
+  Friday evening from southwest to northeast across Utah and
+  southwest Wyoming, producing abundant valley rain and mountain
+  snow through Saturday evening. The southern mountains in
+  particular could see significant snow accumulations of 1-2 feet
+  and even up to 30 inches locally above 8000ft. 
+
+- Gusty southerly to southeasterly winds will redevelop across
+  Southwest Utah Friday afternoon, with gusts of 40-50 mph
+  expected. Areas downwind of higher terrain, such as near Cedar
+  City, could experience winds in excess of 55 mph.
+
+- Across the lower valleys of southwestern Utah, a marginal risk
+  for excessive rainfall is in effect from Friday morning through
+  Saturday morning. This means there is a 5% chance rainfall
+  totals will exceed flash flood guidance in this area within 25
+  miles of a point.
+
+&&
+
+.DISCUSSION...Moist, southwesterly flow persists early this 
+afternoon across much of the southwestern US ahead of a deepening
+trough off of the west coast, with the main plume of moisture 
+resulting in precipitation across primarily northern Utah. Lighter
+showers are currently reaching as far south as Washington County.
+While most valleys have experienced rain, minor snow 
+accumulations were observed across portions of eastern Box Elder 
+County and the Cache Valley this morning as colder air pushed into
+the area behind a subtle boundary. These areas will change back 
+over to rain this afternoon if they haven't already.
+
+As the aforementioned trough digs further south as it approaches
+the west coast, low-level flow will become more southerly, likely
+limiting precipitation to along the UT-ID border and UT-NV 
+border by Friday morning as that boundary is pushed north. There 
+is still a low (20%) chance that this boundary stagnates a bit 
+further south, which could bring higher snow accumulations across 
+portions of the Wasatch overnight. Additionally, there is a low 
+chance that valleys could transition back to snow overnight 
+tonight if precipitation rates are high enough, mainly in the 
+Cache Valley and eastern Box Elder again. However, if this does 
+happen, snow accumulations should be minor. 
+
+Most areas will see a relative lull in precipitation during the 
+day on Friday. Additionally, with a localized increase in 
+southerly flow ahead of this trough, surface wind gusts will also 
+increase across portions of western UT. In particular, the 
+Southwest Utah zone could see widespread gusts of 40-50 mph Friday
+afternoon and evening, with localized downsloping wind gusts in 
+excess of 55 mph in Cedar City. As a reasonable worst-case
+scenario, the REFS 90th percentile shows 60 mph winds along the
+I-15 corridor between Cedar City and Paragonah Friday afternoon, 
+increasing to up to 65 mph by Friday evening. 
+
+By Friday evening, as the trough moves inland, additional moisture
+will overspread the area, with moderate to heavy precipitation
+falling between Friday evening and Saturday evening. Areas seeing
+the highest snow accumulations include portions of the southern
+mountains that favor southerly flow, including areas near Brian
+Head and the Pine Valleys which could see up to 30 inches of 
+snowfall. These areas could see potentially multiple hours of
+1-2"/hour snowfall rates. Combined with strong winds in the
+mountains, too, this could result in blowing snow and low
+visibility, making travel particularly difficult. The Winter Storm
+Watch has been upgraded to a Winter Storm Warning for the southern
+mountains accordingly.
+
+The northern mountains may also see snow accumulations of 8 to 14
+inches with locally higher amounts in the Cottonwoods,
+particularly with a transition to westerly to northwesterly flow
+Saturday afternoon.
+
+Snow levels initially around 6000-7000ft may drop to valley 
+floors, though there is still uncertainty in exactly when this 
+occurs. While the most likely timing is late Saturday afternoon 
+and evening, higher precipitation rates could cause a quicker 
+transition to snow in valleys. Overall, valley snow accumulations 
+are expected to be minor, largely under 3 inches even with an
+earlier transition.
+
+Finally, with this widespread precipitation, there could also be
+localized minor flooding impacts across far southwestern Utah,
+primarily across Lower Washington County and Zion National Park.
+Rainfall amounts of 0.50-1.00" are expected.
+
+While ridging will build across the area heading into Sunday,
+active weather is likely to return as more moisture enters the
+area, this time from a northern stream. Thus, northern Utah is
+more likely to see precipitation heading into next week.
+
+&&
+
+.AVIATION...
+
+KSLC... Gusty winds out of the south will persist at the KSLC 
+terminal through around 06z, tapering off somewhat after midnight. 
+Between 06-09z, mountain obscurations will develop as showers move 
+into the area, with MVFR CIGs and prevailing -SHRA developing 
+around/just after 09z. -SHRA/-RA will persist through the remainder 
+of the TAF period with winds remaining S/SE. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...For our northern UT and 
+southwest WY terminals, gusty winds will persist through much of the 
+afternoon, subsiding around 06z. Additionally, chances for 
+prevailing -SHRA will continue to increase across all sites 
+throughout the afternoon and likely persist through the remainder
+of the TAF period. KHCR may see snow mix in during the morning 
+hours, though this remains somewhat uncertain at this time. 
+Regarding KCDC and KSGU, gusty SW winds will persist at KCDC 
+through the period with KSGU increasing closer to 18z. 
+Additionally, strong downslope winds may develop in the late 
+afternoon to early evening hours at KCDC with gusts potentially 
+exceeding 45mph (70-80% chance) following 00z. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Friday for UTZ110>112.
+
+     Winter Weather Advisory from 11 PM Friday to 5 AM MST Sunday for 
+     UTZ110>112.
+
+     Wind Advisory from 11 AM to 11 PM MST Friday for UTZ122.
+
+     Winter Storm Warning from 8 PM Friday to 11 PM MST Saturday for 
+     UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Cunningham
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

@@ -1,0 +1,102 @@
+FXUS65 KBOU 312033
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+133 PM MST Thu Dec 31 2026
+
+.KEY MESSAGES... 
+
+- Dry with well above normal temperatures expected through 
+  Saturday.
+
+- A storm system could bring snow to the mountains and portions of
+  the northeast plains Saturday night through Sunday. Considerable
+  uncertainty remains in the storm track at this time.
+
+- There is a 20 percent chance of significant impacts over far
+  northeast Colorado, due to snow and wind, mainly Sunday 
+  morning.
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1222 PM MST Thu Dec 31 2026
+
+Colorado remains in a broad pattern of west-southwesterly flow
+today with a weak ridge centered off to the east. As expected,
+temperatures are mild this afternoon with several sites around the
+Denver area already seeing 60F highs today (unofficially 61F so
+far at DEN). High cloud cover is streaming over the lower
+elevations as moisture aloft advects into the region, which should
+keep temperatures fairly steady over the next couple of hours. It
+should be a quiet New Year's Eve with overnight lows in the 20s to
+30s across the lower elevations (10s to 20s at higher elevations). 
+
+The flow aloft should gradually turn more southwesterly as a
+strong trough finally reaches the west coast by Friday afternoon.
+Forecast highs should be similar to today's with a little less
+cloud cover. Slightly cooler temperatures are likely by Saturday. 
+
+There is remarkably poor forecast agreement by Saturday, with
+significant differences with the upper trough and its impacts as
+it tracks through the region Saturday night and Sunday. The ECMWF
+and GEM both swing the main shortwave through northeastern
+Colorado by about 06z Sunday before eventually forming a weaker
+closed low over western Nebraska by Sunday morning. This scenario
+is also supported by the RRFS and RGEM - and both of these fail 
+to even close the 500mb trough off. Meanwhile, the GFS and both 
+the AIGFS/AIFS close off the low much quicker and stall it near 
+the far northeast corner of our CWA during the day Sunday. 
+
+These two storm tracks result in far different impacts across both
+our mountains and plains. The weaker solutions would produce some
+light orographic snow showers across the mountains with little
+precipitation elsewhere. Amounts in the mountains would likely be
+below advisory criteria. On the other hand, the stronger/southern
+storm track would favor heavier snow across the mountains (better
+moisture/lift), and more wind across the Front Range. Those 
+solutions also favor a band of heavier precipitation somewhere 
+across our eastern plains... which combined with a stronger 
+surface low... could lead to potentially significant snow and 
+blowing snow impacts Sunday morning. Given the continued large 
+spread in this timeframe it was difficult to deviate too much from
+the previous forecast and current NBM, but those with travel 
+plans across the mountains and eastern plains this weekend should 
+continue to check for forecast updates.
+
+The pattern beyond this weekend also remains rather uncertain. A
+few models try to push a separate shortwave through the region
+early next week, with another round of light to moderate snow for
+the mountains. Other models maintain a zonal flow aloft through
+the end of the period with generally mild/dry conditions.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Friday/...
+Issued at 1039 AM MST Thu Dec 31 2026
+
+VFR conditions are expected through this TAF package. The winds
+over the next few hours are going to be tricky as a cyclone has 
+set up just the the NW of DEN and NE of BJC. At DEN, winds will 
+either turn more WSW over the next 2 hours or turn more SE 
+depending on how the cyclone moves. Winds will then turn variable
+around 20Z and then ENE for the afternoon. Similarly at BJC, wind
+direction will be heavily dependent on the movement of the 
+cyclone. Right now, winds are occasionally gusting around 25kts,
+but they should start to weaken at BJC in the early afternoon, 
+turning more NW then NNE. All TAF sites will see a period of 
+variable winds this evening, with winds turning towards drainage 
+at 7 to 10kts for the late evening and overnight.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...AP
