@@ -296,7 +296,7 @@ function trip(x, i) {
   const F = facts(x),
     when = decideWord(x),
     first = `<section class="band ch-first${F.said ? "" : " solo"}" id="choice${i || ""}"><article class="us"><div class="on">${signOf(x).replace("Later", "Open")}<div><h2>${x.call === "SKIP" ? "Still being weighed" : "The chase on the table"}: ${esc(x.where)}</h2><p>${esc(x.when)}${x.tier ? `, ${esc(x.tier)}` : ""}.${when ? ` ${esc(when.replace(/[.]?$/, "."))}` : ""}</p></div></div><div class="t">${paras(F.own.filter(Boolean))}</div></article>
-  ${F.said ? `<article class="them"><p class="who">${MARK}Second opinion</p><h2>${esc(F.said)}</h2><div class="t">${paras(F.second)}</div><p class="fine">Written without seeing our call. You only get one while you're weighing a longer trip.</p></article>` : ""}</section>`;
+  ${F.said ? `<article class="them"><p class="who">${MARK}Second opinion</p><h2>${esc(F.said)}</h2><div class="t">${paras(F.second)}</div><p class="fine">A check on the plan, not the forecast. It takes our snow numbers and asks if the trip is worth it, without being told which way we're leaning.</p></article>` : ""}</section>`;
   if (!F.at.length) return first;
   const days = span(F),
     boxes = [heldBox(F), modelsBox(F), rangeBox(F, days)].filter(Boolean),
