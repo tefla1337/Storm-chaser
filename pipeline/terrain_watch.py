@@ -8,7 +8,7 @@ What it reads, about every 5 minutes on trip days, one small request a page:
             Snowbird, terrain areas, runs.
   The road  posts on UDOT's Cottonwood Canyons page about Little Cottonwood closing or opening, every second look.
 What it sends (ntfy.sh; the channel is the secret NTFY_TOPIC if set, else the public one in terrain_watch.json):
-  - an opening, at the first look that shows it; a closing or hold, once two looks in a row show it, and not the normal end of the day;
+  - an opening, at the first look that shows it (lifts that start on time wait for the rundown); a closing or hold, once two looks in a row show it, and not the normal end of the day;
   - a rundown at the first look after 9:20 and after noon, so a silent phone means "nothing new" and not "broken";
   - a feed we can't read for 15 minutes, one that looks frozen, or a name that is gone from a list. A page that can't be read never counts as closed.
   A message ntfy won't take waits and is tried again; after two misses it also goes out as a comment on a GitHub issue, which emails him,
@@ -44,8 +44,10 @@ PAGE = {"Alta": ALTA, "Snowbird": "https://www.snowbird.com/the-mountain/mountai
 NTFY = "https://ntfy.sh"
 
 MORNING, NOON = dt.time(9, 20), dt.time(12, 0)
+EARLY = dt.time(8, 30)     # from here a gate or area that opens, or a lift that comes off hold, buzzes even before the rundown
+TOO_LATE = dt.time(16, 0)  # an area or gate that opens after this is no use any more
 BLIND_MIN = 15            # a feed unread this long is said out loud
-FROZEN_MIN = 180          # Alta's weather block is rewritten about hourly
+FROZEN_MIN = 180          # Alta's weather block is rewritten about hourly, Snowbird's lift lines about every minute
 LATE = {"gate": dt.time(15, 20), "area": dt.time(14, 50), "run": dt.time(14, 50)}      # patrol sweeps from here on: normal, no buzz
 LAST_CHAIR_MIN = 10       # a lift that stops this close to its listed closing time is a normal end of the day
 SECOND_LOOK_S = 75
@@ -81,7 +83,7 @@ def clock(text):
 
 
 def item(status, stamp, close=None, lifts=()):
-    return {"s": status, "at": stamp, "close": close.strftime("%H:%M") if close else "", "lifts": list(lifts)}
+    return {"s": str(status or "unknown"), "at": stamp, "close": close.strftime("%H:%M") if close else "", "lifts": list(lifts)}
 
 
 def read_alta(text):
@@ -118,17 +120,19 @@ def read_bird(lifts, trails):
 
     def stamp(x):
         return dt.datetime.fromtimestamp(int(x["updated"]), MT).strftime("%H:%M")
+    lines = []
     for x in json.loads(lifts):
+        lines.append((x.get("waitTime") or {}).get("waitTimeUpdated") or "")
         out["lift:" + x["name"]] = item(BIRD_WORD.get(x["status"], x["status"]), stamp(x), clock(str(x.get("hours") or "").split("-")[-1]))
     for x in json.loads(trails):
         if x["type"] == "alpine_trail":
             lift = (x.get("lift") or {}).get("name")
             out["run:" + x["name"]] = item(BIRD_WORD.get(x["status"], x["status"]), stamp(x), None, [lift] if lift else [])
-    return out, None
+    return out, dt.datetime.fromisoformat(max(lines).replace("Z", "+00:00")).astimezone(MT) if any(lines) else None
 
 
 ROAD_WHERE = re.compile(r"SR-? ?210|\bLCC\b|Little Cottonwood|both canyons", re.I)
-ROAD_WHAT = re.compile(r"\bclos(?:ed|ure|ing|es)\b|\breopen|\bnow open\b|\bis open\b|interlodge|\bavalanche\b|uphill (?:traffic )?(?:is )?(?:held|hold)", re.I)
+ROAD_WHAT = re.compile(r"\bclos(?:ed|ure|ing|es)\b|\b(?:re)?open(?:s|ed|ing)?\b|interlodge|\bavalanche\b|uphill (?:traffic )?(?:is )?(?:held|hold)", re.I)
 
 
 def read_road(text):
@@ -172,9 +176,11 @@ def reading(w, items):
     return {**best, "kind": k.split(":")[0], "reach": not lifts or "open" in lifts}      # a run listed open under a lift that isn't is last night's word
 
 
-def normal_end(r, now):
-    """Is a closing at this hour just the end of the day?"""
+def too_late(r, now):
+    """Is a closing at this hour just the end of the day, or an opening no use any more?"""
     t = now.time()
+    if r["kind"] != "lift" and r["s"] not in ("closed", "hold", "waiting"):
+        return t >= TOO_LATE
     if r["kind"] == "lift":
         close = clock(r["close"]) or dt.time(15, 30)
         return now >= now.replace(hour=close.hour, minute=close.minute, second=0, microsecond=0) - dt.timedelta(minutes=LAST_CHAIR_MIN)
@@ -197,6 +203,8 @@ def how_to(w, r, seen):
         return f"{shut} isn't open, so not from Alta. " + (f"From Snowbird: {' or '.join(side)}." if side else "The tram and the tunnel aren't open either.")
     if w["name"] == "Sugarloaf Pass gate":
         return f"Mineral Basin lift is {say('', seen.get('Mineral Basin', {}).get('s', 'unknown'))}, Baldy lift {say('', seen.get('Baldy lift', {}).get('s', 'unknown'))}."
+    if w.get("way"):
+        return w["way"]
     if r["lifts"]:
         return "Off " + " or ".join(dict.fromkeys(r["lifts"])) + "."
     return ""
@@ -245,12 +253,13 @@ def step(cfg, state, got, now):
         if state["failing"].pop(src, None) and src in state["warned"]:
             state["warned"].remove(src)
             out.append({"title": f"{'UDOT' if src == 'Road' else src} is back", "message": f"Reading it again since {hm}.", "priority": 3, "tags": ["white_check_mark"]})
-        if src == "Alta" and g["fresh"] and dt.time(9, 30) <= now.time() <= dt.time(15, 30):
+        if g["fresh"] and dt.time(9, 30) <= now.time() <= dt.time(15, 30):
             age = (now - g["fresh"]).total_seconds() / 60
-            if age > FROZEN_MIN and "frozen" not in state["warned"]:
-                state["warned"].append("frozen")
-                out.append({"title": "Alta's page looks frozen", "message": f"It last updated its weather at {g['fresh']:%-I:%M}. Its terrain list may be old too.",
-                            "priority": 3, "tags": ["warning"], "click": ALTA})
+            if age > FROZEN_MIN and "frozen " + src not in state["warned"]:
+                state["warned"].append("frozen " + src)
+                part = "weather" if src == "Alta" else "lift lines"
+                out.append({"title": f"{src}'s page looks frozen", "message": f"It last updated its {part} at {g['fresh']:%-I:%M}. Its terrain list may be old too.",
+                            "priority": 3, "tags": ["warning"], "click": PAGE[src]})
 
     opened, shut = [], []
     for w in cfg["watch"]:
@@ -276,7 +285,9 @@ def step(cfg, state, got, now):
         if not old:
             continue
         rows.append(dict(zip(FIELDS, [f"{now:%Y-%m-%d %H:%M}", w["resort"], name, old["s"], r["s"], r["at"]])))
-        if quiet or normal_end(r, now):
+        if too_late(r, now):
+            continue
+        if quiet and (now.time() < EARLY or r["s"] != "open" or (r["kind"] == "lift" and old["s"] != "hold")):
             continue
         if r["s"] == "open" or r["s"] not in WORD:
             opened.append((w, r))
@@ -295,12 +306,12 @@ def step(cfg, state, got, now):
         lines, ways = [], []
         for w, r in group:
             lines.append(f"{w['name']} ({w['resort']}): {say('', r['s'])}, listed {short(r['at'])}")
-            way = how_to(w, r, seen) if group is opened else ""
+            way = how_to(w, r, seen) if group is opened else w.get("strands", "")
             if way and way not in ways:
-                ways.append(way if len(group) == 1 or way.startswith(("From", "Sugar")) else f"{w['name']}: {way[0].lower()}{way[1:]}")
+                ways.append(way if len(group) == 1 or way.startswith(("From", "Sugar", "Baldy")) else f"{w['name']}: {way[0].lower()}{way[1:]}")
         out.append({"title": f"{word}: {', '.join(names[:3])}{f' +{len(names) - 3}' if len(names) > 3 else ''}",
                     "message": "\n".join(lines + list(dict.fromkeys(ways)) + [f"Seen {hm}."]),
-                    "priority": (5 if group is opened else 4) if star else 3, "tags": [tag], "click": PAGE[lead[0]["resort"]]})
+                    "priority": (5 if group is opened or any(w.get("strands") for w, _ in group) else 4) if star else 3, "tags": [tag], "click": PAGE[lead[0]["resort"]]})
 
     road = got.get("Road")
     if road and "posts" in road:
@@ -428,7 +439,7 @@ def run(cfg, out, minutes, hop):
     free = room()
     print(f"ntfy messages left for this machine: {free}")
     if free is not None and free < 25 and hop < 4:
-        return "again"
+        return "swap"
     stop, looks, wait, hurried = time.time() + minutes * 60, 0, {}, False
     while True:
         now = dt.datetime.now(MT)
@@ -439,19 +450,18 @@ def run(cfg, out, minutes, hop):
             save(out, state, [])
             return "again"
         if now.time() >= clock(cfg["from"]):
-            got = look(now, road=looks % 2 == 0, skip=[k for k, (t, _) in wait.items() if time.time() < t])
+            got = look(now, road=looks % 2 == 0, skip=[k for k, t in wait.items() if time.time() < t])
             for k, g in got.items():
-                if g.get("refused"):               # asked to stop: 30 minutes, then an hour, and so on
-                    n = wait.get(k, (0, 0))[1] + 1
-                    wait[k] = (time.time() + 1800 * n, n)
-            got.update({k: {"error": "left alone, it refused us"} for k, (t, _) in wait.items() if time.time() < t})
+                if g.get("refused"):               # asked to stop: we leave it alone for 30 minutes
+                    wait[k] = time.time() + 1800
+            got.update({k: {"error": "left alone, it refused us"} for k, t in wait.items() if time.time() < t})
             messages, rows = step(cfg, state, got, now)
             stuck = send(state, messages, now, lambda m: ntfy(topic, m), (lambda m: email(m, token)) if token else None)
             print(f"{now:%H:%M} " + ", ".join(f"{k} {g.get('error', 'ok')}" for k, g in got.items()) + f"; {len(rows)} changes, {len(messages)} messages", flush=True)
             if rows or messages or stuck or looks % 12 == 0:
                 save(out, state, rows)
             if stuck and state["missed"] >= 2 and hop < 4:
-                return "again"
+                return "swap"
             looks += 1
         time.sleep(SECOND_LOOK_S if state["maybe"] and not hurried else cfg["every_min"] * 60)     # a closing is checked again soon, not in 5 minutes
         hurried = bool(state["maybe"]) and not hurried

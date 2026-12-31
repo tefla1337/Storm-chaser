@@ -40,9 +40,10 @@ jobs:
         run: |
           go=$(python3 pipeline/terrain_watch.py due)
           if [ "$go" = yes ] && [ -z "$HOP" ]; then
-            # A run that hands over starts the next one while it is still ending, so only a run without `hop` steps aside.
+            # A run that hands over starts the next one while it is still ending, so only a run without `hop` steps aside: to an older run, or to one
+            # that was handed the watch. Two that start together don't both step aside.
             for s in in_progress queued; do
-              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/runs?status=$s&per_page=20" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length")
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/runs?status=$s&per_page=20" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID or (.event == \"workflow_dispatch\" and .id != $GITHUB_RUN_ID))] | length")
               if [ "$n" -gt 0 ]; then go=no; echo "another run is watching"; fi
             done
           fi
@@ -74,9 +75,13 @@ jobs:
           HOP: ${{ inputs.hop }}
         run: python3 main/pipeline/terrain_watch.py run --out out --hop "${HOP:-0}"
       - name: Hand over to a new run
-        # Also after a crash, at most three times in a row; the hourly check covers the rest.
-        if: ${{ !cancelled() && (steps.watch.outputs.next == 'again' || (failure() && (inputs.hop || '0') < 3)) }}
+        # again = its time was up (the count starts over); swap = ntfy is full for this machine. Also after a crash. `hop` counts swaps and
+        # crashes in a row: a fourth crash waits for the hourly check.
+        if: ${{ !cancelled() && (steps.watch.outputs.next == 'again' || steps.watch.outputs.next == 'swap' || (failure() && (inputs.hop || '0') < 4)) }}
         env:
           GH_TOKEN: ${{ github.token }}
           HOP: ${{ inputs.hop }}
-        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/dispatches" -f ref=main -f "inputs[hop]=$(( ${HOP:-0} + 1 ))"
+          NEXT: ${{ steps.watch.outputs.next }}
+        run: |
+          if [ "$NEXT" = again ]; then hop=1; else hop=$(( ${HOP:-0} + 1 )); fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/dispatches" -f ref=main -f "inputs[hop]=$hop"

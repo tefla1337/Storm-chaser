@@ -75,6 +75,10 @@ def morning(got=None):
 s, m = morning()
 ok("openings before the rundown make one message", len(m) == 1 and "This morning" in m[0]["title"], m)
 ok("the rundown says what is on hold", "On hold: Mineral Basin, Baldy lift." in m[0]["message"], m)
+e = T.new_state()
+T.step(CFG, e, plus(Alta={"lift:Collins": "hold"}, Snowbird={"lift:Aerial Tram": "waiting"}), at(8))
+a = T.step(CFG, e, plus(Alta={"gate:Sugarloaf Pass": "open"}), at(9, 2))[0]
+ok("before the rundown a gate and a lift off hold buzz, a lift that starts on time doesn't", [x["title"] for x in a] == ["OPEN: Sugarloaf Pass gate, Collins lift"], a)
 ok("last night's open run under a lift on hold is not called open",
    "West Baldy" not in morning(plus(Snowbird={"lift:Aerial Tram": "hold"}))[1][0]["message"] and "West Baldy" in m[0]["message"], m)
 ok("nothing new, no message", T.step(CFG, s, plus(), at(9, 26)) == ([], []))
@@ -104,10 +108,23 @@ c = copy.deepcopy(s)
 a, _ = T.step(CFG, c, plus(Snowbird={"lift:Mineral Basin": "closed", "lift:Baldy": "closed"}), at(11))
 ok("on hold, then off for the day, is said", a and a[0]["title"] == "CLOSED: Mineral Basin, Baldy lift", a)
 c = copy.deepcopy(s)
+T.step(CFG, c, plus(Snowbird=mineral), at(11))
+T.step(CFG, c, plus(Snowbird={"lift:Mineral Basin": "open"}), at(12, 50))
+a = T.step(CFG, c, plus(Snowbird={"lift:Mineral Basin": "open"}), at(12, 52))[0]
+a = [x for x in a if "Baldy" in x["title"]]
+ok("Baldy lift on hold is loud and says why", len(a) == 1 and a[0]["priority"] == 5 and "way back to Alta" in a[0]["message"], a)
+c = copy.deepcopy(s)
 T.step(CFG, c, plus(), at(12, 1))
 ev = [x for t in (at(15, 31), at(15, 36), at(16, 1), at(16, 6), at(16, 31)) for x in T.step(CFG, c, day(), t)[0]]
 late = T.step(CFG, copy.deepcopy(s), plus(), at(15, 36))
 ok("the normal end of the day is silent", [x for x in ev if "Collins" not in x["title"]] == [], ev)
+
+a = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Devil's Castle": "open"}), at(14, 55))[0]
+b = T.step(CFG, copy.deepcopy(s), plus(Alta={"gate:Sugarloaf Pass": "open"}), at(15, 25))[0]
+ok("a late opening still buzzes", any("Devil's Castle" in x["title"] for x in a) and any("OPEN: Sugarloaf Pass gate" in x["title"] for x in b), (a, b))
+g = plus()
+g["Snowbird"]["items"]["lift:Baldy"] = T.item(None, "09:30")
+ok("a list entry with no word doesn't stop the watch", "BALDY" in T.step(CFG, copy.deepcopy(s), g, at(10))[0][0]["title"].upper())
 
 # feeds
 c, bad = copy.deepcopy(s), {**plus(), "Alta": {"error": "HTTPError: 500"}}
@@ -141,6 +158,7 @@ page = "<h2>Road and Parking Status Updates</h2><strong>1:10pm 1/3</strong><p>SR
        "<strong>8:00am 1/3</strong><p>SR-210 UPDATE Snow and slush, limited visibility.</p><strong>7:24am 1/3</strong><p>SR-190 &amp; SR-210 FORECAST closures possible</p> View All "
 posts = T.read_road(page)
 ok("only Little Cottonwood closing or opening", len(posts) == 1 and posts[0][1].startswith("1:10pm 1/3 SR-210 CLOSED"), posts)
+ok("ways UDOT says open", all(T.ROAD_WHAT.search(x) for x in ("SR-210 OPEN", "has opened", "opens at 8:30am", "reopened")) and not T.ROAD_WHAT.search("slush and road snow"))
 c = copy.deepcopy(s)
 first = T.step(CFG, c, {"Road": {"posts": [], "fresh": None}}, at(12))[0]
 new, rep = [T.step(CFG, c, {"Road": {"posts": posts, "fresh": None}}, at(13, k))[0] for k in (10, 20)]
