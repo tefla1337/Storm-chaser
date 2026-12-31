@@ -6352,3 +6352,39 @@ Opened while these rules were written: how many boards have a gauge, and wind al
 **Read once, Dec 31: "Reads high in wind", and it isn't believed.**
 **What broke.** Both references were bad ones, which should have been checked before the read. A SNOTEL gauge is a tube that snow can stick in and fall down later, and the hourly archive is raw (only midnight is mended; boards start and end at other hours, so the jumps there didn't touch this read). Over the same 12 hours the gauges move with the stake at 0.40 and 0.50, and with their own snow pillows at 0.40 to 0.44; Snowbird's pillow moves with the stake at 0.79 and the village observer, over 24 hours, at 0.91. Snow that comes down the tube after a windy storm is counted on calm boards, which makes the stake look high in wind.
 **The mended read** (`mended`): the same words, bars and code on Snowbird's snow pillow (12 hours) and the village observer (24). Chosen after the first read had shown both beside it, so it is a second look, not a fresh test. **"Not shown"**, and what is lower is snow for its own water. The reviewer, with their own code: Snowbird's gauge over its pillow, windy against calm, is 31% low over 12 hours and 2% over 72, so the snow arrives late; and on the gauges' mended midnight values the words give "Not shown" too (inches -14%, -21 to -5, by Snowbird; -6%, -14 to +3, by the north pair; no loss of water). Reading: `research/backtest.md`, "Does wind make Alta's snow stake read low?"
+
+## 107. Would snow pillows point at more surprise mornings than the gauges the 4 am alarm reads? (rules fixed Dec 31 2026, before any pillow was set beside a Colorado report)
+**Why.** §106 found that over 12 hours Snowbird's gauge follows the snow stake at 0.40 and the snow pillow beside it at 0.79: snow sticks in the gauge's tube and drops later. The surprise alarm (`pipeline/surprise_check.py`) and the 4 am page (`pipeline/early_check.py`) read such gauges in Colorado, so they could be late or silent on a real surprise. A pillow has its own faults: it is a scale under the snow, which can lose snow to wind or melt and jitters a little.
+**Gate:** whether to offer Aybars a change to what the alarm reads (reading 1), and to what the 4 am page shows (reading 2). Nothing live changes without his yes. **Next use:** the first night after it.
+
+**The four ways,** a station at a time, read as the live alarm reads its gauges (the middle of three hours at each end, a fall counts as nothing), then averaged over the mountain's stations: the **gauge** (live), the **pillow**, their **average**, the **higher** of the two. No other is tried and no line is moved.
+**What was in hand at 3:40 am:** nothing after the 2 am reading. AWDB keeps each hour's value as first sent beside the corrected one; only the first is used. (Looked at Dec 31, 3:03 pm MT: 15 of 16 stations had the 2 pm reading, the other 3 pm, so 2 am is there by 3:40.)
+
+**Not blind to:** all of §81 on these four winters, and §96: the live hint points at 27 of 39 surprises on 68 nights, so 12 are left to find; gauges alone at 0.35" found 22.
+**Seen before the rules, no report opened** (`counts`; 883 mornings a station, six winters):
+- Over the alarm's 21 hours gauge and pillow go together at 0.66 to 0.82 at the nine I-70 stations, better than the 0.24 to 0.52 noted in `IMPROVE.md` for three of them, and hold the same water within a fifth or so. So the gauges may be less bad here than at Snowbird.
+- The pillow rarely cries wolf: up 0.35"+ with the gauge flat 57 times in 14,035 station mornings; the reverse, 55.
+- Wind: pillow over gauge is 1.00 to 1.02 on the windiest third and 0.89 to 1.10 on the calmest, with no loss by the pillow to see. On dry mornings a pillow falls 0.2"+ 7% of the time in Winter Park's windiest third, 3% in the calmest; about 1% at Copper and A-Basin.
+- Nights pointed at: gauge 68, pillow 68, average 69, higher 81. As first sent or cleaned with later hours (§81), the gauge gives 68. So "Quieter" below can't come up any more.
+
+**Reading 1, the hint.** §81's 496 uncalled mornings, five mountains, bars and reports. A night is pointed at when the runs reach two thirds of the bar or the water reaches 0.35" (Snowmass 0.58"). Each new way against the live one:
+
+| Word | When |
+|---|---|
+| **Better** | 3 or more surprises more in all, at least 1 added night in 3 is one, fewer surprises in no more than one winter, and more than the gauge finds when its own line is lowered until it points at as many nights |
+| **Worse** | 3 or more fewer, or 7 nights more (a tenth) with none gained |
+| **Quieter** | none lost in all, and 7 nights fewer |
+| **No real difference** | the rest |
+
+A pointed-at night costs a look at a stake, not a wake-up. So wake-ups are counted beside it, with no word: by §81's two rules that ring with no stake (runs at two thirds with 0.35"; water alone at 0.45"), and with the morning's report standing for the stake.
+**Reading 2, the water itself.** Winter Park, Copper and A-Basin, Nov 20 to Apr 15, six winters, mornings with 0.1"+ on gauge and pillow together (both, so neither picks the mornings): how often a morning reported at 6"+ has more water than one that isn't; half is a coin toss. Averaged over the three, 95% by whole weeks redrawn 2,000 times. For the alarm's hours (5 am to 2 am) and the page's (4 pm to 2 am), each way against the gauge:
+- **Closer:** 0.02 or more better, range above 0, better at two of the three. **Further off:** the mirror. **The same:** the whole range within 0.02. **Not shown:** the rest.
+
+**Beside them, no word:** which reaches the line first on surprise mornings; how closely each way follows every daily report, small ones and 0" included (private file; averages only are printed).
+
+**What follows.**
+- *Reading 1 Better:* offered to Aybars, with the mornings it would have added and what it would have pointed at for nothing. Several Better: the one with most surprises, then fewest nights, and he is told four ways were tried on the same winters. Quieter: told, not urgent.
+- *Reading 2 Closer on the page's hours:* offered for the 4 am page.
+- *Anything else:* recorded, closed; the alarm and the page stay, and the note in `IMPROVE.md` goes.
+**Weak spots.** Twelve surprises are all there is to find, on winters read twice before. The report stands for the stake. A morning with no report counts as under the bar, the same for all four ways. Gauges and pillows stand side by side, miles from the stakes: what neither saw stays unseen. The page's hours are part of the report's day, so afternoon snow is missing from both. The live page takes its hours a little differently (it goes by the newest depth reading).
+Code: `research/alarm_pillow.py` (`counts` opens no report; `score` refuses without `--reviewed`); tests `pipeline/test_alarm_pillow.py`.
