@@ -1,0 +1,154 @@
+FXUS02 KWBC 311946
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+246 PM EST Thu Dec 31 2026
+
+Valid 12Z Sun Jan 03 2027 - 12Z Thu Jan 07 2027
+
+
+...A very wet pattern continues along the West Coast through next 
+week...
+
+
+...Overview...
+
+A closed mid-level low gradually weakens as it slowly moves north 
+through the Great Plains and Mississippi Valley early next week.
+Snowfall is possible over the Central High Plains, while some heavy
+rainfall potential exist across the Plains and Mississippi Valley
+through Tuesday. Persistent troughing in the East Pacific will 
+support continued heavy rainfall along the Northwest Coast down to
+central California and heavy snowfall along the coastal mountain 
+ranges next week.
+
+
+...Guidance/Predictability Assessment...
+
+The latest model guidance continue to show good agreement with the
+progression of a pronounced trough extending across western U.S. 
+into eastern U.S. through the weekend. Models begin to diverge
+pretty early in the period in regards to the embedded shortwave
+troughs progressing inland, ahead of another broad Pacific trough.
+As the central U.S. trough pushes northeastward by early next week,
+timing and amplitude difference emerge. This brought uncertainty
+with frontal and precipitation placement, especially as the
+shortwaves begin to interact with the broader trough. The AI-GFS
+seems to be a more notable outlier with some of these features, 
+which had lower influence on the forecast. With the ensemble
+guidance smoothing some of the timing and amplitude differences,
+the GEFS and ECens were utilized in the forecast early in the
+period.
+ 
+
+...Weather/Hazards Highlights...
+
+A dynamic mid-latitude cyclone develops in the lee of the Rockies
+on Sunday, spreading heavy rain/snow and high winds into portions 
+of the Intermountain West/Rockies/High Plains into early next 
+week. There's an increasing signal for heavy rainfall with some 
+thunderstorm activity to develop over the Central/Southern U.S. 
+beginning early next week.
+ 
+Another round of heavy precipitation arrives along the West Coast 
+on Sunday, but with a much less persistent stream of moisture than 
+the previous system. Given the recent heavy rainfall, flash 
+flooding will likely be a concern once again. An elongated slight
+risk extends across the central coastline, from the Bay Area down
+through Monterey County. Heavy snow is expected for the Sierra with
+this system. The next round arrives on Tuesday, but this time 
+along the Pacific Northwest Coast from Washington down to northern 
+California. Heavy Rain and high elevation mountain snow are 
+expected. Yet another round arrives on Wednesday, spreading more 
+heavy coastal rain and mountain snow across the Pacific Northwest 
+and into the Northern Rockies. 
+
+Temperatures will be well above average across portions of the 
+central U.S. Sunday through Tuesday. Minimum temperatures may be 
+tied or broken for portions of the Northern Plains, Upper Midwest 
+and Upper Great Lakes during this time. Some warm day time
+temperatures may break maximum records as well on Sunday and
+Monday.
+
+
+Oudit/Kebede
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+$$
