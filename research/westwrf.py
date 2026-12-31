@@ -6,6 +6,7 @@
   westwrf.py read  PICS OUT                   chart.csv and maps.csv, read by pixel; opens no report
   westwrf.py check PICS OUT                   line against the chart's own lower panel, map against chart; opens no report
   westwrf.py score OUT RUNS NBM CLIMO GAUGES  the two readings, printed
+  westwrf.py after OUT RUNS NBM CLIMO         looks taken once those were in, no say
 
 PICS: a folder outside this repo (the pictures are CW3E's, research use only, and are not republished here). RUNS: a runs-<season> checkout. NBM: the folder
 blend_archive_fetch.py wrote (product asnow). CLIMO: a checkout of climo. Needs numpy and Pillow.
@@ -368,6 +369,23 @@ def week(d):
     return d.isocalendar()[1]
 
 
+def our_calls(path, c, truth, last):
+    """(issued, mornings, our inches, West-WRF's from that day's 00z run, fell) for our first call of a day on each finished Alta storm the chart reaches"""
+    rows, seen = [], set()
+    with open(path) as f:
+        for r in csv.DictReader(x for x in f if not x.startswith("#")):
+            if r["site"] != "CLN" or r["source"] != "system" or not r["snow_from"] or (k := (r["issued"], r["snow_from"], r["snow_to"])) in seen:
+                continue
+            a, b = (dt.date.fromisoformat(r[x]) for x in ("snow_from", "snow_to"))
+            run = f"{dt.date.fromisoformat(r['issued']):%Y%m%d}00"
+            h = [int((dt.datetime(d.year, d.month, d.day, 12) - dt.datetime.strptime(run, "%Y%m%d%H")) / H) for d in (a - dt.timedelta(1), b)]
+            if b > last or run not in c or h[0] < 0 or h[1] > 168:
+                continue
+            seen.add(k)
+            rows.append((r["issued"], f"{a} to {b}", float(r["snow_ml"]), c[run][h[1]] - c[run][h[0]], sum(truth[a + dt.timedelta(i)] for i in range((b - a).days + 1))))
+    return rows
+
+
 def score(out, runs, nbm, climo, gauge_file):
     c, truth, n6 = charts(out), fell_at_alta(climo, HERE.parent / "live/reported.csv"), nbm_days(nbm)
     word, wide = {}, 0
@@ -410,6 +428,10 @@ def score(out, runs, nbm, climo, gauge_file):
             word[day] = len(rows), a, b, b[0] > b_n[0]
     print(f"\nREADING 1: {chart_word(word)}   (Utah totals known only within more than 1 inch: {wide})")
 
+    print("Our own calls beside it, no say:")
+    for r in our_calls(HERE.parent / "live/forecasts.csv", c, truth, dt.date(2026, 12, 30)):
+        print("  issued {} for {}: ours {:.0f}, West-WRF {:.1f}, fell {:.1f}".format(*r))
+
     water = collections.defaultdict(dict)
     with open(gauge_file) as f:
         for r in csv.DictReader(f):
@@ -437,13 +459,42 @@ def score(out, runs, nbm, climo, gauge_file):
         print("  all: {:+.0%} ({:+.0%} to {:+.0%})".format(*g) + (f"\nREADING 2: {map_word(g)}" if col == "mm" else ""))
 
 
+def after(out, runs, nbm, climo):
+    """Looks taken once the readings were in, no say: the chart's clock against the maps', West-WRF's window 6 hours earlier, the big mornings, and all days beside NBM alone."""
+    c, m, truth, n6 = charts(out), maps_mm(out), fell_at_alta(climo, HERE.parent / "live/reported.csv"), nbm_days(nbm)
+    for h in (36, 84):
+        r = [x for x in days(*MAP_RUNS) if x in c and (x, h, MODELS[1], "Alta") in m]
+        print(f"hour {h}: chart against the 9 km map, r by hours the chart's window is moved:", " ".join(
+            f"{k:+d}: {np.corrcoef([c[x][h + k] - c[x][h + k - 24] for x in r], [m[x, h, MODELS[1], 'Alta'] for x in r])[0, 1]:.2f}" for k in (-6, -3, 0, 3, 6)))
+    for day, end in LEADS.items():
+        rows = []
+        for run in days(*CHART_RUNS):
+            t0 = dt.datetime.strptime(run, "%Y%m%d%H")
+            t = t0 + end * H
+            n, f, v = n6.get((f"{t0:%Y-%m-%d}", t.date())), truth.get(t.date()), c.get(run)
+            if t.date() <= dt.date(2026, 12, 30) and None not in (n, f, v):
+                u = utah(runs, run, t.replace(tzinfo=dt.timezone.utc))
+                rows.append((week(t.date()), v[end] - v[end - 24], v[end - 6] - v[end - 30], n, f, u[0] if u else np.nan))
+        weeks, now, early, n, fell, u = np.array(rows).T
+        off = lambda v, k: np.abs(v[k] * factors(v[k], fell[k], weeks[k]) - fell[k])  # noqa: E731
+        every, both = np.ones(len(rows), bool), np.isfinite(u)
+        big = both & (fell >= 6)
+        print(f"day {day}: all {len(rows)} mornings, after the factor: West-WRF {off(now, every).mean():.2f}, NBM {off(n, every).mean():.2f}, gain " + "{:+.0%} ({:+.0%} to {:+.0%})".format(*gain(off(now, every), off(n, every), weeks)))
+        x, held, start = off(early, both), off((u + n) / 2, both), n if day == 1 else u
+        mix = np.abs((early[both] * factors(early[both], fell[both], weeks[both]) + start[both] * factors(start[both], fell[both], weeks[both])) / 2 - fell[both])
+        print(f"  its window 6 hours earlier: r {np.corrcoef(now[both], fell[both])[0, 1]:.2f} to {np.corrcoef(early[both], fell[both])[0, 1]:.2f}, miss {off(now, both).mean():.2f} to {x.mean():.2f}, "
+              + "over Both {:+.0%} ({:+.0%} to {:+.0%})".format(*gain(x, held, weeks[both])) + ", mixed with our start {:+.0%} ({:+.0%} to {:+.0%})".format(*gain(mix, off(start, both), weeks[both])))
+        print(f"  {big.sum()} mornings of 6\"+: fell {fell[big].sum():.1f}, West-WRF {now[big].sum():.1f}, Utah {u[big].sum():.1f}, NBM {n[big].sum():.1f}; the other {(both & ~big).sum()}: "
+              f"fell {fell[both & ~big].sum():.1f}, West-WRF {now[both & ~big].sum():.1f}, Utah {u[both & ~big].sum():.1f}, NBM {n[both & ~big].sum():.1f}")
+
+
 def main(argv):
     what, *rest = argv
     if what == "pull":
         urls = [chart_url(r) for r in days(*CHART_RUNS)] + [map_url(m, r, h) for r in days(*MAP_RUNS) for h in (36, 84) for m in MODELS]
         print(pull(urls, rest[0]), "pictures asked for in all")
     else:
-        {"gauges": gauges, "read": read, "check": check, "score": score}[what](*rest)
+        {"gauges": gauges, "read": read, "check": check, "score": score, "after": after}[what](*rest)
 
 
 if __name__ == "__main__":

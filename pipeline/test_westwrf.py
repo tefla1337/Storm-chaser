@@ -157,4 +157,11 @@ with tempfile.TemporaryDirectory() as t:
     (t / "blend/asnow/2026-27.csv").write_text(head + "".join(f"2026-12-01,06,CLN,0,0,6,x,{e},0.0254,m,1\n" for e in ends) + "2026-12-01,06,CLN,0,0,1,x,2026-12-02T12Z,9,m,1\n")
     n = w.nbm_days(t)
     assert {(a, str(b)): round(v, 2) for (a, b), v in n.items()} == {("2026-12-01", "2026-12-02"): 4}, "12z to 12z, whole days only"
+with tempfile.TemporaryDirectory() as t:
+    t = pathlib.Path(t) / "f.csv"
+    t.write_text("# note\nissued,site,source,snow_ml,snow_from,snow_to\n2026-12-10,CLN,system,9,2026-12-12,2026-12-13\n2026-12-10,CLN,system,11,2026-12-12,2026-12-13\n"
+                 "2026-12-10,CLN,nws,5,2026-12-12,2026-12-13\n2026-12-10,CLN,system,7,2026-12-12,2026-12-31\n2026-12-10,JHRV,system,7,2026-12-12,2026-12-13\n")
+    D = w.dt.date
+    got = w.our_calls(t, {"2026121000": {h: h / 10 for h in range(0, 169, 3)}}, {D(2026, 12, 12): 3, D(2026, 12, 13): 4}, D(2026, 12, 30))
+    assert [(r[2], round(r[3], 6), r[4]) for r in got] == [(9, 4.8, 7)], "the day's first call, the same mornings, finished storms only"
 print("ok")
