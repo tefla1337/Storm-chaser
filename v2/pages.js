@@ -1237,7 +1237,7 @@ function lookBack() {
     G.length
       ? `How the season has gone so far: how our numbers did against the models, what fell, and how each call moved on the way in. The biggest miss was ${esc(graded(miss.site))} on ${days2(miss.first, miss.last)}, where we said ${g(last(miss).ml)}" and ${g(miss.got)}" fell.`
       : "No finished storm to grade yet."
-  }</p></section>
+  }</p><p><a class="h-door" href="#how-grading">How the scoring works</a></p></section>
   ${G.length ? reportCard(G) : ""}
   <section class="band"><h2>What fell</h2><p class="sub">Inches on each morning's report at the stake we forecast for. The same table as the next 15 mornings, looking the other way.</p>
   <div class="matrix back" style="--m:${dates.length}"><span class="mr none dates"></span>${dates.map((d) => `<span class="md${weekend(d) ? " we" : ""}">${wd(d)[0]}<s>${wd(d).slice(1)}</s><b>${num(d)}</b></span>`).join("")}${SITES.map((c) => {
@@ -1303,7 +1303,7 @@ function route() {
         ? [() => storm(p), "home", STORMS.find((s) => s.id === p)?.name || "Storm"]
         : p in TOOLS
           ? [() => explore(p), "explore", TOOLS[p][0]]
-          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"], ...window.STORY?.pages }[p] || [home, "home", ""];
+          : { mountains: [mountains, "mountains", "Mountains"], back: [lookBack, "back", "Look back"], explore: [exploreHome, "explore", "Explore"], thinking: [thinking, "", "What changed"], short: [shortHome, "home", ""], trip: [tripPage, "home", "The trip"], go: [go, "", "This morning"], ...window.STORY?.pages, ...window.HOW?.pages }[p] || [home, "home", ""];
   document.documentElement.classList.toggle("on-map", onMap);
   window.STORY?.leave();
   window.PEAK?.leave();
@@ -1396,7 +1396,7 @@ new MutationObserver(redraw).observe(document.documentElement, { attributeFilter
     Object.assign(D.sites.SMASS, { name: "Highlands", full: "Aspen Highlands" }); // skied at Highlands, graded at Snowmass (Aybars, Dec 26 2026)
     $("#asof").textContent = D.sample ? `Snapshot from ${mt(D.made, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : `Updated ${mt(D.made, { weekday: "short", hour: "numeric", minute: "2-digit" })}`;
     $("#foot").innerHTML = `${!D.sample ? runsShown() : `<p>An experiment, not the live app: a snapshot from ${mt(D.made, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })} that doesn't update. <a href="#thinking">What changed in this round</a>. <a href="#go">What a GO morning looks like</a>, with December 22 as the example.</p>`}
-    <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
+    <p>Storm track, total snow and flow maps: ECMWF open data (CC BY 4.0), the 9 km fields by way of <a href="https://open-meteo.com/">Open-Meteo</a>, changed by us: averaged, smoothed or turned into snow, cropped and drawn. Utah snow ratio: <a href="https://doi.org/10.1175/WAF-D-24-0233.1">Veals and others, 2025</a>. The AI ensemble is ECMWF's AIFS. Normals: NOAA PSL. Snow map: NOAA National Blend of Models. Ensembles: Open-Meteo (CC BY 4.0). Utah Snow Ensemble and the hourly chart: University of Utah. Ski-day weather and alerts: National Weather Service. Avalanche danger: avalanche.org. Terrain: AWS Terrain Tiles. Mountain pictures: drawn by us from USGS 3DEP terrain. Lines: Natural Earth. Resort boundaries: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, via OpenSkiMap.</p><p><a class="h-door" href="#how">How it works: the forecast, the maps and the scores</a></p><p>A personal forecast, not an avalanche or road-safety product.</p>`;
     addEventListener("hashchange", route);
     Promise.all(["700 14px NationalPark", "800 30px StakeFigures"].map((f) => document.fonts?.load(f))).then(redraw, redraw); // the maps are drawn, not set, so they need both fonts in hand
     route();

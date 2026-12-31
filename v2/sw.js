@@ -36,7 +36,7 @@ addEventListener("fetch", (e) => {
   const u = new URL(e.request.url),
     home = new URL(registration.scope),
     set = u.searchParams.get("set") || (e.request.referrer && new URL(e.request.referrer).searchParams.get("set")); // the font: asked for by the saved app.css
-  if (u.origin !== home.origin || e.request.method !== "GET") return;
+  if (u.origin !== home.origin || e.request.method !== "GET" || e.request.headers.has("range")) return; // a film is asked for in pieces, and Safari won't play it from a whole held file
   if (e.request.mode === "navigate") {
     if ([home.pathname, home.pathname + "index.html"].includes(u.pathname)) e.respondWith(open(e.request, u.searchParams.has("saved")).then(marked));
   } else if (set?.startsWith(OURS)) e.respondWith(from(set, u.origin + u.pathname));
