@@ -6323,7 +6323,7 @@ Opened while these rules were written: how many boards have a gauge, and wind al
 
 **Reading 1.**
 - **Reads low in wind:** 10% lower or more against *both* references, both ranges below 0, and lower in the even and the odd winters against both. **Reads high in wind:** the mirror.
-- **Small at most:** both ranges within 20% either way (with no loss planted that comes up 3 times in 4; within 10% it never could).
+- **Small at most:** both ranges within 20% either way (with no loss planted that comes up 54 times in 60, with a 10% loss 23; within 10% it hardly ever could).
 - **Not shown:** anything else. The largest loss still possible is the lower of the two ranges' low ends, and is said.
 - Under neither is wind ruled out: a stake that gets more snow in windy storms can hide a loss (a 20% loss with 20% more snow isn't seen at all).
 
