@@ -56,7 +56,7 @@ check(lb.read(sample) == [] and sample.read_text().splitlines()[-1] == lb.COLUMN
 # a number that moved with no reason saved
 def f(issued, site, a, b, ml, water, start=None):
     before = lambda x: f"{lb.dt.date.fromisoformat(x) - lb.dt.timedelta(1)}"          # noqa: E731
-    return {"issued": issued, "site": site, "source": "system", "snow_from": a, "snow_to": b, "snow_ml": str(ml), "water_ml": str(water), "start": start or before(a), "end": before(b)}
+    return {"issued": issued, "site": site, "source": "system", "snow_from": a, "snow_to": b, "snow_ml": str(ml), "water_ml": str(water), "start": start or before(a), "end": before(b), "writer": "m/scan"}
 
 
 A, B = ("2027-01-10", "CABTP", "2027-01-12", "2027-01-13"), ("2027-01-11", "CABTP", "2027-01-12", "2027-01-13")
@@ -73,6 +73,10 @@ check(len(owes(alta, calls=[call])) == 1 and owes(alta) == owes(alta, calls=[cal
 rest = [f(*A, 10, 0.8), f("2027-01-12", "CABTP", "2027-01-13", "2027-01-13", 2, 0.2)]
 check("10 to 6 (4\" of that already reported, 0\" before)" in owes(rest, got={("CABTP", "2027-01-12"): 4.0}, today="2027-01-12")[0] and owes(rest, got={("CABTP", "2027-01-12"): 8.0}, today="2027-01-12") == [], "a falling storm counts what is reported and what is left")
 check(owes(rest, today="2027-01-12") == owes(rest, got={("CABTP", "2027-01-12"): 4.0}, today="2027-01-13") == [], "a report that is missing says nothing, and on the last report morning it is past saving")
+longer = [f("2027-01-11", "CABTP", "2027-01-14", "2027-01-14", 3, 0.2), f("2027-01-11", "CABTP", "2027-01-12", "2027-01-14", 10, 0.8)]
+check(["12 to 7" in x for x in owes([f(*A, 12, 1), *longer])] == [True] and ["12 to 7" in x for x in owes([f(*A, 12, 1), *longer, *longer])] == [True], "a storm that lasts longer keeps its history, the added morning's row taken off")
+check(len(owes([f(*A, 10, 0.8), f(*B, 12, 1)])) == 1 and owes([f(*A, 11, 0.8), f(*B, 13, 1)]) == [], "a fifth is of the number it moved from, up or down")
+check(len(owes([f(*A, 10, 0.8), f(*B, 7, 0.6)], [saved("10-7")])) == 1, "a row that can't be read is no reason, and breaks nothing")
 check("Water isn't comparable" in owes([f(*A, 10, 0.8, start="2027-01-12"), f(*B, 7, 0.6)])[0], "water for other days than the snow is never split")
 
 print("lookbacks: all passed")
