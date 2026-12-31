@@ -2,8 +2,9 @@
 """Would snow pillows point at more surprise mornings than the gauges the 4 am alarm reads? Rules: research/PLAN.md section 107.
 
   alarm_pillow.py DIR pull                         fills DIR/awdb from AWDB: hourly gauge and pillow, with the values as first sent
+  alarm_pillow.py DIR rest                         fills DIR/rest.jsonl from NOAA: HRRR's snow still to come on the nights any way points at; needs pygrib
   alarm_pillow.py DIR counts                       gauge beside pillow: gaps, noise, wind; no report is opened
-  alarm_pillow.py DIR score --reviewed [REPORTS]   the reading; refuses without the flag. REPORTS: the private daily file, for two side tables (averages only, no day is printed)
+  alarm_pillow.py DIR score --reviewed [REPORTS]   the reading; refuses without the flag. REPORTS: the private daily file, for the two last tables (averages only, no day is printed)
 DIR also holds what surprise_alarm.py needs: hrrr/, blend/asnow1h/, stakes/ and pulled.jsonl from the research-data branch; counts takes wind from DIR/stations.csv.gz (project files, go-day-wind/).
 Water in inches. The lines are the live alarm's (pipeline/surprise_check.py); none is fitted.
 """
@@ -28,6 +29,7 @@ import surprise_check as sc  # noqa: E402
 H, PST = sa.H, dt.timezone(dt.timedelta(hours=-8))
 GAUGES = {s: sc.GAUGES[{v: k for k, v in sc.SITES.items()}[n]] for s, n in zip(sa.SITES, ("Winter Park", "Copper", "A-Basin", "Steamboat", "Snowmass"))}
 THREE = ("Winter Park", "Copper Mountain", "Arapahoe Basin")
+PAGE = {"Winter Park": (335,), "Copper Mountain": (415,), "Arapahoe Basin": (505, 602)}      # the 4 am page's own gauges, pipeline/obs.json
 SEASONS = ("2020-21", "2021-22", *sa.WINTERS)
 WAYS = ("gauge", "pillow", "average", "higher")
 URL = ("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={}:CO:SNTL&elements=PREC,WTEQ&duration=HOURLY&periodRef=END&returnFlags=true"
@@ -83,9 +85,9 @@ def station(p, q):
     return {"gauge": p, "pillow": q, "average": sum(both) / len(both) if both else None, "higher": max(both, default=None)}
 
 
-def mountain(V, site, a, b):
-    """{way: the average of its stations, rounded as the live alarm does}"""
-    x = [station(rise(V[g, "PREC"], a, b), rise(V[g, "WTEQ"], a, b)) for g in GAUGES[site]]
+def mountain(V, ids, a, b):
+    """{way: the average of these stations, rounded as the live alarm does}"""
+    x = [station(rise(V[g, "PREC"], a, b), rise(V[g, "WTEQ"], a, b)) for g in ids]
     return {w: round(float(np.mean(got)), 2) if (got := [s[w] for s in x if s[w] is not None]) else None for w in WAYS}
 
 
@@ -108,10 +110,10 @@ def alone(row, way, share, line):
 
 
 def word(live, new, control, big):
-    """live, new, control: the nights each points at; big: the surprises. Winters are the first part of a night's key."""
+    """live, new: the nights each points at; control: the surprises a lower line on the gauge finds at as many nights; big: the surprises. Winters are the first part of a night's key."""
     gain, added = len(new & big) - len(live & big), new - live
     lost = sum(len({k for k in new & big if k[0] == w}) < len({k for k in live & big if k[0] == w}) for w in {k[0] for k in big})
-    if gain >= MORE and len(added & big) >= HIT * len(added) and len(new & big) > len(control & big) and lost <= 1:
+    if gain >= MORE and len(added & big) >= HIT * len(added) and len(new & big) > control + 1e-9 and lost <= 1:
         return "Better"
     if gain <= -MORE or gain <= 0 and len(new) >= len(live) + FEWER:
         return "Worse"
@@ -120,14 +122,19 @@ def word(live, new, control, big):
     return "No real difference"
 
 
-def lowered(rows, target):
-    """The gauge's line moved until it points at `target` nights, or the fewest over that."""
-    lines = sorted({round(x["gauge"] * 6 / sa.BAR[s], 4) for r in rows.values() for s, x in r.items() if x["gauge"]}, reverse=True)
-    for z in lines:
-        got = {k for k, r in rows.items() if hinted(r, "gauge", z)}
-        if len(got) >= target:
-            return z, got
-    return 0, set(rows)
+def lowered(rows, target, big):
+    """Surprises the gauge finds with its line lowered until it points at `target` nights. Readings come in steps, so the count jumps: between the line just over
+    and the one just under, in proportion. Also the two lines, for print."""
+    under = None
+    for z in sorted({round(x["gauge"] * 6 / sa.BAR[s], 4) for r in rows.values() for s, x in r.items() if x["gauge"]}, reverse=True):
+        n = {k for k, r in rows.items() if hinted(r, "gauge", z)}
+        now = z, len(n), len(n & big)
+        if len(n) >= target:
+            if under is None or len(n) == target:
+                return now[2], now, now
+            return under[2] + (now[2] - under[2]) * (target - under[1]) / (now[1] - under[1]), under, now
+        under = now
+    return under[2], under, under
 
 
 def beats(x, y):
@@ -167,15 +174,15 @@ def closer(diff, lo, hi, up):
     return "The same" if -CLOSER < lo and hi < CLOSER else "Not shown"
 
 
-WINDOWS = {"the alarm's, 5 am the day before to 2 am": 24, "the page's, 4 pm to 2 am": 13}
+WINDOWS = {"the alarm's gauges, 5 am the day before to 2 am": (24, GAUGES), "the page's gauges, 4 pm (3 to 5 pm) to 2 am": (12, PAGE)}      # hours before 5 am at which the first three readings end
 
 
-def table(V, hours, sites=THREE):
+def table(V, hours, ids, sites=THREE):
     """{mountain: [(winter, morning, week, [water by way])]}: mornings where both were read"""
     out = {s: [] for s in sites}
     for w, d, end in mornings():
         for s in sites:
-            m = mountain(V, s, end - hours * H, end - 3 * H)
+            m = mountain(V, ids[s], end - hours * H, end - 3 * H)
             if None not in m.values():
                 out[s].append((w, d, d.toordinal() // 7, [m[k] for k in WAYS]))
     return out
@@ -184,11 +191,37 @@ def table(V, hours, sites=THREE):
 def rowset(root, V):
     """surprise_alarm's uncalled mornings, each mountain with the water by every way in place of the cleaned gauges"""
     ends = {(w, d): e for w, d, e in sa.mornings()}
-    return {k: {s: {**x, "cleaned": x["gauge"], **mountain(V, s, ends[k] - 24 * H, ends[k] - 3 * H)} for s, x in row.items()} for k, row in sa.load(root).items() if sa.uncalled(row)}
+    return {k: {s: {**x, "cleaned": x["gauge"], **mountain(V, GAUGES[s], ends[k] - 24 * H, ends[k] - 3 * H)} for s, x in row.items()} for k, row in sa.load(root).items() if sa.uncalled(row)}
+
+
+def still(root, V):
+    """HRRR's 1 am run to 4 am and to noon, on the nights any way points at."""
+    p, ends = root / "rest.jsonl", {(w, d): e for w, d, e in sa.mornings()}
+    want = [("hrrr", ends[k] - 4 * H, f) for k, r in rowset(root, V).items() if any(hinted(r, w) for w in WAYS) for f in (3, 11)]
+    with cf.ProcessPoolExecutor(6) as ex:
+        got = list(ex.map(sa.job, want))
+    p.write_text("".join(json.dumps([f"{t:%Y%m%d%H}", f, x]) + "\n" for (_, t, f), x in got))
+
+
+def rest(root):
+    """{(winter, morning): {mountain: inches from 4 am to noon}} as the live alarm counts it: the average of HRRR's 1 am run and NBM's 00z"""
+    hr = {(t, f): x for t, f, x in map(json.loads, (root / "rest.jsonl").read_text().splitlines())}
+    code, nb, out = {v: k for k, v in sa.SITES.items()}, {}, {}
+    for w in sa.WINTERS:
+        for r in csv.DictReader((root / "blend/asnow1h/00z" / f"{w}.csv").open()):
+            if r["site"] in code and r["period_h"] == "1" and r["asnow"]:
+                nb[r["run_date"], int(r["lead_end_h"]), code[r["site"]]] = float(r["asnow"]) / 0.0254
+    for w, d, end in sa.mornings():
+        n, t = int((end - end.replace(hour=0)) / H), f"{end - 4 * H:%Y%m%d%H}"
+        for s in sa.SITES:
+            a, b = ((hr.get((t, f)) or {}).get(s) for f in (3, 11))
+            x = [nb.get((f"{d}", h, s)) for h in range(n, n + 8)]
+            out.setdefault((w, d), {})[s] = None if None in (a, b, *x) else (max(b - a, 0) + sum(x)) / 2
+    return out
 
 
 def counts(root, V):
-    print("mornings with both read, of", len(list(mornings())), {s: len(t) for s, t in table(V, 24, GAUGES).items()})
+    print("mornings with both read, of", len(list(mornings())), {s: len(t) for s, t in table(V, 24, GAUGES, GAUGES).items()})
     wind = collections.defaultdict(list)
     for r in csv.DictReader(gzip.open(root / "stations.csv.gz", "rt")):
         if r["station"] in ("0CO", "CCU") and r["mph"]:
@@ -208,6 +241,14 @@ def counts(root, V):
             r = rows[m]
             wet, dry = r[r[:, 1] + r[:, 2] >= 0.2], r[np.abs(r[:, 1]) < 0.05]
             print(f"{name} | {s} | {len(wet)} | {wet[:, 2].sum() / wet[:, 1].sum():.2f} | {wet[:, 4].sum() / wet[:, 3].sum():.2f} | {(dry[:, 2] <= -0.195).sum()} of {len(dry)}")
+    print("\ngauge against pillow, 21 hours to 2 am and 12 hours to 2 am, a fall counted as nothing | as they are")
+    for s in THREE:
+        for g in GAUGES[s]:
+            line = []
+            for n in (24, 15):
+                x = np.array([y for _, _, e in mornings() if None not in (y := (rise(V[g, "PREC"], e - n * H, e - 3 * H), rise(V[g, "WTEQ"], e - n * H, e - 3 * H)))])
+                line.append(f"{np.corrcoef(np.maximum(x, 0).T)[0, 1]:.2f} | {np.corrcoef(x.T)[0, 1]:.2f}" + (f" | pillow over gauge {np.maximum(x[:, 1], 0).sum() / np.maximum(x[:, 0], 0).sum():.2f}" if n == 24 else ""))
+            print(f"{s} {g}: " + " || ".join(line))
     print("\nall five mountains, 21 hours, a station at a time: gauge flat and the pillow up by the line, and the reverse")
     x = [(rise(V[g, "PREC"], e - 24 * H, e - 3 * H), rise(V[g, "WTEQ"], e - 24 * H, e - 3 * H)) for _, _, e in mornings() for ids in GAUGES.values() for g in ids]
     x = np.array([y for y in x if None not in y])
@@ -231,9 +272,9 @@ def score(root, V, private=None):
         print(f"{w}: {len(n)} nights, {len(n & big)} surprises ({same} at the right mountain), {len(n - big)} for nothing; by winter "
               + ", ".join(f"{y[2:]} {len([k for k in n if k[0] == y])}/{len([k for k in n & big if k[0] == y])}" for y in sa.WINTERS))
     for w in WAYS[1:]:
-        z, control = lowered(rows, len(nights[w]))
+        control, under, over = lowered(rows, len(nights[w]), big)
         new, gone = nights[w] - nights["gauge"], nights["gauge"] - nights[w]
-        print(f"\n{w}: {word(nights['gauge'], nights[w], control, big).upper()} | {len(new)} nights added, {len(new & big)} surprises; {len(gone)} dropped, {len(gone & big)} surprises | the gauge's line at {z}: {len(control)} nights, {len(control & big)} surprises")
+        print(f"\n{w}: {word(nights['gauge'], nights[w], control, big).upper()} | {len(new)} nights added, {len(new & big)} surprises; {len(gone)} dropped, {len(gone & big)} surprises | the gauge's line lowered to as many nights: {control:.1f} surprises (at {under[0]}: {under[1]} nights, {under[2]}; at {over[0]}: {over[1]}, {over[2]})")
         for k in sorted(new | gone):
             sites = sorted(set(hinted(rows[k], w)) ^ set(hinted(rows[k])))
             print(f"   {'+' if k in new else '-'} {k[1]} " + ", ".join(f"{s} runs {rows[k][s]['runs'] or 0:.1f} gauge {rows[k][s]['gauge']} pillow {rows[k][s]['pillow']}" for s in sites) + " | at the bar: " + (", ".join(sorted(at_bar(k))) or "none"))
@@ -245,15 +286,15 @@ def score(root, V, private=None):
     ends, early = {(w, d): e for w, d, e in sa.mornings()}, collections.Counter()
     for k in big:
         for s in at_bar(k):
-            first = {el: next((h for h in range(23, 2, -1) if (m := mountain(V, s, ends[k] - 24 * H, ends[k] - h * H)[el]) is not None and m >= LINE * sa.BAR[s] / 6 - 1e-9), None) for el in ("gauge", "pillow")}
+            first = {el: next((h for h in range(23, 2, -1) if (m := mountain(V, GAUGES[s], ends[k] - 24 * H, ends[k] - h * H)[el]) is not None and m >= LINE * sa.BAR[s] / 6 - 1e-9), None) for el in ("gauge", "pillow")}
             g, p = first["gauge"], first["pillow"]
             early["neither" if g is None and p is None else "gauge only" if p is None else "pillow only" if g is None else "pillow first" if p > g else "gauge first" if g > p else "the same hour"] += 1
     print("which reaches the line first by 2 am, a surprise and mountain at a time:", dict(early))
 
     print("\nREADING 2. how often a 6\"+ morning has more water than another wet one")
     rng = np.random.default_rng(107)
-    for name, hours in WINDOWS.items():
-        T = {s: [r for r in t if r[3][0] + r[3][1] >= WET] for s, t in table(V, hours).items()}
+    for name, (hours, ids) in WINDOWS.items():
+        T = {s: [r for r in t if r[3][0] + r[3][1] >= WET - 1e-9] for s, t in table(V, hours, ids).items()}
         T = {s: (np.array([r[2] for r in t]), np.array([r[3] for r in t]), np.array([truth.get((s, r[1]), 0) >= 6 for r in t])) for s, t in T.items()}
         got, by = tracks(T, rng)
         print(f"{name}:", {s: f"{t[2].sum()} of {len(t[2])}" for s, t in T.items()})
@@ -261,26 +302,34 @@ def score(root, V, private=None):
             m, diff, lo, hi, up = got[w]
             print(f"   {w}: {m:.3f}" + (f", {diff:+.3f} ({lo:+.3f} to {hi:+.3f}): {closer(diff, lo, hi, up).upper()}" if i else "") + " | " + ", ".join(f"{s} {v[i]:.3f}" for s, v in by.items()))
     if private:
-        beside(V, rows, big, nights, private)
+        beside(V, rows, big, nights, rest(root), private)
 
 
-def beside(V, rows, big, nights, private):
+def beside(V, rows, big, nights, more, private):
     rep = {(r["resort"], dt.date.fromisoformat(r["date"])): float(r["snow_in"]) for r in csv.DictReader(open(private, newline="")) if r["snow_in"] and r["estimated"].strip().lower() not in ("1", "true", "yes")}
     print("\nBESIDE IT, the daily reports (no word). How closely water moves with every report, 0\" included")
-    for name, hours in WINDOWS.items():
-        for s, t in table(V, hours, GAUGES).items():
+    for name, (hours, ids) in WINDOWS.items():
+        for s, t in table(V, hours, ids, ids).items():
             x = np.array([(rep[s, r[1]], *r[3]) for r in t if (s, r[1]) in rep])
             print(f"   {name} | {s}, {len(x)} mornings: " + ", ".join(f"{w} {np.corrcoef(x[:, 0], x[:, 1 + i])[0, 1]:.2f}" for i, w in enumerate(WAYS)))
-    print("with the report standing for the stake, and an inch under the bar enough (the line before Dec 29):")
+    print("wake-ups as the live alarm rings, with the report standing for the stake (its line falls when more is still to come):")
+    code = {s: c for c, g in sc.GAUGES.items() for s in GAUGES if GAUGES[s] == g}
     for w in WAYS:
-        woke = {k for k in nights[w] if any(rep.get((s, k[1]), 0) >= sa.BAR[s] - 1 for s in hinted(rows[k], w))}
-        print(f"   {w}: {len(nights[w])} stakes read, {len(woke)} wake-ups, {len(woke & big)} right, {len(woke - big)} for nothing, {len(big - woke)} of {len(big)} surprises missed")
+        woke, dark = set(), 0
+        for k in nights[w]:
+            at = hinted(rows[k], w)
+            woke |= {k} if any((s, k[1]) in rep and rep[s, k[1]] >= sc.line_at(code[s], more[k][s]) - 1e-9 for s in at) else set()
+            dark += all((s, k[1]) not in rep for s in at)
+        print(f"   {w}: {len(nights[w])} stakes read ({dark} with no report to stand in), {len(woke)} wake-ups, {len(woke & big)} on a surprise, {len(woke - big)} for nothing, {len(big - woke)} of {len(big)} surprises slept through; "
+              "for nothing by winter " + ", ".join(str(len([k for k in woke - big if k[0] == y])) for y in sa.WINTERS))
 
 
 def main():
     root, what = pathlib.Path(sys.argv[1]), sys.argv[2]
     if what == "pull":
         return pull(root)
+    if what == "rest":
+        return still(root, readings(root))
     if what == "counts":
         return counts(root, readings(root))
     if what != "score" or "--reviewed" not in sys.argv:
