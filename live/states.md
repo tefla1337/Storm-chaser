@@ -42,7 +42,7 @@ Yes, New Year's Day is worth it at Alta if you're already there: it's the deep m
 ### Ahead
 - **Sat 1/2 – Tue 1/5 · Alta (Tier 2): GO.** ~17" over the Jan 2 and Jan 3 reports and ~6" over Jan 4 and 5, on top of ~16" still to come on Friday's report; Jackson SKIP, ~8" at Rendezvous Bowl on Jan 2 and 3. If the snow shows up, Tuesday looks cold and calm, and days like that have tended to ski better at Alta; the other three don't look it, though most days like that still ski well. Decided Wednesday 12/30.
 
-  I'd still go, Alta from Saturday to Tuesday with the drive out on Friday. The weekend storm held again on the midday runs and I'm staying at 17" for the January 2 and 3 reports. New Year's is the part that keeps shrinking. I have about 16" on Friday's report now, down from 18" this morning, because the newest runs all took a little off it.
+  You're going, Alta from Saturday to Tuesday with the drive out on Friday. The weekend storm held again on the midday runs and I'm staying at 17" for the January 2 and 3 reports. New Year's is the part that keeps shrinking. I have about 16" on Friday's report now, down from 18" this morning, because the newest runs all took a little off it.
 
   That one is heavy snow with a lot of water in it, and it should be done by mid-morning Friday, which gives it most of a day to settle. Then the colder storm comes in before first light on Saturday. The first short-range run that reaches it has it snowing on and off all day, and I have about 10" while it's light and 4" more that night. Sunday, January 3 is still the day, with about 14" of dense snow on that morning's report, some sun and less wind. Monday gets a few inches more, medium and cold with hardly any wind.
 
@@ -50,7 +50,7 @@ Yes, New Year's Day is worth it at Alta if you're already there: it's the deep m
 
   Saturday is the weak day. It's storm skiing on heavy snow in flat light, and the canyon road will likely open late for avalanche work. Take it slow and lap the trees off Wildcat. If you ski Snowbird on Sunday, Mineral Basin may open late. Home gets about 10" on Steamboat's summit and 4" at Winter Park over the same mornings, with hard wind on top Sunday, so you're not missing much.
 
-  What would change my mind is Friday's report, so look at it before you leave. Under about a foot at Alta means New Year's fell well short and the weekend storm lands on much less, and the driest of the short-range models is only just above that. The Weather Service had the drive dry this morning on I-70 across Colorado and on I-80, but if you take I-70 and US-6, be past Price before evening, when rain and then snow move in. Alta needs a [parking reservation](https://reserve.altaparking.com) on Saturday and Sunday, and on Monday and Tuesday only if you park before 8 am; you get the money back if you cancel before 8 am on the day.
+  The trip is set, so what's left is getting there and picking the right place each day. Friday's report only tells you what Saturday starts on: near a foot means less soft snow underneath, and Sunday stays the day either way. The Weather Service had the drive dry this morning on I-70 across Colorado and on I-80, but if you take I-70 and US-6, be past Price before evening, when rain and then snow move in. Check the canyon road before you leave for the hill on Saturday and Sunday, because avalanche work can hold it past opening. A long closure there, or a real problem on the drive, is what would change the plan. Alta needs a [parking reservation](https://reserve.altaparking.com) on Saturday and Sunday, and on Monday and Tuesday only if you park before 8 am; you get the money back if you cancel before 8 am on the day.
 
 ### Avalanche and roads
 - Avalanche (UAC, Salt Lake at Alta/Snowbird): considerable (3 of 5), valid Thu 12/31 7:02 am to Fri 1/1 7:02 am MT. Backcountry zone rating, not the ski area's. Problems: https://utahavalanchecenter.org/forecast/salt-lake
@@ -70,7 +70,7 @@ Yes, New Year's Day is worth it at Alta if you're already there: it's the deep m
 - **I'm holding about 6" for the January 4 and 5 reports,** about 5" of it on Monday's. NBM has 5", Salt Lake's grid 3", and the two models on Utah's charts are 4" and 8".
 - **How rare:** a bit under 40" across the five mornings to Monday, short of a notable storm at Alta and still the biggest cycle of the season so far, though a lot of it is wet.
 - **Confidence:** medium on the GO, and high that it snows Saturday. Low on how deep New Year's gets, where the newest runs go from 13" to 24" for Friday's report.
-- **What would change it:** under about a foot on Friday's report, or a long closure of the canyon after Thursday night.
+- **What would change it:** for the plan, a long closure of the canyon road or a real problem on the drive. Friday's report can still move the snow numbers, not the trip.
 
 ### Skiing
 Nothing new on Thursday's reports, on bases of 58" at Alta (81% open) and 64" at Snowbird (98%), and it has been snowing since about 9 am. The New Year's snow and Saturday's report come in heavy, about 7 to 1, Sunday's dense at about 11 to 1, and Monday's and Tuesday's medium at about 12 to 1, so better on top. Season: Alta's base is below the 66" of December 23, and this cycle should take it past that.

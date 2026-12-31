@@ -13,6 +13,9 @@ without new evidence, and name the line you're challenging when you do.
 
 Backfilled Dec 13 from ROADMAP, TODO, IMPROVE, commit messages and project memory.
 
+## 2026-12-31
+- The New Year's trip to Alta/Snowbird is set, January 1 to 5, whatever Friday's report says ("the rethinking stage is over now"). Updates stop saying what would turn it and tell what helps on the trip: which day where, roads, parking, openings, timing. A forecast that drops is still said plainly, with by how much; a real safety problem or road closure is still raised; numbers and grading stay. → `live/utah-2026-12-31.md`, "THE TRIP IS SET" (Aybars, Dec 31 2026)
+
 ## 2026-12-30
 - The line under the second opinion says it checks the plan, not the forecast (decision card, "Yes, put it live"); the note about only getting one on a longer trip goes. → `v2/chase.js`, PR 475.
 - The "How it works" section goes in the app (decision card, "Yes, put it live"): ten pages, from the link at the foot of every page and from Look back. → `v2/howtext.js` and the other `v2/how*` files, `v2/make/HOW.md`, PR 415.
