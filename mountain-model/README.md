@@ -13,3 +13,6 @@ Winters 2020-21 to 2025-26 and Nov 1 to Dec 28 2026. What each file is and how t
 
 `mountain_fit.py table DIR` first joins them (20 s). The large files are in the project's files, `mountain-model/`; the small ones on `research-data`, `mountain-model/`.
 Sources: ECMWF IFS ENS and NOAA GEFS forecast data processed by dynamical.org from ECMWF Open Data and NOAA (CC BY 4.0); USDA NRCS SNOTEL; AWS Terrain Tiles; PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 29 Dec 2026.
+
+## Added Dec 30 2026 (research/PLAN.md section 105)
+- gem-sites.csv, gem-result.md: the 169 gauges and the tables of the Canadian model test. In the project's files only: gem-runs.tar.gz (Open-Meteo's hourly columns, CC BY 4.0, data from Environment and Climate Change Canada; `research/mountain_gem.py pull`, some two hours at its free limits), gem-days.npz, gem-numbers.npz.
