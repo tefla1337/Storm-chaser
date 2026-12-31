@@ -1,0 +1,141 @@
+FXUS65 KGJT 311145
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+445 AM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Temperatures will continue to gradually warm through Friday
+  with high temperatures staying well above normal through 
+  Saturday before cooling on Sunday. 
+
+- Mountain showers are possible through Friday, with the
+  majority of accumulating snowfall during this time period
+  expected over the high Uinta Mountains, where a Winter Weather
+  Advisory has been issued.
+
+- This weekend, widespread valley rain and mountain snow chances
+  increase as moisture from an atmospheric river and a deep
+  pacific trough move through the area.
+
+&&
+
+.DISCUSSION...
+Issued at 1055 PM MST Wed Dec 30 2026
+
+AR MOISTURE IMPACTS THE NORTHEAST UTAH MOUNTAINS THRU FRIDAY:
+
+The H500 hand analysis map this evening continues to show strong 
+perpendicular flow across the Cali coast underneath a 
+broad/expansive EPac trough. The strong AR in this flow is being 
+squeezed out by higher upstream terrain but obviously is making it 
+downstream in the form of thicker mid clouds. PWAT on this evening's 
+sounding eased upward slightly with the bulk of the moisture still 
+above 500mb. Integrated water vapor transport index numbers and PWAT 
+anomaly keep a persistent flow of higher AR moisture directed across 
+the Intermountain West to the N.Rockies...brushing our northeast CWA 
+through early Friday before it re-orients more N/S as the upstream 
+trough digs onto the West Coast. There will be diffuse forcing over 
+our CWA through this time with the stronger forcing staying upstream 
+closer to the jet aloft and near a slowly sinking cold front.
+The northern Utah mountain will however remain favored to pick up 
+orographically forced precipitation with a sharp cutoff in the lower 
+elevations due to warm temperatures and downslope flow on the 
+northern side of the range. Models continue to have a large spread 
+of potential QPF output for the Uintas depending on 
+deterministic/CAMS/ensembles. However staying the course here with 
+generally 4-8 above 8kft though the spine closer to 10kft could see 
+amounts over a foot with temperatures hovering in the lower 20s and 
+SLRs 12-15:1. Otherwise there could be some light orographic 
+showers/flurries elsewhere with the moisture moving through the flow 
+but with little to no accumulation or impacts expected.  
+
+WARM TEMPERATURES THROUGH SATURDAY WITH WINDS INCREASING:
+
+Southerly flow warm advective flow will keep temperatures above 
+normal ahead of the storm system and frontal boundary moving through 
+later Saturday into Sunday. Afternoon highs could trend 10 to 20 
+degrees above climatology and only cool closer to normal Sunday 
+behind the system. As the main trough axis approaches the upstream 
+coast late Friday the core of stronger winds aloft shift over much 
+of our CWA. Mid level WAA on Friday afternoon could prohibit the 
+momentum transfer needed for stronger gusts reaching the ground. 
+Overnight however the gradient tightens overnight as a strong 
+pressure couplet develops ahead of the approaching front and storm 
+system and there is a signal for strong wind gusts developing in the 
+4 Corners which will need to be watched. 
+
+Light orographic snow showers will continue Friday for the Uintas, 
+but measurable accumulations should be tapering off through the 
+morning. All of this will set the stage for a new round of winter 
+weather this weekend for the southern mountain ranges and up the 
+Divide. 
+
+ACTIVE WEATHER THIS WEEKEND:
+
+The upstream digging trough will move into the Intermountain West 
+Friday night spreading strong...AR moist southerly flow across our 
+CWA through Saturday. This system will remain fairly progressive 
+with an upstream kicker moving toward the PacNW coast. IVT values 
+are rather impressive across the southern CWA reaching above 250 but 
+overall AR strength will be limited by the quick movement of the 
+system. However strong orographics continue to highlight the 
+southern San Juans for greater than 80 percent probability of 8 
+inches of snow and 12 inches over some of the higher peaks. This 
+forecast and strong winds on the leading part of the storm would 
+likely create hazardous of not impossible travel conditions and have 
+issued a winter storm watch. The south east Utah mountains could 
+also see similar conditions though travel less impacted due to the 
+roadway elevation. Lesser but still significant accumulations over 
+the remaining Colorado High Country is also highly probable and 
+impacts to travel over the higher passes can be expected. Will wait 
+for additional winter headlines as confidence increases closer to 
+the system with snow levels still a concern for overall 
+accumulations in the mid to lower elevations as a mix of rain and 
+snow will limit initial accumulations. The southern foothills along 
+and north of 160 have a probability of 60 percent or greater for 3 
+inches of snow from Durango to Pagosa while near zero not to much 
+farther to south. Otherwise the forecast for most valleys will be a 
+few inches to a dusting. The upstream kicker system arrives by 
+Monday and brings another round of light snow to the northern and 
+central mountains with a drier and seasonable forecast into
+midweek.&&
+
+.AVIATION /06Z TAFS THROUGH 06Z THURSDAY/... 
+Issued at 1055 PM MST Wed Dec 30 2026
+
+SCT to OVC mid and high level clouds will move across the region 
+through the TAF period. KASE, KEGE, and KRIL could drop below ILS 
+breakpoints at times,  mostly before 12Z. Winds will be terrain 
+driven, and generally light. VFR conditions are expected to prevail 
+at most sites with the exception of KVEL, where there are low 
+chances of snow and MVFR conditions after 18Z.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z FRIDAY/...
+Issued at 437 AM MST Thu Dec 31 2026
+
+Expect VFR conditions at most sites with the exception of KVEL,
+where there are chances of snow and MVFR conditions after 18Z.
+Otherwise, look for light snow showers over the northern
+mountains after 00Z with light terrain driven winds across the
+region. There will be period with ceiling below ILS breakpoints
+at KASE, KEGE and KRIL through the period. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Storm Watch from late Friday night through Sunday 
+     morning for COZ019.
+UT...Winter Weather Advisory until 5 AM MST Friday for UTZ023.
+
+&&
+
+$$
+
+DISCUSSION...TGJT
+AVIATION...DB
