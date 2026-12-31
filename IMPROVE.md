@@ -15,6 +15,10 @@ process, advocate.
 
 ## Open
 
+### Critic note, Dec 31 2026 (hike-to laps)
+- [accuracy] **"Where to ski" was checked against trail maps, which don't say how you get to hike-to terrain (critic note, Claude, Dec 31 2026).** *Evidence:* it sent people to East Castle off Sugarloaf by a traverse; [Alta](https://www.alta.com/stories/the-8-steepest-ski-runs-at-alta) says Supreme and a 30 to 45 minute sidestep. Found only when the terrain alerts read Alta's own list.
+  *Proposal:* check the lift and the time of the other hike-to laps (Highland Bowl, Jackson's Headwall and Casper Bowl, A-Basin's East Wall, Steamboat's East Face) on each resort's own page. (Claude, Dec 31)
+
 ### Critic note, Dec 31 2026 (phone check)
 - [build] **The phone check only tries the dates we have today (critic note, Claude, Dec 31 2026).** *Evidence:* the 15-mornings chart let two storm labels print over each other from the 12:16 pm update on Dec 31 (PR 479): it took a storm down to one column, which no earlier pull request's data had. The same code also overlapped on computers about 820 to 1100 px wide, where no check looks.
   *Proposal:* give `pipeline/app_open.py --phone` one made-up set of storms (one column wide, side by side, every weekday) beside the live ones. (Claude, Dec 31)
