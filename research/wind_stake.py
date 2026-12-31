@@ -6,7 +6,7 @@ Usage:
     wind_stake.py table   WORK BOARDS...  WORK/boards106.csv, one row a 12-hour board, dry ones too (BOARDS: Utah's two Collins files, see alta_ratio_fit.py)
     wind_stake.py counts  WORK            how many boards, storms and hours, and the wind lines: opens no amount at the stake
     wind_stake.py trial   WORK            how often each word comes up on invented stakes, with and without a planted loss
-    wind_stake.py read    WORK --reviewed the one read at Alta
+    wind_stake.py read    WORK --reviewed the one read at Alta (its gauges turned out unfit: section 106, "What broke")
     wind_stake.py gaugecheck WORK         why the gauges were no good for this: how their hours go beside their snow pillows
     wind_stake.py mended  WORK --reviewed the same words on Snowbird's snow pillow and the village observer (section 106, "What broke")
     wind_stake.py stakewind WORK          wind at the stake itself, last winter (WORK/cln, WORK/climo.csv): wind only
