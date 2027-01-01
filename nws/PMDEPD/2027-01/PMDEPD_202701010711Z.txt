@@ -1,0 +1,116 @@
+FXUS02 KWBC 010711
+PMDEPD
+
+Extended Forecast Discussion
+NWS Weather Prediction Center College Park MD
+211 AM EST Fri Jan 1 2027
+
+Valid 12Z Mon Jan 04 2027 - 12Z Fri Jan 08 2027
+
+
+...A very wet pattern continues for the Pacific Northwest/northern
+California through next week...
+
+
+...Overview...
+
+Rounds of troughing in the northeast Pacific will allow for
+additional atmospheric rivers to come into the West Coast next
+week, with a primary focus across the Pacific Northwest and
+northern California. Heavy rain and flooding are expected while 
+some mountain snow is likely as well. Farther east, a mean upper 
+trough will move from the central to eastern U.S. as the week 
+progresses, carrying some rain and northern tier snow ahead of it.
+
+
+...Guidance/Predictability Assessment...
+
+Model guidance shows good agreement in a weak shortwave moving 
+through British Columbia Monday, then a larger upper low taking 
+hold in the northeast Pacific for the rest of the week, sending a 
+few waves of troughing that cause ARs to take aim at the West 
+Coast. Models are pretty agreeable in the timing/placement of these
+features through midweek, though the 00Z GFS QPF is somewhat north
+of consensus Monday. By Thursday-Friday there is more uncertainty 
+as the southern side of the troughing pushes into the Intermountain
+West. For the 00Z model cycle, the EC, AIFS, and AIGFS are a bit 
+faster and deeper/farther south than the GFS and especially the 
+very shallow CMC. 
+
+Farther east, an initial upper trough and surface low will rotate 
+northward from the north-central U.S. Monday, while another 
+shortwave follows close behind. These features show spread even by 
+Tuesday in their potential to interact or combine, while southern 
+stream energy could also get involved. This complex pattern leads 
+to uncertainties with the timing and depth of a trough that 
+generally looks to shift from the central to eastern U.S. next week
+per the ensemble means, and these details will need additional 
+time to come to a consensus.
+
+The WPC forecast used a multi-model blend of the EC/GFS/CMC and 
+AIFS early in the period, and included/increased the proportion of 
+ensemble means as the period progressed to mitigate the individual 
+model differences.
+
+
+...Weather/Hazards Highlights...
+
+Rounds of heavy precipitation are likely for the West Coast next 
+week as the pattern supports additional plumes of moisture 
+(atmospheric rivers). The highest moisture stays north of southern 
+California for the most part. But the Pacific Northwest to northern
+California can expect heavy precipitation particularly Monday 
+night into Tuesday and Wednesday, with lowering amounts on 
+Thursday. Heavy rain is likely for coastal areas and into the 
+foothills of the Sierra Nevada, with flooding a notable concern 
+especially given the recent wet pattern. While snow levels will be 
+higher than the ongoing AR event, heavy snow is possible in the
+higher elevations of the Cascades and Sierra Nevada. The northern 
+Rockies could see some moderate to heavy snow as well, and 
+precipitation in general is forecast to spread into more of the 
+Intermountain West Thursday-Friday as the upper trough moves 
+through. 
+
+A low pressure system is forecast to move north out of the north-
+central U.S. on Monday, with some lingering rain/snow across the 
+region. Rain is possible farther south along its associated cold 
+front, moving through the Ohio/Tennessee Valleys and Southeast 
+Monday-Tuesday and across the East Wednesday-Thursday. Rain amounts
+should be pretty modest, and some snow could mix in for the 
+northern tier.
+
+Temperatures will be unseasonably warm for the central U.S. next 
+week. The greatest anomalies are forecast for the north-central 
+U.S., where temperatures will be 20-30 degrees above normal. 
+Several days could set record warm minimum and maximum temperatures
+as highs reach the 40s and 50s. Farther south, 70s are likely in 
+Texas and Louisiana. The East can expect near normal temperatures 
+early week, warming a bit as the week progresses. The West should 
+be more mixed, but overall near average for highs and potentially 
+above average for lows. 
+
+
+Tate
+
+
+Additional 3-7 Day Hazard information can be found on the WPC 
+medium range hazards outlook chart at: 
+https://www.wpc.ncep.noaa.gov/threats/threats.php
+
+WPC medium range 500mb heights, surface systems, weather grids, 
+quantitative precipitation forecast, excessive rainfall outlook, 
+winter weather outlook probabilities, heat indices and Key Messages
+are at:
+
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst500_wbg.gif 
+https://www.wpc.ncep.noaa.gov/medr/5dayfcst_wbg_conus.gif 
+https://www.wpc.ncep.noaa.gov/5km_grids/5km_gridsbody.html 
+https://www.wpc.ncep.noaa.gov/qpf/day4-7.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ero 
+https://www.wpc.ncep.noaa.gov/wwd/pwpf_d47/pwpf_medr.php?day=4 
+https://www.wpc.ncep.noaa.gov/heat_index.shtml 
+https://www.wpc.ncep.noaa.gov/#page=ovw
+
+
+
+$$
