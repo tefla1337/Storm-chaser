@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T09:03:40.461199-07:00",
-  "Snowbird": "2027-01-01T09:03:40.461199-07:00"
+  "Alta": "2027-01-01T09:18:44.949624-07:00",
+  "Snowbird": "2027-01-01T09:18:44.949624-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -32,7 +32,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-04-20T16:43:28-06:00",
    "was_open": false
@@ -112,7 +112,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-29T15:00:53-07:00",
    "was_open": false
@@ -126,7 +126,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "scheduled",
    "since": "2026-12-31T17:15:07-07:00",
    "was_open": false
@@ -146,28 +146,22 @@
    "was_open": false
   },
   "Gad 2": {
-   "at": "08:58",
+   "at": "09:16",
    "close": "16:00",
-   "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T09:16:11-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
-   "since": "2026-12-31T15:59:36-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Gadzoom": {
-   "at": "08:58",
+   "at": "09:16",
    "close": "16:00",
-   "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T09:16:11-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
-   "since": "2026-12-31T15:59:36-07:00",
-   "was_open": false
+   "s": "open"
   },
   "High Traverse": {
    "at": "17:15",
@@ -198,16 +192,13 @@
    "was_open": false
   },
   "Little Cloud": {
-   "at": "08:58",
+   "at": "09:16",
    "close": "15:45",
-   "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T09:16:11-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
-   "since": "2026-12-31T15:43:16-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Mineral Basin": {
    "at": "08:58",
@@ -268,7 +259,7 @@
    "lifts": [
     "Little Cloud"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-30T08:47:10-07:00",
    "was_open": false
@@ -296,22 +287,19 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T15:31:20-07:00",
    "was_open": false
   },
   "Sugarloaf lift": {
-   "at": "16:00",
+   "at": "09:18",
    "close": "16:00",
-   "doubt": false,
-   "iso": "2026-12-31T16:00:26-07:00",
+   "iso": "2027-01-01T09:18:22-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
-   "since": "2026-12-31T16:00:26-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Supreme Bowl": {
    "at": "17:15",
@@ -348,22 +336,19 @@
    "lifts": [
     "Gad 2"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T08:29:06-07:00",
    "was_open": false
   },
   "Tram": {
-   "at": "08:58",
+   "at": "09:16",
    "close": "15:45",
-   "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T09:16:11-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
-   "since": "2026-12-31T15:43:16-07:00",
-   "was_open": false
+   "s": "open"
   },
   "West Baldy": {
    "at": "08:55",
@@ -373,7 +358,7 @@
    "lifts": [
     "Aerial Tram"
    ],
-   "reach": false,
+   "reach": true,
    "s": "open"
   },
   "Wildcat lift": {
@@ -417,6 +402,10 @@
    ],
    [
     "2027-01-01T08:00:00-07:00",
+    181.0
+   ],
+   [
+    "2027-01-01T09:00:00-07:00",
     181.0
    ]
   ],
