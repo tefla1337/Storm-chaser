@@ -107,7 +107,10 @@ def read_alta(text):
         return "open" if v else "closed"
 
     def stamp(x):
-        return alta_time(x["updated_at"]) if x.get("updated_at") else None
+        try:
+            return alta_time(x["updated_at"])
+        except (KeyError, TypeError, ValueError):       # an odd stamp costs the stamp, not the list
+            return None
     for x in ls["lifts"]:
         out["lift:" + x["name"]] = item(flag(x["open"]), stamp(x), clock(x.get("closing_at")))
         for r in x["runs"]:
@@ -123,7 +126,7 @@ def read_alta(text):
         snow = [[alta_time(c["dated_at"]).isoformat(), float(c["year_to_date"])]]
     except (KeyError, TypeError, ValueError):
         snow = []           # a weather block without a season total costs the snow line, never the terrain list
-    return out, alta_time(c["updated_at"]), snow
+    return out, stamp(c), snow
 
 
 BIRD_WORD = {"on_hold": "hold", "hold": "hold", "expected": "waiting"}
@@ -236,27 +239,47 @@ def how_to(w, r, seen):
     return ""
 
 
-def inches(snow, since):
-    """Snow the resort reported after `since`, by its season total; None without a total from then or before."""
-    old = [n for t, n in snow if dt.datetime.fromisoformat(t) <= since]
-    return max(0, round(snow[-1][1] - old[-1])) if old else None
+def when(iso):
+    return dt.datetime.fromisoformat(iso)
 
 
-def why(cfg, w, old, snow, now):
-    """'Closed since Tue 4 pm, 22" since, untouched. Start with ...' for terrain that just opened; '' for a plain lift or gate."""
+def inches(snow, since, now):
+    """Snow the resort reported after `since`, by its season total. None unless a total tells what had fallen by then: one from the 3 hours before,
+    or the same one on both sides, or (a little low) one from the 3 hours after. None too when no report has come since, or in 12 hours."""
+    h3, snow = dt.timedelta(hours=3), [(when(t), n) for t, n in snow]
+    before, after = [x for x in snow if x[0] <= since], [x for x in snow if x[0] > since]
+    if not after or now - after[-1][0] > dt.timedelta(hours=12):
+        return None
+    if before and (since - before[-1][0] <= h3 or before[-1][1] == after[0][1]):
+        base = before[-1][1]
+    elif after[0][0] - since <= h3 and len(after) > 1:
+        base = after[0][1]
+    else:
+        return None
+    return max(0, round(after[-1][1] - base))
+
+
+def why(cfg, w, old, r, seen, snow, hole, now):
+    """'Closed since Tue 4 pm, 22" since, untouched. Start with ...' for terrain that just opened; no such line for a plain lift or gate, or after
+    a word we don't know. hole: we weren't looking just before this."""
     out = []
-    if (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since"):
-        since = dt.datetime.fromisoformat(old["since"])
-        hours = (now - since).total_seconds() / 3600
-        n = inches(snow, since)
+    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("doubt"):
+        since = when(old["since"])
+        hours, days = (now - since).total_seconds() / 3600, (now.date() - since.date()).days
+        n = inches(snow, since, now)
         if hours < 3:
-            out.append(f"Back after {max(1, round(hours * 60))} minutes.")
-        elif hours > 24 * 14:
+            m = max(2, round(hours * 60))
+            out += [f"Back after {m} minutes."] if old.get("was_open") else []
+        elif days > 14:
             out.append("First time open in over two weeks.")
         else:
-            day = f"{since:%a} {since:%-I:%M %p}".replace(":00", "").replace("AM", "am").replace("PM", "pm")
-            text = f"Closed since {day}" + ("" if n is None else f', {n}" since' if n else ", no new snow since")
-            out.append(text + (", untouched." if n is not None and n >= UNTOUCHED_IN and hours >= UNTOUCHED_H else "."))
+            day = f"{since:%b %-d}" if days > 5 else f"{since:%a} {since:%-I:%M %p}".replace(":00", "").replace("AM", "am").replace("PM", "pm")
+            # Another way in (Baldy lift for Mineral Basin) must have been shut as long. `seen` still holds its last look: it comes later in the list.
+            other = seen.get(w.get("also_by"), {})
+            shared = other and (other["s"] == "open" or not other.get("since") or when(other["since"]) - since > dt.timedelta(minutes=30))
+            late = hole or not r["iso"] or now - when(r["iso"]) > dt.timedelta(minutes=15)          # it opened a while ago
+            new = n is not None and n >= UNTOUCHED_IN and hours >= UNTOUCHED_H and not shared and not late
+            out.append(f"Closed since {day}" + ("" if n is None else f', {n}" since' if n else ", no new snow since") + (", untouched." if new else "."))
     s = cfg.get("starts", {}).get(w["name"], {})
     out.append(s.get(f"{now:%Y-%m-%d}", s.get("any", "")))
     return " ".join(x for x in out if x)
@@ -335,10 +358,12 @@ def step(cfg, state, got, now):
                 out.append({"title": f"{name} is gone from {w['resort']}'s list", "message": "I can't watch it until that's fixed.", "priority": 2, "tags": ["warning"]})
             continue
         old = seen.get(name)
-        if r["s"] in ("closed", "hold", "waiting"):
+        if r["s"] != "open":
             last = gaps[w["resort"]]
-            unbroken = old and old.get("since") and not (last and r["iso"] and dt.datetime.fromisoformat(r["iso"]) > last)
+            unbroken = old and old.get("since") and not (last and r["iso"] and when(r["iso"]) > last)
             r["since"] = old["since"] if unbroken else r["iso"]
+            r["was_open"] = bool(old and (old["s"] == "open" or unbroken and old.get("was_open")))       # did we see it open before this?
+            r["doubt"] = r["s"] not in WORD or bool(old and unbroken and old.get("doubt"))                # a word that may mean partly open
         if old and old["s"] == r["s"]:
             state["maybe"].pop(name, None)
             seen[name] = r
@@ -356,7 +381,7 @@ def step(cfg, state, got, now):
         if quiet and (now.time() < EARLY or r["s"] in ("closed", "hold", "waiting") or (r["kind"] == "lift" and old["s"] != "hold")):
             continue
         if r["s"] == "open" or r["s"] not in WORD:
-            opened.append((w, r, why(cfg, w, old, state["snow"].get(w["resort"], []), now)))
+            opened.append((w, r, why(cfg, w, old, r, seen, state["snow"].get(w["resort"], []), gaps[w["resort"]], now)))
         elif old["s"] == "open":
             shut.append((w, r, ""))
         elif r["s"] == "closed" and w.get("star") and r["kind"] == "lift":          # held, and now off for the day

@@ -155,7 +155,7 @@ for m in range(26, 60, 5):
 one = ballroom(q2, 186.0, at(10))
 ok("closed since the resort's stamp, snow since by the season totals, where to start", one == "Closed since Tue 4 pm, 22\" since, untouched. Start with A.", one)
 q3 = copy.deepcopy(q2)
-q3["snow"]["Alta"] = q3["snow"]["Alta"][1:]
+q3["snow"]["Alta"] = q3["snow"]["Alta"][-1:]
 one = ballroom(q3, 186.0, at(10), {**w, "starts": {}})
 ok("no total that old: no inches, not called untouched", one == "Closed since Tue 4 pm.", one)
 g = snowy(186.0, at(6))
@@ -180,6 +180,57 @@ for m in (20, 22):
     T.step(w, q7, g, at(10, m))
 one = ballroom(q7, 186.0, at(11, 8))
 ok("shut for a while: how long, no inches", one == "Back after 50 minutes. Start with A.", one)
+one = ballroom(q2, 186.0, at(12))
+ok("opened while we weren't looking: not called untouched", one.startswith("Closed since Tue 4 pm, 22\" since. "), one)
+
+
+def catherine(state, total, t, word="open"):
+    g = snowy(total, t.replace(minute=0), Alta={"area:Catherine's Area": word})
+    g["Alta"]["items"]["area:Catherine's Area"]["iso"] = t.isoformat()
+    return T.step({**w, "starts": {}}, state, g, t)[0]
+
+
+j = T.new_state()
+g = plus()
+g["Alta"]["snow"] = []
+T.step(w, j, g, at(9, 30, day=1))
+g = copy.deepcopy(j)
+one = catherine(g, 181.0, at(9, 40, day=1))
+ok("only the snow since it closed at 3 pm, not the storm before", 'Closed since Thu 3 pm, 8" since, untouched.' in one[0]["message"], one)
+g = copy.deepcopy(j)
+g["snow"]["Alta"] = [["2026-12-31T14:00:00-07:00", 171.0]]
+last = plus(Alta={"area:Catherine's Area": "open"})
+last["Alta"]["items"]["area:Catherine's Area"]["iso"] = at(9, 40, day=1).isoformat()
+one = T.step({**w, "starts": {}}, g, last, at(9, 40, day=1))[0]
+ok("no report since it closed: no word on snow", one[0]["message"].startswith("Closed since Thu 3 pm.\n"), one)
+g = copy.deepcopy(j)
+one = catherine(g, 181.0, at(9, 40, day=1), "limited")
+two = catherine(g, 181.0, at(9, 45, day=1))
+ok("an unknown word, and the opening after it, claim nothing", "losed since" not in one[0]["message"] + two[0]["message"], (one, two))
+g = plus()
+g["Alta"]["items"]["area:Ballroom"]["iso"] = at(9, 5).isoformat()
+q8 = T.new_state()
+T.step({**w, "starts": {}}, q8, g, at(9, 21))
+one = ballroom(q8, 186.0, at(9, 26), {**w, "starts": {}})
+ok("a stamp from this morning on something we never saw open: no 'back after'", one.startswith("Ballroom (Alta): open"), one)
+q9 = copy.deepcopy(q2)
+q9["looked"]["Alta"] = at(16, 29, day=4).isoformat()
+one = ballroom(q9, 199.0, at(8, 45, day=5))
+ok("a week later it gives the date", one.startswith("Closed since Dec 29,"), one)
+
+
+def mineral_buzz(**first):
+    s = T.new_state()
+    for k in range(2):
+        g = plus(Snowbird=first)
+        g["Snowbird"]["snow"] = [["2026-12-31T15:55:00-07:00", 170.0], [at(5, 30, day=1).isoformat(), 178.0]]
+        T.step(w, s, g, at(9, 21 + 5 * k, day=1))
+    g = plus(Snowbird=mineral)
+    g["Snowbird"]["items"]["lift:Mineral Basin"]["iso"] = at(9, 30, day=1).isoformat()
+    return T.step(w, s, g, at(9, 31, day=1))[0][0]["message"]
+
+
+ok("Mineral Basin untouched only if Baldy lift was shut too", 'since, untouched.' in mineral_buzz() and "untouched" not in mineral_buzz(**{"lift:Baldy": "open"}), (mineral_buzz(), mineral_buzz(**{"lift:Baldy": "open"})))
 ok("months: no date", [x for x in T.step({**w, "starts": {}}, copy.deepcopy(q2), plus(Alta={"area:East Castle": "open"}), at(10))[0]][0]["message"].startswith("First time open in over two weeks."))
 ok("the starts name things we watch", set(CFG["starts"]) <= {x["name"] for x in CFG["watch"]} and all(len(t) <= 100 for v in CFG["starts"].values() for t in v.values()))
 g = plus(Snowbird={"lift:Mineral Basin": "open", "lift:Gad 2": "open"})

@@ -1,5 +1,5 @@
 {
-  "about": "What terrain_watch.py watches, and on which days. Dates are the first and last ski day, mountain time. `star` buzzes loudest. `strands` buzzes loudest when it stops, and says why. `terrain`: a lift that is the only way to its area, so its opening tells how long that was closed. `way` is how to get there, when the resort's own lift names don't say it. `any` lists where the resort prints it: open in one place is open.",
+  "about": "What terrain_watch.py watches, and on which days. Dates are the first and last ski day, mountain time. `star` buzzes loudest. `strands` buzzes loudest when it stops, and says why. `terrain`: a lift that is the only way to its area, so its opening tells how long that was closed (`also_by`: the other lift that serves it, further down this list). `way` is how to get there, when the resort's own lift names don't say it. `any` lists where the resort prints it: open in one place is open.",
   "channel": "terrain-d6724b484aa28cfc",
   "channel_note": "Public on purpose for now (Aybars, Dec 31 2026): strangers could read or send to it. The secret NTFY_TOPIC wins once it is set; use a new name for it, and he joins that one first.",
   "first_day": "2027-01-01",
@@ -24,7 +24,7 @@
     {"name": "Supreme Bowl", "resort": "Alta", "any": ["area:Supreme Bowl"]},
     {"name": "Rock N' Roll", "resort": "Alta", "any": ["area:Rock N' Roll", "run:Rock N' Roll"]},
     {"name": "Keyhole gate", "resort": "Alta", "any": ["gate:Keyhole"]},
-    {"name": "Mineral Basin", "resort": "Snowbird", "any": ["lift:Mineral Basin"], "star": true, "terrain": true},
+    {"name": "Mineral Basin", "resort": "Snowbird", "any": ["lift:Mineral Basin"], "star": true, "terrain": true, "also_by": "Baldy lift"},
     {"name": "Baldy lift", "resort": "Snowbird", "any": ["lift:Baldy"], "star": true, "strands": "Baldy lift is the way back to Alta from Mineral Basin."},
     {"name": "Tram", "resort": "Snowbird", "any": ["lift:Aerial Tram"], "star": true},
     {"name": "Little Cloud", "resort": "Snowbird", "any": ["lift:Little Cloud"]},
