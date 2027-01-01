@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T14:38:10.750646-07:00",
-  "Snowbird": "2027-01-01T14:38:10.750646-07:00"
+  "Alta": "2027-01-01T15:04:30.722893-07:00",
+  "Snowbird": "2027-01-01T15:04:30.722893-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -78,15 +78,18 @@
    "was_open": false
   },
   "Catherine's Area": {
-   "at": "10:34",
+   "at": "15:00",
    "close": "",
-   "iso": "2027-01-01T10:34:42-07:00",
+   "iso": "2027-01-01T15:00:20-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T15:00:20-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Collins lift": {
    "at": "09:21",
@@ -284,15 +287,18 @@
    "s": "open"
   },
   "Supreme Bowl": {
-   "at": "10:34",
+   "at": "15:00",
    "close": "",
-   "iso": "2027-01-01T10:34:42-07:00",
+   "iso": "2027-01-01T15:00:20-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T15:00:20-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Supreme lift": {
    "at": "09:37",
