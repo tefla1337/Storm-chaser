@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T13:07:52.302125-07:00",
-  "Snowbird": "2027-01-01T13:07:52.302125-07:00"
+  "Alta": "2027-01-01T13:32:57.443532-07:00",
+  "Snowbird": "2027-01-01T13:32:57.443532-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -112,18 +112,15 @@
    "was_open": false
   },
   "East Baldy Traverse": {
-   "at": "13:02",
+   "at": "13:31",
    "close": "",
-   "iso": "2027-01-01T13:02:32-07:00",
+   "iso": "2027-01-01T13:31:33-07:00",
    "kind": "area",
    "lifts": [
     "Sugarloaf"
    ],
    "reach": true,
-   "s": "closed",
-   "since": "2027-01-01T13:02:32-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "East Castle": {
    "at": "12:00",
