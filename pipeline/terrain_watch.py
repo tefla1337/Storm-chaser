@@ -388,7 +388,11 @@ def step(cfg, state, got, now):
         elif old["s"] == "open":
             shut.append((w, r, ""))
         elif r["s"] == "scheduled" and old["s"] == "closed":          # a head start: patrol means to open it today
-            soon.append((w, r, ""))
+            if "soon " + name not in state["told"]:
+                state["told"].append("soon " + name)
+                soon.append((w, r, ""))
+        elif r["s"] == "closed" and "soon " + name in state["told"]:          # that plan is off
+            shut.append((w, r, ""))
         elif r["s"] == "closed" and w.get("star") and r["kind"] == "lift":          # held, and now off for the day
             shut.append((w, r, ""))
 
@@ -398,7 +402,7 @@ def step(cfg, state, got, now):
         group.sort(key=lambda x: not x[0].get("star"))
         star, names = any(w.get("star") for w, *_ in group), [w["name"] for w, *_ in group]
         lead = group[0]
-        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r, _ in group}) == 1 else verb.upper()
+        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r, _ in group}) == 1 and not (group is shut and lead[1]["s"] == "scheduled") else verb.upper()
         lines, ways, first = [], [], []        # first: what a lock screen shows, the reason to go
         for w, r, reason in group:
             if reason and len(first) < 2:
