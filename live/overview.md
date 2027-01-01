@@ -72,3 +72,6 @@ All three went up for the same days since yesterday, the American by the most at
 For the weekend go by my number, 18" by Sunday at Alta. The chart's European sits above it and Utah's own charts sit below it.
 
 The stretch to watch at Alta is January 10 to 14. About 40% of the members have a foot and a half or more in some three days of it, twice the usual rate and still the less likely outcome. The single European run has its snow on January 10 and 11 and then goes nearly dry, when many of its members are just getting going. No one day stands out, so I wouldn't pick one yet.
+
+## Latest look (2027-01-01, 4:28 pm)
+Utah's midday charts have 14 to 15" at Alta for the weekend, near their last run and under my 18". Salt Lake's forecasters still see 20" as possible up there. Nothing moved.
