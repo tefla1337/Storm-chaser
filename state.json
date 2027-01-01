@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T15:35:53.093842-07:00",
-  "Snowbird": "2027-01-01T15:35:53.093842-07:00"
+  "Alta": "2027-01-01T15:40:54.674718-07:00",
+  "Snowbird": "2027-01-01T15:40:54.674718-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -38,13 +38,13 @@
    "was_open": false
   },
   "Baldy lift": {
-   "at": "11:03",
+   "at": "15:39",
    "close": "15:30",
-   "iso": "2027-01-01T11:03:12-07:00",
+   "iso": "2027-01-01T15:39:29-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
+   "s": "waiting",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
@@ -192,25 +192,25 @@
    "s": "open"
   },
   "Mineral Basin": {
-   "at": "11:03",
+   "at": "15:39",
    "close": "15:30",
-   "iso": "2027-01-01T11:03:12-07:00",
+   "iso": "2027-01-01T15:39:29-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
+   "s": "waiting",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
   },
   "Peruvian Tunnel": {
-   "at": "11:03",
+   "at": "15:39",
    "close": "15:30",
-   "iso": "2027-01-01T11:03:12-07:00",
+   "iso": "2027-01-01T15:39:29-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
+   "s": "waiting",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
