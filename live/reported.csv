@@ -312,3 +312,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2026-12-31,jacksonhole-raymer,12.0,reported,70,,5:00am,2026-12-31,"BTAC 5AM-5AM sheet Raymer 9360 (12.0 on 1.1 water, density 9.2); For December 31, 2026",report,1.1,
 2026-12-31,steamboat-summit,0,reported,32.5,,5:00am,2026-12-31,Steamboat Daily Message 5am Dec 31 (no new-snow line; summit base 32.5; no since-close wording),report,,
 2026-12-31,steamboat-mid,0,reported,19.5,,5:00am,2026-12-31,Steamboat Daily Message 5am Dec 31 (no new-snow line; mid base 19.5; no since-close wording),report,,
+2027-01-01,alta,16,reported,71,63,9:00am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,snowbird,14,reported,75,98,5:25am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,jacksonhole,11,reported,74,86,6:00am,2027-01-01,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (Updated 1/1/27 6:00 AM) OVERNIGHT Summit 6,report,,6
+2027-01-01,grandtarghee,11,reported,60,92,7:30am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,steamboat,0,reported,19,64,5:53am,2027-01-01,OpenSnow snow-report (mid-mountain),report,,
+2027-01-01,winterpark,0,reported,23,51,5:11am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,arapahoebasin,0,reported,23,12,5:39am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,snowmass,0,reported,30,72,7:35am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,aspenhighlands,0,reported,37,86,9:15am,2027-01-01,OpenSnow snow-report,report,,
+2027-01-01,jacksonhole-rendezvous-bowl,11.0,reported,71,,5:00am,2027-01-01,"BTAC 5AM-5AM sheet RBowl 9580 (11.0 on 1.1 water, density 10); For January 1, 2027",report,1.1,
+2027-01-01,jacksonhole-raymer,9.0,reported,74,,5:00am,2027-01-01,"BTAC 5AM-5AM sheet Raymer 9360 (9.0 on 0.9 water, density 10); For January 1, 2027",report,0.9,
+2027-01-01,steamboat-summit,0,reported,32.5,,5:00am,2027-01-01,Steamboat Daily Message 5am Jan 1 (no new-snow line; summit base 32.5; no since-close wording),report,,
+2027-01-01,steamboat-mid,0,reported,19,,5:00am,2027-01-01,Steamboat Daily Message 5am Jan 1 (no new-snow line; mid base 19; no since-close wording),report,,
+2027-01-01,copper,0,reported,25,77,5:00am,2027-01-01,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 0 and 24 Hour 0 dated Jan 1 5:00 am),report,,0

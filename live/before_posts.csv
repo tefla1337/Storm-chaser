@@ -22,3 +22,20 @@ day,time,step,site,snow_from,snow_to,inches,post,brought,why,writer
 2026-12-31,2026-12-31T16:49Z,new,SMASS,2027-01-01,2027-01-01,0,,not posts,"what is left of the falling storm: a dry 0 from rest_of_storm.py, due at any morning update",opus-5.6/morning
 2026-12-31,2026-12-31T16:49Z,new,STORM,2027-01-01,2027-01-01,0,,not posts,"what is left of the falling storm: a dry 0 from rest_of_storm.py, due at any morning update",opus-5.6/morning
 2026-12-31,2026-12-31T16:49Z,closed,,,,11,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,CABTP,2027-01-02,2027-01-04,3,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,CLN,2027-01-02,2027-01-03,20,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,CLN,2027-01-04,2027-01-05,6,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,CLN,2027-01-07,2027-01-08,7,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,CO070,2027-01-02,2027-01-04,3,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,JHRV,2027-01-02,2027-01-03,7,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,JHRV,2027-01-04,2027-01-05,5,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,JHRV,2027-01-06,2027-01-08,16,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,SCEC2,2027-01-02,2027-01-04,3,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,SMASS,2027-01-02,2027-01-04,6,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,SMASS,2027-01-07,2027-01-08,2,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,STORM,2027-01-02,2027-01-04,10,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,lock,STORM,2027-01-07,2027-01-08,4,,,,opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,reason,Utah,,,,,,"New Year's came in at the 16 due; NBM slipped to 18 but the office holds 20, tomorrow's start is 19.9 over both mornings, and the HRRR has about 13 by Saturday 4 pm: 20 stays",opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,reason,Wyoming,,,,,,"Weekend: NBM 5.3, Riverton's grid 2 and a start near 6.7, so 7 not 8; next week NBM 20 and the grid 13 both came up 3 to 4, Utah's charts 14 and 19, so 16 not 14",opus-5.6/morning
+2027-01-01,2027-01-01T16:44Z,reason,Colorado,,,,,,"Steamboat NBM 15, office 9, charts 10 and 8, avalanche center's model up to 10: 10 stays; I-70 near 3 to 5 in every run; Snowmass 5 to 9 in all, 6 stays",opus-5.6/morning
+2027-01-01,2027-01-01T16:49Z,closed,,,,13,,,,opus-5.6/morning
