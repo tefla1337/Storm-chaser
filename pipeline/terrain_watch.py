@@ -266,7 +266,7 @@ def why(cfg, w, old, r, seen, snow, hole, now):
     """'Closed since Tue 4 pm, 22" since, untouched. Start with ...' for terrain that just opened; no such line for a plain lift or gate, or after
     a word we don't know. hole: we weren't looking just before this."""
     out = []
-    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("doubt"):
+    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("unsure"):
         since = when(old["since"])
         hours, days = (now - since).total_seconds() / 3600, (now.date() - since.date()).days
         n = inches(snow, since, now)
@@ -366,7 +366,7 @@ def step(cfg, state, got, now):
             unbroken = old and old.get("since") and not (last and r["iso"] and when(r["iso"]) > last)
             r["since"] = old["since"] if unbroken else r["iso"]
             r["was_open"] = bool(old and (old["s"] == "open" or unbroken and old.get("was_open")))       # did we see it open before this?
-            r["doubt"] = r["s"] not in WORD or bool(unbroken and old.get("doubt") and old["s"] != "scheduled")                # a word that may mean partly open
+            r["unsure"] = r["s"] not in WORD or bool(unbroken and old.get("unsure"))                # a word that may mean partly open
         if old and old["s"] == r["s"]:
             state["maybe"].pop(name, None)
             seen[name] = r

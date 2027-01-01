@@ -106,9 +106,9 @@ plan = {"area:Catherine's Area": "scheduled", "area:Backside": "closed"}
 a = [m for h, mi in ((7, 3), (8, 40), (9, 21)) for m in T.step(CFG, e, plus(Alta=plan), at(h, mi))[0]]
 ok("the rundown lists what is scheduled", len(a) == 1 and "Scheduled to open: Catherine's Area." in a[0]["message"], a)
 old = copy.deepcopy(e)
-old["seen"]["Catherine's Area"]["doubt"] = True          # as the first version saved it
+old["seen"]["Catherine's Area"].update(s="scheduled", doubt=True)          # as the first version saved it
 T.step(CFG, old, plus(Alta=plan), at(9, 26))
-ok("scheduled is no longer a word in doubt", not old["seen"]["Catherine's Area"]["doubt"])
+ok("scheduled is no longer a word in doubt", not old["seen"]["Catherine's Area"]["unsure"])
 a, _ = T.step(CFG, e, plus(Alta={**plan, "area:Catherine's Area": "open"}), at(9, 31))
 ok("scheduled to open says since when it was closed", a[0]["title"] == "OPEN: Catherine's Area" and a[0]["message"].startswith("Closed since"), a)
 
