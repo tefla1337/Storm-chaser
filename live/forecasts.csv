@@ -22,7 +22,7 @@
 # method version that made the row (m1 m2 ...); writer = model/run (e.g. fable-5.2/scan). Both are the last
 # two fields: a row with no plot water still writes its three empty pw fields first (...,2026-12-23,,,,m1,fable-5.2/scan).
 # Rows before Dec 17 2026 have neither and score as "before versioning"; a blank label later prints "unlabelled".
-# three_way.py --write last ran 2027-01-01 09:44 MT: logged 0 rows: no resort has 3"+ in a model, or this run is logged already.
+# three_way.py --write last ran 2027-01-01 13:18 MT: logged 3 rows: CLN nbm-alone 2.68, JHRV three-way 2.12, JHRV nbm-alone 1.81.
 issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_lo,snow_hi,snow_from,snow_to,pw_ml,pw_lo,pw_hi,method,writer
 2026-12-13,CLN,2026-12-14,2026-12-16,0.30,0.12,0.55,4,medium,system,Mon AM tail + Tue night wave
 2026-12-13,JHRV,2026-12-14,2026-12-15,0.45,0.20,0.80,9,medium,system,Sun night tail + Tue front
@@ -496,3 +496,7 @@ issued,site,start,end,water_ml,water_lo,water_hi,snow_ml,conf,source,note,snow_l
 2027-01-01,SMASS,2027-01-02,2027-01-06,,,,11.5,,opensnow-model,half-days read 09:42 MT: 0 0 2-4 4-8 1-2 0-1 0-1 0 0 0,,,2027-01-02,2027-01-06,,,,,
 2027-01-01,JHRV,2027-01-02,2027-01-02,0.35,0.1,1,7,low,system,Jan 2-3 edge D-1; down from 8: NBM 15z 1.5+3.8=5.3in (7.5 at 10z); NWS RIW grid 08:47 2.1in (4.0) at a cell 2400 ft low; start 2.9 (06z) + 3.8 = 6.7; Utah ens 00z ENS 7.8 GEFS 5.5; range by judgment,2,15,2027-01-02,2027-01-03,0.56,0.17,1.25,m28,opus-5.6/morning
 2027-01-01,JHRV,2027-01-05,2027-01-07,1.35,0.45,2.6,16,low,system,Jan 6-8 spell D-5; up from 14: NBM 15z 5.2+6.3+8.3=19.8in (16.6 at 10z); NWS RIW grid 08:47 13.1in (8.9) at a cell 2400 ft low; Utah ens 00z ENS 14.4 GEFS 19.4; an inch under the ensembles' middle of 17 since mild Jackson storms tend to fall short; range from band_score 7-29,7,29,2027-01-06,2027-01-08,1.6,0.55,3,m28,opus-5.6/morning
+2027-01-01,CLN,2027-01-02,2027-01-02,,,,2.68,,nbm-alone,run=2027010106 top=2.68 N=2.68 H=0.06 U=missing read=2027-01-01T13:18MT W=1.10 after=15.65,,,2027-01-02,2027-01-02,,,,,
+2027-01-01,JHRV,2027-01-02,2027-01-02,,,,2.12,,three-way,run=2027010112 top=2.53 N=1.81 H=2.00 U=2.53 read=2027-01-01T13:18MT,,,2027-01-02,2027-01-02,,,,,
+2027-01-01,JHRV,2027-01-02,2027-01-02,,,,1.81,,nbm-alone,run=2027010112 top=2.53 N=1.81 H=2.00 U=2.53 read=2027-01-01T13:18MT,,,2027-01-02,2027-01-02,,,,,
+2027-01-01,CLN,2027-01-02,2027-01-02,1.4,0.65,2.45,18,medium,system,Jan 2-3 storm D-1; down from 20: start 2.7 (NBM alone no average) + 15.6 two-out = 18.3 (was 19.9); NWS SLC grid 11:31 about 17in (20.2): same water Saturday by day at a denser ratio and less Saturday evening; NBM 18z 2.0+15.7=17.7in; HRRR 18z 11.6in 4 pm Fri to 4 pm Sat (13); our early read of the 12z European down 8 percent; Utah ens 00z ENS 16.2 GEFS 13.4; RRFS 12z 1.83in of water from 5 am Fri (about 20in at our 11 to 1) is the high one; range by judgment,9,28,2027-01-02,2027-01-03,,,,m28,opus-5.6/afternoon
