@@ -203,6 +203,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,CABTP,A,m005,asnow,56,2027-01-03T08Z,3.4026,0.0864256,m,39.8037,-105.7676,1.02,ok,
 2027010100,CABTP,A,m005,asnow,59,2027-01-03T11Z,4.9475,0.125665,m,39.8037,-105.7676,1.02,ok,
 2027010100,CABTP,A,m005,asnow,60,2027-01-03T12Z,5.4151,0.137544,m,39.8037,-105.7676,1.02,ok,
+2027010100,CABTP,B,hidden1,apcp,60,2027-01-03T12Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CABTP,B,hidden2,apcp,60,2027-01-03T12Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CABTP,B,mean,apcp,0,2027-01-01T00Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,1,2027-01-01T01Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,2,2027-01-01T02Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,3,2027-01-01T03Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,4,2027-01-01T04Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,5,2027-01-01T05Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,6,2027-01-01T06Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,7,2027-01-01T07Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,8,2027-01-01T08Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,9,2027-01-01T09Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,10,2027-01-01T10Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,11,2027-01-01T11Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,12,2027-01-01T12Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,13,2027-01-01T13Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,14,2027-01-01T14Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,15,2027-01-01T15Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,16,2027-01-01T16Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,17,2027-01-01T17Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,18,2027-01-01T18Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,19,2027-01-01T19Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,20,2027-01-01T20Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,21,2027-01-01T21Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,22,2027-01-01T22Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,23,2027-01-01T23Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,24,2027-01-02T00Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,25,2027-01-02T01Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,26,2027-01-02T02Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,27,2027-01-02T03Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,28,2027-01-02T04Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,29,2027-01-02T05Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,30,2027-01-02T06Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,31,2027-01-02T07Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,32,2027-01-02T08Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,33,2027-01-02T09Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,34,2027-01-02T10Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,35,2027-01-02T11Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,36,2027-01-02T12Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,37,2027-01-02T13Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,38,2027-01-02T14Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,39,2027-01-02T15Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,40,2027-01-02T16Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,41,2027-01-02T17Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,42,2027-01-02T18Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,43,2027-01-02T19Z,-0.0013,617,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,44,2027-01-02T20Z,0.0047,616,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,45,2027-01-02T21Z,0.0047,616,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,46,2027-01-02T22Z,0.0047,616,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,47,2027-01-02T23Z,0.0047,616,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,48,2027-01-03T00Z,0.0108,615,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,49,2027-01-03T01Z,0.0349,611,px,39.804,-105.768,1.02,verified,clipped
+2027010100,CABTP,B,mean,apcp,50,2027-01-03T02Z,0.0682,605.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,51,2027-01-03T03Z,0.0893,602,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,52,2027-01-03T04Z,0.1014,600,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,53,2027-01-03T05Z,0.1135,598,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,54,2027-01-03T06Z,0.1195,597,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,55,2027-01-03T07Z,0.1376,594,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,56,2027-01-03T08Z,0.1497,592,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,57,2027-01-03T09Z,0.1708,588.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,58,2027-01-03T10Z,0.2010,583.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,59,2027-01-03T11Z,0.2282,579,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,apcp,60,2027-01-03T12Z,0.2463,576,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis1,apcp,60,2027-01-03T12Z,0.3611,557,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis2,apcp,60,2027-01-03T12Z,0.1769,587.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis3,apcp,60,2027-01-03T12Z,0.1225,596.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis4,apcp,60,2027-01-03T12Z,0.0984,600.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,39.804,-105.768,1.02,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CABTP,B,mean,snow_utah,0,2027-01-01T00Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,1,2027-01-01T01Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,2,2027-01-01T02Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,3,2027-01-01T03Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,4,2027-01-01T04Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,5,2027-01-01T05Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,6,2027-01-01T06Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,7,2027-01-01T07Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,8,2027-01-01T08Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,9,2027-01-01T09Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,10,2027-01-01T10Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,11,2027-01-01T11Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,12,2027-01-01T12Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,13,2027-01-01T13Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,14,2027-01-01T14Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,15,2027-01-01T15Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,16,2027-01-01T16Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,17,2027-01-01T17Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,18,2027-01-01T18Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,19,2027-01-01T19Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,20,2027-01-01T20Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,21,2027-01-01T21Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,22,2027-01-01T22Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,23,2027-01-01T23Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,24,2027-01-02T00Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,25,2027-01-02T01Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,26,2027-01-02T02Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,27,2027-01-02T03Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,28,2027-01-02T04Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,29,2027-01-02T05Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,30,2027-01-02T06Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,31,2027-01-02T07Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,32,2027-01-02T08Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,33,2027-01-02T09Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,34,2027-01-02T10Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,35,2027-01-02T11Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,36,2027-01-02T12Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,37,2027-01-02T13Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,38,2027-01-02T14Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,39,2027-01-02T15Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,40,2027-01-02T16Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,41,2027-01-02T17Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,42,2027-01-02T18Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,43,2027-01-02T19Z,0.0029,617,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,44,2027-01-02T20Z,0.0230,616,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,45,2027-01-02T21Z,0.0230,616,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,46,2027-01-02T22Z,0.0230,616,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,47,2027-01-02T23Z,0.0632,614,px,39.804,-105.768,1.02,verified,clipped; line width from the legend
+2027010100,CABTP,B,mean,snow_utah,48,2027-01-03T00Z,0.1939,607.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,49,2027-01-03T01Z,0.5157,591.5,px,39.804,-105.768,1.02,verified,steep
+2027010100,CABTP,B,mean,snow_utah,50,2027-01-03T02Z,0.9681,569,px,39.804,-105.768,1.02,verified,steep
+2027010100,CABTP,B,mean,snow_utah,51,2027-01-03T03Z,1.3200,551.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,52,2027-01-03T04Z,1.5412,540.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,53,2027-01-03T05Z,1.7222,531.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,54,2027-01-03T06Z,1.8529,525,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,55,2027-01-03T07Z,2.0641,514.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,56,2027-01-03T08Z,2.3154,502,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,mean,snow_utah,57,2027-01-03T09Z,2.6573,485,px,39.804,-105.768,1.02,verified,steep
+2027010100,CABTP,B,mean,snow_utah,58,2027-01-03T10Z,3.0595,465,px,39.804,-105.768,1.02,verified,steep
+2027010100,CABTP,B,mean,snow_utah,59,2027-01-03T11Z,3.4617,445,px,39.804,-105.768,1.02,verified,steep
+2027010100,CABTP,B,mean,snow_utah,60,2027-01-03T12Z,3.7834,429,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis1,snow_utah,60,2027-01-03T12Z,5.4927,344,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis2,snow_utah,60,2027-01-03T12Z,5.3620,350.5,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis3,snow_utah,60,2027-01-03T12Z,2.7377,481,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis4,snow_utah,60,2027-01-03T12Z,1.9535,520,px,39.804,-105.768,1.02,verified,
+2027010100,CABTP,B,vis5,snow_utah,60,2027-01-03T12Z,1.4809,543.5,px,39.804,-105.768,1.02,verified,
 2027010100,CABTP-resort,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.8843,-105.7771,1.48,ok,
 2027010100,CABTP-resort,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.8843,-105.7771,1.48,ok,
 2027010100,CABTP-resort,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.8843,-105.7771,1.48,ok,
@@ -611,6 +745,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,CLN,A,m005,asnow,56,2027-01-03T08Z,25.2243,0.640696,m,40.5849,-111.6556,1.72,ok,
 2027010100,CLN,A,m005,asnow,59,2027-01-03T11Z,25.2275,0.640778,m,40.5849,-111.6556,1.72,ok,
 2027010100,CLN,A,m005,asnow,60,2027-01-03T12Z,25.2275,0.640778,m,40.5849,-111.6556,1.72,ok,
+2027010100,CLN,B,hidden1,apcp,60,2027-01-03T12Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CLN,B,hidden2,apcp,60,2027-01-03T12Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CLN,B,mean,apcp,0,2027-01-01T00Z,0.0065,616,px,40.585,-111.656,1.76,verified,clipped
+2027010100,CLN,B,mean,apcp,1,2027-01-01T01Z,0.0570,610,px,40.585,-111.656,1.76,verified,clipped
+2027010100,CLN,B,mean,apcp,2,2027-01-01T02Z,0.1578,598,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,3,2027-01-01T03Z,0.2839,583,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,4,2027-01-01T04Z,0.3553,574.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,5,2027-01-01T05Z,0.3931,570,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,6,2027-01-01T06Z,0.4183,567,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,7,2027-01-01T07Z,0.4519,563,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,8,2027-01-01T08Z,0.4813,559.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,9,2027-01-01T09Z,0.5233,554.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,10,2027-01-01T10Z,0.5990,545.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,11,2027-01-01T11Z,0.7124,532,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,12,2027-01-01T12Z,0.8301,518,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,13,2027-01-01T13Z,0.9141,508,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,14,2027-01-01T14Z,0.9519,503.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,15,2027-01-01T15Z,0.9645,502,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,16,2027-01-01T16Z,0.9771,500.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,17,2027-01-01T17Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,18,2027-01-01T18Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,19,2027-01-01T19Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,20,2027-01-01T20Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,21,2027-01-01T21Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,22,2027-01-01T22Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,23,2027-01-01T23Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,24,2027-01-02T00Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,25,2027-01-02T01Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,26,2027-01-02T02Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,27,2027-01-02T03Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,28,2027-01-02T04Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,29,2027-01-02T05Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,30,2027-01-02T06Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,31,2027-01-02T07Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,32,2027-01-02T08Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,33,2027-01-02T09Z,0.9813,500,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,34,2027-01-02T10Z,0.9981,498,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,35,2027-01-02T11Z,1.0360,493.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,36,2027-01-02T12Z,1.1074,485,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,37,2027-01-02T13Z,1.1872,475.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,38,2027-01-02T14Z,1.2796,464.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,39,2027-01-02T15Z,1.3511,456,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,40,2027-01-02T16Z,1.4141,448.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,41,2027-01-02T17Z,1.4603,443,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,42,2027-01-02T18Z,1.5107,437,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,43,2027-01-02T19Z,1.5822,428.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,44,2027-01-02T20Z,1.6788,417,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,45,2027-01-02T21Z,1.7796,405,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,46,2027-01-02T22Z,1.8889,392,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,47,2027-01-02T23Z,2.0191,376.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,48,2027-01-03T00Z,2.1704,358.5,px,40.585,-111.656,1.76,verified,steep
+2027010100,CLN,B,mean,apcp,49,2027-01-03T01Z,2.3133,341.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,50,2027-01-03T02Z,2.4309,327.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,51,2027-01-03T03Z,2.5317,315.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,52,2027-01-03T04Z,2.6074,306.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,53,2027-01-03T05Z,2.6578,300.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,54,2027-01-03T06Z,2.7082,294.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,55,2027-01-03T07Z,2.7502,289.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,56,2027-01-03T08Z,2.8007,283.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,57,2027-01-03T09Z,2.8217,281,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,58,2027-01-03T10Z,2.8217,281,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,59,2027-01-03T11Z,2.8259,280.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,apcp,60,2027-01-03T12Z,2.8259,280.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis1,apcp,60,2027-01-03T12Z,3.3175,222,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis2,apcp,60,2027-01-03T12Z,3.2040,235.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis3,apcp,60,2027-01-03T12Z,2.6158,305.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis4,apcp,60,2027-01-03T12Z,2.1578,360,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CLN,B,hidden2,snow_utah,60,2027-01-03T12Z,,,px,40.585,-111.656,1.76,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CLN,B,mean,snow_utah,0,2027-01-01T00Z,0.1075,616,px,40.585,-111.656,1.76,verified,clipped
+2027010100,CLN,B,mean,snow_utah,1,2027-01-01T01Z,0.5824,612,px,40.585,-111.656,1.76,verified,clipped
+2027010100,CLN,B,mean,snow_utah,2,2027-01-01T02Z,1.9477,600.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,3,2027-01-01T03Z,3.2537,589.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,4,2027-01-01T04Z,4.1441,582,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,5,2027-01-01T05Z,4.5003,579,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,6,2027-01-01T06Z,4.9158,575.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,7,2027-01-01T07Z,5.3314,572,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,8,2027-01-01T08Z,5.6875,569,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,9,2027-01-01T09Z,6.2218,564.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,10,2027-01-01T10Z,7.1716,556.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,11,2027-01-01T11Z,8.6556,544,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,12,2027-01-01T12Z,10.2584,530.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,13,2027-01-01T13Z,11.4457,520.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,14,2027-01-01T14Z,11.8612,517,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,15,2027-01-01T15Z,12.0986,515,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,16,2027-01-01T16Z,12.2174,514,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,17,2027-01-01T17Z,12.2174,514,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,18,2027-01-01T18Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,19,2027-01-01T19Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,20,2027-01-01T20Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,21,2027-01-01T21Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,22,2027-01-01T22Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,23,2027-01-01T23Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,24,2027-01-02T00Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,25,2027-01-02T01Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,26,2027-01-02T02Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,27,2027-01-02T03Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,28,2027-01-02T04Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,29,2027-01-02T05Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,30,2027-01-02T06Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,31,2027-01-02T07Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,32,2027-01-02T08Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,33,2027-01-02T09Z,12.2767,513.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,34,2027-01-02T10Z,12.4548,512,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,35,2027-01-02T11Z,12.8703,508.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,36,2027-01-02T12Z,13.7608,501,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,37,2027-01-02T13Z,14.7699,492.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,38,2027-01-02T14Z,16.0165,482,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,39,2027-01-02T15Z,16.8476,475,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,40,2027-01-02T16Z,17.6193,468.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,41,2027-01-02T17Z,18.2129,463.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,42,2027-01-02T18Z,18.9846,457,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,43,2027-01-02T19Z,19.9344,449,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,44,2027-01-02T20Z,21.0623,439.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,45,2027-01-02T21Z,22.5464,427,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,46,2027-01-02T22Z,23.9711,415,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,47,2027-01-02T23Z,25.6926,400.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,48,2027-01-03T00Z,27.7109,383.5,px,40.585,-111.656,1.76,verified,steep
+2027010100,CLN,B,mean,snow_utah,49,2027-01-03T01Z,30.0260,364,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,50,2027-01-03T02Z,31.7475,349.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,51,2027-01-03T03Z,33.2315,337,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,52,2027-01-03T04Z,34.4188,327,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,53,2027-01-03T05Z,35.3092,319.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,54,2027-01-03T06Z,36.1403,312.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,55,2027-01-03T07Z,36.7339,307.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,56,2027-01-03T08Z,37.6243,300,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,57,2027-01-03T09Z,37.8618,298,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,58,2027-01-03T10Z,37.9805,297,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,59,2027-01-03T11Z,37.9805,297,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,mean,snow_utah,60,2027-01-03T12Z,37.9805,297,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis1,snow_utah,60,2027-01-03T12Z,46.8848,222,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis2,snow_utah,60,2027-01-03T12Z,42.0765,262.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis3,snow_utah,60,2027-01-03T12Z,34.7156,324.5,px,40.585,-111.656,1.76,verified,
+2027010100,CLN,B,vis4,snow_utah,60,2027-01-03T12Z,27.8296,382.5,px,40.585,-111.656,1.76,verified,
 2027010100,CO070,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.5272,-106.2270,1.04,ok,
 2027010100,CO070,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.5272,-106.2270,1.04,ok,
 2027010100,CO070,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.5272,-106.2270,1.04,ok,
@@ -815,6 +1083,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,CO070,A,m005,asnow,56,2027-01-03T08Z,2.5576,0.0649626,m,39.5272,-106.2270,1.04,ok,
 2027010100,CO070,A,m005,asnow,59,2027-01-03T11Z,4.2573,0.108134,m,39.5272,-106.2270,1.04,ok,
 2027010100,CO070,A,m005,asnow,60,2027-01-03T12Z,5.4119,0.137462,m,39.5272,-106.2270,1.04,ok,
+2027010100,CO070,B,hidden1,apcp,60,2027-01-03T12Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CO070,B,hidden2,apcp,60,2027-01-03T12Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CO070,B,hidden3,apcp,60,2027-01-03T12Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CO070,B,mean,apcp,0,2027-01-01T00Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,1,2027-01-01T01Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,2,2027-01-01T02Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,3,2027-01-01T03Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,4,2027-01-01T04Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,5,2027-01-01T05Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,6,2027-01-01T06Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,7,2027-01-01T07Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,8,2027-01-01T08Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,9,2027-01-01T09Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,10,2027-01-01T10Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,11,2027-01-01T11Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,12,2027-01-01T12Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,13,2027-01-01T13Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,14,2027-01-01T14Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,15,2027-01-01T15Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,16,2027-01-01T16Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,17,2027-01-01T17Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,18,2027-01-01T18Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,19,2027-01-01T19Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,20,2027-01-01T20Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,21,2027-01-01T21Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,22,2027-01-01T22Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,23,2027-01-01T23Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,24,2027-01-02T00Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,25,2027-01-02T01Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,26,2027-01-02T02Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,27,2027-01-02T03Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,28,2027-01-02T04Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,29,2027-01-02T05Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,30,2027-01-02T06Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,31,2027-01-02T07Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,32,2027-01-02T08Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,33,2027-01-02T09Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,34,2027-01-02T10Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,35,2027-01-02T11Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,36,2027-01-02T12Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,37,2027-01-02T13Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,38,2027-01-02T14Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,39,2027-01-02T15Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,40,2027-01-02T16Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,41,2027-01-02T17Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,42,2027-01-02T18Z,-0.0013,617,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,43,2027-01-02T19Z,0.0047,616,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,44,2027-01-02T20Z,0.0047,616,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,45,2027-01-02T21Z,0.0047,616,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,46,2027-01-02T22Z,0.0108,615,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,47,2027-01-02T23Z,0.0168,614,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,48,2027-01-03T00Z,0.0349,611,px,39.527,-106.227,1.04,verified,clipped
+2027010100,CO070,B,mean,apcp,49,2027-01-03T01Z,0.0682,605.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,50,2027-01-03T02Z,0.1014,600,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,51,2027-01-03T03Z,0.1104,598.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,52,2027-01-03T04Z,0.1195,597,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,53,2027-01-03T05Z,0.1316,595,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,54,2027-01-03T06Z,0.1376,594,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,55,2027-01-03T07Z,0.1437,593,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,56,2027-01-03T08Z,0.1618,590,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,57,2027-01-03T09Z,0.1799,587,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,58,2027-01-03T10Z,0.2041,583,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,59,2027-01-03T11Z,0.2373,577.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,apcp,60,2027-01-03T12Z,0.2675,572.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis1,apcp,60,2027-01-03T12Z,0.4034,550,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis2,apcp,60,2027-01-03T12Z,0.3400,560.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis3,apcp,60,2027-01-03T12Z,0.0863,602.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CO070,B,hidden2,snow_utah,60,2027-01-03T12Z,,,px,39.527,-106.227,1.04,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,CO070,B,mean,snow_utah,0,2027-01-01T00Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,1,2027-01-01T01Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,2,2027-01-01T02Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,3,2027-01-01T03Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,4,2027-01-01T04Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,5,2027-01-01T05Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,6,2027-01-01T06Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,7,2027-01-01T07Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,8,2027-01-01T08Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,9,2027-01-01T09Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,10,2027-01-01T10Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,11,2027-01-01T11Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,12,2027-01-01T12Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,13,2027-01-01T13Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,14,2027-01-01T14Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,15,2027-01-01T15Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,16,2027-01-01T16Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,17,2027-01-01T17Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,18,2027-01-01T18Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,19,2027-01-01T19Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,20,2027-01-01T20Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,21,2027-01-01T21Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,22,2027-01-01T22Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,23,2027-01-01T23Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,24,2027-01-02T00Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,25,2027-01-02T01Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,26,2027-01-02T02Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,27,2027-01-02T03Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,28,2027-01-02T04Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,29,2027-01-02T05Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,30,2027-01-02T06Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,31,2027-01-02T07Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,32,2027-01-02T08Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,33,2027-01-02T09Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,34,2027-01-02T10Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,35,2027-01-02T11Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,36,2027-01-02T12Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,37,2027-01-02T13Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,38,2027-01-02T14Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,39,2027-01-02T15Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,40,2027-01-02T16Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,41,2027-01-02T17Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,42,2027-01-02T18Z,0.0029,617,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,43,2027-01-02T19Z,0.0431,615,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,44,2027-01-02T20Z,0.0833,613,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,45,2027-01-02T21Z,0.0833,613,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,46,2027-01-02T22Z,0.1034,612,px,39.527,-106.227,1.04,verified,clipped; line width from the legend
+2027010100,CO070,B,mean,snow_utah,47,2027-01-02T23Z,0.2241,606,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,48,2027-01-03T00Z,0.4956,592.5,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,mean,snow_utah,49,2027-01-03T01Z,0.9983,567.5,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,mean,snow_utah,50,2027-01-03T02Z,1.4206,546.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,51,2027-01-03T03Z,1.5915,538,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,52,2027-01-03T04Z,1.7624,529.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,53,2027-01-03T05Z,1.9635,519.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,54,2027-01-03T06Z,2.1244,511.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,55,2027-01-03T07Z,2.2350,506,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,56,2027-01-03T08Z,2.4763,494,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,mean,snow_utah,57,2027-01-03T09Z,2.8182,477,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,mean,snow_utah,58,2027-01-03T10Z,3.2203,457,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,mean,snow_utah,59,2027-01-03T11Z,3.6728,434.5,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,mean,snow_utah,60,2027-01-03T12Z,4.1253,412,px,39.527,-106.227,1.04,verified,steep
+2027010100,CO070,B,vis1,snow_utah,60,2027-01-03T12Z,6.4579,296,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis2,snow_utah,60,2027-01-03T12Z,5.3318,352,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis3,snow_utah,60,2027-01-03T12Z,3.6125,437.5,px,39.527,-106.227,1.04,verified,
+2027010100,CO070,B,vis4,snow_utah,60,2027-01-03T12Z,1.3200,551.5,px,39.527,-106.227,1.04,verified,
 2027010100,CO070-resort,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.4786,-106.1508,1.22,ok,
 2027010100,CO070-resort,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.4786,-106.1508,1.22,ok,
 2027010100,CO070-resort,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.4786,-106.1508,1.22,ok,
@@ -1223,6 +1625,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,JHRV,A,m005,asnow,56,2027-01-03T08Z,14.5118,0.368599,m,43.5858,-110.8707,1.03,ok,
 2027010100,JHRV,A,m005,asnow,59,2027-01-03T11Z,15.0230,0.381583,m,43.5858,-110.8707,1.03,ok,
 2027010100,JHRV,A,m005,asnow,60,2027-01-03T12Z,15.0455,0.382157,m,43.5858,-110.8707,1.03,ok,
+2027010100,JHRV,B,hidden1,apcp,60,2027-01-03T12Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,JHRV,B,hidden2,apcp,60,2027-01-03T12Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,JHRV,B,mean,apcp,0,2027-01-01T00Z,0.0108,615,px,43.586,-110.871,1.00,verified,clipped
+2027010100,JHRV,B,mean,apcp,1,2027-01-01T01Z,0.0531,608,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,2,2027-01-01T02Z,0.1135,598,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,3,2027-01-01T03Z,0.1708,588.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,4,2027-01-01T04Z,0.2282,579,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,5,2027-01-01T05Z,0.3067,566,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,6,2027-01-01T06Z,0.3913,552,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,7,2027-01-01T07Z,0.4638,540,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,8,2027-01-01T08Z,0.5242,530,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,9,2027-01-01T09Z,0.5664,523,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,10,2027-01-01T10Z,0.5997,517.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,11,2027-01-01T11Z,0.6208,514,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,12,2027-01-01T12Z,0.6329,512,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,13,2027-01-01T13Z,0.6359,511.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,14,2027-01-01T14Z,0.6389,511,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,15,2027-01-01T15Z,0.6450,510,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,16,2027-01-01T16Z,0.6480,509.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,17,2027-01-01T17Z,0.6661,506.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,18,2027-01-01T18Z,0.6963,501.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,19,2027-01-01T19Z,0.7235,497,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,20,2027-01-01T20Z,0.7506,492.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,21,2027-01-01T21Z,0.7627,490.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,22,2027-01-01T22Z,0.7990,484.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,23,2027-01-01T23Z,0.8231,480.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,24,2027-01-02T00Z,0.8352,478.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,25,2027-01-02T01Z,0.8412,477.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,26,2027-01-02T02Z,0.8563,475,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,27,2027-01-02T03Z,0.8654,473.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,28,2027-01-02T04Z,0.8654,473.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,29,2027-01-02T05Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,30,2027-01-02T06Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,31,2027-01-02T07Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,32,2027-01-02T08Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,33,2027-01-02T09Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,34,2027-01-02T10Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,35,2027-01-02T11Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,36,2027-01-02T12Z,0.8745,472,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,37,2027-01-02T13Z,0.8775,471.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,38,2027-01-02T14Z,0.8805,471,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,39,2027-01-02T15Z,0.8835,470.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,40,2027-01-02T16Z,0.8865,470,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,41,2027-01-02T17Z,0.8896,469.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,42,2027-01-02T18Z,0.8896,469.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,43,2027-01-02T19Z,0.8896,469.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,44,2027-01-02T20Z,0.8926,469,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,45,2027-01-02T21Z,0.9016,467.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,46,2027-01-02T22Z,0.9318,462.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,47,2027-01-02T23Z,0.9711,456,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,48,2027-01-03T00Z,1.0164,448.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,49,2027-01-03T01Z,1.0375,445,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,50,2027-01-03T02Z,1.0496,443,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,51,2027-01-03T03Z,1.0587,441.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,52,2027-01-03T04Z,1.0647,440.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,53,2027-01-03T05Z,1.0677,440,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,54,2027-01-03T06Z,1.0798,438,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,55,2027-01-03T07Z,1.0979,435,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,56,2027-01-03T08Z,1.1160,432,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,57,2027-01-03T09Z,1.1342,429,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,58,2027-01-03T10Z,1.1523,426,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,59,2027-01-03T11Z,1.1704,423,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,apcp,60,2027-01-03T12Z,1.1825,421,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis1,apcp,60,2027-01-03T12Z,1.3305,396.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis2,apcp,60,2027-01-03T12Z,1.3003,401.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis3,apcp,60,2027-01-03T12Z,1.0979,435,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis4,apcp,60,2027-01-03T12Z,1.0224,447.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,43.586,-110.871,1.00,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,JHRV,B,mean,snow_utah,0,2027-01-01T00Z,0.1758,613,px,43.586,-110.871,1.00,verified,clipped
+2027010100,JHRV,B,mean,snow_utah,1,2027-01-01T01Z,0.6645,602,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,2,2027-01-01T02Z,1.4865,583.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,3,2027-01-01T03Z,2.2640,566,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,4,2027-01-01T04Z,2.9749,550,px,43.586,-110.871,1.00,verified,steep
+2027010100,JHRV,B,mean,snow_utah,5,2027-01-01T05Z,3.9302,528.5,px,43.586,-110.871,1.00,verified,steep
+2027010100,JHRV,B,mean,snow_utah,6,2027-01-01T06Z,4.9077,506.5,px,43.586,-110.871,1.00,verified,steep
+2027010100,JHRV,B,mean,snow_utah,7,2027-01-01T07Z,5.8185,486,px,43.586,-110.871,1.00,verified,steep
+2027010100,JHRV,B,mean,snow_utah,8,2027-01-01T08Z,6.5961,468.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,9,2027-01-01T09Z,7.2403,454,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,10,2027-01-01T10Z,7.6846,444,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,11,2027-01-01T11Z,7.9957,437,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,12,2027-01-01T12Z,8.1290,434,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,13,2027-01-01T13Z,8.1734,433,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,14,2027-01-01T14Z,8.2178,432,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,15,2027-01-01T15Z,8.2622,431,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,16,2027-01-01T16Z,8.3289,429.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,17,2027-01-01T17Z,8.5733,424,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,18,2027-01-01T18Z,8.9731,415,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,19,2027-01-01T19Z,9.3730,406,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,20,2027-01-01T20Z,9.7285,398,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,21,2027-01-01T21Z,9.9506,393,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,22,2027-01-01T22Z,10.3505,384,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,23,2027-01-01T23Z,10.6393,377.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,24,2027-01-02T00Z,10.8170,373.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,25,2027-01-02T01Z,10.8837,372,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,26,2027-01-02T02Z,11.0614,368,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,27,2027-01-02T03Z,11.1725,365.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,28,2027-01-02T04Z,11.1947,365,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,29,2027-01-02T05Z,11.2391,364,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,30,2027-01-02T06Z,11.2614,363.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,31,2027-01-02T07Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,32,2027-01-02T08Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,33,2027-01-02T09Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,34,2027-01-02T10Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,35,2027-01-02T11Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,36,2027-01-02T12Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,37,2027-01-02T13Z,11.2836,363,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,38,2027-01-02T14Z,11.3280,362,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,39,2027-01-02T15Z,11.3724,361,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,40,2027-01-02T16Z,11.4391,359.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,41,2027-01-02T17Z,11.4613,359,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,42,2027-01-02T18Z,11.4613,359,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,43,2027-01-02T19Z,11.4613,359,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,44,2027-01-02T20Z,11.4835,358.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,45,2027-01-02T21Z,11.6390,355,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,46,2027-01-02T22Z,12.0167,346.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,47,2027-01-02T23Z,12.5276,335,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,48,2027-01-03T00Z,13.0386,323.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,49,2027-01-03T01Z,13.3718,316,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,50,2027-01-03T02Z,13.5051,313,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,51,2027-01-03T03Z,13.6162,310.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,52,2027-01-03T04Z,13.6828,309,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,53,2027-01-03T05Z,13.7717,307,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,54,2027-01-03T06Z,13.9272,303.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,55,2027-01-03T07Z,14.1938,297.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,56,2027-01-03T08Z,14.4382,292,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,57,2027-01-03T09Z,14.6825,286.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,58,2027-01-03T10Z,14.9491,280.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,59,2027-01-03T11Z,15.2157,274.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,mean,snow_utah,60,2027-01-03T12Z,15.3934,270.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis1,snow_utah,60,2027-01-03T12Z,17.5261,222.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis2,snow_utah,60,2027-01-03T12Z,17.1263,231.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis3,snow_utah,60,2027-01-03T12Z,16.2821,250.5,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis4,snow_utah,60,2027-01-03T12Z,14.2160,297,px,43.586,-110.871,1.00,verified,
+2027010100,JHRV,B,vis5,snow_utah,60,2027-01-03T12Z,12.9497,325.5,px,43.586,-110.871,1.00,verified,
 2027010100,SCEC2,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.6865,-105.8947,1.50,ok,
 2027010100,SCEC2,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.6865,-105.8947,1.50,ok,
 2027010100,SCEC2,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.6865,-105.8947,1.50,ok,
@@ -1427,6 +1963,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,SCEC2,A,m005,asnow,56,2027-01-03T08Z,4.8217,0.12247,m,39.6865,-105.8947,1.50,ok,
 2027010100,SCEC2,A,m005,asnow,59,2027-01-03T11Z,5.7054,0.144916,m,39.6865,-105.8947,1.50,ok,
 2027010100,SCEC2,A,m005,asnow,60,2027-01-03T12Z,6.3601,0.161546,m,39.6865,-105.8947,1.50,ok,
+2027010100,SCEC2,B,hidden1,apcp,60,2027-01-03T12Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SCEC2,B,hidden2,apcp,60,2027-01-03T12Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SCEC2,B,hidden3,apcp,60,2027-01-03T12Z,,,px,39.687,-105.895,1.50,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SCEC2,B,mean,apcp,0,2027-01-01T00Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,1,2027-01-01T01Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,2,2027-01-01T02Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,3,2027-01-01T03Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,4,2027-01-01T04Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,5,2027-01-01T05Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,6,2027-01-01T06Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,7,2027-01-01T07Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,8,2027-01-01T08Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,9,2027-01-01T09Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,10,2027-01-01T10Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,11,2027-01-01T11Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,12,2027-01-01T12Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,13,2027-01-01T13Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,14,2027-01-01T14Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,15,2027-01-01T15Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,16,2027-01-01T16Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,17,2027-01-01T17Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,18,2027-01-01T18Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,19,2027-01-01T19Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,20,2027-01-01T20Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,21,2027-01-01T21Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,22,2027-01-01T22Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,23,2027-01-01T23Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,24,2027-01-02T00Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,25,2027-01-02T01Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,26,2027-01-02T02Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,27,2027-01-02T03Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,28,2027-01-02T04Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,29,2027-01-02T05Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,30,2027-01-02T06Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,31,2027-01-02T07Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,32,2027-01-02T08Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,33,2027-01-02T09Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,34,2027-01-02T10Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,35,2027-01-02T11Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,36,2027-01-02T12Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,37,2027-01-02T13Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,38,2027-01-02T14Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,39,2027-01-02T15Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,40,2027-01-02T16Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,41,2027-01-02T17Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,42,2027-01-02T18Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,43,2027-01-02T19Z,-0.0013,617,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,44,2027-01-02T20Z,0.0047,616,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,45,2027-01-02T21Z,0.0047,616,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,46,2027-01-02T22Z,0.0047,616,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,47,2027-01-02T23Z,0.0108,615,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,48,2027-01-03T00Z,0.0289,612,px,39.687,-105.895,1.50,verified,clipped
+2027010100,SCEC2,B,mean,apcp,49,2027-01-03T01Z,0.0531,608,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,50,2027-01-03T02Z,0.0923,601.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,51,2027-01-03T03Z,0.1104,598.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,52,2027-01-03T04Z,0.1286,595.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,53,2027-01-03T05Z,0.1376,594,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,54,2027-01-03T06Z,0.1437,593,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,55,2027-01-03T07Z,0.1527,591.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,56,2027-01-03T08Z,0.1618,590,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,57,2027-01-03T09Z,0.1769,587.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,58,2027-01-03T10Z,0.2071,582.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,59,2027-01-03T11Z,0.2312,578.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,apcp,60,2027-01-03T12Z,0.2494,575.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis1,apcp,60,2027-01-03T12Z,0.3641,556.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis2,apcp,60,2027-01-03T12Z,0.3460,559.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis3,apcp,60,2027-01-03T12Z,0.1044,599.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,0,2027-01-01T00Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,1,2027-01-01T01Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,2,2027-01-01T02Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,3,2027-01-01T03Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,4,2027-01-01T04Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,5,2027-01-01T05Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,6,2027-01-01T06Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,7,2027-01-01T07Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,8,2027-01-01T08Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,9,2027-01-01T09Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,10,2027-01-01T10Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,11,2027-01-01T11Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,12,2027-01-01T12Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,13,2027-01-01T13Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,14,2027-01-01T14Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,15,2027-01-01T15Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,16,2027-01-01T16Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,17,2027-01-01T17Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,18,2027-01-01T18Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,19,2027-01-01T19Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,20,2027-01-01T20Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,21,2027-01-01T21Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,22,2027-01-01T22Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,23,2027-01-01T23Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,24,2027-01-02T00Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,25,2027-01-02T01Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,26,2027-01-02T02Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,27,2027-01-02T03Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,28,2027-01-02T04Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,29,2027-01-02T05Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,30,2027-01-02T06Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,31,2027-01-02T07Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,32,2027-01-02T08Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,33,2027-01-02T09Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,34,2027-01-02T10Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,35,2027-01-02T11Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,36,2027-01-02T12Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,37,2027-01-02T13Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,38,2027-01-02T14Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,39,2027-01-02T15Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,40,2027-01-02T16Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,41,2027-01-02T17Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,42,2027-01-02T18Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,43,2027-01-02T19Z,0.0029,617,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,44,2027-01-02T20Z,0.0431,615,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,45,2027-01-02T21Z,0.0833,613,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,46,2027-01-02T22Z,0.1034,612,px,39.687,-105.895,1.50,verified,clipped; line width from the legend
+2027010100,SCEC2,B,mean,snow_utah,47,2027-01-02T23Z,0.1839,608,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,48,2027-01-03T00Z,0.4252,596,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,49,2027-01-03T01Z,0.9380,570.5,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,50,2027-01-03T02Z,1.4809,543.5,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,51,2027-01-03T03Z,1.8328,526,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,52,2027-01-03T04Z,2.0942,513,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,53,2027-01-03T05Z,2.2853,503.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,54,2027-01-03T06Z,2.4059,497.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,55,2027-01-03T07Z,2.5065,492.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,56,2027-01-03T08Z,2.6472,485.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,mean,snow_utah,57,2027-01-03T09Z,2.9087,472.5,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,58,2027-01-03T10Z,3.3008,453,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,59,2027-01-03T11Z,3.7231,432,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,mean,snow_utah,60,2027-01-03T12Z,4.0750,414.5,px,39.687,-105.895,1.50,verified,steep
+2027010100,SCEC2,B,vis1,snow_utah,60,2027-01-03T12Z,5.9652,320.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis2,snow_utah,60,2027-01-03T12Z,5.5329,342,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis3,snow_utah,60,2027-01-03T12Z,4.6280,387,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis4,snow_utah,60,2027-01-03T12Z,3.4516,445.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis5,snow_utah,60,2027-01-03T12Z,3.1097,462.5,px,39.687,-105.895,1.50,verified,
+2027010100,SCEC2,B,vis6,snow_utah,60,2027-01-03T12Z,1.7021,532.5,px,39.687,-105.895,1.50,verified,
 2027010100,SCEC2-resort,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.6328,-105.8883,1.16,ok,
 2027010100,SCEC2-resort,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.6328,-105.8883,1.16,ok,
 2027010100,SCEC2-resort,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.6328,-105.8883,1.16,ok,
@@ -1835,6 +2505,140 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,SMASS,A,m005,asnow,56,2027-01-03T08Z,1.5320,0.038912,m,39.2002,-106.9565,1.27,ok,
 2027010100,SMASS,A,m005,asnow,59,2027-01-03T11Z,1.5997,0.0406323,m,39.2002,-106.9565,1.27,ok,
 2027010100,SMASS,A,m005,asnow,60,2027-01-03T12Z,1.7029,0.0432538,m,39.2002,-106.9565,1.27,ok,
+2027010100,SMASS,B,hidden1,apcp,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,hidden2,apcp,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,hidden3,apcp,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,hidden4,apcp,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,mean,apcp,0,2027-01-01T00Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,1,2027-01-01T01Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,2,2027-01-01T02Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,3,2027-01-01T03Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,4,2027-01-01T04Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,5,2027-01-01T05Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,6,2027-01-01T06Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,7,2027-01-01T07Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,8,2027-01-01T08Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,9,2027-01-01T09Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,10,2027-01-01T10Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,11,2027-01-01T11Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,12,2027-01-01T12Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,13,2027-01-01T13Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,14,2027-01-01T14Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,15,2027-01-01T15Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,16,2027-01-01T16Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,17,2027-01-01T17Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,18,2027-01-01T18Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,19,2027-01-01T19Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,20,2027-01-01T20Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,21,2027-01-01T21Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,22,2027-01-01T22Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,23,2027-01-01T23Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,24,2027-01-02T00Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,25,2027-01-02T01Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,26,2027-01-02T02Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,27,2027-01-02T03Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,28,2027-01-02T04Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,29,2027-01-02T05Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,30,2027-01-02T06Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,31,2027-01-02T07Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,32,2027-01-02T08Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,33,2027-01-02T09Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,34,2027-01-02T10Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,35,2027-01-02T11Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,36,2027-01-02T12Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,37,2027-01-02T13Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,38,2027-01-02T14Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,39,2027-01-02T15Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,40,2027-01-02T16Z,-0.0013,617,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,41,2027-01-02T17Z,0.0047,616,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,42,2027-01-02T18Z,0.0229,613,px,39.173,-106.953,1.91,verified,clipped
+2027010100,SMASS,B,mean,apcp,43,2027-01-02T19Z,0.0651,606,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,44,2027-01-02T20Z,0.0984,600.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,45,2027-01-02T21Z,0.1376,594,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,46,2027-01-02T22Z,0.1739,588,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,47,2027-01-02T23Z,0.2071,582.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,48,2027-01-03T00Z,0.2403,577,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,49,2027-01-03T01Z,0.2705,572,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,50,2027-01-03T02Z,0.3007,567,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,51,2027-01-03T03Z,0.3249,563,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,52,2027-01-03T04Z,0.3369,561,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,53,2027-01-03T05Z,0.3520,558.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,54,2027-01-03T06Z,0.3611,557,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,55,2027-01-03T07Z,0.3792,554,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,56,2027-01-03T08Z,0.3913,552,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,57,2027-01-03T09Z,0.3973,551,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,58,2027-01-03T10Z,0.4064,549.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,59,2027-01-03T11Z,0.4154,548,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,apcp,60,2027-01-03T12Z,0.4275,546,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis1,apcp,60,2027-01-03T12Z,0.5211,530.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis2,apcp,60,2027-01-03T12Z,0.2796,570.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,hidden2,snow_utah,60,2027-01-03T12Z,,,px,39.173,-106.953,1.91,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,SMASS,B,mean,snow_utah,0,2027-01-01T00Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,1,2027-01-01T01Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,2,2027-01-01T02Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,3,2027-01-01T03Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,4,2027-01-01T04Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,5,2027-01-01T05Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,6,2027-01-01T06Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,7,2027-01-01T07Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,8,2027-01-01T08Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,9,2027-01-01T09Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,10,2027-01-01T10Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,11,2027-01-01T11Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,12,2027-01-01T12Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,13,2027-01-01T13Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,14,2027-01-01T14Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,15,2027-01-01T15Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,16,2027-01-01T16Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,17,2027-01-01T17Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,18,2027-01-01T18Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,19,2027-01-01T19Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,20,2027-01-01T20Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,21,2027-01-01T21Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,22,2027-01-01T22Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,23,2027-01-01T23Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,24,2027-01-02T00Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,25,2027-01-02T01Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,26,2027-01-02T02Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,27,2027-01-02T03Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,28,2027-01-02T04Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,29,2027-01-02T05Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,30,2027-01-02T06Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,31,2027-01-02T07Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,32,2027-01-02T08Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,33,2027-01-02T09Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,34,2027-01-02T10Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,35,2027-01-02T11Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,36,2027-01-02T12Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,37,2027-01-02T13Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,38,2027-01-02T14Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,39,2027-01-02T15Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,40,2027-01-02T16Z,0.0029,617,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,41,2027-01-02T17Z,0.0230,616,px,39.173,-106.953,1.91,verified,clipped; line width from the legend
+2027010100,SMASS,B,mean,snow_utah,42,2027-01-02T18Z,0.2744,603.5,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,43,2027-01-02T19Z,0.7369,580.5,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,44,2027-01-02T20Z,1.1994,557.5,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,45,2027-01-02T21Z,1.6619,534.5,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,46,2027-01-02T22Z,2.1747,509,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,47,2027-01-02T23Z,2.7176,482,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,48,2027-01-03T00Z,3.2002,458,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,49,2027-01-03T01Z,3.6829,434,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,50,2027-01-03T02Z,4.1554,410.5,px,39.173,-106.953,1.91,verified,steep
+2027010100,SMASS,B,mean,snow_utah,51,2027-01-03T03Z,4.5274,392,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,52,2027-01-03T04Z,4.7889,379,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,53,2027-01-03T05Z,5.0101,368,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,54,2027-01-03T06Z,5.1910,359,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,55,2027-01-03T07Z,5.4424,346.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,56,2027-01-03T08Z,5.6133,338,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,57,2027-01-03T09Z,5.7641,330.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,58,2027-01-03T10Z,5.9049,323.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,59,2027-01-03T11Z,6.0758,315,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,mean,snow_utah,60,2027-01-03T12Z,6.2267,307.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis1,snow_utah,60,2027-01-03T12Z,7.5438,242,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis2,snow_utah,60,2027-01-03T12Z,6.6892,284.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis3,snow_utah,60,2027-01-03T12Z,5.3217,352.5,px,39.173,-106.953,1.91,verified,
+2027010100,SMASS,B,vis4,snow_utah,60,2027-01-03T12Z,4.0448,416,px,39.173,-106.953,1.91,verified,
 2027010100,SMASS-plume,A,control,apcp,6,2027-01-01T06Z,0.0000,0,kg m-2,39.1734,-106.9529,0.04,ok,
 2027010100,SMASS-plume,A,control,apcp,7,2027-01-01T07Z,0.0000,0,kg m-2,39.1734,-106.9529,0.04,ok,
 2027010100,SMASS-plume,A,control,apcp,8,2027-01-01T08Z,0.0000,0,kg m-2,39.1734,-106.9529,0.04,ok,
@@ -2243,3 +3047,137 @@ run_utc,site,part,member,var,lead_h,valid_utc,value_in,file_value,file_units,poi
 2027010100,STORM,A,m005,asnow,56,2027-01-03T08Z,0.7918,0.0201114,m,40.4646,-106.7359,1.26,ok,
 2027010100,STORM,A,m005,asnow,59,2027-01-03T11Z,2.3737,0.0602931,m,40.4646,-106.7359,1.26,ok,
 2027010100,STORM,A,m005,asnow,60,2027-01-03T12Z,2.7059,0.0687309,m,40.4646,-106.7359,1.26,ok,
+2027010100,STORM,B,hidden1,apcp,60,2027-01-03T12Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,STORM,B,mean,apcp,0,2027-01-01T00Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,1,2027-01-01T01Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,2,2027-01-01T02Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,3,2027-01-01T03Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,4,2027-01-01T04Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,5,2027-01-01T05Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,6,2027-01-01T06Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,7,2027-01-01T07Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,8,2027-01-01T08Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,9,2027-01-01T09Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,10,2027-01-01T10Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,11,2027-01-01T11Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,12,2027-01-01T12Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,13,2027-01-01T13Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,14,2027-01-01T14Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,15,2027-01-01T15Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,16,2027-01-01T16Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,17,2027-01-01T17Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,18,2027-01-01T18Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,19,2027-01-01T19Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,20,2027-01-01T20Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,21,2027-01-01T21Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,22,2027-01-01T22Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,23,2027-01-01T23Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,24,2027-01-02T00Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,25,2027-01-02T01Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,26,2027-01-02T02Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,27,2027-01-02T03Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,28,2027-01-02T04Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,29,2027-01-02T05Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,30,2027-01-02T06Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,31,2027-01-02T07Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,32,2027-01-02T08Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,33,2027-01-02T09Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,34,2027-01-02T10Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,35,2027-01-02T11Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,36,2027-01-02T12Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,37,2027-01-02T13Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,38,2027-01-02T14Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,39,2027-01-02T15Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,40,2027-01-02T16Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,41,2027-01-02T17Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,42,2027-01-02T18Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,43,2027-01-02T19Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,44,2027-01-02T20Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,45,2027-01-02T21Z,-0.0043,617.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,46,2027-01-02T22Z,0.0017,616.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,47,2027-01-02T23Z,0.0078,615.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,48,2027-01-03T00Z,0.0138,614.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,49,2027-01-03T01Z,0.0259,612.5,px,40.465,-106.736,1.30,verified,clipped
+2027010100,STORM,B,mean,apcp,50,2027-01-03T02Z,0.0440,609.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,51,2027-01-03T03Z,0.0591,607,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,52,2027-01-03T04Z,0.0591,607,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,53,2027-01-03T05Z,0.0712,605,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,54,2027-01-03T06Z,0.0984,600.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,55,2027-01-03T07Z,0.1376,594,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,56,2027-01-03T08Z,0.1799,587,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,57,2027-01-03T09Z,0.2343,578,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,58,2027-01-03T10Z,0.2916,568.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,59,2027-01-03T11Z,0.3460,559.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,apcp,60,2027-01-03T12Z,0.3852,553,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis1,apcp,60,2027-01-03T12Z,0.7174,498,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis2,apcp,60,2027-01-03T12Z,0.4547,541.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis3,apcp,60,2027-01-03T12Z,0.3128,565,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis4,apcp,60,2027-01-03T12Z,0.2856,569.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis5,apcp,60,2027-01-03T12Z,0.2614,573.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,hidden1,snow_utah,60,2027-01-03T12Z,,,px,40.465,-106.736,1.30,not_recoverable,member line not visible at the chart's end (under the mean line or on another member)
+2027010100,STORM,B,mean,snow_utah,0,2027-01-01T00Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,1,2027-01-01T01Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,2,2027-01-01T02Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,3,2027-01-01T03Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,4,2027-01-01T04Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,5,2027-01-01T05Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,6,2027-01-01T06Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,7,2027-01-01T07Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,8,2027-01-01T08Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,9,2027-01-01T09Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,10,2027-01-01T10Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,11,2027-01-01T11Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,12,2027-01-01T12Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,13,2027-01-01T13Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,14,2027-01-01T14Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,15,2027-01-01T15Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,16,2027-01-01T16Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,17,2027-01-01T17Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,18,2027-01-01T18Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,19,2027-01-01T19Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,20,2027-01-01T20Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,21,2027-01-01T21Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,22,2027-01-01T22Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,23,2027-01-01T23Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,24,2027-01-02T00Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,25,2027-01-02T01Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,26,2027-01-02T02Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,27,2027-01-02T03Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,28,2027-01-02T04Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,29,2027-01-02T05Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,30,2027-01-02T06Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,31,2027-01-02T07Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,32,2027-01-02T08Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,33,2027-01-02T09Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,34,2027-01-02T10Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,35,2027-01-02T11Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,36,2027-01-02T12Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,37,2027-01-02T13Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,38,2027-01-02T14Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,39,2027-01-02T15Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,40,2027-01-02T16Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,41,2027-01-02T17Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,42,2027-01-02T18Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,43,2027-01-02T19Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,44,2027-01-02T20Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,45,2027-01-02T21Z,-0.0000,617,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,46,2027-01-02T22Z,0.0278,616,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,47,2027-01-02T23Z,0.1111,613,px,40.465,-106.736,1.30,verified,clipped; line width from the legend
+2027010100,STORM,B,mean,snow_utah,48,2027-01-03T00Z,0.2222,609,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,49,2027-01-03T01Z,0.3889,603,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,50,2027-01-03T02Z,0.5278,598,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,51,2027-01-03T03Z,0.7639,589.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,52,2027-01-03T04Z,0.8472,586.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,53,2027-01-03T05Z,1.0694,578.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,mean,snow_utah,54,2027-01-03T06Z,1.4722,564,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,55,2027-01-03T07Z,2.0556,543,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,56,2027-01-03T08Z,2.8333,515,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,57,2027-01-03T09Z,3.6944,484,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,58,2027-01-03T10Z,4.5972,451.5,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,59,2027-01-03T11Z,5.4028,422.5,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,mean,snow_utah,60,2027-01-03T12Z,6.0278,400,px,40.465,-106.736,1.30,verified,steep
+2027010100,STORM,B,vis1,snow_utah,60,2027-01-03T12Z,10.7639,229.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis2,snow_utah,60,2027-01-03T12Z,7.3889,351,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis3,snow_utah,60,2027-01-03T12Z,5.0556,435,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis4,snow_utah,60,2027-01-03T12Z,4.7083,447.5,px,40.465,-106.736,1.30,verified,
+2027010100,STORM,B,vis5,snow_utah,60,2027-01-03T12Z,4.1667,467,px,40.465,-106.736,1.30,verified,

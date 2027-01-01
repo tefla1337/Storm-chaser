@@ -2,3 +2,10 @@ run_utc,site,part,status,detail
 2027010100,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2027010100,*,A,fetch,requests=308 MB=101.2
 2027010100,*,A,done,"requests=308 MB=101.2 fetches=1 leads=6,7,8,11,12,13,30,31,32,35,36,37,54,55,56,59,60"
+2027010100,CABTP,B,verified,"17 hours, worst 0.0055 in, tolerance 0.0151 in (2.5 px)"
+2027010100,CLN,B,verified,"17 hours, worst 0.0116 in, tolerance 0.0210 in (2.5 px)"
+2027010100,CO070,B,verified,"17 hours, worst 0.0080 in, tolerance 0.0151 in (2.5 px)"
+2027010100,JHRV,B,verified,"17 hours, worst 0.0033 in, tolerance 0.0151 in (2.5 px)"
+2027010100,SCEC2,B,verified,"17 hours, worst 0.0059 in, tolerance 0.0151 in (2.5 px)"
+2027010100,SMASS,B,verified,"17 hours, worst 0.0046 in, tolerance 0.0151 in (2.5 px)"
+2027010100,STORM,B,verified,"17 hours, worst 0.0053 in, tolerance 0.0151 in (2.5 px)"
