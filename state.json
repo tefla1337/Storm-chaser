@@ -2,10 +2,13 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T15:04:30.722893-07:00",
-  "Snowbird": "2027-01-01T15:04:30.722893-07:00"
+  "Alta": "2027-01-01T15:34:35.668640-07:00",
+  "Snowbird": "2027-01-01T15:34:35.668640-07:00"
  },
- "maybe": {},
+ "maybe": {
+  "Rock N' Roll": "closed",
+  "Supreme lift": "closed"
+ },
  "missed": 0,
  "road": [],
  "seen": {
@@ -85,7 +88,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2027-01-01T15:00:20-07:00",
    "unsure": false,
@@ -133,7 +136,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-11-24T12:00:24-07:00",
    "unsure": false,
@@ -294,7 +297,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2027-01-01T15:00:20-07:00",
    "unsure": false,
@@ -405,6 +408,10 @@
    ],
    [
     "2027-01-01T14:00:00-07:00",
+    181.0
+   ],
+   [
+    "2027-01-01T15:00:00-07:00",
     181.0
    ]
   ],
