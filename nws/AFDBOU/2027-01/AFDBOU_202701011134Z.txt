@@ -1,0 +1,113 @@
+FXUS65 KBOU 011134
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+434 AM MST Fri Jan 1 2027
+
+.KEY MESSAGES... 
+
+- Dry with well above normal temperatures expected through
+  Saturday. Locally elevated fire weather conditions Saturday
+  afternoon for the eastern plains.
+
+- A storm system could bring snow to the mountains and portions of
+  the northeast plains Saturday night through Sunday. Considerable
+  uncertainty remains in the storm track at this time.
+
+- There is a 20 percent chance of significant impacts over far
+  northeast Colorado, due to snow and wind, mainly Sunday 
+  morning.
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1042 PM MST Thu Dec 31 2026
+
+SW flow aloft will remain in place for Fri with varying amounts of 
+mid and high level moisture embedded in the flow.  Thus no precip is 
+expected across the area.  Temps will remain above normal with highs 
+in the mid 50's to lower 60's across the plains.
+
+By Sat, a storm system will extend from the Great Basin into the 
+swrn US. Ahead of this system, will see increasing SSW flow aloft 
+as sfc low pres intensifies from ern WY into ern CO. As a result,
+this will allow for very windy conditions across the plains with 
+SSW winds gusting up to 50 mph at times during the aftn. As far as
+precip chances, it appears it will remain mainly dry except for a
+slight chc of showers, by late aftn, in the mtns. Temps will 
+remain above normal with readings in the 50's to around 60 across 
+nern CO.
+
+For Sat night into Sun, unfortunately there still remains 
+uncertainty on where a closed upper level low will develop and how 
+fast it will move away from the area.  The GFS continues to develop 
+an upper level low further south over east central CO late Sat night 
+and then moves it into west central NE by Sun aftn.  The Canadian 
+and ECMWF models develop the upper level low further north near the 
+CO-NE border late Sat night and then move it quickly into central 
+South Dakota by Sun aftn. 
+
+Once again, the Canadian and ECMWF solutions would keep the majority 
+of precip to the north and northeast of nern CO.  Meanwhile, the GFS 
+solution would lead to a better chc of precip across far nern CO, 
+with some potential for a narrow band of heavier snow on the west 
+side of the low. In addition, the GFS solution would lead to a 
+threat of strong winds, especially along and near the WY-NE border 
+on Sun.  
+
+In the mtns, will see periods of snow Sat night thru Sun but amounts 
+still look to be in the advisory category. Finally, QG fields do 
+show decent ascent as the system moves across Sat night, so there 
+still could be a brief period of rain showers changing to snow 
+across the plains, even if the system does take a more nrn track.
+
+For the early part of next week, the flow aloft will be WNW with a 
+possible disturbance moving across on Mon. This feature would bring 
+another chc of snow to the mtns with dry conditions over the plains.
+Tue and Wed look dry as zonal flow aloft is over the area. Highs 
+will be above normal both days.
+
+&&
+
+.AVIATION /12Z TAFS through 12Z Saturday/...
+Issued at 424 AM MST Fri Jan 1 2027
+
+VFR conditions will prevail for all terminals through the TAF
+period, with generally SCT-BKN high clouds AOA FL180.
+
+Drainage winds early this morning have been mischievous, with an
+ill-defined boundary flirting with KDEN's southern periphery and
+making for oscillating weaker SW flow and (slightly) stronger S 
+winds of 8-12 kts. General expectation is for a gradual trend 
+favoring more consistent SW flow as we near sunrise, before winds 
+weaken and become increasingly VRB after ~17Z.
+
+Denver cyclone development is anticipated this afternoon given 
+broad southerly flow in advance of an approaching system. This 
+should promote formation of NE winds at KDEN near 20-21Z and, 
+presumably, also at KAPA, albeit slightly later. Perhaps the 
+greater uncertainty in the wind forecast comes with the breakdown 
+of said circulation and eventual return to drainage. Guidance is 
+in limited agreement in the direction of the rotation back to 
+drainage. With the fairly southern placement of the convergence 
+zone today, have a slight leaning towards a counterclockwise 
+rotation and thus brief period of weak NW/W flow, but not 
+confident enough to run with a prevailing wind direction at this
+time.
+
+For KBJC, current WNW flow should slacken later this morning, 
+subsequently transitioning to NE winds this afternoon to the NW of
+the cyclone.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...BRQ
