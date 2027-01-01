@@ -1,0 +1,171 @@
+FXUS65 KSLC 012041
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+141 PM MST Fri Jan 1 2027
+
+.KEY MESSAGES...
+
+- Downslope winds look to develop across portions of southwest Utah 
+this afternoon into tomorrow morning along portions of I-15 from La 
+Verkin to Beaver. In particular, a corridor from Cedar City to 
+Paragonah appears to be of most concern where gusts in excess of 
+60mph appear possible (40-60% chance).
+
+- Periods of heavy mountain snow look to develop across our southern 
+Utah mountains late tonight into tomorrow morning. The heaviest 
+accumulations will be above 8000ft, where accumulations from 1 to 2 
+feet are expected. Higher elevation locations such as Brian Head and 
+the Pine Valleys may see snowfall accumulations to 30 inches. 
+
+- Heavy snowfall is expected to impact Bryce Canyon and the upper 
+Sevier River Valleys tonight through Saturday morning. 
+
+- A marginal risk (level 1 of 4) for excessive rainfall remains in 
+effect for southwestern Utah through Saturday morning. Expect rises 
+on area creeks, streams, normally dry washes, slot canyons, and 
+vulnerable waterways. 
+
+&&
+
+.DISCUSSION...A complex and potentially significant system is 
+currently approaching the forecast area and is expected to bring a 
+wide variety of impacts to the forecast area. Per mesoanalysis, a 
+deepening mid-level trough is currently digging into southern CA 
+with strengthening diffluence making its way into the Great Basin. 
+As this system traverse NE with time, it will take on a negative 
+tilt bringing strong ascent across the forecast area starting this 
+evening with potentially significant impacts across southern UT. 
+
+The first impacts from this system are currently developing across 
+southwestern UT as downslope winds continue to develop along the I-
+15 corridor from La Verkin to Beaver. As the trough approaches, the 
+low-level wind field has become more southeasterly and oriented 
+orthogonally to higher terrain adjacent to portions of I-15. Per 
+mesoanalysis, 700mb cold air advection (CAA) has been steadily 
+increasing throughout much of the day, and is forecast to continue 
+strengthening into tomorrow morning. This will assist with downward 
+momentum transfer across the ridgelines creating gusty crosswinds 
+along I-15. While NBM guidance has been muted somewhat, CAMs such as 
+the RRFS, REFS, and HRRR have been highlighting this threat since 
+yesterday and continued to increase in magnitude with each model 
+run. While the aforementioned CAMs remain bullish (80% chance on the 
+REFS of exceeding 60mph from Cedar City to Paragonah), the REFS had 
+this threat develop much earlier than NBM. While winds in excess of 
+50mph have been observed near Cedar City, they remain isolated 
+nearby resulting in lower confidence of a more widespread event at 
+this time, potentially owing to inversions just above the surface 
+further NE. An upgrade to High Wind Warning remains in the cards as 
+confidence increases, potentially within the next forecast cycle. 
+
+Next, precipitation looks to begin across southern UT this evening 
+as deep moisture and stronger ascent swings in with the deepening 
+trough. Winter storm conditions are expected to develop across our 
+southern UT mountains, the Duck Creek Village area, and Bryce 
+Canyon, where hourly snowfall rates potentially as high as 3"/hr 
+(70% chance) can't be ruled out. Additionally, gusts in excess of 
+35mph (50-70% chance) may result in instances of blizzard conditions 
+developing across the aforementioned areas. Across our southern UT 
+mountains, generally 6-12 inches of snow is forecast below 8000 
+feet, 1-2 feet of snow above 8000 feet, then amounts potentially as 
+high as 30" across areas such as Brian Head and higher elevation 
+locations in the Pine Valleys. 
+
+Valley rainfall across southwestern UT may result in instances of 
+areal and river flooding developing later tonight into tomorrow 
+morning. Ample moisture will be maintained within this trough as it 
+swings NE towards the Great Basin, bringing rainfall amounts ranging 
+from 0.5"-1.0" to southwestern UT. A marginal risk (level 1 of 4) of 
+excessive rainfall has been issued by the WPC for portions of 
+southwestern UT where rises on area creeks, streams, normally dry 
+washes, slot canyons, and other vulnerable waterways may occur. 
+Rainfall rates will broadly range from 0.01-0.10"/hr, though a 20% 
+chance of rainfall rates to 0.2"/hr exists along the I-15 corridor 
+along a line from Leeds to Kanarraville where terrain may enhance 
+rainfall rates locally.
+
+As this system swings NE, stronger ascent will drift east somewhat 
+resulting in more modest accumulations across our northern and 
+central UT high terrain. The Bear River Range and Uintas can expect 
+to see around 5-10 inches of snow with the Wasatch mountains seeing 
+10-16 inches of snow. Additionally, the upper Cottonwoods are 
+expected to see amounts potentially in excess of 20 inches, 
+especially if prolonged NW flow can be maintained through tomorrow 
+afternoon. Our central UT mountains can broadly expect 10-16 inches 
+of snow tomorrow.
+
+A light dusting of snow is forecast to occur across much of northern 
+UT and portions of central UT as a cold front swings through the 
+area late Saturday evening into Sunday morning, dropping snow levels 
+to valley floors temporarily. Deep moisture is not expected to 
+linger, and with preceding warmer temperatures, only modest 
+accumulations are expected broadly with T-0.5" expected across much 
+of the aforementioned locations. However, a slush up appears 
+possible overnight given crashing temperatures overnight. 
+
+Transient ridging looks to build into the region Sunday afternoon 
+ahead of a weaker system progged to impact the region early Monday 
+morning. This system is expected to be somewhat moisture starved, 
+bringing sub-advisory accumulations to our northern and central UT 
+mountains. Given preceding cold conditions following the previous 
+system, another round of modest valley snow can be expected ranging 
+from T-1" across most of our northern and central UT valleys on 
+Monday. Looking further into the long term, the pattern appears 
+rather progressive overall and potentially displaced further north, 
+bringing more mountain snow at a minimum to northern and central UT. 
+
+&&
+
+.AVIATION...
+
+KSLC...Mountain obscurations look to persist at the KSLC terminal 
+through the afternoon with persistent winds out of the south-
+southeast. Winds look to steadily increase into tomorrow morning 
+ahead of an incoming cold front, with -RA developing around 11z 
+Around 20-22z, the cold front will arrive with a transition to -RASN 
+and MVFR CIGs developing in the wake of the cold front with NW winds 
+filling in. 
+
+REST OF UTAH AND SOUTHWEST WYOMING...Rain showers look to develop 
+across KSGU and KCDC later this evening as a system moves toward the 
+region. Additionally, winds at KCDC have remained rather elevated 
+today as winds downslope off the nearby terrain to the SE of the 
+terminal. This is forecast to continue into tomorrow evening, with 
+gusts potentially reaching 55kts overnight (50-70% chance). 
+Precipitation chances will slowly increase across all area terminals 
+throughout tomorrow, with our northern UT sites seeing primarily -RA 
+through much of the day. This is expected to transition to -RASN in 
+the late afternoon/early evening with the arrival of a cold front at 
+a minimum. 
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory from 11 PM this evening to 5 AM MST 
+     Sunday for UTZ110>113.
+
+     Winter Weather Advisory from 11 PM this evening to 2 AM MST 
+     Sunday for UTZ117.
+
+     Wind Advisory until 2 AM MST Saturday for UTZ122.
+
+     Winter Storm Warning from 8 PM this evening to 11 PM MST 
+     Saturday for UTZ125.
+
+     Winter Weather Advisory from 11 PM this evening to 11 PM MST 
+     Saturday for UTZ126.
+
+     Winter Storm Warning from 11 PM this evening to 11 PM MST 
+     Saturday for UTZ127.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Worster
+AVIATION...Worster
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity

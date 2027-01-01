@@ -1,0 +1,149 @@
+FXUS65 KBOU 012102
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+202 PM MST Fri Jan 1 2027
+
+.KEY MESSAGES... 
+
+- Dry with well above normal temperatures expected again on
+  Saturday, with locally elevated fire weather conditions 
+  Saturday afternoon for the eastern plains.
+
+- Mountain snow likely Saturday evening through midday Sunday.
+  Travel impacts possible across most of the mountain corridors.
+
+- Another round of light mountain snow Monday.
+
+- Generally dry and warm across the lower elevations next week.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 133 PM MST Fri Jan 1 2027
+
+As expected, we're starting 2027 much like how 2026 ended - with
+warm and dry conditions across most of the forecast area. DEN has
+cracked the 60F threshold (63F so far), with most of the Denver
+metro and I-25 corridor in the mid to upper 50s. Temperatures have
+been a bit slower to warm up across the Platte River valley but
+should still hit the mid 50s there. 
+
+Quiet conditions are expected to continue overnight as our much-
+talked about trough/storm system tracks across the mountain west
+overnight into Saturday. A lee cyclone should start to deepen 
+during the morning hours Saturday as southwesterly flow aloft 
+increases. That should allow for surface moisture advection into 
+the far northeast corner of the state where some patchy dense fog 
+or stratus will be possible during the morning hours. That lee 
+cyclone will also likely lead to a fairly pronounced wind and 
+temperature gradient across the I-25 corridor, with weaker winds 
+and cooler temperatures from Boulder north through Fort Collins, 
+with gustier southerly winds leading to warmer temperatures for 
+the Palmer Divide and Denver metro. Elevated fire weather 
+conditions are expected for those locations and the adjacent 
+plains where gusty winds will be common during the afternoon. 
+There is some uncertainty in how well defined the surface cyclone 
+will be and where exactly the shear zone/cooler air will settle 
+across the metro. The HRRR and RRFS are likely too far north with 
+this boundary, but do represent what the cooler side of the 
+boundary will look like (upper 40s, light winds).
+
+Meanwhile, the other story of the weekend will be mountain snow.
+Moisture will be slow to stream into the area during the day
+Saturday, but should sharply increase during the evening hours as
+the main shortwave swings through. The HRRR is rather bullish with
+the snow squall potential with a band of snow riding along the
+mid-level front Saturday evening, and remains bullish with
+orographic snow through the overnight hours. In fact the most
+recent run spits out over an inch of liquid across portions of the
+Park Range... but this is basically double or triple what any 
+other high resolution model has at this time. Either way, 
+orographic snow showers are likely to continue through the first 
+half of Sunday before moisture diminishes and snow showers end. 
+With substantial uncertainty in the QPF and about 24-30 hours 
+before impactful weather would begin we held off on making any 
+decisions about headlines. Either way, travelers should expect 
+wintry conditions across the mountains from Saturday evening 
+through most of Sunday. 
+
+One other lingering question is the wind potential across the
+Front Range. Guidance does favor the development of a brief
+mountain wave during the day Sunday, though this should be
+dampened a bit by moisture west of the divide and limited
+subsidence. Our forecast wind gusts are between the RGEM/ECMWF 
+and the HRRR/RRFS at this point and are generally below high wind 
+criteria.
+
+Across the plains, the main question will be if any of our
+forecast area sees any precipitation. As the shortwave lifts out
+of the state and into western Nebraska the 500mb low should close
+off, with a fairly impressive surface low tracking from northern
+Colorado into central Nebraska. Guidance wraps up moisture around
+this low by Sunday morning, but it appears that this will be just
+a little bit late for our area to benefit. We've kept a chance of
+rain and snow showers in the forecast, with the best chance (~40%)
+of precipitation over Logan/Sedgwick/Phillips counties.
+
+The latter half of Sunday into the first half of Monday looks
+relatively quiet again in between systems. Another shortwave is on
+track to arrive by Monday afternoon or evening, with another round
+of light mountain snow expected. The best chance of impacts will
+be across the northern mountains, with less snow expected for the
+I-70 corridor. Forecast guidance has also been inconsistent with
+the strength of this shortwave so confidence in QPF is still low
+at this time.
+
+Beyond that system, the rest of the week looks mild and dry. Weak
+ridging is expected to build across the central CONUS, with 
+temperatures returning to above/well above normal across the 
+plains. The warmest days look to be Wednesday and Thursday, with 
+our next chance at a storm system coming by the end of the week.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Saturday/...
+Issued at 1043 AM MST Fri Jan 1 2027
+
+VFR conditions expected through the TAF period. Generally light
+and variable winds are expected through the afternoon today across
+all the TAF sites. Hi-res guidance continues to hint at a cyclone
+developing along with a subsequent DCVZ moving across KDEN/KAPA 
+later this afternoon/evening. While winds should transition to the
+NNW at KBJC between 22Z to 00Z, the DCVZ is anticipated to track 
+eastward across KDEN/KAPA as early as 23Z at KAPA and 00Z at KDEN.
+While this tracks eastward, a period of northerly winds is 
+possible on the northern/western side of the boundary, with 
+easterly to southeasterly winds possible on its eastern/southern 
+side. While exact wind direction may be uncertain while this 
+boundary moves, wind speeds are expected to remain under 10kts on 
+the western/northern side, with the southern/eastern side of the 
+boundary expected to see slightly stronger speeds (up to 12kts). 
+Drainage winds should then settle in at KDEN/KAPA by 4Z, with 
+KBJC likely remaining light and variable for the overnight period.
+
+By early Saturday morning, southerly winds are expected to
+increase as a trough approaches, first at KAPA followed by KDEN
+and KBJC. By the late morning (between 16-18Z) winds will 
+increase further, with gusts between 25-35kts possible across the 
+TAF sites. By the afternoon, uncertainties in wind speeds and 
+direction start to increase as there is around a 30% chance that 
+the enhanced southerly flow leads to cyclone development. 
+Depending on if/where the cyclone were to develop would determine 
+impacts across the TAF sites, as there could be a significant 
+difference in wind speeds and directions on either side of the 
+subsequent boundary. Will continue to monitor trends for this 
+potential. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...Hiris
+AVIATION...9
