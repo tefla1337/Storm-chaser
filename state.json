@@ -2,10 +2,13 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T16:24:53.002542-07:00",
-  "Snowbird": "2027-01-01T16:24:53.002542-07:00"
+  "Alta": "2027-01-01T16:34:55.514189-07:00",
+  "Snowbird": "2027-01-01T16:34:55.514189-07:00"
  },
- "maybe": {},
+ "maybe": {
+  "Collins lift": "closed",
+  "High Traverse": "scheduled"
+ },
  "missed": 0,
  "road": [],
  "seen": {
@@ -17,7 +20,7 @@
    "lifts": [
     "Collins"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2027-01-01T04:31:40-07:00",
    "unsure": false,
@@ -57,7 +60,7 @@
    "lifts": [
     "Collins"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-29T16:00:55-07:00",
    "unsure": false,
@@ -115,15 +118,15 @@
    "was_open": false
   },
   "East Baldy Traverse": {
-   "at": "16:23",
+   "at": "16:30",
    "close": "",
-   "iso": "2027-01-01T16:23:10-07:00",
+   "iso": "2027-01-01T16:30:53-07:00",
    "kind": "area",
    "lifts": [
     "Sugarloaf"
    ],
    "reach": false,
-   "s": "closed",
+   "s": "scheduled",
    "since": "2027-01-01T16:23:10-07:00",
    "unsure": false,
    "was_open": true
