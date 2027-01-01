@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T10:30:22.519636-07:00",
-  "Snowbird": "2027-01-01T10:30:22.519636-07:00"
+  "Alta": "2027-01-01T10:35:25.826482-07:00",
+  "Snowbird": "2027-01-01T10:35:25.826482-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -78,18 +78,15 @@
    "was_open": false
   },
   "Catherine's Area": {
-   "at": "17:15",
+   "at": "10:34",
    "close": "",
-   "doubt": true,
-   "iso": "2026-12-31T17:15:09-07:00",
+   "iso": "2027-01-01T10:34:42-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": true,
-   "s": "scheduled",
-   "since": "2026-12-31T17:15:09-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Collins lift": {
    "at": "09:21",
@@ -115,18 +112,15 @@
    "was_open": false
   },
   "East Baldy Traverse": {
-   "at": "17:15",
+   "at": "10:34",
    "close": "",
-   "doubt": true,
-   "iso": "2026-12-31T17:15:07-07:00",
+   "iso": "2027-01-01T10:34:39-07:00",
    "kind": "area",
    "lifts": [
     "Sugarloaf"
    ],
    "reach": true,
-   "s": "scheduled",
-   "since": "2026-12-31T17:15:07-07:00",
-   "was_open": false
+   "s": "open"
   },
   "East Castle": {
    "at": "12:00",
@@ -293,18 +287,15 @@
    "s": "open"
   },
   "Supreme Bowl": {
-   "at": "17:15",
+   "at": "10:34",
    "close": "",
-   "doubt": true,
-   "iso": "2026-12-31T17:15:09-07:00",
+   "iso": "2027-01-01T10:34:42-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": true,
-   "s": "scheduled",
-   "since": "2026-12-31T17:15:09-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Supreme lift": {
    "at": "09:37",
