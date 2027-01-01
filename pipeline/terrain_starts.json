@@ -56,9 +56,9 @@
    "2027-01-02": "Stay at Alta today. The way back can shut early."
   },
   "Mineral Basin": {
-   "any": "High Stakes and Lone Star before the sun crusts them, then the Bookends.",
+   "any": "High Stakes if it's still soft; once the sun crusts it, the north-facing Bookends.",
    "2027-01-02": "Not today: flat light, and the way back to Alta can shut early.",
-   "2027-01-03": "Cross if Devil's Castle is shut. High Stakes first, then the Bookends.",
+   "2027-01-03": "Cross if Devil's Castle is shut. High Stakes if it's soft, then the Bookends.",
    "2027-01-05": "Half day, so stay at Alta unless the Castles are shut."
   },
   "Bookends": {
