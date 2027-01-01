@@ -1,0 +1,79 @@
+FXUS65 KPIH 011239
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+539 AM MST Fri Jan 1 2027
+
+.KEY MESSAGES...
+
+- Waves of Pacific moisture will keep East Idaho unsettled
+  through the weekend, with temperatures and snow levels driving
+  sharp local differences in snow totals.
+
+- Heavy mountain snow shifts back to the Central Mountains later
+  today into Saturday, where a Winter Storm Watch is in effect 
+  for 1 to 2 feet of snow above 6,500 feet.
+
+- A steady stream of Pacific moisture will keep the pattern
+  active throughout the entirety of next week.
+
+&&
+
+.DISCUSSION...
+Issued at 250 AM MST Fri Jan 1 2027
+
+Radar shows precipitation continuing to shift eastward overnight. 
+The bulk of snow will wrap up by sunrise across the southeast 
+highlands, where the Winter Storm Warning will continue through 5 AM 
+MST. Another 1 to 3 inches are anticipated between now and then, 
+after which snow showers will continue through the afternoon. 
+
+Heading into the afternoon, attention turns back to portions of the 
+Central Mountains. A WINTER STORM WATCH is in effect this evening 
+through Saturday evening for the Sun Valley region, Big Lost 
+Highland/Copper Basin, Wood River Foothills, Lost River area, and 
+Beaverhead-Lemhi Highlands. One to two feet of snow is expected 
+above 6,500 feet. REFS 90th Percentile amounts indicate the 
+potential for closer to three feet in the highest elevations during 
+this timeframe. REFS mean totals include one foot for Ketchum and 
+Mackay and 2 to 4 inches in Bellevue and Hailey.
+
+Precipitation will overspread the southeast highlands and eastern 
+mountains again Saturday into Sunday, where up to 5 inches of snow 
+accumulation are forecast over 24 hours, with slightly higher totals 
+likely in the Big Holes and Bear River Range. Between Saturday 
+afternoon and Sunday morning, light accumulation will also be 
+possible across the eastern Magic Valley and Snake River Plain, as 
+snow levels come crashing down behind a front. Forecast 
+accumulations will likely continue to change based on exact timing 
+of the frontal passage and the resultant dropping of snow level to 
+valley floors. Following a brief break on Sunday as a transient 
+ridge shifts through, a steady stream of moisture in southwest flow 
+aloft will keep the active pattern going throughout next week.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SATURDAY/...
+Issued at 538 AM MST Fri Jan 1 2027
+
+IFR to LIFR CIGs/VIS currently at KIDA and KDIJ in -SN. Elsewhere is 
+VFR. Precipitation will continue to trend more showery heading into 
+the morning before another potent round of moisture reaches KSUN 
+after 20z. Low confidence remains in CIG and VIS forecast 
+considering model discrepancies. Another round of moisture will 
+spread west to east just outside of this TAF period, after
+02/12z.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Watch from this evening through Saturday evening 
+for IDZ067>069-073>075.
+
+&&
+
+$$
+
+DISCUSSION...Cropp
+AVIATION...Cropp
