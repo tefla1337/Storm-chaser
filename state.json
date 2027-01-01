@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T15:40:54.674718-07:00",
-  "Snowbird": "2027-01-01T15:40:54.674718-07:00"
+  "Alta": "2027-01-01T15:52:14.199979-07:00",
+  "Snowbird": "2027-01-01T15:52:14.199979-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -183,13 +183,16 @@
    "was_open": false
   },
   "Little Cloud": {
-   "at": "09:16",
+   "at": "15:45",
    "close": "15:45",
-   "iso": "2027-01-01T09:16:11-07:00",
+   "iso": "2027-01-01T15:45:42-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "waiting",
+   "since": "2027-01-01T15:45:42-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Mineral Basin": {
    "at": "15:39",
@@ -246,7 +249,7 @@
    "lifts": [
     "Little Cloud"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-30T08:47:10-07:00",
    "unsure": false,
@@ -330,13 +333,16 @@
    "was_open": false
   },
   "Tram": {
-   "at": "09:16",
+   "at": "15:45",
    "close": "15:45",
-   "iso": "2027-01-01T09:16:11-07:00",
+   "iso": "2027-01-01T15:45:41-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "waiting",
+   "since": "2027-01-01T15:45:41-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "West Baldy": {
    "at": "08:55",
@@ -346,7 +352,7 @@
    "lifts": [
     "Aerial Tram"
    ],
-   "reach": true,
+   "reach": false,
    "s": "open"
   },
   "Wildcat lift": {
