@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T10:25:20.392805-07:00",
-  "Snowbird": "2027-01-01T10:25:20.392805-07:00"
+  "Alta": "2027-01-01T10:30:22.519636-07:00",
+  "Snowbird": "2027-01-01T10:30:22.519636-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -259,18 +259,15 @@
    "was_open": false
   },
   "Rock N' Roll": {
-   "at": "09:23",
+   "at": "10:28",
    "close": "",
-   "doubt": true,
-   "iso": "2027-01-01T09:23:08-07:00",
+   "iso": "2027-01-01T10:28:06-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": true,
-   "s": "closed",
-   "since": "2026-12-31T17:15:08-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Sugarloaf Pass gate": {
    "at": "15:31",
