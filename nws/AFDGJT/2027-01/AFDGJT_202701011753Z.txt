@@ -1,0 +1,138 @@
+FXUS65 KGJT 011753
+AFDGJT
+
+Area Forecast Discussion
+National Weather Service Grand Junction CO
+1053 AM MST Fri Jan 1 2027
+
+.KEY MESSAGES...
+
+- Temperatures will be well above normal through Saturday  
+  before cooling on Sunday. 
+
+- Moderate to heavy snow is expected across the area on 
+  Saturday into early Sunday. The highest amounts will be in the
+  southern mountains. Winter weather highlights are in effect. 
+
+- Wind gusts of 30 to 50 mph will be common Friday through Saturday
+  night. This could cause blowing snow in spots.
+
+- Snow levels could fluctuate throughout the event so some 
+  locations may go rain in the day to snow at night.
+
+&&
+
+.UPDATE...
+Issued at 635 AM MST Fri Jan 1 2027
+
+The snow in the eastern Uinta Mountains is diminishing though light
+snow will continue to fall through this morning. The threat for 
+significant snow accumulations have ended, but gusty winds will
+continue through today and tonight. Hence, allowed the Winter 
+Weather Advisory to expire this morning.
+
+&&
+
+.DISCUSSION...
+Issued at 808 PM MST Thu Dec 31 2026
+
+Nothing glaring as far as change is showing up compared to 24 hours 
+ago with respect to the ongoing forecast. Satellite imagery is 
+showing a large low pressure system off the Pacific Coast feeding 
+the main AR plume into central Cali. The strong SW flow aloft is 
+carrying some of this plume across the Great Basin to the northern 
+Rockies...with northeast Utah just on the edge of the better 
+moisture. SNOTELs across the central and eastern Uintas were 
+responding fairly well earlier but have stalled in the past few 
+hours. The best focus remains upstream over Nevada into northern 
+Utah and Idaho where the surface boundary is anchored and 
+interacting with the strong jet aloft. Orographics will continue to 
+be the main lifting mechanism over the eastern Uintas with light 
+snow possible through tomorrow morning. After this the flow will be 
+backing more to the South as the main cyclone arrives onshore over 
+California. This keeps the main plume to the West and 2027 will 
+start out very warm and mostly dry.  
+
+WARM TEMPERATURES THROUGH SATURDAY WITH WINDS INCREASING:
+
+Southerly warm advective flow will push highs up to some 10 to 20 
+degrees above normal tomorrow afternoon with a mix of higher clouds 
+and sun at times. Due to the warm nature of this storm temperatures 
+drop some on Saturday as the precipitation becomes more widespread 
+but highs for the most part will remain above normal most areas. 
+Even on the back side of the system temperatures settle near 
+seasonable for Sunday. A prefrontal core of stronger mid level winds 
+forms along the UT/CO border tomorrow but robust WAA looks to limit 
+the momentum transfer needed for stronger gusts reaching the ground. 
+A tightening gradient and deepening pressure couplet develops ahead 
+of the approaching front tomorrow night. Wind gusts 30 to 40 mph 
+develop in the 4 Corners area with higher gusts possible over the 
+higher ridges. Overall confidence not high enough for wind 
+highlights. 
+
+ACTIVE WEATHER THIS WEEKEND:
+
+As this system swings into the Intermountain West early Saturday the 
+nose of the strong AR plume will move into southeast Utah.
+This storm continues to look progressive and the highest AR mositure 
+quickly skirts across SW Colorado to the divide by midday. 
+Integrated Water Vapor Transport values in the 200-300 kg/ms range 
+will feed strong southerly orographics across our terrain through 
+Saturday morning...then more westerly in the afternoon with the 
+frontal passage. The southern San Juans are still favored for the 
+highest snow amounts the probability of 8 inches greater than 80 
+percent for most areas above 8000 feet and 12+ inches the same 
+probability above 10K feet or so. This forecast includes the lower 
+snow-to-liquid ratios at the onset of the storm which should creep 
+up toward 12-15:1 Saturday afternoon with the arrival of the colder 
+air aloft. The southeast Utah mountains could also see similar 
+conditions though travel less impacted due to the roadway elevation. 
+Lesser but still significant accumulations over the remaining 
+Colorado High Country is also highly probable and impacts to travel 
+over the higher passes can be expected. Upgraded the watch to a 
+warning and have added some advisories to this forecast as well. 
+Snow levels...precip type and snow accumulation rates still a 
+concern in some of the northern areas and higher valleys to lower 
+elevations as a mix of rain and snow will limit initial 
+accumulations. Trends have been decreasing across the southern 
+foothills of the San Juans as well. Otherwise the forecast for most 
+valleys will around an inch to a dusting. The next system arrives by 
+Monday and brings another round of light snow to the northern and 
+central mountains with a drier and seasonable forecast into midweek.
+
+&&
+
+.AVIATION /18Z TAFS THROUGH 18Z SATURDAY/...
+Issued at 1041 AM MST Fri Jan 1 2027
+
+VFR conditions are expected through 09Z Saturday with mid to
+high clouds drifting through the region. Strong southwesterly to
+southerly flow aloft will produce LLWS at most TAF sites.
+Mountain wave turbulence can also be expected over the next 24
+hours. Strong gusty winds are expected overnight and into 
+Saturday morning as the next system moves through. After 09z, 
+low clouds, valley rain and mountain snow showers move through 
+from the southwest. Expect precipitation to become more 
+widespread after 15z Saturday with ILS breakpoints being reached
+in showers. 
+
+&&
+
+.GJT WATCHES/WARNINGS/ADVISORIES...
+
+CO...Winter Weather Advisory from 10 AM Saturday to noon MST Sunday 
+     for COZ009-012.
+     Winter Weather Advisory from 5 AM Saturday to 8 AM MST Sunday 
+     for COZ017-018.
+     Winter Storm Warning from 5 AM Saturday to 8 AM MST Sunday for 
+     COZ019.
+UT...Winter Weather Advisory from 5 AM Saturday to 5 AM MST Sunday 
+     for UTZ028.
+
+&&
+
+$$
+
+UPDATE...
+DISCUSSION...TGJT
+AVIATION...TGJT
