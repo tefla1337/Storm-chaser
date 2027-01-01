@@ -238,7 +238,8 @@
   "rrfs/2026123018/JHRV.png",
   "rrfs/2026123106/JHRV.png",
   "rrfs/2026123118/JHRV.png",
-  "rrfs/2027010106/JHRV.png"
+  "rrfs/2027010106/JHRV.png",
+  "rrfs/2027010118/JHRV.png"
  ],
  "why": {
   "ens/2026122600/JHRV.png": "issued",
@@ -467,7 +468,8 @@
   "rrfs/2026123018/JHRV.png": "cycle",
   "rrfs/2026123106/JHRV.png": "cycle",
   "rrfs/2026123118/JHRV.png": "cycle",
-  "rrfs/2027010106/JHRV.png": "cycle"
+  "rrfs/2027010106/JHRV.png": "cycle",
+  "rrfs/2027010118/JHRV.png": "cycle"
  },
  "cited_missing": [],
  "waiting_for_complete_run": [],
