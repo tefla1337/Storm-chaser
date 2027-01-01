@@ -1,0 +1,181 @@
+FXUS65 KSLC 010506
+AFDSLC
+
+Area Forecast Discussion
+National Weather Service Salt Lake City UT
+1006 PM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Accumulating mountain snow will continue across northern Utah
+  mountains into Friday, bringing winter driving conditions to
+  associated higher elevation passes and routes. Some road snow or
+  slush will be possible on lower elevation routes nearer the
+  Idaho border.
+
+- Impactful mountain snow accumulation will resume late Friday
+  after a brief relative lull. This will initially favor the
+  southern Utah mountains, shifting to more widespread mountain
+  snow through the day Saturday. Snow levels will drop near to
+  below valley floors Saturday night, allowing potential for light
+  low elevation accumulations.
+
+- Periods of moderate to heavy rain will occur in Friday night
+  into Saturday in lower elevation areas (generally less than 6000
+  feet) of south to southwest Utah. Area washes, streams, rivers,
+  etc. will likely see rises and faster flows.
+
+- Gusty southerly winds will redevelop across Southwest Utah
+  Friday afternoon, with gusts of 40-50 mph expected. Areas
+  downwind of higher terrain, such as near Cedar City, could
+  experience winds in excess of 55 mph.
+
+&&
+
+.DISCUSSION...Moisture associated with a strong atmospheric river 
+(AR) continues to penetrate inland. Despite the terrain of the 
+Seirra-Nevada mountains blocking to an extent, precipitable water 
+within the moisture plume reaches around 150-200%. This is 
+allowing a band of valley rain and accumulating mountain snow to 
+persist, primarily across the northern half of Utah into southwest
+Wyoming. Additional northern mountain snow accumulations of 
+around 3-8" are expected into Friday morning, with locally higher 
+amounts possible in the Upper Cottonwoods and Bear River Range. 
+Snow levels will generally be 5500-7000 feet range. That said, 
+locally rate driven lowering will bring some potential for low 
+elevation snow at areas nearer the Idaho border, such as the 
+northern Utah portions of I-84, I-15, Cache Valley, and Bear River
+Valley.
+
+The trough associated with the AR will amplify and start to shift
+inland Friday on into the weekend. Deep layer flow will trend 
+more southerly as this trough approaches, and after a brief 
+relative lull through mid-Friday, moisture will once again surge 
+back into the area later in the evening. This will bring impactful
+weather to much of the forecast area into early Sunday.
+
+Winds and gusts Saturday afternoon to evening will once again 
+increase across portions of southwest to west Utah as the deep 
+flow is further enhanced. The strongest signal is noted across 
+southwest Utah, especially in locations where the southerly winds 
+can downslope off of terrain (e.g. I-15 corridor between around 
+Cedar City to Paragonah). These areas will see the best potential 
+for gusts around 40-50 mph, with locally up to around 60 mph. A 
+Wind Advisory for this area is in effect from 11 AM to 11 PM 
+Saturday. Elsewhere, many valleys will see another breezy day with
+widespread gusts around 20-35 mph, with higher gusts in the 
+mountains.
+
+Another round of impactful mountain snow will also occur as the 
+AR shifts inland. Snow levels will initially be around 5500-7000 
+feet (lower in areas further north), fall more to around 5000-6000
+feet through the day Saturday, and below 4500 feet Saturday 
+night. Periods of higher precipitation rates may also result in 
+local lowering to snow levels. Precipitation will start to 
+increase across southern Utah Friday night, spreading further 
+northward and becoming more widespread Saturday morning on through
+the day.
+
+Given the strong south to north orientation of the moisture 
+plume, the southern mountains are favored for the higher and more 
+impactful accumulations. Total accumulations of around 6-12" will 
+be possible at more moderate mountain elevations, with 1-2' above 
+8000 feet. Favored terrain includes the Brian Head area mountains 
+and Pine Valley Range especially. At stronger precipitation times,
+snowfall rates may exceed 1-2" per hour. This will make travel at
+such higher elevation routes difficult to hazardous. A Winter 
+Storm Warning will be in effect accordingly.
+
+At lower elevations in south to southwest Utah, generally below 
+6000 feet, precipitation will fall as moderate to at times heavy 
+rain. QPF currently sits at about 0.50" to 1.00" with the highest 
+rate period likely early Saturday morning into Saturday afternoon.
+This will result in area washes, streams, rivers, etc. to see 
+rises and faster flows.
+
+The central and northern mountains will also see impactful snow, 
+albeit generally slightly more modest than further south. Fairly 
+widespread mountain snow accumulation of 6-12" is anticipated, 
+with locally up to 12-16" possible in some of the higher Wasatch 
+area mountains such as the Upper Cottonwoods. With this also 
+bringing travel impacts to higher routes/passes, Winter Weather 
+Advisories will be in effect.
+
+Colder air will allow snow levels to largely drop to 3500-4000 
+feet Saturday night as colder air within the core of the broad 
+trough shifts in. Moisture at this time will gradually be 
+decreasing from south to north, but will see a period where some 
+light central to northern valley snow will be possible before the 
+system departs. Accumulations look light, around a T-0.5", but 
+those traveling overnight should remain aware of potential for 
+light snow/slush.
+
+A transient ridge looks to bring a brief period of drier 
+conditions through Sunday afternoon. The northern stream will 
+remain active though, and models continue to support another drier
+but cooler trailing wave rippling through near the UT/ID border 
+late Sunday evening into early Monday. Light northern mountain 
+snow accumulations up to around 2-5" or so appear possible, with 
+valley snow of around a T-1". Will have to continue to monitor 
+trends, as timing of this could bring some minor impacts to the 
+Monday morning commute, especially if it trends any 
+wetter/stronger. The northern stream appears to remain active into
+the upcoming week, maintaining a progressive pattern that could 
+bring periods of occasional precipitation mostly to northern Utah 
+and southwest Wyoming. Specific details in these subtle systems 
+are murky at best, but so far none of them appear likely to be too
+substantial.
+
+&&
+
+.AVIATION...
+
+KSLC...Light rain showers with main operational impact of terrain
+obscuration will continue in the vicinity of the terminal into 
+Friday morning. There is a 30% chance of showers to impact the 
+terminal with CIGS <6kft generally between 10-14z before the 
+moisture plume moves northward and yields drier conditions through
+the latter half of Friday. Winds remain generally out of the 
+southeast overnight into Friday, though showers early to mid 
+morning bring a 30% chance for winds to briefly shift northerly. 
+Otherwise, increasing southeast winds develop after 20z, with 
+gusts to 20 kts through the evening.
+
+REST OF UTAH AND SOUTHWEST WYOMING...A plume of moisture 
+overspreading northern Utah and southwest Wyoming will yield 
+periods of valley rain and high elevation snow through Friday 
+morning. Showers reach as far south as KSLC late tonight, but will
+gradually lift north through the early morning, with main impacts
+for KOGD and KLGU. There is a 30% chance KLGU sees a switch to 
+snow early in the morning and results in IFR conditions. A lull in
+precipitation is expected areawide on Friday, with main 
+operational impacts across southwest Utah as gusty southerly winds
+develop, with KCDC specifically seeing gusts in excess of 40 kts 
+by late Friday morning into the afternoon.
+
+&&
+
+.SLC WATCHES/WARNINGS/ADVISORIES...
+UT...Winter Weather Advisory until 5 AM MST Friday for UTZ110>112.
+
+     Winter Weather Advisory from 11 PM Friday to 5 AM MST Sunday for 
+     UTZ110>112.
+
+     Winter Weather Advisory from 11 PM Friday to 2 AM MST Sunday for 
+     UTZ117.
+
+     Wind Advisory from 11 AM to 11 PM MST Friday for UTZ122.
+
+     Winter Storm Warning from 8 PM Friday to 11 PM MST Saturday for 
+     UTZ125.
+
+WY...None.
+&&
+
+$$
+
+PUBLIC...Warthen
+AVIATION...Whitlam
+
+For more information from NOAA's National Weather Service visit...
+http://weather.gov/saltlakecity
