@@ -3,79 +3,79 @@ Shown by the app (`app/`, read by `pipeline/app_data.py`). Written by the overni
 "The web app's overview"), after `live/states.md`: it restates that file in plain words and makes no call or snow number of its own. Every update dates
 every section, so an old one drops off the page by itself.
 
-## What changed (2026-12-31, afternoon)
-New Year's snow at Alta comes down a little more, to about 16" on Friday's report from 18" this morning, because the newest HRRR, NBM and European runs all have less falling tonight. The front is now expected to slide north toward Idaho, which is the likely reason. The weekend storm didn't follow. Salt Lake's grid came down onto my 17", and the European came up a touch, so that stays.
+## What changed (2027-01-01)
+Alta's weekend storm grew, to about 20" on the January 2 and 3 reports from 17". NBM and Salt Lake's grid both have more falling from Saturday afternoon into the evening, and the first short-range run to cover the whole storm agrees.
 
-Snowmass is down an inch, to 6", after NBM lost two inches there. No other snow numbers moved.
+Winter Park is down an inch, to 3", likely because the low now forms a little farther north and leaves quicker. Jackson gets its first number for next week, about 14", after the European more than doubled there. No other standing snow numbers moved.
 
-## Headline (2026-12-31, afternoon)
-Alta's deep morning is New Year's Day.
-A colder storm follows on Saturday. The Sierra gets one more night of heavy snow, and new storms line up on the coast while the Rockies dry out after Monday.
+## Headline (2027-01-01)
+A colder storm hits Alta on Saturday.
+Southern California gets the heavy rain and snow on Friday. The Rockies get a short break on Sunday, and the next storms line up off the Northwest.
 
-## Overall (2026-12-31, afternoon)
-<!-- days: 2026-12-31 to 2027-01-01; show: snow, amounts, timing -->
-New Year's Day is the deep one at Alta and a second deep one at Jackson. I have about 16" on Alta's report Friday morning, and nearly all of it is down before the lifts open. It's coming in on a mild southwest flow, so it's heavy snow, and the trees are the place for it while the light sorts itself out.
+## Overall (2027-01-01)
+<!-- days: 2026-12-31 to 2027-01-01; show: snow, days -->
+Jackson had the better Thursday, with 12" at Rendezvous Bowl, and it should have another deep morning on New Year's Day. The light is flat there all day, so the trees are the place. Alta had nothing on Thursday's report and then snow all day and night, heavy snow on a mild southwest flow, with the last of it early Friday.
 
-Jackson gets about 13" more at Rendezvous Bowl, on top of the 12" it reported Thursday. Most of that falls Thursday night, and a few more inches come while the lifts run. It's better snow than Alta's, but the light stays flat all day.
+Then it lets up. The trough behind all this digs in off California on Friday and pulls the moisture south with it, so Southern California gets the worst of it and Utah gets a lull. That's useful at Alta, because the heavy snow has most of a day to settle.
 
-Colorado has the sun instead, dry and mild on firm groomers. The river of moisture behind all this buries the Sierra for one more night, then swings into Southern California on Friday.
+Colorado has the sun, dry and mild on firm groomers.
 
-<!-- days: 2027-01-02 to 2027-01-03; show: snow, amounts, timing -->
-Friday's lull matters, because the heavy snow gets most of a day to settle before the colder storm shows up. That one starts at Alta before first light on Saturday and snows through the day and into the night, on lighter wind. I have about 17" there over Saturday's and Sunday's reports, the last of New Year's included.
+<!-- days: 2027-01-02 to 2027-01-03; show: snow, timing, runs -->
+The colder storm gets to Alta a little before first light on Saturday and snows all day. It comes hardest late in the afternoon, when the trough goes right overhead and the cold air arrives. I have about 20" there over Saturday's and Sunday's reports, and nearly all of it is on Sunday's. The wind on top of Snowbird looks strong on Saturday, and Alta's is a lot lighter.
 
-It lands dense on top of heavy, which is the right order. Saturday is still a storm day on the heavy stuff. Sunday is the one to have, with the storm over, some sun and the best snow of the week so far. Jackson gets about 8".
+Sunday is the one to have. The storm is gone by then, there's some sun, and the snow is dense but better than what's under it. The American runs are the low ones at Alta and the European the high ones, and I'm in between. Jackson gets about 8", and a good part of that is just Friday's leftovers.
 
-Colorado's turn comes Saturday night. Steamboat does best, about 10" by Monday morning, with about 6" at Snowmass and 4" at Winter Park. Saturday is mostly wind there, and Sunday is new snow with cold and hard wind on top.
+Colorado's turn is Saturday night. Steamboat does best, with about 10" by Monday morning, then about 6" at Snowmass and 3" on I-70. I'm least sure about Steamboat, where one good model has a real storm and another has almost nothing. Saturday is mostly wind there, and Sunday is new snow with cold and hard wind on top.
 
-<!-- days: 2027-01-02 to 2027-01-03; hangs on; show: models, runs, mornings -->
-Every run still brings the trough through in one piece, so the storm itself isn't in doubt. What's left is how much snow Alta gets out of it, and how much of that waits for Saturday night.
+<!-- days: 2027-01-04 to 2027-01-04; show: snow, days -->
+A small piece crosses northern Utah Sunday night and is mostly done by Monday morning. It's about 6" at Alta over Monday's and Tuesday's reports, on light wind, and it freshens everything up. Jackson gets about 5". The Sierra and the Northwest take the next real storm while the Rockies go quiet.
 
-The European runs average about 23" at Alta for the two mornings and the American about 13". The main runs part on the timing the same way they did this morning. The European drops most of it on Saturday during the day, and the American saves more for the night, which would be better for Sunday.
+<!-- days: 2027-01-05 to 2027-01-07; show: moisture, amounts, timing -->
+From Tuesday the Pacific sends one wave after another at the Northwest and northern California, on mild air. Jackson sits at the end of that hose. I have about 14" at Rendezvous Bowl over the January 6 to 8 reports, a few inches every day, and it comes in dense.
 
-I lean to the middle, at 17". Those charts run high at Alta, and NBM and Salt Lake's own forecast are both right around my number now. The first short-range run to reach the storm likes Saturday during the day too. It stops at 5 pm, so Thursday evening's runs are the first to show the whole thing.
+Alta waits for Thursday, and gets about 7" of heavy snow by Friday morning. Colorado stays dry until then, and Steamboat picks up a little at the end.
 
-<!-- days: 2027-01-04 to 2027-01-07; show: pattern, mornings -->
-One more piece crosses Sunday night into Monday. It's small, about 6" at Alta over Monday's and Tuesday's reports, but it's cold and calm and it freshens everything up.
+<!-- days: 2027-01-05 to 2027-01-07; hangs on; show: models, runs, mornings -->
+What that one hangs on is how much gets past the ridge over the interior. The European run brings a good piece of it into Utah on Thursday. The American holds it off at Alta until Thursday night and gives the Tetons more, and the Canadian barely brings Alta anything.
 
-Then a ridge builds over the Rockies and it goes quiet by Tuesday. Jackson still picks up a few inches here and there on milder air, while the bigger storms keep hitting the coast.
+On average the European runs have about 12" at Alta for Thursday and Friday mornings and the American about 7". I'm at 7" because it's a mild storm, and those charts run high at Alta when it's warm. At Jackson nobody doubts the snow, and the European has been climbing toward the American for two days.
 
-## Long range (2026-12-31, afternoon)
-It's a good pattern for the West through mid-January, still best on the coast.
+If Sunday's runs keep bringing it farther south, Alta gets a real storm out of it. If the ridge holds, it's Jackson's week.
 
-California and the Northwest stay in the middle of it. The Sierra gets another storm on Sunday, the Northwest and northern California one on Tuesday, and Wednesday's reaches the northern Rockies. For us that means Jackson first, Alta when a piece digs far enough south, and northern Colorado last. The national forecasters lean wet for Utah and Wyoming throughout, and for Colorado only in the second week.
+## Long range (2027-01-01)
+It's a good pattern for the West through mid-January, and it's starting to look better inland.
 
-It's the same deep trough over the eastern Pacific, parked just off the coast. A ridge sits over the interior ahead of it, strongest around the middle of next week, and the flow in between is mild. That means denser snow for now.
+California and the Northwest stay in the middle of it. Sunday's storm hits the Sierra, then the Northwest and northern California take the heaviest from Monday night to Wednesday. By Thursday and Friday the national forecasters have it spreading into the Rockies. For us that's Jackson first, Alta second and northern Colorado last. They lean wet for Utah and Wyoming throughout, and for Colorado only in the second week.
 
-I trust the wet coast and the ridge, because the models have agreed on both for days. I'm less sure about the next storm inland, around Thursday, January 7 and Friday, January 8. The American model has a real one for Alta and Jackson, mostly on Friday, and the regular European has a small one a day earlier.
+It's still the deep trough over the eastern Pacific, parked just off the coast, with a ridge over the interior ahead of it. The flow in between is mild, so the snow stays on the dense side. Nothing in it points to real cold for the West.
 
-If this weekend's runs flatten the ridge, that storm gets to Utah. If it holds, Jackson gets the edge of it and Alta waits for the week of January 11, when the trough may swing across California. The European's big storm for Alta that week shrank a lot at midday, so I wouldn't count on it yet.
+I trust the wet coast, because the models have agreed on it for days and the forecasters are confident too. I trust the ridge a little less than I did yesterday. The European now lets a lot more past it on Thursday than it did a day ago.
 
-## Colorado (2026-12-31, afternoon)
-**In the crosshairs.** Dry, mild and sunny on New Year's Day. Snow comes in Saturday night, January 2 and lasts through Sunday, best at Steamboat with about 10" by Monday morning. The catch is that it's spread over two mornings, and I-70 gets less than half that on a cold, windy Sunday.
+After that it's the week of January 11, when the trough may swing in across California. About two in five of the runs have a big storm at Alta around then, more than usual and still not a likely thing. If the trough comes inland, Utah and Colorado both do well. If it stays parked, the coast keeps most of it.
 
-## Utah (2026-12-31, afternoon)
-**In the middle of it.** New Year's Day is a deep, heavy morning at Alta, with about 16" on the report and a break by midday. The colder storm on Saturday, January 2 lands on top, and Sunday is the day to have. The catch is Saturday, a storm day on heavy snow, when the canyon road may open late.
+## Colorado (2027-01-01)
+**In the crosshairs.** Dry, mild and sunny on New Year's Day. Snow comes in Saturday night, January 2 and lasts through Sunday, best at Steamboat with about 10" by Monday morning. The catch is that the models disagree on Steamboat, and I-70 gets only about 3" on a cold, windy Sunday.
 
-## Wyoming (2026-12-31, afternoon)
-**In the middle of it.** New Year's Day is another powder morning at Jackson, with about 13" more at Rendezvous Bowl, most of it falling Thursday night. The catch is flat light all day. Most of the weekend storm passes to the south, but a few inches keep coming.
+## Utah (2027-01-01)
+**In the middle of it.** The New Year's storm winds down Friday morning at Alta. The colder one arrives on Saturday, January 2, with about 20" by Sunday morning, and Sunday is the day to have. The catch is Saturday, a storm day with strong wind up high, when the canyon road may open late.
 
-## AI and regular European (2026-12-31, run 2026-12-31T00:00Z)
-They're telling the same story through the weekend. The AI is lighter on New Year's at Alta for another run, with 70% of its members wet there in the day to Friday evening against 92% on the regular one. On Saturday's storm they're level, and that gap in timing from yesterday is gone.
+## Wyoming (2027-01-01)
+**In the middle of it.** New Year's Day is another powder morning at Jackson, on top of Thursday's 12". Most of the weekend storm passes to the south, but a few inches keep coming, and next week brings more on milder air. The catch is flat light and denser snow.
 
-The difference that matters is still next week, and this is the third day in a row for it. From Wednesday, January 6 the regular one builds a ridge over the West and the AI keeps the heights lower. By Thursday evening, January 7 that's 55% of the AI's members wet at Alta against 14% on the regular one, and 69% against 37% at Jackson. The AI's side of it has grown since yesterday.
+## AI and regular European (2027-01-01, run 2027-01-01T00:00Z)
+The gap I'd been watching all week mostly closed, and it was the regular one that moved. For Thursday evening, January 7 it has 46% of its members wet at Alta against the AI's 54%. A day ago that was 14% against 55%. So Thursday's storm is no longer something only the AI sees.
 
-If the AI is right, Alta and Jackson both get a mild, midweek storm. If the regular one is, Jackson gets a few inches and Alta stays mostly dry. That's my guess at what each would mean, not something either model says outright.
+Jackson still has a difference. By Thursday evening 88% of the AI's members are wet there and 63% of the regular one's, and a day later it flips, 60% against 79%. That reads like the AI bringing the same storm through a bit sooner. My guess is it changes which morning is the deep one and not how much falls.
 
-I still lean a little toward the AI. The American ensemble has a storm there too, though it now has most of Alta's on Friday, a day later. I'd keep an eye on it and not plan around it until the regular one comes along.
+For Saturday at Alta they're as close as they get, nearly every member wet on both.
 
-## Next 15 days (2026-12-31, run 2026-12-31T00:00Z)
-Alta still comes out above a normal 15 days on all three, about 80" on the European and the AI and 61" on the American, where 50" is usual. Jackson is above normal too, by around half. Saturday, January 2 is the biggest day at Alta on every one of them, and Jackson's is Thursday, December 31.
+Farther out the AI digs the trough deeper off the coast from about Tuesday, January 12. That would favor California first and Utah after. I'd give the AI a little extra credit here, since the regular one just came its way on the last difference, but it's a long way out.
 
-The American is the one that moved. It lost 27" for the same days in two runs, about half of it out of New Year's and the weekend storm. The other two only eased. At Jackson the averages held, though the European members split into two camps.
+## Next 15 days (2027-01-01, run 2027-01-01T00:00Z)
+Alta comes out well above a normal 15 days on all three, 85" on the European, 97" on the AI and 68" on the American, where 50" is usual. Jackson is above normal too, by about half. Saturday, January 2 is the biggest day at Alta on every one of them. Jackson gets its snow a few inches at a time.
 
-For the weekend go by my number, 17" by Sunday at Alta. The chart's European runs higher than Utah's own.
+All three went up for the same days since yesterday, the American by the most at Alta, where it had been falling. At Jackson the European has gained about 16" in two runs, most of it from the middle of next week on.
 
-One later stretch to watch at Alta is around Tuesday, January 12. About a third of the members have a foot and a half or more around it, twice the usual rate but still the less likely outcome. The single European run, now the midday one, cut that storm by more than half and has Alta's next good day on Thursday, January 7 instead. One run that swings that much isn't worth following yet.
+For the weekend go by my number, 20" by Sunday at Alta. The chart's European sits above it and Utah's own charts sit below it.
 
-## Latest look (2026-12-31, 11:21 pm)
-The 00z European run keeps both New Year's storms at Alta and Jackson. NBM is up to 26" for Alta's weekend reports against our 17", which the overnight update will weigh; nothing moved.
+The stretch to watch at Alta is January 10 to 14. About 40% of the members have a foot and a half or more in some three days of it, twice the usual rate and still the less likely outcome. The single European run has its snow on January 10 and 11 and then goes nearly dry, when many of its members are just getting going. No one day stands out, so I wouldn't pick one yet.
