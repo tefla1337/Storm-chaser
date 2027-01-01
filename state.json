@@ -2,14 +2,10 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T16:23:35.786892-07:00",
-  "Snowbird": "2027-01-01T16:23:35.786892-07:00"
+  "Alta": "2027-01-01T16:24:53.002542-07:00",
+  "Snowbird": "2027-01-01T16:24:53.002542-07:00"
  },
- "maybe": {
-  "East Baldy Traverse": "closed",
-  "Sugarloaf lift": "closed",
-  "Wildcat lift": "closed"
- },
+ "maybe": {},
  "missed": 0,
  "road": [],
  "seen": {
@@ -119,15 +115,18 @@
    "was_open": false
   },
   "East Baldy Traverse": {
-   "at": "13:31",
+   "at": "16:23",
    "close": "",
-   "iso": "2027-01-01T13:31:33-07:00",
+   "iso": "2027-01-01T16:23:10-07:00",
    "kind": "area",
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": true,
-   "s": "open"
+   "reach": false,
+   "s": "closed",
+   "since": "2027-01-01T16:23:10-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "East Castle": {
    "at": "12:00",
@@ -297,13 +296,16 @@
    "was_open": false
   },
   "Sugarloaf lift": {
-   "at": "09:18",
+   "at": "16:23",
    "close": "16:00",
-   "iso": "2027-01-01T09:18:22-07:00",
+   "iso": "2027-01-01T16:23:08-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T16:23:08-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Supreme Bowl": {
    "at": "15:00",
@@ -369,13 +371,16 @@
    "s": "open"
   },
   "Wildcat lift": {
-   "at": "09:21",
+   "at": "16:23",
    "close": "16:00",
-   "iso": "2027-01-01T09:21:58-07:00",
+   "iso": "2027-01-01T16:23:09-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T16:23:09-07:00",
+   "unsure": false,
+   "was_open": true
   }
  },
  "snow": {
