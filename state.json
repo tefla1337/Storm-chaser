@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T08:03:26.739786-07:00",
-  "Snowbird": "2027-01-01T08:03:26.739786-07:00"
+  "Alta": "2027-01-01T09:03:40.461199-07:00",
+  "Snowbird": "2027-01-01T09:03:40.461199-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -38,14 +38,14 @@
    "was_open": false
   },
   "Baldy lift": {
-   "at": "15:31",
+   "at": "08:58",
    "close": "15:30",
    "doubt": false,
-   "iso": "2026-12-31T15:31:37-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
@@ -64,10 +64,10 @@
    "was_open": false
   },
   "Bookends": {
-   "at": "08:47",
+   "at": "08:28",
    "close": "",
    "doubt": false,
-   "iso": "2026-12-30T08:47:10-07:00",
+   "iso": "2027-01-01T08:28:08-07:00",
    "kind": "run",
    "lifts": [
     "Mineral Basin"
@@ -146,26 +146,26 @@
    "was_open": false
   },
   "Gad 2": {
-   "at": "15:59",
+   "at": "08:58",
    "close": "16:00",
    "doubt": false,
-   "iso": "2026-12-31T15:59:36-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:59:36-07:00",
    "was_open": false
   },
   "Gadzoom": {
-   "at": "15:59",
+   "at": "08:58",
    "close": "16:00",
    "doubt": false,
-   "iso": "2026-12-31T15:59:36-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:59:36-07:00",
    "was_open": false
   },
@@ -198,58 +198,58 @@
    "was_open": false
   },
   "Little Cloud": {
-   "at": "15:43",
+   "at": "08:58",
    "close": "15:45",
    "doubt": false,
-   "iso": "2026-12-31T15:43:16-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:43:16-07:00",
    "was_open": false
   },
   "Mineral Basin": {
-   "at": "15:31",
+   "at": "08:58",
    "close": "15:30",
    "doubt": false,
-   "iso": "2026-12-31T15:31:37-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
   "Peruvian Tunnel": {
-   "at": "15:31",
+   "at": "08:58",
    "close": "15:30",
    "doubt": false,
-   "iso": "2026-12-31T15:31:37-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
   "Peruvian lift": {
-   "at": "15:59",
+   "at": "08:58",
    "close": "16:00",
    "doubt": false,
-   "iso": "2026-12-31T15:59:36-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:59:36-07:00",
    "was_open": false
   },
   "Powder Paradise": {
-   "at": "07:59",
+   "at": "08:28",
    "close": "",
    "doubt": false,
-   "iso": "2026-12-31T07:59:57-07:00",
+   "iso": "2027-01-01T08:28:08-07:00",
    "kind": "run",
    "lifts": [
     "Mineral Basin"
@@ -354,14 +354,14 @@
    "was_open": false
   },
   "Tram": {
-   "at": "15:43",
+   "at": "08:58",
    "close": "15:45",
    "doubt": false,
-   "iso": "2026-12-31T15:43:16-07:00",
+   "iso": "2027-01-01T08:58:24-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:43:16-07:00",
    "was_open": false
   },
@@ -413,6 +413,10 @@
    ],
    [
     "2027-01-01T07:00:00-07:00",
+    181.0
+   ],
+   [
+    "2027-01-01T08:00:00-07:00",
     181.0
    ]
   ],
