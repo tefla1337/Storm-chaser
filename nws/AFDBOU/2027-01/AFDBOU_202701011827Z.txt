@@ -1,0 +1,117 @@
+FXUS65 KBOU 011827
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1127 AM MST Fri Jan 1 2027
+
+.KEY MESSAGES... 
+
+- Dry with well above normal temperatures expected through
+  Saturday. Locally elevated fire weather conditions Saturday
+  afternoon for the eastern plains.
+
+- A storm system could bring snow to the mountains and portions of
+  the northeast plains Saturday night through Sunday. Considerable
+  uncertainty remains in the storm track at this time.
+
+- There is a 20 percent chance of significant impacts over far
+  northeast Colorado, due to snow and wind, mainly Sunday 
+  morning.
+
+&&
+
+.DISCUSSION /Through Thursday/...
+Issued at 1042 PM MST Thu Dec 31 2026
+
+SW flow aloft will remain in place for Fri with varying amounts of 
+mid and high level moisture embedded in the flow.  Thus no precip is 
+expected across the area.  Temps will remain above normal with highs 
+in the mid 50's to lower 60's across the plains.
+
+By Sat, a storm system will extend from the Great Basin into the 
+swrn US. Ahead of this system, will see increasing SSW flow aloft 
+as sfc low pres intensifies from ern WY into ern CO. As a result,
+this will allow for very windy conditions across the plains with 
+SSW winds gusting up to 50 mph at times during the aftn. As far as
+precip chances, it appears it will remain mainly dry except for a
+slight chc of showers, by late aftn, in the mtns. Temps will 
+remain above normal with readings in the 50's to around 60 across 
+nern CO.
+
+For Sat night into Sun, unfortunately there still remains 
+uncertainty on where a closed upper level low will develop and how 
+fast it will move away from the area.  The GFS continues to develop 
+an upper level low further south over east central CO late Sat night 
+and then moves it into west central NE by Sun aftn.  The Canadian 
+and ECMWF models develop the upper level low further north near the 
+CO-NE border late Sat night and then move it quickly into central 
+South Dakota by Sun aftn. 
+
+Once again, the Canadian and ECMWF solutions would keep the majority 
+of precip to the north and northeast of nern CO.  Meanwhile, the GFS 
+solution would lead to a better chc of precip across far nern CO, 
+with some potential for a narrow band of heavier snow on the west 
+side of the low. In addition, the GFS solution would lead to a 
+threat of strong winds, especially along and near the WY-NE border 
+on Sun.  
+
+In the mtns, will see periods of snow Sat night thru Sun but amounts 
+still look to be in the advisory category. Finally, QG fields do 
+show decent ascent as the system moves across Sat night, so there 
+still could be a brief period of rain showers changing to snow 
+across the plains, even if the system does take a more nrn track.
+
+For the early part of next week, the flow aloft will be WNW with a 
+possible disturbance moving across on Mon. This feature would bring 
+another chc of snow to the mtns with dry conditions over the plains.
+Tue and Wed look dry as zonal flow aloft is over the area. Highs 
+will be above normal both days.
+
+&&
+
+.AVIATION /18Z TAFS through 18Z Saturday/...
+Issued at 1043 AM MST Fri Jan 1 2027
+
+VFR conditions expected through the TAF period. Generally light
+and variable winds are expected through the afternoon today across
+all the TAF sites. Hi-res guidance continues to hint at a cyclone
+developing along with a subsequent DCVZ moving across KDEN/KAPA 
+later this afternoon/evening. While winds should transition to the
+NNW at KBJC between 22Z to 00Z, the DCVZ is anticipated to track 
+eastward across KDEN/KAPA as early as 23Z at KAPA and 00Z at KDEN.
+While this tracks eastward, a period of northerly winds is 
+possible on the northern/western side of the boundary, with 
+easterly to southeasterly winds possible on its eastern/southern 
+side. While exact wind direction may be uncertain while this 
+boundary moves, wind speeds are expected to remain under 10kts on 
+the western/northern side, with the southern/eastern side of the 
+boundary expected to see slightly stronger speeds (up to 12kts). 
+Drainage winds should then settle in at KDEN/KAPA by 4Z, with 
+KBJC likely remaining light and variable for the overnight period.
+
+
+By early Saturday morning, southerly winds are expected to
+increase as a trough approaches, first at KAPA followed by KDEN
+and KBJC. By the late morning (between 16-18Z) winds will 
+increase further, with gusts between 25-35kts possible across the 
+TAF sites. By the afternoon, uncertainties in wind speeds and 
+direction start to increase as there is around a 30% chance that 
+the enhanced southerly flow leads to cyclone development. 
+Depending on if/where the cyclone were to develop would determine 
+impacts across the TAF sites, as there could be a significant 
+difference in wind speeds and directions on either side of the 
+subsequent boundary. Will continue to monitor trends for this 
+potential. 
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+None.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...9
