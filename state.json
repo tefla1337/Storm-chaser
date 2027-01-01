@@ -2,13 +2,10 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T15:34:35.668640-07:00",
-  "Snowbird": "2027-01-01T15:34:35.668640-07:00"
+  "Alta": "2027-01-01T15:35:53.093842-07:00",
+  "Snowbird": "2027-01-01T15:35:53.093842-07:00"
  },
- "maybe": {
-  "Rock N' Roll": "closed",
-  "Supreme lift": "closed"
- },
+ "maybe": {},
  "missed": 0,
  "road": [],
  "seen": {
@@ -256,15 +253,18 @@
    "was_open": false
   },
   "Rock N' Roll": {
-   "at": "10:28",
+   "at": "15:30",
    "close": "",
-   "iso": "2027-01-01T10:28:06-07:00",
+   "iso": "2027-01-01T15:30:30-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
-   "reach": true,
-   "s": "open"
+   "reach": false,
+   "s": "closed",
+   "since": "2027-01-01T15:30:30-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Sugarloaf Pass gate": {
    "at": "15:31",
@@ -304,13 +304,16 @@
    "was_open": true
   },
   "Supreme lift": {
-   "at": "09:37",
+   "at": "15:30",
    "close": "15:30",
-   "iso": "2027-01-01T09:37:41-07:00",
+   "iso": "2027-01-01T15:30:29-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T15:30:29-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Thunder Bowl": {
    "at": "08:29",
