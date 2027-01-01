@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T11:00:31.582184-07:00",
-  "Snowbird": "2027-01-01T11:00:31.582184-07:00"
+  "Alta": "2027-01-01T11:05:35.715864-07:00",
+  "Snowbird": "2027-01-01T11:05:35.715864-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -38,14 +38,14 @@
    "was_open": false
   },
   "Baldy lift": {
-   "at": "08:58",
+   "at": "11:03",
    "close": "15:30",
    "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T11:03:12-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
+   "s": "closed",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
@@ -137,16 +137,13 @@
    "was_open": false
   },
   "Gad 2": {
-   "at": "09:41",
+   "at": "11:03",
    "close": "16:00",
-   "doubt": false,
-   "iso": "2027-01-01T09:41:15-07:00",
+   "iso": "2027-01-01T11:03:12-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
-   "since": "2027-01-01T09:41:15-07:00",
-   "was_open": true
+   "s": "open"
   },
   "Gadzoom": {
    "at": "09:16",
@@ -192,26 +189,26 @@
    "s": "open"
   },
   "Mineral Basin": {
-   "at": "08:58",
+   "at": "11:03",
    "close": "15:30",
    "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T11:03:12-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
+   "s": "closed",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
   "Peruvian Tunnel": {
-   "at": "08:58",
+   "at": "11:03",
    "close": "15:30",
    "doubt": false,
-   "iso": "2027-01-01T08:58:24-07:00",
+   "iso": "2027-01-01T11:03:12-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "hold",
+   "s": "closed",
    "since": "2026-12-31T15:31:37-07:00",
    "was_open": false
   },
@@ -315,7 +312,7 @@
    "lifts": [
     "Gad 2"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T08:29:06-07:00",
    "was_open": false
@@ -386,6 +383,10 @@
    ],
    [
     "2027-01-01T10:00:00-07:00",
+    181.0
+   ],
+   [
+    "2027-01-01T11:00:00-07:00",
     181.0
    ]
   ],
