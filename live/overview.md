@@ -77,5 +77,5 @@ For the weekend go by my number, 17" by Sunday at Alta. The chart's European run
 
 One later stretch to watch at Alta is around Tuesday, January 12. About a third of the members have a foot and a half or more around it, twice the usual rate but still the less likely outcome. The single European run, now the midday one, cut that storm by more than half and has Alta's next good day on Thursday, January 7 instead. One run that swings that much isn't worth following yet.
 
-## Latest look (2026-12-31, 4:33 pm)
-Utah's 12z charts keep both New Year's storms at Alta and Jackson, and no snow number moved. Boulder's forecasters say Sunday's storm track in Colorado is still wide open.
+## Latest look (2026-12-31, 6:16 pm)
+The 18z European and American runs keep both New Year's storms at Alta and Jackson and Sunday's snow in Colorado; nothing moved.
