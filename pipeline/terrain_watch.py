@@ -9,6 +9,9 @@ What it reads, about every 5 minutes on trip days, one small request a page:
   The road  posts on UDOT's Cottonwood Canyons page about Little Cottonwood closing or opening, every second look.
 What it sends (ntfy.sh; the channel is the secret NTFY_TOPIC if set, else the public one in terrain_watch.json):
   - an opening, at the first look that shows it (lifts that start on time wait for the rundown); a closing or hold, once two looks in a row show it, and not the normal end of the day;
+    An area's opening also says how long it was closed, the snow each resort reported since, and where to start (`starts` in terrain_starts.json).
+    Closed since: the resort's own stamp when it stopped being open. "Untouched" only when that holds for the whole time: our looks had no gap
+    in ski hours, or the stamp shows nothing changed in it. Snow: the change in the resort's season total, left out when we have none that old.
   - a rundown at the first look after 9:20 and after noon, so a silent phone means "nothing new" and not "broken";
   - a feed we can't read for 15 minutes, one that looks frozen, or a name that is gone from a list. A page that can't be read never counts as closed.
   A message ntfy won't take waits and is tried again; after two misses it also goes out as a comment on a GitHub issue, which emails him,
@@ -52,6 +55,8 @@ LATE = {"gate": dt.time(15, 20), "area": dt.time(14, 50), "run": dt.time(14, 50)
 LAST_CHAIR_MIN = 10       # a lift that stops this close to its listed closing time is a normal end of the day
 SECOND_LOOK_S = 75
 KEEP_UNSENT_MIN = 45      # an older buzz would mislead more than help
+GAP_MIN = 30              # looks further apart than this, in ski hours, could have missed an opening
+UNTOUCHED_IN, UNTOUCHED_H = 3, 12
 FIELDS = ["seen_mt", "resort", "name", "was", "now", "listed_mt"]
 WORD = {"open": "open", "hold": "on hold", "waiting": "not open yet", "closed": "closed"}
 
@@ -83,7 +88,12 @@ def clock(text):
 
 
 def item(status, stamp, close=None, lifts=()):
-    return {"s": str(status or "unknown"), "at": stamp, "close": close.strftime("%H:%M") if close else "", "lifts": list(lifts)}
+    """stamp: a mountain time, when the resort last changed this line."""
+    return {"s": str(status or "unknown"), "at": f"{stamp:%H:%M}" if stamp else "", "iso": stamp.isoformat() if stamp else "", "close": close.strftime("%H:%M") if close else "", "lifts": list(lifts)}
+
+
+def alta_time(s):
+    return dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S").replace(tzinfo=MT)
 
 
 def read_alta(text):
@@ -97,7 +107,10 @@ def read_alta(text):
         return "open" if v else "closed"
 
     def stamp(x):
-        return str(x.get("updated_at") or "")[11:16]
+        try:
+            return alta_time(x["updated_at"])
+        except (KeyError, TypeError, ValueError):       # an odd stamp costs the stamp, not the list
+            return None
     for x in ls["lifts"]:
         out["lift:" + x["name"]] = item(flag(x["open"]), stamp(x), clock(x.get("closing_at")))
         for r in x["runs"]:
@@ -108,18 +121,27 @@ def read_alta(text):
     for x in ls["terrainAreas"]:
         # Only `closed` had been seen when this was written (page read after closing, Dec 31 2026). Another word is passed on as printed.
         out["area:" + x["name"]] = item(str(x["status"]).strip().lower(), stamp(x), None, [y["name"] for y in x.get("lifts") or []])
-    fresh = dt.datetime.strptime(d["conditions"]["updated_at"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=MT)
-    return out, fresh
+    c = d["conditions"]
+    try:
+        snow = [[alta_time(c["dated_at"]).isoformat(), float(c["year_to_date"])]]
+    except (KeyError, TypeError, ValueError):
+        snow = []           # a weather block without a season total costs the snow line, never the terrain list
+    return out, stamp(c), snow
 
 
 BIRD_WORD = {"on_hold": "hold", "hold": "hold", "expected": "waiting"}
+
+
+def read_bird_snow(text):
+    """[[time, season total]] of its last ten reports, oldest first."""
+    return sorted([alta_time(x["date"]).isoformat(), float(x["computed"]["total"])] for x in json.loads(text) if (x.get("computed") or {}).get("total") is not None)
 
 
 def read_bird(lifts, trails):
     out = {}
 
     def stamp(x):
-        return dt.datetime.fromtimestamp(int(x["updated"]), MT).strftime("%H:%M")
+        return dt.datetime.fromtimestamp(int(x["updated"]), MT)
     lines = []
     for x in json.loads(lifts):
         lines.append((x.get("waitTime") or {}).get("waitTimeUpdated") or "")
@@ -147,18 +169,25 @@ def read_road(text):
     return [(p[:60], p[:260]) for p in posts if ROAD_WHERE.search(p) and ROAD_WHAT.search(p) and "FORECAST" not in p[:90]]
 
 
-def look(now, get=fetch, road=True, skip=()):
-    """{source: {"items"|"posts", "fresh"} or {"error", "refused"}}; one that fails never stops the others."""
-    jobs = {"Alta": lambda: read_alta(get(ALTA)), "Snowbird": lambda: read_bird(get(BIRD + "lifts"), get(BIRD + "trails"))}
+def look(now, get=fetch, road=True, skip=(), snow=True):
+    """{source: {"items"|"posts", "fresh", "snow"} or {"error", "refused"}}; one that fails never stops the others."""
+    def bird():
+        items, fresh = read_bird(get(BIRD + "lifts"), get(BIRD + "trails"))
+        try:
+            return items, fresh, read_bird_snow(get(BIRD + "snow-reports")) if snow else []
+        except Exception as e:
+            print(f"::warning::Snowbird's snow reports: {type(e).__name__}")
+            return items, fresh, []
+    jobs = {"Alta": lambda: read_alta(get(ALTA)), "Snowbird": bird}
     if road:
-        jobs["Road"] = lambda: (read_road(get(ROAD)), None)
+        jobs["Road"] = lambda: (read_road(get(ROAD)), None, [])
     out = {}
     for name, job in jobs.items():
         if name in skip:
             continue
         try:
-            got, fresh = job()
-            out[name] = {"posts" if name == "Road" else "items": got, "fresh": fresh}
+            got, fresh, fell = job()
+            out[name] = {"posts" if name == "Road" else "items": got, "fresh": fresh, "snow": fell}
         except Exception as e:
             out[name] = {"error": f"{type(e).__name__}: {e}"[:200], "refused": isinstance(e, Refused)}
     return out
@@ -210,6 +239,52 @@ def how_to(w, r, seen):
     return ""
 
 
+def when(iso):
+    return dt.datetime.fromisoformat(iso)
+
+
+def inches(snow, since, now):
+    """Snow the resort reported after `since`, by its season total. None unless a total tells what had fallen by then: one from the hour before,
+    or the same one on both sides, or (a little low, so never used to say "none") one from the 3 hours after. None too when no report has come since, or in 12 hours."""
+    hour, snow = dt.timedelta(hours=1), [(when(t), n) for t, n in snow]
+    before, after = [x for x in snow if x[0] <= since], [x for x in snow if x[0] > since]
+    if not after or now - after[-1][0] > dt.timedelta(hours=12):
+        return None
+    if before and (since - before[-1][0] <= hour or before[-1][1] == after[0][1]):
+        base = before[-1][1]
+    elif after[0][0] - since <= 3 * hour and after[-1][1] > after[0][1]:
+        base = after[0][1]
+    else:
+        return None
+    return max(0, round(after[-1][1] - base))
+
+
+def why(cfg, w, old, r, seen, snow, hole, now):
+    """'Closed since Tue 4 pm, 22" since, untouched. Start with ...' for terrain that just opened; no such line for a plain lift or gate, or after
+    a word we don't know. hole: we weren't looking just before this."""
+    out = []
+    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("doubt"):
+        since = when(old["since"])
+        hours, days = (now - since).total_seconds() / 3600, (now.date() - since.date()).days
+        n = inches(snow, since, now)
+        if hours < 3:
+            m = max(2, round(hours * 60))
+            out += [f"Back after {m} minutes."] if old.get("was_open") else []
+        elif days > 14:
+            out.append("First time open in over two weeks.")
+        else:
+            day = f"{since:%b %-d}" if days > 5 else f"{since:%a} {since:%-I:%M %p}".replace(":00", "").replace("AM", "am").replace("PM", "pm")
+            # Another way in (Baldy lift for Mineral Basin) must have been shut as long. `seen` still holds its last look: it comes later in the list.
+            other = seen.get(w.get("also_by"), {})
+            shared = other and (other["s"] == "open" or not other.get("since") or when(other["since"]) - since > dt.timedelta(minutes=30))
+            late = hole or not r["iso"] or now - when(r["iso"]) > dt.timedelta(minutes=15)          # it opened a while ago
+            new = n is not None and n >= UNTOUCHED_IN and hours >= UNTOUCHED_H and not shared and not late
+            out.append(f"Closed since {day}" + ("" if n is None else f', {n}" since' if n else ", no new snow since") + (", untouched." if new else "."))
+    s = cfg.get("starts", {}).get(w["name"], {})
+    out.append(s.get(f"{now:%Y-%m-%d}", s.get("any", "")))
+    return " ".join(x for x in out if x)
+
+
 def rundown(cfg, seen, title, blind):
     lines = []
     for resort in ("Alta", "Snowbird"):
@@ -228,7 +303,8 @@ def rundown(cfg, seen, title, blind):
 
 
 def new_state():
-    return {"seen": {}, "maybe": {}, "failing": {}, "warned": [], "road": None, "day": "", "told": [], "unsent": [], "missed": 0}
+    return {"seen": {}, "maybe": {}, "failing": {}, "warned": [], "road": None, "day": "", "told": [], "unsent": [], "missed": 0,
+            "snow": {}, "looked": {}}
 
 
 def step(cfg, state, got, now):
@@ -261,6 +337,15 @@ def step(cfg, state, got, now):
                 out.append({"title": f"{src}'s page looks frozen", "message": f"It last updated its {part} at {g['fresh']:%-I:%M}. Its terrain list may be old too.",
                             "priority": 3, "tags": ["warning"], "click": PAGE[src]})
 
+    gaps = {}
+    for src in ("Alta", "Snowbird"):
+        g = got.get(src)
+        if g and "items" in g:
+            gaps[src] = gap(state["looked"].get(src), now)
+            state["looked"][src] = now.isoformat()
+            kept = {t: n for t, n in state["snow"].get(src, cfg.get("snow_before", {}).get(src, [])) + (g.get("snow") or [])}
+            state["snow"][src] = [[t, kept[t]] for t in sorted(kept)][-80:]
+
     opened, shut = [], []
     for w in cfg["watch"]:
         g = got.get(w["resort"])
@@ -273,6 +358,12 @@ def step(cfg, state, got, now):
                 out.append({"title": f"{name} is gone from {w['resort']}'s list", "message": "I can't watch it until that's fixed.", "priority": 2, "tags": ["warning"]})
             continue
         old = seen.get(name)
+        if r["s"] != "open":
+            last = gaps[w["resort"]]
+            unbroken = old and old.get("since") and not (last and r["iso"] and when(r["iso"]) > last)
+            r["since"] = old["since"] if unbroken else r["iso"]
+            r["was_open"] = bool(old and (old["s"] == "open" or unbroken and old.get("was_open")))       # did we see it open before this?
+            r["doubt"] = r["s"] not in WORD or bool(old and unbroken and old.get("doubt"))                # a word that may mean partly open
         if old and old["s"] == r["s"]:
             state["maybe"].pop(name, None)
             seen[name] = r
@@ -290,28 +381,30 @@ def step(cfg, state, got, now):
         if quiet and (now.time() < EARLY or r["s"] in ("closed", "hold", "waiting") or (r["kind"] == "lift" and old["s"] != "hold")):
             continue
         if r["s"] == "open" or r["s"] not in WORD:
-            opened.append((w, r))
+            opened.append((w, r, why(cfg, w, old, r, seen, state["snow"].get(w["resort"], []), gaps[w["resort"]], now)))
         elif old["s"] == "open":
-            shut.append((w, r))
+            shut.append((w, r, ""))
         elif r["s"] == "closed" and w.get("star") and r["kind"] == "lift":          # held, and now off for the day
-            shut.append((w, r))
+            shut.append((w, r, ""))
 
     for group, verb, tag in ((opened, "open", "green_circle"), (shut, "closed", "red_circle")):
         if not group:
             continue
         group.sort(key=lambda x: not x[0].get("star"))
-        star, names = any(w.get("star") for w, _ in group), [w["name"] for w, _ in group]
+        star, names = any(w.get("star") for w, *_ in group), [w["name"] for w, *_ in group]
         lead = group[0]
-        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r in group}) == 1 else verb.upper()
-        lines, ways = [], []
-        for w, r in group:
+        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r, _ in group}) == 1 else verb.upper()
+        lines, ways, first = [], [], []        # first: what a lock screen shows, the reason to go
+        for w, r, reason in group:
+            if reason and len(first) < 2:
+                first.append(reason if len(group) == 1 else f"{w['name']}: {reason[0].lower()}{reason[1:]}")
             lines.append(f"{w['name']} ({w['resort']}): {say('', r['s'])}, listed {short(r['at'])}")
             way = how_to(w, r, seen) if group is opened else w.get("strands", "")
             if way and way not in ways:
                 ways.append(way if len(group) == 1 or way.startswith(("From", "Sugar", "Baldy")) else f"{w['name']}: {way[0].lower()}{way[1:]}")
         out.append({"title": f"{word}: {', '.join(names[:3])}{f' +{len(names) - 3}' if len(names) > 3 else ''}",
-                    "message": "\n".join(lines + list(dict.fromkeys(ways)) + [f"Seen {hm}."]),
-                    "priority": (5 if group is opened or any(w.get("strands") for w, _ in group) else 4) if star else 3, "tags": [tag], "click": PAGE[lead[0]["resort"]]})
+                    "message": "\n".join(first + (list(dict.fromkeys(ways)) + lines if first else lines + list(dict.fromkeys(ways))) + [f"Seen {hm}."]),
+                    "priority": (5 if group is opened or any(w.get("strands") for w, *_ in group) else 4) if star else 3, "tags": [tag], "click": PAGE[lead[0]["resort"]]})
 
     road = got.get("Road")
     if road and "posts" in road:
@@ -330,6 +423,19 @@ def step(cfg, state, got, now):
         state["told"].append("noon")
         out.append(rundown(cfg, seen, f"Still watching, {hm}", blind))
     return out, rows
+
+
+def gap(last, now):
+    """When we last looked, if an opening could have come and gone since: a hole of over GAP_MIN in ski hours. Else None. Nights don't count."""
+    if not last:
+        return None
+    last, hole, day = dt.datetime.fromisoformat(last), 0, dt.timedelta(days=1)
+    d = last.replace(hour=0, minute=0, second=0, microsecond=0)
+    while d <= now:
+        a, b = max(last, d.replace(hour=8, minute=30)), min(now, d.replace(hour=16, minute=30))
+        hole += max(0, (b - a).total_seconds() / 60)
+        d += day
+    return last if hole > GAP_MIN else None
 
 
 def short(hhmm):
@@ -450,7 +556,7 @@ def run(cfg, out, minutes, hop):
             save(out, state, [])
             return "again"
         if now.time() >= clock(cfg["from"]):
-            got = look(now, road=looks % 2 == 0, skip=[k for k, t in wait.items() if time.time() < t])
+            got = look(now, road=looks % 2 == 0, snow=looks % 12 == 0, skip=[k for k, t in wait.items() if time.time() < t])
             for k, g in got.items():
                 if g.get("refused"):               # asked to stop: we leave it alone for 30 minutes
                     wait[k] = time.time() + 1800
@@ -467,6 +573,11 @@ def run(cfg, out, minutes, hop):
         hurried = bool(state["maybe"]) and not hurried
 
 
+def config():
+    cfg = json.loads((HERE / "terrain_watch.json").read_text())
+    return {**cfg, **json.loads((HERE / "terrain_starts.json").read_text())}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["due", "run", "look"])
@@ -474,7 +585,7 @@ def main():
     ap.add_argument("--minutes", type=float, default=320)
     ap.add_argument("--hop", type=int, default=0)
     a = ap.parse_args()
-    cfg, now = json.loads((HERE / "terrain_watch.json").read_text()), dt.datetime.now(MT)
+    cfg, now = config(), dt.datetime.now(MT)
     if a.cmd == "due":
         print("yes" if trip_time(cfg, now) else "no")
     elif a.cmd == "look":

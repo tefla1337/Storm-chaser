@@ -1,0 +1,72 @@
+{
+ "about": "Read by terrain_watch.py. `starts`: where to begin in an area that just opened, by day or `any`, from the lap order. `snow_before`: Alta's season total before the watch began: 173 inches at 4 pm on Dec 31 2026, 9 of them that day, and 0 on the reports of Dec 29, 30 and 31 (live/reported.csv).",
+ "snow_before": {
+  "Alta": [
+   ["2026-12-29T06:00:00-07:00", 164.0],
+   ["2026-12-30T06:00:00-07:00", 164.0],
+   ["2026-12-31T06:00:00-07:00", 164.0],
+   ["2026-12-31T16:00:00-07:00", 173.0]
+  ]
+ },
+ "starts": {
+  "High Traverse": {
+   "any": "Jake's first, then work outward: Stone Crusher, High Rustler, Eagle's Nest."
+  },
+  "Ballroom": {
+   "any": "Go now: it's close to Collins and tracks out fast.",
+   "2027-01-02": "Flat light and no trees in there, so stay in the trees off Collins or Wildcat."
+  },
+  "Backside": {
+   "any": "High Greeley first, almost no climb. Gunsight costs 20 minutes up.",
+   "2027-01-02": "Skip it in flat light. The trees off Collins and Wildcat ski better."
+  },
+  "East Baldy Traverse": {
+   "any": "The quick way from the top of Sugarloaf back to the Collins side."
+  },
+  "Devil's Castle": {
+   "any": "Go now, and keep sidestepping past the first tracks. It faces north.",
+   "2027-01-02": "Only if you can see. It's wide open in there, with no trees to ski by."
+  },
+  "East Castle": {
+   "any": "Needs an hour: 30 to 45 minutes up for 890 ft of north-facing snow."
+  },
+  "Baldy Chutes": {
+   "any": "Needs an hour. Patrol's sign at the bootpack says which chutes are open."
+  },
+  "Catherine's Area": {
+   "any": "Short hike, then trees that hold up after Supreme is tracked."
+  },
+  "Rock N' Roll": {
+   "any": "About 1,100 ft right off the top of Supreme, no hike, so lap it."
+  },
+  "Supreme lift": {
+   "any": "Sidewinder and Piney Glade first, then Back Forty."
+  },
+  "Sugarloaf lift": {
+   "any": "Chartreuse or Extrovert, and watch for Devil's Castle."
+  },
+  "Collins lift": {
+   "any": "Fred's Trees until the High Traverse opens, then Jake's."
+  },
+  "Wildcat lift": {
+   "any": "Punch Bowl into Bear Paw, then the Westward Ho trees."
+  },
+  "Sugarloaf Pass gate": {
+   "any": "Worth crossing if Mineral Basin is open and Devil's Castle isn't.",
+   "2027-01-02": "Stay at Alta today. The way back can shut early."
+  },
+  "Mineral Basin": {
+   "any": "High Stakes if it's still soft; once the sun crusts it, the north-facing Bookends.",
+   "2027-01-02": "Not today: flat light, and the way back to Alta can shut early.",
+   "2027-01-03": "Cross if Devil's Castle is shut. High Stakes if it's soft, then the Bookends.",
+   "2027-01-05": "Half day, so stay at Alta unless the Castles are shut."
+  },
+  "Bookends": {
+   "any": "The Endoras or Altar Bowl. They face north, so they outlast High Stakes.",
+   "2027-01-02": "Not today: flat light, and the way back to Alta can shut early."
+  },
+  "Road to Provo": {
+   "any": "Old Ladies first, then Hoop's, out the Knucklehead Traverse."
+  }
+ }
+}

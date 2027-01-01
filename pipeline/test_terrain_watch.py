@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import terrain_watch as T
 
 FIX = pathlib.Path(__file__).parent / "fixtures" / "terrain"
-CFG = json.loads((T.HERE / "terrain_watch.json").read_text())
+CFG = T.config()
+SNOW = (FIX / "snowbird-snow.json").read_text()
 ALTA, LIFTS, TRAILS = [(FIX / n).read_text() for n in ("alta.html", "snowbird-lifts.json", "snowbird-trails.json")]
 fails = []
 
@@ -31,7 +32,7 @@ def at(h, m=0, day=2):
 
 
 # ---- reading the real pages
-alta, fresh = T.read_alta(ALTA)
+alta, fresh, fell = T.read_alta(ALTA)
 bird, _ = T.read_bird(LIFTS, TRAILS)
 both = {"Alta": alta, "Snowbird": bird}
 ok("every watched name is on the real lists, in every place it is looked for",
@@ -40,6 +41,7 @@ ok("names are not repeated", len({w["name"] for w in CFG["watch"]}) == len(CFG["
 ok("closing times", (alta["lift:Supreme"]["close"], bird["lift:Mineral Basin"]["close"], bird["lift:Aerial Tram"]["close"]) == ("15:30", "15:30", "15:45"))
 ok("hours like '9 am - 4 pm '", T.clock("4 pm ") == dt.time(16) and T.clock("12:15 pm") == dt.time(12, 15) and T.clock("x") is None)
 ok("Alta's stamp is mountain time", fresh == dt.datetime(2026, 12, 31, 16, 5, 7, tzinfo=T.MT), fresh)
+ok("season totals", fell == [["2026-12-31T16:00:00-07:00", 173.0]] and T.read_bird_snow(SNOW)[-1] == ["2026-12-31T15:55:00-07:00", 170.0], fell)
 ok("hiking trails are left out", "run:Creek Road (Gad Valley)" not in bird)
 try:
     T.read_alta(ALTA.replace('"open": false', '"open": "no"'))
@@ -93,7 +95,7 @@ ok("both changes are recorded", [r["name"] for r in rows] == ["Mineral Basin", "
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Snowbird=mineral, Alta={"gate:Sugarloaf Pass": "open"}), at(10, 40))
 ok("gate open: the way from Alta", "From Alta: Sugarloaf lift, then the Sugarloaf Pass gate (both open)." in a[0]["message"], a)
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"run:East Castle": "open"}), at(13, 5))
-ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x in a if x["priority"] == 5][0]["title"] and "Off Supreme, then" in a[-1]["message"] + a[0]["message"], a)
+ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x in a if x["priority"] == 5][0]["title"] and "Off Supreme, by" in a[-1]["message"] + a[0]["message"], a)
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Backside": "limited"}), at(11))
 ok("a word never seen is passed on, not dropped", a and "limited" in a[0]["message"], a)
 
@@ -125,8 +127,120 @@ a = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Devil's Castle": "open"}), at
 b = T.step(CFG, copy.deepcopy(s), plus(Alta={"gate:Sugarloaf Pass": "open"}), at(15, 25))[0]
 ok("a late opening still buzzes", any("Devil's Castle" in x["title"] for x in a) and any("OPEN: Sugarloaf Pass gate" in x["title"] for x in b), (a, b))
 g = plus()
-g["Snowbird"]["items"]["lift:Baldy"] = T.item(None, "09:30")
+g["Snowbird"]["items"]["lift:Baldy"] = T.item(None, at(9, 30))
 ok("a list entry with no word doesn't stop the watch", "BALDY" in T.step(CFG, copy.deepcopy(s), g, at(10))[0][0]["title"].upper())
+
+# why go: closed since, snow since, where to start
+w = {**CFG, "starts": {"Ballroom": {"any": "Start with A.", "2027-01-03": "Start with B."}}}
+q = T.new_state()
+
+
+def snowy(total, when, **sets):
+    g = plus(**sets)
+    g["Alta"]["snow"] = [[when.isoformat(), total]]
+    return g
+
+
+def ballroom(state, total, t, cfg=w):
+    g = snowy(total, t.replace(minute=0), Alta={"area:Ballroom": "open"})
+    g["Alta"]["items"]["area:Ballroom"]["iso"] = t.isoformat()
+    got = T.step(cfg, copy.deepcopy(state), g, t)[0]
+    return [x for x in got if "Ballroom" in x["title"]][0]["message"].split("\n")[0]
+
+
+T.step(w, q, snowy(186.0, at(6)), at(9, 21))
+q2 = copy.deepcopy(q)
+for m in range(26, 60, 5):
+    T.step(w, q2, snowy(186.0, at(6)), at(9, m))
+one = ballroom(q2, 186.0, at(10))
+ok("closed since the resort's stamp, snow since by the season totals, where to start", one == "Closed since Tue 4 pm, 22\" since, untouched. Start with A.", one)
+q3 = copy.deepcopy(q2)
+q3["snow"]["Alta"] = q3["snow"]["Alta"][-1:]
+one = ballroom(q3, 186.0, at(10), {**w, "starts": {}})
+ok("no total that old: no inches, not called untouched", one == "Closed since Tue 4 pm.", one)
+g = snowy(186.0, at(6))
+g["Alta"]["items"]["area:Ballroom"]["iso"] = at(11, 40).isoformat()         # it opened and shut while we weren't looking
+q4 = copy.deepcopy(q2)
+T.step(w, q4, g, at(12, 30))
+one = ballroom(q4, 189.0, at(15))
+ok("a hole in our looks and a new stamp: closed since the new stamp", one.startswith("Closed since Sat 11:40 am") and "untouched" not in one, one)
+q5 = copy.deepcopy(q2)
+T.step(w, q5, snowy(186.0, at(6)), at(12, 30))
+one = ballroom(q5, 186.0, at(13))
+ok("a hole, but the resort's stamp hasn't moved: still closed since Tuesday", one.startswith("Closed since Tue 4 pm, 22"), one)
+q6 = copy.deepcopy(q2)
+T.step(w, q6, snowy(186.0, at(6)), at(16, 25))
+T.step(w, q6, snowy(199.0, at(6, day=3)), at(8, 40, day=3))
+ok("the night is no hole, and Sunday has its own start", T.gap(at(16, 25).isoformat(), at(8, 40, day=3)) is None and ballroom(q6, 199.0, at(10, day=3)).endswith("Start with B."))
+q7 = copy.deepcopy(q2)
+T.step(w, q7, plus(Alta={"area:Ballroom": "open"}), at(10))
+for m in (20, 22):
+    g = plus()
+    g["Alta"]["items"]["area:Ballroom"]["iso"] = at(10, 18).isoformat()
+    T.step(w, q7, g, at(10, m))
+one = ballroom(q7, 186.0, at(11, 8))
+ok("shut for a while: how long, no inches", one == "Back after 50 minutes. Start with A.", one)
+one = ballroom(q2, 186.0, at(12))
+ok("opened while we weren't looking: not called untouched", one.startswith("Closed since Tue 4 pm, 22\" since. "), one)
+
+
+def catherine(state, total, t, word="open"):
+    g = snowy(total, t.replace(minute=0), Alta={"area:Catherine's Area": word})
+    g["Alta"]["items"]["area:Catherine's Area"]["iso"] = t.isoformat()
+    return T.step({**w, "starts": {}}, state, g, t)[0]
+
+
+j = T.new_state()
+g = plus()
+g["Alta"]["snow"] = []
+T.step(w, j, g, at(9, 30, day=1))
+g = copy.deepcopy(j)
+one = catherine(g, 181.0, at(9, 40, day=1))
+ok("only the snow since it closed at 3 pm, not the storm before", 'Closed since Thu 3 pm, 8" since, untouched.' in one[0]["message"], one)
+g = copy.deepcopy(j)
+g["snow"]["Alta"] = [["2026-12-31T14:00:00-07:00", 171.0]]
+last = plus(Alta={"area:Catherine's Area": "open"})
+last["Alta"]["items"]["area:Catherine's Area"]["iso"] = at(9, 40, day=1).isoformat()
+one = T.step({**w, "starts": {}}, g, last, at(9, 40, day=1))[0]
+tots = lambda *x: [[at(h, m, day=2).isoformat(), n] for h, m, n in x]
+ok("shut mid-storm: no count when the totals can't say what came after",
+   T.inches(tots((5, 30, 100), (12, 55, 106), (14, 0, 106)), at(10, 0), at(14, 30)) is None
+   and T.inches(tots((9, 0, 100), (15, 0, 104)), at(11, 55), at(15, 30)) is None
+   and T.inches(tots((9, 0, 100), (15, 0, 104)), at(9, 30), at(15, 30)) == 4)
+ok("no report since it closed: no word on snow", one[0]["message"].startswith("Closed since Thu 3 pm.\n"), one)
+g = copy.deepcopy(j)
+one = catherine(g, 181.0, at(9, 40, day=1), "limited")
+two = catherine(g, 181.0, at(9, 45, day=1))
+ok("an unknown word, and the opening after it, claim nothing", "losed since" not in one[0]["message"] + two[0]["message"], (one, two))
+g = plus()
+g["Alta"]["items"]["area:Ballroom"]["iso"] = at(9, 5).isoformat()
+q8 = T.new_state()
+T.step({**w, "starts": {}}, q8, g, at(9, 21))
+one = ballroom(q8, 186.0, at(9, 26), {**w, "starts": {}})
+ok("a stamp from this morning on something we never saw open: no 'back after'", one.startswith("Ballroom (Alta): open"), one)
+q9 = copy.deepcopy(q2)
+q9["looked"]["Alta"] = at(16, 29, day=4).isoformat()
+one = ballroom(q9, 199.0, at(8, 45, day=5))
+ok("a week later it gives the date", one.startswith("Closed since Dec 29,"), one)
+
+
+def mineral_buzz(**first):
+    s = T.new_state()
+    for k in range(2):
+        g = plus(Snowbird=first)
+        g["Snowbird"]["snow"] = [["2026-12-31T15:55:00-07:00", 170.0], [at(5, 30, day=1).isoformat(), 178.0]]
+        T.step(w, s, g, at(9, 21 + 5 * k, day=1))
+    g = plus(Snowbird=mineral)
+    g["Snowbird"]["items"]["lift:Mineral Basin"]["iso"] = at(9, 30, day=1).isoformat()
+    return T.step(w, s, g, at(9, 31, day=1))[0][0]["message"]
+
+
+ok("Mineral Basin untouched only if Baldy lift was shut too", 'since, untouched.' in mineral_buzz() and "untouched" not in mineral_buzz(**{"lift:Baldy": "open"}), (mineral_buzz(), mineral_buzz(**{"lift:Baldy": "open"})))
+ok("months: no date", [x for x in T.step({**w, "starts": {}}, copy.deepcopy(q2), plus(Alta={"area:East Castle": "open"}), at(10))[0]][0]["message"].startswith("First time open in over two weeks."))
+ok("the starts name things we watch", set(CFG["starts"]) <= {x["name"] for x in CFG["watch"]} and all(len(t) <= 100 for v in CFG["starts"].values() for t in v.values()))
+g = plus(Snowbird={"lift:Mineral Basin": "open", "lift:Gad 2": "open"})
+a = T.step(w, copy.deepcopy(q2), g, at(10))[0]
+ok("a plain lift gets no such line", a and "Gad 2: closed" not in a[0]["message"], a)
 
 # feeds
 c, bad = copy.deepcopy(s), {**plus(), "Alta": {"error": "HTTPError: 500"}}
@@ -145,8 +259,8 @@ c, g = copy.deepcopy(s), plus()
 del g["Snowbird"]["items"]["lift:Mineral Basin"]
 a = T.step(CFG, c, g, at(10))[0]
 ok("a name gone from the list is said", len(a) == 1 and a[0]["title"] == "Mineral Basin is gone from Snowbird's list", a)
-ok("one bad page doesn't stop the others", (lambda g: "error" in g["Alta"] and "items" in g["Snowbird"])(
-    T.look(at(9), get=lambda u: {T.BIRD + "lifts": LIFTS, T.BIRD + "trails": TRAILS}.get(u, "nothing"), road=False)))
+ok("one bad page, or no snow report, doesn't stop the others", (lambda g: "error" in g["Alta"] and "items" in g["Snowbird"])(
+    T.look(at(9), get=lambda u: {T.BIRD + "lifts": LIFTS, T.BIRD + "trails": TRAILS, T.BIRD + "snow-reports": "nonsense"}.get(u, "nothing"), road=False)))
 
 
 def refuse(u):
@@ -203,7 +317,7 @@ def replay(d):
     while t.hour < 17:
         for when, resort, k, status in log:
             if when <= t:
-                items[resort][k] = T.item(status, when.strftime("%H:%M"), T.clock(both[resort][k]["close"]))
+                items[resort][k] = T.item(status, when, T.clock(both[resort][k]["close"]))
         got = {r: {"items": copy.deepcopy(x), "fresh": None} for r, x in items.items()}
         told += [(t, m) for m in T.step(lifts_cfg, state, got, t)[0]]
         t += dt.timedelta(minutes=5)
