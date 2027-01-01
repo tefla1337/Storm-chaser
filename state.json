@@ -2,10 +2,14 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T16:03:32.254294-07:00",
-  "Snowbird": "2027-01-01T16:03:32.254294-07:00"
+  "Alta": "2027-01-01T16:23:35.786892-07:00",
+  "Snowbird": "2027-01-01T16:23:35.786892-07:00"
  },
- "maybe": {},
+ "maybe": {
+  "East Baldy Traverse": "closed",
+  "Sugarloaf lift": "closed",
+  "Wildcat lift": "closed"
+ },
  "missed": 0,
  "road": [],
  "seen": {
@@ -31,7 +35,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-04-20T16:43:28-06:00",
    "unsure": false,
@@ -108,7 +112,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-29T15:00:53-07:00",
    "unsure": false,
@@ -182,7 +186,7 @@
    "lifts": [
     "Wildcat"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-31T15:31:21-07:00",
    "unsure": false,
@@ -286,7 +290,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-31T15:31:20-07:00",
    "unsure": false,
@@ -430,6 +434,10 @@
    ],
    [
     "2027-01-01T15:00:00-07:00",
+    181.0
+   ],
+   [
+    "2027-01-01T16:00:00-07:00",
     181.0
    ]
   ],
