@@ -95,7 +95,7 @@ ok("both changes are recorded", [r["name"] for r in rows] == ["Mineral Basin", "
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Snowbird=mineral, Alta={"gate:Sugarloaf Pass": "open"}), at(10, 40))
 ok("gate open: the way from Alta", "From Alta: Sugarloaf lift, then the Sugarloaf Pass gate (both open)." in a[0]["message"], a)
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"run:East Castle": "open"}), at(13, 5))
-ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x in a if x["priority"] == 5][0]["title"] and "Off Supreme, then" in a[-1]["message"] + a[0]["message"], a)
+ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x in a if x["priority"] == 5][0]["title"] and "Off Supreme, by" in a[-1]["message"] + a[0]["message"], a)
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Backside": "limited"}), at(11))
 ok("a word never seen is passed on, not dropped", a and "limited" in a[0]["message"], a)
 
