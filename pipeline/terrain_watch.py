@@ -386,12 +386,14 @@ def step(cfg, state, got, now):
         if r["s"] == "open" or r["s"] not in WORD:
             opened.append((w, r, why(cfg, w, old, r, seen, state["snow"].get(w["resort"], []), gaps[w["resort"]], now)))
         elif old["s"] == "open":
+            state["told"] += ["off " + name] * (r["s"] == "scheduled")
             shut.append((w, r, ""))
         elif r["s"] == "scheduled" and old["s"] == "closed":          # a head start: patrol means to open it today
             if "soon " + name not in state["told"]:
                 state["told"].append("soon " + name)
                 soon.append((w, r, ""))
-        elif r["s"] == "closed" and "soon " + name in state["told"]:          # that plan is off
+        elif r["s"] == "closed" and old["s"] == "scheduled" and "soon " + name in state["told"] and "off " + name not in state["told"]:     # that plan is off
+            state["told"].append("off " + name)
             shut.append((w, r, ""))
         elif r["s"] == "closed" and w.get("star") and r["kind"] == "lift":          # held, and now off for the day
             shut.append((w, r, ""))
