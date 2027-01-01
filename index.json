@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01T10:11+00:00",
- "mb": 142.2,
+ "updated": "2027-01-01T11:03+00:00",
+ "mb": 143.3,
  "max_mb": 800,
  "full": false,
  "files": {
@@ -264,6 +264,7 @@
   "flow/google_weathernext2_ensemble/2026123012.json": "6c1afd6c58ae5b3b",
   "flow/google_weathernext2_ensemble/2026123100.json": "1118313e253d2f12",
   "flow/google_weathernext2_ensemble/2026123112.json": "bd41362345dba73d",
+  "flow/google_weathernext2_ensemble/2027010100.json": "35df19d75e0fe29e",
   "flow/lows_aifs/2026122700.json": "48579ae38fd2f3d1",
   "flow/lows_aifs/2026122712.json": "334214a9a094a636",
   "flow/lows_aifs/2026122800.json": "ede4a84df18e572b",
@@ -558,6 +559,8 @@
   "rrfs/2026123112/CLN.png": "78c3f9c35ebe40e5",
   "rrfs/2026123118/CLN.png": "7e9a3039f9e167c1",
   "rrfs/2026123118/JHRV.png": "424ef6ecd2c18b9e",
+  "rrfs/2027010106/CLN.png": "208c70652286789c",
+  "rrfs/2027010106/JHRV.png": "d7480fce2a728905",
   "text/alta/2026121100.json": "f2d1bfc7f6143e21",
   "text/alta/2026121112.json": "7b4602fb0d400e18",
   "text/alta/2026121200.json": "9edd3a72747d5587",
@@ -1869,6 +1872,7 @@
     "flow/google_weathernext2_ensemble/2026123012.json",
     "flow/google_weathernext2_ensemble/2026123100.json",
     "flow/google_weathernext2_ensemble/2026123112.json",
+    "flow/google_weathernext2_ensemble/2027010100.json",
     "flow/lows_aifs/2026122700.json",
     "flow/lows_aifs/2026122712.json",
     "flow/lows_aifs/2026122800.json",
@@ -2015,7 +2019,8 @@
     "rrfs/2026123006/JHRV.png",
     "rrfs/2026123018/JHRV.png",
     "rrfs/2026123106/JHRV.png",
-    "rrfs/2026123118/JHRV.png"
+    "rrfs/2026123118/JHRV.png",
+    "rrfs/2027010106/JHRV.png"
    ],
    "why": {
     "ens/2026122600/JHRV.png": "issued",
@@ -2079,6 +2084,7 @@
     "flow/google_weathernext2_ensemble/2026123012.json": "cycle",
     "flow/google_weathernext2_ensemble/2026123100.json": "cycle",
     "flow/google_weathernext2_ensemble/2026123112.json": "cycle",
+    "flow/google_weathernext2_ensemble/2027010100.json": "cycle",
     "flow/lows_aifs/2026122700.json": "cycle",
     "flow/lows_aifs/2026122712.json": "cycle",
     "flow/lows_aifs/2026122800.json": "cycle",
@@ -2225,7 +2231,8 @@
     "rrfs/2026123006/JHRV.png": "cycle",
     "rrfs/2026123018/JHRV.png": "cycle",
     "rrfs/2026123106/JHRV.png": "cycle",
-    "rrfs/2026123118/JHRV.png": "cycle"
+    "rrfs/2026123118/JHRV.png": "cycle",
+    "rrfs/2027010106/JHRV.png": "cycle"
    },
    "cited_missing": [],
    "waiting_for_complete_run": []
@@ -2304,6 +2311,7 @@
     "flow/google_weathernext2_ensemble/2026123012.json",
     "flow/google_weathernext2_ensemble/2026123100.json",
     "flow/google_weathernext2_ensemble/2026123112.json",
+    "flow/google_weathernext2_ensemble/2027010100.json",
     "flow/lows_aifs/2026122700.json",
     "flow/lows_aifs/2026122712.json",
     "flow/lows_aifs/2026122800.json",
@@ -2452,6 +2460,7 @@
     "rrfs/2026123106/CLN.png",
     "rrfs/2026123112/CLN.png",
     "rrfs/2026123118/CLN.png",
+    "rrfs/2027010106/CLN.png",
     "text/alta/2026122600.json",
     "text/alta/2026122700.json",
     "text/alta/2026122800.json",
@@ -2535,6 +2544,7 @@
     "flow/google_weathernext2_ensemble/2026123012.json": "cycle",
     "flow/google_weathernext2_ensemble/2026123100.json": "cycle",
     "flow/google_weathernext2_ensemble/2026123112.json": "cycle",
+    "flow/google_weathernext2_ensemble/2027010100.json": "cycle",
     "flow/lows_aifs/2026122700.json": "cycle",
     "flow/lows_aifs/2026122712.json": "cycle",
     "flow/lows_aifs/2026122800.json": "cycle",
@@ -2683,6 +2693,7 @@
     "rrfs/2026123106/CLN.png": "cycle",
     "rrfs/2026123112/CLN.png": "cited",
     "rrfs/2026123118/CLN.png": "cycle",
+    "rrfs/2027010106/CLN.png": "cycle",
     "text/alta/2026122600.json": "issued",
     "text/alta/2026122700.json": "cycle",
     "text/alta/2026122800.json": "cycle",
