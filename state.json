@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T09:23:47.068306-07:00",
-  "Snowbird": "2027-01-01T09:23:47.068306-07:00"
+  "Alta": "2027-01-01T09:38:51.645201-07:00",
+  "Snowbird": "2027-01-01T09:38:51.645201-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -86,7 +86,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": false,
+   "reach": true,
    "s": "scheduled",
    "since": "2026-12-31T17:15:09-07:00",
    "was_open": false
@@ -137,7 +137,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-11-24T12:00:24-07:00",
    "was_open": false
@@ -267,7 +267,7 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T17:15:08-07:00",
    "was_open": false
@@ -304,22 +304,19 @@
    "lifts": [
     "Supreme"
    ],
-   "reach": false,
+   "reach": true,
    "s": "scheduled",
    "since": "2026-12-31T17:15:09-07:00",
    "was_open": false
   },
   "Supreme lift": {
-   "at": "15:31",
+   "at": "09:37",
    "close": "15:30",
-   "doubt": false,
-   "iso": "2026-12-31T15:31:19-07:00",
+   "iso": "2027-01-01T09:37:41-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
-   "since": "2026-12-31T15:31:19-07:00",
-   "was_open": false
+   "s": "open"
   },
   "Thunder Bowl": {
    "at": "08:29",
