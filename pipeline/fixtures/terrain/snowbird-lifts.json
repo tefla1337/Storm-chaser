@@ -1,0 +1,86 @@
+[
+{
+"name": "Aerial Tram",
+"status": "expected",
+"hours": "9 am - 3:45 pm ",
+"updated": 1798756996
+},
+{
+"name": "Peruvian",
+"status": "expected",
+"hours": "9 am - 4 pm",
+"updated": 1798757976
+},
+{
+"name": "Peruvian Tunnel",
+"status": "expected",
+"hours": "9 am - 3:30 pm",
+"updated": 1798756297
+},
+{
+"name": "Chickadee",
+"status": "open",
+"hours": "9 am - 5 pm",
+"updated": 1798732605
+},
+{
+"name": "Little Cloud",
+"status": "expected",
+"hours": "9 am - 3:45 pm",
+"updated": 1798756996
+},
+{
+"name": "Mineral Basin",
+"status": "expected",
+"hours": "9 am - 3:30 pm",
+"updated": 1798756297
+},
+{
+"name": "Baldy",
+"status": "expected",
+"hours": "9 am - 3:30 pm",
+"updated": 1798756297
+},
+{
+"name": "Chickadee Conveyor",
+"status": "expected",
+"hours": "9 am - 4 pm",
+"updated": 1798757976
+},
+{
+"name": "Gad 2",
+"status": "expected",
+"hours": "9 am - 4 pm",
+"updated": 1798757976
+},
+{
+"name": "Gadzoom",
+"status": "expected",
+"hours": "9 am - 4 pm ",
+"updated": 1798757976
+},
+{
+"name": "Mid-Gad",
+"status": "expected",
+"hours": "9 am - 4 pm",
+"updated": 1798757976
+},
+{
+"name": "Wilbere",
+"status": "open",
+"hours": "9 am - 4:30 pm ",
+"updated": 1798732605
+},
+{
+"name": "Baby Thunder",
+"status": "expected",
+"hours": "9 am - 3:45 pm",
+"updated": 1798756996
+},
+{
+"name": "Baby Thunder Conveyor",
+"status": "open",
+"hours": "9 am - 3:30 pm",
+"updated": 1798732605
+}
+]

@@ -1,0 +1,87 @@
+name: Terrain watch (Alta, Snowbird)
+
+# Buzzes Aybars's phone when terrain or a lift opens or closes on his trip days (Aybars, Dec 31 2026). What, when and why: pipeline/terrain_watch.py;
+# the days and the list: pipeline/terrain_watch.json. On any other day `check` ends in seconds.
+# One run watches for up to 5 h 20 min (a job may last 6 h), then starts the next one itself. Every hourly flow run (cron-job.org) also asks
+# "is a watch running?", so one that died is back within the hour.
+# The phone's channel: the secret NTFY_TOPIC if set, else the public one in terrain_watch.json. State: branch terrain-watch, only ever added to.
+on:
+  workflow_run:
+    workflows: ["700 hPa flow table (lane B)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      hop:
+        description: "Set by a run that hands over; leave blank"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.go.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Is it a trip day, and is nobody watching yet?
+        id: go
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOP: ${{ inputs.hop }}
+        run: |
+          go=$(python3 pipeline/terrain_watch.py due)
+          if [ "$go" = yes ] && [ -z "$HOP" ]; then
+            # A run that hands over starts the next one while it is still ending, so only a run without `hop` steps aside: to an older run, or to one
+            # that was handed the watch. Two that start together don't both step aside.
+            for s in in_progress queued; do
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/runs?status=$s&per_page=20" --jq "[.workflow_runs[] | select(.id < $GITHUB_RUN_ID or (.event == \"workflow_dispatch\" and .id != $GITHUB_RUN_ID))] | length")
+              if [ "$n" -gt 0 ]; then go=no; echo "another run is watching"; fi
+            done
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+
+  watch:
+    needs: check
+    if: needs.check.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check out the terrain-watch branch (or start it)
+        run: |
+          bash main/pipeline/checkout_branch.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" terrain-watch out
+          git -C out remote get-url origin >/dev/null 2>&1 || git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git -C out config user.name "terrain-watch"
+          git -C out config user.email "actions@users.noreply.github.com"
+      - name: Watch
+        id: watch
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
+          HOP: ${{ inputs.hop }}
+        run: python3 main/pipeline/terrain_watch.py run --out out --hop "${HOP:-0}"
+      - name: Hand over to a new run
+        # again = its time was up (the count starts over); swap = ntfy is full for this machine. Also after a crash. `hop` counts swaps and
+        # crashes in a row: a fourth crash waits for the hourly check.
+        if: ${{ !cancelled() && (steps.watch.outputs.next == 'again' || steps.watch.outputs.next == 'swap' || (failure() && (inputs.hop || '0') < 4)) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOP: ${{ inputs.hop }}
+          NEXT: ${{ steps.watch.outputs.next }}
+        run: |
+          if [ "$NEXT" = again ]; then hop=1; else hop=$(( ${HOP:-0} + 1 )); fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/terrain_watch.yml/dispatches" -f ref=main -f "inputs[hop]=$hop"
