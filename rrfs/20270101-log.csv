@@ -36,5 +36,12 @@ run_utc,site,part,status,detail
 2027010118,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
 2027010118,*,A,fetch,requests=236 MB=86.4
 2027010118,*,A,done,"requests=236 MB=86.4 fetches=1 leads=12,13,14,17,18,19,36,37,38,41,42,43,60"
+2027010118,CABTP,B,verified,"13 hours, worst 0.0027 in, tolerance 0.0151 in (2.5 px)"
+2027010118,CLN,B,unverified,mean water at f017: picture 0.029 vs NOAA 0.013 (tolerance 0.0151)
+2027010118,CO070,B,verified,"13 hours, worst 0.0028 in, tolerance 0.0151 in (2.5 px)"
+2027010118,JHRV,B,verified,"13 hours, worst 0.0033 in, tolerance 0.0151 in (2.5 px)"
+2027010118,SCEC2,B,verified,"13 hours, worst 0.0044 in, tolerance 0.0151 in (2.5 px)"
+2027010118,SMASS,B,verified,"13 hours, worst 0.0044 in, tolerance 0.0151 in (2.5 px)"
+2027010118,STORM,B,verified,"13 hours, worst 0.0075 in, tolerance 0.0151 in (2.5 px)"
 2027010118,*,H,fetch,requests=6 MB=3.4
 2027010118,*,H,done,"requests=6 MB=3.4 fetches=1 leads=14,38"
