@@ -2,8 +2,8 @@
  "day": "2027-01-01",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T15:52:14.199979-07:00",
-  "Snowbird": "2027-01-01T15:52:14.199979-07:00"
+  "Alta": "2027-01-01T16:03:32.254294-07:00",
+  "Snowbird": "2027-01-01T16:03:32.254294-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -140,22 +140,28 @@
    "was_open": false
   },
   "Gad 2": {
-   "at": "11:03",
+   "at": "16:00",
    "close": "16:00",
-   "iso": "2027-01-01T11:03:12-07:00",
+   "iso": "2027-01-01T16:00:21-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "waiting",
+   "since": "2027-01-01T16:00:21-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Gadzoom": {
-   "at": "09:16",
+   "at": "16:00",
    "close": "16:00",
-   "iso": "2027-01-01T09:16:11-07:00",
+   "iso": "2027-01-01T16:00:21-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "waiting",
+   "since": "2027-01-01T16:00:21-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "High Traverse": {
    "at": "09:22",
@@ -219,13 +225,16 @@
    "was_open": false
   },
   "Peruvian lift": {
-   "at": "10:22",
+   "at": "16:00",
    "close": "16:00",
-   "iso": "2027-01-01T10:22:35-07:00",
+   "iso": "2027-01-01T16:00:21-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "waiting",
+   "since": "2027-01-01T16:00:21-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Powder Paradise": {
    "at": "08:28",
@@ -326,7 +335,7 @@
    "lifts": [
     "Gad 2"
    ],
-   "reach": true,
+   "reach": false,
    "s": "closed",
    "since": "2026-12-31T08:29:06-07:00",
    "unsure": false,
