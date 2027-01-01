@@ -244,15 +244,15 @@ def when(iso):
 
 
 def inches(snow, since, now):
-    """Snow the resort reported after `since`, by its season total. None unless a total tells what had fallen by then: one from the 3 hours before,
-    or the same one on both sides, or (a little low) one from the 3 hours after. None too when no report has come since, or in 12 hours."""
-    h3, snow = dt.timedelta(hours=3), [(when(t), n) for t, n in snow]
+    """Snow the resort reported after `since`, by its season total. None unless a total tells what had fallen by then: one from the hour before,
+    or the same one on both sides, or (a little low, so never used to say "none") one from the 3 hours after. None too when no report has come since, or in 12 hours."""
+    hour, snow = dt.timedelta(hours=1), [(when(t), n) for t, n in snow]
     before, after = [x for x in snow if x[0] <= since], [x for x in snow if x[0] > since]
     if not after or now - after[-1][0] > dt.timedelta(hours=12):
         return None
-    if before and (since - before[-1][0] <= h3 or before[-1][1] == after[0][1]):
+    if before and (since - before[-1][0] <= hour or before[-1][1] == after[0][1]):
         base = before[-1][1]
-    elif after[0][0] - since <= h3 and len(after) > 1:
+    elif after[0][0] - since <= 3 * hour and after[-1][1] > after[0][1]:
         base = after[0][1]
     else:
         return None

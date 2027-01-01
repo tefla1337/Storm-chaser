@@ -202,6 +202,11 @@ g["snow"]["Alta"] = [["2026-12-31T14:00:00-07:00", 171.0]]
 last = plus(Alta={"area:Catherine's Area": "open"})
 last["Alta"]["items"]["area:Catherine's Area"]["iso"] = at(9, 40, day=1).isoformat()
 one = T.step({**w, "starts": {}}, g, last, at(9, 40, day=1))[0]
+tots = lambda *x: [[at(h, m, day=2).isoformat(), n] for h, m, n in x]
+ok("shut mid-storm: no count when the totals can't say what came after",
+   T.inches(tots((5, 30, 100), (12, 55, 106), (14, 0, 106)), at(10, 0), at(14, 30)) is None
+   and T.inches(tots((9, 0, 100), (15, 0, 104)), at(11, 55), at(15, 30)) is None
+   and T.inches(tots((9, 0, 100), (15, 0, 104)), at(9, 30), at(15, 30)) == 4)
 ok("no report since it closed: no word on snow", one[0]["message"].startswith("Closed since Thu 3 pm.\n"), one)
 g = copy.deepcopy(j)
 one = catherine(g, 181.0, at(9, 40, day=1), "limited")
