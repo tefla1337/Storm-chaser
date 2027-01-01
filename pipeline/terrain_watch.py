@@ -5,13 +5,14 @@ What it reads, about every 5 minutes on trip days, one small request a page:
   Snowbird  api.snowbird.com lifts and trails, the feed behind its lift and trail page. Words: open, on_hold, expected, closed.
             It goes back to `expected` after closing time. Trails keep the last day's `open` overnight, so only a change counts.
   Alta      the block of data inside alta.com/lift-terrain-status (its /api/ is closed to robots and is not used): lifts, gates to
-            Snowbird, terrain areas, runs.
+            Snowbird, terrain areas, runs. An area says `scheduled` when patrol means to open it.
   The road  posts on UDOT's Cottonwood Canyons page about Little Cottonwood closing or opening, every second look.
 What it sends (ntfy.sh; the channel is the secret NTFY_TOPIC if set, else the public one in terrain_watch.json):
   - an opening, at the first look that shows it (lifts that start on time wait for the rundown); a closing or hold, once two looks in a row show it, and not the normal end of the day;
     An area's opening also says how long it was closed, the snow each resort reported since, and where to start (`starts` in terrain_starts.json).
     Closed since: the resort's own stamp when it stopped being open. "Untouched" only when that holds for the whole time: our looks had no gap
     in ski hours, or the stamp shows nothing changed in it. Snow: the change in the resort's season total, left out when we have none that old.
+  - an area going from closed to scheduled after the morning rundown: a head start;
   - a rundown at the first look after 9:20 and after noon, so a silent phone means "nothing new" and not "broken";
   - a feed we can't read for 15 minutes, one that looks frozen, or a name that is gone from a list. A page that can't be read never counts as closed.
   A message ntfy won't take waits and is tried again; after two misses it also goes out as a comment on a GitHub issue, which emails him,
@@ -58,7 +59,9 @@ KEEP_UNSENT_MIN = 45      # an older buzz would mislead more than help
 GAP_MIN = 30              # looks further apart than this, in ski hours, could have missed an opening
 UNTOUCHED_IN, UNTOUCHED_H = 3, 12
 FIELDS = ["seen_mt", "resort", "name", "was", "now", "listed_mt"]
-WORD = {"open": "open", "hold": "on hold", "waiting": "not open yet", "closed": "closed"}
+WORD = {"open": "open", "hold": "on hold", "waiting": "not open yet", "scheduled": "scheduled to open", "closed": "closed"}     # Alta's areas say
+                          # "scheduled" from about 5:15 pm the day before (first read Jan 1 2027)
+SHUT = tuple(s for s in WORD if s != "open")
 
 
 class Refused(Exception):
@@ -208,7 +211,7 @@ def reading(w, items):
 def too_late(r, now):
     """Is a closing at this hour just the end of the day, or an opening no use any more?"""
     t = now.time()
-    if r["kind"] != "lift" and r["s"] not in ("closed", "hold", "waiting"):
+    if r["kind"] != "lift" and r["s"] not in SHUT:
         return t >= TOO_LATE
     if r["kind"] == "lift":
         close = clock(r["close"]) or dt.time(15, 30)
@@ -263,7 +266,7 @@ def why(cfg, w, old, r, seen, snow, hole, now):
     """'Closed since Tue 4 pm, 22" since, untouched. Start with ...' for terrain that just opened; no such line for a plain lift or gate, or after
     a word we don't know. hole: we weren't looking just before this."""
     out = []
-    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("doubt"):
+    if r["s"] == "open" and (old["kind"] in ("area", "run") or w.get("terrain")) and old.get("since") and not old.get("unsure"):
         since = when(old["since"])
         hours, days = (now - since).total_seconds() / 3600, (now.date() - since.date()).days
         n = inches(snow, since, now)
@@ -293,7 +296,7 @@ def rundown(cfg, seen, title, blind):
             continue
         mine = [(w["name"], seen[w["name"]]["s"]) for w in cfg["watch"] if w["resort"] == resort and w["name"] in seen]
         parts = []
-        for state in dict.fromkeys(["hold", "waiting", "closed"] + [s for _, s in mine if s != "open"]):
+        for state in dict.fromkeys(["hold", "scheduled", "waiting", "closed"] + [s for _, s in mine if s != "open"]):
             names = [n for n, s in mine if s == state]
             if names:
                 parts.append(f"{say('', state).capitalize()}: {', '.join(names)}.")
@@ -346,7 +349,7 @@ def step(cfg, state, got, now):
             kept = {t: n for t, n in state["snow"].get(src, cfg.get("snow_before", {}).get(src, [])) + (g.get("snow") or [])}
             state["snow"][src] = [[t, kept[t]] for t in sorted(kept)][-80:]
 
-    opened, shut = [], []
+    opened, soon, shut = [], [], []
     for w in cfg["watch"]:
         g = got.get(w["resort"])
         if not g or "error" in g:
@@ -363,7 +366,7 @@ def step(cfg, state, got, now):
             unbroken = old and old.get("since") and not (last and r["iso"] and when(r["iso"]) > last)
             r["since"] = old["since"] if unbroken else r["iso"]
             r["was_open"] = bool(old and (old["s"] == "open" or unbroken and old.get("was_open")))       # did we see it open before this?
-            r["doubt"] = r["s"] not in WORD or bool(old and unbroken and old.get("doubt"))                # a word that may mean partly open
+            r["unsure"] = r["s"] not in WORD or bool(unbroken and old.get("unsure"))                # a word that may mean partly open
         if old and old["s"] == r["s"]:
             state["maybe"].pop(name, None)
             seen[name] = r
@@ -378,28 +381,36 @@ def step(cfg, state, got, now):
         rows.append(dict(zip(FIELDS, [f"{now:%Y-%m-%d %H:%M}", w["resort"], name, old["s"], r["s"], r["at"]])))
         if too_late(r, now):
             continue
-        if quiet and (now.time() < EARLY or r["s"] in ("closed", "hold", "waiting") or (r["kind"] == "lift" and old["s"] != "hold")):
+        if quiet and (now.time() < EARLY or r["s"] in SHUT or (r["kind"] == "lift" and old["s"] != "hold")):
             continue
         if r["s"] == "open" or r["s"] not in WORD:
             opened.append((w, r, why(cfg, w, old, r, seen, state["snow"].get(w["resort"], []), gaps[w["resort"]], now)))
         elif old["s"] == "open":
+            state["told"] += ["off " + name] * (r["s"] == "scheduled")
+            shut.append((w, r, ""))
+        elif r["s"] == "scheduled" and old["s"] == "closed":          # a head start: patrol means to open it today
+            if "soon " + name not in state["told"]:
+                state["told"].append("soon " + name)
+                soon.append((w, r, ""))
+        elif r["s"] == "closed" and old["s"] == "scheduled" and "soon " + name in state["told"] and "off " + name not in state["told"]:     # that plan is off
+            state["told"].append("off " + name)
             shut.append((w, r, ""))
         elif r["s"] == "closed" and w.get("star") and r["kind"] == "lift":          # held, and now off for the day
             shut.append((w, r, ""))
 
-    for group, verb, tag in ((opened, "open", "green_circle"), (shut, "closed", "red_circle")):
+    for group, verb, tag in ((opened, "open", "green_circle"), (soon, "scheduled", "hourglass"), (shut, "closed", "red_circle")):
         if not group:
             continue
         group.sort(key=lambda x: not x[0].get("star"))
         star, names = any(w.get("star") for w, *_ in group), [w["name"] for w, *_ in group]
         lead = group[0]
-        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r, _ in group}) == 1 else verb.upper()
+        word = say("", lead[1]["s"]).upper() if len({r["s"] for _, r, _ in group}) == 1 and not (group is shut and lead[1]["s"] == "scheduled") else verb.upper()
         lines, ways, first = [], [], []        # first: what a lock screen shows, the reason to go
         for w, r, reason in group:
             if reason and len(first) < 2:
                 first.append(reason if len(group) == 1 else f"{w['name']}: {reason[0].lower()}{reason[1:]}")
             lines.append(f"{w['name']} ({w['resort']}): {say('', r['s'])}, listed {short(r['at'])}")
-            way = how_to(w, r, seen) if group is opened else w.get("strands", "")
+            way = how_to(w, r, seen) if group is not shut else w.get("strands", "")
             if way and way not in ways:
                 ways.append(way if len(group) == 1 or way.startswith(("From", "Sugar", "Baldy")) else f"{w['name']}: {way[0].lower()}{way[1:]}")
         out.append({"title": f"{word}: {', '.join(names[:3])}{f' +{len(names) - 3}' if len(names) > 3 else ''}",

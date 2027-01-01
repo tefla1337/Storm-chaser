@@ -99,6 +99,25 @@ ok("East Castle open in one of its two places", "OPEN: East Castle" == [x for x 
 a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Backside": "limited"}), at(11))
 ok("a word never seen is passed on, not dropped", a and "limited" in a[0]["message"], a)
 
+a, _ = T.step(CFG, copy.deepcopy(s), plus(Alta={"area:Backside": "scheduled"}), at(10))
+ok("closed to scheduled is a head start", len(a) == 1 and a[0]["title"] == "SCHEDULED TO OPEN: Backside" and "Off Collins." in a[0]["message"] and "losed since" not in a[0]["message"], a)
+f = copy.deepcopy(s)
+flips = [[m["title"] for m in T.step(CFG, f, plus(Alta={"area:Backside": x}), at(10, 5 * k))[0]] for k, x in enumerate(["scheduled", "closed", "scheduled", "closed", "scheduled", "open"])]
+ok("one head start a day, and word when the plan is off", flips == [["SCHEDULED TO OPEN: Backside"], ["CLOSED: Backside"], [], [], [], ["OPEN: Backside"]], flips)
+T.step(CFG, f, plus(Alta={"area:Backside": "scheduled"}), at(10, 30))
+a = [m for k, x in ((35, "scheduled"), (40, "closed")) for m in T.step(CFG, f, plus(Alta={"area:Backside": x}), at(10, k))[0]]
+ok("open to scheduled to closed is one closing", [x["title"] for x in a] == ["CLOSED: Backside"], a)
+e = T.new_state()
+plan = {"area:Catherine's Area": "scheduled", "area:Backside": "closed"}
+a = [m for h, mi in ((7, 3), (8, 40), (9, 21)) for m in T.step(CFG, e, plus(Alta=plan), at(h, mi))[0]]
+ok("the rundown lists what is scheduled", len(a) == 1 and "Scheduled to open: Catherine's Area." in a[0]["message"], a)
+old = copy.deepcopy(e)
+old["seen"]["Catherine's Area"].update(s="scheduled", doubt=True)          # as the first version saved it
+T.step(CFG, old, plus(Alta=plan), at(9, 26))
+ok("scheduled is no longer a word in doubt", not old["seen"]["Catherine's Area"]["unsure"])
+a, _ = T.step(CFG, e, plus(Alta={**plan, "area:Catherine's Area": "open"}), at(9, 31))
+ok("scheduled to open says since when it was closed", a[0]["title"] == "OPEN: Catherine's Area" and a[0]["message"].startswith("Closed since"), a)
+
 # closings
 c = copy.deepcopy(s)
 T.step(CFG, c, plus(Alta={"gate:Sugarloaf Pass": "open"}), at(11))
