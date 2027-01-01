@@ -1,0 +1,101 @@
+FXUS65 KPIH 010554
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+1054 PM MST Thu Dec 31 2026
+
+.KEY MESSAGES...
+
+- Waves of Pacific moisture will keep East Idaho unsettled
+  through the weekend, with temperatures and snow levels driving
+  sharp local differences in snow totals.
+
+- A Winter Storm Warning continues for the southern highlands
+  tonight (6 to 12" total, locally up to 12 to 18"), while lower 
+  elevations like the Snake Plain face rain-to-snow uncertainty.
+
+- Heavy mountain snow shifts back to the Central Mountains for
+  late New Year's Day into Saturday, where a Winter Storm Watch is
+  in effect for 1 to 2 feet above 6,500 feet.
+
+&&
+
+.DISCUSSION...
+Issued at 152 PM MST Thu Dec 31 2026
+
+A complex synoptic pattern remains anchored over the western 
+CONUS, keeping deep moisture locked over East Idaho. The cold 
+front that cleared the area overnight and early this morning 
+stalled near the Utah border, and is lifting back north as a 
+warm front today, allowing light snow across the south to surge 
+northward once again. Temperature uncertainty remains the 
+primary limiting factor for accumulation totals. The feature 
+shifts east late this evening into overnight as another cold 
+front, opening the door for an additional round of lower-
+elevation snow. Similar waves repeat on Friday (New Year's Day) 
+and again on Saturday.
+
+Through tonight, model spread remains wide, especially across 
+warmer lower elevations. NBM probabilistic low-end guidance 
+favors all rain with no new snow across the Snake River Plain, 
+whereas high-end outcomes reach 3 to 4 inches in northern 
+portions and 1 to 2 inches in southern portions. REFS 
+probabilities are notably higher across the Snake Plain north of 
+American Falls (roughly 1 to 5 inches), even as the RRFS holds 850
+mb wet-bulb temperatures above 0°C (a useful proxy for rain/snow 
+discriminator for East Idaho). Persistent southerly 850 and 700 
+mb flow further complicates precipitation type by intoducing weak
+downslope warming potential, particularly along and near the I-86
+corridor. While QPF has been nudged slightly upward, overnight 
+snow amounts remain low to modest. A WINTER STORM WARNING remains 
+in effect for the southern highlands and portions of the eastern 
+highlands, where confidence is highest for 6 to 12 inches 
+(supported by low- end guidance) and high-end pockets reach 12 to 
+18 inches, especially across the Bear River Range.
+
+From Friday (New Year's Day) into the weekend, the focus for
+heavy orographically driven snow shifts back to the Central
+Mountains, with multi-day totals measured in feet along south
+and southwest-facing slopes from near Ketchum to Monida Pass and
+high-end ridge totals up to 3 feet. A WINTER STORM WATCH has
+been issued for Friday evening through Saturday evening for 1 to 2
+feet above 6,500 feet. Elsewhere in the mountains, totals 
+generally look to run 5 to 8 inches, with lower elevations 
+topping out near an inch. One final round arrives Sunday as the 
+broad trough exits east, though amounts look lighter. Looking into
+next week, another deep Pacific low develops offshore and sends 
+periodic moisture plumes into Idaho. Snow levels, temperatures, 
+and frontal timing will continue to drive forecast fluctuations.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SATURDAY/...
+Issued at 1034 PM MST Thu Dec 31 2026
+
+Current observations show conditions bouncing between MVFR and 
+IFR for KPIH and KBYI, with IFR conditions for KIDA, KSUN and 
+KDIJ as rain and snow move through those areas. IFR conditions 
+due to low CIGS/VIS is expected for most of this forecast 
+period; a brief improvement in CIGS/VIS is posssible through 
+early morning to late afternoon, however confidence is low due 
+to model uncertainty. KSUN conditions are expected to 
+deteriorate to IFR/LIFR around 22Z into the next day as another 
+round of snow moves in for that area. Winds are expected to 
+increase around 18Z, with gusts up to or below 15 knots.
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Storm Warning until 5 AM MST Friday for IDZ058-060-062-
+063.
+Winter Storm Watch from Friday evening through Saturday 
+evening for IDZ067>069-073>075.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...Jacoby/Messick
