@@ -2,8 +2,8 @@
  "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-02T09:22:56.247563-07:00",
-  "Snowbird": "2027-01-02T09:22:56.247563-07:00"
+  "Alta": "2027-01-02T09:38:01.815253-07:00",
+  "Snowbird": "2027-01-02T09:38:01.815253-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -31,7 +31,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-04-20T16:43:28-06:00",
    "unsure": false,
@@ -108,7 +108,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-29T15:00:53-07:00",
    "unsure": false,
@@ -122,7 +122,7 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2027-01-01T16:23:10-07:00",
    "unsure": false,
@@ -280,23 +280,20 @@
    "lifts": [
     "Sugarloaf"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T15:31:20-07:00",
    "unsure": false,
    "was_open": false
   },
   "Sugarloaf lift": {
-   "at": "16:23",
+   "at": "09:34",
    "close": "16:00",
-   "iso": "2027-01-01T16:23:08-07:00",
+   "iso": "2027-01-02T09:34:36-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
-   "since": "2027-01-01T16:23:08-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Supreme Bowl": {
    "at": "05:04",
