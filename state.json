@@ -2,8 +2,8 @@
  "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-02T08:57:45.222486-07:00",
-  "Snowbird": "2027-01-02T08:57:45.222486-07:00"
+  "Alta": "2027-01-02T09:17:52.959582-07:00",
+  "Snowbird": "2027-01-02T09:17:52.959582-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -17,7 +17,7 @@
    "lifts": [
     "Collins"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-29T16:00:58-07:00",
    "unsure": false,
@@ -57,7 +57,7 @@
    "lifts": [
     "Collins"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-29T16:00:55-07:00",
    "unsure": false,
@@ -92,16 +92,13 @@
    "was_open": true
   },
   "Collins lift": {
-   "at": "16:30",
+   "at": "09:15",
    "close": "16:30",
-   "iso": "2027-01-01T16:30:21-07:00",
+   "iso": "2027-01-02T09:15:45-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
-   "since": "2027-01-01T16:30:21-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Devil's Castle": {
    "at": "15:00",
@@ -171,7 +168,7 @@
    "lifts": [
     "Collins"
    ],
-   "reach": false,
+   "reach": true,
    "s": "scheduled",
    "since": "2027-01-01T16:30:49-07:00",
    "unsure": false,
@@ -185,7 +182,7 @@
    "lifts": [
     "Wildcat"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T15:31:21-07:00",
    "unsure": false,
@@ -362,16 +359,13 @@
    "s": "open"
   },
   "Wildcat lift": {
-   "at": "16:23",
+   "at": "09:15",
    "close": "16:00",
-   "iso": "2027-01-01T16:23:09-07:00",
+   "iso": "2027-01-02T09:15:44-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "closed",
-   "since": "2027-01-01T16:23:09-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   }
  },
  "snow": {
@@ -447,6 +441,10 @@
    [
     "2027-01-02T08:00:00-07:00",
     185.0
+   ],
+   [
+    "2027-01-02T09:00:00-07:00",
+    186.0
    ]
   ],
   "Snowbird": [
