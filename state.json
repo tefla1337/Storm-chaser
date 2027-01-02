@@ -2,8 +2,8 @@
  "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-02T09:38:01.815253-07:00",
-  "Snowbird": "2027-01-02T09:38:01.815253-07:00"
+  "Alta": "2027-01-02T09:43:05.318140-07:00",
+  "Snowbird": "2027-01-02T09:43:05.318140-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -161,18 +161,15 @@
    "s": "open"
   },
   "High Traverse": {
-   "at": "16:30",
+   "at": "09:41",
    "close": "",
-   "iso": "2027-01-01T16:30:49-07:00",
+   "iso": "2027-01-02T09:41:21-07:00",
    "kind": "area",
    "lifts": [
     "Collins"
    ],
    "reach": true,
-   "s": "scheduled",
-   "since": "2027-01-01T16:30:49-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Keyhole gate": {
    "at": "15:31",
@@ -259,15 +256,15 @@
    "was_open": false
   },
   "Rock N' Roll": {
-   "at": "05:04",
+   "at": "09:41",
    "close": "",
-   "iso": "2027-01-02T05:04:49-07:00",
+   "iso": "2027-01-02T09:41:56-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": false,
-   "s": "scheduled",
+   "s": "closed",
    "since": "2027-01-01T15:30:30-07:00",
    "unsure": false,
    "was_open": true
