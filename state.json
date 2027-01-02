@@ -2,8 +2,8 @@
  "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-02T07:57:24.554098-07:00",
-  "Snowbird": "2027-01-02T07:57:24.554098-07:00"
+  "Alta": "2027-01-02T08:57:45.222486-07:00",
+  "Snowbird": "2027-01-02T08:57:45.222486-07:00"
  },
  "maybe": {},
  "missed": 0,
@@ -38,13 +38,13 @@
    "was_open": false
   },
   "Baldy lift": {
-   "at": "15:39",
+   "at": "08:52",
    "close": "15:30",
-   "iso": "2027-01-01T15:39:29-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
@@ -146,28 +146,22 @@
    "was_open": false
   },
   "Gad 2": {
-   "at": "16:00",
+   "at": "08:52",
    "close": "16:00",
-   "iso": "2027-01-01T16:00:21-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
-   "since": "2027-01-01T16:00:21-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Gadzoom": {
-   "at": "16:00",
+   "at": "08:52",
    "close": "16:00",
-   "iso": "2027-01-01T16:00:21-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
-   "since": "2027-01-01T16:00:21-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "High Traverse": {
    "at": "16:30",
@@ -198,52 +192,46 @@
    "was_open": false
   },
   "Little Cloud": {
-   "at": "15:45",
+   "at": "08:52",
    "close": "15:45",
-   "iso": "2027-01-01T15:45:42-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
-   "since": "2027-01-01T15:45:42-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Mineral Basin": {
-   "at": "15:39",
+   "at": "08:52",
    "close": "15:30",
-   "iso": "2027-01-01T15:39:29-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
   },
   "Peruvian Tunnel": {
-   "at": "15:39",
+   "at": "08:52",
    "close": "15:30",
-   "iso": "2027-01-01T15:39:29-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
+   "s": "hold",
    "since": "2026-12-31T15:31:37-07:00",
    "unsure": false,
    "was_open": false
   },
   "Peruvian lift": {
-   "at": "16:00",
+   "at": "08:52",
    "close": "16:00",
-   "iso": "2027-01-01T16:00:21-07:00",
+   "iso": "2027-01-02T08:52:20-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
-   "since": "2027-01-01T16:00:21-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "Powder Paradise": {
    "at": "08:28",
@@ -267,7 +255,7 @@
    "lifts": [
     "Little Cloud"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-30T08:47:10-07:00",
    "unsure": false,
@@ -347,23 +335,20 @@
    "lifts": [
     "Gad 2"
    ],
-   "reach": false,
+   "reach": true,
    "s": "closed",
    "since": "2026-12-31T08:29:06-07:00",
    "unsure": false,
    "was_open": false
   },
   "Tram": {
-   "at": "15:45",
+   "at": "08:52",
    "close": "15:45",
-   "iso": "2027-01-01T15:45:41-07:00",
+   "iso": "2027-01-02T08:52:19-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "waiting",
-   "since": "2027-01-01T15:45:41-07:00",
-   "unsure": false,
-   "was_open": true
+   "s": "open"
   },
   "West Baldy": {
    "at": "08:55",
@@ -373,7 +358,7 @@
    "lifts": [
     "Aerial Tram"
    ],
-   "reach": false,
+   "reach": true,
    "s": "open"
   },
   "Wildcat lift": {
@@ -458,6 +443,10 @@
    [
     "2027-01-02T07:00:00-07:00",
     184.0
+   ],
+   [
+    "2027-01-02T08:00:00-07:00",
+    185.0
    ]
   ],
   "Snowbird": [
