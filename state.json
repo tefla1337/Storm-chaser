@@ -2,13 +2,10 @@
  "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-02T07:00:47.740243-07:00",
-  "Snowbird": "2027-01-02T07:00:47.740243-07:00"
+  "Alta": "2027-01-02T07:02:06.356498-07:00",
+  "Snowbird": "2027-01-02T07:02:06.356498-07:00"
  },
- "maybe": {
-  "Collins lift": "closed",
-  "High Traverse": "scheduled"
- },
+ "maybe": {},
  "missed": 0,
  "road": [],
  "seen": {
@@ -95,13 +92,16 @@
    "was_open": true
   },
   "Collins lift": {
-   "at": "09:21",
+   "at": "16:30",
    "close": "16:30",
-   "iso": "2027-01-01T09:21:58-07:00",
+   "iso": "2027-01-01T16:30:21-07:00",
    "kind": "lift",
    "lifts": [],
    "reach": true,
-   "s": "open"
+   "s": "closed",
+   "since": "2027-01-01T16:30:21-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Devil's Castle": {
    "at": "15:00",
@@ -170,15 +170,18 @@
    "was_open": true
   },
   "High Traverse": {
-   "at": "09:22",
+   "at": "16:30",
    "close": "",
-   "iso": "2027-01-01T09:22:03-07:00",
+   "iso": "2027-01-01T16:30:49-07:00",
    "kind": "area",
    "lifts": [
     "Collins"
    ],
-   "reach": true,
-   "s": "open"
+   "reach": false,
+   "s": "scheduled",
+   "since": "2027-01-01T16:30:49-07:00",
+   "unsure": false,
+   "was_open": true
   },
   "Keyhole gate": {
    "at": "15:31",
