@@ -1,9 +1,9 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "failing": {},
  "looked": {
-  "Alta": "2027-01-01T16:34:55.514189-07:00",
-  "Snowbird": "2027-01-01T16:34:55.514189-07:00"
+  "Alta": "2027-01-02T07:00:47.740243-07:00",
+  "Snowbird": "2027-01-02T07:00:47.740243-07:00"
  },
  "maybe": {
   "Collins lift": "closed",
@@ -81,15 +81,15 @@
    "was_open": false
   },
   "Catherine's Area": {
-   "at": "15:00",
+   "at": "05:04",
    "close": "",
-   "iso": "2027-01-01T15:00:20-07:00",
+   "iso": "2027-01-02T05:04:50-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": false,
-   "s": "closed",
+   "s": "scheduled",
    "since": "2027-01-01T15:00:20-07:00",
    "unsure": false,
    "was_open": true
@@ -118,15 +118,15 @@
    "was_open": false
   },
   "East Baldy Traverse": {
-   "at": "16:30",
+   "at": "05:04",
    "close": "",
-   "iso": "2027-01-01T16:30:53-07:00",
+   "iso": "2027-01-02T05:04:48-07:00",
    "kind": "area",
    "lifts": [
     "Sugarloaf"
    ],
    "reach": false,
-   "s": "scheduled",
+   "s": "closed",
    "since": "2027-01-01T16:23:10-07:00",
    "unsure": false,
    "was_open": true
@@ -271,15 +271,15 @@
    "was_open": false
   },
   "Rock N' Roll": {
-   "at": "15:30",
+   "at": "05:04",
    "close": "",
-   "iso": "2027-01-01T15:30:30-07:00",
+   "iso": "2027-01-02T05:04:49-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": false,
-   "s": "closed",
+   "s": "scheduled",
    "since": "2027-01-01T15:30:30-07:00",
    "unsure": false,
    "was_open": true
@@ -311,15 +311,15 @@
    "was_open": true
   },
   "Supreme Bowl": {
-   "at": "15:00",
+   "at": "05:04",
    "close": "",
-   "iso": "2027-01-01T15:00:20-07:00",
+   "iso": "2027-01-02T05:04:50-07:00",
    "kind": "area",
    "lifts": [
     "Supreme"
    ],
    "reach": false,
-   "s": "closed",
+   "s": "scheduled",
    "since": "2027-01-01T15:00:20-07:00",
    "unsure": false,
    "was_open": true
@@ -447,6 +447,10 @@
    [
     "2027-01-01T16:00:00-07:00",
     181.0
+   ],
+   [
+    "2027-01-02T06:00:00-07:00",
+    184.0
    ]
   ],
   "Snowbird": [
@@ -489,13 +493,14 @@
    [
     "2027-01-01T06:00:00-07:00",
     177.0
+   ],
+   [
+    "2027-01-02T06:00:00-07:00",
+    177.0
    ]
   ]
  },
- "told": [
-  "morning",
-  "noon"
- ],
+ "told": [],
  "unsent": [],
  "warned": []
 }
