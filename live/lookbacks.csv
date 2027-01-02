@@ -42,3 +42,5 @@ before,move,2027-01-01 04:53,Alta,2027-01-02,2027-01-03,more water from Saturday
 before,move,2027-01-01 04:53,Winter Park,2027-01-02,2027-01-04,"less water, likely the low forming farther north and leaving quicker",5 to 3,50,,,,,,opus-5.6/scan,,,,
 after,move,2027-01-01 09:48,Alta,2026-12-31,2027-01-01,,,,right reason,yes,partly,none,"16 on about 2.2 in of water, near 7 to 1. HRRR 18z had 13. Our front reason failed: it snowed all night. Snowbird's 14 and both pillows agree; stake wind not read.",opus-5.6/morning,,,,
 before,move,2027-01-01 13:24,Alta,2027-01-02,2027-01-03,"denser snow while it falls Saturday by day, on the same water, then less water Saturday evening",20 to 18,50,,,,,,opus-5.6/afternoon,,,,
+before,move,2027-01-02 04:40,Jackson,2027-01-04,2027-01-05,"more water from the front Sunday night, in NBM and the European; why it strengthened does not show",5 to 7,45,,,,,,opus-5.6/scan,,,,
+before,setup,2027-01-02 04:40,Jackson,2027-01-07,2027-01-08,"whether the mild southwest flow keeps aiming its waves at the Tetons, or the ridge bends them north into Idaho and Montana","they keep reaching the Tetons, a few inches a day",65,,,,,,opus-5.6/scan,,,,
