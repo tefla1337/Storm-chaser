@@ -39,3 +39,20 @@ day,time,step,site,snow_from,snow_to,inches,post,brought,why,writer
 2027-01-01,2027-01-01T16:44Z,reason,Wyoming,,,,,,"Weekend: NBM 5.3, Riverton's grid 2 and a start near 6.7, so 7 not 8; next week NBM 20 and the grid 13 both came up 3 to 4, Utah's charts 14 and 19, so 16 not 14",opus-5.6/morning
 2027-01-01,2027-01-01T16:44Z,reason,Colorado,,,,,,"Steamboat NBM 15, office 9, charts 10 and 8, avalanche center's model up to 10: 10 stays; I-70 near 3 to 5 in every run; Snowmass 5 to 9 in all, 6 stays",opus-5.6/morning
 2027-01-01,2027-01-01T16:49Z,closed,,,,13,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,CABTP,2027-01-03,2027-01-04,2,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,CLN,2027-01-03,2027-01-03,17,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,CLN,2027-01-04,2027-01-05,7,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,CLN,2027-01-07,2027-01-08,7,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,CO070,2027-01-03,2027-01-04,4,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,JHRV,2027-01-03,2027-01-03,5,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,JHRV,2027-01-04,2027-01-05,7,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,JHRV,2027-01-06,2027-01-08,15,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,SCEC2,2027-01-03,2027-01-04,4,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,SMASS,2027-01-03,2027-01-04,4,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,SMASS,2027-01-07,2027-01-09,3,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,STORM,2027-01-03,2027-01-05,10,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,lock,STORM,2027-01-07,2027-01-09,5,,,,opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,reason,Utah,,,,,,"3 in on the report, 17 still to come: start 19.6, but starts of 18+ have run high, only about 1 fell from 4 to 9 am where the models had 2.5, and the day's snow is denser than their 14 to 1",opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,reason,Wyoming,,,,,,"Bowl had 3; 5 left is the three-model start, HRRR 5.5, NBM 4, Riverton 2. Monday holds at 7 on NBM 7 and Utah's charts 7; 15 midweek holds, NBM 16, grid 10, charts 13 and 19",opus-5.6/morning
+2027-01-02,2027-01-02T16:44Z,reason,Colorado,,,,,,"Nothing fell by Saturday's report. What is left starts at NBM and the three-model average: Steamboat 7 plus 3 from Monday's wave, which NBM now makes 6; I-70 2 to 4 on the HRRR's side; Snowmass 4",opus-5.6/morning
+2027-01-02,2027-01-02T16:50Z,closed,,,,13,,,,opus-5.6/morning

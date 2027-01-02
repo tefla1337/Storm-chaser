@@ -326,3 +326,17 @@ morning,resort,snow_24h,kind,base,pct_open,report_time,captured,note,window,swe_
 2027-01-01,steamboat-summit,0,reported,32.5,,5:00am,2027-01-01,Steamboat Daily Message 5am Jan 1 (no new-snow line; summit base 32.5; no since-close wording),report,,
 2027-01-01,steamboat-mid,0,reported,19,,5:00am,2027-01-01,Steamboat Daily Message 5am Jan 1 (no new-snow line; mid base 19; no since-close wording),report,,
 2027-01-01,copper,0,reported,25,77,5:00am,2027-01-01,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 0 and 24 Hour 0 dated Jan 1 5:00 am),report,,0
+2027-01-02,alta,3,reported,70,81,6:00am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,snowbird,1,reported,78,98,5:14am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,jacksonhole,3,reported,72,88,6:00am,2027-01-02,OpenSnow snow-report; snow_since_close from jacksonhole.com mountain report (Updated 1/2/27 6:00 AM) OVERNIGHT Summit 1,report,,1
+2027-01-02,grandtarghee,0,reported,54,91,7:30am,2027-01-02,OpenSnow snow-report; the avalanche center's sheet has 5.0 on 0.55 water at Chief Joseph 8800 but Alan Smith (post 46169) says that sensor was wrong and the depth didn't change,report,,
+2027-01-02,steamboat,0,reported,19,67,4:51am,2027-01-02,OpenSnow snow-report (mid-mountain),report,,
+2027-01-02,winterpark,0,reported,22,51,5:11am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,arapahoebasin,0,reported,23,12,8:22am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,snowmass,0,reported,30,72,7:50am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,aspenhighlands,0,reported,35,92,7:56am,2027-01-02,OpenSnow snow-report,report,,
+2027-01-02,jacksonhole-rendezvous-bowl,3.0,reported,70,,5:00am,2027-01-02,"BTAC 5AM-5AM sheet RBowl 9580 (3.0 on 0.35 water, density 11.7); For January 2, 2027",report,0.35,
+2027-01-02,jacksonhole-raymer,2.0,reported,72,,5:00am,2027-01-02,"BTAC 5AM-5AM sheet Raymer 9360 (2.0 on 0.23 water, density 11.5); For January 2, 2027",report,0.23,
+2027-01-02,steamboat-summit,0,reported,32,,5:00am,2027-01-02,Steamboat Daily Message 5am Jan 2 (no new-snow line; summit base 32; no since-close wording),report,,
+2027-01-02,steamboat-mid,0,reported,19,,5:00am,2027-01-02,Steamboat Daily Message 5am Jan 2 (no new-snow line; mid base 19; no since-close wording),report,,
+2027-01-02,copper,0,reported,25,77,5:00am,2027-01-02,OpenSnow snow-report; snow_since_close from Copper's own report (Overnight 0 and 24 Hour 0 dated Jan 2 5:00 am),report,,0

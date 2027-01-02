@@ -23,3 +23,6 @@ checked,morning,resort,row_24h,page,page_24h,result,writer,note
 2026-12-31,2026-12-31,arapahoebasin,0,A-Basin's own snow report (arapahoebasin.com),0,match,opus-5.6/morning,24h snow 0; read 9:50 am when the update was rebuilt
 2026-12-31,2026-12-31,jacksonhole-rendezvous-bowl,12.0,"Alan Smith's Daily Snow (post 46095), which reads the same plot; jacksonhole.com Summit 12",12,match,opus-5.6/morning,only the BTAC sheet gives the bowl itself; Summit 24 h 12 updated 7:34 AM
 2027-01-01,2027-01-01,winterpark,0,Winter Park's own mountain report (winterparkresort.com),0,match,opus-5.6/morning,"24 h 0, 48 h 0, base 23; read 9:45 am"
+2027-01-02,2027-01-02,jacksonhole,3,jacksonhole.com mountain report Past 24 h Summit,3,match,opus-5.6/morning,updated 6:00 AM
+2027-01-02,2027-01-02,jacksonhole-raymer,2.0,none (only the BTAC sheet gives Raymer; jacksonhole.com shows Summit and Mid),,unavailable,opus-5.6/morning,
+2027-01-02,2027-01-02,copper,0,Copper's own snow report (coppercolorado.com),0,match,opus-5.6/morning,24 Hour 0 and Overnight 0; dated Jan 2 5:00 am
