@@ -10,15 +10,16 @@
  },
  "starts": {
   "High Traverse": {
-   "any": "Jake's first, then work outward: Stone Crusher, High Rustler, Eagle's Nest."
+   "any": "Jake's first, then work outward: Stone Crusher, High Rustler, Eagle's Nest.",
+   "2027-01-02": "Jake's first, then work outward. It keeps refilling, so stay a few laps."
   },
   "Ballroom": {
    "any": "Go now: it's close to Collins and tracks out fast.",
-   "2027-01-02": "Flat light and no trees in there, so stay in the trees off Collins or Wildcat."
+   "2027-01-02": "Only if you can see across it: no trees in there to ski by."
   },
   "Backside": {
-   "any": "High Greeley first, almost no climb. Gunsight costs 20 minutes up.",
-   "2027-01-02": "Skip it in flat light. The trees off Collins and Wildcat ski better."
+   "any": "East Greeley is the new part, 10 to 20 minutes up. High Greeley was open before.",
+   "2027-01-02": "Only if you can see. High Greeley was already open, so the trees ski better."
   },
   "East Baldy Traverse": {
    "any": "The quick way from the top of Sugarloaf back to the Collins side."
@@ -40,13 +41,13 @@
    "any": "About 1,100 ft right off the top of Supreme, no hike, so lap it."
   },
   "Supreme lift": {
-   "any": "Sidewinder and Piney Glade first, then Back Forty."
+   "any": "Sidewinder and Piney Glade if Supreme Bowl is open. If not, stay on Collins."
   },
   "Sugarloaf lift": {
    "any": "Chartreuse or Extrovert, and watch for Devil's Castle."
   },
   "Collins lift": {
-   "any": "Fred's Trees until the High Traverse opens, then Jake's."
+   "any": "High Traverse to Jake's if it's open. If not, Fred's Trees."
   },
   "Wildcat lift": {
    "any": "Punch Bowl into Bear Paw, then the Westward Ho trees."
@@ -67,6 +68,9 @@
   },
   "Road to Provo": {
    "any": "Old Ladies first, then Hoop's, out the Knucklehead Traverse."
+  },
+  "Supreme Bowl": {
+   "any": "Sidewinder and Piney Glade first, then Back Forty."
   }
  }
 }
