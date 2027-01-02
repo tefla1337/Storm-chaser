@@ -14,7 +14,7 @@ Southern California's heavy rain and mountain snow winds down Friday night. The 
 
 ## Overall (2027-01-01, afternoon)
 <!-- days: 2027-01-02 to 2027-01-03; show: snow, timing, runs -->
-The colder storm gets to Alta around 5 on Saturday morning and snows all day, on top of the 16" of heavy snow that's had Friday to settle. There's only about 2" on Saturday's report, so the day starts out ordinary and keeps filling in, with the best of it late morning into the early afternoon. The light is flat, but the wind up high has backed off, and the trees off Wildcat are the place for it.
+**Saturday 3:45 am:** Alta is still a GO and Sunday is still the day, with snow just starting up there and about 9.5" more due by noon. The colder storm gets to Alta around 5 on Saturday morning and snows all day, on top of the 16" of heavy snow that's had Friday to settle. There's only about 2" on Saturday's report, so the day starts out ordinary and keeps filling in, with the best of it late morning into the early afternoon. The light is flat, but the wind up high has backed off, and the trees off Wildcat are the place for it.
 
 The trough goes right overhead that evening and the cold air comes in behind it. I have about 18" over Saturday's and Sunday's reports, a little less than I had in the morning, and nearly all of it is on Sunday's. That's the one to have. The storm is gone by then, there's some sun, and the snow is dense but better than what's under it. The American runs are the low ones at Alta and the European the high ones, and I'm in between.
 

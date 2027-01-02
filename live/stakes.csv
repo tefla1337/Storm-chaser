@@ -3,3 +3,8 @@
 # morning: the ski morning it is for (MT): a row by the 4:35 pm short update (writer ending /short@HH:MM; /afternoon until Dec 27 2026) is the evening-before baseline, so tomorrow's. resort: spelled as in reported.csv. read_at: the picture's own time, MT. low, high: whole inches, blank if it couldn't be
 # read (note says why). since: what the snow on the board dates from, or unknown. writer: as in decisions.csv. note: no commas.
 morning,resort,read_at,low,high,since,writer,note
+2027-01-02,alta,03:35,0,1,unknown,opus-5.6/5am,off the cams page; board looks bare; snowing; no cleared label
+2027-01-02,snowbird,03:34,,,unknown,opus-5.6/5am,not readable as new: a mound on the board and no cleared label
+2027-01-02,copper,03:32,0,1,about 4 am Jan 1,opus-5.6/5am,off the cams page; board looks bare; not a Colorado GO
+2027-01-02,winterpark,,,,unknown,opus-5.6/5am,not read: Utah GO so the page was not scrolled that far
+2027-01-02,arapahoebasin,,,,unknown,opus-5.6/5am,not read: Utah GO so the page was not scrolled that far

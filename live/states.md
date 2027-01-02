@@ -35,6 +35,14 @@ Saturday, January 2 is a dry, mild day with nothing new, and the wind picks the 
 - Runs, grids and posts: NBM 18z Jan 1 · HRRR 18z Jan 1 · raw grid: European 12z (our early read), American 12z, European AI and American AI 06z Jan 1, WeatherNext 00z · setup: European and American 12z Jan 1 · Utah Snow Ensemble 00z Jan 1 · CAIC WRF 2 km 12z Jan 1 · Grand Junction discussion 11:41 am Jan 1, Boulder 11:27 am (still Thursday night's text) · WPC 4:11 am and 2:37 pm EST Jan 1, CPC 3 pm EST Dec 31 · Joel (post 46131) and Sam (post 46134), Friday morning · Seth, Thursday 10:20 am · Friday's resort reports.
 
 ## Utah (2027-01-01, afternoon)
+### Early check (Sat 1/2, 3:45 am)
+GO Alta, no change, but Sunday is the day it names. Nothing overnight beats Friday evening's pick.
+- **Alta:** no new snow at either gauge from 4 pm to 3 am (depth down 2" at Atwater and 1" at Snowbird as it settles, no water). By eye there's under 1" on Alta's stake at 3:35 am, and it's snowing in the picture.
+- **Still to come from 3 am (HRRR and NBM 09z 1/2):** about 4" more by 9, about 9.5" by noon, and another 6.5 to 7.5" by 4. It tapers between 7 and 10 pm.
+- **Little Cottonwood, read at 3:42 am:** UDOT's last posts are from 5:50 pm Friday. The traction law is on in both directions and no closure is posted. It expects half an inch of road snow near the resorts by 6 am, then heavy snow after noon, with 12" or more near the resorts and long downhill delays likely.
+- **Alerts:** Winter Weather Advisory from 11 pm Friday to 5 am Sunday, with 6 to 12", locally 18" in the upper Cottonwoods, and gusts to 60 mph.
+- Avalanche (UAC, Salt Lake at Alta/Snowbird): considerable (3 of 5), valid Fri 1/1 6:48 am to Sat 1/2 6:48 am MT. Backcountry zone rating, not the ski area's. Today's wasn't out yet.
+
 ### Next ski day (Sat 1/2)
 Yes, Saturday is worth it at Alta: it's the storm day, with nearly all of the snow falling while the lifts run, so it keeps getting better as it goes.
 - **Alta: about 2" on Saturday's report,** and most of that fell Friday morning. There's only about half an inch more between the lifts closing and the report (HRRR and NBM, 18z).
