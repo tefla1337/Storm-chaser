@@ -18,8 +18,8 @@
    "2027-01-02": "Only if you can see across it: no trees in there to ski by."
   },
   "Backside": {
-   "any": "East Greeley is the new part, 10 to 20 minutes up. High Greeley was open before.",
-   "2027-01-02": "Only if you can see. High Greeley was already open, so the trees ski better."
+   "any": "Head for East Greeley, 10 to 20 minutes up: High Greeley gets skied more days.",
+   "2027-01-02": "Only if you can see. East Greeley is the fresh part; High Greeley's been skied."
   },
   "East Baldy Traverse": {
    "any": "The quick way from the top of Sugarloaf back to the Collins side."
@@ -41,7 +41,7 @@
    "any": "About 1,100 ft right off the top of Supreme, no hike, so lap it."
   },
   "Supreme lift": {
-   "any": "Sidewinder and Piney Glade if Supreme Bowl is open. If not, stay on Collins."
+   "any": "Sidewinder if Supreme Bowl's open, else Rock N' Roll or Catherine's. None open: Collins."
   },
   "Sugarloaf lift": {
    "any": "Chartreuse or Extrovert, and watch for Devil's Castle."
