@@ -9,3 +9,8 @@ run_utc,site,part,status,detail
 2027010200,SCEC2,B,verified,"17 hours, worst 0.0045 in, tolerance 0.0151 in (2.5 px)"
 2027010200,SMASS,B,verified,"17 hours, worst 0.0065 in, tolerance 0.0151 in (2.5 px)"
 2027010200,STORM,B,verified,"17 hours, worst 0.0055 in, tolerance 0.0151 in (2.5 px)"
+2027010206,*,A,members,n=5 listed besides the control: m001 m002 m003 m004 m005
+2027010206,*,A,fetch,requests=326 MB=120.3
+2027010206,*,A,done,"requests=326 MB=120.3 fetches=1 leads=1,2,5,6,7,24,25,26,29,30,31,48,49,50,53,54,55,60"
+2027010206,*,H,fetch,requests=24 MB=12.2
+2027010206,*,H,done,"requests=24 MB=12.2 fetches=1 leads=1,2,5,24,25,26,29,30"
