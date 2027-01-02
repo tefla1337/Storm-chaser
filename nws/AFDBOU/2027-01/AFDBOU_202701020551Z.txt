@@ -1,0 +1,106 @@
+FXUS65 KBOU 020551
+AFDBOU
+
+Area Forecast Discussion
+National Weather Service Denver/Boulder CO
+1051 PM MST Fri Jan 1 2027
+
+.KEY MESSAGES... 
+
+- Dry with well above normal temperatures expected again on
+  Saturday, with locally elevated fire weather conditions 
+  Saturday afternoon for the eastern plains.
+
+- Mountain snow likely Saturday evening through midday Sunday.
+  Travel impacts possible across most of the mountain corridors.
+
+- Another round of light mountain snow Monday.
+
+- Generally dry and warm across the lower elevations next week.
+
+&&
+
+.DISCUSSION /Through Friday/...
+Issued at 1050 PM MST Fri Jan 1 2027
+
+A storm system will move into the Great Basin on Sat. Ahead of this 
+system, will see increasing SSW flow aloft as sfc low pres 
+intensfies from ern WY into ern CO. As a result, this will allow for 
+very windy conditions across the plains with SSW winds gusting up to 
+50 mph at times during the aftn, especially over the east central 
+plains. As far as precip chances, it appears it will remain mainly 
+dry except for a slight chc of showers, by late aftn, in the mtns.
+Also, there could be a slight chc of high based showers by late aftn 
+over the east central plains a well. As far as highs, readings will
+be in the mid 50's to around 60 over the plains.
+
+For Sat night into Sun, the models are in better agreement with a 
+closed upper level low developing near the CO-NE border late Sat 
+night and then moving northeast into central South Dakota by Sun 
+aftn. Overall, this would keep the best chc of precip mainly to the 
+north and northeast of nern CO. In the mountains, there will be 
+periods of snow Sat night into Sun morning.  At this time, the 
+heaviest amounts will be focused over zn 31 with lessor amounts 
+along and south of the I-70 Mtn Corridor.
+
+As far as winds on Sun across the plains, it appears they will stay 
+below high wind threshholds closer to the WY-NE border based on the 
+latest data. However, will still see some gusts up to 50 mph at 
+times.  Meanwhile, across the higher terrain, latest data is 
+suggesting some potential for strong winds late Sat night thru
+early Sun aftn mainly in the nrn foothills and some mtn areas.
+Cross-sections, at this time, don't show a defined mtn wave, so 
+winds may not mix down to the lower foothills.  As for temps, highs 
+across the plains will drop back into the mid 40's to lower 50s.
+
+For the early part of next week, the flow aloft will be WNW on Mon 
+as a weak system moves across. This feature would bring another chc 
+of snow to the mtns with dry conditions over the plains.  By Tue the 
+flow aloft remains WNW and then transitions to more zonal on Wed.
+Current cross-sections only show mid and high level moisture 
+embedded in the flow so it looks dry across the area both days 
+with a warming trend. By Wed, highs may rise into the upper 50's 
+to mid 60's as westerly low level downslope develops. 
+
+Looking ahead to Thu and Fri, another weak disturbance may affect 
+the mtns late Wed night into early Thu bringing a chc of light snow.
+Across the plains, it will remain dry with above normal temps. By
+Fri a stronger system may move into the area from the NW which 
+would bring another chc of snow to the mtns and possibly across 
+the plains. 
+
+&&
+
+.AVIATION /06Z TAFS through 06Z Sunday/...
+Issued at 1026 PM MST Fri Jan 1 2027
+
+VFR conditions are expected to prevail for all terminals through
+the TAF period. However, increasing mid-level SCT-BKN clouds AOA 
+070 are expected Sat evening due to an approaching low pressure 
+system. 
+
+As for winds, S/SW drainage flow will hold through the morning
+hours and it seems unlikely there would be much weakening after
+sunrise. Conversely, a gradual strengthening is favored, with S
+winds peaking in strength at KDEN and KAPA in the afternoon
+between 20-24Z. The incursion of these winds as far as KBJC is
+much less certain, so have opted for a TEMPO.
+
+The period of greatest uncertainty with prevailing winds at KDEN
+will be Sat evening after ~02Z, with a weakening cold front
+descending into the plains. Some guidance shows it completely
+washing out, but for now leaning towards a shift to northerly flow
+with a FROPA near 05Z.
+
+&&
+
+.BOU WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 5 PM Saturday to noon MST Sunday 
+for COZ031.
+
+&&
+
+$$
+
+DISCUSSION...RPK
+AVIATION...BRQ
