@@ -1,0 +1,127 @@
+FXUS65 KPIH 020000
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+500 PM MST Fri Jan 1 2027
+
+.KEY MESSAGES...
+
+- Heavy snow of 1-2 ft is expected tonight through Saturday 
+  across the Sun Valley and Big Wood River region, prompting a 
+  Winter Storm Warning above 6,000 ft.
+
+- Impactful mountain snow will continue across zones along and 
+  northeast of the Big Lost region under a Winter Weather 
+  Advisory, while lower elevations see minimal snow and a 
+  potential rain/snow mix until a Saturday afternoon cold front 
+  arrives.
+
+- After a brief dry break on Sunday, another deep Pacific system
+  will bring a return to active winter weather early next week.
+
+&&
+
+.DISCUSSION...
+Issued at 435 PM MST Fri Jan 1 2027
+
+
+
+&&
+.UPDATE...
+Winds have delayed in the Wood River Foothills in switching 
+from the south. As a result, temperatures are below freezing in
+the northern parts of the Wood River Foothills currently and 
+near freezing in the southern parts of the Wood River Foothills.
+Haily has already received around 3 inches of snow. A total of 
+4 to 8 inches of snow is likely in the northern part of the Wood
+River Foothills for this storm through tomorrow. Winds do not 
+look to change to southerly for a couple more hours especially 
+in the northern parts of the of Wood River Foothills. If wind 
+remain northerly, even higher amounts than 8 inches are 
+possible. However, currently that is not that likely, winds 
+should switch over to southerly at the surface in the next 3 to 
+6 hours.
+
+
+
+.DISCUSSION...
+Issued at 123 PM MST Fri Jan 1 2027
+
+Satellite and radar imagery early today show a relative break 
+in the active pattern across eastern Idaho. However, the next 
+band of precipitation is already beginning to rotate northward 
+within a deformation zone ahead of a shortwave trough pushing 
+into western Nevada, and radar/surface observations indicate 
+localized light precipitation has already begun in some areas. 
+Model guidance remains consistent in driving this band northward
+into Idaho late this afternoon, with precipitation becoming 
+orographically enhanced tonight through Saturday across south 
+and southwest facing ranges of the Central Mountains and along 
+the Continental Divide.
+
+Regarding the prior WINTER STORM WATCH, headlines have been 
+updated to reflect expected elevation-based impacts. The Sun 
+Valley and Big Lost Highlands regions have been upgraded to a 
+WINTER STORM WARNING, where most of the zones sit above 6,000 
+ft. Total snow accumulations of 1-2 ft are expected, with 
+locally higher amounts possible above pass level. Zones to the 
+northeast have been transitioned to a WINTER WEATHER ADVISORY, 
+where totals appear slightly lower but remain impactful above 
+6,500 ft. Headlines have been dropped for the Wood River 
+Foothills, as most of the zone lies below 6,500 ft, remains 
+largely outside the primary orographic enhancement, and is 
+susceptible to warmer temperatures with a potential mix or 
+changeover to rain at lower elevations tonight and prior to 
+frontal passage Saturday.
+
+Elsewhere, snow totals remain highly dependent on temperatures
+and snow levels, tapering to minimal amounts across the lower
+valleys. A cold frontal passage Saturday afternoon will drive
+snow levels back down to valley floors, making the post-frontal
+environment the best window for accumulating valley snowfall.
+However, the departing front and associated upper-level trough
+will simultaneously push the bulk of the precipitation eastward,
+leaving only light snow lingering mainly in the highlands east
+of I-15 through Saturday night. Snow amounts will be predicated
+on temperature changes and timing of the precipitation ending. A
+brief break is expected Sunday under a transitory ridge of high
+pressure before the active pattern resumes, driven by continued
+moist flow rounding the next deep Pacific upper-level low.
+
+
+&&
+
+.AVIATION /00Z TAFS THROUGH 00Z SUNDAY/...
+Issued at 435 PM MST Fri Jan 1 2027
+
+Overall VFR conditions are expected for KPIH, KBYI, KIDA, and 
+KDIJ until around 15Z when precipitation moves back into the 
+region. Conditions are then expected to downtrend to MVFR, with 
+a chance for IFR conditions towards the end of the forecast 
+period. Current obs show KPIH under the influence of temporary 
+low stratus, which is expected to rise through this afternoon as
+temperatures warm. KSUN is expected to remain in IFR to LIFR 
+conditions for the rest of this forecast period as snow 
+continues to impact the area; an improvement to MVFR conditions 
+looks to occur around 00-06Z for KSUN as precip begins to 
+lighten up. Winds are expected to increase around 16Z for the 
+region, with gusts up to 20-30 knots expected in some areas as 
+our next front moves through.
+
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory from 8 PM this evening to 8 PM MST 
+Saturday for IDZ067>069.
+Winter Storm Warning from 8 PM this evening to 8 PM MST 
+Saturday for IDZ073-074.
+Winter Weather Advisory until 11 AM MST Saturday for IDZ075.
+
+&&
+
+$$
+
+DISCUSSION...DMH
+AVIATION...Jacoby/TW
