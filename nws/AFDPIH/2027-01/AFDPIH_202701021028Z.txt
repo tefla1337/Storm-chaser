@@ -1,0 +1,83 @@
+FXUS65 KPIH 021028
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+328 AM MST Sat Jan 2 2027
+
+.KEY MESSAGES...
+
+- Moderate to heavy snow will continue in our Central and
+  northeastern mountains through this afternoon. 
+
+- Lower elevations will see minimal snow and a potential
+  rain/snow mix until a cold front arrives this afternoon and
+  drops snow levels to valley floors.
+
+- After a brief dry break on Sunday, another deep Pacific system
+  will bring a return to active winter weather early next week.
+
+&&
+
+.DISCUSSION...
+Issued at 320 AM MST Sat Jan 2 2027
+
+Radar shows ongoing precipitation across the high terrain this 
+morning. WINTER STORM WARNINGS and WINTER WEATHER ADVISORIES remain 
+in effect through this afternoon/evening, where moderate to heavy 
+snow is expected to continue through then. Additional accumulations 
+between now and then will range 5 to 12 inches in the Big Lost 
+Highlands/Copper Basin area and Sun Valley region, with up to 
+another 18 inches above 8,500 feet elevation. In the advisory areas, 
+another 2 to 6 inches is expected, mainly above 6,500 feet, with 
+locally higher amounts along the highest peaks, especially in the 
+Lost River Range. Moisture will gradually shift eastward today, with 
+several inches of accumulation in store for the rest of the eastern 
+mountains and southeast highlands. Even the Snake River Plain and 
+eastern Magic Valley could see several tenths to around one inch 
+this afternoon through late tonight as temperatures drop to valley 
+floors behind a cold front. Additionally, gusty winds accompanying 
+the front could reach over 40 mph in areas and result in brief drops 
+in visibility in blowing snow. Following a brief break on Sunday as 
+a transient ridge shifts through, a steady stream of moisture in 
+southwest flow aloft will keep the active pattern going throughout 
+next week.
+
+&&
+
+.AVIATION /06Z TAFS THROUGH 06Z SUNDAY/...
+Issued at 1024 PM MST Fri Jan 1 2027
+
+VFR conditions for KPIH, KIDA and KBYI until around 17Z as a 
+cold front moves into the region. Precipitation will cause 
+conditions to deteriorate rapidly, reducing flight category to 
+IFR through around 00Z the next day. Precip is expected to start
+out as rain before quickly transitioning to snow for the three 
+valley terminals. KDIJ should see VFR conditions until around 
+21Z before going all IFR for the rest of the forecast period due
+to low CIGS/VIS. KSUN is expected to be in IFR conditions all 
+day as light to moderate snow makes its way through that area; 
+an improvement to MVFR is possible around 06Z the following day,
+however confidence is low due to the chance for VCFG/low 
+ceilings. Conditions look to improve for KPIH, KBYI and KSUN 
+between 03-06Z Sunday. As the front moves through SE ID, winds 
+are expected to shift to a W/SW direction, with increasing 
+sustained winds between 15-20kts with gusts up to 30-45kts 
+possible.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 8 PM MST this evening for 
+IDZ067>069.
+Winter Storm Warning until 8 PM MST this evening for IDZ073-
+074.
+Winter Weather Advisory until 2 PM MST this afternoon for 
+IDZ075.
+
+&&
+
+$$
+
+DISCUSSION...Cropp
+AVIATION...Jacoby/Messick
