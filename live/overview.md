@@ -73,5 +73,5 @@ For the weekend go by my number, 18" by Sunday at Alta. The chart's European sit
 
 The stretch to watch at Alta is January 10 to 14. About 40% of the members have a foot and a half or more in some three days of it, twice the usual rate and still the less likely outcome. The single European run has its snow on January 10 and 11 and then goes nearly dry, when many of its members are just getting going. No one day stands out, so I wouldn't pick one yet.
 
-## Latest look (2027-01-01, 6:16 pm)
-The 18z European has a little less water for Alta's Saturday storm and the 18z American runs barely changed. My 18" there stands, and nothing moved.
+## Latest look (2027-01-01, 11:30 pm)
+The 00z European has nearly the same water for Alta through Tuesday, with less Sunday and more Monday. It cut next Friday's snow there, but that's one run; the GO stands and nothing moved.
