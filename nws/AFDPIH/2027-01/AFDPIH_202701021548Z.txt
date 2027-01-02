@@ -1,0 +1,93 @@
+FXUS65 KPIH 021548
+AFDPIH
+
+Area Forecast Discussion
+National Weather Service Pocatello ID
+848 AM MST Sat Jan 2 2027
+
+.KEY MESSAGES...
+
+- Moderate to heavy snow will continue in our Central and
+  northeastern mountains through this afternoon. 
+
+- Lower elevations will see minimal snow and a potential
+  rain/snow mix until a cold front arrives this afternoon and
+  drops snow levels to valley floors.
+
+- After a brief dry break on Sunday, another deep Pacific system
+  will bring a return to active winter weather early next week.
+
+&&
+
+.UPDATE...
+Issued at 848 AM MST Sat Jan 2 2027
+
+Have made a quick update this morning. Cold front taking
+stronger shape through the Magic Valley this morning, with
+moderate snowfall occurring just behind the front. Overnight
+snowfall reports indicate slightly heavier snowfall down to
+valley floors across portions of the central mountains. Have
+nudged daytime temperatures down slightly, and tweaked QPF
+values upwards to generate higher snowfall totals this afternoon
+and evening for lower elevation areas including the Snake Plain
+as the front progresses through the region.
+
+&&
+
+.DISCUSSION...
+Issued at 320 AM MST Sat Jan 2 2027
+
+Radar shows ongoing precipitation across the high terrain this 
+morning. WINTER STORM WARNINGS and WINTER WEATHER ADVISORIES remain 
+in effect through this afternoon/evening, where moderate to heavy 
+snow is expected to continue through then. Additional accumulations 
+between now and then will range 5 to 12 inches in the Big Lost 
+Highlands/Copper Basin area and Sun Valley region, with up to 
+another 18 inches above 8,500 feet elevation. In the advisory areas, 
+another 2 to 6 inches is expected, mainly above 6,500 feet, with 
+locally higher amounts along the highest peaks, especially in the 
+Lost River Range. Moisture will gradually shift eastward today, with 
+several inches of accumulation in store for the rest of the eastern 
+mountains and southeast highlands. Even the Snake River Plain and 
+eastern Magic Valley could see several tenths to around one inch 
+this afternoon through late tonight as temperatures drop to valley 
+floors behind a cold front. Additionally, gusty winds accompanying 
+the front could reach over 40 mph in areas and result in brief drops 
+in visibility in blowing snow. Following a brief break on Sunday as 
+a transient ridge shifts through, a steady stream of moisture in 
+southwest flow aloft will keep the active pattern going throughout 
+next week.
+
+&&
+
+.AVIATION /12Z TAFS THROUGH 12Z SUNDAY/...
+Issued at 511 AM MST Sat Jan 2 2027
+
+The general trend for KPIH, KIDA, and KBYI is to transition from 
+rain or rain/snow mix to snow eventually behind the cold front. KSUN 
+should transition to snow within the next couple of hours and KDIJ 
+should see snow by 22z. IFR to LIFR conditions are expected during 
+periods of snow today. Winds will be elevated today along and behind 
+the front, with gusts 30 to 40 kts at KPIH, KIDA, and KBYI. This 
+could contribute to periods of reduced VIS due to blowing snow. 
+Confidence remains low in CIGs post-precip. Models indicate 
+potential for IFR CIGs at KPIH and KIDA overnight despite elevated 
+winds.
+
+&&
+
+.PIH WATCHES/WARNINGS/ADVISORIES...
+Winter Weather Advisory until 8 PM MST this evening for 
+IDZ067>069.
+Winter Storm Warning until 8 PM MST this evening for IDZ073-
+074.
+Winter Weather Advisory until 2 PM MST this afternoon for 
+IDZ075.
+
+&&
+
+$$
+
+UPDATE...DMH
+DISCUSSION...Cropp
+AVIATION...Cropp
