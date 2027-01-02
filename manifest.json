@@ -1,0 +1,112 @@
+{
+ "early": null,
+ "flow_status": {
+  "ecmwf_aifs025_ensemble": {
+   "fetched": "2027-01-02T14:12+00:00",
+   "own_until": null,
+   "patched": null,
+   "run": "2027010206",
+   "sites_missing": []
+  },
+  "ecmwf_ifs025_ensemble": {
+   "fetched": "2027-01-02T14:55+00:00",
+   "own_until": "2027-01-08T09:00+00:00",
+   "patched": null,
+   "run": "2027010206",
+   "sites_missing": []
+  },
+  "google_weathernext2_ensemble": {
+   "fetched": "2027-01-02T10:17+00:00",
+   "own_until": null,
+   "patched": null,
+   "run": "2027010200",
+   "sites_missing": []
+  },
+  "ncep_aigefs025": {
+   "fetched": "2027-01-02T15:46+00:00",
+   "own_until": null,
+   "patched": null,
+   "run": "2027010206",
+   "sites_missing": []
+  },
+  "ncep_gefs05": {
+   "fetched": "2027-01-02T12:43+00:00",
+   "own_until": null,
+   "patched": null,
+   "run": "2027010206",
+   "sites_missing": []
+  }
+ },
+ "flow_waiting": {},
+ "last_check": "2027-01-02T17:17+00:00",
+ "latest_runs": {
+  "ecmwf_aifs025_ensemble": "2027010206",
+  "ecmwf_ifs025_ensemble": "2027010206",
+  "google_weathernext2_ensemble": "2027010200",
+  "ncep_aigefs025": "2027010206",
+  "ncep_gefs05": "2027010206"
+ },
+ "nbm": {
+  "attempted": "2027-01-02T17:17+00:00",
+  "fetched": "2027-01-02T17:17+00:00",
+  "run": "2027-01-02T16:00:00+00:00",
+  "sites_missing": [],
+  "source_sha": "54f6597e81c907e51fe527848d054c7c651c4b46",
+  "status": "ok"
+ },
+ "nws": {
+  "attempted": "2027-01-02T17:17+00:00",
+  "fetched": "2027-01-02T17:17+00:00",
+  "sites": {
+   "CABTP": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T13:59:08+00:00"
+   },
+   "CLN": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T10:51:16+00:00"
+   },
+   "CO070": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T13:59:08+00:00"
+   },
+   "GTFM": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T15:31:13+00:00"
+   },
+   "JHRV": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T15:31:13+00:00"
+   },
+   "SCEC2": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T13:59:08+00:00"
+   },
+   "SMASS": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T14:41:44+00:00"
+   },
+   "STORM": {
+    "fetched": "2027-01-02T17:17+00:00",
+    "update": "2027-01-02T16:51:59+00:00"
+   }
+  },
+  "sites_missing": [],
+  "sites_stale": [],
+  "source_sha": "54f6597e81c907e51fe527848d054c7c651c4b46",
+  "status": "ok"
+ },
+ "sites": [
+  "CLN",
+  "JHRV",
+  "GTFM",
+  "STORM",
+  "CABTP",
+  "SCEC2",
+  "CO070",
+  "SMASS"
+ ],
+ "source_sha": "54f6597e81c907e51fe527848d054c7c651c4b46",
+ "stale_runs": [],
+ "stored_this_check": []
+}
