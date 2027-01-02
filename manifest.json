@@ -1,0 +1,1320 @@
+{
+ "last_check": "2027-01-02T17:11+00:00",
+ "new_files_last_check": 0,
+ "products": {
+  "ens": {
+   "latest_by_site": {
+    "CABTP": "2027010200",
+    "CLN": "2027010200",
+    "CO070": "2027010200",
+    "GTFM": "2027010200",
+    "JHRV": "2027010200",
+    "KSBS": "2027010200",
+    "SCEC2": "2027010200",
+    "SMASS": "2027010200",
+    "STORM": "2027010200"
+   },
+   "latest_complete_run": "2027010200",
+   "runs": {
+    "2026122700": {
+     "CABTP": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 726503,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:02 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 816953,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:02 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 729641,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:00 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 821995,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:21:51 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 848353,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:21:58 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 628193,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:02 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 728303,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:00 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 753549,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:15:59 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-27T11:22+00:00",
+      "bytes": 746692,
+      "fetched": "2026-12-27T11:22+00:00",
+      "last_modified": "Sun, 27 Dec 2026 11:16:03 GMT"
+     }
+    },
+    "2026122800": {
+     "CABTP": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 733905,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:38 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 816934,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:39 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 701220,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:38 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 863659,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:19:36 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 851829,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:19:36 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 650079,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:40 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 705117,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:38 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 725321,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:38 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-28T11:22+00:00",
+      "bytes": 763077,
+      "fetched": "2026-12-28T11:22+00:00",
+      "last_modified": "Mon, 28 Dec 2026 11:13:42 GMT"
+     }
+    },
+    "2026122812": {
+     "CABTP": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 702473,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:08 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 853467,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:03 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 679630,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:06 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 830758,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:27:54 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 845448,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:27:53 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 637605,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:04 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 698865,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:02 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 736811,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:02 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-28T23:31+00:00",
+      "bytes": 724362,
+      "fetched": "2026-12-28T23:31+00:00",
+      "last_modified": "Mon, 28 Dec 2026 23:22:04 GMT"
+     }
+    },
+    "2026122900": {
+     "CABTP": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 718584,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:16 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 889908,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:18 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 711066,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:16 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-29T16:18+00:00",
+      "bytes": 875513,
+      "fetched": "2026-12-29T16:18+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:15:31 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-29T16:18+00:00",
+      "bytes": 877727,
+      "fetched": "2026-12-29T16:18+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:15:27 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 680240,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:18 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 719757,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:16 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 760839,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:19 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-29T16:11+00:00",
+      "bytes": 794832,
+      "fetched": "2026-12-29T16:11+00:00",
+      "last_modified": "Tue, 29 Dec 2026 16:10:19 GMT"
+     }
+    },
+    "2026123012": {
+     "CABTP": {
+      "arrived": "2026-12-30T23:58+00:00",
+      "bytes": 739230,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:57:54 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-30T23:58+00:00",
+      "bytes": 868766,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:58:09 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-30T23:59+00:00",
+      "bytes": 685675,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:57:56 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-31T00:05+00:00",
+      "bytes": 874854,
+      "fetched": "2026-12-31T00:05+00:00",
+      "last_modified": "Thu, 31 Dec 2026 00:03:19 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T00:05+00:00",
+      "bytes": 849820,
+      "fetched": "2026-12-31T00:05+00:00",
+      "last_modified": "Thu, 31 Dec 2026 00:03:53 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-30T23:58+00:00",
+      "bytes": 667668,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:58:07 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-30T23:59+00:00",
+      "bytes": 701563,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:57:55 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-30T23:59+00:00",
+      "bytes": 693540,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:57:55 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-30T23:58+00:00",
+      "bytes": 784216,
+      "fetched": "2026-12-30T23:58+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:58:09 GMT"
+     }
+    },
+    "2026123100": {
+     "CABTP": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 679226,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:02:55 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 858271,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:03:10 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 652605,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:02:56 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 931175,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:08:27 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 937062,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:09:01 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 639719,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:03:10 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 641316,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:02:55 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 690514,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:02:56 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T16:11+00:00",
+      "bytes": 808262,
+      "fetched": "2026-12-31T16:11+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:03:11 GMT"
+     }
+    },
+    "2026123112": {
+     "CABTP": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 681201,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:10 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 865533,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:23 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 663772,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:09 GMT"
+     },
+     "GTFM": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 903496,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:25:09 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 878908,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:25:09 GMT"
+     },
+     "KSBS": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 660389,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:22 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 658291,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:09 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 708241,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:10 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T23:27+00:00",
+      "bytes": 760054,
+      "fetched": "2026-12-31T23:27+00:00",
+      "last_modified": "Thu, 31 Dec 2026 23:19:24 GMT"
+     }
+    },
+    "2027010100": {
+     "CABTP": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 670253,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:02 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 806118,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:11 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 648409,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:02 GMT"
+     },
+     "GTFM": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 965275,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:41:15 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 976057,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:42:10 GMT"
+     },
+     "KSBS": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 677761,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:11 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 637253,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:02 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 736104,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:02 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T11:43+00:00",
+      "bytes": 776536,
+      "fetched": "2027-01-01T11:43+00:00",
+      "last_modified": "Fri, 01 Jan 2027 11:36:11 GMT"
+     }
+    },
+    "2027010112": {
+     "CABTP": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 669186,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:12 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 830401,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:27 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 642088,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:11 GMT"
+     },
+     "GTFM": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 918998,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:20:21 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 901930,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:21:18 GMT"
+     },
+     "KSBS": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 631946,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:27 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 644610,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:12 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 723584,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:11 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T23:22+00:00",
+      "bytes": 733944,
+      "fetched": "2027-01-01T23:22+00:00",
+      "last_modified": "Fri, 01 Jan 2027 23:15:29 GMT"
+     }
+    },
+    "2027010200": {
+     "CABTP": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 654587,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:17 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 767799,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:28 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 644539,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:18 GMT"
+     },
+     "GTFM": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 905890,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:27:42 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 906070,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:27:52 GMT"
+     },
+     "KSBS": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 618556,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:28 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 627682,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:17 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 705411,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:16 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-02T11:31+00:00",
+      "bytes": 802380,
+      "fetched": "2027-01-02T11:31+00:00",
+      "last_modified": "Sat, 02 Jan 2027 11:22:30 GMT"
+     }
+    }
+   },
+   "sites": [
+    "CLN",
+    "JHRV",
+    "GTFM",
+    "STORM",
+    "KSBS",
+    "CABTP",
+    "SCEC2",
+    "CO070",
+    "SMASS"
+   ]
+  },
+  "rrfs": {
+   "latest_by_site": {
+    "CABTP": "2027010212",
+    "CLN": "2027010212",
+    "CO070": "2027010212",
+    "JHRV": "2027010212",
+    "SCEC2": "2027010212",
+    "SMASS": "2027010212",
+    "STORM": "2027010212"
+   },
+   "latest_complete_run": "2027010212",
+   "runs": {
+    "2026122918": {
+     "CABTP": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 361835,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:28 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 553092,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:49 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 355199,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:28 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 559157,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:59:14 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 355154,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:27 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 352203,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:27 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-29T23:00+00:00",
+      "bytes": 364558,
+      "fetched": "2026-12-29T23:00+00:00",
+      "last_modified": "Tue, 29 Dec 2026 22:58:30 GMT"
+     }
+    },
+    "2026123000": {
+     "CABTP": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 361481,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:17 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 596003,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:03 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 357105,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:14 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 589781,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:52 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 356543,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 04:59:58 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 362788,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:17 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-30T05:03+00:00",
+      "bytes": 362102,
+      "fetched": "2026-12-30T05:03+00:00",
+      "last_modified": "Wed, 30 Dec 2026 05:00:21 GMT"
+     }
+    },
+    "2026123006": {
+     "CABTP": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 363874,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:39 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 564369,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:38 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 355059,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:50 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 567311,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 11:00:25 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 365856,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:48 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 374515,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:44 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-30T11:04+00:00",
+      "bytes": 399483,
+      "fetched": "2026-12-30T11:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 10:59:38 GMT"
+     }
+    },
+    "2026123012": {
+     "CABTP": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 355434,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:32 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 571435,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:25 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 343317,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:29 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 589455,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:59:13 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 353658,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:26 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 341691,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:25 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-30T17:00+00:00",
+      "bytes": 340565,
+      "fetched": "2026-12-30T17:00+00:00",
+      "last_modified": "Wed, 30 Dec 2026 16:58:31 GMT"
+     }
+    },
+    "2026123018": {
+     "CABTP": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 353250,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:25 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 607314,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:23 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 337050,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:37 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 588743,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 23:00:08 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 343509,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:24 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 340149,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:21 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-30T23:04+00:00",
+      "bytes": 340146,
+      "fetched": "2026-12-30T23:04+00:00",
+      "last_modified": "Wed, 30 Dec 2026 22:59:23 GMT"
+     }
+    },
+    "2026123100": {
+     "CABTP": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 337602,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:34 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 575739,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:34 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 333395,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:33 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 548443,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 05:00:02 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 344315,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:36 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 338507,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:38 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T05:04+00:00",
+      "bytes": 340839,
+      "fetched": "2026-12-31T05:04+00:00",
+      "last_modified": "Thu, 31 Dec 2026 04:59:24 GMT"
+     }
+    },
+    "2026123106": {
+     "CABTP": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 337136,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 11:00:23 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 546091,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 10:59:58 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 332631,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 10:59:58 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 540266,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 11:00:56 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 342545,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 10:59:57 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 334825,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 10:59:49 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T11:03+00:00",
+      "bytes": 336077,
+      "fetched": "2026-12-31T11:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 11:00:24 GMT"
+     }
+    },
+    "2026123112": {
+     "CABTP": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 345573,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:24 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 519941,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:25 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 346530,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:25 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 525996,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 17:00:18 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 346415,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:25 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 369090,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:30 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T17:03+00:00",
+      "bytes": 340314,
+      "fetched": "2026-12-31T17:03+00:00",
+      "last_modified": "Thu, 31 Dec 2026 16:59:24 GMT"
+     }
+    },
+    "2026123118": {
+     "CABTP": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 359809,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:50 GMT"
+     },
+     "CLN": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 548917,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:34 GMT"
+     },
+     "CO070": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 369826,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:48 GMT"
+     },
+     "JHRV": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 503079,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:59:23 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 367862,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:45 GMT"
+     },
+     "SMASS": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 399802,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:40 GMT"
+     },
+     "STORM": {
+      "arrived": "2026-12-31T23:00+00:00",
+      "bytes": 371076,
+      "fetched": "2026-12-31T23:00+00:00",
+      "last_modified": "Thu, 31 Dec 2026 22:58:38 GMT"
+     }
+    },
+    "2027010100": {
+     "CABTP": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 409133,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:10 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 566640,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:21 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 394516,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:17 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 529913,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:57 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 402151,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:21 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 428076,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:11 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T05:04+00:00",
+      "bytes": 404976,
+      "fetched": "2027-01-01T05:04+00:00",
+      "last_modified": "Fri, 01 Jan 2027 04:59:12 GMT"
+     }
+    },
+    "2027010106": {
+     "CABTP": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 436470,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:59:11 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 523732,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:58:52 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 429271,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:58:51 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 501952,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:59:44 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 427364,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:59:12 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 454440,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:59:12 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T11:03+00:00",
+      "bytes": 463058,
+      "fetched": "2027-01-01T11:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 10:59:02 GMT"
+     }
+    },
+    "2027010112": {
+     "CABTP": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 432755,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:58:44 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 515950,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:59:10 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 437435,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:58:49 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 498589,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:59:36 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 446111,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:59:09 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 450803,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:59:08 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T17:00+00:00",
+      "bytes": 458082,
+      "fetched": "2027-01-01T17:00+00:00",
+      "last_modified": "Fri, 01 Jan 2027 16:59:05 GMT"
+     }
+    },
+    "2027010118": {
+     "CABTP": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 433122,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:42 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 531045,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:49 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 448582,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:58 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 492762,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:59:36 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 421957,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:41 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 471744,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:38 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-01T23:03+00:00",
+      "bytes": 446932,
+      "fetched": "2027-01-01T23:03+00:00",
+      "last_modified": "Fri, 01 Jan 2027 22:58:50 GMT"
+     }
+    },
+    "2027010200": {
+     "CABTP": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 433387,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:24 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 517726,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:24 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 460528,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:34 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 500907,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 05:00:14 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 442734,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:22 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 462635,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:31 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-02T05:04+00:00",
+      "bytes": 457732,
+      "fetched": "2027-01-02T05:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 04:59:29 GMT"
+     }
+    },
+    "2027010206": {
+     "CABTP": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 450663,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:18 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 509904,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:02 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 465230,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:13 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 531718,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:49 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 450714,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:19 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 461746,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:07 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-02T11:02+00:00",
+      "bytes": 485391,
+      "fetched": "2027-01-02T11:02+00:00",
+      "last_modified": "Sat, 02 Jan 2027 10:59:02 GMT"
+     }
+    },
+    "2027010212": {
+     "CABTP": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 462582,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:23 GMT"
+     },
+     "CLN": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 508702,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:31 GMT"
+     },
+     "CO070": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 448555,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:22 GMT"
+     },
+     "JHRV": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 514823,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 17:00:13 GMT"
+     },
+     "SCEC2": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 457829,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:24 GMT"
+     },
+     "SMASS": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 486132,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:17 GMT"
+     },
+     "STORM": {
+      "arrived": "2027-01-02T17:04+00:00",
+      "bytes": 477799,
+      "fetched": "2027-01-02T17:04+00:00",
+      "last_modified": "Sat, 02 Jan 2027 16:59:20 GMT"
+     }
+    }
+   },
+   "sites": [
+    "CLN",
+    "JHRV",
+    "STORM",
+    "CABTP",
+    "SCEC2",
+    "CO070",
+    "SMASS"
+   ]
+  }
+ }
+}
